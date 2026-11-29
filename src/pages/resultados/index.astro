@@ -1502,9 +1502,13 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       parts.push(`<circle class="evo__dot" cx="${cx}" cy="${yOf(seats)}" r="4" fill="${colorOf(party.id)}" />`);
     }
     // Direct labels at the end of the largest lines (the legend has all of them), moved apart when they touch.
-    const labelled = series.slice(0, small ? 4 : 3).map((party) => ({ party, y: yOf(seatsAt(current, party.id)) }));
+    // In the zoom every line has its label; with all the parties, the small ones are too close together for one.
+    const labelled = series.slice(0, small ? series.length : 3).map((party) => ({ party, y: yOf(seatsAt(current, party.id)) }));
     labelled.sort((a, b) => a.y - b.y);
     for (let i = 1; i < labelled.length; i += 1) labelled[i].y = Math.max(labelled[i].y, labelled[i - 1].y + 15);
+    // Labels pushed under the axis go back up together, as long as there is room above.
+    const overflow = labelled.length ? labelled[labelled.length - 1].y - (H - pad.bottom) : 0;
+    if (overflow > 0) for (const label of labelled) label.y -= Math.min(overflow, Math.max(0, labelled[0].y - pad.top));
     for (const { party, y } of labelled) {
       parts.push(
         `<text class="evo__label" x="${cx + 8}" y="${(y + 4).toFixed(1)}">${escapeHtml(party.acronym)} ${seatsAt(current, party.id)}</text>`,
