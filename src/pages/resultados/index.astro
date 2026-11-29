@@ -1423,37 +1423,42 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       }
     }
     const series = [...maxByParty.values()].sort((a, b) => b.maxSeats - a.maxSeats).slice(0, 8);
-    const maxY = Math.max(20, Math.ceil(Math.max(...series.map((s) => s.maxSeats), 10) / 25) * 25);
+    // The axis always reaches the majority (176), so the reader sees how far the first party is from it.
+    const maxY = Math.ceil(Math.max(data.majority + 10, ...series.map((s) => s.maxSeats)) / 50) * 50;
+    const seatsAt = (snap: { congress: { parties: { id: string; seats: number }[] } }, id: string) =>
+      snap.congress.parties.find((p) => p.id === id)?.seats ?? 0;
 
-    const W = 640;
-    const H = 190;
-    const pad = { top: 14, right: 16, bottom: 26, left: 38 };
+    // The chart takes the width of its box (no scaling: the text keeps its size). Room on the right for the labels.
+    const W = Math.max(300, Math.round(evoChart.parentElement?.clientWidth || 640));
+    const narrow = W < 560;
+    const H = Math.round(Math.min(420, Math.max(240, W * 0.3)));
+    const pad = { top: 16, right: narrow ? 64 : 92, bottom: 30, left: 34 };
     const plotW = W - pad.left - pad.right;
     const plotH = H - pad.top - pad.bottom;
+    evoChart.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const xOf = (idx: number) => pad.left + (snapshots.length > 1 ? (idx / (snapshots.length - 1)) * plotW : 0);
     const yOf = (seats: number) => pad.top + plotH - (seats / maxY) * plotH;
 
     const parts: string[] = [];
-    // Horizontal grid lines
-    const ticks = 4;
-    for (let i = 0; i <= ticks; i += 1) {
-      const value = Math.round((maxY * i) / ticks);
+    // Horizontal grid lines every 50 seats.
+    for (let value = 0; value <= maxY; value += 50) {
       const y = yOf(value);
       parts.push(`<line class="evo__grid" x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" />`);
       parts.push(`<text class="evo__axis" x="${pad.left - 6}" y="${y + 4}" text-anchor="end">${value}</text>`);
     }
-    // Majority reference line if within visible range
-    if (data.majority <= maxY) {
-      const ym = yOf(data.majority);
-      parts.push(`<line class="evo__majority" x1="${pad.left}" y1="${ym}" x2="${W - pad.right}" y2="${ym}" />`);
-    }
-    // X-axis labels (first, middle, last)
-    const labelIndices = [...new Set([0, Math.floor((snapshots.length - 1) / 2), snapshots.length - 1])];
+    // The majority, with its label.
+    const ym = yOf(data.majority);
+    parts.push(`<line class="evo__majority" x1="${pad.left}" y1="${ym}" x2="${W - pad.right}" y2="${ym}" />`);
+    parts.push(`<text class="evo__axis evo__axis--majority" x="${pad.left + 4}" y="${ym - 6}">Mayoría: ${data.majority}</text>`);
+    // X axis: about one label every 140 px, with the time and the counted share.
+    const labelCount = Math.max(2, Math.min(snapshots.length, 7, Math.floor(plotW / 140) + 1));
+    const labelIndices = [...new Set(Array.from({ length: labelCount }, (_, i) => Math.round((i * (snapshots.length - 1)) / (labelCount - 1))))];
     for (const idx of labelIndices) {
       const snap = snapshots[idx];
       const anchor = idx === 0 ? 'start' : idx === snapshots.length - 1 ? 'end' : 'middle';
+      parts.push(`<line class="evo__tick" x1="${xOf(idx)}" y1="${H - pad.bottom}" x2="${xOf(idx)}" y2="${H - pad.bottom + 4}" />`);
       parts.push(
-        `<text class="evo__axis" x="${xOf(idx)}" y="${H - 6}" text-anchor="${anchor}">${formatTime(snap.at)} (${Math.round(snap.counted)}%)</text>`,
+        `<text class="evo__axis" x="${xOf(idx)}" y="${H - 8}" text-anchor="${anchor}">${formatTime(snap.at)} · ${Math.round(snap.counted)} %</text>`,
       );
     }
     // Party polylines
@@ -1473,12 +1478,26 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       const seats = current.congress.parties.find((p) => p.id === party.id)?.seats ?? 0;
       parts.push(`<circle class="evo__dot" cx="${cx}" cy="${yOf(seats)}" r="4" fill="${colorOf(party.id)}" />`);
     }
-    // Invisible clickable hit columns for each snapshot
+    // Direct labels at the end of the three largest lines (the legend has all of them), moved apart when they touch.
+    const labelled = series.slice(0, 3).map((party) => ({ party, y: yOf(seatsAt(current, party.id)) }));
+    labelled.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labelled.length; i += 1) labelled[i].y = Math.max(labelled[i].y, labelled[i - 1].y + 15);
+    for (const { party, y } of labelled) {
+      parts.push(
+        `<text class="evo__label" x="${cx + 8}" y="${(y + 4).toFixed(1)}">${escapeHtml(party.acronym)} ${seatsAt(current, party.id)}</text>`,
+      );
+    }
+    // Columns for each snapshot: a click goes to that moment; the tooltip gives its seats.
     const colW = plotW / Math.max(1, snapshots.length - 1);
     for (let idx = 0; idx < snapshots.length; idx += 1) {
+      const snap = snapshots[idx];
       const x = Math.max(pad.left, xOf(idx) - colW / 2);
       const w = Math.min(W - pad.right - x, colW);
-      parts.push(`<rect class="evo__hit" x="${x}" y="${pad.top}" width="${Math.max(8, w)}" height="${plotH}" data-snap="${idx}" />`);
+      const tip = tooltip(
+        `${formatTime(snap.at)} · ${percent(snap.counted)} escrutado`,
+        series.slice(0, 5).map((party) => `${party.acronym} ${seatsAt(snap, party.id)}`).join(' · '),
+      );
+      parts.push(`<rect class="evo__hit" x="${x}" y="${pad.top}" width="${Math.max(8, w)}" height="${plotH}" data-snap="${idx}" data-tooltip="${escapeHtml(tip)}" />`);
     }
     evoChart.innerHTML = parts.join('');
 
@@ -1489,6 +1508,16 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       })
       .join('');
   };
+
+  // The chart takes the width of its box: draw it again when the box changes width.
+  let evoWidth = 0;
+  new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (width && width !== evoWidth) {
+      evoWidth = width;
+      drawEvolution();
+    }
+  }).observe(evoChart.parentElement!);
 
   evoChart.addEventListener('click', (event) => {
     const rect = (event.target as Element).closest<SVGRectElement>('rect[data-snap]');
@@ -2332,10 +2361,13 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .evolution__btn--step { min-width: 40px; padding: 6px 10px; font-size: 1.125rem; line-height: 1; }
   .evolution__btn--latest { background: var(--color-ink); color: var(--color-paper); }
   .evolution__chart-wrap { margin-top: var(--space-3); }
-  .evolution__chart { display: block; width: 100%; height: auto; max-height: 220px; }
+  .evolution__chart { display: block; width: 100%; height: auto; overflow: visible; }
   .evolution__chart :global(.evo__grid) { stroke: var(--color-ink); stroke-opacity: 0.18; stroke-width: 1; }
   .evolution__chart :global(.evo__majority) { stroke: var(--color-ink); stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 4 4; }
-  .evolution__chart :global(.evo__axis) { fill: var(--color-ink); font: 600 11px var(--font-body); font-variant-numeric: tabular-nums; }
+  .evolution__chart :global(.evo__axis) { fill: var(--color-ink); font: 600 12px var(--font-body); font-variant-numeric: tabular-nums; }
+  .evolution__chart :global(.evo__axis--majority) { font-weight: 700; }
+  .evolution__chart :global(.evo__tick) { stroke: var(--color-ink); stroke-width: 1.5; }
+  .evolution__chart :global(.evo__label) { fill: var(--color-ink); font: 800 13px var(--font-body); font-variant-numeric: tabular-nums; }
   .evolution__chart :global(.evo__line) { stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   .evolution__chart :global(.evo__cursor) { stroke: var(--color-ink); stroke-width: 1.5; }
   .evolution__chart :global(.evo__dot) { stroke: var(--color-paper); stroke-width: 1.5; }

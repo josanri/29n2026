@@ -871,7 +871,8 @@ export const createEvolutionSnapshot = (
   const senateSummary = senate ? senateTotal(senate.areas) : undefined;
   return {
     at: options?.at ?? congress.updatedAt,
-    counted: Math.round(total.counted * 100) / 100,
+    // The official counted share of Spain when the file has it; else the mean of the provinces by seats.
+    counted: Math.round((typeof congress.counted === 'number' ? congress.counted : total.counted) * 100) / 100,
     turnout: Math.round(turnout(total) * 100) / 100,
     congress: {
       census: total.census,
