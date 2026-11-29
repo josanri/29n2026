@@ -6,7 +6,7 @@
  * Usage:
  *   npm run resultados:oficial -- [--cada <segundos>] [--una-vez] [--forzar] [--sin-senado] [--sin-municipios]
  *                                 [--definitivo] [--concurrencia <n>] [--raw <carpeta>] [--dry-run]
- *                                 [--base <url>] [--ensayo]
+ *                                 [--base <url>] [--ensayo] [--solo-participacion] [--sin-participacion]
  *
  * Rehearsal: `--ensayo` marks every file as a simulation (`kind: 'simulacion'`), so `/resultados/` shows it only
  * with `?ensayo` in its address. With `--base http://localhost:8787` it reads the local copy of the API of
@@ -17,7 +17,11 @@
  *   2. Caches `getNomenclator` and `getPartidosColorAgrup` and refreshes them only when `versionNomenclator`
  *      or `versionPartidosColor` changes.
  *   3. Waits while `isOpen` is `false` (unless `--forzar` is passed).
- *   4. Fetches the 52 Congress provinces (with `/1/90` to include all municipalities in the same requests)
+ *   4. Fetches the turnout of the day (`participacion.json`: the updates of 14:00 and 18:00 for Spain, each community
+ *      and each province, with two requests; and `participacion-<provincia>.json`, the municipalities of each province,
+ *      with one request for each province unless `--sin-municipios`). A file with more published updates than the new
+ *      data is kept. `--solo-participacion` stops here: for the day, before the count.
+ *   5. Fetches the 52 Congress provinces (with `/1/90` to include all municipalities in the same requests)
  *      and the Senate circumscriptions, writing files atomically only when their content hash changes.
  */
 import { createHash } from 'node:crypto';
@@ -39,17 +43,22 @@ import {
   buildMunicipalFeedFromScope,
   buildPartyMap,
   buildSenateFeed,
+  buildTurnoutFeed,
+  buildTurnoutTownsFeed,
   extractCongressProvinces,
+  extractNationalScope,
   extractSenateTargets,
   OFFICIAL_ELECTION,
   type CongressConversionEntry,
   type OfficialConfig,
+  type OfficialDayDataResponse,
   type OfficialNomenclator,
   type OfficialPartidosCatalog,
   type OfficialScopeDataResponse,
   type OfficialSource,
   type SenateConversionEntry,
 } from '../src/lib/results_official.ts';
+import { latestUpdate, publishedUpdates, turnoutChange, type TurnoutArea, type TurnoutFeed, type TurnoutTownsFeed } from '../src/lib/turnout.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const election = process.env.ELECTION || '2026/generales';
@@ -76,6 +85,8 @@ const skipHistory = args.includes('--sin-historico');
 const forceDefinitive = args.includes('--definitivo');
 const dryRun = args.includes('--dry-run');
 const rehearsal = args.includes('--ensayo');
+const onlyTurnout = args.includes('--solo-participacion');
+const skipTurnout = args.includes('--sin-participacion') && !onlyTurnout;
 const rawDir = option('--raw');
 const concurrency = Math.max(1, Math.min(20, Number(option('--concurrencia') ?? 8) || 8));
 
@@ -187,7 +198,7 @@ const ensureCatalogs = async (config: OfficialConfig) => {
 };
 
 const writtenHashes = new Map<string, string>();
-const writeFeedIfChanged = (name: string, feed: ResultsFeed | SenateFeed): boolean => {
+const writeFeedIfChanged = (name: string, feed: ResultsFeed | SenateFeed | TurnoutFeed | TurnoutTownsFeed): boolean => {
   const hash = createHash('sha1').update(JSON.stringify({ ...feed, updatedAt: '' })).digest('hex');
   if (writtenHashes.get(name) === hash) return false;
   if (!dryRun) {
@@ -200,9 +211,50 @@ const writeFeedIfChanged = (name: string, feed: ResultsFeed | SenateFeed): boole
 };
 
 /** With `--ensayo`, a feed is a simulation: the page shows it only with `?ensayo`. */
-const markRehearsal = <T extends ResultsFeed | SenateFeed>(feed: T): T => {
+const markRehearsal = <T extends ResultsFeed | SenateFeed | TurnoutFeed | TurnoutTownsFeed>(feed: T): T => {
   if (rehearsal) feed.kind = 'simulacion';
   return feed;
+};
+
+/** The turnout of the day: Spain with the map of its provinces, and with the map of its communities. */
+const fetchTurnout = async (nomenclator: OfficialNomenclator, source: OfficialSource): Promise<TurnoutFeed> => {
+  const national = extractNationalScope(nomenclator);
+  if (!national) throw new Error('getNomenclator: no tiene el ámbito de España');
+  const base = `/backend-difu/scope/data/getScopeData/${national.c}/${OFFICIAL_ELECTION.CONGRESS.order}/${OFFICIAL_ELECTION.CONGRESS.electionCode}/0/1`;
+  const [provincesResponse, communitiesResponse] = await Promise.all([
+    fetchJson<OfficialDayDataResponse>(`${base}/30`),
+    fetchJson<OfficialDayDataResponse>(`${base}/20`).catch(() => undefined),
+  ]);
+  saveRaw('participacion-provincias.json', provincesResponse);
+  if (communitiesResponse) saveRaw('participacion-comunidades.json', communitiesResponse);
+  return markRehearsal(buildTurnoutFeed(provincesResponse, communitiesResponse, { names, source }));
+};
+
+/** The turnout of the municipalities of each province: one request for each province (`.../0/1/90`). */
+const fetchTurnoutTowns = async (nomenclator: OfficialNomenclator, source: OfficialSource, previousLabel: string) =>
+  mapPool(extractCongressProvinces(nomenclator), concurrency, async (province): Promise<TurnoutTownsFeed> => {
+    const path = `/backend-difu/scope/data/getScopeData/${province.c}/${OFFICIAL_ELECTION.CONGRESS.order}/${OFFICIAL_ELECTION.CONGRESS.electionCode}/0/1/90`;
+    const response = await fetchJson<OfficialDayDataResponse>(path);
+    saveRaw(`participacion-${province.co}.json`, response);
+    return markRehearsal(buildTurnoutTownsFeed(province.co, response, { source, previousLabel }));
+  });
+
+/**
+ * The updates of the day must not get lost: when the file on disk has more published updates than the new data (the
+ * API stops giving the day data, or gives it empty), the file stays. It counts the updates of all its areas.
+ */
+const keepsMoreUpdates = (name: string, areas: TurnoutArea[]) => {
+  const filePath = join(outDir, `${name}.json`);
+  if (!existsSync(filePath)) return false;
+  try {
+    const old = JSON.parse(readFileSync(filePath, 'utf8')) as { kind?: string; towns?: TurnoutArea[]; national?: TurnoutArea; provinces?: TurnoutArea[] };
+    if ((old.kind === 'simulacion') !== rehearsal) return false;
+    const oldAreas = old.towns ?? (old.national ? [old.national, ...(old.provinces ?? [])] : []);
+    const count = (list: TurnoutArea[]) => list.reduce((sum, area) => sum + publishedUpdates(area), 0);
+    return count(oldAreas) > count(areas);
+  } catch {
+    return false;
+  }
 };
 
 const PHASE_LABELS: Record<number, string> = {
@@ -234,6 +286,37 @@ const pollOnce = async (): Promise<number> => {
   const { nomenclator, partidos } = await ensureCatalogs(config);
   const congressPartyMap = buildPartyMap(partidos, OFFICIAL_ELECTION.CONGRESS.electionCode);
   const senatePartyMap = buildPartyMap(partidos, OFFICIAL_ELECTION.SENATE.electionCode);
+
+  const modeTag = `${dryRun ? ' [dry-run]' : ''}${rehearsal ? ' [ensayo]' : ''}`;
+  if (!skipTurnout) {
+    // A failure here does not stop the count: the turnout is a separate file.
+    try {
+      const turnoutFeed = await fetchTurnout(nomenclator, source);
+      const kept = keepsMoreUpdates('participacion', [turnoutFeed.national, ...turnoutFeed.provinces]);
+      const changed = !kept && writeFeedIfChanged('participacion', turnoutFeed);
+      let townFiles = 0;
+      if (!skipMunicipalities) {
+        for (const townFeed of await fetchTurnoutTowns(nomenclator, source, turnoutFeed.previousLabel)) {
+          const name = `participacion-${townFeed.province}`;
+          if (!keepsMoreUpdates(name, townFeed.towns) && writeFeedIfChanged(name, townFeed)) townFiles += 1;
+        }
+      }
+      const shown = turnoutFeed.national.updates
+        .map((update) => {
+          const change = turnoutChange(update);
+          if (update.turnout === null) return `${update.time} pendiente`;
+          return `${update.time} ${update.turnout.toFixed(2)} %${change === null ? '' : ` (${change >= 0 ? '+' : ''}${change.toFixed(2)} sobre ${turnoutFeed.previousLabel})`}`;
+        })
+        .join(' · ');
+      const last = latestUpdate(turnoutFeed.national);
+      console.log(
+        `${time}${modeTag} · participación: ${shown}${last ? ` · ${last.stations.toFixed(2)} % de las mesas` : ''}${changed ? ' · escrito' : ''}${kept ? ' · se conserva el archivo, que tiene más avances' : ''}${townFiles ? ` · ${townFiles} provincias con municipios` : ''}`,
+      );
+    } catch (error) {
+      console.error(`${time} · participación: error: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  if (onlyTurnout) return intervalMs;
 
   const provinces = extractCongressProvinces(nomenclator);
   const congressSuffix = skipMunicipalities ? '0' : '1/90';
@@ -323,7 +406,6 @@ const pollOnce = async (): Promise<number> => {
 
   const total = nationalTotal(congressFeed.areas);
   const senators = senateFeed ? senateTotal(senateFeed.areas) : undefined;
-  const modeTag = `${dryRun ? ' [dry-run]' : ''}${rehearsal ? ' [ensayo]' : ''}`;
   const historyTag = evolutionFeed ? ` · ${evolutionFeed.snapshots.length} instantáneas${historySaved ? ' (+1)' : ''}` : '';
   console.log(
     `${time}${modeTag} · ${phase} (${source}) · ${total.counted.toFixed(2)} % escrutado · ${municipalCount} provincias con municipios · ${changed} cambiados${historyTag}`,

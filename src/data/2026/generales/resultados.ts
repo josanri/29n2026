@@ -27,6 +27,10 @@ export const resultsConfig = {
   senateFeedUrl: '/resultados/datos/senado.json',
   /** Resultados por municipio de una provincia: `{provincia}` es su código INE de dos cifras. */
   municipalFeedUrl: '/resultados/datos/municipios-{provincia}.json',
+  /** Participación de la jornada: los avances de las 14:00 y las 18:00 (`npm run resultados:oficial -- --solo-participacion`). */
+  turnoutFeedUrl: '/resultados/datos/participacion.json',
+  /** Participación de los municipios de una provincia: `{provincia}` es su código INE de dos cifras. */
+  turnoutTownsFeedUrl: '/resultados/datos/participacion-{provincia}.json',
   /** Evolución del recuento (instantáneas tomadas durante la noche electoral). */
   evolutionFeedUrl: '/resultados/datos/evolucion.json',
   /** Mapa de los municipios de una provincia (`scripts/municipal_maps.py`). */

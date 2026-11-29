@@ -134,6 +134,7 @@ La página `/resultados/` lee archivos JSON con el formato normalizado `electosf
 - `espana.json`: una entrada por circunscripción, con escrutado, censo escrutado, votantes, nulos, blancos y los votos (y, si la fuente los da, los escaños) de cada candidatura. El total de España es la suma de las provincias. Si una candidatura no trae escaños, la página los calcula con D'Hondt y el umbral del 3 % (LOREG, art. 163).
 - `municipios-<provincia>.json`: los municipios de una provincia, con su código INE de cinco cifras. La página lo lee solo cuando el lector abre esa provincia.
 - `senado.json` (formato `electosfera-senado/1`, opcional): una entrada por cada una de las 60 circunscripciones del Senado (`senateConstituencies` en `resultados.ts`: 47 provincias con 4 senadores, Ceuta y Melilla con 2 y 11 islas o agrupaciones de islas; desde el 29N, Eivissa y Formentera eligen un senador cada una), con los votos de cada candidato. Si la fuente no marca los electos, la página da los escaños a los candidatos más votados (LOREG, art. 166). La página muestra los 209 senadores elegidos por partido, con la diferencia con 2023, y los candidatos de la provincia abierta (o de cada isla).
+- `participacion.json` (formato `electosfera-participacion/1`, en `src/lib/turnout.ts`, opcional): los avances de participación de las 14:00 y las 18:00 de España, de cada comunidad y de cada provincia, con la misma hora de 2023 (sin CERA en los dos casos). Los municipios de cada provincia van en `participacion-<provincia>.json` (formato `electosfera-participacion-municipios/1`). La sección **«Participación»** de `/resultados/` los lee desde el primer momento, también con «Próximamente»: una provincia (o `?participacion=<código>`) abre el mapa de sus municipios. Cuando aparecen los resultados, la sección baja debajo de ellos como «Detalles de la jornada».
 - `evolucion.json` (formato `electosfera-evolucion/1`, opcional) e `historico/<marca>/`: serie cronológica de instantáneas tomadas durante el recuento, con totales nacionales de Congreso y Senado y referencia a los archivos completos (`espana.json` y `senado.json`) de cada momento. Cuando tiene 2 o más instantáneas, `/resultados/` muestra el panel interactivo **«Cómo fue el recuento»** (reproducción paso a paso, deslizador temporal, gráfica SVG de escaños y actualización del mapa y las tablas para cada instante).
 
 El mapa de municipios sale de `public/<elección>/mapas/municipios/<provincia>.json`, que dibuja `python scripts/municipal_maps.py` (límites del IGN, paquete es-atlas 0.6.0). Los terrenos compartidos entre municipios (códigos 53xxx) van en la provincia con la que comparten más límite, sin votantes.
@@ -156,6 +157,7 @@ El script `scripts/results_official.ts` (adaptador en `src/lib/results_official.
 
 - **Configuración y ritmo de polling**: consulta `GET /backend-difu/web/getConfig` cada `polling.interval_MS` (por defecto 30 s). Mientras `isOpen` es `false`, espera sin escribir datos.
 - **Catálogos en caché**: descarga `getNomenclator` y `getPartidosColorAgrup` una vez y solo los recarga si cambian `versionNomenclator` o `versionPartidosColor`.
+- **Participación**: en cada actualización descarga los avances del día con dos consultas (`/getScopeData/{España}/1/2/0/1/30`, con las provincias, y `.../0/1/20`, con las comunidades) y escribe `participacion.json`; después, una consulta por provincia (`/getScopeData/{provincia}/1/2/0/1/90`) para `participacion-<provincia>.json` (no con `--sin-municipios`). Si un archivo del disco tiene más avances publicados que los datos nuevos, el script lo conserva: la participación del día no se pierde de noche. Un error aquí no para la captura del recuento.
 - **Congreso, municipios y Senado**: en cada actualización descarga las 52 provincias del Congreso (`/getScopeData/{scopeId}/1/2/1/1/90`, que incluye sus municipios en la misma respuesta) y las 60 circunscripciones del Senado (`/getScopeData/{scopeId}/2/3/1/0`; Eivissa `073` y Formentera `074` son dos circunscripciones, con un senador cada una).
 - **Partidos**: cada código de partido pasa a una candidatura de `resultsParties` por sus siglas (`aliases`). Si las siglas no están, el script usa la agrupación oficial (`agrupacion` en `getPartidosColorAgrup`; por ejemplo, la 13 reúne todas las listas del Frente Amplio) y después el nombre. Un partido que no está en `resultsParties` toma las siglas de su agrupación, para que sus listas (`F.I.A.` y `FIA`) sumen en una sola fila.
 - **Histórico resistente a reinicios**: cada vez que cambian los datos, guarda una copia en `historico/<marca>/` (`espana.json` y `senado.json`) y añade una instantánea deduplicada a `evolucion.json`. Si el script se detiene o se reinicia a mitad de la noche, carga el `evolucion.json` existente y continúa añadiendo pasos sin perder nada.
@@ -190,7 +192,7 @@ Ensayo con una copia local de la API (`scripts/results_rehearsal_api.ts`):
 Antes de las 20:00:
 
 1. Actualiza el repositorio (`git pull`) y comprueba que `npm run build` termina sin errores.
-2. Borra la carpeta de datos del ensayo, si existe. No está en git: solo existe en tu ordenador.
+2. Borra la carpeta de datos del ensayo, si existe. No está en git: solo existe en tu ordenador. Hazlo **antes** de capturar la participación del día; si ya la tienes, borra solo los archivos del ensayo y conserva `participacion*.json`.
    ```sh
    rm -rf public/2026/generales/resultados/datos
    ```
@@ -198,6 +200,20 @@ Antes de las 20:00:
    ```sh
    npm run resultados:oficial -- --forzar --una-vez --dry-run
    ```
+
+Durante el día (participación, desde que el Ministerio publica el avance de las 14:00 y después del de las 18:00):
+
+- Captura solo la participación, sin el recuento:
+  ```sh
+  npm run resultados:oficial -- --solo-participacion --una-vez
+  ```
+- Sube solo los archivos de participación. Si en la carpeta quedan archivos de un ensayo, no los añadas:
+  ```sh
+  git add public/2026/generales/resultados/datos/participacion*.json
+  git commit -m "data: participación del 29N, avance de las 14:00"
+  git push
+  ```
+- Sin `--una-vez`, el script repite la consulta cada `polling.interval_MS` y reescribe el archivo solo cuando cambia.
 
 Desde las 20:00 (o antes: el script espera mientras `isOpen` es `false`):
 
@@ -209,6 +225,7 @@ Desde las 20:00 (o antes: el script espera mientras `isOpen` es `false`):
    - `--cada <segundos>`: fuerza el intervalo entre consultas en lugar de `polling.interval_MS`.
    - `--raw <carpeta>`: guarda también las respuestas crudas de la API (por ejemplo en `.cache/29n-raw`, que está fuera de git).
    - `--historico-municipios`: guarda además `municipios-<provincia>.json` dentro de cada carpeta de `historico/<marca>/` (ocupa bastante más espacio).
+   - `--solo-participacion` / `--sin-participacion`: captura solo los avances de participación / no los captura.
    - `--sin-senado` / `--sin-municipios`: omite Senado o municipios si quieres reducir peticiones.
    - `--forzar`: descarga aunque `isOpen` sea `false` (útil para comprobar conectividad).
    - `--una-vez` / `--dry-run`: ejecuta un solo ciclo / no escribe en `public/`.
