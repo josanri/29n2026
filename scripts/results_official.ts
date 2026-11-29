@@ -47,8 +47,11 @@ import {
   buildTurnoutTownsFeed,
   extractCongressProvinces,
   extractNationalScope,
+  countTurnoutUpdate,
   extractSenateTargets,
   numSource,
+  withCountUpdate,
+  type OfficialCountTurnout,
   OFFICIAL_ELECTION,
   type CongressConversionEntry,
   type OfficialConfig,
@@ -336,18 +339,50 @@ const pollOnce = async (): Promise<number> => {
     names,
     source,
   }));
-  // The official counted share of all Spain: the share of the census of the counted polling stations («Censo mesas
-  // totalizadas»), the figure that the Ministry shows first. The mean of the provinces is weighted by seats, and it is
-  // not that figure. One more request for each cycle; without it, the file has no `counted`.
+  // Spain with the map of its provinces and the map of its communities (two requests for each cycle):
+  // - the official counted share of all Spain, the share of the census of the counted polling stations («Censo mesas
+  //   totalizadas»), the figure that the Ministry shows first (the mean of the provinces is weighted by seats);
+  // - the turnout of the count, the third step of `participacion.json` after 14:00 and 18:00, also for each
+  //   municipality (`participacion-<provincia>.json`, from the municipal data of this cycle).
+  type NightArea = { codigo?: string; escrutinio?: OfficialCountTurnout | null };
+  type NightResponse = { scope?: { escrutinio?: (OfficialCountTurnout & { porcCensoNocheEscrutado?: unknown }) | null }; mapa?: NightArea[] };
   const nationalScope = extractNationalScope(nomenclator);
   if (nationalScope) {
     try {
-      const path = `/backend-difu/scope/data/getScopeData/${nationalScope.c}/${OFFICIAL_ELECTION.CONGRESS.order}/${OFFICIAL_ELECTION.CONGRESS.electionCode}/1/0`;
-      const response = await fetchJson<OfficialScopeDataResponse>(path);
-      const scrutiny = response.scope?.escrutinio;
-      if (scrutiny?.porcCensoNocheEscrutado !== undefined) congressFeed.counted = numSource(scrutiny.porcCensoNocheEscrutado, source);
+      const base = `/backend-difu/scope/data/getScopeData/${nationalScope.c}/${OFFICIAL_ELECTION.CONGRESS.order}/${OFFICIAL_ELECTION.CONGRESS.electionCode}/1/1`;
+      const [byProvince, byCommunity] = await Promise.all([
+        fetchJson<NightResponse>(`${base}/30`),
+        fetchJson<NightResponse>(`${base}/20`).catch(() => undefined),
+      ]);
+      const scrutiny = byProvince.scope?.escrutinio;
+      if (scrutiny?.porcCensoNocheEscrutado !== undefined) congressFeed.counted = numSource(scrutiny.porcCensoNocheEscrutado as never, source);
+      const turnoutPath = join(outDir, 'participacion.json');
+      if (existsSync(turnoutPath)) {
+        const turnout = JSON.parse(readFileSync(turnoutPath, 'utf8')) as TurnoutFeed;
+        const byCode = (items: NightArea[] | undefined) => new Map((items ?? []).map((item) => [item.codigo ?? '', item.escrutinio]));
+        const provinces = byCode(byProvince.mapa);
+        const communities = byCode(byCommunity?.mapa);
+        writeFeedIfChanged('participacion', {
+          ...turnout,
+          updatedAt: congressFeed.updatedAt,
+          national: withCountUpdate(turnout.national, countTurnoutUpdate(scrutiny, source)),
+          provinces: turnout.provinces.map((area) => withCountUpdate(area, countTurnoutUpdate(provinces.get(area.code), source))),
+          communities: turnout.communities.map((area) => withCountUpdate(area, countTurnoutUpdate(communities.get(area.code), source))),
+        });
+        for (const entry of congressEntries) {
+          const townsPath = join(outDir, `participacion-${entry.provinceCode}.json`);
+          if (!existsSync(townsPath)) continue;
+          const towns = JSON.parse(readFileSync(townsPath, 'utf8')) as TurnoutTownsFeed;
+          const byTown = byCode((entry.response as { mapa?: NightArea[] }).mapa);
+          writeFeedIfChanged(`participacion-${entry.provinceCode}`, {
+            ...towns,
+            updatedAt: congressFeed.updatedAt,
+            towns: towns.towns.map((area) => withCountUpdate(area, countTurnoutUpdate(byTown.get(area.code), source))),
+          });
+        }
+      }
     } catch (error) {
-      console.error(`escrutado de España: error: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(`escrutado y participación del recuento: error: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
   files.set('espana', congressFeed);

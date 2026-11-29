@@ -25,7 +25,7 @@ import {
   type SenateConstituencyRef,
   type SenateFeed,
 } from './results.ts';
-import { TURNOUT_FORMAT, TURNOUT_TOWNS_FORMAT, type TurnoutArea, type TurnoutFeed, type TurnoutTownsFeed } from './turnout.ts';
+import { TURNOUT_FORMAT, TURNOUT_TOWNS_FORMAT, type TurnoutArea, type TurnoutFeed, type TurnoutTownsFeed, type TurnoutUpdate } from './turnout.ts';
 
 export type OfficialSource = 'pro' | 'def';
 export type OfficialValue<T = number> = { pro?: T | null; def?: T | null } | T | null | undefined;
@@ -606,6 +606,40 @@ const yearOf = (convocatoria: string | undefined) => {
   const year = convocatoria?.split('-')[1];
   return year ? `20${year}` : '';
 };
+
+/** The third step of the turnout, after the updates of 14:00 and 18:00: the turnout of the counted polling stations. */
+export const TURNOUT_COUNT_ORDER = 3;
+
+/** The part of the night data of an area that the turnout of the count needs. */
+export interface OfficialCountTurnout {
+  participacion?: OfficialValue<number>;
+  votosTotales?: OfficialValue<number>;
+  porcCensoNocheEscrutado?: OfficialValue<number>;
+  escrutinioAnt?: { participacion?: OfficialValue<number>; votosTotales?: OfficialValue<number> }[] | null;
+}
+
+/**
+ * The turnout of the count of an area («Escrutinio»): the voters of the counted polling stations over their census,
+ * with the same figure of the previous election. `stations` is the share of the census already counted. `null`
+ * when the area has no night data.
+ */
+export const countTurnoutUpdate = (scrutiny: OfficialCountTurnout | null | undefined, source: OfficialSource): TurnoutUpdate | null => {
+  if (!scrutiny) return null;
+  const voters = numSource(scrutiny.votosTotales, source);
+  const previous = scrutiny.escrutinioAnt?.[0];
+  return {
+    order: TURNOUT_COUNT_ORDER,
+    time: 'Escrutinio',
+    turnout: voters > 0 ? numSource(scrutiny.participacion, source) : null,
+    voters,
+    stations: numSource(scrutiny.porcCensoNocheEscrutado, source),
+    previous: previous?.participacion ? { turnout: numSource(previous.participacion, source), voters: numSource(previous.votosTotales, source) } : null,
+  };
+};
+
+/** An area of the turnout with the step of the count in place of the one that it had. */
+export const withCountUpdate = (area: TurnoutArea, update: TurnoutUpdate | null): TurnoutArea =>
+  update ? { ...area, updates: [...area.updates.filter((item) => item.order !== TURNOUT_COUNT_ORDER), update] } : area;
 
 const convertTurnoutArea = (scope: OfficialDayScope, code: string, name: string, source: OfficialSource): TurnoutArea => ({
   code,
