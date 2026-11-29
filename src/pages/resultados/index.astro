@@ -2631,15 +2631,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .crumbs :global([aria-current]) { font-weight: 700; padding: 0 4px; }
 
   .map-panel :global(.province-map) { margin-top: 0; }
-  /* On a wide screen the page has no maximum width: the map and the text of «Por territorio» get one, so the map
-     does not fill the screen and the tables, the chart and the notes keep the size of the rest of the page. */
+  /* On a wide screen the page has no maximum width: the map gets one, so it does not fill the screen. The tables
+     fill their panel, with no empty band at the right. */
   @media (min-width: 1400px) {
     .grid--map { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
     .map-panel :global(.province-map),
     .town-map { max-width: 760px; margin-inline: auto; }
-    .grid--map :global(.table-panel) > :global(*) { max-width: 1000px; }
-    /* The turnout table has four short columns: it fills its panel, with no empty band at the right. */
-    .turnout__grid :global(.table-panel) > :global(*) { max-width: none; }
   }
   .map-hint { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
 
