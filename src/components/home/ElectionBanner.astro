@@ -129,6 +129,19 @@ const states = {
     text-decoration: none;
     white-space: nowrap;
   }
+  /* On a phone the side-by-side badge leaves the sentence a narrow column: put the badge above it, and let the
+     button take the full width (and wrap if it must). */
+  @media (max-width: 40rem) {
+    .election-banner__inner { gap: var(--space-3); }
+    .election-banner__text { flex-direction: column; align-items: flex-start; gap: var(--space-2); font-size: 1rem; line-height: 1.45; }
+    .election-banner__link {
+      flex: 1 1 100%;
+      justify-content: center;
+      padding: 0 var(--space-3);
+      white-space: normal;
+      text-align: center;
+    }
+  }
   .election-banner__link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .election-banner__link:focus-visible { outline: 3px solid var(--color-paper); outline-offset: 2px; }
 </style>
