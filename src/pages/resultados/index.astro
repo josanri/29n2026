@@ -1646,6 +1646,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
     drawEvolution();
     const total = snap ? snapshotToNationalArea(snap) : nationalTotal(activeCongress!.areas);
+    // The official counted share of Spain, when the file has it: the mean of the provinces is weighted by seats.
+    if (!snap && typeof activeCongress?.counted === 'number') total.counted = activeCongress.counted;
     const updatedAt = snap ? snap.at : activeCongress!.updatedAt;
     const kind = snap ? (evolutionFeed?.kind ?? activeCongress?.kind ?? 'provisional') : activeCongress!.kind;
     drawSummary(total, updatedAt, kind);

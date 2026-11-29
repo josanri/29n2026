@@ -48,6 +48,7 @@ import {
   extractCongressProvinces,
   extractNationalScope,
   extractSenateTargets,
+  numSource,
   OFFICIAL_ELECTION,
   type CongressConversionEntry,
   type OfficialConfig,
@@ -335,6 +336,19 @@ const pollOnce = async (): Promise<number> => {
     names,
     source,
   }));
+  // The official counted share of all Spain (polling stations). The mean of the provinces is weighted by seats, and it
+  // is not the figure that the Ministry gives. One more request for each cycle; without it, the file has no `counted`.
+  const nationalScope = extractNationalScope(nomenclator);
+  if (nationalScope) {
+    try {
+      const path = `/backend-difu/scope/data/getScopeData/${nationalScope.c}/${OFFICIAL_ELECTION.CONGRESS.order}/${OFFICIAL_ELECTION.CONGRESS.electionCode}/1/0`;
+      const response = await fetchJson<OfficialScopeDataResponse>(path);
+      const scrutiny = response.scope?.escrutinio;
+      if (scrutiny?.porcMesasEscrutadas !== undefined) congressFeed.counted = numSource(scrutiny.porcMesasEscrutadas, source);
+    } catch (error) {
+      console.error(`escrutado de España: error: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
   files.set('espana', congressFeed);
 
   let municipalCount = 0;
