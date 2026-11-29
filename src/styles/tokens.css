@@ -55,6 +55,10 @@
   --color-turnout-3: light-dark(#986f00, #a07a00);
   --color-turnout-4: light-dark(#6f5000, #d2a600);
   --color-turnout-5: light-dark(#463200, #ffdf6e);
+  /* A constituency that has not started its count (Canarias starts one hour later): its province on the map and its
+     seats in the hemicycle. A flat grey, the only one, because a trama does not fit in a seat. Always with an ink edge:
+     2.5:1 against white paper, 3.1:1 against black paper. */
+  --color-pending: light-dark(#a6a6a6, #5c5c5c);
   /* Bars with no border. A party page replaces it with the party color (see `partyScaleStyle` in color.ts). */
   --color-bar: var(--color-ink);
   --color-on-accent: var(--color-on-highlight);

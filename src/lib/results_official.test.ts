@@ -248,7 +248,7 @@ describe('results_official adapter', () => {
       '45': 'fa',
       '56': 'bng',
       '67': 'upn',
-      '77': 'x-compromis-eupv-podem-erpv',
+      '77': 'compromis',
       '130': 'fa',
       '137': 'cc',
       '152': 'podemos',

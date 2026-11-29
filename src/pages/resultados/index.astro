@@ -553,6 +553,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const data = JSON.parse(root.dataset.results!) as PageData;
   const byId = new Map(data.parties.map((party) => [party.id, party]));
   const order = new Map(data.parties.map((party, index) => [party.id, index]));
+  // Compromís entered the catalog at 21:25 of the night: the files from before have it with the id of the source.
+  if (order.has('compromis')) order.set('x-compromis-eupv-podem-erpv', order.get('compromis')!);
   // A list outside the catalog: the color of its party file on this site, else the color that the source gives it.
   const colorKey = (text: string) =>
     text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9+]/g, '');
@@ -707,7 +709,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       ? tooltip('Sin escrutar', `${pending.text}: todavía no hay votos contados`)
       : tooltip('Sin escrutar', 'Todavía no hay votos contados');
     for (; index < seatCircles.length; index += 1) {
-      seatCircles[index].style.fill = '';
+      seatCircles[index].style.fill = pending.seats ? 'var(--color-pending)' : '';
       seatCircles[index].dataset.tooltip = greyTip;
     }
     const first = sortParties(total.parties)[0];
@@ -733,7 +735,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
   // ---------- Pactómetro ----------
   /** The group of the simulator of each list: Frente Amplio is the group `sumar` with its new name. */
-  const SIMULATOR_GROUP: Record<string, string> = { fa: 'sumar', 'x-compromis-eupv-podem-erpv': 'compromis' };
+  const SIMULATOR_GROUP: Record<string, string> = { fa: 'sumar', compromis: 'compromis', 'x-compromis-eupv-podem-erpv': 'compromis' };
   const MAX_CUSTOM_GROUPS = 8;
   /**
    * The simulator of pacts with the seats of the moment (`?e=` seats, `?r=` the new name of Frente Amplio, `?x=` a
@@ -805,7 +807,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       }
     }
     for (; index < senateCircles.length; index += 1) {
-      senateCircles[index].style.fill = '';
+      senateCircles[index].style.fill = senatePending.seats ? 'var(--color-pending)' : '';
       senateCircles[index].dataset.tooltip = senatePending.text
         ? tooltip('Sin escrutar', `${senatePending.text}: todavía no hay votos contados`)
         : tooltip('Sin elegir', 'Faltan votos por contar');
@@ -905,16 +907,18 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       if (!link || !path) continue;
       const winner = [...area.parties].sort(byVotes)[0];
       const hasVotes = winner && winner.votes > 0;
-      path.style.fill = hasVotes ? colorOf(winner.id) : '';
+      // A province that has not started its count goes grey; one with no data at all stays paper.
+      const pending = !hasVotes && !(area.counted > 0);
+      path.style.fill = hasVotes ? colorOf(winner.id) : pending ? 'var(--color-pending)' : '';
       if (hasVotes) addWin(wins, winner);
       const seats = withSeats(area).parties.filter((party) => (party.seats ?? 0) > 0);
       link.dataset.tooltip = tooltip(
         area.name,
-        hasVotes ? `Más votado: ${winner.acronym} (${percent(share(winner.votes, area))})` : 'Sin datos',
+        hasVotes ? `Más votado: ${winner.acronym} (${percent(share(winner.votes, area))})` : pending ? 'Sin escrutar todavía' : 'Sin datos',
         `Escrutado: ${percent(area.counted)}`,
         ...(seats.length ? [seats.map((party) => `${party.acronym} ${party.seats}`).join(' · ')] : []),
       );
-      link.setAttribute('aria-label', `${area.name}: ${hasVotes ? `más votado ${winner.acronym}` : 'sin datos'}`);
+      link.setAttribute('aria-label', `${area.name}: ${hasVotes ? `más votado ${winner.acronym}` : pending ? 'sin escrutar todavía' : 'sin datos'}`);
     }
     return wins;
   };
