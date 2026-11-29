@@ -677,7 +677,18 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     updated.textContent = `${kind === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'} · actualizado a las ${time} (hora peninsular).`;
   };
 
-  const drawHemicycle = (total: AreaResult) => {
+  /**
+   * The constituencies with no vote counted yet (Canarias starts one hour later): their seats are the grey ones.
+   * «Las Palmas (8) y Santa Cruz de Tenerife (7)», or an empty text when every constituency has votes.
+   */
+  const pendingAreas = (areas: { name: string; seats: number; counted: number }[]) => {
+    const pending = areas.filter((area) => area.seats > 0 && !(area.counted > 0));
+    const names = pending.map((area) => `${area.name} (${area.seats})`);
+    const text = names.length > 1 ? `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}` : (names[0] ?? '');
+    return { seats: pending.reduce((sum, area) => sum + area.seats, 0), text };
+  };
+
+  const drawHemicycle = (total: AreaResult, pending = pendingAreas([])) => {
     // Left to right in the order of the hemicycle; parties not in the list go at the end.
     const parties = total.parties
       .filter((party) => (party.seats ?? 0) > 0)
@@ -692,9 +703,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         circle.dataset.tooltip = tip;
       }
     }
+    const greyTip = pending.text
+      ? tooltip('Sin escrutar', `${pending.text}: todavía no hay votos contados`)
+      : tooltip('Sin escrutar', 'Todavía no hay votos contados');
     for (; index < seatCircles.length; index += 1) {
       seatCircles[index].style.fill = '';
-      seatCircles[index].dataset.tooltip = tooltip('Sin asignar', 'Faltan votos por contar');
+      seatCircles[index].dataset.tooltip = greyTip;
     }
     const first = sortParties(total.parties)[0];
     const assigned = total.parties.reduce((sum, party) => sum + (party.seats ?? 0), 0);
@@ -711,6 +725,10 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     if (!assigned) majority.textContent = 'Todavía no hay votos contados.';
     else if ((first.seats ?? 0) >= data.majority) majority.textContent = `${first.acronym} tiene mayoría absoluta.`;
     else majority.textContent = `Nadie llega solo a la mayoría absoluta: a ${first.acronym} le faltan ${data.majority - (first.seats ?? 0)} escaños.`;
+    // The grey seats: say where they are, so they do not look like seats that nobody won.
+    if (assigned && pending.seats) {
+      majority.textContent += ` En gris, ${pending.seats} ${pending.seats === 1 ? 'escaño' : 'escaños'} sin escrutar todavía: ${pending.text}.`;
+    }
   };
 
   // ---------- Pactómetro ----------
@@ -769,7 +787,10 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       status.textContent = 'Todavía no hay datos del Senado.';
       return;
     }
-    status.textContent = `Escrutado ${percent(total.counted)} · ${total.assigned} de ${total.seats} senadores asignados.`;
+    const senatePending = activeSenate ? pendingAreas(activeSenate.areas) : pendingAreas([]);
+    status.textContent =
+      `Escrutado ${percent(total.counted)} · ${total.assigned} de ${total.seats} senadores elegidos.` +
+      (senatePending.seats ? ` En gris, los ${senatePending.seats} de las circunscripciones sin votos contados todavía: ${senatePending.text}.` : '');
     const parties = total.parties
       .filter((party) => (party.seats ?? 0) > 0)
       .sort((a, b) => (order.get(a.id) ?? 999) - (order.get(b.id) ?? 999));
@@ -785,7 +806,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }
     for (; index < senateCircles.length; index += 1) {
       senateCircles[index].style.fill = '';
-      senateCircles[index].dataset.tooltip = tooltip('Sin asignar', 'Faltan votos por contar');
+      senateCircles[index].dataset.tooltip = senatePending.text
+        ? tooltip('Sin escrutar', `${senatePending.text}: todavía no hay votos contados`)
+        : tooltip('Sin elegir', 'Faltan votos por contar');
     }
     const first = total.parties[0];
     const hasSeats = Boolean(first && total.assigned);
@@ -795,7 +818,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       'aria-label',
       hasSeats
         ? `Senadores elegidos: ${parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`
-        : 'Senadores elegidos, todavía sin asignar',
+        : 'Senadores elegidos: todavía ninguno',
     );
     $('#senate-majority').textContent = hasSeats
       ? `${first.acronym} tiene ${seatWord(first.seats ?? 0)} de los ${total.seats} elegidos.`
@@ -1622,7 +1645,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const updatedAt = snap ? snap.at : activeCongress!.updatedAt;
     const kind = snap ? (evolutionFeed?.kind ?? activeCongress?.kind ?? 'provisional') : activeCongress!.kind;
     drawSummary(total, updatedAt, kind);
-    drawHemicycle(total);
+    drawHemicycle(total, activeCongress && !snap ? pendingAreas(activeCongress.areas) : pendingAreas([]));
     $<HTMLTableElement>('#parties-national').tBodies[0].innerHTML = rowsFor(total, true);
     if (activeCongress) drawExplorer(activeCongress, drawMap(activeCongress.areas));
     drawSenate(activeSenate, snap);
