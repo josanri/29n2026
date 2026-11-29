@@ -1,0 +1,29 @@
+name: Diagnóstico captura 29N
+on:
+  push:
+    branches: [diag-captura]
+    paths: [.github/workflows/diag-captura.yml]
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Probar API
+        run: |
+          B=https://resultados.29neleccionesgenerales.es/backend-difu
+          {
+            echo "== curl getConfig $(date -u)"
+            curl -sS -m 30 -D - -H 'Accept: application/json' -o body.txt -w 'code=%{http_code} t=%{time_total}\n' "$B/web/getConfig" || echo "curl falló $?"
+            head -c 1500 body.txt; echo
+            echo "== script dry-run $(date -u)"
+            timeout 300 npm run resultados:oficial -- --una-vez --dry-run --sin-participacion 2>&1 | tail -60 || echo "salida $?"
+            echo "== fin $(date -u)"
+          } > diag.txt 2>&1 || true
+          git config user.name electosfera-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diag.txt && git commit -m "diag" && git push origin HEAD:diag-captura
