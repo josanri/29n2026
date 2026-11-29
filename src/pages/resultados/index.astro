@@ -30,10 +30,13 @@ const colorKey = (text: string) =>
 // The color of each party file (`programas/*.json`), also of the parties with no program: a list outside
 // `resultsParties` takes it by its acronym, its name or its id. The first file wins a shared key.
 const programColors: Record<string, string> = {};
+// The same keys give the link to the party file, for a list outside `resultsParties` (PACMA, Teruel Existe…).
+const programLinks: Record<string, string> = {};
 for (const program of programs) {
   for (const text of [program.acronym, program.partyName, program.id]) {
     const key = text ? colorKey(text) : '';
     if (key && !programColors[key]) programColors[key] = program.color;
+    if (key && !programLinks[key]) programLinks[key] = routes.party(program.id);
   }
 }
 const names = Object.fromEntries(geography.provinces.map((province) => [province.code, province.name]));
@@ -63,6 +66,7 @@ const pageData = {
   names,
   otherColor: OTHER_PARTY_COLOR,
   programColors,
+  programLinks,
   simulatorUrl: routes.simulator(),
   simulatorGroups: congressGroups.map((group) => group.id),
   parties: resultsParties.map((party) => ({
@@ -548,6 +552,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     otherColor: string;
     /** The color of each party file of the site, by `colorKey` of its acronym, name or id. */
     programColors: Record<string, string>;
+    programLinks: Record<string, string>;
     /** The simulator of pacts, and the ids of its groups of the Congress. */
     simulatorUrl: string;
     simulatorGroups: string[];
@@ -617,10 +622,17 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const mapApi = setupProvinceMap($<SVGSVGElement>('#results-map'), (code) => selectArea(code));
 
   /** A party cell: a swatch in the party color (the name is always written: color is never the only sign). */
+  /** The link to the party file: the one of the catalog, or one found by the acronym, the name or the id of the list. */
+  const partyHref = (party: { id: string; acronym: string; name?: string }) =>
+    byId.get(party.id)?.href ??
+    // Last, the first part of a coalition («PANCAL-URCI» → PANCAL), if it has three letters or more.
+    [party.acronym, party.name, party.id.replace(/^x-/, ''), party.acronym.split(/[-,]/)[0]]
+      .map((text) => (text && colorKey(text).length >= 3 ? data.programLinks[colorKey(text)] : undefined))
+      .find(Boolean);
   const partyCell = (party: PartyResult) => {
-    const ref = byId.get(party.id);
+    const href = partyHref(party);
     const label = escapeHtml(party.acronym);
-    const name = ref?.href ? `<a href="${ref.href}">${label}</a>` : label;
+    const name = href ? `<a href="${href}">${label}</a>` : label;
     return `<th scope="row"><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span>${name}</th>`;
   };
   const diff = (now: number, before: number) => {
