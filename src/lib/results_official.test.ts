@@ -287,8 +287,8 @@ describe('results_official adapter', () => {
     expect(senateIds).toEqual({
       '62': 'erc',
       '63': 'bildu',
-      '84': 'psoe',
-      '86': 'psoe',
+      '84': 'sdp',
+      '86': 'sdp',
       '90': 'psoe',
       '95': 'ahi',
       '96': 'x-asamblea-herrena',
