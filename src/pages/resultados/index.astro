@@ -2526,6 +2526,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     .map-panel :global(.province-map),
     .town-map { max-width: 760px; margin-inline: auto; }
     .grid--map :global(.table-panel) > :global(*) { max-width: 1000px; }
+    /* The turnout table has four short columns: it fills its panel, with no empty band at the right. */
+    .turnout__grid :global(.table-panel) > :global(*) { max-width: none; }
   }
   .map-hint { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
 
