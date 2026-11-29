@@ -77,6 +77,16 @@ const pageData = {
   })),
 };
 
+// The hours of the turnout updates of the day («avances»), from the schedule of the day: 14:00 and 18:00.
+const ELECTION_DAY_TURNOUT_TIMES = ['14:00', '18:00'];
+const turnoutData = {
+  feedUrl: withBase(resultsConfig.turnoutFeedUrl),
+  townsFeedUrl: withBase(resultsConfig.turnoutTownsFeedUrl),
+  townMapUrl: withBase(resultsConfig.municipalMapUrl),
+  refreshSeconds: resultsConfig.refreshSeconds,
+  times: ELECTION_DAY_TURNOUT_TIMES,
+};
+
 const formatDay = (date: string) =>
   new Date(date).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
 const isComingSoon = resultsConfig.status === 'proximamente';
@@ -105,6 +115,75 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   </section>
 
   <div class="container results" id="results" data-results={JSON.stringify(pageData)}>
+    <!-- The turnout of the day: the updates of 14:00 and 18:00. It shows as soon as `participacion.json` exists, also
+         before the close. Its script puts it under the results when they are on the page. -->
+    <section class="turnout box" id="turnout" aria-labelledby="turnout-title" data-turnout={JSON.stringify(turnoutData)} hidden>
+      <div class="explore__head turnout__head">
+        <div class="turnout__heading">
+          <p class="soon__kicker" id="turnout-kicker">Jornada electoral</p>
+          <h2 class="explore__title" id="turnout-title">Participación</h2>
+        </div>
+        <div class="chamber-switch" role="group" aria-label="Avance que ves en el mapa y en la tabla" data-turnout-switch="update">
+          {ELECTION_DAY_TURNOUT_TIMES.map((time, index) => (
+            <button type="button" class="chamber-switch__btn" data-update={index + 1} aria-pressed={index === 0 ? 'true' : 'false'}>{time}</button>
+          ))}
+        </div>
+      </div>
+      <p class="turnout__status" id="turnout-status" aria-live="polite"></p>
+      <ol class="turnout__cards" id="turnout-cards" aria-label="Avances de participación en España"></ol>
+      <div class="grid grid--map turnout__grid">
+        <Panel class="map-panel">
+          <div class="turnout__map-head">
+            <h3 class="area-title" id="turnout-map-title">Por provincia</h3>
+            <Button size="sm" id="turnout-back" hidden><Icon name="arrow-left" inline /> Volver a España</Button>
+          </div>
+          <!-- Spain: the provinces. A province opens the map of its municipalities. -->
+          <div id="turnout-spain">
+            <ProvinceMap
+              id="turnout-map"
+              label="Mapa de la participación en cada provincia"
+              linkLabel={(name) => `Participación en los municipios de ${name}`}
+              href={(code) => `?participacion=${code}#turnout-title`}
+            />
+          </div>
+          <div id="turnout-towns-wrap" hidden>
+            <svg class="town-map turnout__towns" id="turnout-towns" role="group" aria-label="Mapa de la participación en cada municipio"></svg>
+          </div>
+          <p class="town-map__status" id="turnout-towns-status" role="status"></p>
+          <ul class="map-legend turnout__legend" id="turnout-legend" aria-label="Leyenda del mapa: participación"></ul>
+          <p class="map-hint" id="turnout-hint"></p>
+        </Panel>
+        <Panel class="table-panel">
+          <div class="turnout__table-head">
+            <p class="area-summary" id="turnout-detail" aria-live="polite"></p>
+            <div class="chamber-switch" role="group" aria-label="Territorios de la tabla" data-turnout-switch="level">
+              <button type="button" class="chamber-switch__btn" data-level="provincias" aria-pressed="true">Provincias</button>
+              <button type="button" class="chamber-switch__btn" data-level="comunidades" aria-pressed="false">Comunidades</button>
+            </div>
+          </div>
+          <div class="table-wrap table-wrap--scroll">
+            <table class="parties turnout__table" id="turnout-table">
+              <caption class="sr-only" id="turnout-table-caption">Participación en cada provincia</caption>
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="ascending"><button type="button" class="turnout__sort" data-sort="name">Provincia</button></th>
+                  <th scope="col" class="num" aria-sort="none"><button type="button" class="turnout__sort" data-sort="turnout">Particip.</button></th>
+                  <th scope="col" class="num" id="turnout-previous-head">2023</th>
+                  <th scope="col" class="num" aria-sort="none"><button type="button" class="turnout__sort" data-sort="change">Dif.</button></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Los avances son del {resultsConfig.source.name} y no cuentan el voto de los residentes en el extranjero (CERA), ni este año ni en la
+            comparación. «Dif.» es la diferencia en puntos con la misma hora de las elecciones anteriores. En un municipio pequeño, pocos votos
+            mueven mucho el porcentaje. La participación final llega con el recuento.
+          </p>
+        </Panel>
+      </div>
+    </section>
+
     <!-- «Próximamente»: until the results are published on this page. The count of the night is on the official site. -->
     <section class="soon box" id="soon" aria-labelledby="soon-title" hidden={!isComingSoon}>
       <p class="soon__kicker">Estado actual</p>
@@ -1660,6 +1739,418 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   void loadLive();
 </script>
 
+<script>
+  // ---------- Turnout of the day («avances») ----------
+  // Its own script: it reads `participacion.json` from the morning, also with the page in «Próximamente». A province
+  // opens the map of its municipalities (`participacion-<provincia>.json`), as in «Por territorio».
+  import { setupProvinceMap } from '@/lib/province-map';
+  import { tooltip } from '@/lib/tooltip';
+  import {
+    classOf,
+    isTurnoutFeed,
+    isTurnoutTownsFeed,
+    latestUpdate,
+    turnoutChange,
+    turnoutClasses,
+    type TurnoutArea,
+    type TurnoutFeed,
+    type TurnoutTownsFeed,
+  } from '@/lib/turnout';
+
+  type TownMap = { ancho: number; alto: number; municipios: { codigo: string; nombre: string; d: string; compartido?: boolean }[] };
+  type Config = { feedUrl: string; townsFeedUrl: string; townMapUrl: string; refreshSeconds: number; times: string[] };
+
+  const section = document.getElementById('turnout');
+  if (section) {
+    const config = JSON.parse(section.dataset.turnout!) as Config;
+    const params = new URLSearchParams(location.search);
+    const rehearsal = params.has('ensayo');
+    const find = <T extends Element = HTMLElement>(selector: string) => section.querySelector<T>(selector)!;
+    const number = (value: number, digits = 2) => value.toLocaleString('es-ES', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    const percent = (value: number) => `${number(value)} %`;
+    const integer = (value: number) => value.toLocaleString('es-ES');
+    const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    /** «+5,27», «−0,40», «=»: the sign is in the text, not only in a color. */
+    const signed = (value: number) => (value === 0 ? '=' : `${value > 0 ? '+' : '−'}${number(Math.abs(value))}`);
+    const changeText = (value: number | null) => (value === null ? '–' : `${signed(value)}<span class="sr-only"> puntos</span>`);
+    const forProvince = (url: string, code: string) => url.replace('{provincia}', code);
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const STEPS = 5;
+
+    let feed: TurnoutFeed | null = null;
+    /** The update of the map and the table: 1 (14:00) or 2 (18:00). `null`: the last one published. */
+    let chosenUpdate: number | null = null;
+    let level: 'provincias' | 'comunidades' = 'provincias';
+    let sort: { key: 'name' | 'turnout' | 'change'; direction: 1 | -1 } = { key: 'name', direction: 1 };
+    /** The open province ('' is Spain) and the selected municipality in it. */
+    let province = params.get('participacion') ?? '';
+    let town = '';
+    const townMaps = new Map<string, TownMap>();
+    const townFeeds = new Map<string, TurnoutTownsFeed>();
+    const loading = new Set<string>();
+    /** The files asked for since the last refresh: a missing file (404) is not asked for again until the next one. */
+    const attempted = new Set<string>();
+    let drawnTownMap = '';
+
+    const updateOf = (area: TurnoutArea | undefined, order: number) => area?.updates.find((update) => update.order === order);
+    const activeOrder = () => chosenUpdate ?? (feed ? latestUpdate(feed.national)?.order : undefined) ?? 1;
+    const timeOf = (order: number) => config.times[order - 1] ?? '';
+    const provinceArea = () => feed?.provinces.find((area) => area.code === province);
+    /** The name of a municipality: the one of the map of the site (the API writes it in upper case). */
+    const townName = (code: string, fallback: string) => townMaps.get(province)?.municipios.find((item) => item.codigo === code)?.nombre ?? fallback;
+    const townAreas = () =>
+      (townFeeds.get(province)?.towns ?? []).map((area) => ({ ...area, name: townName(area.code, area.name) }));
+
+    /** One card for each update of Spain: the turnout, the same hour of the previous election, and the change. */
+    const drawCards = (current: TurnoutFeed) => {
+      const label = current.previousLabel;
+      find('#turnout-cards').innerHTML = config.times
+        .map((time, index) => {
+          const update = updateOf(current.national, index + 1);
+          const value = update?.turnout ?? null;
+          const previous = update?.previous;
+          const change = turnoutChange(update);
+          if (value === null) {
+            return [
+              '<li class="turnout__card is-pending">',
+              `<span class="turnout__time">A las ${escapeHtml(time)}</span>`,
+              '<span class="turnout__value">–</span>',
+              `<span class="turnout__compare">Todavía no publicado${previous ? ` · ${label}: ${percent(previous.turnout)}` : ''}</span>`,
+              '</li>',
+            ].join('');
+          }
+          return [
+            '<li class="turnout__card">',
+            `<span class="turnout__time">A las ${escapeHtml(time)}</span>`,
+            `<span class="turnout__value">${percent(value)}</span>`,
+            previous
+              ? `<span class="turnout__compare">${label}: ${percent(previous.turnout)} · <b>${changeText(change)}</b><span aria-hidden="true"> puntos</span></span>`
+              : `<span class="turnout__compare">Sin dato de ${label}</span>`,
+            // Two bars on the same scale (0 to 100 %): this year in ink, the previous election in a trama.
+            '<span class="turnout__bars" aria-hidden="true">',
+            `<span class="turnout__bar"><span style="width:${value}%"></span></span>`,
+            previous ? `<span class="turnout__bar turnout__bar--previous"><span style="width:${previous.turnout}%"></span></span>` : '',
+            '</span>',
+            `<span class="turnout__voters">${integer(update!.voters)} votantes</span>`,
+            '</li>',
+          ].join('');
+        })
+        .join('');
+    };
+
+    /** The five classes of the areas on the map (quantiles), the fill of a value, and the legend. */
+    const classesFor = (areas: TurnoutArea[], order: number) =>
+      turnoutClasses(
+        areas.map((area) => updateOf(area, order)?.turnout).filter((value): value is number => typeof value === 'number'),
+        STEPS,
+      );
+    const fillOf = (value: number | null, classes: { from: number; to: number }[]) =>
+      value === null || !classes.length ? '' : `var(--color-turnout-${classOf(value, classes) + 1})`;
+    const areaTooltip = (name: string, area: TurnoutArea | undefined, order: number, label: string) => {
+      const update = updateOf(area, order);
+      const change = turnoutChange(update);
+      return tooltip(
+        name,
+        typeof update?.turnout === 'number' ? `Participación: ${percent(update.turnout)}` : 'Sin datos todavía',
+        ...(update?.previous ? [`${label}: ${percent(update.previous.turnout)}`] : []),
+        ...(change === null ? [] : [`Diferencia: ${signed(change)} puntos`]),
+      );
+    };
+    const drawLegend = (classes: { from: number; to: number }[]) => {
+      find('#turnout-legend').innerHTML = classes
+        .map(
+          (range, index) =>
+            `<li><span class="swatch" style="background:var(--color-turnout-${index + 1})" aria-hidden="true"></span>${number(range.from, 1)}–${number(range.to, 1)} %</li>`,
+        )
+        .join('');
+    };
+
+    /** Spain: each province in the class of its turnout. */
+    const drawProvinceMap = (current: TurnoutFeed, order: number) => {
+      const classes = classesFor(current.provinces, order);
+      for (const area of current.provinces) {
+        const link = section.querySelector<SVGAElement>(`#turnout-map a[data-province="${area.code}"]`);
+        const path = link?.querySelector<SVGPathElement>('path:not(.province-map__hit-area)');
+        if (!link || !path) continue;
+        const value = updateOf(area, order)?.turnout ?? null;
+        path.style.fill = fillOf(value, classes);
+        link.dataset.tooltip = areaTooltip(area.name, area, order, current.previousLabel);
+        link.setAttribute('aria-label', `${area.name}: ${value === null ? 'sin datos' : `participación ${percent(value)}`}. Abre sus municipios.`);
+      }
+      drawLegend(classes);
+    };
+
+    /** The SVG of the municipalities of a province, once for each province (the same files as «Por territorio»). */
+    const buildTownMap = (code: string, map: TownMap) => {
+      if (drawnTownMap === code) return;
+      drawnTownMap = code;
+      const svg = find<SVGSVGElement>('#turnout-towns');
+      svg.setAttribute('viewBox', `0 0 ${map.ancho} ${map.alto}`);
+      svg.replaceChildren();
+      for (const item of map.municipios) {
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', item.d);
+        path.dataset.town = item.codigo;
+        if (item.compartido) path.classList.add('is-shared');
+        svg.append(path);
+      }
+      // The outline of the selected municipality: brand yellow over a black line, clear on the ten steps of the scale.
+      for (const name of ['town-map__selection-back', 'town-map__selection']) {
+        const selection = document.createElementNS(SVG_NS, 'path');
+        selection.classList.add(name);
+        svg.append(selection);
+      }
+    };
+
+    /** Loads a JSON file once at a time for each key; the section draws again when it arrives. */
+    const loadJson = async (key: string, url: string, store: (value: unknown) => void, fresh: boolean) => {
+      if (loading.has(key) || attempted.has(key)) return;
+      loading.add(key);
+      attempted.add(key);
+      try {
+        const response = await fetch(url, { cache: fresh ? 'no-store' : 'default' });
+        if (response.ok) store(await response.json());
+      } catch {
+        // No file yet, or no network: the map says that there are no data, and the next refresh tries again.
+      } finally {
+        loading.delete(key);
+        render();
+      }
+    };
+    const loadTowns = (code: string) =>
+      loadJson(
+        `towns-${code}`,
+        forProvince(config.townsFeedUrl, code),
+        (value) => {
+          if (isTurnoutTownsFeed(value) && (value.kind !== 'simulacion' || rehearsal)) townFeeds.set(code, value);
+        },
+        true,
+      );
+
+    /** A province: the map of its municipalities, each in the class of its turnout. */
+    const drawTownMap = (current: TurnoutFeed, order: number) => {
+      const status = find('#turnout-towns-status');
+      const map = townMaps.get(province);
+      if (!map) {
+        status.textContent = 'Cargando el mapa…';
+        const code = province;
+        void loadJson(`map-${code}`, forProvince(config.townMapUrl, code), (value) => townMaps.set(code, value as TownMap), false);
+        drawLegend([]);
+        return;
+      }
+      buildTownMap(province, map);
+      if (!townFeeds.has(province)) void loadTowns(province);
+      const areas = townAreas();
+      status.textContent = areas.length ? '' : 'Todavía no hay datos por municipio de esta provincia.';
+      const byCode = new Map(areas.map((area) => [area.code, area]));
+      const classes = classesFor(areas, order);
+      const svg = find<SVGSVGElement>('#turnout-towns');
+      for (const path of svg.querySelectorAll<SVGPathElement>('path[data-town]')) {
+        const item = map.municipios.find((entry) => entry.codigo === path.dataset.town)!;
+        if (item.compartido) {
+          path.dataset.tooltip = tooltip(item.nombre, 'Terreno compartido entre municipios: no tiene votantes');
+          continue;
+        }
+        const area = byCode.get(item.codigo);
+        path.style.fill = fillOf(updateOf(area, order)?.turnout ?? null, classes);
+        path.dataset.tooltip = areaTooltip(item.nombre, area, order, current.previousLabel);
+      }
+      const chosen = map.municipios.find((item) => item.codigo === town);
+      for (const selection of svg.querySelectorAll<SVGPathElement>('.town-map__selection, .town-map__selection-back')) {
+        if (chosen) selection.setAttribute('d', chosen.d);
+        else selection.removeAttribute('d');
+      }
+      const count = map.municipios.filter((item) => !item.compartido).length;
+      svg.setAttribute('aria-label', `Mapa de la participación en los ${count} municipios de ${provinceArea()?.name ?? ''}. La tabla tiene los mismos municipios.`);
+      drawLegend(classes);
+    };
+
+    const sortValue = (area: TurnoutArea, order: number) => {
+      const update = updateOf(area, order);
+      return (sort.key === 'turnout' ? update?.turnout : turnoutChange(update)) ?? -Infinity;
+    };
+
+    /** The table: the provinces or the communities of Spain, or the municipalities of the open province. */
+    const drawTable = (current: TurnoutFeed, order: number) => {
+      const kind = province ? 'municipio' : level === 'provincias' ? 'provincia' : 'comunidad';
+      const areas = province ? townAreas() : level === 'provincias' ? current.provinces : current.communities;
+      find('#turnout-table-caption').textContent = `Participación a las ${timeOf(order)} en cada ${kind}${province ? ` de ${provinceArea()?.name ?? ''}` : ''}`;
+      find('[data-sort="name"]').textContent = kind[0].toUpperCase() + kind.slice(1);
+      find('#turnout-previous-head').textContent = current.previousLabel;
+      for (const header of section.querySelectorAll<HTMLElement>('#turnout-table thead th')) {
+        const key = header.querySelector<HTMLElement>('[data-sort]')?.dataset.sort;
+        if (key) header.setAttribute('aria-sort', key === sort.key ? (sort.direction === 1 ? 'ascending' : 'descending') : 'none');
+      }
+      const sorted = [...areas].sort(
+        (a, b) => (sort.key === 'name' ? a.name.localeCompare(b.name, 'es') : sortValue(a, order) - sortValue(b, order)) * sort.direction,
+      );
+      find<HTMLTableElement>('#turnout-table').tBodies[0].innerHTML = sorted
+        .map((area) => {
+          const update = updateOf(area, order);
+          // A province opens its municipalities; a municipality is marked on the map. A community has no link.
+          const attribute = province ? `data-town="${area.code}"` : kind === 'provincia' ? `data-province="${area.code}"` : '';
+          const name = attribute ? `<button type="button" class="row-link" ${attribute}>${escapeHtml(area.name)}</button>` : escapeHtml(area.name);
+          return [
+            `<tr${province && area.code === town ? ' class="is-selected"' : ''}>`,
+            `<th scope="row">${name}</th>`,
+            `<td class="num">${typeof update?.turnout === 'number' ? percent(update.turnout) : '–'}</td>`,
+            `<td class="num">${update?.previous ? percent(update.previous.turnout) : '–'}</td>`,
+            `<td class="num">${changeText(turnoutChange(update))}</td>`,
+            '</tr>',
+          ].join('');
+        })
+        .join('');
+    };
+
+    /** The line over the table: the selected municipality, else the open province, else Spain. */
+    const drawDetail = (current: TurnoutFeed, order: number) => {
+      const area = (town ? townAreas().find((item) => item.code === town) : undefined) ?? provinceArea() ?? current.national;
+      const update = updateOf(area, order);
+      const detail = find('#turnout-detail');
+      if (!update || update.turnout === null) {
+        detail.textContent = `${area.name}, a las ${timeOf(order)}: todavía sin datos.`;
+        return;
+      }
+      const change = turnoutChange(update);
+      detail.innerHTML =
+        `<b>${escapeHtml(area.name)}</b>, a las ${escapeHtml(timeOf(order))}: ${percent(update.turnout)}` +
+        (update.previous ? ` (${current.previousLabel}: ${percent(update.previous.turnout)}${change === null ? '' : `; ${changeText(change)}<span aria-hidden="true"> puntos</span>`})` : '') +
+        '.';
+    };
+
+    const render = () => {
+      if (!feed) return;
+      section.hidden = false;
+      if (province && !provinceArea()) province = '';
+      const order = activeOrder();
+      const last = latestUpdate(feed.national);
+      const time = new Date(feed.updatedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
+      const kind = feed.kind === 'simulacion' ? 'Ensayo' : feed.kind === 'definitivo' ? 'Datos definitivos' : 'Datos provisionales';
+      find('#turnout-status').textContent = last
+        ? `Avance de las ${last.time}, con el ${percent(last.stations)} de las mesas. ${kind}, actualizados a las ${time} (hora peninsular).`
+        : `${kind}. El Ministerio publica el primer avance después de las ${config.times[0]}.`;
+      for (const button of section.querySelectorAll<HTMLButtonElement>('[data-turnout-switch="update"] .chamber-switch__btn')) {
+        const update = updateOf(feed.national, Number(button.dataset.update));
+        button.disabled = !update || update.turnout === null;
+        button.setAttribute('aria-pressed', String(Number(button.dataset.update) === order));
+      }
+      for (const button of section.querySelectorAll<HTMLButtonElement>('[data-turnout-switch="level"] .chamber-switch__btn')) {
+        button.setAttribute('aria-pressed', String(button.dataset.level === level));
+      }
+      find('[data-turnout-switch="level"]').hidden = Boolean(province);
+      find('#turnout-back').hidden = !province;
+      find('#turnout-spain').hidden = Boolean(province);
+      find('#turnout-towns-wrap').hidden = !province;
+      find('#turnout-map-title').textContent = province
+        ? `${provinceArea()!.name}, a las ${timeOf(order)}`
+        : `Por provincia, a las ${timeOf(order)}`;
+      find('#turnout-hint').textContent = province
+        ? 'Cada tono es un tramo de participación de esta provincia, de menos a más (mira la leyenda). Pulsa un municipio para verlo en la tabla.'
+        : 'Cada tono es un tramo de participación, de menos a más (mira la leyenda). Pulsa una provincia para ver sus municipios.';
+      if (!province) find('#turnout-towns-status').textContent = '';
+      drawCards(feed);
+      if (province) drawTownMap(feed, order);
+      else drawProvinceMap(feed, order);
+      drawTable(feed, order);
+      drawDetail(feed, order);
+    };
+
+    /** The row of the selected municipality comes into view inside the box of the table, not in the page. */
+    const showSelectedRow = () => {
+      const row = section.querySelector<HTMLElement>('#turnout-table tr.is-selected');
+      const box = row?.closest<HTMLElement>('.table-wrap--scroll');
+      if (row && box) box.scrollTop = row.offsetTop - box.clientHeight / 2;
+    };
+    const setUrl = () => {
+      const url = new URL(location.href);
+      if (province) url.searchParams.set('participacion', province);
+      else url.searchParams.delete('participacion');
+      history.replaceState(null, '', url);
+    };
+    const openProvince = (code: string) => {
+      province = feed?.provinces.some((area) => area.code === code) ? code : '';
+      town = '';
+      // A new list starts in the order of the names.
+      sort = { key: 'name', direction: 1 };
+      setUrl();
+      render();
+      find<HTMLElement>('.table-wrap--scroll').scrollTop = 0;
+    };
+    const selectTown = (code: string) => {
+      town = town === code ? '' : code;
+      render();
+      showSelectedRow();
+    };
+    setupProvinceMap(find<SVGSVGElement>('#turnout-map'), (code) => openProvince(code));
+
+    find('#turnout-towns').addEventListener('click', (event) => {
+      const path = (event.target as Element).closest<SVGPathElement>('path[data-town]');
+      if (path && !path.classList.contains('is-shared')) selectTown(path.dataset.town!);
+    });
+    find('#turnout-back').addEventListener('click', () => openProvince(''));
+    section.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      const updateButton = target.closest<HTMLButtonElement>('[data-turnout-switch="update"] .chamber-switch__btn');
+      if (updateButton) {
+        if (updateButton.disabled) return;
+        chosenUpdate = Number(updateButton.dataset.update);
+        render();
+        return;
+      }
+      const levelButton = target.closest<HTMLButtonElement>('[data-turnout-switch="level"] .chamber-switch__btn');
+      if (levelButton) {
+        level = levelButton.dataset.level === 'comunidades' ? 'comunidades' : 'provincias';
+        render();
+        return;
+      }
+      const sortButton = target.closest<HTMLButtonElement>('.turnout__sort');
+      if (sortButton) {
+        const key = sortButton.dataset.sort as typeof sort.key;
+        // A new column starts with the highest value first; the name starts with A.
+        sort = sort.key === key ? { key, direction: sort.direction === 1 ? -1 : 1 } : { key, direction: key === 'name' ? 1 : -1 };
+        render();
+        return;
+      }
+      const row = target.closest<HTMLButtonElement>('.row-link');
+      if (row?.dataset.province) openProvince(row.dataset.province);
+      else if (row?.dataset.town) selectTown(row.dataset.town);
+    });
+
+    // Before the results, the turnout is the first thing of the page. With the results, it goes under them and stays
+    // as the record of the day.
+    const board = document.getElementById('board');
+    const soon = document.getElementById('soon');
+    const place = () => {
+      const withResults = Boolean(board && !board.hidden);
+      if (withResults && board!.nextElementSibling !== section) board!.after(section);
+      if (!withResults && soon && soon.previousElementSibling !== section) soon.before(section);
+      find('#turnout-kicker').textContent = withResults ? 'Detalles de la jornada' : 'Jornada electoral';
+    };
+    if (board) new MutationObserver(place).observe(board, { attributes: true, attributeFilter: ['hidden'] });
+
+    const load = async () => {
+      try {
+        const response = await fetch(config.feedUrl, { cache: 'no-store' });
+        if (!response.ok) return; // No file yet: the section stays hidden.
+        const value = (await response.json()) as unknown;
+        if (!isTurnoutFeed(value)) return;
+        // A rehearsal file is never shown as real data.
+        if (value.kind === 'simulacion' && !rehearsal) return;
+        feed = value;
+        place();
+        // The open province reads its municipalities again with each refresh.
+        attempted.clear();
+        if (province) void loadTowns(province);
+        render();
+      } catch {
+        // No network: the next refresh tries again.
+      }
+    };
+    void load();
+    setInterval(load, config.refreshSeconds * 1000);
+  }
+</script>
+
 <style>
   .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 32px 0; }
   .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
@@ -1722,6 +2213,70 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   /* The address of the official site is one long word: on a narrow screen it may break. */
   .schedule__note a { overflow-wrap: anywhere; }
   .soon__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+  /* «Participación»: the turnout of the day. The cards are the tiles of `.summary`, one for each update. */
+  .turnout { margin-bottom: var(--space-6); padding: clamp(18px, 3vw, 28px); }
+  #board + .turnout { margin-top: var(--space-8); margin-bottom: 0; }
+  .turnout__head { margin-bottom: var(--space-2); }
+  .turnout__heading { margin-right: auto; }
+  .turnout__heading .soon__kicker { margin-bottom: var(--space-2); }
+  .turnout__status { margin: 0 0 var(--space-4); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .turnout__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 0 var(--space-5);
+    padding: 0;
+    list-style: none;
+    border: var(--border-thick) solid var(--color-ink);
+  }
+  .turnout__cards :global(.turnout__card) { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; min-width: 0; }
+  .turnout__cards :global(.turnout__card + .turnout__card) { border-left: var(--border-fine) solid var(--color-ink); }
+  .turnout__cards :global(.turnout__time) { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .turnout__cards :global(.turnout__value) { font: 900 clamp(2.75rem, 7vw, 4.5rem) / 1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .turnout__cards :global(.is-pending .turnout__value) { color: var(--color-ink-muted); }
+  .turnout__cards :global(.turnout__compare) { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .turnout__cards :global(.turnout__voters) { font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+  /* This year in ink, the previous election in a trama of dots: the two are clear without color. */
+  .turnout__cards :global(.turnout__bars) { display: grid; gap: 4px; margin-top: 4px; }
+  .turnout__cards :global(.turnout__bar) { display: block; height: 10px; border: var(--border-fine) solid var(--color-ink); }
+  .turnout__cards :global(.turnout__bar > span) { display: block; height: 100%; background: var(--color-ink); }
+  .turnout__cards :global(.turnout__bar--previous > span) { background: var(--trama-medium); background-size: var(--trama-size); color: var(--color-ink); }
+  @media (max-width: 560px) {
+    .turnout__cards { grid-template-columns: minmax(0, 1fr); }
+    .turnout__cards :global(.turnout__card + .turnout__card) { border-left: 0; border-top: var(--border-fine) solid var(--color-ink); }
+  }
+  .turnout__grid .area-title { margin-top: 0; font-size: 1.5rem; }
+  /* `display` of the switch would win over `hidden`: in a province the switch of the table goes away. */
+  .turnout .chamber-switch[hidden] { display: none; }
+  .turnout__map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+  /* The selected municipality: brand yellow over a black line in both themes. On the ten steps of the ochre turnout
+     scale one of the two lines has 4.4:1 or more (the black on the light steps, the yellow on the dark ones). */
+  .turnout__towns :global(.town-map__selection-back) { stroke: var(--color-fixed-dark); }
+  .turnout__table-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
+  .turnout__table-head .area-summary { margin: 0; }
+  .turnout__sort {
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .turnout__sort:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .turnout__sort:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
+  /* The order of the column is in a mark after its name: ▲ from low to high, ▼ from high to low. */
+  .turnout__table th[aria-sort='ascending'] .turnout__sort::after { content: ' ▲'; }
+  .turnout__table th[aria-sort='descending'] .turnout__sort::after { content: ' ▼'; }
+  .turnout__table :global(tr.is-selected) { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .turnout__table :global(tr.is-selected .row-link) { color: var(--color-on-highlight); }
+  /* An update that is not published yet: the muted ink (4.5:1 on paper in both themes) and no hover. */
+  .chamber-switch__btn:disabled:not([aria-pressed='true']) { color: var(--color-ink-muted); cursor: not-allowed; }
+  .chamber-switch__btn:disabled:not([aria-pressed='true']):hover { background: var(--color-paper); color: var(--color-ink-muted); }
 
   .live-error { padding: 12px 16px; border: var(--border-thick) solid var(--color-ink); font-weight: 700; }
 

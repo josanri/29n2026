@@ -25,6 +25,7 @@ import {
   type SenateConstituencyRef,
   type SenateFeed,
 } from './results.ts';
+import { TURNOUT_FORMAT, TURNOUT_TOWNS_FORMAT, type TurnoutArea, type TurnoutFeed, type TurnoutTownsFeed } from './turnout.ts';
 
 export type OfficialSource = 'pro' | 'def';
 export type OfficialValue<T = number> = { pro?: T | null; def?: T | null } | T | null | undefined;
@@ -537,5 +538,147 @@ export const buildSenateFeed = (
     kind,
     updatedAt: latestDate ?? new Date().toISOString(),
     areas: areas.sort((a, b) => a.code.localeCompare(b.code)),
+  };
+};
+
+// ---------- Turnout of the election day («avances de participación») ----------
+
+/** One update of `avances.avances[]` in the day data (`getScopeData/.../0/...` or `getHome`). */
+export interface OfficialTurnoutUpdate {
+  orden: number;
+  hora: string;
+  votos?: OfficialValue<number>;
+  participacion?: OfficialValue<number>;
+  mesas?: OfficialValue<number>;
+  porcentajeMesas?: OfficialValue<number>;
+  electores?: OfficialValue<number>;
+  avancesAnt?: Array<{ convocatoria: string; orden?: number; votos?: OfficialValue<number>; participacion?: OfficialValue<number> }> | null;
+}
+
+/** A scope of the day data: Spain, a community or a province. */
+export interface OfficialDayScope {
+  codigo: string;
+  nombre: string;
+  nivel?: number;
+  censoNoche?: number;
+  censoINE?: number;
+  apertura?: { porcMesasAbiertas?: OfficialValue<number> } | null;
+  avances?: { fecha?: OfficialValue<string>; avances?: OfficialTurnoutUpdate[] | null } | null;
+}
+
+export interface OfficialDayDataResponse {
+  scope?: OfficialDayScope;
+  mapa?: OfficialDayScope[] | null;
+}
+
+/** The scope of Spain (level 1) of the Congress in the nomenclator: its `c` is the id of the day data requests. */
+export const extractNationalScope = (nomenclator: OfficialNomenclator): OfficialScopeRef | undefined =>
+  nomenclator.amb.find((item) => item.elec === OFFICIAL_ELECTION.CONGRESS.electionCode)?.ambitos.find((scope) => scope.l === 1);
+
+/** The names of the communities as the site writes them (the API writes them in upper case). Code: INE of the community. */
+export const COMMUNITY_NAMES: Record<string, string> = {
+  '01': 'Andalucía',
+  '02': 'Aragón',
+  '03': 'Asturias',
+  '04': 'Illes Balears',
+  '05': 'Canarias',
+  '06': 'Cantabria',
+  '07': 'Castilla-La Mancha',
+  '08': 'Castilla y León',
+  '09': 'Cataluña',
+  '10': 'Extremadura',
+  '11': 'Galicia',
+  '12': 'Comunidad de Madrid',
+  '13': 'Navarra',
+  '14': 'País Vasco',
+  '15': 'Región de Murcia',
+  '16': 'La Rioja',
+  '17': 'Comunitat Valenciana',
+  '18': 'Ceuta',
+  '19': 'Melilla',
+};
+
+/** The convocation of the previous general election in `avancesAnt` («07-23»), as a year («2023»). */
+const yearOf = (convocatoria: string | undefined) => {
+  const year = convocatoria?.split('-')[1];
+  return year ? `20${year}` : '';
+};
+
+const convertTurnoutArea = (scope: OfficialDayScope, code: string, name: string, source: OfficialSource): TurnoutArea => ({
+  code,
+  name,
+  census: scope.censoNoche ?? scope.censoINE ?? 0,
+  updates: (scope.avances?.avances ?? [])
+    .slice()
+    .sort((a, b) => a.orden - b.orden)
+    .map((update) => {
+      const voters = numSource(update.votos, source);
+      const stations = numSource(update.porcentajeMesas, source);
+      const previous = update.avancesAnt?.[0];
+      return {
+        order: update.orden,
+        time: update.hora,
+        // Before the hour of the update every number is 0: the Ministry has not published it yet.
+        turnout: voters > 0 || stations > 0 ? numSource(update.participacion, source) : null,
+        voters,
+        stations,
+        previous: previous ? { turnout: numSource(previous.participacion, source), voters: numSource(previous.votos, source) } : null,
+      };
+    }),
+});
+
+/**
+ * Builds `participacion.json` from two responses of the day data of Spain: one with the map of the provinces
+ * (`/getScopeData/{España}/1/2/0/1/30`) and one with the map of the communities (`.../0/1/20`).
+ * `names` gives the province names of the site; a code outside it keeps the official name.
+ */
+export const buildTurnoutFeed = (
+  provincesResponse: OfficialDayDataResponse,
+  communitiesResponse: OfficialDayDataResponse | undefined,
+  options: { names: Record<string, string>; source: OfficialSource; kind?: ResultsKind },
+): TurnoutFeed => {
+  const { names, source } = options;
+  const scope = provincesResponse.scope;
+  if (!scope) throw new Error('participación: la respuesta no tiene «scope»');
+  const national = convertTurnoutArea(scope, 'ES', 'España', source);
+  const provinces = (provincesResponse.mapa ?? [])
+    .filter((item) => /^\d{2}$/.test(item.codigo))
+    .map((item) => convertTurnoutArea(item, item.codigo, names[item.codigo] ?? item.nombre, source))
+    .sort((a, b) => a.code.localeCompare(b.code));
+  const communities = (communitiesResponse?.mapa ?? [])
+    .filter((item) => /^\d{2}$/.test(item.codigo))
+    .map((item) => convertTurnoutArea(item, item.codigo, COMMUNITY_NAMES[item.codigo] ?? item.nombre, source))
+    .sort((a, b) => a.code.localeCompare(b.code));
+  const previous = scope.avances?.avances?.find((update) => update.avancesAnt?.length)?.avancesAnt?.[0]?.convocatoria;
+  const opened = numSource(scope.apertura?.porcMesasAbiertas, source);
+  return {
+    format: TURNOUT_FORMAT,
+    kind: options.kind ?? (source === 'def' ? 'definitivo' : 'provisional'),
+    updatedAt: parseIsoDate(pickSource(scope.avances?.fecha, source)) ?? new Date().toISOString(),
+    previousLabel: yearOf(previous) || '2023',
+    ...(opened ? { opened } : {}),
+    national,
+    communities,
+    provinces,
+  };
+};
+
+/** Builds `participacion-<provincia>.json` from the day data of a province with its municipalities (`.../0/1/90`). */
+export const buildTurnoutTownsFeed = (
+  provinceCode: string,
+  response: OfficialDayDataResponse,
+  options: { source: OfficialSource; previousLabel: string; kind?: ResultsKind },
+): TurnoutTownsFeed => {
+  const { source } = options;
+  return {
+    format: TURNOUT_TOWNS_FORMAT,
+    kind: options.kind ?? (source === 'def' ? 'definitivo' : 'provisional'),
+    updatedAt: parseIsoDate(pickSource(response.scope?.avances?.fecha, source)) ?? new Date().toISOString(),
+    previousLabel: options.previousLabel,
+    province: provinceCode,
+    towns: (response.mapa ?? [])
+      .filter((item) => /^\d{5}$/.test(item.codigo))
+      .map((item) => convertTurnoutArea(item, item.codigo, item.nombre, source))
+      .sort((a, b) => a.code.localeCompare(b.code)),
   };
 };

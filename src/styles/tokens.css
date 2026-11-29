@@ -44,6 +44,17 @@
   --color-on-heat-3: #000000;
   --color-on-heat-4: light-dark(#ffffff, #000000);
   --color-on-heat-5: light-dark(#ffffff, #000000);
+  /* Turnout scale (sequential, five steps of one hue, ochre): the map of «Participación». It comes from the brand
+     yellow, so the section brings no new color, and it is not the color of a party. Light to dark on paper; in the dark
+     theme the order turns over, so a higher turnout is always further from the paper. The step near the paper is
+     2.0:1 (light) and 2.1:1 (dark) against it: a place with no data (paper) stays clear. The light steps are near the
+     brand yellow, so the selected place has yellow over a black line: on each step one of the two has 4.4:1 or more.
+     Checked with the dataviz validator (one hue, monotone lightness). */
+  --color-turnout-1: light-dark(#e0b000, #574000);
+  --color-turnout-2: light-dark(#bf9000, #7a5a00);
+  --color-turnout-3: light-dark(#986f00, #a07a00);
+  --color-turnout-4: light-dark(#6f5000, #d2a600);
+  --color-turnout-5: light-dark(#463200, #ffdf6e);
   /* Bars with no border. A party page replaces it with the party color (see `partyScaleStyle` in color.ts). */
   --color-bar: var(--color-ink);
   --color-on-accent: var(--color-on-highlight);
