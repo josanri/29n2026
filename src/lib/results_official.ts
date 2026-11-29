@@ -324,10 +324,12 @@ const convertScrutinyToArea = (
     source: OfficialSource;
   },
 ): AreaResult => {
+  // The share of the census of the counted polling stations («Censo mesas totalizadas»): the figure that the Ministry
+  // shows first. The share of the polling stations is higher early in the night, because the small ones count first.
   const counted =
-    pickSource(scrutiny?.porcMesasEscrutadas, options.source) !== undefined
-      ? numSource(scrutiny?.porcMesasEscrutadas, options.source)
-      : numSource(scrutiny?.porcCensoNocheEscrutado, options.source);
+    pickSource(scrutiny?.porcCensoNocheEscrutado, options.source) !== undefined
+      ? numSource(scrutiny?.porcCensoNocheEscrutado, options.source)
+      : numSource(scrutiny?.porcMesasEscrutadas, options.source);
   return {
     code: options.code,
     name: options.name,
@@ -483,10 +485,11 @@ export const buildSenateFeed = (
       if (iso && (!latestDate || iso > latestDate)) latestDate = iso;
 
       const areaCensus = numSource(scrutiny?.censoNocheEscrutado, options.source);
+      // The share of the census of the counted polling stations, as for the Congress.
       const areaCounted =
-        pickSource(scrutiny?.porcMesasEscrutadas, options.source) !== undefined
-          ? numSource(scrutiny?.porcMesasEscrutadas, options.source)
-          : numSource(scrutiny?.porcCensoNocheEscrutado, options.source);
+        pickSource(scrutiny?.porcCensoNocheEscrutado, options.source) !== undefined
+          ? numSource(scrutiny?.porcCensoNocheEscrutado, options.source)
+          : numSource(scrutiny?.porcMesasEscrutadas, options.source);
       const weight = areaCensus > 0 ? areaCensus : 1;
       countedWeighted += areaCounted * weight;
       weightSum += weight;
