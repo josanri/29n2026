@@ -2536,7 +2536,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   }
 
   /* The tables of results. The script writes the rows, so the rules of the cells are global inside the table. */
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { position: relative; overflow-x: auto; }
   /* The list of the 52 provinces scrolls inside the panel, about as tall as the map beside it. */
   /* The bar is the one of the site (`styles/base.css`: ink thumb, paper track with an ink line). Chromium ignores
      those rules when `scrollbar-width` or `scrollbar-color` is set, so only Firefox gets the standard properties. */
@@ -2719,7 +2719,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     border: 1px solid var(--color-ink);
   }
   .area-senate :global(tbody th) { white-space: normal; font-weight: 400; }
-  .area-senate :global(.table-wrap) { overflow-x: auto; }
+  .area-senate :global(.table-wrap) { position: relative; overflow-x: auto; }
   /* The script writes this block, so the rules of the page need `:global` here: the same box with a scroll, the same
      lead and a cut row in the place of the line of D'Hondt. */
   .area-senate :global(.table-wrap--scroll) { max-height: 440px; overflow-y: auto; overscroll-behavior: contain; }
