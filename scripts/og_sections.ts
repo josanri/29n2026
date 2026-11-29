@@ -790,6 +790,8 @@ function renderResultados() {
   const feed = existsSync(feedPath) ? JSON.parse(readFileSync(feedPath, 'utf8')) : null;
   const usable = feed && Array.isArray(feed.areas) && (feed.kind !== 'simulacion' || REHEARSAL);
   const total = usable ? nationalTotal(feed.areas) : null;
+  // The official counted share of Spain, when the file has it (the mean of the provinces is weighted by seats).
+  if (total && typeof feed.counted === 'number') total.counted = feed.counted;
   const catalog: { id: string; color: string }[] = resultsData.resultsParties;
   const order = new Map(catalog.map((party, index) => [party.id, index]));
   const parties: ResultsParty[] = total ? total.parties.filter((party: ResultsParty) => (party.seats ?? 0) > 0) : [];

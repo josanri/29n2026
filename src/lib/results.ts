@@ -56,6 +56,11 @@ export interface ResultsFeed {
   updatedAt: string;
   /** Only in the file of the municipalities of one province: its INE code. The areas are then municipalities. */
   province?: string;
+  /**
+   * Only in the file of Spain: the official counted share of the polling stations of all Spain (0 to 100), as the
+   * Ministry gives it. `nationalTotal` gives a mean of the constituencies weighted by seats, which is not the same.
+   */
+  counted?: number;
   areas: AreaResult[];
 }
 
