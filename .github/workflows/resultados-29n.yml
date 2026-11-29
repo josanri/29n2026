@@ -1,0 +1,65 @@
+name: Resultados 29N (captura y publicación)
+
+# Noche electoral: consulta la API oficial de difusión, actualiza public/2026/generales/resultados/datos/
+# y og/resultados.png, y hace commit + push a main (el push arranca la compilación de Cloudflare).
+# Repite cada INTERVALO segundos hasta que el escrutado llega al 100 % o se agota el tiempo del job.
+# Se lanza al subir este archivo, a mano (workflow_dispatch) o cada 30 min como respaldo.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/resultados-29n.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 22-23 29 11 *'
+    - cron: '*/30 0-3 30 11 *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resultados-29n
+  cancel-in-progress: false
+
+jobs:
+  capturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      INTERVALO: '600'
+      DATOS: public/2026/generales/resultados/datos
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Capturar y publicar en bucle
+        run: |
+          git config user.name "electosfera-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while true; do
+            git pull --rebase --quiet origin main || true
+            if npm run resultados:oficial -- --una-vez --sin-participacion; then
+              npm run og:secciones || echo "Aviso: no se pudo regenerar og/resultados.png"
+              git add "$DATOS" public/2026/generales/og/resultados.png
+              if ! git diff --cached --quiet; then
+                ESCR=$(node -e "const d=require('./$DATOS/evolucion.json');const s=d.snapshots.at(-1);console.log(String(s.counted).replace('.',','))")
+                HORA=$(TZ=Europe/Madrid date +%H:%M)
+                git commit --quiet -m "data: resultados del 29N, $HORA ($ESCR % escrutado)"
+                git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
+                echo "Publicado: $HORA, $ESCR %"
+              else
+                echo "Sin cambios en los datos"
+              fi
+            else
+              echo "Aviso: falló la captura; se reintenta en el siguiente ciclo"
+            fi
+            DONE=$(node -e "const d=require('./$DATOS/evolucion.json');console.log(d.snapshots.at(-1).counted>=100?1:0)" 2>/dev/null || echo 0)
+            if [ "$DONE" = "1" ]; then echo "Escrutado al 100 %: fin"; break; fi
+            sleep "$INTERVALO"
+          done
