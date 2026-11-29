@@ -242,6 +242,11 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           </label>
           <button type="button" class="evolution__btn evolution__btn--step" id="evo-next" aria-label="Instantánea siguiente">›</button>
         </div>
+        <!-- A zoom on the small parties: their own axis, so each seat that they win or lose shows. -->
+        <div class="chamber-switch evolution__scale" role="group" aria-label="Partidos del gráfico">
+          <button type="button" class="chamber-switch__btn" data-evo-scale="all" aria-pressed="true">Todos</button>
+          <button type="button" class="chamber-switch__btn" data-evo-scale="small" aria-pressed="false">Menos de 20 escaños</button>
+        </div>
         <div class="evolution__chart-wrap">
           <svg class="evolution__chart" id="evo-chart" viewBox="0 0 640 190" role="img" aria-label="Evolución de escaños en el Congreso durante el recuento"></svg>
         </div>
@@ -1396,6 +1401,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }, 900);
   });
 
+  /** The id of the catalog for a list that the files of the night had with the id of the source. */
+  const LEGACY_IDS: Record<string, string> = { 'x-compromis-eupv-podem-erpv': 'compromis' };
+  const canonicalId = (id: string) => (byId.has(LEGACY_IDS[id] ?? '') ? LEGACY_IDS[id] : id);
+
+  /** «Todos» or the zoom on the parties under 20 seats. */
+  let evoScale: 'all' | 'small' = 'all';
   const drawEvolution = () => {
     const snapshots = evolutionFeed?.snapshots ?? [];
     evoSection.hidden = snapshots.length < 2;
@@ -1414,19 +1425,29 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     evoStatus.textContent = `${formatTime(current.at)} · ${percent(current.counted)} escrutado · paso ${currentIndex + 1} de ${snapshots.length}${isReplaying ? ' (momento anterior)' : ' (último dato)'}`;
 
     // Pick parties that won at least 1 seat at any point, ordered by final/max seats (top 8 for chart clarity).
+    // One line for each party of the catalog, also for the snapshots from before it had its own id.
     const maxByParty = new Map<string, { id: string; acronym: string; maxSeats: number }>();
     for (const snap of snapshots) {
       for (const p of snap.congress.parties) {
         if (p.seats <= 0) continue;
-        const prev = maxByParty.get(p.id);
-        if (!prev || p.seats > prev.maxSeats) maxByParty.set(p.id, { id: p.id, acronym: p.acronym, maxSeats: p.seats });
+        const id = canonicalId(p.id);
+        const prev = maxByParty.get(id);
+        if (!prev || p.seats > prev.maxSeats) maxByParty.set(id, { id, acronym: byId.get(id)?.acronym ?? p.acronym, maxSeats: p.seats });
       }
     }
-    const series = [...maxByParty.values()].sort((a, b) => b.maxSeats - a.maxSeats).slice(0, 8);
-    // The axis always reaches the majority (176), so the reader sees how far the first party is from it.
-    const maxY = Math.ceil(Math.max(data.majority + 10, ...series.map((s) => s.maxSeats)) / 50) * 50;
+    // «Menos de 20 escaños»: only the parties that never reach 20 seats, on their own axis.
+    const small = evoScale === 'small';
+    const series = [...maxByParty.values()]
+      .filter((s) => !small || s.maxSeats < 20)
+      .sort((a, b) => b.maxSeats - a.maxSeats)
+      .slice(0, 8);
+    // All parties: the axis always reaches the majority (176), so the reader sees how far the first party is from it.
+    const step = small ? 5 : 50;
+    const maxY = small
+      ? Math.max(5, Math.ceil((Math.max(0, ...series.map((s) => s.maxSeats)) + 1) / 5) * 5)
+      : Math.ceil(Math.max(data.majority + 10, ...series.map((s) => s.maxSeats)) / 50) * 50;
     const seatsAt = (snap: { congress: { parties: { id: string; seats: number }[] } }, id: string) =>
-      snap.congress.parties.find((p) => p.id === id)?.seats ?? 0;
+      snap.congress.parties.find((p) => canonicalId(p.id) === id)?.seats ?? 0;
 
     // The chart takes the width of its box (no scaling: the text keeps its size). Room on the right for the labels.
     const W = Math.max(300, Math.round(evoChart.parentElement?.clientWidth || 640));
@@ -1441,15 +1462,17 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
     const parts: string[] = [];
     // Horizontal grid lines every 50 seats.
-    for (let value = 0; value <= maxY; value += 50) {
+    for (let value = 0; value <= maxY; value += step) {
       const y = yOf(value);
       parts.push(`<line class="evo__grid" x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" />`);
       parts.push(`<text class="evo__axis" x="${pad.left - 6}" y="${y + 4}" text-anchor="end">${value}</text>`);
     }
-    // The majority, with its label.
-    const ym = yOf(data.majority);
-    parts.push(`<line class="evo__majority" x1="${pad.left}" y1="${ym}" x2="${W - pad.right}" y2="${ym}" />`);
-    parts.push(`<text class="evo__axis evo__axis--majority" x="${pad.left + 4}" y="${ym - 6}">Mayoría: ${data.majority}</text>`);
+    // The majority, with its label (not in the zoom: it is far above).
+    if (!small) {
+      const ym = yOf(data.majority);
+      parts.push(`<line class="evo__majority" x1="${pad.left}" y1="${ym}" x2="${W - pad.right}" y2="${ym}" />`);
+      parts.push(`<text class="evo__axis evo__axis--majority" x="${pad.left + 4}" y="${ym - 6}">Mayoría: ${data.majority}</text>`);
+    }
     // X axis: about one label every 140 px, with the time and the counted share.
     const labelCount = Math.max(2, Math.min(snapshots.length, 7, Math.floor(plotW / 140) + 1));
     const labelIndices = [...new Set(Array.from({ length: labelCount }, (_, i) => Math.round((i * (snapshots.length - 1)) / (labelCount - 1))))];
@@ -1465,7 +1488,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     for (const party of series) {
       const points = snapshots
         .map((snap, idx) => {
-          const seats = snap.congress.parties.find((p) => p.id === party.id)?.seats ?? 0;
+          const seats = seatsAt(snap, party.id);
           return `${xOf(idx).toFixed(1)},${yOf(seats).toFixed(1)}`;
         })
         .join(' ');
@@ -1475,11 +1498,11 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const cx = xOf(currentIndex);
     parts.push(`<line class="evo__cursor" x1="${cx}" y1="${pad.top}" x2="${cx}" y2="${H - pad.bottom}" />`);
     for (const party of series) {
-      const seats = current.congress.parties.find((p) => p.id === party.id)?.seats ?? 0;
+      const seats = seatsAt(current, party.id);
       parts.push(`<circle class="evo__dot" cx="${cx}" cy="${yOf(seats)}" r="4" fill="${colorOf(party.id)}" />`);
     }
-    // Direct labels at the end of the three largest lines (the legend has all of them), moved apart when they touch.
-    const labelled = series.slice(0, 3).map((party) => ({ party, y: yOf(seatsAt(current, party.id)) }));
+    // Direct labels at the end of the largest lines (the legend has all of them), moved apart when they touch.
+    const labelled = series.slice(0, small ? 4 : 3).map((party) => ({ party, y: yOf(seatsAt(current, party.id)) }));
     labelled.sort((a, b) => a.y - b.y);
     for (let i = 1; i < labelled.length; i += 1) labelled[i].y = Math.max(labelled[i].y, labelled[i - 1].y + 15);
     for (const { party, y } of labelled) {
@@ -1503,11 +1526,21 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
     evoLegend.innerHTML = series
       .map((party) => {
-        const seats = current.congress.parties.find((p) => p.id === party.id)?.seats ?? 0;
+        const seats = seatsAt(current, party.id);
         return `<li><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span><b>${escapeHtml(party.acronym)}</b> ${seats}</li>`;
       })
       .join('');
   };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-evo-scale]')) {
+    button.addEventListener('click', () => {
+      evoScale = button.dataset.evoScale === 'small' ? 'small' : 'all';
+      for (const other of document.querySelectorAll<HTMLButtonElement>('[data-evo-scale]')) {
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      drawEvolution();
+    });
+  }
 
   // The chart takes the width of its box: draw it again when the box changes width.
   let evoWidth = 0;
@@ -2344,6 +2377,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .evolution__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
   .evolution__title { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1; }
   .evolution__status { margin: var(--space-1) 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .evolution__scale { margin-top: var(--space-3); }
   .evolution__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-3); }
   .evolution__range-wrap { flex: 1 1 180px; display: flex; align-items: center; }
   .evolution__range-wrap input[type='range'] { width: 100%; accent-color: var(--color-ink); cursor: pointer; }
