@@ -82,7 +82,8 @@ const pageData = {
 };
 
 // The hours of the turnout updates of the day («avances»), from the schedule of the day: 14:00 and 18:00.
-const ELECTION_DAY_TURNOUT_TIMES = ['14:00', '18:00'];
+// The third step is the turnout of the count, during the night: «Escrutinio».
+const ELECTION_DAY_TURNOUT_TIMES = ['14:00', '18:00', 'Escrutinio'];
 const turnoutData = {
   feedUrl: withBase(resultsConfig.turnoutFeedUrl),
   townsFeedUrl: withBase(resultsConfig.turnoutTownsFeedUrl),
@@ -1902,6 +1903,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const updateOf = (area: TurnoutArea | undefined, order: number) => area?.updates.find((update) => update.order === order);
     const activeOrder = () => chosenUpdate ?? (feed ? latestUpdate(feed.national)?.order : undefined) ?? 1;
     const timeOf = (order: number) => config.times[order - 1] ?? '';
+    /** «a las 14:00», or «en el escrutinio» for the third step. */
+    const atOf = (order: number) => (order > 2 ? 'en el escrutinio' : `a las ${timeOf(order)}`);
+    const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
     const provinceArea = () => feed?.provinces.find((area) => area.code === province);
     /** The name of a municipality: the one of the map of the site (the API writes it in upper case). */
     const townName = (code: string, fallback: string) => townMaps.get(province)?.municipios.find((item) => item.codigo === code)?.nombre ?? fallback;
@@ -1920,7 +1924,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           if (value === null) {
             return [
               '<li class="turnout__card is-pending">',
-              `<span class="turnout__time">A las ${escapeHtml(time)}</span>`,
+              `<span class="turnout__time">${escapeHtml(capitalize(atOf(index + 1)))}</span>`,
               '<span class="turnout__value">–</span>',
               `<span class="turnout__compare">Todavía no publicado${previous ? ` · ${label}: ${percent(previous.turnout)}` : ''}</span>`,
               '</li>',
@@ -1928,7 +1932,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           }
           return [
             '<li class="turnout__card">',
-            `<span class="turnout__time">A las ${escapeHtml(time)}</span>`,
+            `<span class="turnout__time">${escapeHtml(capitalize(atOf(index + 1)))}${index > 1 ? ` · ${percent(update!.stations)} contado` : ''}</span>`,
             `<span class="turnout__value">${percent(value)}</span>`,
             previous
               ? `<span class="turnout__compare">${label}: ${percent(previous.turnout)} · <b>${changeText(change)}</b><span aria-hidden="true"> puntos</span></span>`
@@ -2081,7 +2085,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const drawTable = (current: TurnoutFeed, order: number) => {
       const kind = province ? 'municipio' : level === 'provincias' ? 'provincia' : 'comunidad';
       const areas = province ? townAreas() : level === 'provincias' ? current.provinces : current.communities;
-      find('#turnout-table-caption').textContent = `Participación a las ${timeOf(order)} en cada ${kind}${province ? ` de ${provinceArea()?.name ?? ''}` : ''}`;
+      find('#turnout-table-caption').textContent = `Participación ${atOf(order)} en cada ${kind}${province ? ` de ${provinceArea()?.name ?? ''}` : ''}`;
       find('[data-sort="name"]').textContent = kind[0].toUpperCase() + kind.slice(1);
       find('#turnout-previous-head').textContent = current.previousLabel;
       for (const header of section.querySelectorAll<HTMLElement>('#turnout-table thead th')) {
@@ -2115,12 +2119,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       const update = updateOf(area, order);
       const detail = find('#turnout-detail');
       if (!update || update.turnout === null) {
-        detail.textContent = `${area.name}, a las ${timeOf(order)}: todavía sin datos.`;
+        detail.textContent = `${area.name}, ${atOf(order)}: todavía sin datos.`;
         return;
       }
       const change = turnoutChange(update);
       detail.innerHTML =
-        `<b>${escapeHtml(area.name)}</b>, a las ${escapeHtml(timeOf(order))}: ${percent(update.turnout)}` +
+        `<b>${escapeHtml(area.name)}</b>, ${escapeHtml(atOf(order))}: ${percent(update.turnout)}` +
         (update.previous ? ` (${current.previousLabel}: ${percent(update.previous.turnout)}${change === null ? '' : `; ${changeText(change)}<span aria-hidden="true"> puntos</span>`})` : '') +
         '.';
     };
@@ -2134,7 +2138,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       const time = new Date(feed.updatedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
       const kind = feed.kind === 'simulacion' ? 'Ensayo' : feed.kind === 'definitivo' ? 'Datos definitivos' : 'Datos provisionales';
       find('#turnout-status').textContent = last
-        ? `Avance de las ${last.time}, con el ${percent(last.stations)} de las mesas. ${kind}, actualizados a las ${time} (hora peninsular).`
+        ? last.order > 2
+          ? `Participación de las mesas ya contadas, con el ${percent(last.stations)} del censo. ${kind}, actualizados a las ${time} (hora peninsular).`
+          : `Avance de las ${last.time}, con el ${percent(last.stations)} de las mesas. ${kind}, actualizados a las ${time} (hora peninsular).`
         : `${kind}. El Ministerio publica el primer avance después de las ${config.times[0]}.`;
       for (const button of section.querySelectorAll<HTMLButtonElement>('[data-turnout-switch="update"] .chamber-switch__btn')) {
         const update = updateOf(feed.national, Number(button.dataset.update));
@@ -2149,8 +2155,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       find('#turnout-spain').hidden = Boolean(province);
       find('#turnout-towns-wrap').hidden = !province;
       find('#turnout-map-title').textContent = province
-        ? `${provinceArea()!.name}, a las ${timeOf(order)}`
-        : `Por provincia, a las ${timeOf(order)}`;
+        ? `${provinceArea()!.name}, ${atOf(order)}`
+        : `Por provincia, ${atOf(order)}`;
       find('#turnout-hint').textContent = province
         ? 'Cada tono es un tramo de participación de esta provincia, de menos a más (mira la leyenda). Pulsa un municipio para verlo en la tabla.'
         : 'Cada tono es un tramo de participación, de menos a más (mira la leyenda). Pulsa una provincia para ver sus municipios.';
