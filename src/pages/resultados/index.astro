@@ -336,6 +336,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         <div class="grid grid--map">
           <Panel class="map-panel">
             <p class="map-status" id="map-status"></p>
+            <!-- The color of the maps (Spain, a province, a city): the most voted party, or the share of one party.
+                 When one party wins everywhere, the share still shows where it is stronger. -->
+            <label class="district-color" for="district-color">
+              <span>Colorear por</span>
+              <select id="district-color"><option value="">Más votado</option></select>
+            </label>
             <div id="spain-map">
               <ProvinceMap
                 id="results-map"
@@ -349,12 +355,6 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
             </div>
             <!-- A large city: the map of its districts in place of the map of the province (INE census sections). -->
             <div id="district-map-wrap" hidden>
-              <!-- The color of the map: the most voted party, or the share of one party (when one party wins every
-                   district, the map still shows where it is stronger). -->
-              <label class="district-color" for="district-color">
-                <span>Colorear por</span>
-                <select id="district-color"><option value="">Más votado</option></select>
-              </label>
               <svg class="town-map" id="district-map" role="group" aria-label="Mapa de los distritos"></svg>
             </div>
             <p class="town-map__status" id="town-map-status" role="status"></p>
@@ -694,9 +694,53 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   let selectedDistrict = '';
   let drawnDistrictMap = '';
   /** The party that colors the map of the districts, or '' for the most voted party. */
-  let districtColorBy = '';
+  let mapColorBy = '';
   /** Five steps of a party color: the share of the party in each district, from its lowest to its highest. */
   const SHARE_STEPS = [0.2, 0.4, 0.6, 0.8, 1];
+  /** The parties of «Colorear por»: the ones with votes in Spain, by their votes. */
+  const colorParties = new Map<string, PartyResult>();
+  /** The legend of the share of the party, for the map of Spain and for the map of the province. */
+  let spainShareLegend = '';
+  let townsShareLegend = '';
+  const partyShare = (area: AreaResult, id: string) => share(area.parties.find((party) => party.id === id)?.votes ?? 0, area);
+  /**
+   * Paints a map with the share of the party of «Colorear por»: five steps of its color, from the lowest share of the
+   * map to the highest. Returns the legend.
+   */
+  const paintShares = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
+    const party = colorParties.get(mapColorBy);
+    if (!party || !items.length) return '';
+    const values = items.map((item) => partyShare(item.area, party.id));
+    const low = Math.min(...values);
+    const high = Math.max(...values);
+    const stepOf = (value: number) => (high > low ? Math.min(4, Math.floor(((value - low) / (high - low)) * 5)) : 4);
+    items.forEach((item, i) => {
+      item.path.style.fill = colorOf(party.id);
+      item.path.style.fillOpacity = String(SHARE_STEPS[stepOf(values[i])]);
+      item.path.dataset.tooltip = tooltip(item.name, `${party.acronym}: ${percent(values[i])}`, `Escrutado: ${percent(item.area.counted)}`);
+    });
+    const step = (high - low) / 5;
+    return SHARE_STEPS.map((opacity, i) =>
+      `<li><span class="swatch" style="background:${colorOf(party.id)};opacity:${opacity}" aria-hidden="true"></span>${percent(low + i * step).replace(' %', '')}–${percent(i === 4 ? high : low + (i + 1) * step)}</li>`).join('');
+  };
+  /** The options of «Colorear por», from the parties of Spain (only when they change). */
+  const fillColorOptions = (parties: PartyResult[]) => {
+    const list = parties.filter((party) => party.votes > 0).sort((a, b) => b.votes - a.votes);
+    const key = list.map((party) => party.id).join(',');
+    const select = $<HTMLSelectElement>('#district-color');
+    if (select.dataset.key !== key) {
+      select.dataset.key = key;
+      colorParties.clear();
+      for (const party of list) colorParties.set(party.id, party);
+      select.replaceChildren(new Option('Más votado', ''), ...list.map((party) => new Option(`% de ${party.acronym}`, party.id)));
+      if (!colorParties.has(mapColorBy)) mapColorBy = '';
+    }
+    select.value = mapColorBy;
+  };
+  const shareHint = () => {
+    const party = colorParties.get(mapColorBy);
+    return party ? ` Cuanto más intenso, más votos de ${party.acronym}.` : '';
+  };
 
   // ---------- Drawing ----------
   const hemi = $<SVGSVGElement>('#hemi');
@@ -1000,6 +1044,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   /** Colors the map of Spain and returns the provinces that each party wins. */
   const drawMap = (areas: AreaResult[]): Wins => {
     const wins: Wins = new Map();
+    const shareItems: { path: SVGPathElement; area: AreaResult; name: string }[] = [];
     for (const area of areas) {
       const link = document.querySelector<SVGAElement>(`#results-map a[data-province="${area.code}"]`);
       const path = link?.querySelector<SVGPathElement>('path:not(.province-map__hit-area)');
@@ -1009,6 +1054,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       // A province that has not started its count goes grey; one with no data at all stays paper.
       const pending = !hasVotes && !(area.counted > 0);
       path.style.fill = hasVotes ? colorOf(winner.id) : pending ? 'var(--color-pending)' : '';
+      path.style.fillOpacity = '';
+      delete path.dataset.tooltip;
+      if (hasVotes) shareItems.push({ path, area, name: area.name });
       if (hasVotes) addWin(wins, winner);
       const seats = withSeats(area).parties.filter((party) => (party.seats ?? 0) > 0);
       link.dataset.tooltip = tooltip(
@@ -1019,6 +1067,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       );
       link.setAttribute('aria-label', `${area.name}: ${hasVotes ? `más votado ${winner.acronym}` : pending ? 'sin escrutar todavía' : 'sin datos'}`);
     }
+    spainShareLegend = mapColorBy ? paintShares(shareItems) : '';
     return wins;
   };
 
@@ -1095,7 +1144,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
     const byCode = new Map((towns?.areas ?? []).map((area) => [area.code, area]));
     const townByCode = new Map(map.municipios.map((town) => [town.codigo, town]));
+    const shareItems: { path: SVGPathElement; area: AreaResult; name: string }[] = [];
     for (const path of townSvg.querySelectorAll<SVGPathElement>('path[data-town]')) {
+      path.style.fillOpacity = '';
       const town = townByCode.get(path.dataset.town!)!;
       if (town.compartido) {
         path.dataset.tooltip = tooltip(town.nombre, 'Terreno compartido entre municipios: no tiene votantes');
@@ -1107,11 +1158,13 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         path.style.fill = colorOf(winner.id);
         addWin(wins, winner);
         path.dataset.tooltip = tooltip(town.nombre, `Más votado: ${winner.acronym} (${percent(share(winner.votes, area))})`, `Escrutado: ${percent(area.counted)}`);
+        shareItems.push({ path, area, name: town.nombre });
       } else {
         path.style.fill = '';
         path.dataset.tooltip = tooltip(town.nombre, 'Sin datos todavía');
       }
     }
+    townsShareLegend = mapColorBy ? paintShares(shareItems) : '';
     const chosen = townByCode.get(selectedTown);
     for (const selection of townSvg.querySelectorAll<SVGPathElement>('.town-map__selection, .town-map__selection-back')) {
       if (chosen) selection.setAttribute('d', chosen.d);
@@ -1289,8 +1342,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       townSelect.disabled = true;
       townStatus.textContent = '';
       drawnMap = '';
-      $('#map-legend').innerHTML = legendHtml(spainWins);
-      $('#map-hint').textContent = 'Pulsa una provincia para ver sus municipios y sus escaños.';
+      $('#map-legend').innerHTML = spainShareLegend || legendHtml(spainWins);
+      $('#map-hint').textContent = `Pulsa una provincia para ver sus municipios y sus escaños.${shareHint()}`;
       title.textContent = 'Toda España';
       const wins = [...spainWins.values()].sort((a, b) => b.count - a.count);
       summary.textContent = wins.length
@@ -1318,12 +1371,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       $('#close-seats').hidden = true;
       const province = feed.areas.find((area) => area.code === selected);
       const { towns, map, wins } = drawTowns();
-      $('#map-legend').innerHTML = legendHtml(wins);
+      $('#map-legend').innerHTML = townsShareLegend || legendHtml(wins);
       crumbs.push({ label: data.names[selected], go: selectedTown ? 'province' : undefined });
       const townArea = towns?.areas.find((area) => area.code === selectedTown);
       const townName = map?.municipios.find((town) => town.codigo === selectedTown)?.nombre;
       if (selectedTown && townName) crumbs.push({ label: townName });
-      $('#map-hint').textContent = 'Pulsa un municipio para ver sus votos.';
+      $('#map-hint').textContent = `Pulsa un municipio para ver sus votos.${shareHint()}`;
 
       if (selectedTown && townName) {
         title.textContent = townName;
@@ -1409,16 +1462,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         totals.set(party.id, total);
       }
     }
-    const cityParties = [...totals.values()].filter((party) => party.votes > 0).sort(byVotes);
-    const select = $<HTMLSelectElement>('#district-color');
-    if (select.dataset.town !== town) {
-      select.dataset.town = town;
-      select.replaceChildren(new Option('Más votado', ''), ...cityParties.map((party) => new Option(`% de ${party.acronym}`, party.id)));
-      if (!totals.has(districtColorBy)) districtColorBy = '';
-    }
-    select.value = districtColorBy;
-    const colorParty = districtColorBy ? totals.get(districtColorBy) : undefined;
-    const shareOf = (area: AreaResult) => share(area.parties.find((party) => party.id === districtColorBy)?.votes ?? 0, area);
+    const colorParty = mapColorBy ? colorParties.get(mapColorBy) : undefined;
+    const shareOf = (area: AreaResult) => share(area.parties.find((party) => party.id === mapColorBy)?.votes ?? 0, area);
     const shares = colorParty ? districts.areas.map(shareOf) : [];
     const low = Math.min(...shares);
     const high = Math.max(...shares);
@@ -1526,7 +1571,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     if (button) selectDistrict(button.dataset.district!);
   });
   $<HTMLSelectElement>('#district-color').addEventListener('change', (event) => {
-    districtColorBy = (event.target as HTMLSelectElement).value;
+    mapColorBy = (event.target as HTMLSelectElement).value;
     render();
   });
 
@@ -2029,6 +2074,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const updatedAt = snap ? snap.at : activeCongress!.updatedAt;
     const kind = snap ? (evolutionFeed?.kind ?? activeCongress?.kind ?? 'provisional') : activeCongress!.kind;
     drawSummary(total, updatedAt, kind);
+    fillColorOptions(total.parties);
     drawHemicycle(total, activeCongress && !snap ? pendingAreas(activeCongress.areas) : pendingAreas([]));
     $<HTMLTableElement>('#parties-national').tBodies[0].innerHTML = rowsFor(total, true);
     if (activeCongress) drawExplorer(activeCongress, drawMap(activeCongress.areas));
