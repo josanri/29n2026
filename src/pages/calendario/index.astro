@@ -472,12 +472,21 @@ const months = monthKeys.map((key) => {
   .day--event > a { background: var(--color-ink); color: var(--color-paper); }
   .day--range > a { background: var(--color-paper); color: var(--color-ink); border: var(--border-fine) solid var(--color-ink); border-bottom: 6px solid var(--color-ink); }
   .day--election > a { background: var(--color-highlight); color: var(--color-on-highlight); border: var(--border-thick) solid var(--color-ink); }
-  /* Disabled color for the days and the months that are over: a fine outline, muted text, no fill. */
+  /* Disabled color for the days and the months that are over: muted text and lines. A special day that is over keeps
+     its mark in a muted tone (a pale fill for a key date, a pale yellow for the election day, the muted bar of a
+     period), so it is still clear which day it was. */
   .day--past > span { color: var(--color-ink-subtle); }
   .day--past.day--event > a, .day--past.day--range > a, .day--past.day--election > a {
     background: transparent;
     color: var(--color-ink-subtle);
     border: var(--border-fine) solid var(--color-ink-subtle);
+  }
+  .day--past.day--event > a { background: color-mix(in srgb, var(--color-ink) 14%, var(--color-paper)); color: var(--color-ink); }
+  .day--past.day--range > a { border-bottom: 6px solid var(--color-ink-subtle); }
+  .day--past.day--election > a {
+    background: color-mix(in srgb, var(--color-highlight) 45%, var(--color-paper));
+    color: var(--color-ink);
+    border: var(--border-thick) solid var(--color-ink-subtle);
   }
   .month--past caption, .month--past th { color: var(--color-ink-subtle); }
   .day--event > a:hover, .day--event > a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
