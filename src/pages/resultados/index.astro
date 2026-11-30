@@ -50,6 +50,7 @@ const pageData = {
   feedUrl: withBase(resultsConfig.feedUrl),
   municipalFeedUrl: withBase(resultsConfig.municipalFeedUrl),
   districtFeedUrl: withBase(resultsConfig.districtFeedUrl),
+  districtMapUrl: withBase(resultsConfig.districtMapUrl),
   districtTowns: resultsConfig.districtTowns,
   municipalMapUrl: withBase(resultsConfig.municipalMapUrl),
   // Every municipality of Spain ([INE code, name]), for the search: the names of the municipal maps.
@@ -374,6 +375,10 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
             <div id="towns-map" hidden>
               <svg class="town-map" id="town-map" role="group" aria-label="Mapa de los municipios"></svg>
             </div>
+            <!-- A large city: the map of its districts in place of the map of the province (INE census sections). -->
+            <div id="district-map-wrap" hidden>
+              <svg class="town-map" id="district-map" role="group" aria-label="Mapa de los distritos"></svg>
+            </div>
             <p class="town-map__status" id="town-map-status" role="status"></p>
             <ul class="map-legend" id="map-legend" aria-label="Leyenda del mapa"></ul>
             <p class="map-hint" id="map-hint">Pulsa una provincia para ver sus municipios.</p>
@@ -523,7 +528,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           a partir de las actas de las mesas. Son orientativos.
         </li>
         <li><b>Resultados oficiales:</b> los del escrutinio general de las Juntas Electorales Provinciales, del 4 al 7 de diciembre, que publica el BOE.</li>
-        <li><b>Mapas:</b> límites municipales del Instituto Geográfico Nacional (paquete es-atlas).</li>
+        <li><b>Mapas:</b> límites municipales del Instituto Geográfico Nacional (paquete es-atlas); los distritos de las siete grandes ciudades, de las secciones censales de 2025 del Instituto Nacional de Estadística.</li>
       </ul>
     </section>
   </div>
@@ -572,6 +577,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     municipalFeedUrl: string;
     townIndexUrl: string;
     districtFeedUrl: string;
+    districtMapUrl: string;
     districtTowns: string[];
     municipalMapUrl: string;
     senateFeedUrl: string;
@@ -648,8 +654,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const liveTowns = new Map<string, ResultsFeed>();
   const loading = new Set<string>();
   const forProvince = (url: string, code: string) => url.replace('{provincia}', code);
-  /** The districts of each city with districts, once loaded. */
+  /** The districts of each city with districts, once loaded, and the map of its districts. */
   const liveDistricts = new Map<string, ResultsFeed>();
+  type DistrictMap = { ancho: number; alto: number; distritos: { codigo: string; d: string }[] };
+  const districtMaps = new Map<string, DistrictMap>();
+  let selectedDistrict = '';
+  let drawnDistrictMap = '';
 
   // ---------- Drawing ----------
   const hemi = $<SVGSVGElement>('#hemi');
@@ -1317,12 +1327,74 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   };
 
   /** The table of the districts of a large city: the most voted party, the turnout and the counted share. */
+  /** The API writes the names in capitals: a capital for each word, but not for «de», «del», «la», «i»… */
+  const districtName = (text: string) =>
+    text
+      .toLocaleLowerCase('es')
+      .replace(/(^|[\s\-'’/(])(\p{L})/gu, (_, before: string, letter: string) => before + letter.toLocaleUpperCase('es'))
+      .replace(/(?<=\s)(De|Del|Al|La|Las|Los|Les|El|I|Y|D'|L')(?=[\s'’])/g, (word) => word.toLowerCase());
+
+  /** The map of the districts of a city: the color of the most voted party, a tooltip, and the selected district. */
+  const drawDistrictMap = (town: string, townName: string, districts: ResultsFeed) => {
+    const wrap = $('#district-map-wrap');
+    const svg = $<SVGSVGElement>('#district-map');
+    const map = districtMaps.get(town);
+    if (!map) {
+      void loadJson(`district-map-${town}`, data.districtMapUrl.replace('{municipio}', town), (value) => districtMaps.set(town, value as DistrictMap));
+      return;
+    }
+    if (drawnDistrictMap !== town) {
+      drawnDistrictMap = town;
+      svg.setAttribute('viewBox', `0 0 ${map.ancho} ${map.alto}`);
+      svg.replaceChildren();
+      for (const district of map.distritos) {
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', district.d);
+        path.setAttribute('fill-rule', 'evenodd');
+        path.dataset.district = district.codigo;
+        svg.append(path);
+      }
+      for (const name of ['town-map__selection-back', 'town-map__selection']) {
+        const selection = document.createElementNS(SVG_NS, 'path');
+        selection.classList.add(name);
+        selection.setAttribute('fill-rule', 'evenodd');
+        svg.append(selection);
+      }
+      svg.setAttribute('aria-label', `Mapa de los ${map.distritos.length} distritos de ${townName}. La tabla «Por distrito» tiene los mismos datos.`);
+    }
+    const byCode = new Map(districts.areas.map((area) => [area.code, area]));
+    const wins: Wins = new Map();
+    for (const path of svg.querySelectorAll<SVGPathElement>('path[data-district]')) {
+      const area = byCode.get(path.dataset.district!);
+      const winner = area ? [...area.parties].sort(byVotes)[0] : undefined;
+      const name = area ? districtName(area.name) : 'Distrito';
+      if (area && winner && winner.votes > 0) {
+        path.style.fill = colorOf(winner.id);
+        addWin(wins, winner);
+        path.dataset.tooltip = tooltip(name, `Más votado: ${winner.acronym} (${percent(share(winner.votes, area))})`, `Escrutado: ${percent(area.counted)}`);
+      } else {
+        path.style.fill = '';
+        path.dataset.tooltip = tooltip(name, 'Sin datos todavía');
+      }
+    }
+    const chosen = map.distritos.find((district) => district.codigo === selectedDistrict);
+    for (const selection of svg.querySelectorAll<SVGPathElement>('.town-map__selection, .town-map__selection-back')) {
+      if (chosen) selection.setAttribute('d', chosen.d);
+      else selection.removeAttribute('d');
+    }
+    $('#map-legend').innerHTML = legendHtml(wins);
+    $('#map-hint').textContent = 'Pulsa un distrito para verlo en la tabla.';
+    $('#towns-map').hidden = true;
+    wrap.hidden = false;
+  };
+
   const drawDistricts = (town: string, townName: string) => {
     const table = $<HTMLTableElement>('#districts-table');
     const heading = $('#districts-title');
     const hide = () => {
       table.hidden = true;
       heading.hidden = true;
+      $('#district-map-wrap').hidden = true;
     };
     if (!town || !data.districtTowns.includes(town)) return hide();
     const districts = liveDistricts.get(town);
@@ -1341,24 +1413,37 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     heading.textContent = `Por distrito · ${districts.areas.length}`;
     table.hidden = false;
     $('#districts-caption').textContent = `El partido más votado en cada distrito de ${townName}`;
+    drawDistrictMap(town, townName, districts);
     table.tBodies[0].innerHTML = districts.areas
       .map((area) => {
         const winner = [...area.parties].sort(byVotes)[0];
         const party = winner && winner.votes > 0
           ? `<span class="swatch" style="background:${colorOf(winner.id)}" aria-hidden="true"></span>${escapeHtml(winner.acronym)} <span class="districts__share">${percent(share(winner.votes, area))}</span>`
           : 'Sin datos';
-        // The API writes the names in capitals: a capital for each word, but not for «de», «del», «la», «i»…
-        const name = area.name
-          .toLocaleLowerCase('es')
-          .replace(/(^|[\s\-'’/(])(\p{L})/gu, (_, before: string, letter: string) => before + letter.toLocaleUpperCase('es'))
-          .replace(/(?<=\s)(De|Del|Al|La|Las|Los|Les|El|I|Y|D'|L')(?=[\s'’])/g, (word) => word.toLowerCase());
-        return `<tr><th scope="row">${escapeHtml(name)}</th><td>${party}</td><td class="num">${area.voters ? percent(turnout(area)) : '–'}</td><td class="num">${percent(area.counted)}</td></tr>`;
+        const name = districtName(area.name);
+        return `<tr data-district="${area.code}"${area.code === selectedDistrict ? ' class="is-selected"' : ''}><th scope="row">${escapeHtml(name)}</th><td>${party}</td><td class="num">${area.voters ? percent(turnout(area)) : '–'}</td><td class="num">${percent(area.counted)}</td></tr>`;
       })
       .join('');
   };
 
+  // A district of the map or of the table: its outline on the map and its row in the table (a second click clears it).
+  const selectDistrict = (code: string) => {
+    selectedDistrict = selectedDistrict === code ? '' : code;
+    render();
+    if (selectedDistrict) $('#districts-table').querySelector(`tr[data-district="${selectedDistrict}"]`)?.scrollIntoView({ block: 'nearest' });
+  };
+  $('#district-map').addEventListener('click', (event) => {
+    const path = (event.target as Element).closest<SVGPathElement>('path[data-district]');
+    if (path) selectDistrict(path.dataset.district!);
+  });
+  $('#districts-table').addEventListener('click', (event) => {
+    const row = (event.target as Element).closest<HTMLTableRowElement>('tr[data-district]');
+    if (row) selectDistrict(row.dataset.district!);
+  });
+
   const selectTown = (code: string) => {
     selectedTown = code.slice(0, 2) === selected ? code : '';
+    if (selectedDistrict.slice(0, 5) !== selectedTown) selectedDistrict = '';
     const url = new URL(location.href);
     if (selectedTown) url.searchParams.set('municipio', selectedTown);
     else url.searchParams.delete('municipio');
@@ -2586,6 +2671,10 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .town-search__list :global(.town-search__none) { cursor: default; color: var(--color-ink-muted); }
   .districts__title { margin: var(--space-5) 0 var(--space-2); font: 900 1.5rem/1 var(--font-display); text-transform: uppercase; }
   .districts__title[hidden], .districts[hidden] { display: none; }
+  .districts :global(tr[data-district]) { cursor: pointer; }
+  .districts :global(tr.is-selected) { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .districts :global(tr.is-selected .districts__share) { color: var(--color-on-highlight); }
+  #district-map :global(path[data-district]) { cursor: pointer; }
   .districts :global(.districts__share) { color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
   .live-error { padding: 12px 16px; border: var(--border-thick) solid var(--color-ink); font-weight: 700; }
 

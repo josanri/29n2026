@@ -29,6 +29,8 @@ export const resultsConfig = {
   municipalFeedUrl: '/resultados/datos/municipios-{provincia}.json',
   /** Resultados por distrito de las grandes ciudades: `{municipio}` es su código INE de cinco cifras. */
   districtFeedUrl: '/resultados/datos/distritos-{municipio}.json',
+  /** El mapa de los distritos de una ciudad (`scripts/district_maps.py`, secciones censales del INE). */
+  districtMapUrl: '/mapas/distritos/{municipio}.json',
   /** Los municipios con distritos en los datos del Ministerio (nivel 100 del nomenclátor). */
   districtTowns: ['08019', '28079', '29067', '41091', '46250', '48020', '50297'],
   /** Participación de la jornada: los avances de las 14:00 y las 18:00 (`npm run resultados:oficial -- --solo-participacion`). */
