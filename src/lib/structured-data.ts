@@ -45,7 +45,7 @@ export function siteStructuredData(site: URL): Record<string, unknown> {
         // A square picture of at least 112 × 112 px that Google can index (not an SVG).
         logo: {
           '@type': 'ImageObject',
-          url: new URL(routes.asset('/favicon-192.png'), site).href,
+          url: new URL(routes.rootAsset('/favicon-192.png'), site).href,
           width: 192,
           height: 192,
         },

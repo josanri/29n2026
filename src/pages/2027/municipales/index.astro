@@ -1,0 +1,14 @@
+---
+import ElectionHome from '@/components/election/ElectionHome.astro';
+import { election } from '@/data/2027/municipales/eleccion';
+import { calendarEvents } from '@/data/2027/municipales/calendario';
+import { municipalities, municipalSource, totalCouncillors } from '@/lib/municipalities';
+---
+
+<ElectionHome
+  election={election}
+  calendarEvents={calendarEvents}
+  municipalities={municipalities}
+  municipalSource={municipalSource}
+  totalCouncillors={totalCouncillors}
+/>

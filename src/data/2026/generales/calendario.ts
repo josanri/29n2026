@@ -5,35 +5,7 @@
  * `source: 'derived'` = the date follows from the election day and the deadlines of the LOREG
  * (Ley Orgánica 5/1985). The decree of the Government can fix a different day: check it in the BOE.
  */
-
-export interface CalendarEvent {
-  id: string;
-  /** Local date (Spain) in the form YYYY-MM-DD. */
-  date: string;
-  /** Local last day (included) of an event of several days. */
-  endDate?: string;
-  /** Local times (Spain, winter time) for an event with hours. Without it, the event lasts the whole day. */
-  time?: { from: string; to: string };
-  /** The hours of the events inside the day (for example, the night of the election), in order. */
-  schedule?: ScheduleItem[];
-  title: string;
-  description: string;
-  source: 'official' | 'derived';
-  /** The base of a derived date, for the reader who wants to check it. */
-  basis?: string;
-  /** Link to the document of the site that supports an official date. */
-  documentPath?: string;
-  /** Link to the page of the official site (Ministry of the Interior) that explains the event. */
-  officialUrl?: string;
-}
-
-export interface ScheduleItem {
-  /** Local time (Spain, winter time), `HH:MM`. */
-  time: string;
-  label: string;
-  /** Page where the reader can follow this step. */
-  url?: string;
-}
+import type { CalendarEvent, ScheduleItem } from '@/lib/election-data';
 
 /** Official site of the Ministry of the Interior for this election. */
 export const OFFICIAL_SITE = 'https://29neleccionesgenerales.es';

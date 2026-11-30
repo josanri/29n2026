@@ -1,0 +1,239 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Panel from '@/components/ui/Panel.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { geography, MAP_HIT_MARGIN } from '@/lib/geography';
+import { regionalElections2027 } from '@/lib/regional-elections';
+import { routesFor } from '@/lib/routes';
+import { REGION_PROVINCES } from '@/lib/regional-provinces';
+
+
+const votingCodes = new Set(Object.values(REGION_PROVINCES).flat());
+const provinceByCode = new Map(geography.provinces.map((province) => [province.code, province]));
+
+const regions = regionalElections2027.map((item) => ({
+  ...item,
+  href: routesFor(item.election.id).home(),
+  provinces: (REGION_PROVINCES[item.slug] ?? []).map((code) => provinceByCode.get(code)!).filter(Boolean),
+}));
+
+const nonVotingProvinces = geography.provinces.filter((province) => !votingCodes.has(province.code));
+const { canaryIslands, cityInset } = geography;
+---
+
+<BaseLayout
+  title="Elecciones autonómicas · 23 de mayo de 2027"
+  description="Las diez comunidades autónomas y dos ciudades autónomas con elecciones el 23 de mayo de 2027: mapa interactivo, calendario, partidos y programas."
+  image={{ path: '/og/23m-2027.png', alt: 'Electosfera: 23M, elecciones del 23 de mayo de 2027. Mapa con los territorios que votan.' }}
+  hub
+>
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">23 de mayo de 2027</Tag>
+      <h1 class="headline">Elecciones autonómicas</h1>
+      <p class="page-hero__lede">
+        Diez comunidades autónomas y las dos ciudades autónomas celebran elecciones el 23 de mayo de 2027. Elige una comunidad en el mapa o en la lista.
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <SectionHeading title="Elige tu comunidad">
+      <p>Extremadura, Aragón, Castilla y León y Andalucía ya celebraron elecciones en 2025 o 2026; Galicia, País Vasco y Cataluña votan en 2028.</p>
+    </SectionHeading>
+
+    <Panel class="region-map-panel">
+      <p class="region-map__status" data-region-status aria-live="polite">
+        Señala o pulsa una comunidad con elecciones el 23M.
+      </p>
+      <div class="region-map__wrap">
+        <svg
+          class="region-map"
+          viewBox={`0 0 ${geography.width} ${geography.height}`}
+          role="group"
+          aria-label="Mapa de comunidades y ciudades autónomas con elecciones el 23 de mayo de 2027"
+        >
+          <defs>
+            <pattern id="region-trama" width="7" height="7" patternUnits="userSpaceOnUse">
+              <circle cx="3.5" cy="3.5" r="1.35" class="region-map__dot" />
+            </pattern>
+          </defs>
+          <rect class="region-map__frame" x={canaryIslands.x} y={canaryIslands.y} width={canaryIslands.width} height={canaryIslands.height} />
+          <text class="region-map__label" x={canaryIslands.x + 10} y={canaryIslands.y + 24} aria-hidden="true">Canarias</text>
+          <rect class="region-map__frame" x={cityInset.x} y={cityInset.y} width={cityInset.width} height={cityInset.height} />
+
+          {nonVotingProvinces.map((province) => (
+            <path class="region-map__inactive" d={province.path}>
+              <title>{province.name} (sin elecciones autonómicas el 23M)</title>
+            </path>
+          ))}
+
+          {regions.map(({ election, href, provinces, congressSeats }) => {
+            const summary = congressSeats > 0
+              ? `${election.place} · ${election.name} (${congressSeats} escaños)`
+              : `${election.place} · ${election.name}`;
+            return (
+              <a
+                href={href}
+                class="region-map__region"
+                data-region-label={summary}
+                aria-label={`Abrir ${election.name} (${election.place})`}
+              >
+                <title>{election.place}</title>
+                {provinces.map((province) => (
+                  <>
+                    {province.marker && (
+                      <circle class="region-map__hit" cx={province.marker.x} cy={province.marker.y} r={province.marker.radius + MAP_HIT_MARGIN} />
+                    )}
+                    {province.isIsland && (
+                      <path class="region-map__hit" d={province.path} style={`stroke-width:${MAP_HIT_MARGIN * 2}`} />
+                    )}
+                    <path class="region-map__shape" d={province.path} />
+                  </>
+                ))}
+              </a>
+            );
+          })}
+
+          {geography.provinces.filter((province) => province.marker).map((province) => (
+            <text
+              class="region-map__label region-map__label--city"
+              x={province.marker!.x}
+              y={province.marker!.labelY}
+              text-anchor="middle"
+              aria-hidden="true"
+            >
+              {province.name}
+            </text>
+          ))}
+        </svg>
+      </div>
+      <ul class="region-map__legend" aria-label="Leyenda del mapa">
+        <li><span class="region-map__swatch region-map__swatch--active" aria-hidden="true"></span> Votan el 23 de mayo de 2027 (12 territorios)</li>
+        <li><span class="region-map__swatch region-map__swatch--inactive" aria-hidden="true"></span> Otro calendario electoral</li>
+      </ul>
+    </Panel>
+
+    <SectionHeading title="Territorios con elecciones el 23M" />
+    <ul class="region-grid">
+      {regions.map(({ election, congressSeats, href }) => (
+        <li>
+          <a class="region-card" href={href}>
+            <span class="region-card__place">{election.place}</span>
+            <b>{election.name}</b>
+            {congressSeats > 0 && <span class="region-card__meta">{congressSeats} escaños</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-region-status]');
+  if (status) {
+    const defaultText = status.textContent ?? '';
+    for (const link of document.querySelectorAll<SVGAElement>('a[data-region-label]')) {
+      const label = link.dataset.regionLabel!;
+      const show = () => { status.textContent = label; };
+      const reset = () => { status.textContent = defaultText; };
+      link.addEventListener('pointerenter', show);
+      link.addEventListener('focus', show);
+      link.addEventListener('pointerleave', reset);
+      link.addEventListener('blur', reset);
+    }
+  }
+</script>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
+
+  .region-map-panel { margin-bottom: var(--space-7); }
+  .region-map__status { margin: 0 0 var(--space-3); font-weight: 700; min-height: 1.5em; }
+  .region-map__wrap { max-width: 52rem; margin: 0 auto; padding: 4px; }
+  .region-map { display: block; width: 100%; height: auto; }
+  .region-map__frame {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .region-map__label {
+    fill: var(--color-ink-muted);
+    font: 700 1.1875rem var(--font-body);
+  }
+  .region-map__label--city { fill: var(--color-ink); pointer-events: none; }
+  .region-map__dot { fill: var(--color-ink); opacity: 0.28; }
+  .region-map__inactive {
+    fill: url(#region-trama);
+    stroke: color-mix(in srgb, var(--color-ink) 32%, var(--color-paper));
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+  .region-map__region { cursor: pointer; }
+  .region-map__region:focus,
+  .region-map__region:focus-visible { outline: none; }
+  .region-map__shape {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+  }
+  .region-map__hit {
+    fill: transparent;
+    stroke: transparent;
+    vector-effect: none;
+  }
+  .region-map__region:hover .region-map__shape,
+  .region-map__region:focus-visible .region-map__shape {
+    fill: var(--color-highlight);
+    stroke: var(--color-on-highlight);
+    stroke-width: 2;
+  }
+  .region-map__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .region-map__legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .region-map__swatch { width: 18px; height: 18px; border: var(--border-fine) solid var(--color-ink); }
+  .region-map__swatch--active { background: var(--color-paper); }
+  .region-map__swatch--inactive {
+    background-color: var(--color-paper);
+    background-image: var(--trama-light);
+    background-size: var(--trama-size);
+    border-color: var(--color-ink-muted);
+  }
+
+  .region-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+  .region-card {
+    display: grid;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-4);
+    border: var(--border-thick) solid var(--color-ink);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .region-card:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .region-card__place { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .region-card b { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.05; }
+  .region-card__meta { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .region-card:hover .region-card__meta { color: inherit; }
+</style>

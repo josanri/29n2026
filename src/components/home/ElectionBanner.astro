@@ -7,6 +7,7 @@
 import { ELECTION_DATE } from '@eleccion/calendario';
 import { resultsConfig } from '@eleccion/resultados';
 import { routes } from '@/lib/routes';
+import Icon from '@/components/ui/Icon.astro';
 
 const states = {
   // The day before the vote, from 00:00 (Madrid).
@@ -56,7 +57,10 @@ const states = {
       <span class="election-banner__kicker" id="election-banner-kicker"></span>
       <span id="election-banner-body"></span>
     </p>
-    <a class="election-banner__link" id="election-banner-link" href={routes.results()}></a>
+    <a class="election-banner__link" href={routes.results()}>
+      <span id="election-banner-link"></span>
+      <Icon name="arrow-right" inline />
+    </a>
   </div>
 </aside>
 
@@ -84,7 +88,7 @@ const states = {
     if (state) {
       document.getElementById('election-banner-kicker')!.textContent = state.kicker;
       document.getElementById('election-banner-body')!.textContent = state.text;
-      document.getElementById('election-banner-link')!.textContent = `${state.link} →`;
+      document.getElementById('election-banner-link')!.textContent = state.link;
       banner.hidden = false;
     }
   }
@@ -121,6 +125,7 @@ const states = {
   .election-banner__link {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     min-height: 44px;
     padding: 0 var(--space-4);
     background: var(--color-highlight);

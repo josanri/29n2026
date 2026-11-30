@@ -1,0 +1,78 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { regionalElections2027, type RegionalElection2027 } from '@/lib/regional-elections';
+
+export const getStaticPaths = () =>
+  regionalElections2027.map((item) => ({ params: { comunidad: item.slug }, props: { item } }));
+
+const { item } = Astro.props as { item: RegionalElection2027 };
+const { election, congressGroups, congressSeats } = item;
+const electionLabel = `${election.name} · ${election.longDate}`;
+const currentGroups = [...congressGroups].sort((a, b) => b.seats2023 - a.seats2023);
+---
+
+<BaseLayout
+  title={`Partidos · ${election.name}`}
+  description={`Partidos políticos, candidaturas y programas de las ${election.name.toLowerCase()} del ${election.longDate}.`}
+  election={election}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">{electionLabel}</Tag>
+      <h1 class="headline">Partidos</h1>
+      <p class="page-hero__lede">
+        Las candidaturas oficiales y sus programas electorales para {election.place} se incorporarán aquí a medida que se publiquen y se proclamen.
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    {currentGroups.length > 0 ? (
+      <>
+        <SectionHeading title="Grupos con representación (2023)">
+          <p>{congressSeats} escaños en la legislatura actual.</p>
+        </SectionHeading>
+        <ul class="party-grid">
+          {currentGroups.map((group) => (
+            <li class="party-card" style={`--party-color:${group.color}`}>
+              <b>{group.acronym}</b>
+              <span>{group.name}</span>
+              <small>{group.seats2023} escaños en 2023</small>
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <SectionHeading title="Candidaturas y programas">
+        <p>
+          Todavía no se han proclamado las candidaturas para las elecciones del {election.longDate}. Cuando se publiquen los programas, cada partido tendrá aquí su ficha y su análisis medida a medida.
+        </p>
+      </SectionHeading>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
+  .party-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+  .party-card {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: var(--border-thin) solid var(--color-ink);
+    border-top: 5px solid var(--party-color);
+  }
+  .party-card b { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1; }
+  .party-card small { color: var(--color-ink-muted); font-size: var(--text-xs); }
+</style>

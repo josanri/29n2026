@@ -76,7 +76,7 @@ describe('worker measure rendering', () => {
     for (const measure of announcedMeasures(program).slice(0, 5)) {
       const parsed = parseMeasureData(text, String(measure.number));
       expect(parsed).not.toBeNull();
-      const actual = renderMeasureMarkdown(parsed!.header, parsed!.row, site.origin, '');
+      const actual = renderMeasureMarkdown(parsed!.header, parsed!.row, site.origin, '/2026/generales');
       const expected = measureMarkdown(program, measure, site);
       expect(actual).toBe(expected);
     }
@@ -105,8 +105,8 @@ describe('worker measure rendering', () => {
     expect(html).not.toContain('__MEASURE_DESCRIPTION__');
     expect(html).not.toContain('__MEASURE_IMAGE_PATH__');
     expect(html).not.toContain('__MEASURE_IMAGE_ALT__');
-    expect(html).toContain('<link rel="canonical" href="https://electosfera.es/2026/generales/pp/medidas/1/">');
-    expect(html).toContain('<link rel="alternate" type="text/markdown" href="/2026/generales/pp/medidas/1/index.md">');
+    expect(html).toContain('<link rel="canonical" href="https://electosfera.es/2026/generales/partidos/pp/medidas/1/">');
+    expect(html).toContain('<link rel="alternate" type="text/markdown" href="/2026/generales/partidos/pp/medidas/1/index.md">');
     expect(html).toContain('https://electosfera.es/2026/generales/og/tarjetas/pp/1.png?v=');
     expect(html).toContain('data-astro-cid-page1');
     expect(html).toContain('data-astro-cid-card1');

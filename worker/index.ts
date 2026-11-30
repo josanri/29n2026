@@ -5,6 +5,7 @@
  *   /og/tarjetas/<party>/<n>.png        the link-preview card of one measure
  *   /<party>/medidas/<n>/               the share page of one measure (HTML)
  *   /<party>/medidas/<n>/index.md       the Markdown version of one measure, for AI agents
+ *   /<…>/municipales/<slug>/            the page of one municipality (HTML)
  * Any other address goes back to the static files (and their 404 page).
  *
  * WhatsApp shows a small square cut from the middle of a wide image, which cuts the text. Its app downloads the image
@@ -24,6 +25,7 @@ import atlasData from './og/atlas.bin';
 import { loadAtlas } from './og/atlas.ts';
 import { measureCardPng, partyCardPng, squareMeasureCardPng, squarePartyCardPng, warmUp, type PartyCard } from './og/card.ts';
 import { parseMeasureData, renderMeasureHtml, renderMeasureMarkdown } from './measure.ts';
+import { findMunicipality, MUNICIPALITY_MD, MUNICIPALITY_PAGE, renderMunicipalityHtml, renderMunicipalityMarkdown } from './municipality.ts';
 
 interface Env {
   ASSETS: { fetch: (request: Request | string) => Promise<Response> };
@@ -36,8 +38,9 @@ const atlas = loadAtlas(atlasData);
 warmUp(atlas);
 
 const CARD = /^(.*)\/og\/tarjetas\/([a-z0-9-]+)(?:\/(\d+))?\.png$/;
-const MEASURE_MD = /^(.*)\/([a-z0-9-]+)\/medidas\/(\d+)\/index\.md$/;
-const MEASURE_PAGE = /^(.*)\/([a-z0-9-]+)\/medidas\/(\d+)(\/?)$/;
+const MEASURE_MD = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)\/index\.md$/;
+const MEASURE_PAGE = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)(\/?)$/;
+const LEGACY_PARTY = /^(\/2026\/generales)\/([a-z0-9-]+)(\/.*)?$/;
 
 const notFound = () => new Response('No existe esa tarjeta.', { status: 404, headers: { 'Cache-Control': 'public, max-age=300' } });
 
@@ -103,6 +106,39 @@ async function serveMeasureHtml(request: Request, env: Env, base: string, party:
   });
 }
 
+async function serveMunicipality(request: Request, env: Env, base: string, slug: string): Promise<Response> {
+  const [dataRes, templateRes] = await Promise.all([
+    env.ASSETS.fetch(new URL(`${base}/datos/municipios.json`, request.url).href),
+    env.ASSETS.fetch(new URL(`${base}/municipio/`, request.url).href),
+  ]);
+  if (!dataRes.ok || !templateRes.ok) return env.ASSETS.fetch(request);
+  const row = findMunicipality(await dataRes.text(), slug);
+  if (!row) return env.ASSETS.fetch(request);
+  return new Response(renderMunicipalityHtml(await templateRes.text(), row, base), {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    },
+  });
+}
+
+async function serveMunicipalityMarkdown(request: Request, env: Env, base: string, slug: string): Promise<Response> {
+  const dataRes = await env.ASSETS.fetch(new URL(`${base}/datos/municipios.json`, request.url).href);
+  if (!dataRes.ok) return env.ASSETS.fetch(request);
+  const row = findMunicipality(await dataRes.text(), slug);
+  if (!row) return env.ASSETS.fetch(request);
+  return new Response(renderMunicipalityMarkdown(row, new URL(request.url).origin, base), {
+    headers: {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    },
+  });
+}
+
 async function cachedResponse(
   cacheKey: Request,
   context: Context,
@@ -153,6 +189,32 @@ export default {
       }
       const key = new Request(`${url.origin}${url.pathname}`);
       return cachedResponse(key, context, () => serveMeasureHtml(request, env, base, party, number));
+    }
+
+    const townMdMatch = MUNICIPALITY_MD.exec(url.pathname);
+    if (townMdMatch) {
+      const [, base, slug] = townMdMatch;
+      const key = new Request(`${url.origin}${url.pathname}`);
+      return cachedResponse(key, context, () => serveMunicipalityMarkdown(request, env, base, slug));
+    }
+
+    // Last: a static file (a page of the site) has the same form, and the Worker runs only when no file matches.
+    const townMatch = MUNICIPALITY_PAGE.exec(url.pathname);
+    if (townMatch) {
+      const [, base, slug, slash] = townMatch;
+      if (!slash) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
+      const key = new Request(`${url.origin}${url.pathname}`);
+      return cachedResponse(key, context, () => serveMunicipality(request, env, base, slug));
+    }
+
+    // Legacy party URLs (`/2026/generales/<party>/...` → `/2026/generales/partidos/<party>/...`, 301).
+    const legacyMatch = LEGACY_PARTY.exec(url.pathname);
+    if (legacyMatch && legacyMatch[2] !== 'partidos') {
+      const [, base, party, rest = '/'] = legacyMatch;
+      const probe = await env.ASSETS.fetch(new URL(`${base}/partidos/${party}/`, request.url).href);
+      if (probe.ok) {
+        return Response.redirect(`${url.origin}${base}/partidos/${party}${rest}${url.search}`, 301);
+      }
     }
 
     return env.ASSETS.fetch(request);

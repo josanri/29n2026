@@ -14,12 +14,13 @@ import { join } from 'node:path';
 import { keyFindingsByParty } from '@eleccion/analysis';
 import { downloadFileNames } from '@eleccion/download-names';
 import { programPublishedOn } from '@eleccion/publicaciones';
-import { ELECTION_PUBLIC_DIR } from '../../election.config.mjs';
+import { withBase } from './routes';
 import { announcedMeasures, publishedPrograms } from './programs';
 
 // The build runs from the project folder; `import.meta.url` points into the build bundle, not into `src/lib`.
 const ROOT = process.cwd();
-const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ELECTION_PUBLIC_DIR = 'public/2026/generales';
+const BASE = withBase('/').replace(/\/$/, '');
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 let checked = false;

@@ -1,0 +1,421 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProvinceMap from '@/components/candidacies/ProvinceMap.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Tag from '@/components/ui/Tag.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { election, electionLabel } from '@/data/2027/municipales/eleccion';
+import { municipalities, municipalProvinces, municipalSource, provinceByCode, totalCouncillors } from '@/lib/municipalities';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { routes, routesFor } from '@/lib/routes';
+
+const elRoutes = routesFor(election.id);
+
+const sourceDate = municipalSource ? formatLongDate(municipalSource.fecha) : '';
+const provinceHref = (code: string) => {
+  const province = provinceByCode.get(code);
+  return province ? elRoutes.municipalityProvince(province.slug) : elRoutes.municipalities();
+};
+const provinceMeta = Object.fromEntries(
+  municipalProvinces.map((province) => [
+    province.code,
+    {
+      name: province.name,
+      slug: province.slug,
+      href: elRoutes.municipalityProvince(province.slug),
+      summary: `${province.name}: ${formatNumber(province.municipalities.length)} municipios · ${formatNumber(province.councillors)} concejales`,
+    },
+  ]),
+);
+// The search list: every municipality, with the name of its province for the repeated names.
+const options = municipalities.map((town) => ({
+  slug: town.slug,
+  label: `${town.name} (${provinceByCode.get(town.provinceCode)?.name})`,
+}));
+---
+
+<BaseLayout
+  title="Municipios"
+  description={`Los ${formatNumber(municipalities.length)} municipios de las ${election.name.toLowerCase()} del ${election.longDate}, por provincia, con su población y sus concejales.`}
+  election={election}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">{electionLabel}</Tag>
+      <h1 class="headline">Municipios</h1>
+      <p class="page-hero__lede">
+        {formatNumber(municipalities.length)} municipios eligen {formatNumber(totalCouncillors)} concejales. Busca tu municipio o
+        elige una provincia en el mapa.
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <form class="town-search" action={elRoutes.municipalities()} data-town-search>
+      <label for="town-search-input">Tu municipio</label>
+      <div class="town-search__row">
+        <input id="town-search-input" name="q" list="town-list" autocomplete="off" placeholder="Por ejemplo, Zaragoza" required />
+        <button type="submit">Ir</button>
+      </div>
+      <datalist id="town-list">
+        {options.map((option) => <option value={option.label} data-slug={option.slug} />)}
+      </datalist>
+      <p class="town-search__error" data-town-error hidden>No encuentro ese municipio. Elige uno de la lista.</p>
+    </form>
+
+    <SectionHeading title="Elige tu provincia">
+      <p>
+        Pulsa una provincia en el mapa para abrir el mapa de sus municipios. Los concejales salen de la población (LOREG, art. 179.1).
+        {municipalSource && <> Población: {municipalSource.nombre}, a {sourceDate}.</>}
+      </p>
+    </SectionHeading>
+
+    <Panel class="map-panel">
+      <div
+        class="map-layout"
+        data-province-meta={JSON.stringify(provinceMeta)}
+        data-town-maps-base={routes.asset('/mapas/municipios')}
+        data-towns-json={elRoutes.asset('/datos/municipios.json')}
+      >
+        <div class="map-layout__spain">
+          <p class="map-panel__status" data-province-status aria-live="polite">
+            Señala o pulsa una provincia para ver sus municipios.
+          </p>
+          <div class="map-panel__wrap">
+            <ProvinceMap
+              id="municipal-province-map"
+              label="Mapa de España por provincias"
+              linkLabel={(name) => `Ver los municipios de ${name}`}
+              href={provinceHref}
+            />
+          </div>
+        </div>
+
+        <aside class="submap" data-submap hidden aria-live="polite">
+          <div class="submap__head">
+            <div>
+              <h3 class="submap__title" data-submap-title></h3>
+              <p class="submap__meta" data-submap-meta></p>
+            </div>
+            <button type="button" class="submap__close" data-submap-close aria-label="Cerrar mapa de municipios">×</button>
+          </div>
+          <p class="submap__hover" data-submap-hover>Pulsa un municipio del mapa para abrir su ficha.</p>
+          <div class="submap__canvas" data-submap-canvas></div>
+          <p class="submap__foot">
+            <a class="submap__table-link" data-submap-link href={elRoutes.municipalities()}>Ver tabla completa de la provincia</a>
+          </p>
+        </aside>
+      </div>
+    </Panel>
+
+    <ul class="province-list">
+      {municipalProvinces.map((province) => (
+        <li>
+          <a href={elRoutes.municipalityProvince(province.slug)}>
+            <b>{province.name}</b>
+            <span>{formatNumber(province.municipalities.length)} municipios · {formatNumber(province.councillors)} concejales</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<script>
+  import { setupProvinceMap } from '@/lib/province-map';
+  import { routesFor } from '@/lib/routes';
+  import { tooltip } from '@/lib/tooltip';
+
+  const elRoutes = routesFor('2027/municipales');
+
+  const form = document.querySelector<HTMLFormElement>('[data-town-search]');
+  if (form) {
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const error = form.querySelector<HTMLElement>('[data-town-error]')!;
+    const options = [...form.querySelectorAll<HTMLOptionElement>('datalist option')];
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const wanted = input.value.trim().toLowerCase();
+      const match =
+        options.find((option) => option.value.toLowerCase() === wanted) ??
+        options.find((option) => option.value.toLowerCase().startsWith(`${wanted} (`));
+      error.hidden = Boolean(match);
+      if (match?.dataset.slug) window.location.href = elRoutes.municipality(match.dataset.slug);
+    });
+  }
+
+  type ProvinceInfo = { name: string; slug: string; href: string; summary: string };
+  type TownMapFile = { ancho: number; alto: number; municipios: { codigo: string; nombre: string; d: string }[] };
+  type PartySeat = [acronym: string, seats: number, color: string];
+  type TownRow = [
+    slug: string,
+    code: string,
+    name: string,
+    province: string,
+    provinceSlug: string,
+    population: number,
+    councillors: number,
+    council2023?: PartySeat[],
+  ];
+
+  const councilLine = (seats?: PartySeat[]) => {
+    if (!seats?.length) return '';
+    const head = seats.slice(0, 4).map(([party, count]) => `${party} ${count}`).join(' · ');
+    return seats.length > 4 ? `2023: ${head} · +${seats.length - 4}` : `2023: ${head}`;
+  };
+
+  const layout = document.querySelector<HTMLElement>('[data-province-meta]');
+  const mapSvg = document.querySelector<SVGSVGElement>('#municipal-province-map');
+  const status = document.querySelector<HTMLElement>('[data-province-status]');
+  const submap = document.querySelector<HTMLElement>('[data-submap]');
+  const submapTitle = document.querySelector<HTMLElement>('[data-submap-title]');
+  const submapMeta = document.querySelector<HTMLElement>('[data-submap-meta]');
+  const submapHover = document.querySelector<HTMLElement>('[data-submap-hover]');
+  const submapCanvas = document.querySelector<HTMLElement>('[data-submap-canvas]');
+  const submapLink = document.querySelector<HTMLAnchorElement>('[data-submap-link]');
+  const submapClose = document.querySelector<HTMLButtonElement>('[data-submap-close]');
+
+  if (layout && mapSvg && status && submap && submapTitle && submapMeta && submapHover && submapCanvas && submapLink && submapClose) {
+    const meta = JSON.parse(layout.dataset.provinceMeta ?? '{}') as Record<string, ProvinceInfo>;
+    const mapsBase = layout.dataset.townMapsBase!;
+    const townsJsonUrl = layout.dataset.townsJson!;
+    const defaultStatus = status.textContent ?? '';
+
+    let townsByCodePromise: Promise<Map<string, TownRow>> | null = null;
+    const loadTownsByCode = () => {
+      if (!townsByCodePromise) {
+        townsByCodePromise = fetch(townsJsonUrl)
+          .then((res) => res.json())
+          .then((rows: unknown[]) => {
+            const index = new Map<string, TownRow>();
+            for (let i = 1; i < rows.length; i += 1) {
+              const row = rows[i] as TownRow;
+              index.set(row[1], row);
+            }
+            return index;
+          });
+      }
+      return townsByCodePromise;
+    };
+
+    const fmt = (n: number) => n.toLocaleString('es-ES', { useGrouping: 'always' });
+    let activeCode = '';
+
+    const openProvince = async (code: string) => {
+      const info = meta[code];
+      if (!info) return;
+      activeCode = code;
+      controller.select(code);
+      status.textContent = info.summary;
+      submap.hidden = false;
+      layout.classList.add('has-submap');
+      submapTitle.textContent = info.name;
+      submapMeta.textContent = info.summary.replace(`${info.name}: `, '');
+      submapLink.href = info.href;
+      submapLink.textContent = `Ver tabla completa de ${info.name}`;
+      submapHover.textContent = 'Cargando mapa de municipios…';
+      submapCanvas.innerHTML = '';
+
+      try {
+        const [mapRes, townsByCode] = await Promise.all([fetch(`${mapsBase}/${code}.json`), loadTownsByCode()]);
+        if (activeCode !== code) return;
+        if (!mapRes.ok) {
+          window.location.href = info.href;
+          return;
+        }
+        const mapData = (await mapRes.json()) as TownMapFile;
+        if (activeCode !== code) return;
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', `0 0 ${mapData.ancho} ${mapData.alto}`);
+        svg.setAttribute('class', 'town-submap');
+        svg.setAttribute('role', 'group');
+        svg.setAttribute('aria-label', `Municipios de ${info.name}`);
+
+        const defaultHover = `Pulsa un municipio de ${info.name} para abrir su ficha.`;
+        submapHover.textContent = defaultHover;
+
+        for (const item of mapData.municipios) {
+          const town = townsByCode.get(item.codigo);
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', item.d);
+
+          if (!town) {
+            path.setAttribute('class', 'town-submap__shared');
+            svg.appendChild(path);
+            continue;
+          }
+
+          const a = document.createElementNS(svgNS, 'a');
+          a.setAttribute('href', elRoutes.municipality(town[0]));
+          a.setAttribute('class', 'town-submap__town');
+          a.setAttribute('aria-label', `${town[2]}: ${fmt(town[5])} habitantes, ${town[6]} concejales`);
+          const lines = [`${fmt(town[5])} hab. · ${town[6]} concejales`];
+          const seatsLine = councilLine(town[7]);
+          if (seatsLine) lines.push(seatsLine);
+          a.setAttribute('data-tooltip', tooltip(town[2], ...lines));
+          a.appendChild(path);
+
+          const label = `${town[2]} · ${fmt(town[5])} hab. · ${town[6]} concejales`;
+          const show = () => { submapHover.textContent = label; };
+          const reset = () => { submapHover.textContent = defaultHover; };
+          a.addEventListener('pointerenter', show);
+          a.addEventListener('focus', show);
+          a.addEventListener('pointerleave', reset);
+          a.addEventListener('blur', reset);
+          svg.appendChild(a);
+        }
+
+        submapCanvas.innerHTML = '';
+        submapCanvas.appendChild(svg);
+      } catch {
+        submapHover.textContent = `No se pudo cargar el mapa. Abre la tabla de ${info.name}.`;
+      }
+    };
+
+    const controller = setupProvinceMap(mapSvg, (code) => {
+      void openProvince(code);
+    });
+
+    submapClose.addEventListener('click', () => {
+      activeCode = '';
+      controller.select('');
+      submap.hidden = true;
+      layout.classList.remove('has-submap');
+      status.textContent = defaultStatus;
+    });
+
+    for (const link of mapSvg.querySelectorAll<SVGAElement>('a[data-province]')) {
+      const code = link.dataset.province!;
+      const show = () => {
+        if (meta[code]) status.textContent = meta[code].summary;
+      };
+      const reset = () => {
+        status.textContent = activeCode && meta[activeCode] ? meta[activeCode].summary : defaultStatus;
+      };
+      link.addEventListener('pointerenter', show);
+      link.addEventListener('focus', show);
+      link.addEventListener('pointerleave', reset);
+      link.addEventListener('blur', reset);
+    }
+  }
+</script>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
+  .town-search {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 32rem;
+    margin-top: var(--space-6);
+  }
+  .town-search label { font-weight: 700; }
+  .town-search__row { display: flex; gap: var(--space-2); }
+  .town-search input {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+  }
+  .town-search button {
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .town-search__error { margin: 0; color: var(--color-ink-muted); }
+
+  .map-panel { margin-bottom: var(--space-5); }
+  .map-layout { display: grid; gap: var(--space-5); align-items: start; }
+  .map-layout.has-submap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .map-panel__status { margin: 0; font-weight: 700; min-height: 1.5em; }
+  .map-panel__wrap { max-width: 52rem; margin: 0 auto; padding: 4px; }
+  .map-layout.has-submap .map-panel__wrap { max-width: none; }
+
+  .submap {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .submap[hidden] { display: none; }
+  .submap__head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+  .submap__title { margin: 0; font-family: var(--font-display); font-size: 2.25rem; line-height: 0.95; }
+  .submap__meta { margin: 4px 0 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .submap__close {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .submap__close:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .submap__hover { margin: 0; font-size: var(--text-sm); font-weight: 700; min-height: 1.4em; }
+  .submap__canvas { width: 100%; display: flex; justify-content: center; }
+  .submap__canvas :global(.town-submap) {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: min(54vh, 420px);
+    height: auto;
+  }
+  .submap__canvas :global(.town-submap path) {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 0.9;
+    vector-effect: non-scaling-stroke;
+  }
+  .submap__canvas :global(.town-submap__shared) {
+    fill: var(--color-ink-subtle);
+    opacity: 0.25;
+  }
+  .submap__canvas :global(.town-submap__town) { cursor: pointer; }
+  .submap__canvas :global(.town-submap__town:focus),
+  .submap__canvas :global(.town-submap__town:focus-visible) { outline: none; }
+  .submap__canvas :global(.town-submap__town:hover path),
+  .submap__canvas :global(.town-submap__town:focus-visible path) {
+    fill: var(--color-highlight);
+    stroke-width: 2;
+  }
+  .submap__foot { margin: 0; padding-top: var(--space-2); border-top: var(--border-fine) solid var(--color-ink); }
+  .submap__table-link { font-weight: 700; }
+
+  .province-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-2);
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    list-style: none;
+  }
+  .province-list a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: var(--border-thin) solid var(--color-ink);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .province-list a:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .province-list span { font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .province-list a:hover span { color: inherit; }
+
+  @media (max-width: 900px) {
+    .map-layout.has-submap { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,553 +1,419 @@
 ---
+/**
+ * The front page of Electosfera (`/`).
+ * - While the count of a general election goes on (until `ACTIVE_COUNT_UNTIL`): its result first (Congress and
+ *   Senate), then the next election day in one block.
+ * - After that: a timeline from the last election to the next one, the next election day, and the archive.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { election } from '@eleccion/eleccion';
-import ElectionBanner from '@/components/home/ElectionBanner.astro';
-import Hero from '@/components/home/Hero.astro';
-import ProgramCard from '@/components/party/ProgramCard.astro';
-import CandidacyMap from '@/components/candidacies/CandidacyMap.astro';
-import Button from '@/components/ui/Button.astro';
+import HubNext from '@/components/hub/HubNext.astro';
+import HubResults from '@/components/hub/HubResults.astro';
+import HubTimeline from '@/components/hub/HubTimeline.astro';
+import ElectionMark from '@/components/ui/ElectionMark.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import { programs, publishedFirst, publishedPrograms, totalMeasures } from '@/lib/programs';
-import {
-  nationalPrograms,
-  provinceRegions,
-  provinces,
-  provincesOf,
-  regionalProgramsIn,
-  regionalRegions,
-} from '@/lib/presence';
-import { partySearchText } from '@/lib/party-search';
-import { sphereCategories } from '@/lib/sphere';
-import { compareText, formatNumber } from '@/lib/format';
-import { routes } from '@/lib/routes';
+import type { CalendarEvent } from '@/lib/election-data';
+import { splitByDate, type ElectionSummary } from '@/lib/elections';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { congressSnapshot, isCountActive, milestones, senateSnapshot, type CongressSnapshot } from '@/lib/hub';
+import { readResultsFile } from '@/lib/results-files';
+import type { ResultsFeed, SenateFeed } from '@/lib/results';
+import { routesFor } from '@/lib/routes';
 import { SITE_NAME } from '@/lib/site';
-import { tools } from '@/lib/tools';
-import { siteStructuredData } from '@/lib/structured-data';
+import { ABSOLUTE_MAJORITY } from '@eleccion/congreso';
+import { OTHER_PARTY_COLOR, resultsParties } from '@eleccion/resultados';
+import { SENATE_AUTONOMOUS_SEATS } from '@eleccion/senado';
 
-const nationalSorted = publishedFirst(nationalPrograms);
+const today = new Date().toISOString().slice(0, 10);
+const { past, next } = splitByDate(today);
+const daysTo = (date: string) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
+const plural = (count: number, one: string, many: string) => `${formatNumber(count)} ${count === 1 ? one : many}`;
 
-// Example parties for the placeholder of the search fields, by province code ('' = all provinces).
-// `local` are the parties of one region; `other` are the parties of the whole country.
-// `p` tells if the party has a published program: the list can hide the ones that have none.
-const nationalIds = new Set(nationalPrograms.map((program) => program.id));
-interface Example { a: string; p: boolean }
-const emptyExamples = () => ({ local: [] as Example[], other: [] as Example[] });
-const examplesByProvince: Record<string, { local: Example[]; other: Example[] }> = { '': emptyExamples() };
-for (const program of programs) {
-  const kind = nationalIds.has(program.id) ? 'other' : 'local';
-  for (const code of ['', ...provincesOf(program)]) {
-    (examplesByProvince[code] ??= emptyExamples())[kind].push({ a: program.acronym, p: program.hasProgram });
-  }
-}
-const examplesJson = JSON.stringify(examplesByProvince);
-// Example reforms (topics) for the placeholder of the hero search.
-const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'Educación', 'Impuestos', 'Energía'];
+// Elections on the same day go together: on 23 May 2027, the municipal and the 12 regional elections.
+const nextDate = next[0]?.date ?? null;
+const nextDay = nextDate
+  ? {
+      date: nextDate,
+      municipal: next.find((election) => election.date === nextDate && election.kind === 'municipales') ?? null,
+      regional: next.filter((election) => election.date === nextDate && election.kind === 'autonomicas'),
+    }
+  : null;
+
+// The calendar of the next election day: the one of its municipal election, else the one of its first election.
+const calendars = import.meta.glob<{ calendarEvents?: CalendarEvent[] }>('/src/data/**/calendario.ts', { eager: true });
+const nextCalendar = (() => {
+  const election = nextDay?.municipal ?? nextDay?.regional[0];
+  return election ? (calendars[`/src/data/${election.id}/calendario.ts`]?.calendarEvents ?? []) : [];
+})();
+
+// While the count goes on (`ACTIVE_COUNT` in hub.ts), its result leads the page. After it, the page shows the
+// timeline, and the election moves to «Archivo histórico».
+const pastWithArchive = past.map((election) => ({
+  election,
+  routes: routesFor(election.id),
+  congress: election.kind === 'generales' ? congressSnapshot(readResultsFile<ResultsFeed>('espana.json', election.id), resultsParties, OTHER_PARTY_COLOR) : null,
+  isActiveCount: isCountActive(election.id, today),
+}));
+
+const active = pastWithArchive.find((item) => item.isActiveCount && item.congress) ?? null;
+const activeSenateFeed = active ? readResultsFile<SenateFeed>('senado.json', active.election.id) : null;
+const activeSenate = senateSnapshot(activeSenateFeed, resultsParties, OTHER_PARTY_COLOR);
+// In the Senate the PSOE goes in most provinces inside a joint list (SDP), and alone in the rest: say it, or the
+// reader sees the PSOE twice.
+const sdpProvinces = new Set(
+  (activeSenateFeed?.areas ?? []).filter((area) => area.candidates.some((candidate) => candidate.partyId === 'sdp')).map((area) => area.province),
+).size;
+const senateNote = activeSenate?.parties.some((party) => party.id === 'sdp')
+  ? `SDP (Senado de Progreso) es la candidatura conjunta del PSOE con otros partidos en ${sdpProvinces} provincias. En las demás, el PSOE se presenta con su nombre.`
+  : undefined;
+const archived = pastWithArchive.filter((item) => item !== active);
+const lastPast = past[0] ?? null;
+
+const timelineFrom = lastPast?.date ?? today;
+const nextMilestones = nextDay ? milestones(nextCalendar, timelineFrom, nextDay.date) : [];
+
+const nextText = nextDay
+  ? [nextDay.municipal && 'Municipales', nextDay.regional.length > 0 && `${nextDay.regional.length} autonómicas`].filter(Boolean).join(' y ')
+  : '';
+
+const figuresLine = (election: ElectionSummary) =>
+  [
+    election.programs > 0 && plural(election.programs, 'programa analizado', 'programas analizados'),
+    election.parties > 0 && plural(election.parties, 'candidatura', 'candidaturas'),
+    election.debates > 0 && plural(election.debates, 'debate', 'debates'),
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
+// The poster of the archive: the six parties with most seats, and the rest as «Otros».
+const OTHERS_COLOR = '#757575';
+const posterSeats = (congress: CongressSnapshot) => ({
+  top: congress.parties.slice(0, 6),
+  others: congress.parties.slice(6).reduce((sum, party) => sum + party.seats, 0),
+});
 ---
 
 <BaseLayout
-  title={`${SITE_NAME}: programas electorales del ${election.shortName}, medida a medida`}
-  structuredData={siteStructuredData(Astro.site!)}
+  title={`${SITE_NAME}: programas electorales y elecciones en España`}
+  description="Los programas electorales leídos y clasificados, las encuestas, los calendarios y los resultados de cada elección en España."
+  canonicalPath="/"
+  hub
 >
-  <ElectionBanner />
-  <Hero examplesJson={examplesJson} topics={searchTopics} />
-
-  <!-- The election in one sentence, built from the counts of the data. -->
-  <section class="band" aria-labelledby="band-title">
-    <div class="container band__inner">
-      <h2 class="band__kicker" id="band-title">La elección en una frase</h2>
-      <p class="band__sentence">
-        {election.name} del <span class="band__date">{election.longDate}</span>. Se presentan{' '}
-        <b class="band__figure">{programs.length}</b>{' '}partidos y{' '}<b class="band__figure">{publishedPrograms.length}</b>{' '}han
-        publicado su programa. Aquí están sus{' '}<b class="band__figure">{formatNumber(totalMeasures)}</b>{' '}medidas, en{' '}
-        <a class="band__figure band__figure--link" href={routes.categories()}>{sphereCategories.length}</a>{' '}categorías.
-      </p>
+  <div class="ledger">
+    <div class="container ledger__row">
+      <p class="ledger__tagline">Programas electorales medida a medida, mapas, calendarios y resultados en España.</p>
     </div>
-  </section>
+  </div>
 
-  <CandidacyMap />
-
-  <section class="container" id="programas">
-    <SectionHeading title="Programas analizados">
-      <p>
-        Se incorporan los programas con fuente oficial disponible. {publishedPrograms.length} de los {programs.length} partidos que se
-        presentan han publicado ya el suyo. Cada partido tiene una esfera de su color.
-      </p>
-    </SectionHeading>
-
-    <div class="filters box" role="group" aria-label="Filtrar programas">
-      <label class="filters__field" for="party-search">
-        Partido
-        <input
-          id="party-search"
-          type="search"
-          placeholder="Bildu, PNV, Compromís…"
-          data-examples={examplesJson}
-          autocomplete="off"
+  <div class="container">
+    {active && active.congress ? (
+      <HubResults election={active.election} routes={active.routes} congress={active.congress} senate={activeSenate}
+        senateAutonomous={SENATE_AUTONOMOUS_SEATS}
+        senateNote={senateNote}
+        majority={ABSOLUTE_MAJORITY}
+      />
+    ) : (
+      nextDay && (
+        <HubTimeline
+          from={{ date: timelineFrom, shortName: lastPast?.shortName ?? 'Hoy', text: lastPast?.name ?? '', href: lastPast?.href }}
+          to={{ date: nextDay.date, shortName: (nextDay.municipal ?? nextDay.regional[0])?.shortName ?? '', text: nextText }}
+          today={today}
+          daysLeft={daysTo(nextDay.date)}
+          milestones={nextMilestones}
         />
-      </label>
-      <label class="filters__field" for="province-filter">
-        Provincia
-        <select id="province-filter">
-          <option value="">Todas las provincias</option>
-          {provinceRegions.map((region) => (
-            <optgroup label={region}>
-              {provinces
-                .filter((province) => province.region === region)
-                .sort((a, b) => compareText(a.name, b.name))
-                .map((province) => <option value={province.code} data-region={region}>{province.name}</option>)}
-            </optgroup>
-          ))}
-        </select>
-      </label>
-      <button class="filters__switch" type="button" id="published-filter" aria-pressed="true">
-        <span class="filters__track" aria-hidden="true"></span>
-        Solo con programa publicado
-      </button>
-      <p class="filters__summary" id="filter-summary" aria-live="polite"></p>
-    </div>
+      )
+    )}
 
-    <section class="group" data-group>
-      <h3>Ámbito estatal</h3>
-      <div class="program-grid">
-        {nationalSorted.map((program) => (
-          <div
-            class="card"
-            data-card={program.id}
-            data-provinces={provincesOf(program).join(' ')}
-            data-unpublished={String(!program.hasProgram)}
-            data-search={partySearchText(program)}
-          >
-            <ProgramCard program={program} />
-          </div>
-        ))}
-      </div>
-    </section>
+    {nextDay && (
+      <HubNext
+        date={nextDay.date}
+        daysLeft={daysTo(nextDay.date)}
+        municipal={nextDay.municipal}
+        regional={nextDay.regional}
+        from={{ date: timelineFrom, shortName: lastPast?.shortName ?? 'Hoy', text: lastPast?.name ?? '', href: lastPast?.href }}
+        today={today}
+        milestones={nextMilestones}
+      />
+    )}
 
-    <section class="group" data-group>
-      <h3>Partidos de ámbito autonómico y provincial</h3>
-      <div class="program-grid">
-        {regionalRegions.flatMap((region) =>
-          publishedFirst(regionalProgramsIn(region)).map((program) => (
-            <section class="region" data-group data-region={region}>
-              <h4>{region}</h4>
-              <div
-                class="card"
-                data-card={program.id}
-                data-provinces={provincesOf(program).join(' ')}
-                data-unpublished={String(!program.hasProgram)}
-                data-search={partySearchText(program)}
-              >
-                <ProgramCard program={program} />
-              </div>
-            </section>
-          )),
-        )}
-      </div>
-    </section>
+    {archived.length > 0 && (
+      <section class="archive" aria-labelledby="archivo-historico">
+        <SectionHeading title="Archivo histórico" headingId="archivo-historico">
+          <p>Especiales completos que permanecen abiertos para consultar programas, medidas, debates y resultados.</p>
+        </SectionHeading>
 
-    <p class="filters__empty box" id="filter-empty" hidden>
-      Ningún partido coincide con los filtros.
-      <Button id="show-all">Quitar los filtros</Button>
-    </p>
-  </section>
+        <div class="archive-list">
+          {archived.map(({ election, routes: elRoutes, congress }) => {
+            const seats = congress ? posterSeats(congress) : null;
+            return (
+              <article class="poster">
+                <div class="poster__bar">
+                  <span class="poster__tag">
+                    <ElectionMark kind={election.kind} size={18} />
+                    Archivo · {election.shortName}
+                  </span>
+                  <span class="poster__date">{formatLongDate(election.date)} · {election.place}</span>
+                </div>
 
-  <!-- The tools of the site, as the last section of the page. -->
-  <section class="container tools" aria-labelledby="tools-title">
-    <SectionHeading title="Otras formas de mirar la elección" headingId="tools-title" />
-    <div class="tools__grid">
-      {
-        tools.map((tool) => (
-          <a class="tools__cell" href={tool.href}>
-            <span class="tools__name">{tool.name}</span>
-            <span>{tool.text}</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
+                <div class="poster__body">
+                  <div class="poster__main">
+                    <h3 class="poster__title">
+                      <a href={election.href}>{election.name} {election.shortName}</a>
+                    </h3>
+                    {election.measures > 0 && <p class="poster__figure">{formatNumber(election.measures)} medidas</p>}
+                    {figuresLine(election) && <p class="poster__summary">{figuresLine(election)}</p>}
+                    {congress && seats && (
+                      <div class="poster-results" aria-label="Reparto de escaños del Congreso">
+                        <div class="poster-results__head">
+                          <span>Congreso ({congress.totalSeats} escaños)</span>
+                          <span>Participación: {congress.turnout.toFixed(1).replace('.', ',')} %</span>
+                        </div>
+                        <div
+                          class="poster-results__bar"
+                          role="img"
+                          aria-label={`Escaños: ${congress.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}
+                        >
+                          {seats.top.map((party) => (
+                            <span class="poster-results__seg" style={`flex:${party.seats};background:${party.color}`} title={`${party.acronym}: ${party.seats} escaños`} />
+                          ))}
+                          {seats.others > 0 && (
+                            <span class="poster-results__seg" style={`flex:${seats.others};background:${OTHERS_COLOR}`} title={`Otros: ${seats.others} escaños`} />
+                          )}
+                        </div>
+                        <ul class="poster-results__legend">
+                          {seats.top.map((party) => (
+                            <li><i style={`background:${party.color}`} aria-hidden="true"></i><b>{party.acronym}</b><span>{party.seats}</span></li>
+                          ))}
+                          {seats.others > 0 && (
+                            <li><i style={`background:${OTHERS_COLOR}`} aria-hidden="true"></i><b>Otros</b><span>{seats.others}</span></li>
+                          )}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+
+                  {election.kind === 'generales' && (
+                    <a class="poster__sphere" href={election.href} tabindex="-1" aria-hidden="true">
+                      <img src={elRoutes.asset('/halftone-sphere.svg')} alt="" width="420" height="420" loading="lazy" decoding="async" />
+                    </a>
+                  )}
+                </div>
+
+                <div class="poster__foot">
+                  <a class="poster__cta" href={congress ? elRoutes.results() : election.href}>
+                    {congress ? `Ver resultados del ${election.shortName}` : `Entrar al especial ${election.shortName}`}
+                  </a>
+                  {election.kind === 'generales' && (
+                    <nav class="poster__links" aria-label={`Accesos directos de ${election.shortName}`}>
+                      <a href={election.href}>Portada</a>
+                      <a href={elRoutes.parties()}>Partidos</a>
+                      <a href={elRoutes.categories()}>Categorías</a>
+                      <a href={elRoutes.debate()}>Debates</a>
+                      <a href={elRoutes.simulator()}>Simulador</a>
+                    </nav>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )}
+  </div>
 </BaseLayout>
 
 <script>
-  import Fuse from 'fuse.js';
-  import { fuzzyOptions, MIN_FUZZY_LENGTH } from '@/lib/fuzzy';
-  import { normalizeForSearch } from '@/lib/format';
-  import { HOME_PARAMS as params } from '@/lib/routes';
-
-  const searchInput = document.querySelector<HTMLInputElement>('#party-search')!;
-
-  // The placeholder of a search field shows three parties at random. It changes on each page load
-  // and when the province changes. With a province chosen, it prefers the parties of that region.
-  type Examples = Record<string, { local: { a: string; p: boolean }[]; other: { a: string; p: boolean }[] }>;
-  const shuffle = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5);
-  // Only short acronyms (2 to 5 letters or digits, no accents) are good examples: "PP", "ERC", "BNG".
-  // Long ones, such as "AUTÓNOMOS", look like words and do not read as a party.
-  const isShortAcronym = (acronym: string) => /^[A-Za-z0-9]{2,5}$/.test(acronym);
-  // The examples are only parties that the list shows: with the switch "solo con programa publicado"
-  // on, a party without a program is not an example.
-  const showExamples = (input: HTMLInputElement, province: string, onlyPublished = true) => {
-    try {
-      const examples: Examples = JSON.parse(input.dataset.examples ?? '{}');
-      const entry = examples[province] ?? examples[''];
-      if (!entry) return;
-      const usable = (list: { a: string; p: boolean }[]) =>
-        list.filter((example) => (!onlyPublished || example.p) && isShortAcronym(example.a)).map((example) => example.a);
-      const local = usable(entry.local);
-      const other = usable(entry.other);
-      const picked = [...shuffle([...new Set(local)]).slice(0, 2), ...shuffle([...new Set(other)])]
-        .filter((acronym, index, all) => all.indexOf(acronym) === index)
-        .slice(0, 3);
-      if (picked.length === 3) input.placeholder = `${input.dataset.placeholderPrefix ?? ''}${picked.join(', ')}…`;
-    } catch {
-      /* Keep the placeholder from the HTML. */
-    }
+  // The page is built once a day: the countdowns use the date of the reader.
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86_400_000;
+  const daysFor = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return Date.UTC(y, m - 1, d) / 86_400_000 - today;
   };
-  // The hero search finds parties and reforms: its placeholder mixes two parties and one topic.
-  const heroSearch = document.querySelector<HTMLInputElement>('#hero-q')!;
-  try {
-    const examples: Examples = JSON.parse(heroSearch.dataset.examples ?? '{}');
-    const topics: string[] = JSON.parse(heroSearch.dataset.topics ?? '[]');
-    // Only parties with a published program: the search finds measures, and the others have none.
-    const parties = shuffle(
-      [...new Set([...(examples['']?.local ?? []), ...(examples['']?.other ?? [])].filter((example) => example.p).map((example) => example.a))].filter(isShortAcronym),
-    ).slice(0, 2);
-    const topic = shuffle(topics).slice(0, 1);
-    if (parties.length === 2 && topic.length === 1) {
-      // A shorter lead on a narrow screen, so that the examples fit in the field.
-      const lead = matchMedia('(max-width: 640px)').matches ? 'Partido o reforma: ' : 'Busca un partido o una reforma: ';
-      heroSearch.placeholder = `${lead}${shuffle([...parties, ...topic]).join(', ')}…`;
-    }
-  } catch {
-    /* Keep the placeholder from the HTML. */
+
+  const numEl = document.getElementById('hub-countdown-num');
+  if (numEl?.dataset.election) numEl.textContent = Math.max(0, daysFor(numEl.dataset.election)).toLocaleString('es-ES');
+  const inlineEl = document.getElementById('hub-countdown-inline');
+  if (inlineEl?.dataset.election) {
+    const days = daysFor(inlineEl.dataset.election);
+    inlineEl.textContent = days > 1 ? `Faltan ${days.toLocaleString('es-ES')} días` : days === 1 ? 'Mañana' : 'Hoy';
   }
-  const provinceSelect = document.querySelector<HTMLSelectElement>('#province-filter')!;
-  const publishedSwitch = document.querySelector<HTMLButtonElement>('#published-filter')!;
-  const summary = document.querySelector<HTMLElement>('#filter-summary')!;
-  const emptyMessage = document.querySelector<HTMLElement>('#filter-empty')!;
-  const showAllButton = document.querySelector<HTMLButtonElement>('#show-all')!;
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-card]')];
-  // Innermost groups first, so an outer group already sees its empty subgroups hidden.
-  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')].reverse();
-  const totalParties = new Set(cards.map((card) => card.dataset.card)).size;
-
-  // Fuzzy index over the names, the acronym and the regions of each card (data-search).
-  const fuse = new Fuse(
-    cards.map((card) => ({ card, text: card.dataset.search ?? '' })),
-    { ...fuzzyOptions, keys: ['text'] },
-  );
-  const cardsMatching = (query: string): Set<HTMLElement> | null => {
-    if (!query) return null;
-    if (query.length < MIN_FUZZY_LENGTH) {
-      return new Set(cards.filter((card) => card.dataset.search!.includes(query)));
-    }
-    return new Set(fuse.search(query).map((result) => result.item.card));
-  };
-
-  const applyFilters = () => {
-    const searchQuery = normalizeForSearch(searchInput.value);
-    const matches = cardsMatching(searchQuery);
-    const province = provinceSelect.value;
-    const onlyPublished = publishedSwitch.getAttribute('aria-pressed') === 'true';
-    // A regional party of several regions (EH Bildu) shows in each one. With a province
-    // chosen, it shows only in the group of the region of that province.
-    const region = province ? provinceSelect.selectedOptions[0].dataset.region : undefined;
-    const visibleParties = new Set<string>();
-    for (const card of cards) {
-      const inProvince = !province || card.dataset.provinces!.split(' ').includes(province);
-      const cardRegion = card.closest<HTMLElement>('[data-region]')?.dataset.region;
-      const inRegion = !region || !cardRegion || cardRegion === region;
-      const inSearch = !matches || matches.has(card);
-      const show = inProvince && inRegion && inSearch && !(onlyPublished && card.dataset.unpublished === 'true');
-      card.hidden = !show;
-      if (show) visibleParties.add(card.dataset.card!);
-    }
-    for (const group of groups) {
-      group.hidden = !group.querySelector('[data-card]:not([hidden])');
-    }
-    const place = province ? ` en ${provinceSelect.selectedOptions[0].textContent}` : '';
-    summary.textContent = `${visibleParties.size} de ${totalParties} partidos${place}`;
-    emptyMessage.hidden = visibleParties.size > 0;
-
-    const url = new URL(location.href);
-    if (searchInput.value.trim()) url.searchParams.set(params.search, searchInput.value.trim());
-    else url.searchParams.delete(params.search);
-    if (province) url.searchParams.set(params.province, province);
-    else url.searchParams.delete(params.province);
-    if (onlyPublished) url.searchParams.delete(params.showAll);
-    else url.searchParams.set(params.showAll, '1');
-    history.replaceState(null, '', url);
-  };
-
-  const query = new URLSearchParams(location.search);
-  const initialProvince = query.get(params.province);
-  if (initialProvince && [...provinceSelect.options].some((option) => option.value === initialProvince)) {
-    provinceSelect.value = initialProvince;
-  }
-  if (query.get(params.showAll) === '1') publishedSwitch.setAttribute('aria-pressed', 'false');
-  searchInput.value = query.get(params.search) ?? '';
-
-  searchInput.addEventListener('input', applyFilters);
-  // The example parties follow the filters: the province and the switch of published programs.
-  const updateExamples = () =>
-    showExamples(searchInput, provinceSelect.value, publishedSwitch.getAttribute('aria-pressed') === 'true');
-  // The map of candidacies shares the province with this filter, in both directions.
-  const PROVINCE_EVENT = 'province:select';
-  provinceSelect.addEventListener('change', () => {
-    updateExamples();
-    applyFilters();
-    document.dispatchEvent(new CustomEvent(PROVINCE_EVENT, { detail: { code: provinceSelect.value, source: 'filter' } }));
-  });
-  document.addEventListener(PROVINCE_EVENT, (event) => {
-    const { code, source } = (event as CustomEvent<{ code: string; source: string }>).detail;
-    if (source === 'filter' || provinceSelect.value === code) return;
-    provinceSelect.value = code;
-    updateExamples();
-    applyFilters();
-  });
-  updateExamples();
-  publishedSwitch.addEventListener('click', () => {
-    publishedSwitch.setAttribute('aria-pressed', String(publishedSwitch.getAttribute('aria-pressed') !== 'true'));
-    updateExamples();
-    applyFilters();
-  });
-  showAllButton.addEventListener('click', () => {
-    searchInput.value = '';
-    provinceSelect.value = '';
-    publishedSwitch.setAttribute('aria-pressed', 'false');
-    updateExamples();
-    applyFilters();
-    document.dispatchEvent(new CustomEvent(PROVINCE_EVENT, { detail: { code: '', source: 'filter' } }));
-  });
-  applyFilters();
 </script>
 
 <style>
-  /* The election in one sentence: the yellow band. Text is black on yellow in both themes. */
-  .band {
-    background: var(--color-highlight);
-    color: var(--color-on-highlight);
-    border-top: var(--border-thick) solid var(--color-ink);
-    border-bottom: var(--border-thick) solid var(--color-ink);
-  }
-  .band__inner {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: baseline;
-    gap: var(--space-2) var(--space-6);
-    padding-block: 30px;
-  }
-  /* The label: a small ink plate, like the tags of the site. */
-  .band__kicker {
-    margin: 0;
-    padding: 6px 10px;
-    background: var(--color-on-highlight);
-    color: var(--color-highlight);
-    font: 700 0.875rem / 1.1 var(--font-body);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .band__sentence {
-    margin: 0;
-    max-width: 52ch;
-    font-size: clamp(1.25rem, 2.2vw, 1.625rem);
-    line-height: 1.5;
-    font-weight: 600;
-    text-wrap: pretty;
-  }
-  .band__date { font-weight: 800; }
-  /* The numbers: large display figures on an ink plate. The plate wraps with its line. */
-  .band__figure {
-    display: inline-block;
-    margin-inline: 0.06em;
-    padding: 0.06em 0.22em 0.02em;
-    background: var(--color-on-highlight);
-    color: var(--color-highlight);
-    font: 900 1.5em / 0.95 var(--font-display);
-    font-variant-numeric: tabular-nums;
-    vertical-align: -0.08em;
-    text-decoration: none;
-  }
-  a.band__figure--link:hover,
-  a.band__figure--link:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: var(--border-thick) solid var(--color-on-highlight); }
-  @media (max-width: 720px) {
-    .band__inner { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
-    .band__kicker { justify-self: start; }
-  }
-
-  .filters {
-    position: sticky;
-    top: 84px;
-    z-index: var(--z-sticky);
+  /* ---- Ledger strip ---- */
+  .ledger { border-bottom: var(--border-fine) solid var(--color-ink); background: var(--color-paper); }
+  .ledger__row {
     display: flex;
     flex-wrap: wrap;
-    align-items: end;
-    gap: 12px 20px;
-    padding: 14px var(--space-4);
-    background: var(--color-paper);
-  }
-  /* The filters stick 9px below the header. This strip of paper covers that gap (and goes under the header),
-     so the cards that scroll behind the filters do not show through it. */
-  .filters::before {
-    content: '';
-    position: absolute;
-    left: calc(-1 * var(--border-thick));
-    right: calc(-1 * var(--border-thick));
-    bottom: calc(100% + var(--border-thick));
-    height: 16px;
-    background: var(--color-paper);
-    pointer-events: none;
-  }
-  .filters__field { display: grid; gap: 6px; font: 700 1rem var(--font-body); }
-  .filters__field select,
-  .filters__field input {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: min(100%, 260px);
-    min-height: 48px;
-    border: var(--border-thick) solid var(--color-ink);
-    border-radius: 0;
-    padding: 7px 12px;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font: 600 1rem var(--font-body);
-  }
-  .filters__field input::placeholder { color: var(--color-ink-muted); opacity: 1; }
-  /* The select text sits at the left and the arrow at the right edge, like the search field. */
-  .filters__field select { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .filters__field select::picker-icon { margin-left: auto; }
-  .filters__switch {
-    display: inline-flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 7px var(--space-3);
-    border: var(--border-thick) solid var(--color-ink);
-    border-radius: 0;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font: 700 1rem var(--font-body);
-    cursor: pointer;
+    gap: var(--space-2) var(--space-5);
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: var(--text-sm);
   }
-  .filters__switch:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
-  /* Switch: the knob moves right and the track fills with ink when on. */
-  .filters__track {
-    position: relative;
-    flex: none;
-    width: 38px;
-    height: 20px;
-    border: var(--border-thick) solid currentColor;
-    background: transparent;
-  }
-  .filters__track::after {
-    content: '';
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 10px;
-    height: 10px;
-    background: currentColor;
-    transition: transform var(--duration-base);
-  }
-  .filters__switch[aria-pressed='true'] .filters__track { background: currentColor; }
-  .filters__switch[aria-pressed='true'] .filters__track::after {
-    background: var(--color-paper);
-    transform: translateX(18px);
-  }
-  .filters__switch[aria-pressed='true']:hover .filters__track::after { background: var(--color-highlight); }
-  .filters__summary { margin: 0 0 10px auto; font: 700 1rem var(--font-body); }
-  .filters__empty {
-    margin-top: var(--space-6);
-    padding: 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 18px;
-    font-weight: 600;
-  }
-  .filters__empty[hidden], .card[hidden], [data-group][hidden] { display: none; }
-  /* Phone: one column. The fields and the switch fill the width and the summary comes last. */
-  @media (max-width: 560px) {
-    .filters::before { display: none; } /* on a phone the filters do not stick */
-    .filters {
-      position: static;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-3);
-      padding: var(--space-3);
-    }
-    .filters__field select,
-    .filters__field input { min-width: 0; }
-    .filters__switch { width: 100%; box-sizing: border-box; }
-    .filters__summary { margin: 0; text-align: right; }
-    .group { margin-top: var(--space-6); }
-  }
+  .ledger__tagline { margin: 0; font-weight: 600; color: var(--color-ink-muted); }
 
-  /* The tools: ink cells with a gap of paper between them. Three columns on a wide screen, two on a tablet
-     and one on a phone, so a cell never stays alone in a row. The name follows the width of its cell. */
-  .tools { margin-bottom: var(--space-8); }
-  .tools__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--border-thick);
-  }
-  @media (max-width: 1023px) {
-    .tools__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 559px) {
-    .tools__grid { grid-template-columns: minmax(0, 1fr); }
-  }
-  .tools__cell {
-    container-type: inline-size;
+  /* ---- Poster of the archive: paper and ink of the theme (light in the light theme, black in the dark one) ---- */
+  .poster {
+    --poster-bg: var(--color-paper);
+    --poster-fg: var(--color-ink);
+    --poster-muted: var(--color-ink-muted);
+    --poster-divider: color-mix(in srgb, var(--color-ink) 25%, var(--color-paper));
+    --poster-rule: var(--color-ink);
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 28px 24px;
-    background: var(--color-ink);
-    color: var(--color-paper);
+    justify-content: space-between;
+    background: var(--poster-bg);
+    color: var(--poster-fg);
+    border-top: 8px solid var(--color-highlight);
+    border-bottom: 8px solid var(--color-highlight);
+    border-left: var(--border-thick) solid var(--color-ink);
+    border-right: var(--border-thick) solid var(--color-ink);
+    padding: clamp(20px, 3vw, 34px);
+    overflow: hidden;
+  }
+  .poster__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--poster-rule);
+    margin-bottom: var(--space-4);
+  }
+  .poster__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 10px;
+    background: var(--color-highlight);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-on-highlight);
+    --mark-accent: var(--color-on-highlight);
+  }
+  .poster__date { font-size: var(--text-sm); font-weight: 700; color: var(--poster-fg); }
+  .poster__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(180px, 0.78fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .poster__main { display: grid; gap: var(--space-3); min-width: 0; }
+  .poster__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+    font-weight: 900;
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+  .poster__title a { color: var(--poster-fg); text-decoration: none; }
+  .poster__title a:hover,
+  .poster__title a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .poster__figure {
+    display: inline-block;
+    justify-self: start;
+    margin: 0;
+    padding: 2px 8px;
+    background: var(--color-highlight);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: var(--color-on-highlight);
+    font-variant-numeric: tabular-nums;
+  }
+  .poster__summary { margin: 0; font-size: var(--text-base); font-weight: 600; color: var(--poster-fg); }
+
+  .poster-results {
+    margin-top: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--poster-divider);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .poster-results__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--poster-muted);
+  }
+  .poster-results__bar { display: flex; height: 15px; gap: 2px; background: var(--poster-bg); }
+  .poster-results__seg { display: block; min-width: 3px; }
+  .poster-results__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .poster-results__legend li { display: inline-flex; align-items: center; gap: 5px; }
+  .poster-results__legend i { display: inline-block; width: 10px; height: 10px; flex: none; }
+  .poster-results__legend b { font-weight: 700; color: var(--poster-fg); }
+  .poster-results__legend span { color: var(--poster-muted); }
+
+  .poster__sphere { display: block; width: 100%; max-width: 320px; justify-self: end; background: transparent; }
+  .poster__sphere:hover,
+  .poster__sphere:focus-visible { background: transparent; }
+  .poster__sphere img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+
+  .poster__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 2px solid var(--poster-rule);
+  }
+  .poster__cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    font-weight: 900;
+    font-size: var(--text-md);
     text-decoration: none;
   }
-  .tools__cell:hover,
-  .tools__cell:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .tools__name {
-    font-family: var(--font-display);
-    font-weight: 900;
-    /* The longest name (CATEGORÍAS) is about 0.5em per letter: it fits the width of the cell. */
-    font-size: clamp(2rem, 17cqi, 3.5rem);
-    line-height: 0.95;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
+  .poster__cta:hover,
+  .poster__cta:focus-visible { background: var(--poster-fg); color: var(--poster-bg); }
+  .poster__links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+  .poster__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 4px;
+    color: var(--poster-fg);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
   }
+  .poster__links a:hover,
+  .poster__links a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); text-decoration: none; }
 
-  .group { margin-top: 40px; }
-  .group > h3 { font-size: clamp(2.25rem, 5vw, 3.25rem); margin-bottom: 20px; }
-  /* The program cards: cells that share their borders. Each cell has a border at its right and bottom,
-     and the grid has one at its top and left. */
-  .program-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    border-top: var(--border-thick) solid var(--color-ink);
-    border-left: var(--border-thick) solid var(--color-ink);
-  }
-  .program-grid > .card,
-  .program-grid > .region {
-    min-width: 0;
-    border-right: var(--border-thick) solid var(--color-ink);
-    border-bottom: var(--border-thick) solid var(--color-ink);
-  }
-  /* One grid of party cards. Each card has the name of its region above it. */
-  .region { display: flex; flex-direction: column; }
-  .region .card { flex: 1; }
-  /* The region: a label over the card, in the display type, with a fine rule under it. */
-  .region h4 {
-    margin: 0 24px;
-    padding: 20px 0 8px;
-    border-bottom: var(--border-fine) solid var(--color-ink);
-    font: 900 clamp(1.5rem, 2.4vw, 1.875rem) / 1 var(--font-display);
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-  }
-  .region .card :global(.program-card) { padding-top: 16px; }
-  @media (max-width: 560px) {
-    .region h4 { margin-inline: 18px; padding-top: 16px; }
+  .archive { margin-bottom: var(--space-8); }
+  .archive :global(.section-heading) { margin-top: 0; }
+  .archive-list { display: grid; gap: var(--space-6); }
+
+  @media (max-width: 820px) {
+    .poster__body { grid-template-columns: 1fr; }
+    .poster__sphere { max-width: 240px; justify-self: start; }
   }
 </style>

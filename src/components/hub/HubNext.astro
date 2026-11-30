@@ -1,0 +1,233 @@
+---
+/**
+ * The next election day on the front page, in one block: the countdown, the map of the regional elections, the list
+ * of the territories, the municipal elections, and «Fechas»: the timeline from the last election to this one.
+ */
+import HubTimeline from '@/components/hub/HubTimeline.astro';
+import ElectionMark from '@/components/ui/ElectionMark.astro';
+import type { ElectionSummary } from '@/lib/elections';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { geography } from '@/lib/geography';
+import type { Milestone } from '@/lib/hub';
+import { totalCouncillors } from '@/lib/municipalities';
+import { routesFor } from '@/lib/routes';
+import { REGION_PROVINCES } from '@/lib/regional-provinces';
+
+interface Props {
+  date: string;
+  daysLeft: number;
+  municipal: ElectionSummary | null;
+  regional: ElectionSummary[];
+  /** The last election day: the start of the timeline. */
+  from: { date: string; shortName: string; text: string; href?: string };
+  today: string;
+  milestones: Milestone[];
+}
+
+const { date, daysLeft, municipal, regional, from, today, milestones } = Astro.props;
+const shortName = municipal?.shortName ?? regional[0]?.shortName ?? '';
+const kinds = [municipal && 'Municipales', regional.length > 0 && 'autonómicas'].filter(Boolean).join(' y ');
+const title = `${shortName} · ${kinds.charAt(0).toUpperCase()}${kinds.slice(1)}`;
+const munRoutes = municipal ? routesFor(municipal.id) : null;
+
+const provinceByCode = new Map(geography.provinces.map((province) => [province.code, province]));
+const regions = regional.map((election) => ({
+  election,
+  provinces: (REGION_PROVINCES[election.id.split('/').at(-1)!] ?? []).map((code) => provinceByCode.get(code)!).filter(Boolean),
+}));
+const votingCodes = new Set(regions.flatMap((region) => region.provinces.map((province) => province.code)));
+const otherProvinces = geography.provinces.filter((province) => !votingCodes.has(province.code));
+const sortedRegional = [...regional].sort((a, b) => a.place.localeCompare(b.place, 'es'));
+const { canaryIslands, cityInset } = geography;
+---
+
+<section class="next" aria-labelledby="hub-next-title">
+  <header class="next__head">
+    <h2 id="hub-next-title">{title}</h2>
+    <p class="next__countdown">
+      <strong id="hub-countdown-num" data-election={date}>{formatNumber(Math.max(0, daysLeft))}</strong>
+      <span>días · {formatLongDate(date)}</span>
+    </p>
+  </header>
+
+  <div class="next__grid">
+    {regions.length > 0 && (
+      <div class="next__col next__col--map">
+        <h3><ElectionMark kind="autonomicas" size={20} class="next__mark" />Autonómicas en {regions.length} territorios</h3>
+        <p class="next__status" data-hub-region-status aria-live="polite">Pulsa una comunidad para abrir su especial.</p>
+        <svg
+          class="next-map"
+          viewBox={`0 0 ${geography.width} ${geography.height}`}
+          role="group"
+          aria-label={`Mapa de los territorios con elecciones autonómicas el ${formatLongDate(date)}`}
+        >
+          <defs>
+            <pattern id="hub-trama" width="9" height="9" patternUnits="userSpaceOnUse">
+              <circle cx="4.5" cy="4.5" r="1.4" class="next-map__dot" />
+            </pattern>
+          </defs>
+          <rect class="next-map__frame" x={canaryIslands.x} y={canaryIslands.y} width={canaryIslands.width} height={canaryIslands.height} />
+          <rect class="next-map__frame" x={cityInset.x} y={cityInset.y} width={cityInset.width} height={cityInset.height} />
+          {otherProvinces.map((province) => <path class="next-map__other" d={province.path} />)}
+          {regions.map(({ election, provinces }) => (
+            <a href={election.href} class="next-map__region" data-hub-region={election.place} aria-label={`Abrir ${election.name} (${election.place})`}>
+              <title>{election.place}</title>
+              {provinces.map((province) => <path class="next-map__shape" d={province.path} />)}
+            </a>
+          ))}
+        </svg>
+        <p class="next__key"><i aria-hidden="true"></i>Autonómicas y municipales <span>· Trama: solo municipales</span></p>
+      </div>
+    )}
+
+    {regions.length > 0 && (
+      <div class="next__col">
+        <h3>Dónde hay autonómicas</h3>
+        <ul class="next__places">
+          {sortedRegional.map((election) => <li><a href={election.href}>{election.place}</a></li>)}
+        </ul>
+        <a class="next__more" href="/2027/autonomicas/">Todas las autonómicas</a>
+      </div>
+    )}
+
+    {municipal && munRoutes && (
+      <div class="next__col">
+        <h3><ElectionMark kind="municipales" size={20} class="next__mark" />Municipales en toda España</h3>
+        <dl class="next__kpis">
+          <div><dt>Municipios</dt><dd>{formatNumber(municipal.municipalities)}</dd></div>
+          <div><dt>Concejales</dt><dd>{formatNumber(totalCouncillors)}</dd></div>
+        </dl>
+        <p class="next__note">
+          Cada municipio elige su pleno, y el pleno elige al alcalde. Los residentes de la UE y de 13 países con acuerdo de
+          reciprocidad también votan si se inscriben a tiempo en el censo electoral.
+        </p>
+        <div class="next__actions">
+          <a class="next__btn next__btn--primary" href={munRoutes.municipalities()}>Buscar mi municipio</a>
+          <a class="next__btn" href={munRoutes.calendar()}>Calendario {municipal.shortName}</a>
+        </div>
+      </div>
+    )}
+  </div>
+
+  {milestones.length > 0 && (
+    <div class="next__dates">
+      <h3>Fechas</h3>
+      <HubTimeline
+        from={from}
+        to={{ date, shortName, text: kinds.charAt(0).toUpperCase() + kinds.slice(1) }}
+        today={today}
+        daysLeft={daysLeft}
+        milestones={milestones}
+        embedded
+      />
+    </div>
+  )}
+</section>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-hub-region-status]');
+  if (status) {
+    const initial = status.textContent ?? '';
+    for (const link of document.querySelectorAll<SVGAElement>('a[data-hub-region]')) {
+      const show = () => { status.textContent = link.dataset.hubRegion!; };
+      const reset = () => { status.textContent = initial; };
+      link.addEventListener('pointerenter', show);
+      link.addEventListener('focus', show);
+      link.addEventListener('pointerleave', reset);
+      link.addEventListener('blur', reset);
+    }
+  }
+</script>
+
+<style>
+  .next { margin: 0 0 var(--space-8); border: var(--border-thick) solid var(--color-ink); background: var(--color-paper); }
+  .next__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    border-bottom: var(--border-thick) solid var(--color-ink);
+  }
+  .next__head h2 { margin: 0; font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 0.92; color: inherit; }
+  .next__countdown { display: flex; align-items: baseline; gap: var(--space-2); margin: 0; }
+  .next__countdown strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 0.85;
+    font-variant-numeric: tabular-nums;
+  }
+  .next__countdown span { font-size: var(--text-sm); font-weight: 700; }
+
+  .next__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr); }
+  .next__col { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+  .next__col + .next__col { border-left: var(--border-thick) solid var(--color-ink); }
+  .next__col h3 { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-family: var(--font-body); font-size: var(--text-base); font-weight: 900; text-transform: none; line-height: 1.2; }
+  .next__col :global(.next__mark) { --mark-accent: var(--color-highlight); flex: none; }
+  .next__status { margin: 0; min-height: 1.4em; font-size: var(--text-sm); font-weight: 700; }
+
+  .next-map { display: block; width: 100%; height: auto; }
+  .next-map__frame { fill: none; stroke: var(--color-ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .next-map__dot { fill: var(--color-ink); opacity: 0.32; }
+  .next-map__other {
+    fill: url(#hub-trama);
+    stroke: color-mix(in srgb, var(--color-ink) 30%, var(--color-paper));
+    stroke-width: 0.75;
+    vector-effect: non-scaling-stroke;
+  }
+  .next-map__region { cursor: pointer; }
+  .next-map__region:focus { outline: none; }
+  .next-map__shape { fill: var(--color-highlight); stroke: var(--color-fixed-dark); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  .next-map__region:hover .next-map__shape,
+  .next-map__region:focus-visible .next-map__shape { fill: var(--color-ink); stroke: var(--color-highlight); stroke-width: 2.5; }
+  .next__key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: var(--text-xs); font-weight: 700; }
+  .next__key i { width: 12px; height: 12px; background: var(--color-highlight); outline: 1px solid var(--color-ink); }
+  .next__key span { font-weight: 600; color: var(--color-ink-muted); }
+
+  /* One column beside the map (as tall as the map); two columns when the map is above. */
+  .next__places { margin: 0; padding: 0; list-style: none; column-gap: var(--space-4); }
+  .next__places li { break-inside: avoid; border-bottom: var(--border-hairline) solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper)); }
+  .next__places a { display: block; padding: 7px 0; color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; }
+  .next__places a:hover,
+  .next__places a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .next__more { margin-top: auto; font-weight: 700; color: var(--color-ink); }
+
+  .next__kpis { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin: 0; }
+  .next__kpis dt { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); }
+  .next__kpis dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 2.4rem; font-weight: 900; line-height: 0.95; font-variant-numeric: tabular-nums; }
+  .next__note { margin: 0; font-size: var(--text-sm); }
+  /* «Fechas»: the timeline under the three columns, across all the block. */
+  .next__dates { padding: var(--space-4) var(--space-4) var(--space-2); border-top: var(--border-thick) solid var(--color-ink); }
+  .next__dates h3 { margin: 0 0 var(--space-2); font-family: var(--font-body); font-size: var(--text-base); font-weight: 900; text-transform: none; }
+  .next__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); }
+  .next__btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: var(--border-thick) solid var(--color-ink);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .next__btn--primary { background: var(--color-ink); color: var(--color-paper); }
+  .next__btn:hover,
+  .next__btn:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  @media (max-width: 1024px) {
+    .next__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .next__col--map { grid-column: 1 / -1; }
+    .next__places { columns: 2; }
+    .next__col + .next__col { border-left: 0; border-top: var(--border-thick) solid var(--color-ink); }
+    .next__col:last-child { border-left: var(--border-thick) solid var(--color-ink); }
+  }
+  @media (max-width: 640px) {
+    .next__grid { grid-template-columns: 1fr; }
+    .next__col:last-child { border-left: 0; }
+  }
+</style>

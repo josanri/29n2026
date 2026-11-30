@@ -15,44 +15,15 @@
  * Escaños y muestra: de la tabla de Mapa Electoral o de la fuente que indica el comentario de cada línea, salvo los leídos en la página original (Sigma Dos 9 nov,
  * SocioMétrica 8 y 15 nov, 40dB. 15 nov y GAD3). En «Frente Amplio» se usa la suma del agregador, igual que en el porcentaje.
  */
+import type { Poll as SharedPoll, PollParty as SharedPollParty, Pollster } from '@/lib/election-data';
 
 export type PollPartyId =
   | 'pp' | 'psoe' | 'vox' | 'sumar' | 'fa' | 'podemos' | 'salf'
   | 'erc' | 'junts' | 'bildu' | 'pnv' | 'bng' | 'cc' | 'upn' | 'adelante';
 
-export interface PollParty {
-  id: PollPartyId;
-  acronym: string;
-  /** Nombre corto para la etiqueta al final de la línea, si las siglas son largas. */
-  short?: string;
-  /** `false`: la gráfica lo oculta al abrir la página; la leyenda lo muestra. */
-  shown?: boolean;
-  /** El color habitual del partido (los mismos de `congreso.ts`). */
-  color: string;
-}
-
-export interface Pollster {
-  id: string;
-  name: string;
-  /** Medio que publica sus encuestas. */
-  media: string;
-  /** Página oficial de la encuestadora o del medio donde publica. */
-  url: string;
-}
-
-export interface Poll {
-  pollster: string;
-  /** Fecha de publicación, AAAA-MM-DD. */
-  date: string;
-  url: string;
-  checked: boolean;
-  /** Porcentaje de voto estimado. `null`: la encuesta no lo publica. */
-  values: Partial<Record<PollPartyId, number | null>>;
-  /** Entrevistas de la muestra, si la publicación lo dice. Sin el dato, la gráfica usa `DEFAULT_SAMPLE`. */
-  sample?: number;
-  /** Escaños estimados: un número o la horquilla [mínimo, máximo] que publica la encuestadora. */
-  seats?: Partial<Record<PollPartyId, number | [number, number] | null>>;
-}
+export type PollParty = SharedPollParty<PollPartyId>;
+export type Poll = SharedPoll<PollPartyId>;
+export type { Pollster };
 
 /** El día en que Sumar pasa a llamarse Frente Amplio. */
 export const FRENTE_AMPLIO_FROM = '2026-10-16';

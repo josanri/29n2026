@@ -59,7 +59,8 @@ const buildSphere = () => {
   }
   grid.sort((a, b) => a.dist - b.dist);
   const points = grid.slice(0, total);
-  const radius = points[points.length - 1].dist + 0.5;
+  // An election without programs yet has no measures: the sphere is empty.
+  const radius = (points.at(-1)?.dist ?? 0) + 0.5;
 
   // The light comes from the top left.
   const [lx, ly, lz] = [-0.5, -0.6, 0.62];

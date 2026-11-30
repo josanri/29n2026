@@ -10,14 +10,7 @@
  * Para añadir una postura: una línea más, con el tema, el partido, el lado, las medidas y una nota corta
  * que explique la postura con las palabras del programa. Revisión editorial: 14 de noviembre de 2026 (segunda lectura completa de los programas).
  */
-
-export interface Stance {
-  topic: string;
-  party: string;
-  side: 'a' | 'b' | 'matiz';
-  measures: number[];
-  note: string;
-}
+import type { Stance } from '@/lib/election-data';
 
 export const stances: Stance[] = [
   // Inmigración y regularización

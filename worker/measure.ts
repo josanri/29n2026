@@ -152,9 +152,9 @@ export function renderMeasureHtml(
   const chCid = attr(cids.chip);
   const bCid = cids.page && cids.button ? ` ${cids.page}="true" ${cids.button}="true"` : attr(cids.button);
 
-  const canonicalPath = `${base}/${header.id}/medidas/${number}/`;
+  const canonicalPath = `${base}/partidos/${header.id}/medidas/${number}/`;
   const canonicalUrl = `${origin}${canonicalPath}`;
-  const markdownPath = `${base}/${header.id}/medidas/${number}/index.md`;
+  const markdownPath = `${base}/partidos/${header.id}/medidas/${number}/index.md`;
 
   const step = ((blockId - 1) % PARTY_STEP_COUNT) + 1;
   const blockColor = `var(--party-${step})`;
@@ -224,8 +224,8 @@ export function renderMeasureHtml(
 
   const sectionHtml =
     `<section class="measure-page"${pCid}><div class="container"${pCid}>` +
-    `<p class="breadcrumb"${pCid}><a href="${escapeHtml(withBase(base, `/${header.id}/`))}"${pCid}>${escapeHtml(header.acronym)}: ${escapeHtml(header.programName)}</a> /` +
-    `<a href="${escapeHtml(withBase(base, `/${header.id}/medidas/`))}"${pCid}>${escapeHtml(header.measureUnitPlural)}</a> / ${number}</p>` +
+    `<p class="breadcrumb"${pCid}><a href="${escapeHtml(withBase(base, `/partidos/${header.id}/`))}"${pCid}>${escapeHtml(header.acronym)}: ${escapeHtml(header.programName)}</a> /` +
+    `<a href="${escapeHtml(withBase(base, `/partidos/${header.id}/medidas/`))}"${pCid}>${escapeHtml(header.measureUnitPlural)}</a> / ${number}</p>` +
     `<h1 class="${h1Class}"${pCid}>${escapeHtml(quote)}</h1>` +
     `<div class="measure-page__card"${pCid}>` +
     `<article class="measure-card" id="m-${number}" style="--stripe-color: ${blockColor}"${cCid}>` +
@@ -241,7 +241,7 @@ export function renderMeasureHtml(
     translationHtml +
     `<dl class="measure-card__facts"${cCid}>${factsRows.join('')}</dl>` +
     `</div></details></article></div>` +
-    `<p class="measure-page__more"${pCid}><a class="button" href="${escapeHtml(withBase(base, `/${header.id}/medidas/#m-${number}`))}"${bCid}>${escapeHtml(`Ver entre las ${header.measureUnitPlural} de ${header.acronym}`)}</a></p>` +
+    `<p class="measure-page__more"${pCid}><a class="button" href="${escapeHtml(withBase(base, `/partidos/${header.id}/medidas/#m-${number}`))}"${bCid}>${escapeHtml(`Ver entre las ${header.measureUnitPlural} de ${header.acronym}`)}</a></p>` +
     `</div></section>`;
 
   const escapedCanonical = escapeHtml(canonicalUrl);
@@ -291,9 +291,9 @@ export function renderMeasureMarkdown(
     pageDescription,
   ] = row;
 
-  const canonicalUrl = `${origin}${base}/${header.id}/medidas/${number}/`;
-  const partyMdUrl = `${origin}${base}/${header.id}/index.md`;
-  const blockMdUrl = `${origin}${base}/${header.id}/bloque/${blockId}/index.md`;
+  const canonicalUrl = `${origin}${base}/partidos/${header.id}/medidas/${number}/`;
+  const partyMdUrl = `${origin}${base}/partidos/${header.id}/index.md`;
+  const blockMdUrl = `${origin}${base}/partidos/${header.id}/bloque/${blockId}/index.md`;
   const blockTitle = header.blocks[String(blockId)];
   const sectionTitle = header.sections[sectionId];
 

@@ -1,0 +1,14 @@
+---
+import CalendarPage from '@/components/calendar/CalendarPage.astro';
+import { calendarEvents, ELECTION_DATE } from '@eleccion/calendario';
+import { election } from '@eleccion/eleccion';
+import { SECTION_SHARE_IMAGES } from '@/lib/site';
+---
+
+<CalendarPage
+  election={election}
+  calendarEvents={calendarEvents}
+  electionDate={ELECTION_DATE}
+  image={SECTION_SHARE_IMAGES.calendar}
+  showAfterElections
+/>

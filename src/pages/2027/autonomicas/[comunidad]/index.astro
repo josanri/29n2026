@@ -1,0 +1,19 @@
+---
+import ElectionHome from '@/components/election/ElectionHome.astro';
+import { defaultCalendarEvents } from '@/lib/default-calendar';
+import { regionalElections2027, type RegionalElection2027 } from '@/lib/regional-elections';
+
+export const getStaticPaths = () =>
+  regionalElections2027.map((item) => ({ params: { comunidad: item.slug }, props: { item } }));
+
+const { item } = Astro.props as { item: RegionalElection2027 };
+const calendarEvents = defaultCalendarEvents(item.election.date);
+---
+
+<ElectionHome
+  election={item.election}
+  calendarEvents={calendarEvents}
+  congressSeats={item.congressSeats}
+  absoluteMajority={item.absoluteMajority}
+  congressGroups={item.congressGroups}
+/>

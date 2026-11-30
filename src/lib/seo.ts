@@ -34,7 +34,10 @@ export const partyPageDescription = (program: Program) => {
 };
 
 export const measuresPageDescription = (program: Program) => {
-  if (!program.hasProgram) return partyPageDescription(program);
+  // Its own text, not the one of the party page: two pages with the same description compete in the search results.
+  if (!program.hasProgram) {
+    return `Las medidas de ${partyLabel(program)} para el ${election.shortName} aparecerán aquí cuando publique su programa. Mientras, su ficha dice dónde presenta candidatura.`;
+  }
   const count = announcedMeasures(program).length;
   return `${partyLabel(program)}: ${allOf(program, count)} de su programa para el ${election.shortName}, con el texto original y filtros por categoría, colectivo y palanca.`;
 };

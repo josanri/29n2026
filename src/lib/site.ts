@@ -22,7 +22,7 @@ export const SOCIAL_ACCOUNTS = [
 ] as const;
 export const X_HANDLE = SOCIAL_ACCOUNTS[0].handle;
 
-/** A link preview: a 1200 × 675 PNG (16:9 for Google Discover and social cards), its path under the base of the site and its text. The site and section cards come from `scripts/og_sections.ts` (`npm run og:secciones`); those of a party or a measure, from the Worker (`worker/og/card.ts`). */
+/** A link preview: a 1200 × 675 PNG (16:9 for Google Discover and social cards), its path under the base of the site and its text. The site and section cards come from `scripts/og_sections.ts` (`npm run og:secciones`): also `public/og/portada.png` (the front page `/`) and `public/og/23m-2027.png` (the pages of the 23M); those of a party or a measure, from the Worker (`worker/og/card.ts`). */
 export interface ShareImage {
   path: string;
   alt: string;

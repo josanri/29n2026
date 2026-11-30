@@ -7,8 +7,9 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["src/*"],
-      // The election that astro.config.mjs compiles (ELECTION). Here, the default one, for the editor types.
-      "@eleccion/*": ["src/data/2026/generales/*"]
+      // The election that astro.config.mjs compiles (ELECTION), then the default modules (plugin `election-modules`).
+      // Here, the default election, for the editor types.
+      "@eleccion/*": ["src/data/2026/generales/*", "src/data/_por-defecto/*"]
     }
   }
 }

@@ -1,0 +1,137 @@
+---
+/**
+ * The home page of an election whose site has no programs yet: the date, the countdown, the calendar and, when the
+ * election has them, the chamber of the last election and the municipalities.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ChamberHemicycle from '@/components/election/ChamberHemicycle.astro';
+import Tag from '@/components/ui/Tag.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import type { CalendarEvent, CongressGroup, ElectionInfo } from '@/lib/election-data';
+import type { Municipality } from '@/lib/municipalities';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { routesFor } from '@/lib/routes';
+
+interface Props {
+  election: ElectionInfo;
+  calendarEvents: CalendarEvent[];
+  congressSeats?: number;
+  absoluteMajority?: number;
+  congressGroups?: CongressGroup[];
+  municipalities?: Municipality[];
+  municipalSource?: { nombre: string; url: string; fecha: string } | null;
+  totalCouncillors?: number;
+}
+
+const {
+  election,
+  calendarEvents,
+  congressSeats = 0,
+  absoluteMajority = 0,
+  congressGroups = [],
+  municipalities = [],
+  municipalSource = null,
+  totalCouncillors = 0,
+} = Astro.props;
+
+const electionLabel = `${election.name} · ${election.longDate}`;
+const routes = routesFor(election.id);
+const chamber = congressSeats > 0 ? [...congressGroups].sort((a, b) => b.seats2023 - a.seats2023) : [];
+const biggest = municipalities.length > 0 ? [...municipalities].sort((a, b) => b.population - a.population).slice(0, 8) : [];
+const dates = calendarEvents.filter((event) => event.date <= election.date);
+---
+
+<BaseLayout title={electionLabel} description={`${election.name} del ${election.longDate} (${election.place}): fechas, calendario y datos.`} election={election}>
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">{election.place}</Tag>
+      <h1 class="headline">{election.name}</h1>
+      <p class="page-hero__lede">El {election.longDate}. Esta página crece con la campaña: programas, encuestas y resultados.</p>
+      <p class="countdown" id="countdown" data-election={election.date} aria-live="polite"></p>
+      <script is:inline>
+        (function () {
+          const el = document.getElementById('countdown');
+          if (!el) return;
+          const [y, m, d] = (el.dataset.election || '').split('-').map(Number);
+          const now = new Date();
+          const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+          const days = Date.UTC(y, m - 1, d) / 86400000 - today;
+          el.textContent =
+            days > 1 ? `Faltan ${days} días para las elecciones.` :
+            days === 1 ? 'Las elecciones son mañana.' :
+            days === 0 ? 'Hoy es el día de las elecciones.' :
+            'Las elecciones ya se celebraron.';
+        })();
+      </script>
+    </div>
+  </section>
+
+  <div class="container">
+    <SectionHeading title="Fechas">
+      <p>Fechas que salen de los plazos de la ley electoral. El decreto de convocatoria las confirma.</p>
+    </SectionHeading>
+    <ol class="dates">
+      {dates.map((event) => (
+        <li>
+          <b>{formatLongDate(event.date)}{event.endDate && <> – {formatLongDate(event.endDate)}</>}</b>
+          <span>{event.title}</span>
+        </li>
+      ))}
+    </ol>
+    <p><a href={routes.calendar()}>Calendario completo</a></p>
+
+    {chamber.length > 0 && (
+      <>
+        <SectionHeading title="La cámara de 2023">
+          <p>{congressSeats} escaños. La mayoría absoluta es {absoluteMajority}.</p>
+        </SectionHeading>
+        <ChamberHemicycle
+          seats={congressSeats}
+          majority={absoluteMajority}
+          groups={congressGroups}
+          label={`Hemiciclo de 2023: ${congressSeats} escaños`}
+        />
+      </>
+    )}
+
+    {municipalities.length > 0 && (
+      <>
+        <SectionHeading title="Los municipios">
+          <p>
+            {formatNumber(municipalities.length)} municipios eligen {formatNumber(totalCouncillors)} concejales.
+            {municipalSource && <> Población a {formatLongDate(municipalSource.fecha)}.</>}
+          </p>
+        </SectionHeading>
+        <ul class="towns">
+          {biggest.map((town) => (
+            <li><a href={routes.municipality(town.slug)}><b>{town.name}</b> <span>{town.councillors} concejales</span></a></li>
+          ))}
+        </ul>
+        <p><a href={routes.municipalities()}>Busca tu municipio</a></p>
+      </>
+    )}
+    {election.sections.includes('partidos') && (
+      <p><a href={routes.parties()}>Ver partidos y candidaturas</a></p>
+    )}
+    <p class="all-elections"><a href={routes.allElections()}>Todas las elecciones de Electosfera</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
+  .countdown { margin: var(--space-4) 0; min-height: 1.5em; font: 700 1.25rem / 1.5 var(--font-body); }
+  .dates { display: grid; gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+  .dates li { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: var(--border-hairline) solid var(--color-ink-subtle); }
+  @media (max-width: 30rem) { .dates li { grid-template-columns: 1fr; gap: 0; } }
+  .chamber { display: grid; gap: var(--space-2); margin: 0 0 var(--space-6); padding: 0; list-style: none; max-width: 40rem; }
+  .chamber li { display: grid; grid-template-columns: 7rem 1fr 3rem; align-items: center; gap: var(--space-3); }
+  .chamber__bar { display: block; height: 1rem; min-width: 2px; background: var(--party-color); }
+  .chamber__seats { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .towns { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-2); margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+  .towns a { display: block; padding: var(--space-3); border: var(--border-thin) solid var(--color-ink); color: var(--color-ink); text-decoration: none; }
+  .towns a:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .towns span { display: block; font-size: var(--text-sm); }
+  .all-elections { margin: var(--space-8) 0; }
+</style>

@@ -1,0 +1,13 @@
+---
+import CalendarPage from '@/components/calendar/CalendarPage.astro';
+import { defaultCalendarEvents } from '@/lib/default-calendar';
+import { regionalElections2027, type RegionalElection2027 } from '@/lib/regional-elections';
+
+export const getStaticPaths = () =>
+  regionalElections2027.map((item) => ({ params: { comunidad: item.slug }, props: { item } }));
+
+const { item } = Astro.props as { item: RegionalElection2027 };
+const calendarEvents = defaultCalendarEvents(item.election.date);
+---
+
+<CalendarPage election={item.election} calendarEvents={calendarEvents} />
