@@ -127,6 +127,7 @@ def main():
             by_province[max(votes, key=votes.get)].append({**geometry, "shared": True})
 
     os.makedirs(OUT_DIR, exist_ok=True)
+    index = []
     total_bytes = 0
     for province, geometries in sorted(by_province.items()):
         used = sorted({arc for geometry in geometries for arc in arc_ids(geometry)})
@@ -172,6 +173,11 @@ def main():
         with open(os.path.join(OUT_DIR, f"{province}.json"), "w", encoding="utf-8") as target:
             target.write(text)
         total_bytes += len(text.encode("utf-8"))
+        index.extend([item["codigo"], item["nombre"]] for item in items if not item.get("compartido"))
+    # The index of the search of /resultados/: every municipality of Spain, [INE code, name], by name.
+    index.sort(key=lambda entry: entry[1])
+    with open(os.path.join(OUT_DIR, "indice.json"), "w", encoding="utf-8") as target:
+        target.write(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     print(f"{len(by_province)} provincias, {sum(len(g) for g in by_province.values())} municipios, {total_bytes / 1e6:.1f} MB en {OUT_DIR}")
 
 
