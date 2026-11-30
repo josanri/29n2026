@@ -3,12 +3,14 @@ import { keyFindingsByParty } from '@eleccion/analysis';
 import { partyPageDescription, partyPageTitle } from '../seo';
 import { announcedMeasures, type Program } from '../programs';
 import { routes } from '../routes';
+import { partyResults } from '../party-results';
 import { absolute, electionLine, frontMatter, markdownLink, measureLines, oneLine, sourceNote } from './shared';
 
 export function partyMarkdown(program: Program, site: URL | undefined): string {
   const front = frontMatter(partyPageTitle(program), absolute(routes.party(program.id), site), partyPageDescription(program));
   const head = [`# ${program.partyName} (${program.acronym})`, ''];
-  if (!program.hasProgram) return [...front, ...head, partyPageDescription(program), ''].join('\n');
+  const results = resultsLines(program, site);
+  if (!program.hasProgram) return [...front, ...head, partyPageDescription(program), '', ...results].join('\n');
 
   const measures = announcedMeasures(program);
   const lines = [
@@ -25,6 +27,7 @@ export function partyMarkdown(program: Program, site: URL | undefined): string {
     '',
   ];
 
+  lines.push(...results);
   if (program.notes.length) lines.push('## Observaciones', '', ...program.notes.map((note) => `- ${oneLine(note)}`), '');
 
   const findings = keyFindingsByParty[program.id] ?? [];
@@ -61,4 +64,32 @@ export function partyMarkdown(program: Program, site: URL | undefined): string {
     }
   }
   return `${lines.join('\n').trimEnd()}\n`;
+}
+
+/** The results of the party in the Congress on 29N, from the result files of the build. Empty with no results. */
+function resultsLines(program: Program, site: URL | undefined): string[] {
+  const result = partyResults(program);
+  if (!result) return [];
+  const integer = (value: number) => value.toLocaleString('es-ES');
+  const percent = (value: number) => `${value.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
+  const change =
+    result.seats2023 === null
+      ? ''
+      : result.seats === result.seats2023
+        ? ' (igual que en 2023)'
+        : ` (${result.seats > result.seats2023 ? '+' : '−'}${Math.abs(result.seats - result.seats2023)} sobre 2023)`;
+  const running = result.provinces.filter((province) => province.runs);
+  const withSeats = running.filter((province) => province.seats > 0).sort((a, b) => b.seats - a.seats || b.votes - a.votes);
+  const best = [...running].sort((a, b) => b.share - a.share).slice(0, 5);
+  return [
+    '## Resultados del 29N (Congreso)',
+    '',
+    `- Escaños: ${result.seats}${change}.`,
+    `- Votos: ${integer(result.votes)} (${percent(result.share)} en España), con el ${percent(result.counted)} escrutado. Datos provisionales del Ministerio del Interior.`,
+    `- Se presenta en ${running.length} de las 52 provincias.`,
+    ...(withSeats.length ? [`- Escaños por provincia: ${withSeats.map((province) => `${province.name} ${province.seats}`).join(', ')}.`] : []),
+    `- Sus mejores provincias: ${best.map((province) => `${province.name} ${percent(province.share)}`).join(', ')}.`,
+    `- Todos los resultados: ${markdownLink(routes.results(), site)}`,
+    '',
+  ];
 }
