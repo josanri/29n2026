@@ -1,5 +1,6 @@
 ---
-import { election } from '@eleccion/eleccion';
+import { election as defaultElection } from '@eleccion/eleccion';
+import type { ElectionInfo } from '@/lib/election-data';
 import { routes } from '@/lib/routes';
 import { SOCIAL_ACCOUNTS } from '@/lib/site';
 import XIcon from '@/assets/icons/x.svg';
@@ -9,6 +10,15 @@ import InstagramIcon from '@/assets/icons/instagram.svg';
 // Astro imports each SVG file as a component and puts the SVG inline.
 const icons = { x: XIcon, instagram: InstagramIcon } satisfies Record<(typeof SOCIAL_ACCOUNTS)[number]['id'], unknown>;
 import Wordmark from './Wordmark.astro';
+
+interface Props {
+  /** The main page of Electosfera: a text for all the elections. */
+  hub?: boolean;
+  /** The election of this page. */
+  election?: ElectionInfo;
+}
+const { hub = false, election = defaultElection } = Astro.props;
+const showFeed = hub || election.sections.includes('generales');
 ---
 
 <footer class="site-footer">
@@ -17,7 +27,7 @@ import Wordmark from './Wordmark.astro';
     <div class="site-footer__top">
       <Wordmark class="site-footer__mark" />
       <p>
-        Lectura y análisis de los programas electorales para las {election.name.toLowerCase()} del {election.longDate}. El
+        {hub ? 'Lectura y análisis de los programas electorales de cada elección en España.' : `Lectura y análisis de los programas electorales para las ${election.name.toLowerCase()} del ${election.longDate}.`} El
         texto de cada medida es el del documento oficial del partido. Las categorías, los colectivos y las palancas son una
         clasificación editorial de esta web.
       </p>
@@ -29,9 +39,10 @@ import Wordmark from './Wordmark.astro';
       citarlo o de tomar una decisión.
     </p>
     <ul class="site-footer__meta">
+      {!hub && <li><a href={routes.allElections()}>Todas las elecciones</a></li>}
       <li><a href={routes.accessibility()}>Accesibilidad</a></li>
       <li><a href={routes.legal()}>Aviso legal</a></li>
-      <li><a href={routes.feed()} type="application/rss+xml">RSS<span class="sr-only">: programas, encuestas y debates</span></a></li>
+      {showFeed && <li><a href={routes.feed()} type="application/rss+xml">RSS<span class="sr-only">: programas, encuestas y debates</span></a></li>}
       {SOCIAL_ACCOUNTS.map((account) => {
         const NetworkIcon = icons[account.id];
         return (

@@ -15,6 +15,7 @@
  *
  * The order is only visual: it goes from the left to the right of the hemicycle.
  */
+import type { SenateGroup } from '@/lib/election-data';
 
 export const SENATE_SEATS = 266;
 /** Senators elected directly in provincial and insular constituencies. */
@@ -27,27 +28,6 @@ export const SENATE_ABSOLUTE_MAJORITY = 134;
 export const SENATE_THREE_FIFTHS = 160;
 /** Two-thirds majority (art. 168 CE, aggravated constitutional reform). */
 export const SENATE_TWO_THIRDS = 178;
-
-export interface SenateGroup {
-  id: string;
-  acronym: string;
-  name: string;
-  /** Total seats in the Senate of the XV legislature (elected + autonomous). */
-  seatsNow: number;
-  /** Seats elected directly in the general election of 2023 (out of 208). */
-  seats2023: number;
-  /** Seats designated by regional parliaments (out of 58). */
-  seatsAutonomous: number;
-  /** The usual color of the party. */
-  color: string;
-  /** The id of its program on this site, when it has one. */
-  programId?: string;
-  /**
-   * The name it takes for the new election, when it changes. The presets of the old Senate keep the
-   * old name and color; starting a new Senate for 29N uses this one.
-   */
-  next?: { acronym: string; name: string; color: string; programId?: string };
-}
 
 export const senateGroups: SenateGroup[] = [
   {

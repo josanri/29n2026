@@ -21,24 +21,23 @@ SITE_URL=https://electosfera.es npm run build
 
 Sin `SITE_URL`, las URL apuntan a `http://localhost:4321`.
 
-### Publicación en Cloudflare (una ruta por elección)
+### Publicación en Cloudflare (todas las elecciones en una compilación)
 
-Cada elección puede vivir en su ruta: `tu-dominio.es/<año>/<tipo>/`, por ejemplo `tu-dominio.es/2026/generales/`. Si hay dos elecciones del mismo tipo en un año, la primera conserva su ruta y la segunda añade la fecha (`/2019/generales-10n/`). Una ruta publicada no cambia.
+Una sola compilación publica todas las elecciones, cada una en su ruta: `electosfera.es/<año>/<tipo>/` (`/2026/generales/`, `/2027/municipales/`, `/2027/autonomicas/madrid/`). La ruta está en la carpeta de cada página (`src/pages/2026/generales/…`), no en una variable. La portada `/` lista todas las elecciones. Una ruta publicada no cambia.
 
 Variables de compilación del Worker (Settings → Build → Variables):
 
 | Variable | Valor |
 |---|---|
 | `SITE_URL` | `https://electosfera.es` |
-| `BASE_PATH` | `/2026/generales` |
-| `NESTED_OUTPUT` | `1` |
 
-Con `NESTED_OUTPUT=1`, la web se compila en `dist/2026/generales/`, porque Cloudflare sirve `dist/` desde la raíz del dominio. La compilación también escribe en la raíz de `dist/`:
+**No pongas `BASE_PATH` ni `NESTED_OUTPUT`.** Eran de la compilación de una sola elección. Con `BASE_PATH=/2026/generales` la ruta saldría dos veces (`/2026/generales/2026/generales/`).
 
-- `_headers`, con la ruta base delante de cada ruta;
-- `_redirects`: `/`, `/2026` y `/2026/` llevan a `/2026/generales/` (302, temporal: más adelante serán portadas con la lista de elecciones);
-- `robots.txt`, porque los buscadores solo lo buscan en la raíz;
-- `favicon.ico`: la raíz redirige a la elección, y un buscador que no encuentra el icono en la portada lo pide en `/favicon.ico`.
+La compilación escribe en `dist/`, que Cloudflare sirve desde la raíz del dominio:
+
+- `_headers` y `_redirects` (`public/`): `/2026` y `/2026/` llevan a `/2026/generales/`;
+- `robots.txt` y `sitemap-index.xml`, en la raíz;
+- el Worker (`worker/index.ts`) dibuja las tarjetas de los partidos, sirve las páginas de cada medida y de cada municipio, y lleva las direcciones antiguas de un partido (`/2026/generales/pp/`) a las nuevas (`/2026/generales/partidos/pp/`).
 
 GitHub Pages ya no publica el sitio: solo una página que redirige a electosfera.es (ver «Dominio propio», paso 9).
 
@@ -65,8 +64,6 @@ está en Cloudflare.
    | Variable | Valor |
    |---|---|
    | `SITE_URL` | `https://electosfera.es` |
-   | `BASE_PATH` | `/2026/generales` |
-   | `NESTED_OUTPUT` | `1` |
 
 6. **www → dominio principal**: en la zona `electosfera.es`, DNS → registro `AAAA` `www` → `100::`, con proxy
    (nube naranja). Después, Rules → Redirect Rules → *Create rule*: si `Hostname` es `www.electosfera.es`, redirección
@@ -82,7 +79,7 @@ está en Cloudflare.
    `noindex` y su enlace canónico apunta al dominio oficial. El flujo se ejecuta solo cuando cambia esa página o el
    propio flujo.
 10. **Buscadores**: en Google Search Console, añade la propiedad de dominio `electosfera.es` (verificación con un
-    registro `TXT` en Cloudflare) y envía `https://electosfera.es/2026/generales/sitemap-index.xml`. Haz lo mismo en
+    registro `TXT` en Cloudflare) y envía `https://electosfera.es/sitemap-index.xml` (antes estaba en `/2026/generales/`). Haz lo mismo en
     Bing Webmaster Tools.
 
 Comprobación: `curl -sI https://electosfera.com/2026/generales/pp/` responde `301` con
@@ -105,10 +102,14 @@ scripts/                      solo código: extracción y análisis de los PDF
 .cache/2026/generales/        resultados intermedios de la extracción (pp_raw.json…); no está en git
 ```
 
-- El código importa los datos de la elección con el alias `@eleccion/` (por ejemplo `@eleccion/calendario`). `astro.config.mjs` lo apunta a `src/data/<ELECTION>/`; `tsconfig.json` repite el alias con la elección por defecto, para los tipos del editor.
+- El código importa los datos de la elección con `@eleccion/` (por ejemplo `@eleccion/calendario`). El plugin `election-modules` de `astro.config.mjs` busca el módulo en `src/data/<ELECTION>/` y, si no está, en `src/data/_por-defecto/` (sin encuestas, sin Senado, el calendario de la LOREG…). Así, cada elección solo tiene los datos que cambian. `tsconfig.json` repite las dos carpetas con la elección por defecto, para los tipos del editor.
+- Los tipos de los datos (`CalendarEvent`, `Poll`, `ResultsParty`…) están una sola vez, en `src/lib/election-data.ts`.
+- `src/pages/` tiene solo las páginas de todas las elecciones (calendario, accesibilidad, aviso legal, `elecciones/`). Las demás están en `src/secciones/<sección>/`, con las mismas reglas de rutas, y cada elección elige las suyas en `eleccion.ts` (`sections`; integración `integrations/sections.mjs`): `generales` (la web completa del 29N), `inicio` (la portada de una elección sin programas todavía) y `municipios`.
 - La carpeta pública de Astro es `public/<ELECTION>/`. Una integración de `astro.config.mjs` añade `public/comun/`: la sirve en desarrollo y la copia en la compilación. Un archivo de la elección con el mismo nombre tiene prioridad.
-- Las URL no incluyen la carpeta: `public/2026/generales/programas/pp.pdf` se publica en `<BASE_PATH>/programas/pp.pdf`. La ruta pública la decide `BASE_PATH`.
-- Otra elección: crea `src/data/<año>/<tipo>/` (con su `eleccion.ts`) y `public/<año>/<tipo>/`, y compila con `ELECTION=<año>/<tipo>`.
+- Los archivos de `public/` se publican en la misma ruta: `public/2026/generales/programas/pp.pdf` se publica en `/2026/generales/programas/pp.pdf`.
+- Otra elección: crea `src/data/<elección>/eleccion.ts` y `public/<elección>/favicon.svg`, y sus páginas en `src/pages/<elección>/`. La compilación las encuentra sola (`src/lib/elections.ts`); `ELECTION=<elección>` solo lo leen algunos scripts, como `npm run og:secciones`. `<elección>` es `<año>/<tipo>` (`2027/municipales`, para toda España) o `<año>/<tipo>/<lugar>` (`2027/autonomicas/madrid`).
+- Varias elecciones en la misma web: una sola compilación publica todas. Cada elección tiene sus páginas en `src/pages/<elección>/`; la portada `/` (`src/pages/index.astro`) las lista. Antes se compilaba cada elección por separado con `NESTED_OUTPUT` y `BASE_PATH`: ya no se usan.
+- Municipales: una sola elección para todos los municipios. `python scripts/municipios_ine.py` escribe `src/data/2027/municipales/municipios.json` (INE, tabla 29005: población y concejales por la LOREG, art. 179.1). La página de cada municipio (`/2027/municipales/<municipio>/`) no es un archivo: el Worker la compone con una línea de `/datos/municipios.json` y la plantilla `/municipio/` (`worker/municipality.ts`). Así, 8.132 municipios son 3 archivos en `dist/`. Cuando el INE publique la población del 1 de enero de 2026 (diciembre de 2026), vuelve a ejecutar el script: es la que usa el decreto de 2027.
 
 ## Páginas
 
@@ -139,7 +140,7 @@ La página `/resultados/` lee archivos JSON con el formato normalizado `electosf
 
 El mapa de municipios sale de `public/<elección>/mapas/municipios/<provincia>.json`, que dibuja `python scripts/municipal_maps.py` (límites del IGN, paquete es-atlas 0.6.0). Los terrenos compartidos entre municipios (códigos 53xxx) van en la provincia con la que comparten más límite, sin votantes.
 
-Los datos son archivos estáticos: los scripts escriben en `public/<elección>/resultados/datos/` y una compilación los publica en `<BASE_PATH>/resultados/datos/`. Mientras no existen, la página recibe un 404 y sigue con «Próximamente».
+Los datos son archivos estáticos: los scripts escriben en `public/<elección>/resultados/datos/` y una compilación los publica en `/<elección>/resultados/datos/`. Mientras no existen, la página recibe un 404 y sigue con «Próximamente».
 
 Estados, en `src/data/<elección>/resultados.ts`:
 
@@ -149,7 +150,7 @@ Estados, en `src/data/<elección>/resultados.ts`:
 | `provisional` | Los datos, desde el primer momento, cada `refreshSeconds` segundos |
 | `definitivo` | Los datos del escrutinio general, una sola vez |
 
-Ensayo (antes del domingo): `npm run resultados:importar -- --ensayo 100` y `npm run dev`. Abre `http://localhost:4321/resultados/?ensayo&provincia=29` (con la ruta de la elección si `BASE_PATH` la tiene). El ensayo genera también una evolución de 8 pasos (`evolucion.json` e `historico/ensayo-01`…`08`) para probar el reproductor. Sin `?ensayo`, la página no muestra nunca los datos de un ensayo. **Borra después `public/<elección>/resultados/datos/`** antes de empezar la captura real: un ensayo no se publica.
+Ensayo (antes del domingo): `npm run resultados:importar -- --ensayo 100` y `npm run dev`. Abre `http://localhost:4321/2026/generales/resultados/?ensayo&provincia=29`. El ensayo genera también una evolución de 8 pasos (`evolucion.json` e `historico/ensayo-01`…`08`) para probar el reproductor. Sin `?ensayo`, la página no muestra nunca los datos de un ensayo. **Borra después `public/<elección>/resultados/datos/`** antes de empezar la captura real: un ensayo no se publica.
 
 #### Guía para el 29N: captura desde la API oficial y evolución del recuento
 

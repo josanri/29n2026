@@ -13,29 +13,11 @@
  * The colors are the usual colors of each party. They are not read from the program files,
  * which use their own color to theme the page of each party.
  */
+import type { CongressGroup } from '@/lib/election-data';
 
 export const CONGRESS_SEATS = 350;
 /** Absolute majority: half of the seats plus one. */
 export const ABSOLUTE_MAJORITY = 176;
-
-export interface CongressGroup {
-  id: string;
-  acronym: string;
-  name: string;
-  /** Seats when the Congress was dissolved (6 October 2026). */
-  seatsNow: number;
-  /** Seats of the election of 2023. */
-  seats2023: number;
-  /** The usual color of the party. */
-  color: string;
-  /** The id of its program on this site, when it has one. */
-  programId?: string;
-  /**
-   * The name it takes for the new election, when it changes. The presets of the old Congress (now, 2023) use the
-   * old name and color; a Congress built from zero uses this one.
-   */
-  next?: { acronym: string; name: string; color: string; programId?: string };
-}
 
 export const congressGroups: CongressGroup[] = [
   // Sumar en el Congreso disuelto y en 2023; el 29N se presenta como Frente Amplio (registrado el 16 de octubre de 2026),

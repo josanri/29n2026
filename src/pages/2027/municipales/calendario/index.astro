@@ -1,0 +1,7 @@
+---
+import CalendarPage from '@/components/calendar/CalendarPage.astro';
+import { election } from '@/data/2027/municipales/eleccion';
+import { calendarEvents } from '@/data/2027/municipales/calendario';
+---
+
+<CalendarPage election={election} calendarEvents={calendarEvents} />

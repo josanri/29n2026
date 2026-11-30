@@ -1,13 +1,4 @@
-/**
- * Editorial reading of each program: key findings that summarize the analysis.
- * Each finding cites the measures it relies on. The text is in Spanish because it is site content.
- */
-export interface KeyFinding {
-  title: string;
-  text: string;
-  /** Numbers of the measures that support the finding. */
-  measureNumbers: number[];
-}
+import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {

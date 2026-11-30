@@ -9,6 +9,9 @@
  *   public/<election>/og/tests.png
  *   public/<election>/og/calendario.png
  *   public/<election>/og/resultados.png
+ * and the two cards of the whole site, with a halftone map of Spain:
+ *   public/og/portada.png    the front page `/`: the most voted list of each province on 29N
+ *   public/og/23m-2027.png   the pages of the 23M: the 12 territories with a regional election, in yellow
  *
  * `resultados.png` shows the results when `public/<election>/resultados/datos/espana.json` has real data: the
  * hemicycle of the Congress, the count and the first parties. Without data, it shows the card of the night (from
@@ -294,6 +297,8 @@ interface LeftColumnSpec {
   footerRight: string;
   colW?: number;
   accentHex?: string;
+  /** Extra space above the second line, for a tall accent such as the tilde of «Ñ». */
+  line2Drop?: number;
 }
 
 function drawLeftColumn(c: Canvas, spec: LeftColumnSpec) {
@@ -311,7 +316,7 @@ function drawLeftColumn(c: Canvas, spec: LeftColumnSpec) {
 
   const disp = atlas.font('bsd-900-100');
   drawText(c, disp, spec.line1, padX, baseline(disp, 148, 92), whiteRamp, 1);
-  drawText(c, disp, spec.line2, padX, baseline(disp, 240, 92), accRamp, 1);
+  drawText(c, disp, spec.line2, padX, baseline(disp, 240 + (spec.line2Drop ?? 0), 92), accRamp, 1);
 
   const subFont = atlas.font('archivo-700-36');
   let y = 364;
@@ -803,7 +808,13 @@ function renderResultados() {
     resultsData.OTHER_PARTY_COLOR;
   const bySeats = [...parties].sort((a, b) => (b.seats ?? 0) - (a.seats ?? 0) || b.votes - a.votes);
   const first = bySeats[0];
-  const counted = total ? total.counted.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '0';
+  // Never rounded up, as on the page (`countedText` in src/lib/hub.ts): «100» only when the count is complete, so
+  // 99.99 is «99,99» and not «100,0».
+  const counted = !total
+    ? '0'
+    : total.counted >= 100
+      ? '100'
+      : (Math.floor(total.counted * 100) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
   const definitive = feed?.kind === 'definitivo';
 
   const c = createCanvas();
@@ -877,7 +888,159 @@ function renderResultados() {
   return REHEARSAL ? save(c, 'resultados-ensayo.png', join(ROOT, '.cache', 'og')) : save(c, 'resultados.png');
 }
 
+// ── Cards of the whole site (public/og/) ─────────────────────────────────────────────────────────────────────────
+// The front page (`/`) and the pages of the next election day (23M) are not pages of one election with a full site:
+// their cards go to `public/og/`, at the root of the domain (see `BaseLayout.astro`).
+
+const SITE_OG_DIR = join(ROOT, 'public', 'og');
+const { REGION_PROVINCES } = await import(pathToFileURL(join(ROOT, 'src', 'lib', 'regional-provinces.ts')).href);
+
+interface MapProvince { code: string; rings: [number, number][][]; box: [number, number, number, number] }
+interface MapGeometry { width: number; height: number; insets: { x: number; y: number; ancho: number; alto: number }[]; provinces: MapProvince[] }
+
+/** The provinces of the site's map (`provincias.json`): their paths use only M, L and Z. */
+function readMap(): MapGeometry {
+  const raw = JSON.parse(readFileSync(join(ROOT, 'src', 'data', '2026', 'generales', 'provincias.json'), 'utf8'));
+  const provinces: MapProvince[] = raw.provincias.map((province: { codigo: string; d: string }) => {
+    const rings: [number, number][][] = [];
+    for (const part of province.d.split(/(?=M)/)) {
+      const points = [...part.matchAll(/-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?/g)].map((m) => m[0].split(',').map(Number) as [number, number]);
+      if (points.length > 2) rings.push(points);
+    }
+    const all = rings.flat();
+    const xs = all.map((p) => p[0]);
+    const ys = all.map((p) => p[1]);
+    return { code: province.codigo, rings, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+  });
+  return { width: raw.ancho, height: raw.alto, insets: [raw.canarias, raw.ciudades], provinces };
+}
+
+/** Even-odd rule over every ring of the province. */
+function inProvince(province: MapProvince, x: number, y: number) {
+  const [x0, y0, x1, y1] = province.box;
+  if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+  let inside = false;
+  for (const ring of province.rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
+}
+
+/**
+ * The map of Spain as a halftone, like the sphere of the site: dots on a hexagonal grid, each with the color and the
+ * size that `style` gives to its province. A province that gets no dot (Ceuta, Melilla) gets one in its centre.
+ */
+function drawDotMap(
+  c: Canvas,
+  map: MapGeometry,
+  box: { x: number; y: number; width: number },
+  style: (code: string) => { hex: string; r: number },
+) {
+  const scale = box.width / map.width;
+  const spacing = 8.4;
+  const rowStep = spacing * 0.866;
+  const frame = c.pal.solid(SUBTLE);
+  for (const inset of map.insets) {
+    strokeRect(c, Math.round(box.x + inset.x * scale), Math.round(box.y + inset.y * scale), Math.round(inset.ancho * scale), Math.round(inset.alto * scale), 2, frame);
+  }
+  const dotted = new Set<string>();
+  const height = map.height * scale;
+  for (let row = 0; row * rowStep <= height; row++) {
+    for (let col = 0; col * spacing <= box.width; col++) {
+      const px = box.x + col * spacing + (row % 2 ? spacing / 2 : 0);
+      const py = box.y + row * rowStep;
+      const province = map.provinces.find((item) => inProvince(item, (px - box.x) / scale, (py - box.y) / scale));
+      if (!province) continue;
+      const { hex, r } = style(province.code);
+      fillCircle(c, px, py, r, c.pal.ramp(BLACK, hex));
+      dotted.add(province.code);
+    }
+  }
+  for (const province of map.provinces) {
+    if (dotted.has(province.code)) continue;
+    const [x0, y0, x1, y1] = province.box;
+    const { hex, r } = style(province.code);
+    fillCircle(c, box.x + ((x0 + x1) / 2) * scale, box.y + ((y0 + y1) / 2) * scale, r, c.pal.ramp(BLACK, hex));
+  }
+  return box.y + height;
+}
+
+/** The card of the front page (`/`): the elections of the site, and the 29N by province. */
+function renderSitePortada() {
+  const map = readMap();
+  const feedPath = join(ROOT, 'public', '2026', 'generales', 'resultados', 'datos', 'espana.json');
+  const feed = existsSync(feedPath) ? JSON.parse(readFileSync(feedPath, 'utf8')) : null;
+  const usable = feed && Array.isArray(feed.areas) && feed.kind !== 'simulacion';
+  const catalog: { id: string; acronym: string; color: string }[] = resultsData.resultsParties;
+  const colorOf = (id: string) => catalog.find((party) => party.id === id)?.color ?? resultsData.OTHER_PARTY_COLOR;
+  // The most voted list of each province.
+  const winner = new Map<string, string>();
+  if (usable) {
+    for (const area of feed.areas) {
+      const first = [...area.parties].sort((a: ResultsParty, b: ResultsParty) => b.votes - a.votes)[0];
+      if (first) winner.set(area.code, first.id);
+    }
+  }
+  const total = usable ? nationalTotal(feed.areas) : null;
+  const bySeats: ResultsParty[] = total
+    ? total.parties.filter((party: ResultsParty) => (party.seats ?? 0) > 0).sort((a: ResultsParty, b: ResultsParty) => (b.seats ?? 0) - (a.seats ?? 0))
+    : [];
+
+  const c = createCanvas();
+  const mapBox = { x: 704, y: 150, width: 468 };
+  const bottom = drawDotMap(c, map, mapBox, (code) =>
+    winner.has(code) ? { hex: colorOf(winner.get(code)!), r: 3.3 } : { hex: '#6e6e6e', r: 1.8 },
+  );
+  if (winner.size > 0) {
+    drawText(c, atlas.font('archivo-500-26'), 'Más votado en cada provincia · 29N', mapBox.x + mapBox.width / 2, baseline(atlas.font('archivo-500-26'), bottom + 20, 32), c.pal.ramp(BLACK, MUTED), 0, 'center');
+  }
+
+  drawLeftColumn(c, {
+    kicker: '29N · 23M',
+    line1: 'ELECCIONES',
+    line2: 'EN ESPAÑA',
+    line2Drop: 14,
+    subtitle: bySeats.length > 0 ? 'Del 29N al 23M, punto por punto.' : 'Programas, mapas y resultados.',
+    stats: bySeats.slice(0, 3).map((party) => [String(party.seats), party.acronym.slice(0, 10)] as [string, string]),
+    footerRight: 'Programas y resultados',
+  });
+  return save(c, 'portada.png', SITE_OG_DIR);
+}
+
+/** The card of the pages of the 23M: the municipal elections and the 12 regional ones. */
+function render23M() {
+  const map = readMap();
+  const towns = JSON.parse(readFileSync(join(ROOT, 'src', 'data', '2027', 'municipales', 'municipios.json'), 'utf8')).municipios as [string, string, string, number, number][];
+  const councillors = towns.reduce((sum, town) => sum + town[4], 0);
+  const voting = new Set(Object.values(REGION_PROVINCES as Record<string, string[]>).flat());
+  const territories = Object.keys(REGION_PROVINCES).length;
+
+  const c = createCanvas();
+  const mapBox = { x: 704, y: 150, width: 468 };
+  const bottom = drawDotMap(c, map, mapBox, (code) => (voting.has(code) ? { hex: YELLOW, r: 3.4 } : { hex: '#8a8a8a', r: 2 }));
+  drawText(c, atlas.font('archivo-500-26'), `Amarillo: las ${territories} autonómicas`, mapBox.x + mapBox.width / 2, baseline(atlas.font('archivo-500-26'), bottom + 20, 32), c.pal.ramp(BLACK, MUTED), 0, 'center');
+
+  drawLeftColumn(c, {
+    kicker: '23 DE MAYO DE 2027',
+    line1: 'MUNICIPALES',
+    line2: 'Y AUTONÓMICAS',
+    subtitle: `Todos los ayuntamientos y ${territories} parlamentos, el mismo día.`,
+    stats: [
+      [formatInt(towns.length), 'municipios'],
+      [formatInt(councillors), 'concejales'],
+    ],
+    footerRight: 'Censo, calendario y mapas',
+  });
+  return save(c, '23m-2027.png', SITE_OG_DIR);
+}
+
 const results = [
+  renderSitePortada(),
+  render23M(),
   renderResultados(),
   renderPortada(),
   renderSimulador(),

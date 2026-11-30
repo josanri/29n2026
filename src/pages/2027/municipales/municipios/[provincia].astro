@@ -1,0 +1,175 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { election, electionLabel } from '@/data/2027/municipales/eleccion';
+import { councilMajority, municipalProvinces, municipalSource, type MunicipalProvince } from '@/lib/municipalities';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { routesFor } from '@/lib/routes';
+import { tooltip } from '@/lib/tooltip';
+
+const routes = routesFor(election.id);
+
+type PartySeat = [acronym: string, seats: number, color: string];
+const seats2023Path = join(process.cwd(), 'src', 'data', '2027', 'municipales', 'concejales-2023.json');
+const seats2023: Record<string, PartySeat[]> = existsSync(seats2023Path)
+  ? (JSON.parse(readFileSync(seats2023Path, 'utf8')) as { municipios: Record<string, PartySeat[]> }).municipios
+  : {};
+
+const councilLine = (seats?: PartySeat[]) => {
+  if (!seats?.length) return '';
+  const head = seats.slice(0, 4).map(([party, count]) => `${party} ${count}`).join(' · ');
+  return seats.length > 4 ? `2023: ${head} · +${seats.length - 4}` : `2023: ${head}`;
+};
+
+export const getStaticPaths = () =>
+  municipalProvinces.map((province) => ({ params: { provincia: province.slug }, props: { province } }));
+
+const { province } = Astro.props as { province: MunicipalProvince };
+// The biggest municipalities first: most readers look for a big town.
+const towns = [...province.municipalities].sort((a, b) => b.population - a.population);
+const townByCode = new Map(province.municipalities.map((town) => [town.code, town]));
+
+interface TownMapFile {
+  ancho: number;
+  alto: number;
+  municipios: { codigo: string; nombre: string; d: string }[];
+}
+const mapPath = join(process.cwd(), 'public', '2026', 'generales', 'mapas', 'municipios', `${province.code}.json`);
+const townMap: TownMapFile | null = existsSync(mapPath) ? (JSON.parse(readFileSync(mapPath, 'utf8')) as TownMapFile) : null;
+---
+
+<BaseLayout
+  title={`Municipios de ${province.name}`}
+  description={`Los ${formatNumber(towns.length)} municipios de ${province.name} en las ${election.name.toLowerCase()} del ${election.longDate}: población y concejales de cada uno.`}
+  election={election}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">{electionLabel}</Tag>
+      <h1 class="headline">{province.name}</h1>
+      <p class="page-hero__lede">
+        {formatNumber(towns.length)} municipios eligen {formatNumber(province.councillors)} concejales.
+        <a href={routes.municipalities()}>Todas las provincias</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    {townMap && (
+      <Panel class="province-town-map">
+        <p class="province-town-map__status" data-town-map-status aria-live="polite">
+          Señala o pulsa un municipio de {province.name} para abrir su ficha.
+        </p>
+        <div class="province-town-map__wrap">
+          <svg
+            class="town-svg"
+            viewBox={`0 0 ${townMap.ancho} ${townMap.alto}`}
+            role="group"
+            aria-label={`Mapa de municipios de ${province.name}`}
+          >
+            {townMap.municipios.map((shape) => {
+              const town = townByCode.get(shape.codigo);
+              if (!town) return <path class="town-svg__shared" d={shape.d} />;
+              const summary = `${town.name} · ${formatNumber(town.population)} hab. · ${town.councillors} concejales`;
+              const lines = [`${formatNumber(town.population)} hab. · ${town.councillors} concejales`];
+              const seatsLine = councilLine(seats2023[town.code]);
+              if (seatsLine) lines.push(seatsLine);
+              return (
+                <a
+                  href={routes.municipality(town.slug)}
+                  class="town-svg__town"
+                  data-town-label={summary}
+                  data-tooltip={tooltip(town.name, ...lines)}
+                  aria-label={summary}
+                >
+                  <path d={shape.d} />
+                </a>
+              );
+            })}
+          </svg>
+        </div>
+      </Panel>
+    )}
+
+    <div class="table-wrap">
+      <table class="town-table">
+        <caption class="sr-only">Municipios de {province.name}, de mayor a menor población</caption>
+        <thead>
+          <tr>
+            <th scope="col">Municipio</th>
+            <th scope="col">Población</th>
+            <th scope="col">Concejales</th>
+            <th scope="col">Mayoría absoluta</th>
+          </tr>
+        </thead>
+        <tbody>
+          {towns.map((town) => (
+            <tr>
+              <th scope="row"><a href={routes.municipality(town.slug)}>{town.name}</a></th>
+              <td>{formatNumber(town.population)}</td>
+              <td>{town.councillors}</td>
+              <td>{councilMajority(town.councillors)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {municipalSource && (
+      <p class="town-source">
+        Población: <a href={municipalSource.url}>{municipalSource.nombre}</a>, a {formatLongDate(municipalSource.fecha)}. Concejales: LOREG, art. 179.1.
+      </p>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  const status = document.querySelector<HTMLElement>('[data-town-map-status]');
+  if (status) {
+    const defaultText = status.textContent ?? '';
+    for (const link of document.querySelectorAll<SVGAElement>('a[data-town-label]')) {
+      const label = link.dataset.townLabel!;
+      const show = () => { status.textContent = label; };
+      const reset = () => { status.textContent = defaultText; };
+      link.addEventListener('pointerenter', show);
+      link.addEventListener('focus', show);
+      link.addEventListener('pointerleave', reset);
+      link.addEventListener('blur', reset);
+    }
+  }
+</script>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
+  .province-town-map { margin-top: var(--space-6); }
+  .province-town-map__status { margin: 0 0 var(--space-3); font-weight: 700; min-height: 1.5em; }
+  .province-town-map__wrap { max-width: 44rem; margin: 0 auto; display: flex; justify-content: center; }
+  .town-svg { display: block; width: auto; max-width: 100%; max-height: min(60vh, 480px); height: auto; }
+  .town-svg path {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 0.9;
+    vector-effect: non-scaling-stroke;
+  }
+  .town-svg__shared { fill: var(--color-ink-subtle); opacity: 0.25; }
+  .town-svg__town { cursor: pointer; }
+  .town-svg__town:focus,
+  .town-svg__town:focus-visible { outline: none; }
+  .town-svg__town:hover path,
+  .town-svg__town:focus-visible path { fill: var(--color-highlight); stroke-width: 2; }
+  .table-wrap { overflow-x: auto; margin-top: var(--space-6); }
+  .town-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .town-table th, .town-table td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-hairline) solid var(--color-ink-subtle);
+    text-align: right;
+  }
+  .town-table th:first-child { text-align: left; }
+  .town-table thead th { border-bottom: var(--border-thin) solid var(--color-ink); font-size: var(--text-sm); }
+  .town-table tbody th { font-weight: 400; }
+  .town-source { margin: var(--space-4) 0 var(--space-8); font-size: var(--text-sm); color: var(--color-ink-muted); }
+</style>

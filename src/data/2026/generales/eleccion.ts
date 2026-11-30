@@ -1,8 +1,14 @@
+import type { ElectionInfo } from '@/lib/election-data';
+
 /** The election of this folder. The interface and the texts of the site take its names from here. */
 export const election = {
-  /** Folder of the election, `<year>/<type>`. The same value as ELECTION in election.config.mjs. */
+  /** Folder of the election, `<year>/<type>` or `<year>/<type>/<place>`. The same value as ELECTION in election.config.mjs. */
   id: '2026/generales',
   year: 2026,
+  /** Type of the election: `generales`, `autonomicas` or `municipales`. */
+  kind: 'generales',
+  /** The community or the town of the election. A general election is for all of Spain. */
+  place: 'España',
   /** Short name: the mark of the logo and the favicon. */
   shortName: '29N',
   /** Name of the election, without the date. */
@@ -11,7 +17,9 @@ export const election = {
   date: '2026-11-29',
   /** Day of the vote, as text. */
   longDate: '29 de noviembre de 2026',
-} as const;
+  /** The sections of the site (`src/secciones/`). */
+  sections: ['generales'],
+} as const satisfies ElectionInfo;
 
 /** «Elecciones generales · 29 de noviembre de 2026». */
 export const electionLabel = `${election.name} · ${election.longDate}`;

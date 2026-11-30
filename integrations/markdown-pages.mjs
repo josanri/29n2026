@@ -80,6 +80,26 @@ function makeConverter(site) {
   return converter;
 }
 
+/**
+ * Convert an HTML page that advertises `<link rel="alternate" type="text/markdown">` into Markdown.
+ * Returns `null` when the page does not advertise Markdown, or `'missing-main'` when `<main>` is absent.
+ * @param {string} html
+ * @param {TurndownService} converter
+ */
+function htmlToMarkdown(html, converter) {
+  if (!ALTERNATE.test(html)) return null;
+  const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/);
+  if (!main) return 'missing-main';
+  const title = headValue(html, /<title>([^<]*)<\/title>/);
+  const description = headValue(html, /<meta name="description" content="([^"]*)"/);
+  const url = headValue(html, /<link rel="canonical" href="([^"]*)"/);
+  // The CSS puts a block between two tags that touch (`<a>CIS</a><span>El País</span>`); in text they need a space.
+  const spaced = main[1].replace(/(<\/(?:a|span|small|strong|em|b|abbr)>)(<(?:a|span|small|strong|em|b|abbr)[\s>])/g, '$1 $2');
+  const body = converter.turndown(spaced).replace(/\n{3,}/g, '\n\n').trim();
+  const front = ['---', `title: ${yaml(title)}`, `url: ${url}`, `description: ${yaml(description)}`, '---', ''];
+  return `${front.join('\n')}\n${body}\n`;
+}
+
 /** @returns {import('astro').AstroIntegration} */
 export default function markdownPages() {
   /** @type {URL} */
@@ -90,6 +110,44 @@ export default function markdownPages() {
       'astro:config:done': ({ config }) => {
         if (config.site) site = new URL(config.site);
       },
+      'astro:server:setup': ({ server }) => {
+        server.middlewares.use(async (req, res, next) => {
+          if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+          if (req.headers['x-markdown-pages-skip']) return next();
+          const rawUrl = req.url ?? '/';
+          const pathname = rawUrl.split('?')[0];
+          if (!pathname.endsWith('/index.md')) return next();
+
+          const origin = `http://${req.headers.host ?? 'localhost:4321'}`;
+          try {
+            // Let dedicated `.md.ts` endpoints win when one exists for this path.
+            const direct = await fetch(`${origin}${pathname}`, {
+              headers: { 'x-markdown-pages-skip': '1' },
+            });
+            if (direct.ok) {
+              const body = await direct.text();
+              res.statusCode = direct.status;
+              res.setHeader('Content-Type', direct.headers.get('content-type') ?? 'text/markdown; charset=utf-8');
+              res.end(req.method === 'HEAD' ? '' : body);
+              return;
+            }
+
+            const htmlPath = pathname.slice(0, -'index.md'.length) || '/';
+            const pageRes = await fetch(`${origin}${htmlPath}`);
+            if (!pageRes.ok) return next();
+            const html = await pageRes.text();
+            const md = htmlToMarkdown(html, makeConverter(new URL(origin)));
+            if (!md || md === 'missing-main') return next();
+
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+            res.end(req.method === 'HEAD' ? '' : md);
+            return;
+          } catch {
+            return next();
+          }
+        });
+      },
       'astro:build:done': ({ dir }) => {
         const converter = makeConverter(site);
         const folder = fileURLToPath(dir);
@@ -97,23 +155,16 @@ export default function markdownPages() {
         const failed = [];
         for (const page of pagesIn(folder)) {
           const html = readFileSync(page, 'utf8');
-          if (!ALTERNATE.test(html)) continue;
           const target = join(page, '..', 'index.md');
           if (existsSync(target)) continue;
-          const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/);
-          if (!main) {
+          const md = htmlToMarkdown(html, converter);
+          if (!md) continue;
+          if (md === 'missing-main') {
             failed.push(page);
             continue;
           }
-          const title = headValue(html, /<title>([^<]*)<\/title>/);
-          const description = headValue(html, /<meta name="description" content="([^"]*)"/);
-          const url = headValue(html, /<link rel="canonical" href="([^"]*)"/);
-          // The CSS puts a block between two tags that touch (`<a>CIS</a><span>El País</span>`); in text they need a space.
-          const spaced = main[1].replace(/(<\/(?:a|span|small|strong|em|b|abbr)>)(<(?:a|span|small|strong|em|b|abbr)[\s>])/g, '$1 $2');
-          const body = converter.turndown(spaced).replace(/\n{3,}/g, '\n\n').trim();
-          const front = ['---', `title: ${yaml(title)}`, `url: ${url}`, `description: ${yaml(description)}`, '---', ''];
           // UTF-8 without BOM: the host adds the charset in its headers (`public/comun/_headers`).
-          writeFileSync(target, `${front.join('\n')}\n${body}\n`, 'utf8');
+          writeFileSync(target, md, 'utf8');
           written.push(page);
         }
         if (failed.length) {

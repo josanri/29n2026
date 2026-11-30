@@ -2,7 +2,7 @@
  * iCalendar (.ics) and Google Calendar links for the events of the electoral calendar.
  * The functions are pure: they run at build time and in the browser.
  */
-import type { CalendarEvent } from '@eleccion/calendario';
+import type { CalendarEvent } from '@/lib/election-data';
 import { SITE_NAME } from '@/lib/site';
 
 const PRODUCT_ID = `-//${SITE_NAME}//Calendario electoral//ES`;

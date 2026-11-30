@@ -54,7 +54,7 @@ describe('pollItem', () => {
   });
 
   it('links to the row of the poll, with an absolute URL', () => {
-    expect(item.link).toBe('https://example.org/encuestas/#encuesta-gad3-2026-11-22');
+    expect(item.link).toBe('https://example.org/2026/generales/encuestas/#encuesta-gad3-2026-11-22');
   });
 
   it('lists the seats and leaves out a party with no figure', () => {
@@ -77,7 +77,7 @@ describe('programItem', () => {
 
   it('names the party and the program, and links to the page of the party', () => {
     expect(item.title).toBe('Partido Socialista Obrero Español (PSOE): «La fuerza de seguir avanzando»');
-    expect(item.link).toBe('https://example.org/psoe/');
+    expect(item.link).toBe('https://example.org/2026/generales/partidos/psoe/');
   });
 
   it('gives the count in the words of the program, on the day it came on the site', () => {
@@ -100,10 +100,10 @@ describe('feedItems', () => {
 
   it('sorts the items from the newest: on the same day, the program, the debate and then the polls', () => {
     expect(items.map((item) => item.link)).toEqual([
-      'https://example.org/encuestas/#encuesta-gad3-2026-11-20',
-      'https://example.org/psoe/',
-      'https://example.org/debates/a/',
-      'https://example.org/encuestas/#encuesta-gad3-2026-11-13',
+      'https://example.org/2026/generales/encuestas/#encuesta-gad3-2026-11-20',
+      'https://example.org/2026/generales/partidos/psoe/',
+      'https://example.org/2026/generales/debates/a/',
+      'https://example.org/2026/generales/encuestas/#encuesta-gad3-2026-11-13',
     ]);
   });
 
@@ -119,8 +119,8 @@ describe('feedItems', () => {
   it('never repeats a link when a pollster publishes twice on one day', () => {
     const twice = feedItems({ programs: [], polls: [poll('2026-11-19'), poll('2026-11-19')], pollsters, parties, debates: [] }, site);
     expect(twice.map((item) => item.link)).toEqual([
-      'https://example.org/encuestas/#encuesta-gad3-2026-11-19',
-      'https://example.org/encuestas/#encuesta-gad3-2026-11-19-2',
+      'https://example.org/2026/generales/encuestas/#encuesta-gad3-2026-11-19',
+      'https://example.org/2026/generales/encuestas/#encuesta-gad3-2026-11-19-2',
     ]);
   });
 

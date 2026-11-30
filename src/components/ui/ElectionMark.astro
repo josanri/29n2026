@@ -1,0 +1,56 @@
+---
+/**
+ * Bespoke geometric emblem for each election type, matching Electosfera's square-cut black/yellow visual language.
+ * Designed for crisp legibility in both light and dark themes.
+ */
+import type { ElectionKind } from '@/lib/election-data';
+
+interface Props {
+  kind: ElectionKind;
+  size?: number;
+  class?: string;
+}
+
+const { kind, size = 20, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['election-mark', `election-mark--${kind}`, className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+>
+  {kind === 'generales' && (
+    <>
+      <path d="M2.5 18.5A9.5 9.5 0 0 1 21.5 18.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt" />
+      <path d="M6.5 18.5A5.5 5.5 0 0 1 17.5 18.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" />
+      <rect x="10.25" y="16.5" width="3.5" height="3.5" fill="var(--mark-accent, currentColor)" />
+    </>
+  )}
+  {kind === 'municipales' && (
+    <>
+      <rect x="8.5" y="3" width="7" height="4" fill="var(--mark-accent, currentColor)" />
+      <path d="M3 9h18v11H3z" fill="none" stroke="currentColor" stroke-width="2.2" />
+      <path d="M7.5 13v7M16.5 13v7M2 20h20" fill="none" stroke="currentColor" stroke-width="2" />
+      <rect x="10.5" y="13.5" width="3" height="6.5" fill="currentColor" />
+    </>
+  )}
+  {kind === 'autonomicas' && (
+    <>
+      <rect x="2.5" y="2.5" width="8.5" height="7" fill="none" stroke="currentColor" stroke-width="2.2" />
+      <rect x="14" y="2.5" width="7.5" height="11" fill="var(--mark-accent, currentColor)" />
+      <rect x="2.5" y="12.5" width="8.5" height="9" fill="none" stroke="currentColor" stroke-width="2.2" />
+      <rect x="14" y="16.5" width="7.5" height="5" fill="none" stroke="currentColor" stroke-width="2.2" />
+    </>
+  )}
+</svg>
+
+<style>
+  .election-mark {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+</style>

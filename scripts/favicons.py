@@ -3,7 +3,7 @@
 Los navegadores usan el SVG, pero los buscadores necesitan una imagen en una URL propia y, si no la encuentran en la
 portada, buscan «/favicon.ico» en la raíz del dominio. Google pide un tamaño múltiplo de 48 px.
 
-Salida (en `public/comun/`, común a todas las elecciones):
+Salida (en `public/`, común a todas las elecciones):
 - favicon.ico            16, 32 y 48 px
 - favicon-192.png        192 px (buscadores y Android)
 - apple-touch-icon.png   180 px (iOS)
@@ -29,7 +29,7 @@ def dibujo(tamano):
 
 
 def main():
-    salida = Path(sys.argv[1] if len(sys.argv) > 1 else 'public/comun')
+    salida = Path(sys.argv[1] if len(sys.argv) > 1 else 'public')
     dibujo(256).save(salida / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     dibujo(192).save(salida / 'favicon-192.png', optimize=True)
     dibujo(180).save(salida / 'apple-touch-icon.png', optimize=True)

@@ -14,8 +14,7 @@
  */
 // With the extension: `scripts/results_import.ts` loads this file with plain Node.
 import { OFFICIAL_RESULTS_SITE } from './calendario.ts';
-
-export type ResultsStatus = 'proximamente' | 'provisional' | 'definitivo';
+import type { ResultsStatus, SenateConstituency, ResultsParty } from '@/lib/election-data';
 
 export const resultsConfig = {
   // The night of 29 November is over: the page shows the provisional results of the Ministry. 'definitivo' after the
@@ -67,18 +66,6 @@ export const constituencySeats: Record<string, number> = {
  * Formentera eligen un senador cada una (en 2023, uno entre las dos): así lo publica la API oficial de difusión. `share` es la parte del
  * censo de su provincia que vota en la isla (aproximada, solo para el ensayo del script de importación).
  */
-export interface SenateConstituency {
-  /** El código INE de la provincia, o un nombre corto para una isla. */
-  code: string;
-  name: string;
-  /** El código INE de la provincia a la que pertenece. */
-  province: string;
-  seats: number;
-  share?: number;
-  /** Otros nombres con que la fuente puede publicar la circunscripción. */
-  aliases?: string[];
-}
-
 const ISLANDS: SenateConstituency[] = [
   { code: 'mallorca', name: 'Mallorca', province: '07', seats: 3, share: 0.77 },
   { code: 'menorca', name: 'Menorca', province: '07', seats: 1, share: 0.085 },
@@ -107,23 +94,6 @@ export const senateConstituencies: SenateConstituency[] = [
 
 /** Los senadores que se eligen el 29N: 209. */
 export const senateElectedSeats = senateConstituencies.reduce((sum, constituency) => sum + constituency.seats, 0);
-
-export interface ResultsParty {
-  id: string;
-  acronym: string;
-  name: string;
-  /** El color habitual del partido: el mismo de `congreso.ts` y `encuestas.ts`. */
-  color: string;
-  /** Escaños de 2023 de la candidatura (Frente Amplio: los de Sumar). */
-  seats2023: number;
-  /** Senadores elegidos en 2023 (de 208; `senado.ts` tiene los designados por los parlamentos autonómicos). El 29N se eligen 209. */
-  senateSeats2023?: number;
-  /** Siglas con que el Ministerio puede publicar la candidatura (con federaciones y coaliciones). */
-  aliases: string[];
-  /** Provincias donde se presenta, solo para los partidos de ámbito autonómico. La simulación lo usa. */
-  territory?: string[];
-  programId?: string;
-}
 
 const CATALONIA = ['08', '17', '25', '43'];
 const BASQUE = ['01', '20', '48'];

@@ -1,0 +1,215 @@
+---
+/**
+ * The template of the page of one municipality. It is not a page for the reader: the Worker
+ * (`worker/municipality.ts`) reads it, puts the data of one municipality in place of each `%%FIELD%%`, puts the
+ * address of the municipality in place of `/municipio/`, and removes the `noindex`. So every municipality has its
+ * page without a static file for each one.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { election, electionLabel } from '@/data/2027/municipales/eleccion';
+import { municipalSource } from '@/lib/municipalities';
+import { formatLongDate } from '@/lib/format';
+import { routesFor } from '@/lib/routes';
+import { calendarEvents } from '@/data/2027/municipales/calendario';
+
+const routes = routesFor(election.id);
+const campaign = calendarEvents.find((event) => event.id === 'campana');
+---
+
+<BaseLayout
+  title={`%%NOMBRE%% · ${election.name}`}
+  description={`%%NOMBRE%% (%%PROVINCIA%%) elige %%CONCEJALES%% concejales en las ${election.name.toLowerCase()} del ${election.longDate}.`}
+  noindex
+  markdown={false}
+  election={election}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">{electionLabel}</Tag>
+      <h1 class="headline">%%NOMBRE%%</h1>
+      <p class="page-hero__lede">
+        Municipio de <a href={routes.municipalityProvince('%%PROVINCIA_SLUG%%')}>%%PROVINCIA%%</a>. Código INE %%INE%%.
+      </p>
+    </div>
+  </section>
+
+  <div class="container town">
+    <dl class="town-figures">
+      <div><dt>Concejales</dt><dd>%%CONCEJALES%%</dd></div>
+      <div><dt>Mayoría absoluta</dt><dd>%%MAYORIA%%</dd></div>
+      <div><dt>Población</dt><dd>%%POBLACION%%</dd></div>
+    </dl>
+    <div
+      class="council-hemi"
+      data-council-seats="%%CONCEJALES%%"
+      data-council-majority="%%MAYORIA%%"
+      data-council-2023="%%CONCEJALES_2023%%"
+    >
+      <p class="council-hemi__title">Pleno municipal (%%CONCEJALES%% concejales)</p>
+      <svg class="council-hemi__svg" viewBox="0 0 400 220" role="img" aria-label="Hemiciclo del pleno municipal con %%CONCEJALES%% concejales"></svg>
+      <ul class="council-hemi__legend" data-council-legend hidden></ul>
+    </div>
+    <div class="town-text">
+    <p>
+      Los vecinos eligen el pleno del ayuntamiento el {election.longDate}. Después, los concejales eligen al alcalde.{' '}
+      {campaign && <>La campaña electoral va del {formatLongDate(campaign.date)} al {formatLongDate(campaign.endDate ?? campaign.date)}.</>}
+    </p>
+    <p>Las candidaturas de cada municipio se conocen cuando la Junta Electoral las proclama.</p>
+    {municipalSource && (
+      <p class="town-source">
+        Población: <a href={municipalSource.url}>{municipalSource.nombre}</a>, a {formatLongDate(municipalSource.fecha)}. Concejales: LOREG, art. 179.1.
+      </p>
+    )}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
+  .town {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'figures' 'hemi' 'text';
+    column-gap: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+  .town-figures { grid-area: figures; }
+  .council-hemi { grid-area: hemi; }
+  .town-text { grid-area: text; max-width: 44em; }
+  @media (min-width: 960px) {
+    .town {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-areas: 'figures hemi' 'text hemi';
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+    .council-hemi { margin-top: var(--space-6); }
+    .town-text { margin-top: 0; }
+  }
+  .town-figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-6) 0;
+  }
+  .town-figures div { padding: var(--space-3); border: var(--border-thin) solid var(--color-ink); }
+  .town-figures dt { font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .town-figures dd { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+  .town-source { font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .council-hemi {
+    margin: var(--space-5) 0;
+    padding: var(--space-4);
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .council-hemi__title { margin: 0 0 var(--space-2); font-weight: 700; font-size: var(--text-sm); }
+  .council-hemi__svg { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; overflow: visible; }
+  .council-hemi__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: var(--space-3) 0 0;
+    padding: var(--space-3) 0 0;
+    border-top: var(--border-fine) solid var(--color-ink);
+    list-style: none;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .council-hemi__legend[hidden] { display: none; }
+  .council-hemi__legend :global(li) { display: inline-flex; align-items: center; gap: 6px; }
+  .council-hemi__legend :global(i) { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--color-ink); }
+</style>
+
+<script is:inline>
+  (function () {
+    const box = document.querySelector('[data-council-seats]');
+    const svg = box && box.querySelector('svg');
+    const legend = box && box.querySelector('[data-council-legend]');
+    if (!box || !svg) return;
+    const seats = Number(box.dataset.councilSeats);
+    let groups = [];
+    try {
+      groups = JSON.parse(box.getAttribute('data-council-2023') || '[]');
+    } catch {}
+    const totalFrom2023 = groups.reduce((sum, g) => sum + g[1], 0);
+    const seatCount = totalFrom2023 > 0 ? totalFrom2023 : seats;
+    if (!(seatCount > 0)) return;
+
+    const seatMeta = [];
+    for (const [acronym, count, color] of groups) {
+      for (let i = 0; i < count; i += 1) seatMeta.push({ acronym, count, color });
+    }
+    const rows = seatCount <= 7 ? 1 : seatCount <= 17 ? 2 : seatCount <= 35 ? 3 : 4;
+    const cx = 200;
+    const cy = 205;
+    const innerR = 72;
+    const outerR = 186;
+    const radii = rows === 1 ? [(innerR + outerR) / 2] : Array.from({ length: rows }, (_, i) => innerR + ((outerR - innerR) * i) / (rows - 1));
+    const totalR = radii.reduce((s, r) => s + r, 0);
+    const counts = radii.map((r) => Math.max(1, Math.round((seatCount * r) / totalR)));
+    let diff = seatCount - counts.reduce((s, c) => s + c, 0);
+    for (let i = rows - 1; diff !== 0; i = (i - 1 + rows) % rows) {
+      if (diff > 0) { counts[i] += 1; diff -= 1; }
+      else if (counts[i] > 1) { counts[i] -= 1; diff += 1; }
+    }
+    const positions = [];
+    radii.forEach((r, rowIdx) => {
+      const n = counts[rowIdx];
+      for (let j = 0; j < n; j += 1) {
+        const angle = n === 1 ? Math.PI / 2 : Math.PI - (j * Math.PI) / (n - 1);
+        positions.push({ x: cx + r * Math.cos(angle), y: cy - r * Math.sin(angle), angle });
+      }
+    });
+    positions.sort((a, b) => b.angle - a.angle);
+    const seatRadius = Math.max(4, Math.min(13, (outerR - innerR) / (rows * 2.5)));
+
+    const ns = 'http://www.w3.org/2000/svg';
+    positions.forEach((pos, idx) => {
+      const meta = seatMeta[idx];
+      const c = document.createElementNS(ns, 'circle');
+      c.setAttribute('cx', pos.x.toFixed(1));
+      c.setAttribute('cy', pos.y.toFixed(1));
+      c.setAttribute('r', seatRadius.toFixed(1));
+      c.setAttribute('fill', meta ? meta.color : 'var(--color-highlight)');
+      c.setAttribute('stroke', 'var(--color-ink)');
+      c.setAttribute('stroke-width', '1.2');
+      if (meta) {
+        const title = document.createElementNS(ns, 'title');
+        title.textContent = `${meta.acronym} (${meta.count} concejales)`;
+        c.appendChild(title);
+      }
+      svg.appendChild(c);
+    });
+    const total = document.createElementNS(ns, 'text');
+    total.setAttribute('x', String(cx));
+    total.setAttribute('y', String(cy - 20));
+    total.setAttribute('text-anchor', 'middle');
+    total.setAttribute('fill', 'var(--color-ink)');
+    total.setAttribute('style', 'font-family:var(--font-display);font-size:44px;font-weight:900');
+    total.textContent = String(seatCount);
+    svg.appendChild(total);
+
+    const maj = document.createElementNS(ns, 'text');
+    maj.setAttribute('x', String(cx));
+    maj.setAttribute('y', String(cy - 2));
+    maj.setAttribute('text-anchor', 'middle');
+    maj.setAttribute('fill', 'var(--color-ink-muted)');
+    maj.setAttribute('style', 'font-family:var(--font-body);font-size:13px;font-weight:700');
+    maj.textContent = `Mayoría: ${Math.floor(seatCount / 2) + 1}`;
+    svg.appendChild(maj);
+
+    if (legend && groups.length > 0) {
+      for (const [acronym, count, color] of groups) {
+        const li = document.createElement('li');
+        const swatch = document.createElement('i');
+        swatch.style.background = color;
+        li.append(swatch, `${acronym} ${count}`);
+        legend.appendChild(li);
+      }
+      legend.hidden = false;
+    }
+  })();
+</script>

@@ -1,0 +1,133 @@
+---
+/**
+ * Static semicircular hemicycle SVG for a chamber (regional parliament or council) with a centered total
+ * and a color-coded legend sorted by seats.
+ */
+import type { CongressGroup } from '@/lib/election-data';
+import { HEMICYCLE, hemicyclePositions } from '@/lib/simulator';
+
+interface Props {
+  seats: number;
+  majority: number;
+  groups: CongressGroup[];
+  label: string;
+}
+
+const { seats, majority, groups, label } = Astro.props;
+const rows = seats <= 35 ? 4 : seats <= 60 ? 5 : seats <= 105 ? 6 : 7;
+const { positions, seatRadius } = hemicyclePositions(seats, rows);
+
+// Assign seats left-to-right in the visual order of `groups`.
+const seatColors: { color: string; acronym: string; count: number }[] = [];
+for (const group of groups) {
+  for (let i = 0; i < group.seats2023; i += 1) {
+    seatColors.push({ color: group.color, acronym: group.acronym, count: group.seats2023 });
+  }
+}
+
+const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
+---
+
+<div class="chamber-hemi">
+  <div class="chamber-hemi__svg-wrap">
+    <svg
+      class="chamber-hemi__svg"
+      viewBox={`0 0 ${HEMICYCLE.width} ${HEMICYCLE.height}`}
+      role="img"
+      aria-label={label}
+    >
+      {positions.map((pos, index) => {
+        const seat = seatColors[index];
+        return (
+          <circle
+            cx={pos.x}
+            cy={pos.y}
+            r={seatRadius}
+            fill={seat?.color ?? 'var(--color-paper)'}
+            stroke="var(--color-ink)"
+            stroke-width="0.9"
+          >
+            {seat && <title>{seat.acronym} ({seat.count} escaños)</title>}
+          </circle>
+        );
+      })}
+      <text class="chamber-hemi__total" x={HEMICYCLE.centerX} y={HEMICYCLE.centerY - 22} text-anchor="middle">
+        {seats}
+      </text>
+      <text class="chamber-hemi__majority" x={HEMICYCLE.centerX} y={HEMICYCLE.centerY - 4} text-anchor="middle">
+        Mayoría: {majority}
+      </text>
+    </svg>
+  </div>
+
+  <ul class="chamber-hemi__legend" aria-label="Escaños de cada partido en 2023">
+    {legend.map((group) => (
+      <li style={`--party-color:${group.color}`}>
+        <span class="chamber-hemi__swatch" aria-hidden="true"></span>
+        <span class="chamber-hemi__name">{group.acronym}</span>
+        <span class="chamber-hemi__seats">{group.seats2023}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .chamber-hemi {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.85fr);
+    gap: var(--space-5);
+    align-items: center;
+    margin: 0 0 var(--space-6);
+    padding: var(--space-5);
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .chamber-hemi__svg-wrap { max-width: 30rem; width: 100%; margin: 0 auto; }
+  .chamber-hemi__svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chamber-hemi__svg circle { vector-effect: non-scaling-stroke; }
+  .chamber-hemi__total {
+    fill: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: 46px;
+    font-weight: 900;
+  }
+  .chamber-hemi__majority {
+    fill: var(--color-ink-muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chamber-hemi__legend {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chamber-hemi__legend li {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--border-hairline) solid var(--color-ink-subtle);
+  }
+  .chamber-hemi__legend li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .chamber-hemi__swatch {
+    width: 14px;
+    height: 14px;
+    background: var(--party-color);
+    border: 1px solid var(--color-ink);
+  }
+  .chamber-hemi__name { font-weight: 700; }
+  .chamber-hemi__seats {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 720px) {
+    .chamber-hemi { grid-template-columns: 1fr; }
+  }
+</style>
