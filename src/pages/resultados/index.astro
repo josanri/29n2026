@@ -695,8 +695,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   let drawnDistrictMap = '';
   /** The party that colors the map of the districts, or '' for the most voted party. */
   let mapColorBy = '';
-  /** Five steps of a party color: the share of the party in each district, from its lowest to its highest. */
-  const SHARE_STEPS = [0.2, 0.4, 0.6, 0.8, 1];
+  /** The intensity of the lowest share of a map: from it, the color grows in proportion up to the highest share. */
+  const SHARE_MIN_OPACITY = 0.15;
   /** The parties of «Colorear por»: the ones with votes in Spain, by their votes. */
   const colorParties = new Map<string, PartyResult>();
   /** The legend of the share of the party, for the map of Spain and for the map of the province. */
@@ -704,8 +704,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   let townsShareLegend = '';
   const partyShare = (area: AreaResult, id: string) => share(area.parties.find((party) => party.id === id)?.votes ?? 0, area);
   /**
-   * Paints a map with the share of the party of «Colorear por»: five steps of its color, from the lowest share of the
-   * map to the highest. Returns the legend.
+   * Paints a map with the share of the party of «Colorear por»: a continuous scale of its color, light at the lowest
+   * share of the map and full at the highest, in proportion to the share. Returns the legend (a gradient bar).
    */
   const paintShares = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
     const party = colorParties.get(mapColorBy);
@@ -716,7 +716,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const present = values.filter((_, i) => runs(items[i].area));
     const low = present.length ? Math.min(...present) : 0;
     const high = present.length ? Math.max(...present) : 0;
-    const stepOf = (value: number) => (high > low ? Math.min(4, Math.floor(((value - low) / (high - low)) * 5)) : 4);
+    const intensity = (value: number) =>
+      high > low ? SHARE_MIN_OPACITY + (1 - SHARE_MIN_OPACITY) * ((value - low) / (high - low)) : 1;
     let absent = 0;
     items.forEach((item, i) => {
       if (!runs(item.area)) {
@@ -727,18 +728,17 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         return;
       }
       item.path.style.fill = colorOf(party.id);
-      item.path.style.fillOpacity = String(SHARE_STEPS[stepOf(values[i])]);
+      item.path.style.fillOpacity = intensity(values[i]).toFixed(3);
       item.path.dataset.tooltip = tooltip(item.name, `${party.acronym}: ${percent(values[i])}`, `Escrutado: ${percent(item.area.counted)}`);
     });
     if (!present.length) return `<li><span class="swatch swatch--paper" aria-hidden="true"></span>${escapeHtml(party.acronym)} no se presenta aquí</li>`;
-    const step = (high - low) / 5;
-    // With one value (or the same value everywhere) the legend has one step.
-    const steps = high > low ? SHARE_STEPS : [1];
+    // The legend: a bar from the lowest share (light) to the highest (full color), as the map paints it over the paper.
+    const color = colorOf(party.id);
+    const light = `color-mix(in srgb, ${color} ${Math.round(SHARE_MIN_OPACITY * 100)}%, var(--color-paper))`;
     return [
-      ...steps.map((opacity, i) =>
-        high > low
-          ? `<li><span class="swatch" style="background:${colorOf(party.id)};opacity:${opacity}" aria-hidden="true"></span>${percent(low + i * step).replace(' %', '')}–${percent(i === 4 ? high : low + (i + 1) * step)}</li>`
-          : `<li><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span>${percent(high)}</li>`),
+      high > low
+        ? `<li class="map-legend__ramp"><span>${percent(low)}</span><span class="map-legend__bar" style="background:linear-gradient(to right, ${light}, ${color})" aria-hidden="true"></span><span>${percent(high)}</span></li>`
+        : `<li><span class="swatch" style="background:${color}" aria-hidden="true"></span>${percent(high)}</li>`,
       ...(absent ? [`<li><span class="swatch swatch--paper" aria-hidden="true"></span>Sin candidatura</li>`] : []),
     ].join('');
   };
@@ -2873,6 +2873,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .districts__list :global(button:hover),
   .districts__list :global(button[aria-pressed='true']) { background: var(--color-highlight); color: var(--color-on-highlight); border-color: var(--color-ink); }
   .districts__name { margin: var(--space-3) 0 var(--space-1); font: 900 1.25rem/1 var(--font-display); text-transform: uppercase; }
+  /* The legend of «Colorear por» a party: a bar from the lowest share to the highest, with an ink line. */
+  .map-legend :global(.map-legend__ramp) { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 260px; }
+  .map-legend :global(.map-legend__bar) { flex: 1 1 auto; min-width: 120px; max-width: 320px; height: 14px; border: var(--border-fine) solid var(--color-ink); }
   /* «Sin candidatura»: the paper of the map, with its ink line. */
   .map-legend :global(.swatch--paper) { background: var(--color-paper); border: var(--border-fine) solid var(--color-ink); }
   .district-color { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); font-weight: 700; font-size: 0.9375rem; }
