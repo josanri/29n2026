@@ -21,7 +21,7 @@ const states = {
     text: 'Los colegios cierran a las 20:00, hora peninsular; en Canarias, una hora después. Los resultados, aquí.',
     link: 'Ver la página de resultados',
   },
-  // From the closing time, for a day and a half.
+  // From the closing time until 08:00 of the next morning: after that the count is over and «count» says so.
   night: {
     kicker: 'Noche electoral',
     text: 'Resultados del Congreso y del Senado: escaños, votos y el reparto de cada provincia.',
@@ -75,7 +75,7 @@ const states = {
       now < dayStart - DAY ? null
       : now < dayStart ? 'eve'
       : now < opensAt ? 'day'
-      : now < opensAt + 1.5 * DAY ? 'night'
+      : now < opensAt + 0.5 * DAY ? 'night'
       : now < countEnd ? 'count'
       : now < hideAt ? 'after'
       : null;
