@@ -485,13 +485,15 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
               </table>
               <!-- The districts of a large city: the Ministry gives them for seven cities, with no map. -->
               <h4 class="districts__title" id="districts-title" hidden>Por distrito</h4>
-              <table class="parties districts" id="districts-table" hidden>
-                <caption class="sr-only" id="districts-caption">El partido más votado en cada distrito</caption>
-                <thead>
-                  <tr><th scope="col">Distrito</th><th scope="col">Más votado</th><th scope="col" class="num">Particip.</th><th scope="col" class="num">Escrutado</th></tr>
-                </thead>
-                <tbody></tbody>
-              </table>
+              <!-- Every figure of each district, as in the report of the Ministry: one row for each district, one
+                   column for each party (votes and share). The name of the district stays in view to the side. -->
+              <div class="districts__wrap" id="districts-wrap" hidden>
+                <table class="parties districts" id="districts-table">
+                  <caption class="sr-only" id="districts-caption">Resultados de cada distrito</caption>
+                  <thead></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
             </div>
             <p class="note" id="note-province" hidden>Una lista necesita el 3 % de los votos válidos de la provincia (con los votos en blanco) para tener escaño. Los escaños se reparten con la regla D'Hondt.</p>
             <!-- The province: how D'Hondt gives its seats, quotient by quotient. -->
@@ -1390,9 +1392,10 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
   const drawDistricts = (town: string, townName: string) => {
     const table = $<HTMLTableElement>('#districts-table');
+    const wrapper = $('#districts-wrap');
     const heading = $('#districts-title');
     const hide = () => {
-      table.hidden = true;
+      wrapper.hidden = true;
       heading.hidden = true;
       $('#district-map-wrap').hidden = true;
     };
@@ -1411,17 +1414,48 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }
     heading.hidden = false;
     heading.textContent = `Por distrito · ${districts.areas.length}`;
-    table.hidden = false;
-    $('#districts-caption').textContent = `El partido más votado en cada distrito de ${townName}`;
+    wrapper.hidden = false;
+    $('#districts-caption').textContent = `Resultados de cada distrito de ${townName}: participación, votos nulos y en blanco, y votos de cada partido`;
     drawDistrictMap(town, townName, districts);
+    // The parties of the city, by their votes in all the city: the same columns for every district.
+    const totals = new Map<string, PartyResult>();
+    for (const area of districts.areas) {
+      for (const party of area.parties) {
+        const total = totals.get(party.id) ?? { ...party, votes: 0 };
+        total.votes += party.votes;
+        totals.set(party.id, total);
+      }
+    }
+    const columns = [...totals.values()].filter((party) => party.votes > 0).sort(byVotes);
+    // A number with its share under it, as in the report.
+    const cell = (value: number, part: string, strong = false) =>
+      `<td class="num${strong ? ' is-first' : ''}"><span class="districts__n">${integer(value)}</span><span class="districts__share">${part}</span></td>`;
+    table.tHead!.innerHTML = [
+      '<tr><th scope="col">Distrito</th><th scope="col" class="num">Escrutado</th><th scope="col" class="num">Participación</th>',
+      '<th scope="col" class="num">Abstención</th><th scope="col" class="num">Nulos</th><th scope="col" class="num">En blanco</th>',
+      ...columns.map((party) => `<th scope="col" class="num"><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span>${escapeHtml(party.acronym)}</th>`),
+      '</tr>',
+    ].join('');
     table.tBodies[0].innerHTML = districts.areas
       .map((area) => {
         const winner = [...area.parties].sort(byVotes)[0];
-        const party = winner && winner.votes > 0
-          ? `<span class="swatch" style="background:${colorOf(winner.id)}" aria-hidden="true"></span>${escapeHtml(winner.acronym)} <span class="districts__share">${percent(share(winner.votes, area))}</span>`
-          : 'Sin datos';
-        const name = districtName(area.name);
-        return `<tr data-district="${area.code}"${area.code === selectedDistrict ? ' class="is-selected"' : ''}><th scope="row">${escapeHtml(name)}</th><td>${party}</td><td class="num">${area.voters ? percent(turnout(area)) : '–'}</td><td class="num">${percent(area.counted)}</td></tr>`;
+        const byId = new Map(area.parties.map((party) => [party.id, party]));
+        const valid = area.parties.reduce((sum, party) => sum + party.votes, 0) + area.blank;
+        const abstention = Math.max(0, area.census - area.voters);
+        return [
+          `<tr data-district="${area.code}"${area.code === selectedDistrict ? ' class="is-selected"' : ''}>`,
+          `<th scope="row">${escapeHtml(districtName(area.name))}</th>`,
+          `<td class="num">${percent(area.counted)}</td>`,
+          cell(area.voters, area.census ? percent(turnout(area)) : '–'),
+          cell(abstention, area.census ? percent((100 * abstention) / area.census) : '–'),
+          cell(area.null, area.voters ? percent((100 * area.null) / area.voters) : '–'),
+          cell(area.blank, valid ? percent((100 * area.blank) / valid) : '–'),
+          ...columns.map((party) => {
+            const votes = byId.get(party.id)?.votes ?? 0;
+            return cell(votes, percent(share(votes, area)), Boolean(winner && winner.votes > 0 && winner.id === party.id));
+          }),
+          '</tr>',
+        ].join('');
       })
       .join('');
   };
@@ -2671,7 +2705,17 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .town-search__list :global(.town-search__none) { cursor: default; color: var(--color-ink-muted); }
   .districts__title { margin: var(--space-5) 0 var(--space-2); font: 900 1.5rem/1 var(--font-display); text-transform: uppercase; }
   .districts__title[hidden], .districts[hidden] { display: none; }
+  .districts__wrap { overflow-x: auto; margin-top: var(--space-2); }
+  .districts__wrap[hidden] { display: none; }
+  .districts :global(th), .districts :global(td) { white-space: nowrap; }
+  /* The name of the district stays in view when the table scrolls to the side. */
+  .districts :global(th[scope='row']),
+  .districts :global(thead th:first-child) { position: sticky; left: 0; z-index: 1; background: var(--color-paper); }
+  .districts :global(.districts__n) { display: block; font-variant-numeric: tabular-nums; }
+  .districts :global(.districts__share) { display: block; font-size: 0.8125rem; }
+  .districts :global(td.is-first) { font-weight: 800; box-shadow: inset 0 -4px 0 var(--color-ink); }
   .districts :global(tr[data-district]) { cursor: pointer; }
+  .districts :global(tr.is-selected th[scope='row']) { background: var(--color-highlight); }
   .districts :global(tr.is-selected) { background: var(--color-highlight); color: var(--color-on-highlight); }
   .districts :global(tr.is-selected .districts__share) { color: var(--color-on-highlight); }
   #district-map :global(path[data-district]) { cursor: pointer; }
