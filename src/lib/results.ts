@@ -57,6 +57,11 @@ export interface ResultsFeed {
   /** Only in the file of the municipalities of one province: its INE code. The areas are then municipalities. */
   province?: string;
   /**
+   * Only in the file of the districts of one city (`distritos-<municipio>.json`): the INE code of the municipality,
+   * five digits. The areas are then its districts, with a code of seven digits (municipality and district).
+   */
+  municipality?: string;
+  /**
    * Only in the file of Spain: the official counted share of all Spain (0 to 100), as the Ministry shows it first:
    * the share of the census of the counted polling stations («Censo mesas totalizadas»). `nationalTotal` gives a mean of the constituencies weighted by seats, which is not the same.
    */

@@ -40,12 +40,14 @@ import {
 } from '../src/lib/results.ts';
 import {
   buildCongressFeed,
+  buildDistrictFeedFromScope,
   buildMunicipalFeedFromScope,
   buildPartyMap,
   buildSenateFeed,
   buildTurnoutFeed,
   buildTurnoutTownsFeed,
   extractCongressProvinces,
+  extractDistrictTowns,
   extractNationalScope,
   countTurnoutUpdate,
   extractSenateTargets,
@@ -399,6 +401,29 @@ const pollOnce = async (): Promise<number> => {
       if (municipalFeed) {
         files.set(`municipios-${entry.provinceCode}`, municipalFeed);
         municipalCount += 1;
+      }
+    }
+  }
+
+  // The districts of the large cities (Madrid, Barcelona, València…): one request for each city.
+  let districtCount = 0;
+  if (!skipMunicipalities) {
+    const cities = extractDistrictTowns(nomenclator);
+    const districtEntries = await mapPool(cities, concurrency, async (city) => {
+      const path = `/backend-difu/scope/data/getScopeData/${city.c}/${OFFICIAL_ELECTION.CONGRESS.order}/${OFFICIAL_ELECTION.CONGRESS.electionCode}/1/1/100`;
+      try {
+        return { code: city.co, response: await fetchJson<OfficialScopeDataResponse>(path) };
+      } catch (error) {
+        console.error(`distritos de ${city.n}: error: ${error instanceof Error ? error.message : String(error)}`);
+        return null;
+      }
+    });
+    for (const entry of districtEntries) {
+      if (!entry) continue;
+      const districtFeed = buildDistrictFeedFromScope(entry.code, entry.response, { partyMap: congressPartyMap, catalog: resultsParties, source });
+      if (districtFeed) {
+        files.set(`distritos-${entry.code}`, markRehearsal(districtFeed));
+        districtCount += 1;
       }
     }
   }

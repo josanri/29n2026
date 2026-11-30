@@ -27,6 +27,10 @@ export const resultsConfig = {
   senateFeedUrl: '/resultados/datos/senado.json',
   /** Resultados por municipio de una provincia: `{provincia}` es su código INE de dos cifras. */
   municipalFeedUrl: '/resultados/datos/municipios-{provincia}.json',
+  /** Resultados por distrito de las grandes ciudades: `{municipio}` es su código INE de cinco cifras. */
+  districtFeedUrl: '/resultados/datos/distritos-{municipio}.json',
+  /** Los municipios con distritos en los datos del Ministerio (nivel 100 del nomenclátor). */
+  districtTowns: ['08019', '28079', '29067', '41091', '46250', '48020', '50297'],
   /** Participación de la jornada: los avances de las 14:00 y las 18:00 (`npm run resultados:oficial -- --solo-participacion`). */
   turnoutFeedUrl: '/resultados/datos/participacion.json',
   /** Participación de los municipios de una provincia: `{provincia}` es su código INE de dos cifras. */
