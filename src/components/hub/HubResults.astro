@@ -179,14 +179,11 @@ const doors = [
         <p>{senate.elected} senadores elegidos el {election.shortName}. Los parlamentos autonómicos designan otros {senateAutonomous}.</p>
       </div>
       <div class="senate__bar" role="img" aria-label={`Senadores elegidos: ${senate.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}>
-        {senate.parties.map((party) => {
-          const wide = party.seats / senate.elected >= 0.06;
-          return (
-            <span style={`flex:${party.seats};background:${party.color};color:${textOn(party.color)}`} data-tooltip={tooltip(party.acronym, plural(party.seats, 'senador', 'senadores'))}>
-              {wide && <>{party.acronym} <b>{party.seats}</b></>}
-            </span>
-          );
-        })}
+        {senate.parties.map((party) => (
+          <span style={`flex:${party.seats};background:${party.color};color:${textOn(party.color)}`} data-tooltip={tooltip(party.acronym, plural(party.seats, 'senador', 'senadores'))}>
+            <i class="senate__fit" aria-hidden="true"></i><span class="senate__label">{party.acronym} <b>{party.seats}</b></span>
+          </span>
+        ))}
       </div>
       <ul class="senate__legend">
         {senate.parties.map((party) => (
@@ -317,9 +314,11 @@ const doors = [
   .senate { margin-top: var(--space-4); }
   .senate__bar { display: flex; gap: 2px; height: 40px; }
   /* Large text (19px bold): the 3:1 of `textOn` is enough. */
-  .senate__bar span {
+  .senate__bar > span {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    align-content: flex-start;
     min-width: 4px;
     padding: 0 8px;
     overflow: hidden;
@@ -327,6 +326,10 @@ const doors = [
     font-weight: 700;
     white-space: nowrap;
   }
+  /* A segment shows its party and seats only if they fit whole: an empty item as tall as the bar takes the first
+     line, so a label too wide for its segment wraps to a second line, out of sight. Never a cut «PS» or «SDP 5». */
+  .senate__fit { width: 0; height: 40px; }
+  .senate__label { display: flex; align-items: center; }
   .senate__bar b { margin-left: 6px; font-family: var(--font-display); font-size: 1.6rem; font-weight: 900; }
   /* Each party with its number next to it, in one line that wraps. */
   .senate__legend {
