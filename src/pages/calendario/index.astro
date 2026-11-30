@@ -187,7 +187,7 @@ const months = monthKeys.map((key) => {
       <ul class="legend" aria-label="Leyenda del calendario">
         <li><span class="legend__swatch legend__swatch--event" aria-hidden="true"></span> Fecha clave</li>
         <li><span class="legend__swatch legend__swatch--election" aria-hidden="true"></span> Día de las elecciones</li>
-        <li><span class="legend__swatch legend__swatch--range" aria-hidden="true"></span> Campaña electoral</li>
+        <li><span class="legend__swatch legend__swatch--range" aria-hidden="true"></span> Plazo de varios días</li>
         <li><span class="legend__swatch legend__swatch--today" aria-hidden="true"></span> Hoy</li>
         <li><span class="legend__swatch legend__swatch--past" aria-hidden="true"></span> Ya pasó</li>
       </ul>
@@ -467,7 +467,8 @@ const months = monthKeys.map((key) => {
   .day { height: 48px; padding: 0; text-align: center; font: 700 1rem var(--font-body); }
   .day > a, .day > span { display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; text-decoration: none; }
   .day > span { color: var(--color-ink); }
-  /* A key date: a filled square. The election day: yellow, with a thick border. A campaign day: a thick bar under the number. */
+  /* A key date: a filled square. The election day: yellow, with a thick border. A day of a period of several days (the
+     campaign, the general count, the claims, the proclamation): a thick bar under the number. */
   .day--event > a { background: var(--color-ink); color: var(--color-paper); }
   .day--range > a { background: var(--color-paper); color: var(--color-ink); border: var(--border-fine) solid var(--color-ink); border-bottom: 6px solid var(--color-ink); }
   .day--election > a { background: var(--color-highlight); color: var(--color-on-highlight); border: var(--border-thick) solid var(--color-ink); }
