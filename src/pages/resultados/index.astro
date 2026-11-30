@@ -234,34 +234,6 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     <div class="board" id="board" hidden>
       <p class="live-error" id="live-error" role="status" hidden></p>
 
-      <!-- Count evolution replay: shown automatically when `evolucion.json` has 2 or more snapshots. -->
-      <section class="evolution box" id="evolution" aria-labelledby="evolution-title" hidden>
-        <div class="evolution__head">
-          <div>
-            <h2 class="evolution__title" id="evolution-title">Cómo fue el recuento</h2>
-            <p class="evolution__status" id="evo-status" aria-live="polite"></p>
-          </div>
-          <button type="button" class="evolution__btn evolution__btn--latest" id="evo-latest" hidden>Volver al resultado final</button>
-        </div>
-        <div class="evolution__controls">
-          <button type="button" class="evolution__btn" id="evo-play" aria-label="Reproducir la evolución del recuento">▶ Reproducir</button>
-          <button type="button" class="evolution__btn evolution__btn--step" id="evo-prev" aria-label="Instantánea anterior">‹</button>
-          <label class="evolution__range-wrap">
-            <span class="sr-only">Momento del recuento</span>
-            <input type="range" id="evo-slider" min="0" max="0" step="1" value="0" />
-          </label>
-          <button type="button" class="evolution__btn evolution__btn--step" id="evo-next" aria-label="Instantánea siguiente">›</button>
-        </div>
-        <!-- A zoom on the small parties: their own axis, so each seat that they win or lose shows. -->
-        <div class="chamber-switch evolution__scale" role="group" aria-label="Partidos del gráfico">
-          <button type="button" class="chamber-switch__btn" data-evo-scale="all" aria-pressed="true">Todos</button>
-          <button type="button" class="chamber-switch__btn" data-evo-scale="small" aria-pressed="false">Menos de 20 escaños</button>
-        </div>
-        <div class="evolution__chart-wrap">
-          <svg class="evolution__chart" id="evo-chart" viewBox="0 0 640 190" role="img" aria-label="Evolución de escaños en el Congreso durante el recuento"></svg>
-        </div>
-        <ul class="evolution__legend" id="evo-legend" aria-label="Escaños en el momento seleccionado"></ul>
-      </section>
 
       <div class="summary" id="summary" aria-live="polite">
         <div class="summary__item">
@@ -520,6 +492,50 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           </Panel>
         </div>
       </section>
+
+      <!-- Count evolution replay: shown automatically when `evolucion.json` has 2 or more snapshots. -->
+      <section class="evolution box" id="evolution" aria-labelledby="evolution-title" hidden>
+        <div class="evolution__head">
+          <div>
+            <h2 class="evolution__title" id="evolution-title">Cómo fue el recuento</h2>
+            <p class="evolution__status" id="evo-status" aria-live="polite"></p>
+          </div>
+          <button type="button" class="evolution__btn evolution__btn--latest" id="evo-latest" hidden>Volver al resultado final</button>
+        </div>
+        <div class="evolution__controls">
+          <button type="button" class="evolution__btn" id="evo-play" aria-label="Reproducir la evolución del recuento">▶ Reproducir</button>
+          <button type="button" class="evolution__btn evolution__btn--step" id="evo-prev" aria-label="Instantánea anterior">‹</button>
+          <label class="evolution__range-wrap">
+            <span class="sr-only">Momento del recuento</span>
+            <input type="range" id="evo-slider" min="0" max="0" step="1" value="0" />
+          </label>
+          <button type="button" class="evolution__btn evolution__btn--step" id="evo-next" aria-label="Instantánea siguiente">›</button>
+        </div>
+        <!-- A zoom on the small parties: their own axis, so each seat that they win or lose shows. -->
+        <div class="chamber-switch evolution__scale" role="group" aria-label="Partidos del gráfico">
+          <button type="button" class="chamber-switch__btn" data-evo-scale="all" aria-pressed="true">Todos</button>
+          <button type="button" class="chamber-switch__btn" data-evo-scale="small" aria-pressed="false">Menos de 20 escaños</button>
+        </div>
+        <div class="evolution__chart-wrap">
+          <svg class="evolution__chart" id="evo-chart" viewBox="0 0 640 190" role="img" aria-label="Evolución de escaños en el Congreso durante el recuento"></svg>
+        </div>
+        <ul class="evolution__legend" id="evo-legend" aria-label="Escaños en el momento seleccionado"></ul>
+      </section>
+
+      <!-- The player of the replay: while it plays (or stays on a past moment) and the chart is out of view, a bar at
+           the bottom of the screen keeps the controls at hand, like the bar of a music player. -->
+      <div class="evo-dock" id="evo-dock" role="region" aria-label="Reproducción del recuento" hidden>
+        <button type="button" class="evo-dock__btn evo-dock__play" id="evo-dock-play" aria-label="Pausar la reproducción del recuento">⏸</button>
+        <button type="button" class="evo-dock__btn" id="evo-dock-prev" aria-label="Instantánea anterior">‹</button>
+        <label class="evo-dock__range">
+          <span class="sr-only">Momento del recuento</span>
+          <input type="range" id="evo-dock-slider" min="0" max="0" step="1" value="0" />
+        </label>
+        <button type="button" class="evo-dock__btn" id="evo-dock-next" aria-label="Instantánea siguiente">›</button>
+        <p class="evo-dock__status" id="evo-dock-status"></p>
+        <button type="button" class="evo-dock__btn evo-dock__go" id="evo-dock-go">Ver gráfico</button>
+        <button type="button" class="evo-dock__btn" id="evo-dock-close" aria-label="Volver al resultado final">✕</button>
+      </div>
     </div>
 
     <section class="about" aria-labelledby="about-title">
@@ -1537,6 +1553,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }
     evoPlay.textContent = '▶ Reproducir';
     evoPlay.setAttribute('aria-label', 'Reproducir la evolución del recuento');
+    updateDock();
   };
 
   const ensureSnapshotFeeds = (snap: EvolutionSnapshot) => {
@@ -1599,6 +1616,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }
     evoPlay.textContent = '⏸ Pausar';
     evoPlay.setAttribute('aria-label', 'Pausar la reproducción del recuento');
+    updateDock();
     playTimer = setInterval(() => {
       const list = evolutionFeed?.snapshots ?? [];
       const current = replayIndex ?? list.length - 1;
@@ -1609,6 +1627,40 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       }
       setReplayIndex(current + 1);
     }, 900);
+  });
+
+  // ---------- The bar of the player ----------
+  const dock = $('#evo-dock');
+  const dockSlider = $<HTMLInputElement>('#evo-dock-slider');
+  let chartInView = true;
+  /** The bar shows while a replay plays or stays on a past moment, and the chart is out of view. */
+  function updateDock() {
+    const snapshots = evolutionFeed?.snapshots ?? [];
+    const playing = playTimer !== null;
+    const active = playing || replayIndex !== null;
+    dock.hidden = !active || chartInView || snapshots.length < 2;
+    if (dock.hidden) return;
+    const index = replayIndex ?? snapshots.length - 1;
+    const snap = snapshots[index];
+    dockSlider.max = String(snapshots.length - 1);
+    dockSlider.value = String(index);
+    const play = $<HTMLButtonElement>('#evo-dock-play');
+    play.textContent = playing ? '⏸' : '▶';
+    play.setAttribute('aria-label', playing ? 'Pausar la reproducción del recuento' : 'Seguir la reproducción del recuento');
+    $('#evo-dock-status').innerHTML = `<b>${formatTime(snap.at)}</b> · ${percent(snap.counted)} escrutado`;
+  }
+  new IntersectionObserver(([entry]) => {
+    chartInView = entry.isIntersecting;
+    updateDock();
+  }).observe($('#evo-chart'));
+  $('#evo-dock-play').addEventListener('click', () => evoPlay.click());
+  $('#evo-dock-prev').addEventListener('click', () => evoPrev.click());
+  $('#evo-dock-next').addEventListener('click', () => evoNext.click());
+  $('#evo-dock-close').addEventListener('click', () => evoLatest.click());
+  $('#evo-dock-go').addEventListener('click', () => evoSection.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  dockSlider.addEventListener('input', () => {
+    stopPlay();
+    setReplayIndex(Number(dockSlider.value));
   });
 
   /** The id of the catalog for a list that the files of the night had with the id of the source. */
@@ -1633,6 +1685,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     evoLatest.hidden = !isReplaying;
 
     evoStatus.textContent = `${formatTime(current.at)} · ${percent(current.counted)} escrutado · paso ${currentIndex + 1} de ${snapshots.length}${isReplaying ? ' (momento anterior)' : ' (último dato)'}`;
+    updateDock();
 
     // Pick parties that won at least 1 seat at any point, ordered by final/max seats (top 8 for chart clarity).
     // One line for each party of the catalog, also for the snapshots from before it had its own id.
@@ -2723,7 +2776,42 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .live-error { padding: 12px 16px; border: var(--border-thick) solid var(--color-ink); font-weight: 700; }
 
   /* Count evolution replay */
-  .evolution { margin-bottom: var(--space-5); padding: 18px 20px; }
+  .evolution { margin-top: var(--space-8); padding: 18px 20px; }
+  .evo-dock {
+    position: fixed;
+    z-index: var(--z-sticky);
+    left: 50%;
+    bottom: var(--space-4);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: min(760px, calc(100% - 2 * var(--space-4)));
+    padding: 8px 10px;
+    border: var(--border-thick) solid var(--color-highlight);
+    background: var(--color-fixed-dark);
+    color: var(--color-fixed-light);
+  }
+  .evo-dock[hidden] { display: none; }
+  .evo-dock__btn {
+    flex: none;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: var(--border-fine) solid var(--color-fixed-light);
+    background: var(--color-fixed-dark);
+    color: var(--color-fixed-light);
+    font: 700 1rem var(--font-body);
+    cursor: pointer;
+  }
+  .evo-dock__btn:hover, .evo-dock__btn:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); border-color: var(--color-highlight); }
+  .evo-dock__play { background: var(--color-highlight); color: var(--color-on-highlight); border-color: var(--color-highlight); }
+  .evo-dock__range { flex: 1 1 auto; min-width: 80px; display: flex; }
+  .evo-dock__range input { width: 100%; accent-color: var(--color-highlight); }
+  .evo-dock__status { flex: none; margin: 0; font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) {
+    .evo-dock__go, .evo-dock__status { display: none; }
+  }
   .evolution__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
   .evolution__title { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1; }
   .evolution__status { margin: var(--space-1) 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
