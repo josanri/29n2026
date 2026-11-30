@@ -222,6 +222,18 @@ export const extractCongressProvinces = (nomenclator: OfficialNomenclator): Offi
     .sort((a, b) => a.co.localeCompare(b.co));
 };
 
+/** The municipalities of the Congress that have districts in the nomenclator (level 100): the large cities. */
+export const extractDistrictTowns = (nomenclator: OfficialNomenclator): OfficialScopeRef[] => {
+  const block = nomenclator.amb.find((item) => item.elec === OFFICIAL_ELECTION.CONGRESS.electionCode);
+  if (!block) return [];
+  const parents = new Set(
+    block.ambitos
+      .filter((scope) => scope.l === 100)
+      .flatMap((scope) => (scope as { p?: { l: number; p: number[] }[] }).p?.find((parent) => parent.l === 90)?.p ?? []),
+  );
+  return block.ambitos.filter((scope) => scope.l === 90 && parents.has(scope.i) && /^\d{5}$/.test(scope.co)).sort((a, b) => a.co.localeCompare(b.co));
+};
+
 export interface SenateScopeTarget {
   constituencyCode: string;
   scope: OfficialScopeRef;
@@ -399,6 +411,34 @@ export const buildMunicipalFeedFromScope = (
     catalog: readonly PartyRef[];
     source: OfficialSource;
   },
+): ResultsFeed | null => buildSubareaFeed(provinceCode, 5, response, options, { province: provinceCode });
+
+/**
+ * The file of the districts of a city (`distritos-<municipio>.json`) from the data of the municipality with the map
+ * of its districts (`/getScopeData/{municipio}/1/2/1/1/100`). The Ministry gives districts for the large cities only.
+ */
+export const buildDistrictFeedFromScope = (
+  municipalityCode: string,
+  response: OfficialScopeDataResponse,
+  options: {
+    partyMap: Record<string, OfficialPartyEntry>;
+    catalog: readonly PartyRef[];
+    source: OfficialSource;
+  },
+): ResultsFeed | null =>
+  buildSubareaFeed(municipalityCode, 7, response, options, { province: municipalityCode.slice(0, 2), municipality: municipalityCode });
+
+/** The areas of the map of a response (municipalities or districts): the code has `codeLength` digits and the prefix. */
+const buildSubareaFeed = (
+  prefix: string,
+  codeLength: number,
+  response: OfficialScopeDataResponse,
+  options: {
+    partyMap: Record<string, OfficialPartyEntry>;
+    catalog: readonly PartyRef[];
+    source: OfficialSource;
+  },
+  extra: { province: string; municipality?: string },
 ): ResultsFeed | null => {
   const mapa = response.mapa;
   if (!Array.isArray(mapa) || mapa.length === 0) return null;
@@ -407,7 +447,7 @@ export const buildMunicipalFeedFromScope = (
   const areas: AreaResult[] = [];
   for (const item of mapa) {
     const code = String(item.codigo ?? '').replace(/\D/g, '');
-    if (code.length !== 5 || !code.startsWith(provinceCode)) continue;
+    if (code.length !== codeLength || !code.startsWith(prefix)) continue;
     const iso = parseIsoDate(pickSource(item.escrutinio?.fecha, options.source));
     if (iso && (!latestDate || iso > latestDate)) latestDate = iso;
     areas.push(
@@ -427,7 +467,7 @@ export const buildMunicipalFeedFromScope = (
     format: RESULTS_FORMAT,
     kind,
     updatedAt: latestDate ?? new Date().toISOString(),
-    province: provinceCode,
+    ...extra,
     areas: areas.sort((a, b) => a.code.localeCompare(b.code)),
   };
 };

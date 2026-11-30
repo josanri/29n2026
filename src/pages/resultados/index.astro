@@ -49,6 +49,8 @@ const pageData = {
   opensAt: resultsConfig.opensAt,
   feedUrl: withBase(resultsConfig.feedUrl),
   municipalFeedUrl: withBase(resultsConfig.municipalFeedUrl),
+  districtFeedUrl: withBase(resultsConfig.districtFeedUrl),
+  districtTowns: resultsConfig.districtTowns,
   municipalMapUrl: withBase(resultsConfig.municipalMapUrl),
   senateFeedUrl: withBase(resultsConfig.senateFeedUrl),
   evolutionFeedUrl: withBase(resultsConfig.evolutionFeedUrl),
@@ -458,6 +460,15 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
                 </thead>
                 <tbody></tbody>
               </table>
+              <!-- The districts of a large city: the Ministry gives them for seven cities, with no map. -->
+              <h4 class="districts__title" id="districts-title" hidden>Por distrito</h4>
+              <table class="parties districts" id="districts-table" hidden>
+                <caption class="sr-only" id="districts-caption">El partido más votado en cada distrito</caption>
+                <thead>
+                  <tr><th scope="col">Distrito</th><th scope="col">Más votado</th><th scope="col" class="num">Particip.</th><th scope="col" class="num">Escrutado</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
             </div>
             <p class="note" id="note-province" hidden>Una lista necesita el 3 % de los votos válidos de la provincia (con los votos en blanco) para tener escaño. Los escaños se reparten con la regla D'Hondt.</p>
             <!-- The province: how D'Hondt gives its seats, quotient by quotient. -->
@@ -541,6 +552,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     opensAt: string;
     feedUrl: string;
     municipalFeedUrl: string;
+    districtFeedUrl: string;
+    districtTowns: string[];
     municipalMapUrl: string;
     senateFeedUrl: string;
     evolutionFeedUrl: string;
@@ -616,6 +629,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const liveTowns = new Map<string, ResultsFeed>();
   const loading = new Set<string>();
   const forProvince = (url: string, code: string) => url.replace('{provincia}', code);
+  /** The districts of each city with districts, once loaded. */
+  const liveDistricts = new Map<string, ResultsFeed>();
 
   // ---------- Drawing ----------
   const hemi = $<SVGSVGElement>('#hemi');
@@ -1190,6 +1205,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const townTable = $<HTMLTableElement>('#parties-town');
     const title = $('#area-title');
     const summary = $('#area-summary');
+    // The districts show only in the view of a city with districts (below).
+    drawDistricts('', '');
     $('#spain-map').hidden = Boolean(selected);
     $('#towns-map').hidden = !selected;
     backButton.hidden = !selected;
@@ -1251,6 +1268,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           $('#parties-town-caption').textContent = `Votos de cada partido en ${townName}`;
           townTable.tBodies[0].innerHTML = townRows(townArea);
         }
+        drawDistricts(selectedTown, townName);
         $('#note-province').hidden = true;
         $('#note-town').hidden = false;
         drawDhondt(undefined);
@@ -1276,6 +1294,47 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           ? `<li aria-current="location"><span>${escapeHtml(crumb.label)}</span></li>`
           : `<li><button type="button" data-go="${crumb.go}">${escapeHtml(crumb.label)}</button></li>`,
       )
+      .join('');
+  };
+
+  /** The table of the districts of a large city: the most voted party, the turnout and the counted share. */
+  const drawDistricts = (town: string, townName: string) => {
+    const table = $<HTMLTableElement>('#districts-table');
+    const heading = $('#districts-title');
+    const hide = () => {
+      table.hidden = true;
+      heading.hidden = true;
+    };
+    if (!town || !data.districtTowns.includes(town)) return hide();
+    const districts = liveDistricts.get(town);
+    if (!districts) {
+      hide();
+      void loadJson(`live-districts-${town}`, data.districtFeedUrl.replace('{municipio}', town), (value) => {
+        const feed = value as ResultsFeed;
+        if (feed.format === 'electosfera-resultados/1' && (feed.kind !== 'simulacion' || rehearsal)) {
+          learnFeedColors(feed);
+          liveDistricts.set(town, feed);
+        }
+      });
+      return;
+    }
+    heading.hidden = false;
+    heading.textContent = `Por distrito · ${districts.areas.length}`;
+    table.hidden = false;
+    $('#districts-caption').textContent = `El partido más votado en cada distrito de ${townName}`;
+    table.tBodies[0].innerHTML = districts.areas
+      .map((area) => {
+        const winner = [...area.parties].sort(byVotes)[0];
+        const party = winner && winner.votes > 0
+          ? `<span class="swatch" style="background:${colorOf(winner.id)}" aria-hidden="true"></span>${escapeHtml(winner.acronym)} <span class="districts__share">${percent(share(winner.votes, area))}</span>`
+          : 'Sin datos';
+        // The API writes the names in capitals: a capital for each word, but not for «de», «del», «la», «i»…
+        const name = area.name
+          .toLocaleLowerCase('es')
+          .replace(/(^|[\s\-'’/(])(\p{L})/gu, (_, before: string, letter: string) => before + letter.toLocaleUpperCase('es'))
+          .replace(/(?<=\s)(De|Del|Al|La|Las|Los|Les|El|I|Y|D'|L')(?=[\s'’])/g, (word) => word.toLowerCase());
+        return `<tr><th scope="row">${escapeHtml(name)}</th><td>${party}</td><td class="num">${area.voters ? percent(turnout(area)) : '–'}</td><td class="num">${percent(area.counted)}</td></tr>`;
+      })
       .join('');
   };
 
@@ -2393,6 +2452,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .chamber-switch__btn:disabled:not([aria-pressed='true']) { color: var(--color-ink-muted); cursor: not-allowed; }
   .chamber-switch__btn:disabled:not([aria-pressed='true']):hover { background: var(--color-paper); color: var(--color-ink-muted); }
 
+  .districts__title { margin: var(--space-5) 0 var(--space-2); font: 900 1.5rem/1 var(--font-display); text-transform: uppercase; }
+  .districts__title[hidden], .districts[hidden] { display: none; }
+  .districts :global(.districts__share) { color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
   .live-error { padding: 12px 16px; border: var(--border-thick) solid var(--color-ink); font-weight: 700; }
 
   /* Count evolution replay */
