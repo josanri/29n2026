@@ -98,12 +98,6 @@ const posterSeats = (congress: CongressSnapshot) => ({
   canonicalPath="/"
   hub
 >
-  <div class="ledger">
-    <div class="container ledger__row">
-      <p class="ledger__tagline">Programas electorales medida a medida, mapas, calendarios y resultados en España.</p>
-    </div>
-  </div>
-
   <div class="container">
     {active && active.congress ? (
       <HubResults election={active.election} routes={active.routes} congress={active.congress} senate={activeSenate}
@@ -240,20 +234,6 @@ const posterSeats = (congress: CongressSnapshot) => ({
 </script>
 
 <style>
-  /* ---- Ledger strip ---- */
-  .ledger { border-bottom: var(--border-fine) solid var(--color-ink); background: var(--color-paper); }
-  .ledger__row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-2) var(--space-5);
-    padding-top: 10px;
-    padding-bottom: 10px;
-    font-size: var(--text-sm);
-  }
-  .ledger__tagline { margin: 0; font-weight: 600; color: var(--color-ink-muted); }
-
   /* ---- Poster of the archive: paper and ink of the theme (light in the light theme, black in the dark one) ---- */
   .poster {
     --poster-bg: var(--color-paper);

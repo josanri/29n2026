@@ -88,6 +88,15 @@ const doors = [
     <span>El voto exterior (CERA) todavía puede mover algún escaño.</span>
   </p>
 
+  <!-- On a phone, one link in place of the six doors: the special of the election has all of them in its menu. -->
+  <a class="door-all" href={routes.home()}>
+    <b>
+      <ElectionMark kind={election.kind} size={18} />
+      Todo sobre el {election.shortName}
+      <Icon name="arrow-right" inline class="door-all__go" />
+    </b>
+    <span>Resultados por provincia, Senado, simulador de pactos, partidos, medidas y debates</span>
+  </a>
   <nav class="doors" aria-label={`Más del ${election.shortName}`}>
     {doors.map((door, index) => (
       <a class:list={['doors__item', index === 0 && 'doors__item--main']} href={door.href}>
@@ -391,13 +400,16 @@ const doors = [
   .doors__item:focus-visible { background: var(--color-ink); color: var(--color-paper); }
   .doors__item:hover span,
   .doors__item:focus-visible span { color: inherit; }
+  /* On a wide screen and on a phone each door is only its title, so that the result fits in the first screen. */
+  @media (min-width: 1200px), (max-width: 560px) {
+    .doors__item { justify-content: center; padding: var(--space-2) var(--space-3); }
+    /* The line under the title stays for screen readers. */
+    .doors__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
   @media (min-width: 1200px) {
     /* Each column is as wide as its title, and the free space goes to all in equal parts: each title stays on one line. */
     .doors { grid-template-columns: repeat(6, auto); }
-    .doors__item { justify-content: center; padding: var(--space-2) var(--space-3); }
     .doors__item b { white-space: nowrap; }
-    /* The line under the title stays for screen readers. */
-    .doors__item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
   @media (max-width: 1199px) {
     .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -413,6 +425,35 @@ const doors = [
 
   @media (max-width: 860px) {
     .result__grid { grid-template-columns: 1fr; }
+  }
+  /* One link for all the special, only on a phone. */
+  .door-all { display: none; }
+  @media (max-width: 560px) {
+    .doors { display: none; }
+    .door-all {
+      display: grid;
+      gap: 4px;
+      margin: 0 0 var(--space-4);
+      padding: var(--space-3);
+      border: var(--border-thick) solid var(--color-ink);
+      background: var(--color-highlight);
+      color: var(--color-on-highlight);
+      --mark-accent: var(--color-on-highlight);
+      text-decoration: none;
+    }
+    .door-all b { display: flex; align-items: center; gap: 8px; font-size: var(--text-base); font-weight: 900; }
+    .door-all :global(.door-all__go) { margin-left: auto; }
+    .door-all span { font-size: var(--text-xs); line-height: 1.35; }
+    .door-all:hover,
+    .door-all:focus-visible { background: var(--color-ink); color: var(--color-paper); --mark-accent: var(--color-paper); }
+  }
+  @media (max-width: 560px) {
+    .result { margin-top: var(--space-3); padding-top: var(--space-3); }
+    .result__kicker { font-size: 1.1rem; }
+    .result__meta { margin-bottom: var(--space-3); }
+    .doors { margin-bottom: var(--space-4); }
+    .doors__item { min-height: 48px; }
+    .doors__item b { font-size: var(--text-sm); }
   }
   @media (max-width: 480px) {
     .seats th,
