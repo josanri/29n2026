@@ -8,6 +8,8 @@ import { routes } from '../routes';
 import { categories, type Category } from '../taxonomy';
 import { compareText, formatNumber } from '../format';
 import { tools } from '../tools';
+import { readResultsFile } from '../results-files';
+import { nationalTotal, sortParties, type ResultsFeed } from '../results';
 import { absolute, frontMatter, markdownLink, oneLine, sourceNote } from './shared';
 
 /** «PP (Partido Popular): 442 medidas, link». One line of the list of parties. */
@@ -19,6 +21,23 @@ const partyLine = (program: Program, site: URL | undefined) => {
 };
 
 /** `/`: what the site is, the parties with their programs, the categories and the tools. */
+/** The seats of the Congress on 29N, from the result files of the build, with the link to all the results. */
+function resultsSummary(site: URL | undefined): string[] {
+  const feed = readResultsFile<ResultsFeed>('espana.json');
+  if (!feed || !Array.isArray(feed.areas)) return [];
+  const total = nationalTotal(feed.areas);
+  const counted = typeof feed.counted === 'number' ? feed.counted : total.counted;
+  const seats = sortParties(total.parties).filter((party) => (party.seats ?? 0) > 0);
+  return [
+    '## Resultados del 29N',
+    '',
+    `Congreso, con el ${counted.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} % escrutado (datos provisionales del Ministerio del Interior): ${seats.map((party) => `${party.acronym} ${party.seats}`).join(', ')}. Mayoría absoluta: 176.`,
+    '',
+    `Todos los resultados (Congreso, Senado, provincias y participación): ${markdownLink(routes.results(), site)}`,
+    '',
+  ];
+}
+
 export function homeMarkdown(site: URL | undefined): string {
   const national = new Set(nationalPrograms.map((program) => program.id));
   const regionalOf = (program: Program) => presenceOf(program).regions.join(', ');
@@ -34,6 +53,7 @@ export function homeMarkdown(site: URL | undefined): string {
     '',
     sourceNote,
     '',
+    ...resultsSummary(site),
     '## Partidos de ámbito estatal',
     '',
     ...publishedFirst(programs.filter((program) => national.has(program.id))).map((program) => partyLine(program, site)),

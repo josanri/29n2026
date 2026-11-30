@@ -2,65 +2,31 @@
 /**
  * The results of a party in the Congress, by province: its seats and votes in Spain, and a map of its share in each
  * province (the party color, from light in its lowest share to full in its highest; paper where it has no list).
- * The page is static: the component reads `resultados/datos/espana.json` of the election when the site is built.
- * A party matches its lists by the catalog of results (`programId`) and, for a list outside the catalog, by its
- * acronym, name or id, as the page /resultados/ does. With no data or no list, the component draws nothing.
+ * The page is static: the data comes from `partyResults` (`lib/party-results.ts`) when the site is built. With no
+ * data or no list, the component draws nothing.
  */
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import type { Program } from '@/lib/programs';
 import { geography, MAP_HIT_MARGIN } from '@/lib/geography';
 import { PAPER, shiftForContrast } from '@/lib/color';
 import { routes } from '@/lib/routes';
 import { tooltip } from '@/lib/tooltip';
-import { nationalTotal, share, withSeats, type AreaResult, type ResultsFeed } from '@/lib/results';
-import { resultsParties } from '@eleccion/resultados';
-import { ELECTION_PUBLIC_DIR } from '../../../election.config.mjs';
+import { partyResults } from '@/lib/party-results';
 
 interface Props {
   program: Program;
 }
 const { program } = Astro.props;
 
-const feedPath = join(process.cwd(), ELECTION_PUBLIC_DIR, 'resultados', 'datos', 'espana.json');
-const feed: ResultsFeed | null = existsSync(feedPath) ? JSON.parse(readFileSync(feedPath, 'utf8')) : null;
-const usable = Boolean(feed && Array.isArray(feed.areas) && feed.kind !== 'simulacion');
-
-/** The key of /resultados/: no accents, no spaces, no dots. */
-const key = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9+]/g, '');
-const catalogIds = new Set(resultsParties.filter((party) => party.programId === program.id).map((party) => party.id));
-const catalogAll = new Set(resultsParties.map((party) => party.id));
-const ownKeys = new Set([program.acronym, program.partyName, program.id].filter(Boolean).map((text) => key(text!)));
-const isOwn = (party: { id: string; acronym: string; name?: string }) =>
-  catalogIds.has(party.id) ||
-  (!catalogAll.has(party.id) &&
-    [party.acronym, party.name, party.id.replace(/^x-/, ''), party.acronym.split(/[-,]/)[0]].some((text) => text && key(text).length >= 3 && ownKeys.has(key(text))));
-
-type Row = { code: string; name: string; runs: boolean; votes: number; seats: number; share: number; counted: number };
-const rows: Row[] = [];
-let nationalVotes = 0;
-let nationalShare = 0;
-let seats = 0;
-let counted = 0;
-if (usable && feed) {
-  for (const raw of feed.areas) {
-    const area: AreaResult = withSeats(raw);
-    const own = area.parties.filter(isOwn);
-    const votes = own.reduce((sum, party) => sum + party.votes, 0);
-    const areaSeats = own.reduce((sum, party) => sum + (party.seats ?? 0), 0);
-    rows.push({ code: area.code, name: area.name, runs: own.length > 0, votes, seats: areaSeats, share: share(votes, area), counted: area.counted });
-  }
-  const total = nationalTotal(feed.areas);
-  nationalVotes = total.parties.filter(isOwn).reduce((sum, party) => sum + party.votes, 0);
-  nationalShare = share(nationalVotes, total);
-  seats = rows.reduce((sum, row) => sum + row.seats, 0);
-  counted = typeof feed.counted === 'number' ? feed.counted : total.counted;
-}
+const result = partyResults(program);
+const rows = result?.provinces ?? [];
 const running = rows.filter((row) => row.runs);
-const show = usable && running.length > 0;
-const seats2023 = resultsParties.filter((party) => catalogIds.has(party.id)).reduce((sum, party) => sum + party.seats2023, 0);
-const hasCatalog = catalogIds.size > 0;
-const change = seats - seats2023;
+const show = Boolean(result);
+const seats = result?.seats ?? 0;
+const nationalVotes = result?.votes ?? 0;
+const nationalShare = result?.share ?? 0;
+const counted = result?.counted ?? 0;
+const hasCatalog = result?.seats2023 !== null && result?.seats2023 !== undefined;
+const change = seats - (result?.seats2023 ?? 0);
 
 const number = (value: number) => value.toLocaleString('es-ES');
 const percent = (value: number) => `${value.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
@@ -72,7 +38,7 @@ const byCode = new Map(rows.map((row) => [row.code, row]));
 const colorForLight = shiftForContrast(program.color, PAPER.light, 0);
 const colorForDark = shiftForContrast(program.color, PAPER.dark, 255);
 const withSeatsRows = running.filter((row) => row.seats > 0).sort((a, b) => b.seats - a.seats || b.votes - a.votes);
-const updated = feed ? new Date(feed.updatedAt).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) : '';
+const updated = result ? new Date(result.updatedAt).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) : '';
 const { canaryIslands, cityInset } = geography;
 ---
 
