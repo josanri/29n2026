@@ -18,7 +18,9 @@ import { OFFICIAL_RESULTS_SITE } from './calendario.ts';
 export type ResultsStatus = 'proximamente' | 'provisional' | 'definitivo';
 
 export const resultsConfig = {
-  status: 'proximamente' as ResultsStatus,
+  // The night of 29 November is over: the page shows the provisional results of the Ministry. 'definitivo' after the
+  // general count (4-7 December).
+  status: 'provisional' as ResultsStatus,
   /** Hora de cierre de los colegios (20:00 en la península; en Canarias, a las 20:00 hora canaria). */
   opensAt: '2026-11-29T20:00:00+01:00',
   /** Resultados por circunscripción, en la ruta de la elección. */

@@ -108,7 +108,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 <BaseLayout
   title="Resultados de las elecciones generales"
   image={SECTION_SHARE_IMAGES.results}
-  description={`Resultados del Congreso y del Senado del ${election.shortName}: escaños, senadores, votos y participación por partido y provincia. Hasta que se publiquen aquí, el recuento está en la web oficial.`}
+  description={`Resultados del Congreso y del Senado del ${election.shortName}: escaños, senadores, votos y participación por partido, provincia, municipio y distrito.${isComingSoon ? ' Hasta que se publiquen aquí, el recuento está en la web oficial.' : ''}`}
 >
   <section class="page-hero">
     <div class="container">
