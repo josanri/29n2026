@@ -52,6 +52,7 @@ import {
   countTurnoutUpdate,
   extractSenateTargets,
   numSource,
+  TURNOUT_COUNT_ORDER,
   withCountUpdate,
   type OfficialCountTurnout,
   OFFICIAL_ELECTION,
@@ -256,10 +257,36 @@ const keepsMoreUpdates = (name: string, areas: TurnoutArea[]) => {
     const old = JSON.parse(readFileSync(filePath, 'utf8')) as { kind?: string; towns?: TurnoutArea[]; national?: TurnoutArea; provinces?: TurnoutArea[] };
     if ((old.kind === 'simulacion') !== rehearsal) return false;
     const oldAreas = old.towns ?? (old.national ? [old.national, ...(old.provinces ?? [])] : []);
-    const count = (list: TurnoutArea[]) => list.reduce((sum, area) => sum + publishedUpdates(area), 0);
+    // Only the updates of the day (14:00 and 18:00): the step of the count comes from the night data, not from here.
+    const dayOnly = (area: TurnoutArea): TurnoutArea => ({ ...area, updates: area.updates.filter((update) => update.order < TURNOUT_COUNT_ORDER) });
+    const count = (list: TurnoutArea[]) => list.reduce((sum, area) => sum + publishedUpdates(dayOnly(area)), 0);
     return count(oldAreas) > count(areas);
   } catch {
     return false;
+  }
+};
+
+/**
+ * A new download of the day updates keeps the step of the count («Escrutinio») of the file that it replaces: that
+ * step comes from the night data of the results cycle.
+ */
+const withKeptCountSteps = <T extends TurnoutFeed | TurnoutTownsFeed>(name: string, feed: T): T => {
+  const filePath = join(outDir, `${name}.json`);
+  if (!existsSync(filePath)) return feed;
+  try {
+    const old = JSON.parse(readFileSync(filePath, 'utf8')) as Partial<TurnoutFeed & TurnoutTownsFeed>;
+    const steps = new Map<string, TurnoutArea['updates'][number]>();
+    for (const area of [old.national, ...(old.provinces ?? []), ...(old.communities ?? []), ...(old.towns ?? [])]) {
+      const step = area?.updates.find((update) => update.order === TURNOUT_COUNT_ORDER);
+      if (area && step) steps.set(area.code, step);
+    }
+    if (!steps.size) return feed;
+    const keep = (area: TurnoutArea) => withCountUpdate(area, steps.get(area.code) ?? null);
+    return 'towns' in feed
+      ? { ...feed, towns: feed.towns.map(keep) }
+      : { ...feed, national: keep(feed.national), provinces: feed.provinces.map(keep), communities: feed.communities.map(keep) };
+  } catch {
+    return feed;
   }
 };
 
@@ -297,13 +324,14 @@ const pollOnce = async (): Promise<number> => {
   if (!skipTurnout) {
     // A failure here does not stop the count: the turnout is a separate file.
     try {
-      const turnoutFeed = await fetchTurnout(nomenclator, source);
+      const turnoutFeed = withKeptCountSteps('participacion', await fetchTurnout(nomenclator, source));
       const kept = keepsMoreUpdates('participacion', [turnoutFeed.national, ...turnoutFeed.provinces]);
       const changed = !kept && writeFeedIfChanged('participacion', turnoutFeed);
       let townFiles = 0;
       if (!skipMunicipalities) {
-        for (const townFeed of await fetchTurnoutTowns(nomenclator, source, turnoutFeed.previousLabel)) {
-          const name = `participacion-${townFeed.province}`;
+        for (const fetched of await fetchTurnoutTowns(nomenclator, source, turnoutFeed.previousLabel)) {
+          const name = `participacion-${fetched.province}`;
+          const townFeed = withKeptCountSteps(name, fetched);
           if (!keepsMoreUpdates(name, townFeed.towns) && writeFeedIfChanged(name, townFeed)) townFiles += 1;
         }
       }
