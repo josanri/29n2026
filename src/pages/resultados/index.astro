@@ -765,6 +765,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const hemi = $<SVGSVGElement>('#hemi');
   const seatCircles = [...hemi.querySelectorAll<SVGCircleElement>('circle[data-seat]')];
   const mapApi = setupProvinceMap($<SVGSVGElement>('#results-map'), (code) => selectArea(code));
+  // The maps of this page have their own tooltip: the <title> of each province (the browser tooltip) would cover it.
+  // Each link keeps its aria-label, so the name is still there for a screen reader.
+  for (const title of document.querySelectorAll('#results-map a[data-province] > title, #turnout-map a[data-province] > title')) title.remove();
 
   /** A party cell: a swatch in the party color (the name is always written: color is never the only sign). */
   /** The link to the party file: the one of the catalog, or one found by the acronym, the name or the id of the list. */
