@@ -1,0 +1,160 @@
+---
+/**
+ * The results of a party in the Congress, by province: its seats and votes in Spain, and a map of its share in each
+ * province (the party color, from light in its lowest share to full in its highest; paper where it has no list).
+ * The page is static: the component reads `resultados/datos/espana.json` of the election when the site is built.
+ * A party matches its lists by the catalog of results (`programId`) and, for a list outside the catalog, by its
+ * acronym, name or id, as the page /resultados/ does. With no data or no list, the component draws nothing.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Program } from '@/lib/programs';
+import { geography, MAP_HIT_MARGIN } from '@/lib/geography';
+import { PAPER, shiftForContrast } from '@/lib/color';
+import { routes } from '@/lib/routes';
+import { tooltip } from '@/lib/tooltip';
+import { nationalTotal, share, withSeats, type AreaResult, type ResultsFeed } from '@/lib/results';
+import { resultsParties } from '@eleccion/resultados';
+import { ELECTION_PUBLIC_DIR } from '../../../election.config.mjs';
+
+interface Props {
+  program: Program;
+}
+const { program } = Astro.props;
+
+const feedPath = join(process.cwd(), ELECTION_PUBLIC_DIR, 'resultados', 'datos', 'espana.json');
+const feed: ResultsFeed | null = existsSync(feedPath) ? JSON.parse(readFileSync(feedPath, 'utf8')) : null;
+const usable = Boolean(feed && Array.isArray(feed.areas) && feed.kind !== 'simulacion');
+
+/** The key of /resultados/: no accents, no spaces, no dots. */
+const key = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9+]/g, '');
+const catalogIds = new Set(resultsParties.filter((party) => party.programId === program.id).map((party) => party.id));
+const catalogAll = new Set(resultsParties.map((party) => party.id));
+const ownKeys = new Set([program.acronym, program.partyName, program.id].filter(Boolean).map((text) => key(text!)));
+const isOwn = (party: { id: string; acronym: string; name?: string }) =>
+  catalogIds.has(party.id) ||
+  (!catalogAll.has(party.id) &&
+    [party.acronym, party.name, party.id.replace(/^x-/, ''), party.acronym.split(/[-,]/)[0]].some((text) => text && key(text).length >= 3 && ownKeys.has(key(text))));
+
+type Row = { code: string; name: string; runs: boolean; votes: number; seats: number; share: number; counted: number };
+const rows: Row[] = [];
+let nationalVotes = 0;
+let nationalShare = 0;
+let seats = 0;
+let counted = 0;
+if (usable && feed) {
+  for (const raw of feed.areas) {
+    const area: AreaResult = withSeats(raw);
+    const own = area.parties.filter(isOwn);
+    const votes = own.reduce((sum, party) => sum + party.votes, 0);
+    const areaSeats = own.reduce((sum, party) => sum + (party.seats ?? 0), 0);
+    rows.push({ code: area.code, name: area.name, runs: own.length > 0, votes, seats: areaSeats, share: share(votes, area), counted: area.counted });
+  }
+  const total = nationalTotal(feed.areas);
+  nationalVotes = total.parties.filter(isOwn).reduce((sum, party) => sum + party.votes, 0);
+  nationalShare = share(nationalVotes, total);
+  seats = rows.reduce((sum, row) => sum + row.seats, 0);
+  counted = typeof feed.counted === 'number' ? feed.counted : total.counted;
+}
+const running = rows.filter((row) => row.runs);
+const show = usable && running.length > 0;
+const seats2023 = resultsParties.filter((party) => catalogIds.has(party.id)).reduce((sum, party) => sum + party.seats2023, 0);
+const hasCatalog = catalogIds.size > 0;
+const change = seats - seats2023;
+
+const number = (value: number) => value.toLocaleString('es-ES');
+const percent = (value: number) => `${value.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`;
+const low = running.length ? Math.min(...running.map((row) => row.share)) : 0;
+const high = running.length ? Math.max(...running.map((row) => row.share)) : 0;
+/** The intensity of the color: 0.15 in the lowest share of the map, 1 in the highest, in proportion between them. */
+const intensity = (value: number) => (high > low ? 0.15 + 0.85 * ((value - low) / (high - low)) : 1);
+const byCode = new Map(rows.map((row) => [row.code, row]));
+const colorForLight = shiftForContrast(program.color, PAPER.light, 0);
+const colorForDark = shiftForContrast(program.color, PAPER.dark, 255);
+const withSeatsRows = running.filter((row) => row.seats > 0).sort((a, b) => b.seats - a.seats || b.votes - a.votes);
+const updated = feed ? new Date(feed.updatedAt).toLocaleString('es-ES', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }) : '';
+const { canaryIslands, cityInset } = geography;
+---
+
+{show && (
+  <figure class="results" style={`--results-light:${colorForLight}; --results-dark:${colorForDark}`}>
+    <p class="results__kicker">Resultados del 29N · Congreso</p>
+    <dl class="results__figures">
+      <div><dt>Escaños</dt><dd><b>{seats}</b>{hasCatalog && <span>{change === 0 ? 'igual que en 2023' : `${change > 0 ? '+' : '−'}${Math.abs(change)} sobre 2023`}</span>}</dd></div>
+      <div><dt>Votos</dt><dd><b>{number(nationalVotes)}</b><span>{percent(nationalShare)} en España</span></dd></div>
+      <div><dt>Escrutado</dt><dd><b>{percent(counted)}</b><span>datos provisionales, {updated}</span></dd></div>
+    </dl>
+    <svg class="results__map" viewBox={`0 0 ${geography.width} ${geography.height}`} role="group" aria-label={`Mapa de España: porcentaje de voto de ${program.acronym} en cada provincia, de ${percent(low)} a ${percent(high)}`}>
+      <rect class="results__frame" x={canaryIslands.x} y={canaryIslands.y} width={canaryIslands.width} height={canaryIslands.height} />
+      <rect class="results__frame" x={cityInset.x} y={cityInset.y} width={cityInset.width} height={cityInset.height} />
+      {geography.provinces.map((province) => {
+        const row = byCode.get(province.code);
+        if (!row?.runs) {
+          return (
+            <g class="results__absent" data-tooltip={tooltip(province.name, `${program.acronym} no se presenta aquí`)}>
+              <path d={province.path} />
+            </g>
+          );
+        }
+        return (
+          <a
+            class="results__province"
+            href={routes.results(province.code)}
+            aria-label={`${province.name}: ${percent(row.share)}${row.seats ? `, ${row.seats} ${row.seats === 1 ? 'escaño' : 'escaños'}` : ''}. Ver los resultados`}
+            data-tooltip={tooltip(province.name, `${number(row.votes)} votos (${percent(row.share)})`, row.seats ? `${row.seats} ${row.seats === 1 ? 'escaño' : 'escaños'}` : 'Sin escaño', `Escrutado: ${percent(row.counted)}`)}
+          >
+            {province.marker && <circle class="results__hit-area" cx={province.marker.x} cy={province.marker.y} r={province.marker.radius + MAP_HIT_MARGIN} />}
+            {province.isIsland && <path class="results__hit-area" d={province.path} style={`stroke-width:${MAP_HIT_MARGIN * 2}`} />}
+            <path d={province.path} style={`fill-opacity:${intensity(row.share).toFixed(3)}`} />
+          </a>
+        );
+      })}
+    </svg>
+    <figcaption>
+      <p class="results__legend">
+        <span>{percent(low)}</span><span class="results__ramp" aria-hidden="true"></span><span>{percent(high)}</span>
+        {running.length < rows.length && <><span class="results__swatch" aria-hidden="true"></span> Sin candidatura</>}
+      </p>
+      <p>Porcentaje de voto de {program.acronym} en cada provincia: cuanto más intenso, más votos. Pulsa una provincia para ver todos sus resultados.</p>
+      {withSeatsRows.length > 0 && (
+        <p class="results__seats"><b>Escaños por provincia:</b> {withSeatsRows.map((row) => `${row.name} ${row.seats}`).join(' · ')}.</p>
+      )}
+      <p class="results__credit">Resultados provisionales del Ministerio del Interior. <a href={routes.results()}>Todos los resultados</a>.</p>
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .results {
+    --results: light-dark(var(--results-light), var(--results-dark));
+    margin: 0 0 var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: var(--border-thick) solid var(--color-ink);
+  }
+  .results__kicker { margin: 0 0 var(--space-3); font: 800 0.875rem var(--font-body); text-transform: uppercase; letter-spacing: 0.04em; }
+  .results__figures { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: 0 0 var(--space-4); }
+  .results__figures dt { font: 700 0.875rem var(--font-body); }
+  .results__figures dd { margin: 0; display: flex; flex-direction: column; }
+  .results__figures b { font: 900 2.5rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+  .results__figures span { font-size: 0.9375rem; color: var(--color-ink-muted); }
+  .results__map { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; overflow: visible; }
+  .results__map path { stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+  .results__absent path { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 0.75; }
+  .results__province path { fill: var(--results); stroke: var(--color-ink); stroke-width: 1; }
+  .results__map .results__hit-area { fill: transparent; stroke: transparent; vector-effect: none; }
+  .results__map circle.results__hit-area { stroke: none; }
+  .results__province:hover path:not(.results__hit-area), .results__province:focus-visible path:not(.results__hit-area) { stroke-width: 3; }
+  .results__frame { fill: none; stroke: var(--color-ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  figcaption { margin-top: var(--space-4); font-size: 1rem; }
+  figcaption p { margin: 0 0 6px; }
+  .results__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 700 1rem var(--font-body); font-variant-numeric: tabular-nums; }
+  .results__ramp {
+    width: min(240px, 40vw);
+    height: 14px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: linear-gradient(to right, color-mix(in srgb, var(--results) 15%, var(--color-paper)), var(--results));
+  }
+  .results__swatch { display: inline-block; width: 18px; height: 14px; margin-left: var(--space-3); border: var(--border-fine) solid var(--color-ink); background: var(--color-paper); }
+  .results__seats { font-size: 0.9375rem; }
+  .results__credit { margin-top: var(--space-2); font-size: 0.9375rem; }
+</style>

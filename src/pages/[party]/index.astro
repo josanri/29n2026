@@ -5,6 +5,7 @@ import BlockBar from '@/components/charts/BlockBar.astro';
 import MeasureMap from '@/components/charts/MeasureMap.astro';
 import DeadlineTimeline from '@/components/charts/DeadlineTimeline.astro';
 import PresenceMap from '@/components/candidacies/PresenceMap.astro';
+import ResultsMap from '@/components/party/ResultsMap.astro';
 import UnpublishedNotice from '@/components/party/UnpublishedNotice.astro';
 import TranslationNotice from '@/components/party/TranslationNotice.astro';
 import RelatedParties from '@/components/party/RelatedParties.astro';
@@ -181,10 +182,11 @@ for (const figure of program.figures) {
       <>
         <UnpublishedNotice program={program} />
         <div class="container">
-          <SectionHeading title="Dónde se presenta">
-            <p>Provincias en las que {program.acronym} presenta candidatura al Congreso o al Senado, según la proclamación oficial.</p>
+          <SectionHeading title="Resultados y dónde se presenta">
+            <p>Los votos y los escaños de {program.acronym} el 29N en cada provincia, y las provincias en las que presenta candidatura al Congreso o al Senado, según la proclamación oficial.</p>
           </SectionHeading>
           <Panel>
+            <ResultsMap program={program} />
             <PresenceMap program={program} />
             <RelatedParties program={program} />
           </Panel>
@@ -480,10 +482,11 @@ for (const figure of program.figures) {
             </Panel>
           </div>
 
-          <SectionHeading title="Dónde se presenta">
-            <p>Provincias en las que {program.acronym} presenta candidatura al Congreso o al Senado, según la proclamación oficial.</p>
+          <SectionHeading title="Resultados y dónde se presenta">
+            <p>Los votos y los escaños de {program.acronym} el 29N en cada provincia, y las provincias en las que presenta candidatura al Congreso o al Senado, según la proclamación oficial.</p>
           </SectionHeading>
           <Panel>
+            <ResultsMap program={program} />
             <PresenceMap program={program} />
             <RelatedParties program={program} />
           </Panel>
