@@ -708,7 +708,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
    * share of the map and full at the highest, in proportion to the share. Returns the legend (a gradient bar).
    */
   const paintShares = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
-    const party = colorParties.get(mapColorBy);
+    // The Senate is a vote for candidates (up to three in a province): the share of a party is the one of the
+    // Congress, so in the Senate the maps show only the senators.
+    const party = chamber === 'senado' ? undefined : colorParties.get(mapColorBy);
     if (!party || !items.length) return '';
     // A place where the party has no list stays paper: it is not a low share, the party is not there.
     const runs = (area: AreaResult) => area.parties.some((item) => item.id === party.id);
@@ -757,7 +759,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     select.value = mapColorBy;
   };
   const shareHint = () => {
-    const party = colorParties.get(mapColorBy);
+    const party = chamber === 'senado' ? undefined : colorParties.get(mapColorBy);
     return party ? ` Cuanto más intenso, más votos de ${party.acronym}.` : '';
   };
 
@@ -1992,6 +1994,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const applyChamber = (activeSenate: SenateFeed | null) => {
     pressSwitch('territory', chamber);
     const senate = chamber === 'senado';
+    // «Colorear por» is for the Congress (see paintShares): in the Senate it is hidden, and the choice stays.
+    $('.district-color').hidden = senate;
     $('#senate-provinces-wrap').hidden = !senate || Boolean(selected);
     $('#senate-close').hidden = !senate || Boolean(selected);
     $('#note-senate-town').hidden = !senate || !selectedTown;
@@ -2878,6 +2882,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .map-legend :global(.map-legend__bar) { flex: 1 1 auto; min-width: 120px; max-width: 320px; height: 14px; border: var(--border-fine) solid var(--color-ink); }
   /* «Sin candidatura»: the paper of the map, with its ink line. */
   .map-legend :global(.swatch--paper) { background: var(--color-paper); border: var(--border-fine) solid var(--color-ink); }
+  .district-color[hidden] { display: none; }
   .district-color { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); font-weight: 700; font-size: 0.9375rem; }
   /* The same select as «Provincia» and «Municipio»: square corners, and the chevron centred at the right. */
   .district-color select {
