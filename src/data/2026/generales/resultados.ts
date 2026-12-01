@@ -66,6 +66,14 @@ export const constituencySeats: Record<string, number> = {
  * Fuente: resultados de la Junta Electoral Central, BOE-A-2023-18907 (1 de septiembre de 2023). La suma es 350.
  * El mapa de /resultados/ los usa para colorear los escaños ganados o perdidos de cada partido.
  */
+/**
+ * El nombre de un partido en algunas circunscripciones, cuando allí se presenta con otro: el PSOE es el PSC en
+ * Cataluña. Los datos lo cuentan con el PSOE (`aliases`); el mapa de /resultados/ escribe este nombre en esas provincias.
+ */
+export const regionalAcronyms: Record<string, Record<string, string>> = {
+  psoe: { '08': 'PSC', '17': 'PSC', '25': 'PSC', '43': 'PSC' },
+};
+
 export const constituencySeatsPrevious: Record<string, Record<string, number>> = {
   '01': { pp: 1, psoe: 1, bildu: 1, pnv: 1 },
   '02': { pp: 2, psoe: 2 },

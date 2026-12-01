@@ -16,7 +16,7 @@ import Icon from '@/components/ui/Icon.astro';
 import { ABSOLUTE_MAJORITY, CONGRESS_SEATS, congressGroups } from '@eleccion/congreso';
 import { ELECTION_DATE, ELECTION_DAY_SCHEDULE } from '@eleccion/calendario';
 import { election } from '@eleccion/eleccion';
-import { constituencySeats, constituencySeatsPrevious, OTHER_PARTY_COLOR, resultsConfig, resultsParties, senateConstituencies, senateElectedSeats } from '@eleccion/resultados';
+import { constituencySeats, constituencySeatsPrevious, regionalAcronyms, OTHER_PARTY_COLOR, resultsConfig, resultsParties, senateConstituencies, senateElectedSeats } from '@eleccion/resultados';
 import { SENATE_AUTONOMOUS_SEATS } from '@eleccion/senado';
 import { geography } from '@/lib/geography';
 import { programs } from '@/lib/programs';
@@ -62,6 +62,8 @@ const pageData = {
   seatsByCode: constituencySeats,
   // The seats of each party in each constituency in the previous election: «Escaños ganados o perdidos» of the map.
   seatsBefore: constituencySeatsPrevious,
+  // The name of a party in a province where it runs with another (PSC for the PSOE in Catalonia).
+  regionalAcronyms,
   senateSeats: senateElectedSeats,
   // The constituencies of the Senate of each province: the province, or its islands.
   senateByProvince: Object.fromEntries(
@@ -633,6 +635,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     majority: number;
     seatsByCode: Record<string, number>;
     seatsBefore: Record<string, Record<string, number>>;
+    regionalAcronyms: Record<string, Record<string, string>>;
     senateSeats: number;
     senateByProvince: Record<string, string[]>;
     names: Record<string, string>;
@@ -720,10 +723,36 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const seatsMetric = () => mapMetric === 'seats' && !selected;
   /** What the maps show now: in a province, «Escaños ganados o perdidos» is the share. The select always says it. */
   const shownMetric = () => (mapMetric === 'seats' && selected ? 'pct' : mapMetric);
-  /** The intensity of a change of one seat: from it, the color grows up to the largest change of the map. */
-  const SEATS_MIN_OPACITY = 0.35;
   /** The intensity of the ink of a province where the party keeps the same seats as in 2023. */
   const SEATS_SAME_OPACITY = 0.08;
+  /** The name of a party in a province: PSC for the PSOE in Catalonia. */
+  const acronymIn = (party: { id: string; acronym: string }, code: string) => data.regionalAcronyms[party.id]?.[code] ?? party.acronym;
+  /** «PSOE (con PSC)»: the name of a party for all Spain, with the names it has in some provinces. */
+  const acronymWithRegional = (party: { id: string; acronym: string }) => {
+    const others = [...new Set(Object.values(data.regionalAcronyms[party.id] ?? {}))];
+    return others.length ? `${party.acronym} (con ${others.join(', ')})` : party.acronym;
+  };
+  /**
+   * The box of the largest part of a province (an island province is many parts, and the center of all of them is
+   * the sea): its figure goes at the center of that part. The paths of the map use absolute commands.
+   */
+  const largestPartBox = (path: SVGPathElement) => {
+    const parts = (path.getAttribute('d') ?? '').split(/(?=M)/).filter(Boolean);
+    if (parts.length < 2) return path.getBBox();
+    const probe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    probe.setAttribute('visibility', 'hidden');
+    path.ownerSVGElement!.append(probe);
+    let best: DOMRect | undefined;
+    for (const part of parts) {
+      probe.setAttribute('d', part);
+      const box = probe.getBBox();
+      if (!best || box.width * box.height > best.width * best.height) best = box;
+    }
+    probe.remove();
+    return best;
+  };
+  /** The figures of «Escaños ganados o perdidos» on the map of Spain: one group, removed on each drawing. */
+  const removeSeatLabels = () => document.querySelector('#results-map .seat-labels')?.remove();
   /** The intensity of the lowest share of a map: from it, the color grows in proportion up to the highest share. */
   const SHARE_MIN_OPACITY = 0.15;
   /** The parties of «Colorear por»: the ones with votes in Spain, by their votes. */
@@ -753,12 +782,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         absent += 1;
         item.path.style.fill = '';
         item.path.style.fillOpacity = '';
-        item.path.dataset.tooltip = tooltip(item.name, `${party.acronym} no se presenta aquí`);
+        item.path.dataset.tooltip = tooltip(item.name, `${acronymIn(party, item.area.code)} no se presenta aquí`);
         return;
       }
       item.path.style.fill = colorOf(party.id);
       item.path.style.fillOpacity = intensity(values[i]).toFixed(3);
-      item.path.dataset.tooltip = tooltip(item.name, `${party.acronym}: ${percent(values[i])}`, `Escrutado: ${percent(item.area.counted)}`);
+      item.path.dataset.tooltip = tooltip(item.name, `${acronymIn(party, item.area.code)}: ${percent(values[i])}`, `Escrutado: ${percent(item.area.counted)}`);
     });
     if (!present.length) return `<li><span class="swatch swatch--paper" aria-hidden="true"></span>${escapeHtml(party.acronym)} no se presenta aquí</li>`;
     // The legend: a bar from the lowest share (light) to the highest (full color), as the map paints it over the paper.
@@ -773,8 +802,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   };
   /**
    * Paints the map of Spain with the seats that the party of «Partido» wins or loses in each province against the
-   * previous election: its color where it wins, ink where it loses, a light ink where it keeps the same seats. The
-   * intensity grows with the size of the change. Returns the legend.
+   * previous election: its color where it wins, ink where it loses, a light ink where it keeps the same seats. Each
+   * province with a change has its figure (+2, −3) on the map: the size of the change is written, not a shade.
+   * Returns the legend.
    */
   const paintSeats = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
     const party = activeColorParty();
@@ -786,41 +816,55 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       const runs = item.area.parties.some((entry) => entry.id === party.id);
       return { item, now, before, change: now - before, runs };
     });
-    const largest = Math.max(0, ...rows.map((row) => Math.abs(row.change)));
-    const intensity = (change: number) =>
-      largest > 1 ? SEATS_MIN_OPACITY + (1 - SEATS_MIN_OPACITY) * ((Math.abs(change) - 1) / (largest - 1)) : 1;
     const signed = (value: number) => (value === 0 ? '=' : `${value > 0 ? '+' : '−'}${Math.abs(value)}`);
     const seatText = (value: number) => `${value} ${value === 1 ? 'escaño' : 'escaños'}`;
+    const svg = $<SVGSVGElement>('#results-map');
+    const labels = document.createElementNS(SVG_NS, 'g');
+    labels.classList.add('seat-labels');
+    labels.setAttribute('aria-hidden', 'true');
     let absent = 0;
     for (const { item, now, before, change, runs } of rows) {
+      const name = acronymIn(party, item.area.code);
       // A province where the party has no list and had no seat stays paper: the party is not there.
       if (!runs && before === 0) {
         absent += 1;
         item.path.style.fill = '';
         item.path.style.fillOpacity = '';
-        item.path.dataset.tooltip = tooltip(item.name, `${party.acronym} no se presenta aquí`);
+        item.path.dataset.tooltip = tooltip(item.name, `${name} no se presenta aquí`);
         continue;
       }
       item.path.style.fill = change > 0 ? color : 'var(--color-ink)';
-      item.path.style.fillOpacity = (change === 0 ? SEATS_SAME_OPACITY : intensity(change)).toFixed(3);
+      item.path.style.fillOpacity = change === 0 ? String(SEATS_SAME_OPACITY) : '';
       item.path.dataset.tooltip = tooltip(
         item.name,
-        `${party.acronym}: ${seatText(now)} (${change === 0 ? 'igual que en 2023' : `${signed(change)} sobre 2023`})`,
+        `${name}: ${seatText(now)} (${change === 0 ? 'igual que en 2023' : `${signed(change)} sobre 2023`})`,
         `En 2023: ${seatText(before)}`,
         `Escrutado: ${percent(item.area.counted)}`,
       );
+      if (change !== 0) {
+        const box = largestPartBox(item.path);
+        if (!box?.width) continue;
+        const text = document.createElementNS(SVG_NS, 'text');
+        text.classList.add('seat-labels__figure', change > 0 ? 'seat-labels__figure--gain' : 'seat-labels__figure--loss');
+        text.setAttribute('x', String(box.x + box.width / 2));
+        text.setAttribute('y', String(box.y + box.height / 2));
+        text.textContent = signed(change);
+        labels.append(text);
+      }
     }
+    svg.append(labels);
     const gained = rows.filter((row) => row.change > 0);
     const lost = rows.filter((row) => row.change < 0);
     const same = rows.filter((row) => row.change === 0 && (row.runs || row.before > 0));
     const total = rows.reduce((sum, row) => sum + row.change, 0);
-    const most = (list: typeof rows) => Math.max(...list.map((row) => Math.abs(row.change)));
+    const sum = (list: typeof rows) => Math.abs(list.reduce((value, row) => value + row.change, 0));
     const ink = (opacity: number) => `color-mix(in srgb, var(--color-ink) ${Math.round(opacity * 100)}%, var(--color-paper))`;
+    const provinces = (count: number) => `${count} ${count === 1 ? 'provincia' : 'provincias'}`;
     return [
-      `<li><b>${escapeHtml(party.acronym)}: ${total === 0 ? 'los mismos escaños que en 2023' : `${signed(total)} ${Math.abs(total) === 1 ? 'escaño' : 'escaños'} sobre 2023`}</b></li>`,
-      ...(gained.length ? [`<li><span class="swatch" style="background:${color}" aria-hidden="true"></span>Gana escaños (${gained.length}; hasta +${most(gained)})</li>`] : []),
-      ...(lost.length ? [`<li><span class="swatch" style="background:${ink(1)}" aria-hidden="true"></span>Pierde escaños (${lost.length}; hasta −${most(lost)})</li>`] : []),
-      ...(same.length ? [`<li><span class="swatch" style="background:${ink(SEATS_SAME_OPACITY)}" aria-hidden="true"></span>Igual que en 2023 (${same.length})</li>`] : []),
+      `<li><b>${escapeHtml(acronymWithRegional(party))}: ${total === 0 ? 'los mismos escaños que en 2023' : `${signed(total)} ${Math.abs(total) === 1 ? 'escaño' : 'escaños'} sobre 2023`}</b></li>`,
+      ...(gained.length ? [`<li><span class="swatch" style="background:${color}" aria-hidden="true"></span>Gana escaños: +${sum(gained)} en ${provinces(gained.length)}</li>`] : []),
+      ...(lost.length ? [`<li><span class="swatch" style="background:${ink(1)}" aria-hidden="true"></span>Pierde escaños: −${sum(lost)} en ${provinces(lost.length)}</li>`] : []),
+      ...(same.length ? [`<li><span class="swatch" style="background:${ink(SEATS_SAME_OPACITY)}" aria-hidden="true"></span>Igual que en 2023 (${provinces(same.length)})</li>`] : []),
       ...(absent ? [`<li><span class="swatch swatch--paper" aria-hidden="true"></span>Sin candidatura</li>`] : []),
     ].join('');
   };
@@ -858,13 +902,13 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const before = data.seatsBefore[selected]?.[party.id] ?? 0;
     const change = now - before;
     const seatText = (value: number) => `${value} ${value === 1 ? 'escaño' : 'escaños'}`;
-    return `<li><b>${escapeHtml(party.acronym)} en ${escapeHtml(data.names[selected])}: ${seatText(now)}, ${change === 0 ? 'los mismos que en 2023' : `${change > 0 ? '+' : '−'}${Math.abs(change)} sobre 2023`} (${before} en 2023)</b></li>`;
+    return `<li><b>${escapeHtml(acronymIn(party, selected))} en ${escapeHtml(data.names[selected])}: ${seatText(now)}, ${change === 0 ? 'los mismos que en 2023' : `${change > 0 ? '+' : '−'}${Math.abs(change)} sobre 2023`} (${before} en 2023)</b></li>`;
   };
   const shareHint = () => {
     const party = activeColorParty();
     if (!party) return '';
     if (seatsMetric()) {
-      return ` En el color de ${party.acronym}, las provincias donde gana escaños respecto a 2023; en negro, donde los pierde. Cuanto más intenso, más escaños.`;
+      return ` En el color de ${acronymWithRegional(party)}, las provincias donde gana escaños respecto a 2023; en negro, donde los pierde. La cifra es el cambio de escaños.`;
     }
     return ` Cuanto más intenso, más votos de ${party.acronym}.`;
   };
@@ -1197,6 +1241,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       );
       link.setAttribute('aria-label', `${area.name}: ${hasVotes ? `más votado ${winner.acronym}` : pending ? 'sin escrutar todavía' : 'sin datos'}`);
     }
+    removeSeatLabels();
     spainShareLegend = activeColorParty() ? paintParty(shareItems) : '';
     return wins;
   };
@@ -2109,6 +2154,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const senate = chamber === 'senado';
     // «Colorear por» is for the Congress (see paintShares): in the Senate it is hidden, and the choice stays.
     $('.district-color').hidden = senate;
+    if (senate) removeSeatLabels();
     $('#senate-provinces-wrap').hidden = !senate || Boolean(selected);
     $('#senate-close').hidden = !senate || Boolean(selected);
     $('#note-senate-town').hidden = !senate || !selectedTown;
@@ -3000,6 +3046,20 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .district-color { display: grid; grid-template-columns: auto minmax(0, 360px); align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); font-weight: 700; font-size: 0.9375rem; }
   .district-color__field { display: contents; }
   .district-color__field > span { white-space: nowrap; }
+  /* The figure of the change of seats on each province: ink with a line of paper, so it reads on any color. */
+  :global(#results-map .seat-labels) { pointer-events: none; }
+  :global(#results-map .seat-labels__figure) {
+    font: 800 24px/1 var(--font-body);
+    text-anchor: middle;
+    dominant-baseline: central;
+    fill: var(--color-ink);
+    stroke: var(--color-paper);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  /* On the ink of a loss: paper letters with a line of ink, so they also read where they leave the province. */
+  :global(#results-map .seat-labels__figure--loss) { fill: var(--color-paper); stroke: var(--color-ink); }
   .district-color select:disabled { opacity: 0.45; cursor: not-allowed; }
   /* The same select as «Provincia» and «Municipio»: square corners, and the chevron centred at the right. */
   .district-color select {
