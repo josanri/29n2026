@@ -138,7 +138,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
 <header class="site-header">
   <!-- data-nosnippet: the menu (party names, «Sin programa») is never the text of a search result. -->
   <div class="container site-header__row" data-nosnippet>
-    <a class="logo" href={hub ? routes.allElections() : electionRoutes.home()}>
+    <a class:list={['logo', { 'logo--edition': !hub }]} href={hub ? routes.allElections() : electionRoutes.home()}>
       <Wordmark />
       {!hub && (
         <span class="logo__edition" aria-hidden="true">
@@ -1179,15 +1179,21 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     .party-list--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
-  /* Phone: a smaller logo. */
+  /* Phone: a smaller logo. The logo, the election tag, the theme and the menu button stay in one row: the wordmark
+     shrinks with the screen (about 5.5em wide) so that «Menú» never drops to a second line. */
   @media (max-width: 560px) {
     .site-header__row { min-height: 0; padding-top: 8px; padding-bottom: 8px; }
-    .logo { min-height: 44px; }
+    .logo { min-height: 44px; gap: 8px; padding-right: 0; }
     .logo :global(.wordmark) { font-size: 2rem; }
+    .logo--edition :global(.wordmark) { font-size: clamp(1.375rem, calc((100vw - 236px) / 5.5), 2rem); }
+    .logo__edition { gap: 4px; padding-left: 8px; }
+    .logo__edition b { padding: 2px 5px; font-size: 0.95rem; }
   }
   @media (max-width: 374px) {
-    .logo { padding-right: 0; }
     .logo :global(.wordmark) { font-size: 1.75rem; }
+    .logo--edition :global(.wordmark) { font-size: clamp(1.25rem, calc((100vw - 214px) / 5.5), 1.75rem); }
+    /* Very narrow: the tag «29N» says the election; its emblem goes. */
+    .logo__edition :global(.election-mark) { display: none; }
     /* The logo, the theme and the menu button in one row. */
     .site-header__row { gap: 4px; }
     .menu-toggle { padding: 0 10px; }
