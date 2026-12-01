@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "public/2026/generales/datos-electorales/candidaturas-proclamadas-2026.pdf"
 CORRECTION_SOURCE = ROOT / "public/2026/generales/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf"
 OUTPUT = ROOT / "public/2026/generales/datos-electorales/candidaturas.json"
+# `--eleccion 2023`: the lists proclaimed for 23J (BOE-A-2023-15066, 27 June 2023). Same BOE format, no corrections.
+ELECTION_2023 = "--eleccion" in sys.argv and sys.argv[sys.argv.index("--eleccion") + 1] == "2023"
+if ELECTION_2023:
+    SOURCE = ROOT / "public/2023/generales/datos-electorales/candidaturas-proclamadas-2023.pdf"
+    OUTPUT = ROOT / "public/2023/generales/datos-electorales/candidaturas.json"
 MAP_OUTPUT = ROOT / "src/data/2026/generales/provincias.json"
 # Provinces layer of the Ministerio de Transportes (SIU, territorial entities). `CodINE` is the INE province code.
 MAP_URL = "https://mapas.fomento.gob.es/arcgis/rest/services/SIU/ENTIDADES_TERRITORIALES_EGRN/MapServer/2/query"
@@ -590,16 +595,21 @@ def main():
     candidaturas = parse_pdf()
     if not candidaturas:
         raise ValueError("No candidate lists were extracted from the official PDF")
-    apply_corrections(candidaturas)
+    if not ELECTION_2023:
+        apply_corrections(candidaturas)
     validate(candidaturas)
     data = {
-        "fecha": "21 de noviembre de 2026",
-        "fuentes": [
-            "/datos-electorales/candidaturas-proclamadas-2026.pdf",
-            "/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf",
-            # BOE 290: it corrects only the signature of the Burgos board. `apply_corrections` has nothing to change.
-            "/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf",
-        ],
+        "fecha": "27 de junio de 2023" if ELECTION_2023 else "21 de noviembre de 2026",
+        "fuentes": (
+            ["/datos-electorales/candidaturas-proclamadas-2023.pdf"]
+            if ELECTION_2023
+            else [
+                "/datos-electorales/candidaturas-proclamadas-2026.pdf",
+                "/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf",
+                # BOE 290: it corrects only the signature of the Burgos board. `apply_corrections` has nothing to change.
+                "/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf",
+            ]
+        ),
         "provincias": [
             {
                 "codigo": code,
@@ -617,7 +627,8 @@ def main():
     if missing:
         raise ValueError(f"No candidate lists were extracted for: {', '.join(missing)}")
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    write_map()
+    if not ELECTION_2023:
+        write_map()
     print(f"Generated {len(candidaturas)} candidatures across {len(data['provincias'])} provinces")
 
 
