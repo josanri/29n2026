@@ -140,6 +140,10 @@ export function routesFor(electionId: string) {
     partyQuiz: () => scoped('/tests/sin-siglas/'),
     /** JSON file with the measures of one party for «Sin siglas». The page loads the parties of one province. */
     partyQuizData: (partyId: string) => scoped(`/tests/sin-siglas/datos/${partyId}.json`),
+    /** Every party that has run in a general election, outside any one election. */
+    allParties: () => withSiteBase('/partidos/'),
+    /** The history of one party in the general elections: its program, measures and results in each one. */
+    partyHistory: (partyId: string) => withSiteBase(`/partidos/${partyId}/`),
     accessibility: () => withSiteBase('/accesibilidad/'),
     legal: () => withSiteBase('/aviso-legal/'),
     designSystem: () => withSiteBase('/design-system/'),

@@ -181,6 +181,10 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
               {item.status && <span class="nav__status"><i aria-hidden="true"></i>{item.status}</span>}
             </a>
           ))}
+          <a class="nav__link" href={routes.allParties()} aria-current={path.startsWith(routes.allParties()) ? 'page' : undefined}>
+            <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.programs} />
+            Partidos
+          </a>
         </>
       ) : fullSite ? (
         <>
@@ -211,6 +215,12 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
                 <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.categories} />
                 <span class="nav-row__label">Por tema</span>
                 <span class="nav-row__count">{plural(categories.length, 'categoría', 'categorías')}</span>
+                <svg class="nav-row__go" viewBox="0 0 9 14" aria-hidden="true" set:html={chevronRight} />
+              </a>
+              <a class="nav-row" href={routes.allParties()}>
+                <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.programs} />
+                <span class="nav-row__label">Historial</span>
+                <span class="nav-row__count">cada partido en todas las generales</span>
                 <svg class="nav-row__go" viewBox="0 0 9 14" aria-hidden="true" set:html={chevronRight} />
               </a>
             </div>
@@ -294,11 +304,18 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
               ))}
             </div>
 
-            <a class="programs__topics" href={r.categories()} aria-current={path.startsWith(r.categories()) ? 'page' : undefined}>
-              <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.categories} />
-              <b>Por tema</b>
-              <span>Compara lo que dicen los programas en {categories.length} categorías.</span>
-            </a>
+            <div class="programs__links">
+              <a class="programs__topics" href={r.categories()} aria-current={path.startsWith(r.categories()) ? 'page' : undefined}>
+                <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.categories} />
+                <b>Por tema</b>
+                <span>Compara lo que dicen los programas en {categories.length} categorías.</span>
+              </a>
+              <a class="programs__topics" href={routes.allParties()}>
+                <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.programs} />
+                <b>Historial</b>
+                <span>Cada partido en todas las elecciones generales.</span>
+              </a>
+            </div>
           </div>
         </div>
       </details>
@@ -904,19 +921,25 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
   :global(.js) .region-panel:not(.is-active) { display: none; }
   .region-panel + .region-panel { margin-top: var(--space-5); }
   /* «Por tema» goes first, across the panel: the party lists are long and the panel scrolls. */
-  .programs__topics {
+  .programs__links {
     grid-column: 1 / -1;
     grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: var(--border-thick) solid var(--color-ink);
+  }
+  .programs__topics {
+    flex: 1 1 320px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 4px 10px;
     min-height: 52px;
     padding: 8px 18px;
-    border-bottom: var(--border-thick) solid var(--color-ink);
     color: var(--color-ink);
     text-decoration: none;
   }
+  .programs__topics + .programs__topics { border-left: var(--border-fine) solid var(--color-ink); }
   .programs__topics .nav__icon { margin: 0; }
   .programs__topics b { font-size: 1.0625rem; }
   .programs__topics:hover,
@@ -1110,7 +1133,10 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     .programs__national, .programs__regions { border-right: 0; }
     :global(.js) .programs__openers { display: block; }
     :global(.js) .programs__col,
-    :global(.js) .programs__topics { display: none; }
+    :global(.js) .programs__topics,
+    :global(.js) .programs__links { display: none; }
+    .programs__links { display: block; border-bottom: 0; }
+    .programs__topics + .programs__topics { border-left: 0; }
     .programs__topics { padding: 8px 6px; border-top: var(--border-fine) solid var(--color-ink); }
     .party-list--two { grid-template-columns: minmax(0, 1fr); }
     .party-list a { min-height: 48px; padding: 8px 4px; font-size: 0.9375rem; }

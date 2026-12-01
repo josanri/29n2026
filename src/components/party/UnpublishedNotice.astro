@@ -6,6 +6,7 @@ import { readableTextColor } from '@/lib/color';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { getGeneralElection } from '@/lib/general-election';
 import RelatedParties from '@/components/party/RelatedParties.astro';
+import PartyHistoryLink from '@/components/party/PartyHistoryLink.astro';
 
 interface Props {
   program: Program;
@@ -19,10 +20,11 @@ const list = ctx.relations.jointListMembers(program);
 ---
 
 <section class="container notice">
-  <p class="notice__party">
+  <div class="notice__party">
     <Tag variant="party" size="lg" style={`--party-color:${program.color};--party-on-color:${readableTextColor(program.color)}`}>{program.acronym}</Tag>
-    {program.partyName}
-  </p>
+    <span class="notice__name">{program.partyName}</span>
+    <span class="notice__elections"><PartyHistoryLink partyId={program.id} electionId={ctx.id} /></span>
+  </div>
   <h1 class="headline">{list ? 'Lista conjunta' : 'Programa aún no analizado'}</h1>
   {
     list ? (
@@ -51,9 +53,15 @@ const list = ctx.relations.jointListMembers(program);
   .notice { padding-block: var(--space-7); }
   .notice h1 { margin: var(--space-3) 0 var(--space-4); font-size: clamp(3.5rem, 12cqi, 7.5rem); }
   .notice__note { max-width: 70ch; padding-left: 12px; border-left: var(--border-thick) solid var(--color-ink); }
+  .notice__elections { margin-left: auto; }
+  /* On a narrow screen the tag and the elections share the first line and the name goes under them. */
+  @media (max-width: 700px) {
+    .notice__name { order: 3; flex-basis: 100%; }
+  }
   .notice__party {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 4px 10px;
     align-items: center;
     font-weight: 600;
     font-size: 1.1875rem;

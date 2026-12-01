@@ -9,7 +9,7 @@ import ResultsMap from '@/components/party/ResultsMap.astro';
 import UnpublishedNotice from '@/components/party/UnpublishedNotice.astro';
 import TranslationNotice from '@/components/party/TranslationNotice.astro';
 import RelatedParties from '@/components/party/RelatedParties.astro';
-import OtherElections from '@/components/party/OtherElections.astro';
+import PartyHistoryLink from '@/components/party/PartyHistoryLink.astro';
 import DocumentsDialog from '@/components/party/DocumentsDialog.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -181,7 +181,6 @@ for (const figure of program.figures) {
     { name: partyLabel(program) },
   ])}
 >
-  <OtherElections partyId={program.id} electionId={ctx.id} />
   {
     !program.hasProgram ? (
       <>
@@ -205,10 +204,13 @@ for (const figure of program.figures) {
         >
           <div class="container hero__grid">
             <div class="hero__main">
-              <p class="hero__party">
+              <div class:list={['hero__party', { 'hero__party--long': program.acronym.length > 5 }]}>
                 <span class="hero__acronym">{program.acronym}</span>
                 <span class="hero__party-name">{program.partyName}</span>
-              </p>
+                <div class="hero__elections hero__elections--narrow">
+                  <PartyHistoryLink partyId={program.id} electionId={ctx.id} />
+                </div>
+              </div>
               <h1 class="hero__title">{program.programName}</h1>
               <p class="hero__subtitle">{program.subtitle}</p>
               <p class="hero__sentence">{heroSentence}</p>
@@ -240,6 +242,9 @@ for (const figure of program.figures) {
               </div>
             </div>
             <div class="party-sphere-wrap">
+              <div class="hero__elections hero__elections--wide">
+                <PartyHistoryLink partyId={program.id} electionId={ctx.id} />
+              </div>
               <!-- The sphere goes to the measures: there it turns into the wheel of the categories, which filters them. -->
               <a class="party-sphere" href={routes.measures(program.id)} aria-label={`Explorar ${allOf(program, total)} por categoría`}>
                 <span class="party-sphere__dots" aria-hidden="true"></span>
@@ -517,9 +522,28 @@ for (const figure of program.figures) {
     gap: 18px;
     container-type: inline-size; /* the title scales with the width of this column */
   }
-  .hero__party { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .hero__party { align-self: stretch; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
   .hero__acronym { font-family: var(--font-display); font-weight: 900; font-size: 4.5rem; line-height: 0.9; overflow-wrap: anywhere; }
   .hero__party-name { font-size: 1.1875rem; font-weight: 600; }
+  /* The elections of the party: above the sphere when the sphere is beside the text, and at the right end of the
+     name line when the sphere goes under it. Below 1080 px the text takes the whole width, so the sphere always
+     goes under it there. Only one of the two copies shows (the other is display: none, out of the accessibility tree). */
+  .hero__elections { display: flex; }
+  .hero__elections--narrow { margin-left: auto; align-self: center; }
+  .hero__elections--wide { display: none; justify-content: flex-end; margin-bottom: var(--space-4); }
+  @media (min-width: 1080px) {
+    .hero__elections--narrow { display: none; }
+    .hero__elections--wide { display: flex; }
+  }
+  @media (max-width: 1079px) {
+    .hero__main { flex-basis: 100%; }
+    /* The acronym and the elections share the first line; the full name goes under them, so a long name never
+       pushes the elections to a line of their own. */
+    .hero__party { align-items: center; }
+    .hero__party-name { order: 3; flex-basis: 100%; }
+    /* A long acronym (FE de las JONS, EAJ-PNV) leaves no room beside it: the elections go under the name, at the left. */
+    .hero__party--long .hero__elections--narrow { order: 4; margin-left: 0; }
+  }
   .hero__title {
     margin: 0;
     /* Big Shoulders Black capitals are about 0.55em wide, and a wide letter (M, D) more: with 0.6em per

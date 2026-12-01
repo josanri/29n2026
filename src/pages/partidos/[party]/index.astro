@@ -1,0 +1,453 @@
+---
+/**
+ * The history of one party in the general elections (`/partidos/<id>/`): a timeline with one stop per election (its
+ * program, its measures, its votes and seats, and the links to the pages of that election), and bars that compare the
+ * elections. A party is the same in two elections only when its id is the same (`src/lib/party-history.ts`).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Panel from '@/components/ui/Panel.astro';
+import Tag from '@/components/ui/Tag.astro';
+import ElectionMark from '@/components/ui/ElectionMark.astro';
+import { capitalize, formatNumber } from '@/lib/format';
+import { chamberLabel } from '@/lib/relations';
+import { routes } from '@/lib/routes';
+import { partyLabel } from '@/lib/seo';
+import { breadcrumbStructuredData } from '@/lib/structured-data';
+import { getGeneralElection } from '@/lib/general-election';
+import { HISTORY_ELECTIONS, partyHistories, partyHistory, type PartyElectionEntry } from '@/lib/party-history';
+
+export function getStaticPaths() {
+  return partyHistories().map((history) => ({ params: { party: history.id } }));
+}
+
+const history = partyHistory(Astro.params.party!);
+const { latest, entries } = history;
+// A share under 0,1 % keeps two decimals, so a small party does not read «0,0 %».
+const decimal = (value: number) => value.toFixed(value > 0 && value < 0.1 ? 2 : 1).replace('.', ',');
+const year = (entry: PartyElectionEntry) => entry.ctx.election.date.slice(0, 4);
+const electionTag = (entry: PartyElectionEntry) => `${entry.ctx.election.shortName} ${year(entry)}`;
+const list = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}` : items.join(''));
+
+const ranNames = entries.map(electionTag);
+const withProgram = entries.filter((entry) => entry.program.hasProgram).map(electionTag);
+const lede = [
+  entries.length === HISTORY_ELECTIONS.length
+    ? `${latest.acronym} se ha presentado a las ${entries.length} elecciones generales que recoge Electosfera: ${list(ranNames)}.`
+    : `${latest.acronym} se ha presentado a ${entries.length === 1 ? 'una' : entries.length} de las ${HISTORY_ELECTIONS.length} elecciones generales que recoge Electosfera: ${list(ranNames)}.`,
+  withProgram.length === 0
+    ? 'No tenemos analizado ningún programa suyo.'
+    : withProgram.length === entries.length
+      ? entries.length === 1
+        ? 'Su programa está analizado medida a medida.'
+        : 'Su programa está analizado medida a medida en todas.'
+      : `Su programa está analizado solo para ${list(withProgram.map((name) => `el ${name}`))}.`,
+].join(' ');
+
+// The stops of the timeline: every election, also the ones the party did not run in, so the line has no gaps.
+const stops = HISTORY_ELECTIONS.map((electionId) => ({ ctx: getGeneralElection(electionId), entry: history.ranIn[electionId] }));
+
+// The comparison: one group of bars per figure, one bar per election the party ran in.
+interface Metric {
+  title: string;
+  scale: string;
+  max: number;
+  marker?: { value: number };
+  rows: { label: string; value: number | null; text: string }[];
+}
+const congressSeats = Math.max(...entries.map((entry) => entry.ctx.congress.seats));
+const majority = entries[entries.length - 1].ctx.congress.majority;
+const senateSeats = Math.max(...entries.map((entry) => entry.ctx.senate.electedSeats));
+const metrics: Metric[] = [
+  {
+    title: 'Escaños en el Congreso',
+    scale: `La barra entera son los ${congressSeats} escaños. La raya marca la mayoría absoluta (${majority}).`,
+    max: congressSeats,
+    marker: { value: majority },
+    rows: entries.map((entry) => ({
+      label: electionTag(entry),
+      value: entry.congress?.seats ?? null,
+      text: entry.congress ? `${entry.congress.seats} ${entry.congress.seats === 1 ? 'escaño' : 'escaños'}` : 'Sin lista propia',
+    })),
+  },
+  {
+    title: 'Voto al Congreso',
+    scale: 'Porcentaje de los votos válidos de toda España. La barra más larga es el mejor resultado del partido.',
+    max: Math.max(0, ...entries.map((entry) => entry.congress?.share ?? 0)),
+    rows: entries.map((entry) => ({
+      label: electionTag(entry),
+      value: entry.congress?.share ?? null,
+      text: entry.congress ? `${decimal(entry.congress.share)} % · ${formatNumber(entry.congress.votes)} votos` : 'Sin lista propia',
+    })),
+  },
+  {
+    title: 'Senadores elegidos',
+    scale: `La barra entera son los ${senateSeats} senadores que se eligen en las urnas (sin los que designan los parlamentos autonómicos).`,
+    max: senateSeats,
+    rows: entries.map((entry) => ({
+      label: electionTag(entry),
+      value: entry.senateSeats,
+      text: entry.senateSeats === null ? 'Sin datos' : `${entry.senateSeats} ${entry.senateSeats === 1 ? 'senador' : 'senadores'}`,
+    })),
+  },
+  {
+    title: 'Medidas del programa',
+    scale: 'Las medidas publicadas de cada programa analizado. La barra más larga es el programa más largo.',
+    max: Math.max(0, ...entries.map((entry) => entry.measureCount)),
+    rows: entries.map((entry) => ({
+      label: electionTag(entry),
+      value: entry.program.hasProgram ? entry.measureCount : null,
+      text: entry.program.hasProgram ? `${formatNumber(entry.measureCount)} ${entry.program.measureUnitPlural}` : 'Sin programa analizado',
+    })),
+  },
+].filter((metric) => metric.max > 0 && metric.rows.some((row) => row.value !== null));
+const showComparison = entries.length > 1 && metrics.length > 0;
+---
+
+<BaseLayout
+  title={`${partyLabel(latest)}: historial en las elecciones generales`}
+  description={`${partyLabel(latest)} en las elecciones generales de ${list(ranNames)}: su programa, el número de medidas y sus votos y escaños en el Congreso y el Senado, elección a elección.`}
+  accent={latest.color}
+  accentLight={latest.lightColor}
+  hub
+  structuredData={breadcrumbStructuredData(Astro.site!, [
+    { name: 'Inicio', path: routes.allElections() },
+    { name: 'Partidos', path: routes.allParties() },
+    { name: partyLabel(latest) },
+  ])}
+>
+  <nav class="container crumbs" aria-label="Estás en">
+    <ol>
+      <li><a href={routes.allElections()}>Inicio</a></li>
+      <li><a href={routes.allParties()}>Partidos</a></li>
+      <li aria-current="page">{latest.acronym}</li>
+    </ol>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero__inner">
+      <Tag variant="ink">Historial · Elecciones generales</Tag>
+      <h1 class="hero__title">
+        <span class="hero__acronym">{latest.acronym}</span>
+        {latest.partyName.toLowerCase() !== latest.acronym.toLowerCase() && <span class="hero__name">{latest.partyName}</span>}
+      </h1>
+      <p class="hero__lede">{lede}</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <SectionHeading title="Elección a elección">
+      <p>Una parada por elección general, de la más antigua a la más reciente: el programa, sus medidas y el resultado. Cada parada enlaza con las páginas de esa elección.</p>
+    </SectionHeading>
+
+    <ol class="timeline" style={`--stops:${stops.length}`}>
+      {stops.map(({ ctx, entry }) => (
+        <li
+          class:list={['stop', { 'stop--absent': !entry }]}
+          style={entry ? `--stop-color:${entry.program.color}` : undefined}
+        >
+          <span class="stop__marker" aria-hidden="true"></span>
+          <p class="stop__date">
+            <ElectionMark kind="generales" size={18} />
+            <b>{ctx.election.shortName}</b>
+            <span>{ctx.election.longDate}</span>
+          </p>
+          {entry ? (
+            <div class="stop__body">
+              {(entry.program.acronym !== latest.acronym || entry.program.partyName !== latest.partyName) && (
+                <p class="stop__as">Se presentó como <b>{entry.program.acronym}</b> ({entry.program.partyName}).</p>
+              )}
+              {entry.program.hasProgram ? (
+                <>
+                  <p class="stop__kicker">Programa analizado</p>
+                  <h3 class="stop__program">{entry.program.programName}</h3>
+                </>
+              ) : (
+                <>
+                  <p class="stop__kicker">Sin programa analizado</p>
+                  <h3 class="stop__program stop__program--none">
+                    {entry.jointList ? 'En lista conjunta' : 'No tenemos su programa'}
+                  </h3>
+                  {entry.jointList && (
+                    <p class="stop__joint">
+                      Con{' '}
+                      {entry.jointList.map((member, index) => (
+                        <>
+                          {index > 0 && (index === entry.jointList!.length - 1 ? ' y ' : ', ')}
+                          <a href={ctx.routes.party(member.id)}>{member.acronym}</a>
+                        </>
+                      ))}
+                      .
+                    </p>
+                  )}
+                </>
+              )}
+
+              <dl class="stop__figures">
+                {entry.program.hasProgram && (
+                  <div>
+                    <dt>{entry.program.measureUnitPlural}</dt>
+                    <dd>{formatNumber(entry.measureCount)}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Escaños en el Congreso</dt>
+                  <dd>{entry.congress ? entry.congress.seats : '—'}</dd>
+                </div>
+                <div>
+                  <dt>Voto al Congreso</dt>
+                  <dd>{entry.congress ? `${decimal(entry.congress.share)} %` : '—'}</dd>
+                </div>
+                {entry.senateSeats !== null && (
+                  <div>
+                    <dt>Senadores elegidos</dt>
+                    <dd>{entry.senateSeats}</dd>
+                  </div>
+                )}
+              </dl>
+              <p class="stop__note">
+                {entry.congress
+                  ? `${formatNumber(entry.congress.votes)} votos al Congreso. ${entry.congress.final ? 'Escrutinio definitivo.' : `Escrutinio provisional, al ${entry.congress.counted.toLocaleString('es-ES', { maximumFractionDigits: 2 })} %.`}`
+                  : 'No tiene una lista propia al Congreso en los datos de los resultados.'}
+              </p>
+              {entry.memberOf.map((member) => (
+                <p class="stop__note">
+                  {capitalize(chamberLabel(member.chambers))} se presenta dentro de{' '}
+                  <a href={routes.partyHistory(member.list.id)}>{member.list.acronym}</a>
+                  {member.senateSeats ? `, que eligió ${member.senateSeats} ${member.senateSeats === 1 ? 'senador' : 'senadores'}` : ''}.
+                </p>
+              ))}
+
+              <ul class="stop__links">
+                <li>
+                  <a class="stop__primary" href={ctx.routes.party(entry.program.id)}>Ficha del {ctx.election.shortName}</a>
+                </li>
+                {entry.program.hasProgram && (
+                  <li>
+                    <a href={ctx.routes.measures(entry.program.id)}>
+                      Sus {formatNumber(entry.measureCount)} {entry.program.measureUnitPlural}
+                    </a>
+                  </li>
+                )}
+                <li>
+                  <a href={ctx.routes.results()}>
+                    Resultados
+                  </a>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            <div class="stop__body">
+              <p class="stop__kicker">No figura</p>
+              <p class="stop__absent-text">
+                No está entre las candidaturas del {ctx.election.shortName} con este nombre. Si se presentó con otro nombre o dentro de otra coalición, búscalo en la{' '}
+                <a href={ctx.routes.parties()}>lista de partidos del {ctx.election.shortName}</a>.
+              </p>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    {showComparison && (
+      <>
+        <SectionHeading title="Comparación">
+          <p>Las mismas cifras, una barra por elección. Los números van escritos al lado de cada barra.</p>
+        </SectionHeading>
+        <div class="compare">
+          {metrics.map((metric) => (
+            <section class="compare__metric">
+              <h3>{metric.title}</h3>
+              <p class="compare__scale">{metric.scale}</p>
+              <ol class="compare__rows">
+                {metric.rows.map((row) => (
+                  <li>
+                    <span class="compare__label">{row.label}</span>
+                    <span class="compare__track" aria-hidden="true">
+                      {row.value !== null && (
+                        <span class="compare__bar" style={`width:${Math.max((row.value / metric.max) * 100, row.value > 0 ? 0.8 : 0)}%`}></span>
+                      )}
+                      {metric.marker && (
+                        <span class="compare__marker" style={`left:${(metric.marker.value / metric.max) * 100}%`}></span>
+                      )}
+                    </span>
+                    <span class="compare__value">{row.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      </>
+    )}
+
+    <div class="method">
+      <Panel title="Cómo se une la historia">
+        <p>
+          Un partido aparece aquí en cada elección en la que su ficha tiene el mismo identificador. Si cambió de nombre, se
+          unió a otro o se presentó dentro de una coalición, figura como otro partido, sin unirlos: compáralos en la{' '}
+          <a href={routes.allParties()}>lista de todos los partidos</a>.
+        </p>
+        <p>
+          Los votos y los escaños son los del Congreso, de toda España. Los senadores son los elegidos en las urnas, sin los
+          que designan los parlamentos autonómicos. Un partido que va en una lista conjunta suma los votos de esa lista solo
+          cuando los datos de los resultados la asignan a su ficha.
+        </p>
+      </Panel>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .crumbs { padding-top: var(--space-4); }
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+  .crumbs li { display: flex; align-items: center; min-height: 44px; }
+  .crumbs li + li::before { content: '/'; margin: 0 10px; font-weight: 400; }
+  .crumbs a { color: var(--color-ink); }
+  .crumbs a:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  /* The hero follows the theme: paper and ink, with a thick rule in the party color under it. */
+  .hero { padding: var(--space-5) 0 clamp(28px, 4vw, 44px); border-bottom: var(--border-thick) solid var(--color-ink); }
+  .hero__inner { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .hero__title { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+  .hero__acronym {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3.25rem, 11vw, 7rem);
+    line-height: 0.9;
+    overflow-wrap: anywhere;
+    border-bottom: 10px solid var(--color-accent);
+  }
+  .hero__name { font-family: var(--font-body); font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+  .hero__lede { margin: 0; max-width: 46em; font-size: 1.1875rem; font-weight: 600; }
+
+  /* The timeline: a thick ink line along the top, a square in the party color of that election on the line for each
+     stop. On a phone the line runs down the left side. */
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+    gap: 0 var(--space-5);
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 13px;
+    border-top: var(--border-thick) solid var(--color-ink);
+  }
+  .stop { position: relative; min-width: 0; display: flex; flex-direction: column; gap: var(--space-3); padding-top: 44px; }
+  .stop__marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    box-sizing: border-box;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--stop-color, var(--color-paper));
+  }
+  .stop--absent .stop__marker { background-image: var(--trama-light); background-size: var(--trama-size); color: var(--color-ink); }
+  .stop__date { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-weight: 600; }
+  .stop__date b { font-family: var(--font-display); font-size: 1.75rem; line-height: 1; }
+  .stop__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 20px 22px;
+    border: var(--border-thick) solid var(--color-ink);
+    border-top: 8px solid var(--stop-color, var(--color-ink));
+    background: var(--color-paper);
+  }
+  .stop--absent .stop__body { border-style: dashed; border-top: var(--border-thick) dashed var(--color-ink); }
+  .stop__body p { margin: 0; }
+  .stop__as { font-size: 0.9375rem; }
+  .stop__kicker { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+  .stop__program { margin: 0; font-family: var(--font-body); font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
+  .stop__joint a { font-weight: 700; }
+  .stop__figures {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+    border-top: var(--border-fine) solid var(--color-ink);
+    border-left: var(--border-fine) solid var(--color-ink);
+  }
+  .stop__figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 10px 12px;
+    border-right: var(--border-fine) solid var(--color-ink);
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .stop__figures dt { font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+  .stop__figures dt::first-letter { text-transform: uppercase; }
+  .stop__figures dd { margin: 0; font-family: var(--font-display); font-weight: 900; font-size: 2.25rem; line-height: 1; white-space: nowrap; }
+  .stop__note { font-size: 0.9375rem; }
+  .stop__absent-text a { font-weight: 700; }
+  .stop__links { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+  .stop__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .stop__links a.stop__primary {
+    padding: 0 16px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    text-decoration: none;
+  }
+  .stop__links a:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  /* The comparison: small groups of bars side by side. The bars take the bar color of the party theme (3:1 on the
+     paper of both themes) and the values are written beside them. */
+  .compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-6) var(--space-7); }
+  .compare__metric h3 { margin: 0; font-family: var(--font-body); font-size: 1.5rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .compare__scale { margin: var(--space-1) 0 var(--space-3); font-size: 0.9375rem; }
+  .compare__rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--space-3);
+    border-bottom: var(--border-thick) solid var(--color-ink);
+  }
+  .compare__rows li {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+    row-gap: 4px;
+    padding: 10px 0;
+    border-top: var(--border-fine) solid var(--color-ink);
+  }
+  .compare__label { grid-column: 1; grid-row: 1; font-weight: 700; }
+  .compare__track { grid-column: 2; grid-row: 1; position: relative; height: 18px; border: var(--border-fine) solid var(--color-ink); }
+  .compare__bar { position: absolute; inset: 0 auto 0 0; background: var(--color-bar); }
+  .compare__marker { position: absolute; top: -6px; bottom: -6px; width: 0; margin-left: -1.5px; border-left: var(--border-thick) solid var(--color-ink); }
+  .compare__value { grid-column: 2; grid-row: 2; font-weight: 600; font-size: 0.9375rem; }
+
+  .method { margin-top: var(--space-8); }
+  .method p { max-width: 75ch; }
+  .method p + p { margin-top: var(--space-3); }
+
+  @media (max-width: 700px) {
+    .timeline { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-left: 44px; }
+    .timeline::before { left: 13px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: var(--border-thick) solid var(--color-ink); }
+    .stop { padding-top: 0; }
+    .stop__marker { left: -44px; }
+    .stop__body { padding: 16px; }
+  }
+</style>
