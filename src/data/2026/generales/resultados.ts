@@ -34,6 +34,12 @@ export const resultsConfig = {
   districtMapUrl: '/mapas/distritos/{municipio}.json',
   /** Los municipios con distritos en los datos del Ministerio (nivel 100 del nomenclátor). */
   districtTowns: ['08019', '28079', '29067', '41091', '46250', '48020', '50297'],
+  /** Resultados por sección censal y mesa electoral (`npm run resultados:mesas`, Infoelectoral). */
+  sectionFeedUrl: '/resultados/datos/secciones-{municipio}.json',
+  /** Lista de municipios que ya tienen resultados por sección censal y mesa electoral. */
+  sectionIndexUrl: '/resultados/datos/secciones-indice.json',
+  /** El mapa de las secciones censales de un municipio (`npm run mapas:secciones`, INE). */
+  sectionMapUrl: '/mapas/secciones/{municipio}.json',
   /** Participación de la jornada: los avances de las 14:00 y las 18:00 (`npm run resultados:oficial -- --solo-participacion`). */
   turnoutFeedUrl: '/resultados/datos/participacion.json',
   /** Participación de los municipios de una provincia: `{provincia}` es su código INE de dos cifras. */
@@ -128,6 +134,71 @@ export const constituencySeatsPrevious: Record<string, Record<string, number>> =
   '51': { pp: 1 },
   '52': { pp: 1 },
 };
+
+/**
+ * Porcentaje de voto de cada partido en cada circunscripción en las generales del 23 de julio de 2023 (sobre los votos
+ * válidos, con el voto en blanco), con los ids de `resultsParties`: Sumar es `fa` y el PSC cuenta con el PSOE, como en
+ * `constituencySeatsPrevious`. En Navarra, UPN y PP fueron por separado en 2023 y juntos (UPN-PP) el 29N: `upn` suma
+ * los dos. Solo los partidos del catálogo. Fuente: escrutinio general de 2023 (`escrutinioAnt`) de la API de difusión
+ * del Ministerio del Interior. El mapa de /resultados/ los usa para colorear el porcentaje ganado o perdido.
+ */
+export const constituencySharesPrevious: Record<string, Record<string, number>> = {
+  '01': { psoe: 27.66, bildu: 19.51, pp: 17.87, pnv: 16.6, fa: 12.75, vox: 3.89 },
+  '02': { pp: 39.92, psoe: 34.51, vox: 16.61, fa: 7.16 },
+  '03': { pp: 36.73, psoe: 32, vox: 16.25, fa: 12.88 },
+  '04': { pp: 40.94, psoe: 29.04, vox: 21.28, fa: 6.69 },
+  '05': { pp: 43.25, psoe: 27.39, vox: 15.38, fa: 5.13 },
+  '06': { psoe: 39.21, pp: 37.82, vox: 13.66, fa: 6.84 },
+  '07': { pp: 35.63, psoe: 30.16, fa: 16.59, vox: 15.21 },
+  '08': { psoe: 35.7, fa: 15.22, pp: 13.78, erc: 12.32, junts: 9.68, vox: 7.56 },
+  '09': { pp: 40.64, psoe: 34.45, vox: 12.77, fa: 8.64 },
+  '10': { psoe: 38.88, pp: 38, vox: 13.6, fa: 6.93 },
+  '11': { pp: 34.8, psoe: 33.15, vox: 15.18, fa: 12.89, adelante: 1.44 },
+  '12': { pp: 35.17, psoe: 32.65, vox: 15.88, fa: 14.35 },
+  '13': { pp: 40.54, psoe: 35.37, vox: 16.27, fa: 6.15 },
+  '14': { pp: 37.89, psoe: 32.12, vox: 13.94, fa: 13.73 },
+  '15': { pp: 43.13, psoe: 28.17, fa: 12.19, bng: 9.98, vox: 5.08 },
+  '16': { pp: 39.76, psoe: 37.37, vox: 15.55, fa: 5.56 },
+  '17': { psoe: 28.93, junts: 19.58, erc: 14.72, fa: 10.94, pp: 9.7, vox: 7.03 },
+  '18': { pp: 36.99, psoe: 32.98, vox: 16.12, fa: 11.65 },
+  '19': { pp: 36.33, psoe: 32.98, vox: 19.25, fa: 9.16 },
+  '20': { bildu: 31.15, psoe: 23.29, pnv: 22.58, fa: 10.64, pp: 8.69, vox: 2.09 },
+  '21': { pp: 36.43, psoe: 35.95, vox: 14.63, fa: 10.42 },
+  '22': { pp: 38.19, psoe: 33.62, vox: 12.64, fa: 11.49 },
+  '23': { pp: 37.32, psoe: 36.29, vox: 14.75, fa: 7.99 },
+  '24': { pp: 36.92, psoe: 33.64, vox: 12.88, fa: 6.75 },
+  '25': { psoe: 29.49, erc: 18.6, junts: 18.01, pp: 12.84, fa: 7.89, vox: 6.81 },
+  '26': { pp: 45.64, psoe: 35.68, vox: 9.77, fa: 6.57 },
+  '27': { pp: 50.24, psoe: 30.3, bng: 8.66, fa: 5.18, vox: 4.35 },
+  '28': { pp: 40.55, psoe: 27.84, fa: 15.46, vox: 14.03 },
+  '29': { pp: 38.31, psoe: 30.34, vox: 16.46, fa: 12.26 },
+  '30': { pp: 41.18, psoe: 25.3, vox: 21.81, fa: 9.57 },
+  '31': { upn: 31.98, psoe: 27.37, bildu: 17.25, fa: 12.85, vox: 5.7 },
+  '32': { pp: 50.02, psoe: 30.08, bng: 8.22, fa: 5.46, vox: 4.87 },
+  '33': { pp: 35.65, psoe: 34.34, fa: 14.85, vox: 12.49 },
+  '34': { pp: 41.98, psoe: 34.67, vox: 12.9, fa: 6.06 },
+  '35': { psoe: 33.19, pp: 25.85, vox: 14.61, fa: 10.27, cc: 6.34 },
+  '36': { pp: 39.72, psoe: 31.36, fa: 13.19, bng: 9.39, vox: 4.81 },
+  '37': { pp: 46.87, psoe: 30.49, vox: 14.67, fa: 5.53 },
+  '38': { pp: 35.35, psoe: 33.49, cc: 16.75, fa: 10.85 },
+  '39': { pp: 42.08, psoe: 33.3, vox: 14.06, fa: 8.49 },
+  '40': { pp: 45.02, psoe: 30.6, vox: 14.12, fa: 8.05 },
+  '41': { psoe: 36.6, pp: 33.38, fa: 14.04, vox: 13.32 },
+  '42': { pp: 37.22, psoe: 29.48, vox: 9.81, fa: 3.37 },
+  '43': { psoe: 32.91, erc: 15.07, pp: 13.87, fa: 11.34, junts: 11.08, vox: 10.34 },
+  '44': { pp: 35.02, psoe: 29.28, vox: 13.08, fa: 5.44 },
+  '45': { pp: 37.84, psoe: 32.56, vox: 19.64, fa: 8.23 },
+  '46': { pp: 33.64, psoe: 32.1, fa: 16.9, vox: 15.21 },
+  '47': { pp: 40.84, psoe: 32.75, vox: 15.16, fa: 8.87 },
+  '48': { pnv: 26.93, psoe: 25.82, bildu: 20.64, pp: 11.57, fa: 10.92, vox: 2.64 },
+  '49': { pp: 44.67, psoe: 32.49, vox: 13.2, fa: 5.65 },
+  '50': { pp: 36.01, psoe: 30.82, vox: 15.3, fa: 13.48 },
+  '51': { pp: 38.77, psoe: 34.01, vox: 23.26, fa: 2.46 },
+  '52': { pp: 49.16, psoe: 25.39, vox: 15.94, fa: 3.02 },
+};
+
+/** El mismo porcentaje en toda España (2023). En Navarra, aquí PP y UPN van por separado, como se presentaron. */
+export const spainSharesPrevious: Record<string, number> = { pp: 33.06, psoe: 31.68, vox: 12.38, fa: 12.33, erc: 1.89, junts: 1.6, bildu: 1.36, pnv: 1.12, bng: 0.62, cc: 0.47, upn: 0.21, adelante: 0.04 };
 
 /**
  * Circunscripciones del Senado (LOREG, art. 165): 209 senadores elegidos. Cada provincia peninsular elige 4; Ceuta y

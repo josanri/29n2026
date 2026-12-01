@@ -6,6 +6,8 @@
  * web oficial (`resultsConfig.source`). Con datos, `render` dibuja el hemiciclo, la tabla por partido, el mapa del
  * partido más votado en cada provincia y la tabla de una provincia. El formato y los cálculos están en `src/lib/results.ts`.
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hemicycle from '@/components/simulator/Hemicycle.astro';
 import ProvinceMap from '@/components/candidacies/ProvinceMap.astro';
@@ -16,7 +18,20 @@ import Icon from '@/components/ui/Icon.astro';
 import { ABSOLUTE_MAJORITY, CONGRESS_SEATS, congressGroups } from '@eleccion/congreso';
 import { ELECTION_DATE, ELECTION_DAY_SCHEDULE } from '@eleccion/calendario';
 import { election } from '@eleccion/eleccion';
-import { constituencySeats, constituencySeatsPrevious, regionalAcronyms, OTHER_PARTY_COLOR, resultsConfig, resultsParties, senateConstituencies, senateElectedSeats } from '@eleccion/resultados';
+import {
+  constituencySeats,
+  constituencySeatsPrevious,
+  constituencySharesPrevious,
+  regionalAcronyms,
+  OTHER_PARTY_COLOR,
+  resultsConfig,
+  resultsParties,
+  senateConstituencies,
+  senateElectedSeats,
+  spainSharesPrevious,
+} from '@eleccion/resultados';
+import ShareIcon from '@/components/simulator/ShareIcon.astro';
+import { IMAGE_FORMATS } from '@/lib/simulator-image';
 import { SENATE_AUTONOMOUS_SEATS } from '@eleccion/senado';
 import { geography } from '@/lib/geography';
 import { programs } from '@/lib/programs';
@@ -52,6 +67,9 @@ const pageData = {
   districtFeedUrl: withBase(resultsConfig.districtFeedUrl),
   districtMapUrl: withBase(resultsConfig.districtMapUrl),
   districtTowns: resultsConfig.districtTowns,
+  sectionFeedUrl: withBase(resultsConfig.sectionFeedUrl),
+  sectionIndexUrl: withBase(resultsConfig.sectionIndexUrl),
+  sectionMapUrl: withBase(resultsConfig.sectionMapUrl),
   municipalMapUrl: withBase(resultsConfig.municipalMapUrl),
   // Every municipality of Spain ([INE code, name]), for the search: the names of the municipal maps.
   townIndexUrl: withBase('/mapas/municipios/indice.json'),
@@ -62,6 +80,9 @@ const pageData = {
   seatsByCode: constituencySeats,
   // The seats of each party in each constituency in the previous election: «Escaños ganados o perdidos» of the map.
   seatsBefore: constituencySeatsPrevious,
+  // The share of each party in each constituency and in Spain in the previous election: «Porcentaje ganado o perdido».
+  sharesBefore: constituencySharesPrevious,
+  spainSharesBefore: spainSharesPrevious,
   // The name of a party in a province where it runs with another (PSC for the PSOE in Catalonia).
   regionalAcronyms,
   senateSeats: senateElectedSeats,
@@ -77,6 +98,9 @@ const pageData = {
   programColors,
   programLinks,
   simulatorUrl: routes.simulator(),
+  // The image of the map: the name of the election and the source of the data.
+  electionName: election.shortName,
+  sourceName: resultsConfig.source.name,
   simulatorGroups: congressGroups.map((group) => group.id),
   parties: resultsParties.map((party) => ({
     id: party.id,
@@ -104,6 +128,9 @@ const turnoutData = {
 const formatDay = (date: string) =>
   new Date(date).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
 const isComingSoon = resultsConfig.status === 'proximamente';
+const hasPublicFile = (url: string) => existsSync(join(process.cwd(), 'public', ...url.split('/')));
+const hasEvolutionFile = !isComingSoon && hasPublicFile(withBase(resultsConfig.evolutionFeedUrl));
+const hasTurnoutFile = hasPublicFile(withBase(resultsConfig.turnoutFeedUrl));
 // The chamber after 29N: the 209 elected senators and the designated ones, which do not change tonight.
 const senateSeats = senateElectedSeats + SENATE_AUTONOMOUS_SEATS;
 const senateMajority = Math.floor(senateSeats / 2) + 1;
@@ -129,75 +156,6 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   </section>
 
   <div class="container results" id="results" data-results={JSON.stringify(pageData)}>
-    <!-- The turnout of the day: the updates of 14:00 and 18:00. It shows as soon as `participacion.json` exists, also
-         before the close. Its script puts it under the results when they are on the page. -->
-    <section class="turnout box" id="turnout" aria-labelledby="turnout-title" data-turnout={JSON.stringify(turnoutData)} hidden>
-      <div class="explore__head turnout__head">
-        <div class="turnout__heading">
-          <p class="soon__kicker" id="turnout-kicker">Jornada electoral</p>
-          <h2 class="explore__title" id="turnout-title">Participación</h2>
-        </div>
-        <div class="chamber-switch" role="group" aria-label="Avance que ves en el mapa y en la tabla" data-turnout-switch="update">
-          {ELECTION_DAY_TURNOUT_TIMES.map((time, index) => (
-            <button type="button" class="chamber-switch__btn" data-update={index + 1} aria-pressed={index === 0 ? 'true' : 'false'}>{time}</button>
-          ))}
-        </div>
-      </div>
-      <p class="turnout__status" id="turnout-status" aria-live="polite"></p>
-      <ol class="turnout__cards" id="turnout-cards" aria-label="Avances de participación en España"></ol>
-      <div class="grid grid--map turnout__grid">
-        <Panel class="map-panel">
-          <div class="turnout__map-head">
-            <h3 class="area-title" id="turnout-map-title">Por provincia</h3>
-            <Button size="sm" id="turnout-back" hidden><Icon name="arrow-left" inline /> Volver a España</Button>
-          </div>
-          <!-- Spain: the provinces. A province opens the map of its municipalities. -->
-          <div id="turnout-spain">
-            <ProvinceMap
-              id="turnout-map"
-              label="Mapa de la participación en cada provincia"
-              linkLabel={(name) => `Participación en los municipios de ${name}`}
-              href={(code) => `?participacion=${code}#turnout-title`}
-            />
-          </div>
-          <div id="turnout-towns-wrap" hidden>
-            <svg class="town-map turnout__towns" id="turnout-towns" role="group" aria-label="Mapa de la participación en cada municipio"></svg>
-          </div>
-          <p class="town-map__status" id="turnout-towns-status" role="status"></p>
-          <ul class="map-legend turnout__legend" id="turnout-legend" aria-label="Leyenda del mapa: participación"></ul>
-          <p class="map-hint" id="turnout-hint"></p>
-        </Panel>
-        <Panel class="table-panel">
-          <div class="turnout__table-head">
-            <p class="area-summary" id="turnout-detail" aria-live="polite"></p>
-            <div class="chamber-switch" role="group" aria-label="Territorios de la tabla" data-turnout-switch="level">
-              <button type="button" class="chamber-switch__btn" data-level="provincias" aria-pressed="true">Provincias</button>
-              <button type="button" class="chamber-switch__btn" data-level="comunidades" aria-pressed="false">Comunidades</button>
-            </div>
-          </div>
-          <div class="table-wrap table-wrap--scroll">
-            <table class="parties turnout__table" id="turnout-table">
-              <caption class="sr-only" id="turnout-table-caption">Participación en cada provincia</caption>
-              <thead>
-                <tr>
-                  <th scope="col" aria-sort="ascending"><button type="button" class="turnout__sort" data-sort="name">Provincia</button></th>
-                  <th scope="col" class="num" aria-sort="none"><button type="button" class="turnout__sort" data-sort="turnout">Particip.</button></th>
-                  <th scope="col" class="num" id="turnout-previous-head">2023</th>
-                  <th scope="col" class="num" aria-sort="none"><button type="button" class="turnout__sort" data-sort="change">Dif.</button></th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <p class="note">
-            Los avances son del {resultsConfig.source.name} y no cuentan el voto de los residentes en el extranjero (CERA), ni este año ni en la
-            comparación. «Dif.» es la diferencia en puntos con la misma hora de las elecciones anteriores. En un municipio pequeño, pocos votos
-            mueven mucho el porcentaje. La participación final llega con el recuento.
-          </p>
-        </Panel>
-      </div>
-    </section>
-
     <!-- «Próximamente»: until the results are published on this page. The count of the night is on the official site. -->
     <section class="soon box" id="soon" aria-labelledby="soon-title" hidden={!isComingSoon}>
       <p class="soon__kicker">Estado actual</p>
@@ -251,7 +209,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         <div class="summary__item"><span class="summary__value" data-summary="blank">–</span><span class="summary__label">en blanco</span></div>
         <div class="summary__item"><span class="summary__value" data-summary="null">–</span><span class="summary__label">nulos</span></div>
       </div>
-      <p class="updated" id="updated" hidden></p>
+      <p class="updated" id="updated"></p>
 
       <!-- The seats of one chamber at a time: the Congress, or the 209 elected senators. Its own switch; `?camara=senado` opens both switches on the Senate. -->
       <section class="seats" id="seats" aria-labelledby="seats-title">
@@ -269,7 +227,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
             <text class="hemi__caption" id="hemi-caption" x="200" y="192" text-anchor="middle">escaños del primero</text>
           </Hemicycle>
           <p class="majority" id="majority"></p>
-          <a class="pact-link" id="pact-link" href={routes.simulator()} hidden>
+          <a class="pact-link" id="pact-link" href={routes.simulator()}>
             <span class="pact-link__text">
               <span class="pact-link__kicker">¿Quién suma {ABSOLUTE_MAJORITY}?</span>
               Abre el pactómetro con estos escaños
@@ -351,6 +309,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
                   <option value="">Más votado</option>
                   <option value="pct">% de voto</option>
                   {Object.keys(constituencySeatsPrevious).length > 0 && <option value="seats">Escaños ganados o perdidos</option>}
+                  {Object.keys(constituencySharesPrevious).length > 0 && <option value="pct-change">Porcentaje ganado o perdido</option>}
                 </select>
               </label>
               <label class="district-color__field" for="district-color">
@@ -373,12 +332,28 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
             <div id="district-map-wrap" hidden>
               <svg class="town-map" id="district-map" role="group" aria-label="Mapa de los distritos"></svg>
             </div>
+            <!-- Interactive pan-and-zoom map of the census sections of a municipality (INE cartography + Infoelectoral mesas). -->
+            <div id="section-map-wrap" hidden>
+              <div class="section-map__bar">
+                <div class="section-map__zoom" role="group" aria-label="Zoom del mapa de secciones censales">
+                  <button type="button" class="section-map__btn" id="section-zoom-in" aria-label="Acercar">+</button>
+                  <button type="button" class="section-map__btn" id="section-zoom-out" aria-label="Alejar">−</button>
+                  <button type="button" class="section-map__btn" id="section-zoom-reset">Restablecer</button>
+                </div>
+                <button type="button" class="section-map__btn" id="section-toggle-districts" hidden>Ver distritos</button>
+              </div>
+              <svg class="town-map section-map" id="section-map" role="group" aria-label="Mapa de las secciones censales"></svg>
+            </div>
             <p class="town-map__status" id="town-map-status" role="status"></p>
             <ul class="map-legend" id="map-legend" aria-label="Leyenda del mapa"></ul>
             <p class="map-hint" id="map-hint">Pulsa una provincia para ver sus municipios.</p>
+            <!-- The image of the map: the same dialog as the one of the simulator (PNG, video or GIF), with a PNG of twice the pixels. -->
+            <Button class="map-export-open" data-map-export-open aria-haspopup="dialog">
+              <ShareIcon name="share" /><span data-map-export-label="Compartir el mapa como imagen…">Compartir el mapa como imagen o vídeo…</span>
+            </Button>
             <!-- Under the map, where the panel has room: the seats closest to a change, for the chamber that is on. -->
             <!-- At the level of Spain: the last seats that are closest to a change. The name opens the province. -->
-            <section class="dhondt" id="close-seats" aria-labelledby="close-seats-title" hidden>
+            <section class="dhondt" id="close-seats" aria-labelledby="close-seats-title">
               <h3 class="dhondt__title" id="close-seats-title">Escaños en el aire</h3>
               <p class="dhondt__lead">Las provincias donde el último escaño está más cerca de cambiar de partido, y los votos que le faltan a la lista que se lo puede quitar.</p>
               <div class="table-wrap">
@@ -453,7 +428,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
             </div>
             <p class="note" id="note-senate-town" hidden>El Senado no tiene resultados por municipio: estos son los de la provincia. El mapa de municipios es del voto al Congreso.</p>
             <!-- At the level of Spain: each province, its most-voted party and its count. The name opens the province. -->
-            <div class="table-wrap table-wrap--scroll" id="provinces-wrap" hidden>
+            <div class="table-wrap table-wrap--scroll" id="provinces-wrap">
               <table class="parties" id="provinces-table">
                 <caption class="sr-only">Partido más votado y escrutado de cada provincia</caption>
                 <thead>
@@ -497,6 +472,29 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
                   </table>
                 </div>
               </div>
+              <!-- Census sections and polling stations (mesas electorales) of a municipality, once Infoelectoral publishes them. -->
+              <div class="sections__head" id="sections-head" hidden>
+                <h4 class="districts__title" id="sections-title">Por sección censal y mesa</h4>
+                <button type="button" class="section-map__btn" id="section-open-map" hidden>Ver mapa de secciones</button>
+              </div>
+              <div class="districts" id="sections-wrap" hidden>
+                <p class="map-hint" id="section-hint">Pulsa una sección censal en el mapa para ver sus votos y el desglose por mesa electoral.</p>
+                <div class="districts__detail" id="section-detail" hidden>
+                  <h5 class="districts__name" id="section-name"></h5>
+                  <p class="area-summary" id="section-summary"></p>
+                  <table class="parties" id="section-table">
+                    <caption class="sr-only" id="section-caption">Votos de cada partido en la sección censal</caption>
+                    <thead>
+                      <tr><th scope="col">Partido</th><th scope="col" class="num votes">Votos</th><th class="bar-cell" aria-hidden="true"></th><th scope="col" class="num">%</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                  <div class="mesas" id="section-mesas" hidden>
+                    <h6 class="mesas__title" id="section-mesas-title">Desglose por mesa electoral</h6>
+                    <div class="mesas__list" id="section-mesas-list"></div>
+                  </div>
+                </div>
+              </div>
             </div>
             <p class="note" id="note-province" hidden>Una lista necesita el 3 % de los votos válidos de la provincia (con los votos en blanco) para tener escaño. Los escaños se reparten con la regla D'Hondt.</p>
             <!-- The province: how D'Hondt gives its seats, quotient by quotient. -->
@@ -524,8 +522,77 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         </div>
       </section>
 
+      <!-- The image of the map: a native dialog with a live preview. Escape closes it and the focus returns to the button. -->
+      <dialog class="export" id="map-export" aria-labelledby="map-export-title">
+        <div class="export__head">
+          <h2 class="export__title" id="map-export-title" data-map-export-label="Compartir el mapa como imagen">Compartir el mapa como imagen o vídeo</h2>
+          <button class="export__close" type="button" aria-label="Cerrar" data-map-export-close>×</button>
+        </div>
+        <div class="export__body">
+          <figure class="export__preview">
+            <canvas id="map-export-canvas" role="img" aria-label="Vista previa de la imagen"></canvas>
+            <figcaption id="map-export-size"></figcaption>
+          </figure>
+          <form class="export__options" id="map-export-form">
+            <!-- The script turns off a kind of file that this browser can not make, and says why. -->
+            <fieldset class="choice">
+              <legend>Archivo</legend>
+              <div class="choice__grid choice__grid--3">
+                <label><input type="radio" name="file" value="png" checked /><span><ShareIcon name="image" />Imagen<small>PNG, fija</small></span></label>
+                <label><input type="radio" name="file" value="video" /><span><ShareIcon name="video" />Vídeo<small id="map-export-video-detail">MP4, 8 s</small></span></label>
+                <label><input type="radio" name="file" value="gif" /><span><ShareIcon name="loop" />GIF<small>Animado, se repite</small></span></label>
+              </div>
+              <p class="choice__note" id="map-export-file-note" hidden></p>
+            </fieldset>
+            <fieldset class="choice">
+              <legend>Tamaño</legend>
+              <div class="choice__grid">
+                {
+                  Object.entries(IMAGE_FORMATS).map(([id, format], index) => (
+                    <label>
+                      <input type="radio" name="format" value={id} checked={index === 0} />
+                      <span>
+                        <i class="choice__shape" aria-hidden="true" style={`aspect-ratio: ${format.width} / ${format.height}`}></i>
+                        {format.label}
+                        <small>{format.use}</small>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+            <!-- The PNG with twice the pixels: sharper on a large screen and when the reader zooms in. -->
+            <fieldset class="choice">
+              <legend>Calidad</legend>
+              <div class="choice__grid">
+                <label><input type="radio" name="quality" value="2" checked /><span>Alta<small>2560 × 1440</small></span></label>
+                <label><input type="radio" name="quality" value="1" /><span>Normal<small>1280 × 720</small></span></label>
+              </div>
+              <p class="choice__note" id="map-export-quality-note" hidden>El vídeo y el GIF se crean a tamaño normal.</p>
+            </fieldset>
+            <fieldset class="choice">
+              <legend>Fondo</legend>
+              <div class="choice__grid">
+                <label><input type="radio" name="theme" value="light" checked /><span>Blanco</span></label>
+                <label><input type="radio" name="theme" value="dark" /><span>Negro</span></label>
+              </div>
+            </fieldset>
+            <label class="export__field">
+              Título
+              <input name="title" type="text" maxlength="60" autocomplete="off" />
+            </label>
+          </form>
+        </div>
+        <div class="export__actions">
+          <Button class="export__primary" id="map-export-download"><ShareIcon name="download" /><span id="map-export-download-label">Descargar imagen</span></Button>
+          <Button id="map-export-share" hidden><ShareIcon name="share" /><span id="map-export-share-label">Compartir imagen</span></Button>
+          <Button id="map-export-copy" hidden><ShareIcon name="clipboard" />Copiar imagen</Button>
+        </div>
+        <p class="export__status" id="map-export-status" role="status"></p>
+      </dialog>
+
       <!-- Count evolution replay: shown automatically when `evolucion.json` has 2 or more snapshots. -->
-      <section class="evolution box" id="evolution" aria-labelledby="evolution-title" hidden>
+      <section class="evolution box" id="evolution" aria-labelledby="evolution-title" hidden={!hasEvolutionFile}>
         <div class="evolution__head">
           <div>
             <h2 class="evolution__title" id="evolution-title">Cómo fue el recuento</h2>
@@ -569,6 +636,88 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       </div>
     </div>
 
+    <!-- The turnout of the day: the updates of 14:00, 18:00 and the count. Rendered after `#board` when results are out
+         so it does not jump on reload; when `isComingSoon` is true, its script moves it above `#soon`. -->
+    <section class="turnout box" id="turnout" aria-labelledby="turnout-title" data-turnout={JSON.stringify(turnoutData)} hidden={!hasTurnoutFile}>
+      <div class="explore__head turnout__head">
+        <div class="turnout__heading">
+          <p class="soon__kicker" id="turnout-kicker">{isComingSoon ? 'Jornada electoral' : 'Detalles de la jornada'}</p>
+          <h2 class="explore__title" id="turnout-title">Participación</h2>
+        </div>
+        <div class="chamber-switch" role="group" aria-label="Avance que ves en el mapa y en la tabla" data-turnout-switch="update">
+          {ELECTION_DAY_TURNOUT_TIMES.map((time, index) => (
+            <button type="button" class="chamber-switch__btn" data-update={index + 1} aria-pressed={index === 0 ? 'true' : 'false'}>{time}</button>
+          ))}
+        </div>
+      </div>
+      <p class="turnout__status" id="turnout-status" aria-live="polite"></p>
+      <ol class="turnout__cards" id="turnout-cards" aria-label="Avances de participación en España">
+        {ELECTION_DAY_TURNOUT_TIMES.map((time, index) => (
+          <li class="turnout__card is-pending">
+            <span class="turnout__time">{index > 1 ? 'En el escrutinio · 0,00 % contado' : `A las ${time}`}</span>
+            <span class="turnout__value">–</span>
+            <span class="turnout__compare">&nbsp;</span>
+            <span class="turnout__bars" aria-hidden="true">
+              <span class="turnout__bar"><span></span></span>
+              <span class="turnout__bar turnout__bar--previous"><span></span></span>
+            </span>
+            <span class="turnout__voters">&nbsp;</span>
+          </li>
+        ))}
+      </ol>
+      <div class="grid grid--map turnout__grid">
+        <Panel class="map-panel">
+          <div class="turnout__map-head">
+            <h3 class="area-title" id="turnout-map-title">Por provincia</h3>
+            <Button size="sm" id="turnout-back" hidden><Icon name="arrow-left" inline /> Volver a España</Button>
+          </div>
+          <!-- Spain: the provinces. A province opens the map of its municipalities. -->
+          <div id="turnout-spain">
+            <ProvinceMap
+              id="turnout-map"
+              label="Mapa de la participación en cada provincia"
+              linkLabel={(name) => `Participación en los municipios de ${name}`}
+              href={(code) => `?participacion=${code}#turnout-title`}
+            />
+          </div>
+          <div id="turnout-towns-wrap" hidden>
+            <svg class="town-map turnout__towns" id="turnout-towns" role="group" aria-label="Mapa de la participación en cada municipio"></svg>
+          </div>
+          <p class="town-map__status" id="turnout-towns-status" role="status"></p>
+          <ul class="map-legend turnout__legend" id="turnout-legend" aria-label="Leyenda del mapa: participación"></ul>
+          <p class="map-hint" id="turnout-hint">Cada tono es un tramo de participación, de menos a más (mira la leyenda). Pulsa una provincia para ver sus municipios.</p>
+        </Panel>
+        <Panel class="table-panel">
+          <div class="turnout__table-head">
+            <p class="area-summary" id="turnout-detail" aria-live="polite"></p>
+            <div class="chamber-switch" role="group" aria-label="Territorios de la tabla" data-turnout-switch="level">
+              <button type="button" class="chamber-switch__btn" data-level="provincias" aria-pressed="true">Provincias</button>
+              <button type="button" class="chamber-switch__btn" data-level="comunidades" aria-pressed="false">Comunidades</button>
+            </div>
+          </div>
+          <div class="table-wrap table-wrap--scroll">
+            <table class="parties turnout__table" id="turnout-table">
+              <caption class="sr-only" id="turnout-table-caption">Participación en cada provincia</caption>
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="ascending"><button type="button" class="turnout__sort" data-sort="name">Provincia</button></th>
+                  <th scope="col" class="num" aria-sort="none"><button type="button" class="turnout__sort" data-sort="turnout">Particip.</button></th>
+                  <th scope="col" class="num" id="turnout-previous-head">2023</th>
+                  <th scope="col" class="num" aria-sort="none"><button type="button" class="turnout__sort" data-sort="change">Dif.</button></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Los avances son del {resultsConfig.source.name} y no cuentan el voto de los residentes en el extranjero (CERA), ni este año ni en la
+            comparación. «Dif.» es la diferencia en puntos con la misma hora de las elecciones anteriores. En un municipio pequeño, pocos votos
+            mueven mucho el porcentaje. La participación final llega con el recuento.
+          </p>
+        </Panel>
+      </div>
+    </section>
+
     <section class="about" aria-labelledby="about-title">
       <h2 id="about-title">De dónde salen los datos</h2>
       <ul>
@@ -607,7 +756,13 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     type SenateFeed,
     type SenateArea,
     type CandidateResult,
+    validVotes,
   } from '@/lib/results';
+  import type { MapColor, MapLegendItem, MapRampStop, MapShape, MapText } from '@/lib/map-image';
+  import { SITE_NAME } from '@/lib/site';
+  import { setupMapExport, type MapImageContent } from '@/scripts/map-export';
+  import { attachSvgPanZoom } from '@/lib/svg-pan-zoom';
+  import { SECTIONS_FORMAT, type SectionFeed } from '@/lib/results_mesas';
 
   type PageParty = {
     id: string;
@@ -628,6 +783,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     districtFeedUrl: string;
     districtMapUrl: string;
     districtTowns: string[];
+    sectionFeedUrl: string;
+    sectionIndexUrl: string;
+    sectionMapUrl: string;
     municipalMapUrl: string;
     senateFeedUrl: string;
     evolutionFeedUrl: string;
@@ -635,6 +793,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     majority: number;
     seatsByCode: Record<string, number>;
     seatsBefore: Record<string, Record<string, number>>;
+    sharesBefore: Record<string, Record<string, number>>;
+    spainSharesBefore: Record<string, number>;
     regionalAcronyms: Record<string, Record<string, string>>;
     senateSeats: number;
     senateByProvince: Record<string, string[]>;
@@ -646,6 +806,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     /** The simulator of pacts, and the ids of its groups of the Congress. */
     simulatorUrl: string;
     simulatorGroups: string[];
+    electionName: string;
+    sourceName: string;
     parties: PageParty[];
   };
 
@@ -665,7 +827,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const found = own ?? (color && /^#[0-9a-f]{6}$/i.test(color) ? color : undefined);
     if (found) learnedColors.set(id, found);
   };
-  const learnFeedColors = (feed: ResultsFeed) => {
+  const learnFeedColors = (feed: { areas: readonly AreaResult[] }) => {
     for (const area of feed.areas) for (const party of area.parties) learnColor(party.id, party.acronym, party.name, party.color);
   };
   const learnSenateColors = (feed: SenateFeed) => {
@@ -682,6 +844,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   let liveFeed: ResultsFeed | null = null;
   let senateFeed: SenateFeed | null = null;
   let evolutionFeed: EvolutionFeed | null = null;
+  let evolutionChecked = false;
   /** `null` means latest/live; a number selects a specific snapshot index in `evolutionFeed.snapshots`. */
   let replayIndex: number | null = null;
   let playTimer: ReturnType<typeof setInterval> | null = null;
@@ -711,18 +874,33 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const districtMaps = new Map<string, DistrictMap>();
   let selectedDistrict = '';
   let drawnDistrictMap = '';
-  /** What colors the maps: the most voted party (''), the share of one party, or the seats it wins or loses. */
-  let mapMetric: '' | 'pct' | 'seats' = '';
+  /** Census sections and polling stations (mesas electorales) of each municipality, once Infoelectoral publishes them. */
+  type SectionMap = { ancho: number; alto: number; secciones: { codigo: string; distrito: string; d: string }[] };
+  let sectionIndex: Set<string> | null = null;
+  let sectionIndexChecked = false;
+  const liveSections = new Map<string, SectionFeed>();
+  const sectionMaps = new Map<string, SectionMap>();
+  let selectedSection = '';
+  let drawnSectionMap = '';
+  /** When a large city has both districts and census sections, lets the reader switch between the two maps. */
+  let preferDistrictMap = false;
+  const sectionSvg = $<SVGSVGElement>('#section-map');
+  const sectionPanZoom = attachSvgPanZoom(sectionSvg);
+  /** What colors the maps: the most voted party (''), the share of one party, the seats it wins or loses, or the
+   *  share it wins or loses (in points). */
+  let mapMetric: '' | 'pct' | 'seats' | 'pct-change' = '';
   /** The party of «Partido»: it colors the maps when `mapMetric` is not ''. */
   let mapColorBy = '';
   /** The party that colors the maps, or undefined for the most voted party. The Senate is a vote for candidates (up to
    *  three in a province): the share of a party is the one of the Congress, so in the Senate the maps show only the
    *  senators. */
   const activeColorParty = () => (mapMetric && chamber !== 'senado' ? colorParties.get(mapColorBy) : undefined);
-  /** The seats are given by province: only the map of Spain shows them. A province shows the share of its towns. */
-  const seatsMetric = () => mapMetric === 'seats' && !selected;
-  /** What the maps show now: in a province, «Escaños ganados o perdidos» is the share. The select always says it. */
-  const shownMetric = () => (mapMetric === 'seats' && selected ? 'pct' : mapMetric);
+  /** The metrics against 2023: the data of 2023 are by province, so only the map of Spain shows them. */
+  const isChangeMetric = (metric: typeof mapMetric) => metric === 'seats' || metric === 'pct-change';
+  /** A comparison with 2023 on the map of Spain (a province shows the share of its towns). */
+  const changeMetric = () => (isChangeMetric(mapMetric) && !selected ? mapMetric : '');
+  /** What the maps show now: in a province, a comparison with 2023 is the share. The select always says it. */
+  const shownMetric = () => (isChangeMetric(mapMetric) && selected ? 'pct' : mapMetric);
   /** The intensity of the ink of a province where the party keeps the same seats as in 2023. */
   const SEATS_SAME_OPACITY = 0.08;
   /** The name of a party in a province: PSC for the PSOE in Catalonia. */
@@ -751,23 +929,75 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     probe.remove();
     return best;
   };
-  /** The figures of «Escaños ganados o perdidos» on the map of Spain: one group, removed on each drawing. */
+  /** The figures of a change against 2023 on the map of Spain: one group, removed on each drawing. */
   const removeSeatLabels = () => document.querySelector('#results-map .seat-labels')?.remove();
+  /** A new group for the figures of the map of Spain. The caller appends it to the map. */
+  const figureLayer = () => {
+    const labels = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    labels.classList.add('seat-labels');
+    labels.setAttribute('aria-hidden', 'true');
+    return labels;
+  };
+  /** A figure (+2, −3) at the center of the largest part of a province: ink on a gain, paper on a loss. */
+  const addFigure = (labels: SVGGElement, path: SVGPathElement, text: string, gain: boolean) => {
+    const box = largestPartBox(path);
+    if (!box?.width) return;
+    const figure = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    figure.classList.add('seat-labels__figure', gain ? 'seat-labels__figure--gain' : 'seat-labels__figure--loss');
+    figure.setAttribute('x', String(box.x + box.width / 2));
+    figure.setAttribute('y', String(box.y + box.height / 2));
+    figure.textContent = text;
+    labels.append(figure);
+  };
+  /** +2, −3 or =. The minus is the sign of the minus, not a hyphen. */
+  const signed = (value: number) => (value === 0 ? '=' : `${value > 0 ? '+' : '−'}${Math.abs(value)}`);
+  /** «+2,35 puntos», «−0,80 puntos»: a change of a share, in points. */
+  const points = (value: number) => {
+    const rounded = Math.round(value * 100) / 100;
+    const sign = rounded > 0 ? '+' : rounded < 0 ? '−' : '';
+    return `${sign}${Math.abs(rounded).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} puntos`;
+  };
+  const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
   /** The intensity of the lowest share of a map: from it, the color grows in proportion up to the highest share. */
   const SHARE_MIN_OPACITY = 0.15;
   /** The parties of «Colorear por»: the ones with votes in Spain, by their votes. */
   const colorParties = new Map<string, PartyResult>();
-  /** The legend of the share of the party, for the map of Spain and for the map of the province. */
-  let spainShareLegend = '';
-  let townsShareLegend = '';
+  /** The legend of the party, for the map of Spain and for the map of the province. */
+  let spainShareLegend: MapLegendItem[] = [];
+  let townsShareLegend: MapLegendItem[] = [];
+  /** The legend that the map shows now: the image of the map draws it too. */
+  let mapLegend: MapLegendItem[] = [];
+  /** A color of the legend in CSS: `ink`, `paper` and `pending` are the colors of the theme. */
+  const cssColor = (color: MapColor, opacity = 1) => {
+    const base = color === 'ink' || color === 'paper' || color === 'pending' ? `var(--color-${color})` : color;
+    return opacity >= 1 ? base : `color-mix(in srgb, ${base} ${Math.round(opacity * 100)}%, var(--color-paper))`;
+  };
+  const legendToHtml = (items: MapLegendItem[]) =>
+    items
+      .map((item) => {
+        if (item.kind === 'line') return `<li><b>${escapeHtml(item.text)}</b></li>`;
+        if (item.kind === 'note') return `<li>${escapeHtml(item.text)}</li>`;
+        if (item.kind === 'swatch') {
+          const paper = item.color === 'paper' ? ' swatch--paper' : '';
+          return `<li><span class="swatch${paper}" style="background:${cssColor(item.color, item.opacity)}" aria-hidden="true"></span>${escapeHtml(item.text)}</li>`;
+        }
+        const stops = item.stops.map((stop) => `${cssColor(stop.color, stop.opacity)} ${Math.round(stop.at * 100)}%`).join(', ');
+        return `<li class="map-legend__ramp"><span>${escapeHtml(item.low)}</span><span class="map-legend__bar" style="background:linear-gradient(to right, ${stops})" aria-hidden="true"></span><span>${escapeHtml(item.high)}</span></li>`;
+      })
+      .join('');
+  const setMapLegend = (items: MapLegendItem[]) => {
+    mapLegend = items;
+    $('#map-legend').innerHTML = legendToHtml(items);
+  };
   const partyShare = (area: AreaResult, id: string) => share(area.parties.find((party) => party.id === id)?.votes ?? 0, area);
+  type PaintItem = { path: SVGPathElement; area: AreaResult; name: string };
   /**
    * Paints a map with the share of the party of «Colorear por»: a continuous scale of its color, light at the lowest
    * share of the map and full at the highest, in proportion to the share. Returns the legend (a gradient bar).
    */
-  const paintShares = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
+  const paintShares = (items: PaintItem[]): MapLegendItem[] => {
     const party = activeColorParty();
-    if (!party || !items.length) return '';
+    if (!party || !items.length) return [];
     // A place where the party has no list stays paper: it is not a low share, the party is not there.
     const runs = (area: AreaResult) => area.parties.some((item) => item.id === party.id);
     const values = items.map((item) => partyShare(item.area, party.id));
@@ -789,16 +1019,15 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       item.path.style.fillOpacity = intensity(values[i]).toFixed(3);
       item.path.dataset.tooltip = tooltip(item.name, `${acronymIn(party, item.area.code)}: ${percent(values[i])}`, `Escrutado: ${percent(item.area.counted)}`);
     });
-    if (!present.length) return `<li><span class="swatch swatch--paper" aria-hidden="true"></span>${escapeHtml(party.acronym)} no se presenta aquí</li>`;
+    if (!present.length) return [{ kind: 'swatch', color: 'paper', text: `${party.acronym} no se presenta aquí` }];
     // The legend: a bar from the lowest share (light) to the highest (full color), as the map paints it over the paper.
     const color = colorOf(party.id);
-    const light = `color-mix(in srgb, ${color} ${Math.round(SHARE_MIN_OPACITY * 100)}%, var(--color-paper))`;
     return [
       high > low
-        ? `<li class="map-legend__ramp"><span>${percent(low)}</span><span class="map-legend__bar" style="background:linear-gradient(to right, ${light}, ${color})" aria-hidden="true"></span><span>${percent(high)}</span></li>`
-        : `<li><span class="swatch" style="background:${color}" aria-hidden="true"></span>${percent(high)}</li>`,
-      ...(absent ? [`<li><span class="swatch swatch--paper" aria-hidden="true"></span>Sin candidatura</li>`] : []),
-    ].join('');
+        ? { kind: 'ramp', stops: [{ color, opacity: SHARE_MIN_OPACITY, at: 0 }, { color, opacity: 1, at: 1 }], low: percent(low), high: percent(high) }
+        : { kind: 'swatch', color, text: percent(high) },
+      ...(absent ? [{ kind: 'swatch', color: 'paper', text: 'Sin candidatura' } as const] : []),
+    ];
   };
   /**
    * Paints the map of Spain with the seats that the party of «Partido» wins or loses in each province against the
@@ -806,9 +1035,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
    * province with a change has its figure (+2, −3) on the map: the size of the change is written, not a shade.
    * Returns the legend.
    */
-  const paintSeats = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
+  const paintSeats = (items: PaintItem[]): MapLegendItem[] => {
     const party = activeColorParty();
-    if (!party || !items.length) return '';
+    if (!party || !items.length) return [];
     const color = colorOf(party.id);
     const rows = items.map((item) => {
       const now = withSeats(item.area).parties.find((entry) => entry.id === party.id)?.seats ?? 0;
@@ -816,12 +1045,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       const runs = item.area.parties.some((entry) => entry.id === party.id);
       return { item, now, before, change: now - before, runs };
     });
-    const signed = (value: number) => (value === 0 ? '=' : `${value > 0 ? '+' : '−'}${Math.abs(value)}`);
     const seatText = (value: number) => `${value} ${value === 1 ? 'escaño' : 'escaños'}`;
-    const svg = $<SVGSVGElement>('#results-map');
-    const labels = document.createElementNS(SVG_NS, 'g');
-    labels.classList.add('seat-labels');
-    labels.setAttribute('aria-hidden', 'true');
+    const labels = figureLayer();
     let absent = 0;
     for (const { item, now, before, change, runs } of rows) {
       const name = acronymIn(party, item.area.code);
@@ -841,36 +1066,123 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         `En 2023: ${seatText(before)}`,
         `Escrutado: ${percent(item.area.counted)}`,
       );
-      if (change !== 0) {
-        const box = largestPartBox(item.path);
-        if (!box?.width) continue;
-        const text = document.createElementNS(SVG_NS, 'text');
-        text.classList.add('seat-labels__figure', change > 0 ? 'seat-labels__figure--gain' : 'seat-labels__figure--loss');
-        text.setAttribute('x', String(box.x + box.width / 2));
-        text.setAttribute('y', String(box.y + box.height / 2));
-        text.textContent = signed(change);
-        labels.append(text);
-      }
+      if (change !== 0) addFigure(labels, item.path, signed(change), change > 0);
     }
-    svg.append(labels);
+    $<SVGSVGElement>('#results-map').append(labels);
     const gained = rows.filter((row) => row.change > 0);
     const lost = rows.filter((row) => row.change < 0);
     const same = rows.filter((row) => row.change === 0 && (row.runs || row.before > 0));
     const total = rows.reduce((sum, row) => sum + row.change, 0);
     const sum = (list: typeof rows) => Math.abs(list.reduce((value, row) => value + row.change, 0));
-    const ink = (opacity: number) => `color-mix(in srgb, var(--color-ink) ${Math.round(opacity * 100)}%, var(--color-paper))`;
     const provinces = (count: number) => `${count} ${count === 1 ? 'provincia' : 'provincias'}`;
     return [
-      `<li><b>${escapeHtml(acronymWithRegional(party))}: ${total === 0 ? 'los mismos escaños que en 2023' : `${signed(total)} ${Math.abs(total) === 1 ? 'escaño' : 'escaños'} sobre 2023`}</b></li>`,
-      ...(gained.length ? [`<li><span class="swatch" style="background:${color}" aria-hidden="true"></span>Gana escaños: +${sum(gained)} en ${provinces(gained.length)}</li>`] : []),
-      ...(lost.length ? [`<li><span class="swatch" style="background:${ink(1)}" aria-hidden="true"></span>Pierde escaños: −${sum(lost)} en ${provinces(lost.length)}</li>`] : []),
-      ...(same.length ? [`<li><span class="swatch" style="background:${ink(SEATS_SAME_OPACITY)}" aria-hidden="true"></span>Igual que en 2023 (${provinces(same.length)})</li>`] : []),
-      ...(absent ? [`<li><span class="swatch swatch--paper" aria-hidden="true"></span>Sin candidatura</li>`] : []),
-    ].join('');
+      { kind: 'line', text: `${acronymWithRegional(party)}: ${total === 0 ? 'los mismos escaños que en 2023' : `${signed(total)} ${Math.abs(total) === 1 ? 'escaño' : 'escaños'} sobre 2023`}` },
+      ...(gained.length ? [{ kind: 'swatch', color, text: `Gana escaños: +${sum(gained)} en ${provinces(gained.length)}` } as const] : []),
+      ...(lost.length ? [{ kind: 'swatch', color: 'ink', text: `Pierde escaños: −${sum(lost)} en ${provinces(lost.length)}` } as const] : []),
+      ...(same.length ? [{ kind: 'swatch', color: 'ink', opacity: SEATS_SAME_OPACITY, text: `Igual que en 2023 (${provinces(same.length)})` } as const] : []),
+      ...(absent ? [{ kind: 'swatch', color: 'paper', text: 'Sin candidatura' } as const] : []),
+    ];
   };
-  /** Paints a map with the party of «Partido»: the seats it wins or loses (only Spain) or its share. */
-  const paintParty = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) =>
-    seatsMetric() ? paintSeats(items) : paintShares(items);
+  /**
+   * Paints the map of Spain with the points of share that the party of «Partido» wins or loses in each province
+   * against the previous election: its color where its share goes up, ink where it goes down, more intense the larger
+   * the change. Each province has its change, rounded to whole points, on the map (none when it rounds to 0).
+   * Returns the legend: the share in Spain, a bar from the largest loss to the largest gain, and the counts.
+   */
+  const paintShareChange = (items: PaintItem[]): MapLegendItem[] => {
+    const party = activeColorParty();
+    if (!party || !items.length) return [];
+    // A party with no list of its own in 2023 (Podemos went inside Sumar) has nothing to compare: a gain equal to its
+    // whole share would be wrong. The map shows its share, and the legend says why.
+    if (data.spainSharesBefore[party.id] === undefined) {
+      return [{ kind: 'note', text: `${party.acronym} no tuvo candidatura propia en 2023: el mapa muestra su porcentaje de voto.` }, ...paintShares(items)];
+    }
+    const color = colorOf(party.id);
+    const rows = items.map((item) => {
+      const runs = item.area.parties.some((entry) => entry.id === party.id);
+      const now = runs ? partyShare(item.area, party.id) : 0;
+      const before = data.sharesBefore[item.area.code]?.[party.id] ?? 0;
+      return { item, runs, now, before, change: now - before };
+    });
+    const shown = rows.filter((row) => row.runs || row.before > 0);
+    const largest = Math.max(0, ...shown.map((row) => Math.abs(row.change)));
+    const intensity = (change: number) =>
+      largest > 0 ? SHARE_MIN_OPACITY + ((1 - SHARE_MIN_OPACITY) * Math.abs(change)) / largest : SHARE_MIN_OPACITY;
+    const labels = figureLayer();
+    let absent = 0;
+    for (const { item, runs, now, before, change } of rows) {
+      const name = acronymIn(party, item.area.code);
+      // A province where the party has no list now and had none in 2023 stays paper: the party is not there.
+      if (!runs && before === 0) {
+        absent += 1;
+        item.path.style.fill = '';
+        item.path.style.fillOpacity = '';
+        item.path.dataset.tooltip = tooltip(item.name, `${name} no se presenta aquí`);
+        continue;
+      }
+      item.path.style.fill = change >= 0 ? color : 'var(--color-ink)';
+      item.path.style.fillOpacity = intensity(change).toFixed(3);
+      item.path.dataset.tooltip = tooltip(
+        item.name,
+        `${name}: ${runs ? percent(now) : 'no se presenta'} (${points(change)} sobre 2023)`,
+        before > 0 ? `En 2023: ${percent(before)}` : 'En 2023: sin candidatura propia',
+        `Escrutado: ${percent(item.area.counted)}`,
+      );
+      const figure = Math.round(change);
+      if (figure !== 0) addFigure(labels, item.path, signed(figure), figure > 0);
+    }
+    $<SVGSVGElement>('#results-map').append(labels);
+    if (!shown.length) return [{ kind: 'swatch', color: 'paper', text: `${party.acronym} no se presenta` }];
+    // The share in Spain: the votes of the party over the valid votes of the provinces of the map.
+    const votes = items.reduce((sum, item) => sum + (item.area.parties.find((entry) => entry.id === party.id)?.votes ?? 0), 0);
+    const valid = items.reduce((sum, item) => sum + validVotes(item.area), 0);
+    const spainNow = valid ? (100 * votes) / valid : 0;
+    const spainBefore = data.spainSharesBefore[party.id];
+    const up = shown.filter((row) => row.change > 0).length;
+    const down = shown.filter((row) => row.change < 0).length;
+    const provinces = (count: number) => `${count} ${count === 1 ? 'provincia' : 'provincias'}`;
+    const low = Math.min(...shown.map((row) => row.change));
+    const high = Math.max(...shown.map((row) => row.change));
+    // The bar: ink from the largest loss to 0, the party color from 0 to the largest gain, as the map paints them.
+    const zero = high > low ? clamp01(-low / (high - low)) : 0;
+    const stops: MapRampStop[] =
+      low < 0 && high > 0
+        ? [
+            { color: 'ink', opacity: intensity(low), at: 0 },
+            { color: 'ink', opacity: SHARE_MIN_OPACITY, at: zero },
+            { color, opacity: SHARE_MIN_OPACITY, at: zero },
+            { color, opacity: intensity(high), at: 1 },
+          ]
+        : high <= 0
+          ? [
+              { color: 'ink', opacity: intensity(low), at: 0 },
+              { color: 'ink', opacity: intensity(high), at: 1 },
+            ]
+          : [
+              { color, opacity: intensity(low), at: 0 },
+              { color, opacity: intensity(high), at: 1 },
+            ];
+    return [
+      {
+        kind: 'line',
+        text:
+          spainBefore !== undefined
+            ? `${acronymWithRegional(party)} en España: ${percent(spainNow)} (${points(spainNow - spainBefore)} sobre 2023)`
+            : `${acronymWithRegional(party)} en España: ${percent(spainNow)} (sin candidatura propia en 2023)`,
+      },
+      high > low
+        ? { kind: 'ramp', stops, low: points(low), high: points(high) }
+        : { kind: 'swatch', color: high >= 0 ? color : 'ink', text: points(high) },
+      ...(up ? [{ kind: 'swatch', color, text: `Sube en ${provinces(up)}` } as const] : []),
+      ...(down ? [{ kind: 'swatch', color: 'ink', text: `Baja en ${provinces(down)}` } as const] : []),
+      ...(absent ? [{ kind: 'swatch', color: 'paper', text: 'Sin candidatura' } as const] : []),
+    ];
+  };
+  /** Paints a map with the party of «Partido»: the seats or the share it wins or loses (only Spain), or its share. */
+  const paintParty = (items: PaintItem[]) => {
+    const metric = changeMetric();
+    return metric === 'seats' ? paintSeats(items) : metric === 'pct-change' ? paintShareChange(items) : paintShares(items);
+  };
   /** The options of «Partido», from the parties of Spain (only when they change). */
   const fillColorOptions = (parties: PartyResult[]) => {
     const list = parties.filter((party) => party.votes > 0).sort((a, b) => b.votes - a.votes);
@@ -885,30 +1197,42 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }
     select.value = mapColorBy;
     select.disabled = !mapMetric;
-    // In a province the seats are one number, not a map: the option is off there, and the select says «% de voto».
+    // In a province the data of 2023 are one number, not a map: those options are off there, and the select says
+    // «% de voto».
     const metricSelect = $<HTMLSelectElement>('#map-metric');
-    const seatsOption = metricSelect.querySelector<HTMLOptionElement>('option[value="seats"]');
-    if (seatsOption) {
-      seatsOption.disabled = Boolean(selected);
-      seatsOption.textContent = selected ? 'Escaños ganados o perdidos (solo en España)' : 'Escaños ganados o perdidos';
+    for (const option of metricSelect.querySelectorAll<HTMLOptionElement>('option[value="seats"], option[value="pct-change"]')) {
+      option.dataset.label ??= option.textContent ?? '';
+      option.disabled = Boolean(selected);
+      option.textContent = selected ? `${option.dataset.label} (solo en España)` : option.dataset.label;
     }
     metricSelect.value = shownMetric();
   };
-  /** In a province, with «Escaños ganados o perdidos» chosen in Spain: the seats of the party there, against 2023. */
-  const provinceSeatsLine = (area: AreaResult | undefined) => {
+  /** In a province, with a comparison with 2023 chosen in Spain: the seats or the share of the party there, against 2023. */
+  const provinceChangeLine = (area: AreaResult | undefined): MapLegendItem[] => {
     const party = activeColorParty();
-    if (mapMetric !== 'seats' || !selected || !party || !area) return '';
+    if (!isChangeMetric(mapMetric) || !selected || !party || !area) return [];
+    const name = `${acronymIn(party, selected)} en ${data.names[selected]}`;
+    if (mapMetric === 'pct-change') {
+      const runs = area.parties.some((entry) => entry.id === party.id);
+      const now = runs ? partyShare(area, party.id) : 0;
+      const before = data.sharesBefore[selected]?.[party.id] ?? 0;
+      const was = before > 0 ? `${percent(before)} en 2023` : 'sin candidatura propia en 2023';
+      return [{ kind: 'line', text: `${name}: ${runs ? percent(now) : 'no se presenta'}, ${points(now - before)} sobre 2023 (${was})` }];
+    }
     const now = withSeats(area).parties.find((entry) => entry.id === party.id)?.seats ?? 0;
     const before = data.seatsBefore[selected]?.[party.id] ?? 0;
     const change = now - before;
     const seatText = (value: number) => `${value} ${value === 1 ? 'escaño' : 'escaños'}`;
-    return `<li><b>${escapeHtml(acronymIn(party, selected))} en ${escapeHtml(data.names[selected])}: ${seatText(now)}, ${change === 0 ? 'los mismos que en 2023' : `${change > 0 ? '+' : '−'}${Math.abs(change)} sobre 2023`} (${before} en 2023)</b></li>`;
+    return [{ kind: 'line', text: `${name}: ${seatText(now)}, ${change === 0 ? 'los mismos que en 2023' : `${signed(change)} sobre 2023`} (${before} en 2023)` }];
   };
   const shareHint = () => {
     const party = activeColorParty();
     if (!party) return '';
-    if (seatsMetric()) {
+    if (changeMetric() === 'seats') {
       return ` En el color de ${acronymWithRegional(party)}, las provincias donde gana escaños respecto a 2023; en negro, donde los pierde. La cifra es el cambio de escaños.`;
+    }
+    if (changeMetric() === 'pct-change' && data.spainSharesBefore[party.id] !== undefined) {
+      return ` En el color de ${acronymWithRegional(party)}, las provincias donde sube su porcentaje de voto respecto a 2023; en negro, donde baja. Cuanto más intenso, más cambia. La cifra es el cambio en puntos, redondeado.`;
     }
     return ` Cuanto más intenso, más votos de ${party.acronym}.`;
   };
@@ -1209,16 +1533,17 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     entry.count += 1;
     wins.set(party.id, entry);
   };
-  const legendHtml = (wins: Wins) =>
-    [...wins.values()]
+  const legendItems = (wins: Wins): MapLegendItem[] => {
+    const items: MapLegendItem[] = [...wins.values()]
       .sort((a, b) => (order.get(a.party.id) ?? 999) - (order.get(b.party.id) ?? 999))
-      .map(({ party }) => `<li><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span>${escapeHtml(party.acronym)}</li>`)
-      .join('') || '<li>Sin datos todavía</li>';
+      .map(({ party }) => ({ kind: 'swatch', color: colorOf(party.id), text: party.acronym }));
+    return items.length ? items : [{ kind: 'note', text: 'Sin datos todavía' }];
+  };
 
   /** Colors the map of Spain and returns the provinces that each party wins. */
   const drawMap = (areas: AreaResult[]): Wins => {
     const wins: Wins = new Map();
-    const shareItems: { path: SVGPathElement; area: AreaResult; name: string }[] = [];
+    const shareItems: PaintItem[] = [];
     for (const area of areas) {
       const link = document.querySelector<SVGAElement>(`#results-map a[data-province="${area.code}"]`);
       const path = link?.querySelector<SVGPathElement>('path:not(.province-map__hit-area)');
@@ -1242,7 +1567,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       link.setAttribute('aria-label', `${area.name}: ${hasVotes ? `más votado ${winner.acronym}` : pending ? 'sin escrutar todavía' : 'sin datos'}`);
     }
     removeSeatLabels();
-    spainShareLegend = activeColorParty() ? paintParty(shareItems) : '';
+    spainShareLegend = activeColorParty() ? paintParty(shareItems) : [];
     return wins;
   };
 
@@ -1319,7 +1644,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
     const byCode = new Map((towns?.areas ?? []).map((area) => [area.code, area]));
     const townByCode = new Map(map.municipios.map((town) => [town.codigo, town]));
-    const shareItems: { path: SVGPathElement; area: AreaResult; name: string }[] = [];
+    const shareItems: PaintItem[] = [];
     for (const path of townSvg.querySelectorAll<SVGPathElement>('path[data-town]')) {
       path.style.fillOpacity = '';
       const town = townByCode.get(path.dataset.town!)!;
@@ -1339,7 +1664,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         path.dataset.tooltip = tooltip(town.nombre, 'Sin datos todavía');
       }
     }
-    townsShareLegend = activeColorParty() ? paintShares(shareItems) : '';
+    townsShareLegend = activeColorParty() ? paintShares(shareItems) : [];
     const chosen = townByCode.get(selectedTown);
     for (const selection of townSvg.querySelectorAll<SVGPathElement>('.town-map__selection, .town-map__selection-back')) {
       if (chosen) selection.setAttribute('d', chosen.d);
@@ -1494,13 +1819,17 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       .join('');
   };
 
+  /** The feed that «Por territorio» shows now: the image of the map takes the counted share from it. */
+  let explorerFeed: ResultsFeed | null = null;
   const drawExplorer = (feed: ResultsFeed, spainWins: Wins) => {
+    explorerFeed = feed;
     const provinceTable = $<HTMLTableElement>('#parties-area');
     const townTable = $<HTMLTableElement>('#parties-town');
     const title = $('#area-title');
     const summary = $('#area-summary');
     // The districts show only in the view of a city with districts (below).
     drawDistricts('', '');
+    drawSections('', '');
     $('#spain-map').hidden = Boolean(selected);
     $('#towns-map').hidden = !selected;
     backButton.hidden = !selected;
@@ -1517,7 +1846,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       townSelect.disabled = true;
       townStatus.textContent = '';
       drawnMap = '';
-      $('#map-legend').innerHTML = spainShareLegend || legendHtml(spainWins);
+      setMapLegend(spainShareLegend.length ? spainShareLegend : legendItems(spainWins));
       $('#map-hint').textContent = `Pulsa una provincia para ver sus municipios y sus escaños.${shareHint()}`;
       title.textContent = 'Toda España';
       const wins = [...spainWins.values()].sort((a, b) => b.count - a.count);
@@ -1546,7 +1875,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       $('#close-seats').hidden = true;
       const province = feed.areas.find((area) => area.code === selected);
       const { towns, map, wins } = drawTowns();
-      $('#map-legend').innerHTML = provinceSeatsLine(province) + (townsShareLegend || legendHtml(wins));
+      setMapLegend([...provinceChangeLine(province), ...(townsShareLegend.length ? townsShareLegend : legendItems(wins))]);
       crumbs.push({ label: data.names[selected], go: selectedTown ? 'province' : undefined });
       const townArea = towns?.areas.find((area) => area.code === selectedTown);
       const townName = map?.municipios.find((town) => town.codigo === selectedTown)?.nombre;
@@ -1563,6 +1892,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           townTable.tBodies[0].innerHTML = townRows(townArea);
         }
         drawDistricts(selectedTown, townName);
+        drawSections(selectedTown, townName);
         $('#note-province').hidden = true;
         $('#note-town').hidden = false;
         drawDhondt(undefined);
@@ -1630,7 +1960,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const byCode = new Map(districts.areas.map((area) => [area.code, area]));
     const colorParty = activeColorParty();
     const wins: Wins = new Map();
-    const shareItems: { path: SVGPathElement; area: AreaResult; name: string }[] = [];
+    const shareItems: PaintItem[] = [];
     for (const path of svg.querySelectorAll<SVGPathElement>('path[data-district]')) {
       const area = byCode.get(path.dataset.district!);
       const winner = area ? [...area.parties].sort(byVotes)[0] : undefined;
@@ -1647,14 +1977,14 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       }
     }
     // «Colorear por» a party: the same painting as the maps of Spain and of the provinces.
-    const shareLegend = colorParty ? paintShares(shareItems) : '';
+    const shareLegend = colorParty ? paintShares(shareItems) : [];
     const chosen = map.distritos.find((district) => district.codigo === selectedDistrict);
     for (const selection of svg.querySelectorAll<SVGPathElement>('.town-map__selection, .town-map__selection-back')) {
       if (chosen) selection.setAttribute('d', chosen.d);
       else selection.removeAttribute('d');
     }
     // The legend: the most voted parties, or the steps of the share of the party.
-    $('#map-legend').innerHTML = shareLegend || legendHtml(wins);
+    setMapLegend(shareLegend.length ? shareLegend : legendItems(wins));
     $('#map-hint').textContent = colorParty
       ? `Cuanto más intenso, más votos de ${colorParty.acronym} en el distrito. Pulsa un distrito para ver todos sus votos.`
       : 'Pulsa un distrito para ver todos sus votos.';
@@ -1726,6 +2056,194 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const button = (event.target as Element).closest<HTMLButtonElement>('button[data-district]');
     if (button) selectDistrict(button.dataset.district!);
   });
+
+  const ensureSectionIndex = () => {
+    if (sectionIndexChecked || loading.has('section-index')) return;
+    loading.add('section-index');
+    void fetch(data.sectionIndexUrl, { cache: 'default' })
+      .then(async (response) => {
+        if (!response.ok) return;
+        const list = (await response.json()) as unknown;
+        if (Array.isArray(list)) sectionIndex = new Set(list.filter((item): item is string => typeof item === 'string'));
+      })
+      .catch(() => {})
+      .finally(() => {
+        sectionIndexChecked = true;
+        loading.delete('section-index');
+        render();
+      });
+  };
+
+  /** Interactive pan-and-zoom map of the census sections of a municipality. */
+  const drawSectionMap = (town: string, townName: string, sections: SectionFeed) => {
+    const wrap = $('#section-map-wrap');
+    const map = sectionMaps.get(town);
+    if (!map) {
+      void loadJson(`section-map-${town}`, data.sectionMapUrl.replace('{municipio}', town), (value) => sectionMaps.set(town, value as SectionMap));
+      return;
+    }
+    if (drawnSectionMap !== town) {
+      drawnSectionMap = town;
+      sectionPanZoom.setBaseBox(map.ancho, map.alto);
+      sectionSvg.replaceChildren();
+      for (const section of map.secciones) {
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', section.d);
+        path.setAttribute('fill-rule', 'evenodd');
+        path.dataset.section = section.codigo;
+        sectionSvg.append(path);
+      }
+      for (const name of ['town-map__selection-back', 'town-map__selection']) {
+        const selection = document.createElementNS(SVG_NS, 'path');
+        selection.classList.add(name);
+        selection.setAttribute('fill-rule', 'evenodd');
+        sectionSvg.append(selection);
+      }
+      sectionSvg.setAttribute('aria-label', `Mapa interactivo de las ${map.secciones.length} secciones censales de ${townName}.`);
+    }
+    const byCode = new Map(sections.areas.map((area) => [area.code, area]));
+    const colorParty = activeColorParty();
+    const wins: Wins = new Map();
+    const shareItems: PaintItem[] = [];
+    for (const path of sectionSvg.querySelectorAll<SVGPathElement>('path[data-section]')) {
+      const area = byCode.get(path.dataset.section!);
+      const winner = area ? [...area.parties].sort(byVotes)[0] : undefined;
+      const name = area ? area.name : `Sección ${path.dataset.section!.slice(-3)}`;
+      path.style.fillOpacity = '';
+      if (area && winner && winner.votes > 0) {
+        path.style.fill = colorOf(winner.id);
+        addWin(wins, winner);
+        const mesaText = area.mesas.length === 1 ? '1 mesa' : `${area.mesas.length} mesas`;
+        path.dataset.tooltip = tooltip(
+          name,
+          `Más votado: ${winner.acronym} (${percent(share(winner.votes, area))})`,
+          `Participación: ${percent(turnout(area))} · ${mesaText}`,
+        );
+        shareItems.push({ path, area, name });
+      } else {
+        path.style.fill = '';
+        path.dataset.tooltip = tooltip(name, 'Sin datos');
+      }
+    }
+    const shareLegend = colorParty ? paintShares(shareItems) : [];
+    const chosen = map.secciones.find((section) => section.codigo === selectedSection);
+    for (const selection of sectionSvg.querySelectorAll<SVGPathElement>('.town-map__selection, .town-map__selection-back')) {
+      if (chosen) selection.setAttribute('d', chosen.d);
+      else selection.removeAttribute('d');
+    }
+    setMapLegend(shareLegend.length ? shareLegend : legendItems(wins));
+    $('#map-hint').textContent = colorParty
+      ? `Cuanto más intenso, más votos de ${colorParty.acronym} en la sección censal. Usa la rueda o arrastra para acercar y pulsa una sección para ver sus mesas.`
+      : 'Usa la rueda o arrastra para acercar y pulsa una sección censal para ver sus mesas electorales.';
+    $('#towns-map').hidden = true;
+    $('#district-map-wrap').hidden = true;
+    $('#section-toggle-districts').hidden = !data.districtTowns.includes(town);
+    wrap.hidden = false;
+  };
+
+  const drawSections = (town: string, townName: string) => {
+    const head = $('#sections-head');
+    const wrap = $('#sections-wrap');
+    const hide = () => {
+      head.hidden = true;
+      wrap.hidden = true;
+      $('#section-map-wrap').hidden = true;
+      $('#section-open-map').hidden = true;
+    };
+    if (!town) return hide();
+    if (!sectionIndexChecked) {
+      hide();
+      ensureSectionIndex();
+      return;
+    }
+    if (!sectionIndex?.has(town)) return hide();
+
+    const sections = liveSections.get(town);
+    if (!sections) {
+      hide();
+      void loadJson(`live-sections-${town}`, data.sectionFeedUrl.replace('{municipio}', town), (value) => {
+        const feed = value as SectionFeed;
+        if (feed.format === SECTIONS_FORMAT && (feed.kind !== 'simulacion' || rehearsal)) {
+          learnFeedColors(feed);
+          liveSections.set(town, feed);
+        }
+      });
+      return;
+    }
+
+    const totalMesas = sections.areas.reduce((sum, area) => sum + area.mesas.length, 0);
+    head.hidden = false;
+    $('#sections-title').textContent = `Por sección censal (${sections.areas.length}) y mesa (${totalMesas})`;
+    const hasDistricts = data.districtTowns.includes(town);
+    $('#section-open-map').hidden = !(hasDistricts && preferDistrictMap);
+    wrap.hidden = false;
+
+    if (!hasDistricts || !preferDistrictMap) {
+      drawSectionMap(town, townName, sections);
+    } else {
+      $('#section-map-wrap').hidden = true;
+    }
+
+    const chosen = sections.areas.find((area) => area.code === selectedSection);
+    $('#section-hint').hidden = Boolean(chosen);
+    $('#section-detail').hidden = !chosen;
+    if (chosen) {
+      const valid = validVotes(chosen);
+      const part = (value: number, total: number) => (total ? `${integer(value)} (${percent((100 * value) / total)})` : '–');
+      const mesaLabel = chosen.mesas.length === 1 ? '1 mesa electoral' : `${chosen.mesas.length} mesas electorales`;
+      $('#section-name').textContent = `${chosen.name} · ${townName}`;
+      $('#section-summary').textContent =
+        `${mesaLabel} · participación ${part(chosen.voters, chosen.census)} · ` +
+        `abstención ${part(Math.max(0, chosen.census - chosen.voters), chosen.census)} · nulos ${part(chosen.null, chosen.voters)} · ` +
+        `en blanco ${part(chosen.blank, valid)}`;
+      $('#section-caption').textContent = `Votos de cada partido en ${chosen.name} (${townName})`;
+      $<HTMLTableElement>('#section-table').tBodies[0].innerHTML = townRows(chosen);
+
+      const mesasWrap = $('#section-mesas');
+      mesasWrap.hidden = chosen.mesas.length === 0;
+      $('#section-mesas-list').innerHTML = chosen.mesas
+        .map((mesa) => {
+          const mesaValid = mesa.parties.reduce((sum, party) => sum + party.votes, 0) + mesa.blank;
+          const mesaTurnout = mesa.census ? percent((100 * mesa.voters) / mesa.census) : '–';
+          const topParties = mesa.parties
+            .slice(0, 6)
+            .map((party) => {
+              const pct = mesaValid ? percent((100 * party.votes) / mesaValid) : '–';
+              return `<li><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span><b>${escapeHtml(party.acronym)}</b> <span>${integer(party.votes)} (${pct})</span></li>`;
+            })
+            .join('');
+          return `<article class="mesa-card">
+            <header class="mesa-card__head">
+              <b>Mesa ${escapeHtml(mesa.code)}</b>
+              <span>Censo: ${integer(mesa.census)} · Particip.: ${mesaTurnout} · Blancos: ${integer(mesa.blank)} · Nulos: ${integer(mesa.null)}</span>
+            </header>
+            <ul class="mesa-card__parties">${topParties}</ul>
+          </article>`;
+        })
+        .join('');
+    }
+  };
+
+  sectionSvg.addEventListener('click', (event) => {
+    if (sectionPanZoom.wasDragged()) return;
+    const path = (event.target as Element).closest<SVGPathElement>('path[data-section]');
+    if (!path) return;
+    const code = path.dataset.section!;
+    selectedSection = selectedSection === code ? '' : code;
+    render();
+    if (selectedSection) $('#section-detail').scrollIntoView({ block: 'nearest' });
+  });
+  $('#section-zoom-in').addEventListener('click', () => sectionPanZoom.zoomBy(1.4));
+  $('#section-zoom-out').addEventListener('click', () => sectionPanZoom.zoomBy(1 / 1.4));
+  $('#section-zoom-reset').addEventListener('click', () => sectionPanZoom.reset());
+  $('#section-toggle-districts').addEventListener('click', () => {
+    preferDistrictMap = true;
+    render();
+  });
+  $('#section-open-map').addEventListener('click', () => {
+    preferDistrictMap = false;
+    render();
+  });
   $<HTMLSelectElement>('#map-metric').addEventListener('change', (event) => {
     mapMetric = (event.target as HTMLSelectElement).value as typeof mapMetric;
     // A party by default: the most voted of Spain.
@@ -1738,9 +2256,101 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     render();
   });
 
+  // ---------- The image of the map ----------
+  const slug = (text: string) =>
+    text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  /**
+   * What the map of «Por territorio» shows now, for the dialog «Compartir el mapa»: the paths of the visible map with
+   * their colors, its texts and figures, the outline of the selected municipality, the legend, a title and the place.
+   */
+  const mapImageContent = (): MapImageContent | null => {
+    const inSections = Boolean(selected) && !$('#section-map-wrap').hidden;
+    const inDistricts = Boolean(selected) && !$('#district-map-wrap').hidden;
+    const svg = $<SVGSVGElement>(!selected ? '#results-map' : inSections ? '#section-map' : inDistricts ? '#district-map' : '#town-map');
+    const viewBox = svg.viewBox.baseVal;
+    if (!viewBox?.width) return null;
+    // The page paints with `var(--color-…)` or with a party color: the image uses the colors of its own theme.
+    const fillOf = (value: string): MapColor =>
+      !value || value.includes('--color-paper') ? 'paper' : value.includes('--color-ink') ? 'ink' : value.includes('--color-pending') ? 'pending' : value;
+    const skip = '.province-map__hit-area, .province-map__selection, .province-map__focus, .province-map__focus-back, .town-map__selection, .town-map__selection-back';
+    const shapes: MapShape[] = [];
+    for (const path of svg.querySelectorAll<SVGPathElement>('path')) {
+      const d = path.getAttribute('d');
+      if (!d || path.matches(skip)) continue;
+      const box = path.getBBox();
+      shapes.push({
+        d,
+        fill: fillOf(path.style.fill),
+        opacity: path.style.fillOpacity ? Number(path.style.fillOpacity) : 1,
+        cx: box.x + box.width / 2,
+        cy: box.y + box.height / 2,
+        box: { x: box.x, y: box.y, width: box.width, height: box.height },
+        dashed: path.classList.contains('is-shared'),
+        evenOdd: path.getAttribute('fill-rule') === 'evenodd',
+      });
+    }
+    const frames = [...svg.querySelectorAll<SVGRectElement>('rect.province-map__frame')].map((rect) => ({
+      x: rect.x.baseVal.value,
+      y: rect.y.baseVal.value,
+      width: rect.width.baseVal.value,
+      height: rect.height.baseVal.value,
+    }));
+    const texts: MapText[] = [];
+    for (const text of svg.querySelectorAll<SVGTextElement>('text')) {
+      const has = (name: string) => text.classList.contains(name);
+      const kind = has('seat-labels__figure--gain') ? 'gain' : has('seat-labels__figure--loss') ? 'loss' : has('province-map__label--city') ? 'city' : has('province-map__label') ? 'label' : undefined;
+      const value = text.textContent?.trim();
+      if (!kind || !value) continue;
+      texts.push({ kind, text: value, x: Number(text.getAttribute('x')), y: Number(text.getAttribute('y')), size: parseFloat(getComputedStyle(text).fontSize) || 19 });
+    }
+    const selection = svg.querySelector<SVGPathElement>('.town-map__selection');
+    const outlineD = selection?.getAttribute('d');
+
+    const senate = chamber === 'senado' && !selected;
+    const party = activeColorParty();
+    const metric = shownMetric();
+    const townName = selectedTown ? townMaps.get(selected)?.municipios.find((town) => town.codigo === selectedTown)?.nombre : undefined;
+    const placeName = !selected ? 'España' : inDistricts && townName ? townName : data.names[selected];
+    const place = !selected ? 'España, por provincias' : inDistricts && townName ? `${townName}, por distritos` : `${data.names[selected]}, por municipios`;
+    const area = explorerFeed ? (!selected ? nationalTotal(explorerFeed.areas) : explorerFeed.areas.find((item) => item.code === selected)) : undefined;
+    const marked = selected && !inDistricts && townName ? ` · En amarillo, ${townName}` : '';
+    const subtitle = `${place}${area ? ` · Escrutado ${percent(area.counted)}` : ''}${marked}`;
+    const defaultTitle = senate
+      ? 'Partido con más senadores'
+      : !party
+        ? 'Partido más votado'
+        : metric === 'seats'
+          ? `${party.acronym}: escaños sobre 2023`
+          : metric === 'pct-change' && data.spainSharesBefore[party.id] !== undefined
+            ? `${party.acronym}: voto sobre 2023`
+            : `${party.acronym}: porcentaje de voto`;
+    const metricSlug = metric === 'seats' ? 'escanos' : metric === 'pct-change' ? 'cambio-voto' : 'voto';
+    const updated = $('#updated');
+    return {
+      kicker: `Resultados · ${senate ? 'Senado' : 'Congreso'} · ${data.electionName}`,
+      defaultTitle,
+      subtitle,
+      viewBox: { x: viewBox.x, y: viewBox.y, width: viewBox.width, height: viewBox.height },
+      borders: svg.id === 'results-map' ? 'province' : 'town',
+      shapes,
+      frames,
+      texts,
+      outline: outlineD ? { d: outlineD, evenOdd: selection?.getAttribute('fill-rule') === 'evenodd' } : undefined,
+      legend: mapLegend,
+      // «Ministerio del Interior · Datos provisionales · actualizado a las 03:12»: short, so it fits in the band.
+      source: [data.sourceName, ...(updated.hidden || !updated.textContent ? [] : [updated.textContent.replace(/\s*\(hora peninsular\)\.?$/, '')])].join(' · '),
+      brand: SITE_NAME,
+      address: `${location.host.replace(/^www\./, '')}${location.pathname}`.replace(/\/$/, ''),
+      fileSlug: slug(`${placeName}-${senate ? 'senado' : party ? `${party.acronym}-${metricSlug}` : 'mas-votado'}`),
+      shareText: `${defaultTitle} · ${subtitle}`,
+    };
+  };
+  setupMapExport(mapImageContent);
+
   const selectTown = (code: string) => {
     selectedTown = code.slice(0, 2) === selected ? code : '';
     if (selectedDistrict.slice(0, 5) !== selectedTown) selectedDistrict = '';
+    if (selectedSection.slice(0, 5) !== selectedTown) selectedSection = '';
     const url = new URL(location.href);
     if (selectedTown) url.searchParams.set('municipio', selectedTown);
     else url.searchParams.delete('municipio');
@@ -1928,6 +2538,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   let evoScale: 'all' | 'small' = 'all';
   const drawEvolution = () => {
     const snapshots = evolutionFeed?.snapshots ?? [];
+    if (!evolutionChecked && !snapshots.length) return;
     evoSection.hidden = snapshots.length < 2;
     if (snapshots.length < 2) return;
 
@@ -2200,7 +2811,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }
     $<HTMLTableElement>('#senate-provinces-table').tBodies[0].innerHTML = rows.join('');
     drawSenateClose(activeSenate);
-    $('#map-legend').innerHTML = legendHtml(wins);
+    setMapLegend(legendItems(wins));
     $('#map-hint').textContent = 'Pulsa una provincia para ver sus candidatos al Senado.';
     const ranking = [...wins.values()].sort((a, b) => b.count - a.count);
     $('#area-title').textContent = 'Toda España · Senado';
@@ -2229,8 +2840,10 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const activeCongress = snap?.snapshot ? (historyCongress.get(snap.snapshot) ?? liveFeed) : liveFeed;
     const activeSenate = snap?.snapshot ? (historySenate.get(snap.snapshot) ?? senateFeed) : senateFeed;
     const hasBoard = Boolean(activeCongress || snap);
-    $('#soon').hidden = hasBoard;
-    $('#board').hidden = !hasBoard;
+    if (hasBoard || data.status === 'proximamente') {
+      $('#soon').hidden = hasBoard;
+      $('#board').hidden = !hasBoard;
+    }
     if (!hasBoard) return;
 
     drawEvolution();
@@ -2373,13 +2986,16 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       evolutionFeed = { ...feed, snapshots: feed.snapshots.filter((snapshot) => snapshot.counted > 0) };
     } catch {
       // Optional file: the page works normally without count history.
+    } finally {
+      evolutionChecked = true;
     }
   };
   const loadLive = async () => {
     if (!liveActive()) return;
+    const congressPromise = fetch(data.feedUrl, { cache: 'no-store' });
     await Promise.all([loadSenate(), loadEvolution()]);
     try {
-      const response = await fetch(data.feedUrl, { cache: 'no-store' });
+      const response = await congressPromise;
       if (response.status === 404) return; // No file yet: «Próximamente» stays.
       if (!response.ok) throw new Error(String(response.status));
       const feed = (await response.json()) as ResultsFeed;
@@ -2412,7 +3028,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       $('#soon-after').hidden = false;
       $('#soon-title').textContent = 'Recuento en curso';
       // With data, `loadLive` writes the kind of data in the label instead.
-      if (!liveFeed) $('#live-label').textContent = 'Recuento en curso';
+      if (!liveFeed && data.status === 'proximamente') $('#live-label').textContent = 'Recuento en curso';
       return false;
     }
     const minutes = Math.floor(left / 60_000);
@@ -2924,11 +3540,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .turnout__head { margin-bottom: var(--space-2); }
   .turnout__heading { margin-right: auto; }
   .turnout__heading .soon__kicker { margin-bottom: var(--space-2); }
-  .turnout__status { margin: 0 0 var(--space-4); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .turnout__status { margin: 0 0 var(--space-4); min-height: 1.5em; font-weight: 600; font-variant-numeric: tabular-nums; }
   .turnout__cards {
     display: grid;
     /* One column for each step (14:00, 18:00 and the count), in one row. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-height: 264px;
     margin: 0 0 var(--space-5);
     padding: 0;
     list-style: none;
@@ -2947,7 +3564,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .turnout__cards :global(.turnout__bar > span) { display: block; height: 100%; background: var(--color-ink); }
   .turnout__cards :global(.turnout__bar--previous > span) { background: var(--trama-medium); background-size: var(--trama-size); color: var(--color-ink); }
   @media (max-width: 760px) {
-    .turnout__cards { grid-template-columns: minmax(0, 1fr); }
+    .turnout__cards { grid-template-columns: minmax(0, 1fr); min-height: 646px; }
     .turnout__cards :global(.turnout__card + .turnout__card) { border-left: 0; border-top: var(--border-fine) solid var(--color-ink); }
   }
   .turnout__grid .area-title { margin-top: 0; font-size: 1.5rem; }
@@ -2959,7 +3576,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
      scale one of the two lines has 4.4:1 or more (the black on the light steps, the yellow on the dark ones). */
   .turnout__towns :global(.town-map__selection-back) { stroke: var(--color-fixed-dark); }
   .turnout__table-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
-  .turnout__table-head .area-summary { margin: 0; }
+  .turnout__table-head .area-summary { flex: 1 0 100%; margin: 0; }
   .turnout__sort {
     min-height: 32px;
     padding: 0;
@@ -3038,6 +3655,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .districts__name { margin: var(--space-3) 0 var(--space-1); font: 900 1.25rem/1 var(--font-display); text-transform: uppercase; }
   /* The legend of «Colorear por» a party: a bar from the lowest share to the highest, with an ink line. */
   .map-legend :global(.map-legend__ramp) { display: flex; align-items: center; gap: var(--space-2); flex: 1 1 260px; }
+  .map-legend :global(.map-legend__ramp > span:not(.map-legend__bar)) { white-space: nowrap; }
   .map-legend :global(.map-legend__bar) { flex: 1 1 auto; min-width: 120px; max-width: 320px; height: 14px; border: var(--border-fine) solid var(--color-ink); }
   /* «Sin candidatura»: the paper of the map, with its ink line. */
   .map-legend :global(.swatch--paper) { background: var(--color-paper); border: var(--border-fine) solid var(--color-ink); }
@@ -3080,6 +3698,78 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   }
   .district-color select::picker-icon { margin-left: auto; }
   #district-map :global(path[data-district]) { cursor: pointer; }
+  .section-map__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .section-map__zoom { display: inline-flex; gap: 4px; }
+  .section-map__btn {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 4px 10px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 600 0.875rem var(--font-body);
+    cursor: pointer;
+  }
+  .section-map__btn:hover,
+  .section-map__btn:focus-visible {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .section-map { touch-action: none; cursor: grab; }
+  .section-map:active { cursor: grabbing; }
+  .section-map :global(path[data-section]) {
+    cursor: pointer;
+    stroke: var(--color-paper);
+    stroke-width: 0.4;
+    vector-effect: non-scaling-stroke;
+  }
+  .sections__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .mesas { margin-top: var(--space-4); }
+  .mesas__title {
+    margin: 0 0 var(--space-2);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mesas__list { display: grid; gap: var(--space-2); }
+  .mesa-card {
+    padding: 10px 12px;
+    border: var(--border-fine) solid var(--color-rule);
+    background: var(--color-paper);
+  }
+  .mesa-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 6px;
+    font-size: 0.875rem;
+  }
+  .mesa-card__parties {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .mesa-card__parties li { display: inline-flex; align-items: center; gap: 5px; }
   .live-error { padding: 12px 16px; border: var(--border-thick) solid var(--color-ink); font-weight: 700; }
 
   /* Count evolution replay */
@@ -3121,7 +3811,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   }
   .evolution__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
   .evolution__title { margin: 0; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1; }
-  .evolution__status { margin: var(--space-1) 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .evolution__status { margin: var(--space-1) 0 0; min-height: 1.5em; font-weight: 600; font-variant-numeric: tabular-nums; }
   .evolution__scale { margin-top: var(--space-3); }
   .evolution__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: var(--space-3); }
   .evolution__range-wrap { flex: 1 1 180px; display: flex; align-items: center; }
@@ -3139,7 +3829,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .evolution__btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .evolution__btn--step { min-width: 40px; padding: 6px 10px; font-size: 1.125rem; line-height: 1; }
   .evolution__btn--latest { background: var(--color-ink); color: var(--color-paper); }
-  .evolution__chart-wrap { margin-top: var(--space-3); }
+  .evolution__chart-wrap { margin-top: var(--space-3); container-type: inline-size; min-height: clamp(240px, 30cqi, 420px); }
   .evolution__chart { display: block; width: 100%; height: auto; overflow: visible; }
   .evolution__chart :global(.evo__grid) { stroke: var(--color-ink); stroke-opacity: 0.18; stroke-width: 1; }
   .evolution__chart :global(.evo__majority) { stroke: var(--color-ink); stroke-opacity: 0.5; stroke-width: 1.5; stroke-dasharray: 4 4; }
@@ -3155,6 +3845,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     display: flex;
     flex-wrap: wrap;
     gap: 6px 16px;
+    min-height: 28px;
     margin: var(--space-2) 0 0;
     padding: 0;
     list-style: none;
@@ -3187,7 +3878,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .summary__label { font-weight: 600; }
   .progress { display: block; height: 8px; margin-top: auto; border: var(--border-fine) solid var(--color-ink); }
   .progress span { display: block; height: 100%; width: 0; background: var(--color-ink); transition: width var(--duration-fast); }
-  .updated { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
+  .updated { margin: var(--space-2) 0 0; min-height: 1.5em; font-size: 0.9375rem; }
   @media (max-width: 720px) {
     .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .summary__item { border-right: 0; border-bottom: var(--border-fine) solid var(--color-ink); }
@@ -3211,7 +3902,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
 
   .hemi__total { font: 900 44px var(--font-display); fill: var(--color-ink); }
   .hemi__caption { font: 600 12px var(--font-body); fill: var(--color-ink); }
-  .majority { margin: var(--space-3) 0 0; font-weight: 700; }
+  .majority { margin: var(--space-3) 0 0; min-height: 1.5em; font-weight: 700; }
   /* The way out to the simulator: a full-width yellow band (black text on yellow in both themes), a hard shadow and
      the arrow in a black square. On hover the band turns ink and the arrow moves forward. */
   .pact-link {
@@ -3263,6 +3954,12 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   /* The bar is the one of the site (`styles/base.css`: ink thumb, paper track with an ink line). Chromium ignores
      those rules when `scrollbar-width` or `scrollbar-color` is set, so only Firefox gets the standard properties. */
   .table-wrap--scroll { max-height: 440px; overflow-y: auto; overscroll-behavior: contain; }
+  @media (max-width: 959px) {
+    #parties-national-wrap,
+    #provinces-wrap,
+    #senate-provinces-wrap,
+    .turnout .table-wrap--scroll { min-height: 440px; }
+  }
   @supports not selector(::-webkit-scrollbar) {
     .table-wrap--scroll { scrollbar-color: var(--color-ink) var(--color-paper); }
   }
@@ -3369,6 +4066,123 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   }
   .map-hint { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
 
+  /* «Compartir el mapa como imagen o vídeo»: the button of the simulator, black on yellow (13:1 in both themes). */
+  .map-panel :global(.map-export-open) { width: 100%; margin: var(--space-3) 0 0; background: var(--color-highlight); color: var(--color-on-highlight); }
+  .map-panel :global(.map-export-open:hover) { background: var(--color-ink); color: var(--color-paper); }
+  .map-panel :global(.map-export-open .share-icon) { width: 20px; height: 20px; }
+
+  /* The dialog of the image of the map: the dialog of the simulator (src/pages/2026/generales/simulador/index.astro).
+     The preview at the left, the options at the right (one column on a phone). */
+  .export {
+    box-sizing: border-box;
+    width: min(100% - 32px, 1080px);
+    max-height: calc(100dvh - 32px);
+    padding: var(--space-4);
+    border: var(--border-thick) solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .export::backdrop { background: rgb(0 0 0 / 60%); }
+  .export__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .export__title { margin: 0; font-size: 2rem; line-height: 1; }
+  .export__close {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: var(--border-thick) solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .export__close:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .export__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: var(--space-5); align-items: start; }
+  /* The image sits on a dot pattern, so its own edge is clear on both backgrounds. */
+  .export__preview {
+    display: grid;
+    place-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-4);
+    border: var(--border-thin) solid var(--color-ink);
+    background-image: var(--trama-light);
+    background-size: var(--trama-size);
+    color: var(--color-ink-muted);
+  }
+  /* A canvas keeps its proportions when both limits apply: the whole image is always visible. */
+  .export__preview canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(62vh, 620px); box-shadow: 6px 6px 0 var(--color-ink); }
+  .export__preview figcaption { padding: 2px var(--space-2); background: var(--color-paper); color: var(--color-ink); font: 700 var(--text-xs) var(--font-body); }
+  .export__options { display: grid; gap: var(--space-4); }
+  .choice { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .choice legend { padding: 0; margin-bottom: var(--space-2); font: 700 var(--text-xs) var(--font-body); }
+  .choice__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  .choice__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .choice label { position: relative; display: flex; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice label > span {
+    display: grid;
+    align-content: center;
+    gap: 2px;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 700 var(--text-sm) var(--font-body);
+    cursor: pointer;
+  }
+  .choice small { font: 600 var(--text-2xs) var(--font-body); color: var(--color-ink-muted); }
+  .choice input:not(:checked):not(:disabled) + span:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .choice input:not(:checked):not(:disabled) + span:hover small { color: inherit; }
+  .choice input:checked + span { background: var(--color-ink); color: var(--color-paper); }
+  .choice input:checked + span small { color: inherit; }
+  .choice input:focus-visible + span { outline: 3px solid var(--color-highlight); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+  .choice input:disabled + span { color: var(--color-ink-muted); border-style: dashed; cursor: not-allowed; }
+  .choice input:checked:disabled + span { background: var(--color-paper); color: var(--color-ink-muted); }
+  .choice__note { margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
+  .choice__note[hidden] { display: none; }
+  .choice span :global(.share-icon) { justify-self: start; width: 22px; height: 22px; margin-bottom: 2px; }
+  .choice__shape { justify-self: start; display: block; height: 20px; margin-bottom: 4px; box-sizing: border-box; border: 2px solid currentColor; }
+  .export__field { display: grid; gap: 6px; font: 700 var(--text-xs) var(--font-body); }
+  .export__field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: var(--border-thin) solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 600 1rem var(--font-body);
+  }
+  .export__field input:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .export__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border-thick) solid var(--color-ink); }
+  .export__actions :global([hidden]) { display: none; }
+  .export__status { min-height: 1.4em; margin: var(--space-3) 0 0; font: 700 var(--text-sm) var(--font-body); }
+  .export :global(.export__primary) { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .export :global(.export__primary:hover) { background: var(--color-ink); color: var(--color-paper); }
+  @media (max-width: 760px) {
+    .export { padding: var(--space-3); }
+    .export__title { font-size: 1.5rem; }
+    .export__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .export__preview canvas { max-height: 46vh; }
+  }
+  /* A phone: three tiles of «Archivo» in a row are too narrow for their words, so they go one under the other, with the
+     icon at the left of the name. */
+  @media (max-width: 480px) {
+    .export__preview { padding: var(--space-3); }
+    .choice__grid--3 { grid-template-columns: minmax(0, 1fr); }
+    .choice__grid--3 label > span { grid-template-columns: auto 1fr; column-gap: var(--space-2); align-items: center; }
+    .choice__grid--3 label > span :global(.share-icon) { grid-row: span 2; margin: 0; }
+  }
+
   /* The map of the municipalities. The script draws the paths, so the rules are global inside the SVG. */
   .town-map { display: block; width: 100%; height: auto; max-height: min(70vh, 760px); }
   .town-map :global(path) {
@@ -3388,7 +4202,17 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   .town-map :global(.town-map__selection) { stroke: var(--color-highlight); stroke-width: 3.5; }
   .town-map__status:empty { display: none; }
   .town-map__status { margin: var(--space-2) 0 0; font-weight: 600; }
-  .map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: var(--space-3) 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; min-height: 26px; margin: var(--space-3) 0 0; padding: 0; list-style: none; font-weight: 700; }
+  @media (max-width: 640px) {
+    .updated { min-height: 3em; }
+    .majority,
+    .area-summary,
+    .evolution__status { min-height: 3.3em; }
+    .evolution__legend { min-height: 92px; }
+    .turnout__status { min-height: 6.5em; }
+    #map-legend { min-height: 100px; }
+    #close-seats .table-wrap { min-height: 534px; }
+  }
 
   .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
   @media (max-width: 480px) { .pickers { grid-template-columns: minmax(0, 1fr); } }
@@ -3476,10 +4300,11 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     font-size: 0.8125rem;
     font-weight: 700;
   }
-  .area-summary { margin: 0 0 var(--space-3); font-weight: 600; }
+  .area-summary { margin: 0 0 var(--space-3); min-height: 1.5em; font-weight: 600; }
   .note { margin-top: var(--space-3); font-size: 0.9375rem; }
   .dhondt { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 2px solid var(--color-ink); }
-  #close-seats { margin: 0 0 var(--space-5); padding-top: 0; border-top: 0; }
+  #close-seats { margin: var(--space-5) 0; padding-top: 0; border-top: 0; }
+  #close-seats .table-wrap { min-height: 452px; }
   .dhondt__title { margin: 0 0 var(--space-2); font-size: 1.125rem; }
   .dhondt__lead { margin: 0 0 var(--space-3); font-size: 0.9375rem; max-width: 62ch; }
   .dhondt__chart { display: block; width: 100%; max-width: 760px; height: auto; }

@@ -57,14 +57,14 @@ export interface ImageInput {
   voteSubjectLabel?: string;
 }
 
-const THEMES: Record<ImageTheme, { paper: string; ink: string; muted: string }> = {
+export const THEMES: Record<ImageTheme, { paper: string; ink: string; muted: string }> = {
   light: { paper: '#ffffff', ink: '#000000', muted: '#3a3a3a' },
   dark: { paper: '#000000', ink: '#ffffff', muted: '#c8c8c8' },
 };
-const HIGHLIGHT = '#ffd23f';
-const ON_HIGHLIGHT = '#000000';
-const DISPLAY = '"Big Shoulders Display", "Big Shoulders Fallback", Impact, "Arial Narrow", sans-serif';
-const BODY = '"Archivo Variable", "Archivo", "Archivo Fallback", Arial, sans-serif';
+export const HIGHLIGHT = '#ffd23f';
+export const ON_HIGHLIGHT = '#000000';
+export const DISPLAY = '"Big Shoulders Display", "Big Shoulders Fallback", Impact, "Arial Narrow", sans-serif';
+export const BODY = '"Archivo Variable", "Archivo", "Archivo Fallback", Arial, sans-serif';
 const VOTE_NAMES: Record<Vote, string> = { yes: 'Sí', no: 'No', abstain: 'Abstención' };
 
 /** A canvas only draws a web font that is loaded: load the faces of the image before the first drawing. */

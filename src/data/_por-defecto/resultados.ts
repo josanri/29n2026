@@ -13,6 +13,9 @@ export const resultsConfig = {
   districtFeedUrl: '/resultados/datos/distritos-{municipio}.json',
   districtMapUrl: '/mapas/distritos/{municipio}.json',
   districtTowns: [] as string[],
+  sectionFeedUrl: '/resultados/datos/secciones-{municipio}.json',
+  sectionIndexUrl: '/resultados/datos/secciones-indice.json',
+  sectionMapUrl: '/mapas/secciones/{municipio}.json',
   turnoutFeedUrl: '/resultados/datos/participacion.json',
   turnoutTownsFeedUrl: '/resultados/datos/participacion-{provincia}.json',
   evolutionFeedUrl: '/resultados/datos/evolucion.json',
@@ -26,6 +29,9 @@ export const constituencySeats: Record<string, number> = {};
 /** El nombre de un partido en algunas circunscripciones, cuando allí se presenta con otro. */
 export const regionalAcronyms: Record<string, Record<string, string>> = {};
 export const constituencySeatsPrevious: Record<string, Record<string, number>> = {};
+/** Porcentaje de voto de cada partido en cada circunscripción y en España en las elecciones anteriores: vacío si no hay comparación. */
+export const constituencySharesPrevious: Record<string, Record<string, number>> = {};
+export const spainSharesPrevious: Record<string, number> = {};
 export const senateConstituencies: SenateConstituency[] = [];
 export const senateElectedSeats = 0;
 export const resultsParties: ResultsParty[] = [];
