@@ -16,7 +16,7 @@ import Icon from '@/components/ui/Icon.astro';
 import { ABSOLUTE_MAJORITY, CONGRESS_SEATS, congressGroups } from '@eleccion/congreso';
 import { ELECTION_DATE, ELECTION_DAY_SCHEDULE } from '@eleccion/calendario';
 import { election } from '@eleccion/eleccion';
-import { constituencySeats, OTHER_PARTY_COLOR, resultsConfig, resultsParties, senateConstituencies, senateElectedSeats } from '@eleccion/resultados';
+import { constituencySeats, constituencySeatsPrevious, OTHER_PARTY_COLOR, resultsConfig, resultsParties, senateConstituencies, senateElectedSeats } from '@eleccion/resultados';
 import { SENATE_AUTONOMOUS_SEATS } from '@eleccion/senado';
 import { geography } from '@/lib/geography';
 import { programs } from '@/lib/programs';
@@ -60,6 +60,8 @@ const pageData = {
   refreshSeconds: resultsConfig.refreshSeconds,
   majority: ABSOLUTE_MAJORITY,
   seatsByCode: constituencySeats,
+  // The seats of each party in each constituency in the previous election: «Escaños ganados o perdidos» of the map.
+  seatsBefore: constituencySeatsPrevious,
   senateSeats: senateElectedSeats,
   // The constituencies of the Senate of each province: the province, or its islands.
   senateByProvince: Object.fromEntries(
@@ -337,12 +339,23 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         <div class="grid grid--map">
           <Panel class="map-panel">
             <p class="map-status" id="map-status"></p>
-            <!-- The color of the maps (Spain, a province, a city): the most voted party, or the share of one party.
-                 When one party wins everywhere, the share still shows where it is stronger. -->
-            <label class="district-color" for="district-color">
-              <span>Colorear por</span>
-              <select id="district-color"><option value="">Más votado</option></select>
-            </label>
+            <!-- The color of the maps (Spain, a province, a city): the most voted party, or one party by its share or by
+                 the seats it wins or loses against 2023. When one party wins everywhere, the share still shows where it
+                 is stronger. Two selects: what to show, and the party. -->
+            <div class="district-color" role="group" aria-label="Color del mapa">
+              <label class="district-color__field" for="map-metric">
+                <span>Colorear por</span>
+                <select id="map-metric">
+                  <option value="">Más votado</option>
+                  <option value="pct">% de voto</option>
+                  {Object.keys(constituencySeatsPrevious).length > 0 && <option value="seats">Escaños ganados o perdidos</option>}
+                </select>
+              </label>
+              <label class="district-color__field" for="district-color">
+                <span>Partido</span>
+                <select id="district-color" disabled></select>
+              </label>
+            </div>
             <div id="spain-map">
               <ProvinceMap
                 id="results-map"
@@ -619,6 +632,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     refreshSeconds: number;
     majority: number;
     seatsByCode: Record<string, number>;
+    seatsBefore: Record<string, Record<string, number>>;
     senateSeats: number;
     senateByProvince: Record<string, string[]>;
     names: Record<string, string>;
@@ -694,8 +708,20 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const districtMaps = new Map<string, DistrictMap>();
   let selectedDistrict = '';
   let drawnDistrictMap = '';
-  /** The party that colors the map of the districts, or '' for the most voted party. */
+  /** What colors the maps: the most voted party (''), the share of one party, or the seats it wins or loses. */
+  let mapMetric: '' | 'pct' | 'seats' = '';
+  /** The party of «Partido»: it colors the maps when `mapMetric` is not ''. */
   let mapColorBy = '';
+  /** The party that colors the maps, or undefined for the most voted party. The Senate is a vote for candidates (up to
+   *  three in a province): the share of a party is the one of the Congress, so in the Senate the maps show only the
+   *  senators. */
+  const activeColorParty = () => (mapMetric && chamber !== 'senado' ? colorParties.get(mapColorBy) : undefined);
+  /** The seats are given by province: only the map of Spain shows them. A province shows the share of its towns. */
+  const seatsMetric = () => mapMetric === 'seats' && !selected;
+  /** The intensity of a change of one seat: from it, the color grows up to the largest change of the map. */
+  const SEATS_MIN_OPACITY = 0.35;
+  /** The intensity of the ink of a province where the party keeps the same seats as in 2023. */
+  const SEATS_SAME_OPACITY = 0.08;
   /** The intensity of the lowest share of a map: from it, the color grows in proportion up to the highest share. */
   const SHARE_MIN_OPACITY = 0.15;
   /** The parties of «Colorear por»: the ones with votes in Spain, by their votes. */
@@ -709,9 +735,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
    * share of the map and full at the highest, in proportion to the share. Returns the legend (a gradient bar).
    */
   const paintShares = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
-    // The Senate is a vote for candidates (up to three in a province): the share of a party is the one of the
-    // Congress, so in the Senate the maps show only the senators.
-    const party = chamber === 'senado' ? undefined : colorParties.get(mapColorBy);
+    const party = activeColorParty();
     if (!party || !items.length) return '';
     // A place where the party has no list stays paper: it is not a low share, the party is not there.
     const runs = (area: AreaResult) => area.parties.some((item) => item.id === party.id);
@@ -745,7 +769,63 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       ...(absent ? [`<li><span class="swatch swatch--paper" aria-hidden="true"></span>Sin candidatura</li>`] : []),
     ].join('');
   };
-  /** The options of «Colorear por», from the parties of Spain (only when they change). */
+  /**
+   * Paints the map of Spain with the seats that the party of «Partido» wins or loses in each province against the
+   * previous election: its color where it wins, ink where it loses, a light ink where it keeps the same seats. The
+   * intensity grows with the size of the change. Returns the legend.
+   */
+  const paintSeats = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) => {
+    const party = activeColorParty();
+    if (!party || !items.length) return '';
+    const color = colorOf(party.id);
+    const rows = items.map((item) => {
+      const now = withSeats(item.area).parties.find((entry) => entry.id === party.id)?.seats ?? 0;
+      const before = data.seatsBefore[item.area.code]?.[party.id] ?? 0;
+      const runs = item.area.parties.some((entry) => entry.id === party.id);
+      return { item, now, before, change: now - before, runs };
+    });
+    const largest = Math.max(0, ...rows.map((row) => Math.abs(row.change)));
+    const intensity = (change: number) =>
+      largest > 1 ? SEATS_MIN_OPACITY + (1 - SEATS_MIN_OPACITY) * ((Math.abs(change) - 1) / (largest - 1)) : 1;
+    const signed = (value: number) => (value === 0 ? '=' : `${value > 0 ? '+' : '−'}${Math.abs(value)}`);
+    const seatText = (value: number) => `${value} ${value === 1 ? 'escaño' : 'escaños'}`;
+    let absent = 0;
+    for (const { item, now, before, change, runs } of rows) {
+      // A province where the party has no list and had no seat stays paper: the party is not there.
+      if (!runs && before === 0) {
+        absent += 1;
+        item.path.style.fill = '';
+        item.path.style.fillOpacity = '';
+        item.path.dataset.tooltip = tooltip(item.name, `${party.acronym} no se presenta aquí`);
+        continue;
+      }
+      item.path.style.fill = change > 0 ? color : 'var(--color-ink)';
+      item.path.style.fillOpacity = (change === 0 ? SEATS_SAME_OPACITY : intensity(change)).toFixed(3);
+      item.path.dataset.tooltip = tooltip(
+        item.name,
+        `${party.acronym}: ${seatText(now)} (${change === 0 ? 'igual que en 2023' : `${signed(change)} sobre 2023`})`,
+        `En 2023: ${seatText(before)}`,
+        `Escrutado: ${percent(item.area.counted)}`,
+      );
+    }
+    const gained = rows.filter((row) => row.change > 0);
+    const lost = rows.filter((row) => row.change < 0);
+    const same = rows.filter((row) => row.change === 0 && (row.runs || row.before > 0));
+    const total = rows.reduce((sum, row) => sum + row.change, 0);
+    const most = (list: typeof rows) => Math.max(...list.map((row) => Math.abs(row.change)));
+    const ink = (opacity: number) => `color-mix(in srgb, var(--color-ink) ${Math.round(opacity * 100)}%, var(--color-paper))`;
+    return [
+      `<li><b>${escapeHtml(party.acronym)}: ${total === 0 ? 'los mismos escaños que en 2023' : `${signed(total)} ${Math.abs(total) === 1 ? 'escaño' : 'escaños'} sobre 2023`}</b></li>`,
+      ...(gained.length ? [`<li><span class="swatch" style="background:${color}" aria-hidden="true"></span>Gana escaños (${gained.length}; hasta +${most(gained)})</li>`] : []),
+      ...(lost.length ? [`<li><span class="swatch" style="background:${ink(1)}" aria-hidden="true"></span>Pierde escaños (${lost.length}; hasta −${most(lost)})</li>`] : []),
+      ...(same.length ? [`<li><span class="swatch" style="background:${ink(SEATS_SAME_OPACITY)}" aria-hidden="true"></span>Igual que en 2023 (${same.length})</li>`] : []),
+      ...(absent ? [`<li><span class="swatch swatch--paper" aria-hidden="true"></span>Sin candidatura</li>`] : []),
+    ].join('');
+  };
+  /** Paints a map with the party of «Partido»: the seats it wins or loses (only Spain) or its share. */
+  const paintParty = (items: { path: SVGPathElement; area: AreaResult; name: string }[]) =>
+    seatsMetric() ? paintSeats(items) : paintShares(items);
+  /** The options of «Partido», from the parties of Spain (only when they change). */
   const fillColorOptions = (parties: PartyResult[]) => {
     const list = parties.filter((party) => party.votes > 0).sort((a, b) => b.votes - a.votes);
     const key = list.map((party) => party.id).join(',');
@@ -754,14 +834,21 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       select.dataset.key = key;
       colorParties.clear();
       for (const party of list) colorParties.set(party.id, party);
-      select.replaceChildren(new Option('Más votado', ''), ...list.map((party) => new Option(`% de ${party.acronym}`, party.id)));
-      if (!colorParties.has(mapColorBy)) mapColorBy = '';
+      select.replaceChildren(...list.map((party) => new Option(party.acronym, party.id)));
+      if (!colorParties.has(mapColorBy)) mapColorBy = list[0]?.id ?? '';
     }
     select.value = mapColorBy;
+    select.disabled = !mapMetric;
+    $<HTMLSelectElement>('#map-metric').value = mapMetric;
   };
   const shareHint = () => {
-    const party = chamber === 'senado' ? undefined : colorParties.get(mapColorBy);
-    return party ? ` Cuanto más intenso, más votos de ${party.acronym}.` : '';
+    const party = activeColorParty();
+    if (!party) return '';
+    if (seatsMetric()) {
+      return ` En el color de ${party.acronym}, las provincias donde gana escaños respecto a 2023; en negro, donde los pierde. Cuanto más intenso, más escaños.`;
+    }
+    if (mapMetric === 'seats') return ` Los escaños se reparten por provincia: este mapa muestra el % de voto de ${party.acronym}.`;
+    return ` Cuanto más intenso, más votos de ${party.acronym}.`;
   };
 
   // ---------- Drawing ----------
@@ -1092,7 +1179,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       );
       link.setAttribute('aria-label', `${area.name}: ${hasVotes ? `más votado ${winner.acronym}` : pending ? 'sin escrutar todavía' : 'sin datos'}`);
     }
-    spainShareLegend = mapColorBy ? paintShares(shareItems) : '';
+    spainShareLegend = activeColorParty() ? paintParty(shareItems) : '';
     return wins;
   };
 
@@ -1189,7 +1276,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         path.dataset.tooltip = tooltip(town.nombre, 'Sin datos todavía');
       }
     }
-    townsShareLegend = mapColorBy ? paintShares(shareItems) : '';
+    townsShareLegend = activeColorParty() ? paintShares(shareItems) : '';
     const chosen = townByCode.get(selectedTown);
     for (const selection of townSvg.querySelectorAll<SVGPathElement>('.town-map__selection, .town-map__selection-back')) {
       if (chosen) selection.setAttribute('d', chosen.d);
@@ -1478,7 +1565,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       svg.setAttribute('aria-label', `Mapa de los ${map.distritos.length} distritos de ${townName}. La tabla «Por distrito» tiene los mismos datos.`);
     }
     const byCode = new Map(districts.areas.map((area) => [area.code, area]));
-    const colorParty = mapColorBy ? colorParties.get(mapColorBy) : undefined;
+    const colorParty = activeColorParty();
     const wins: Wins = new Map();
     const shareItems: { path: SVGPathElement; area: AreaResult; name: string }[] = [];
     for (const path of svg.querySelectorAll<SVGPathElement>('path[data-district]')) {
@@ -1575,6 +1662,13 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   $('#districts-list').addEventListener('click', (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>('button[data-district]');
     if (button) selectDistrict(button.dataset.district!);
+  });
+  $<HTMLSelectElement>('#map-metric').addEventListener('change', (event) => {
+    mapMetric = (event.target as HTMLSelectElement).value as typeof mapMetric;
+    // A party by default: the most voted of Spain.
+    if (mapMetric && !colorParties.has(mapColorBy)) mapColorBy = colorParties.keys().next().value ?? '';
+    $<HTMLSelectElement>('#district-color').disabled = !mapMetric;
+    render();
   });
   $<HTMLSelectElement>('#district-color').addEventListener('change', (event) => {
     mapColorBy = (event.target as HTMLSelectElement).value;
@@ -2884,7 +2978,11 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   /* «Sin candidatura»: the paper of the map, with its ink line. */
   .map-legend :global(.swatch--paper) { background: var(--color-paper); border: var(--border-fine) solid var(--color-ink); }
   .district-color[hidden] { display: none; }
-  .district-color { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); font-weight: 700; font-size: 0.9375rem; }
+  /* Two rows, «Colorear por» and «Partido»: the labels in one column, the two selects of the same width. */
+  .district-color { display: grid; grid-template-columns: auto minmax(0, 360px); align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); font-weight: 700; font-size: 0.9375rem; }
+  .district-color__field { display: contents; }
+  .district-color__field > span { white-space: nowrap; }
+  .district-color select:disabled { opacity: 0.45; cursor: not-allowed; }
   /* The same select as «Provincia» and «Municipio»: square corners, and the chevron centred at the right. */
   .district-color select {
     display: flex;

@@ -61,6 +61,67 @@ export const constituencySeats: Record<string, number> = {
 };
 
 /**
+ * Escaños de cada partido en cada circunscripción en las generales del 23 de julio de 2023 (código INE de la
+ * provincia), con los ids de `resultsParties`: Sumar es `fa` y el PSC cuenta con el PSOE, como en `seats2023`.
+ * Fuente: resultados de la Junta Electoral Central, BOE-A-2023-18907 (1 de septiembre de 2023). La suma es 350.
+ * El mapa de /resultados/ los usa para colorear los escaños ganados o perdidos de cada partido.
+ */
+export const constituencySeatsPrevious: Record<string, Record<string, number>> = {
+  '01': { pp: 1, psoe: 1, bildu: 1, pnv: 1 },
+  '02': { pp: 2, psoe: 2 },
+  '03': { pp: 5, psoe: 4, vox: 2, fa: 1 },
+  '04': { pp: 3, psoe: 2, vox: 1 },
+  '05': { pp: 2, psoe: 1 },
+  '06': { pp: 2, psoe: 2, vox: 1 },
+  '07': { pp: 3, psoe: 3, vox: 1, fa: 1 },
+  '08': { psoe: 13, pp: 5, fa: 5, erc: 4, junts: 3, vox: 2 },
+  '09': { pp: 2, psoe: 2 },
+  '10': { pp: 2, psoe: 2 },
+  '11': { pp: 4, psoe: 3, vox: 1, fa: 1 },
+  '12': { pp: 2, psoe: 2, vox: 1 },
+  '13': { pp: 2, psoe: 2, vox: 1 },
+  '14': { pp: 2, psoe: 2, vox: 1, fa: 1 },
+  '15': { pp: 4, psoe: 2, fa: 1, bng: 1 },
+  '16': { pp: 2, psoe: 1 },
+  '17': { psoe: 2, junts: 2, fa: 1, erc: 1 },
+  '18': { pp: 3, psoe: 2, vox: 1, fa: 1 },
+  '19': { pp: 1, psoe: 1, vox: 1 },
+  '20': { psoe: 2, bildu: 2, pnv: 2 },
+  '21': { pp: 2, psoe: 2, vox: 1 },
+  '22': { pp: 2, psoe: 1 },
+  '23': { pp: 2, psoe: 2, vox: 1 },
+  '24': { pp: 2, psoe: 2 },
+  '25': { psoe: 2, erc: 1, junts: 1 },
+  '26': { pp: 2, psoe: 2 },
+  '27': { pp: 3, psoe: 1 },
+  '28': { pp: 16, psoe: 10, fa: 6, vox: 5 },
+  '29': { pp: 5, psoe: 3, vox: 2, fa: 1 },
+  '30': { pp: 4, psoe: 3, vox: 2, fa: 1 },
+  '31': { psoe: 2, pp: 1, bildu: 1, upn: 1 },
+  '32': { pp: 3, psoe: 1 },
+  '33': { pp: 3, psoe: 2, vox: 1, fa: 1 },
+  '34': { pp: 2, psoe: 1 },
+  '35': { pp: 3, psoe: 3, vox: 1, fa: 1 },
+  '36': { pp: 3, psoe: 3, fa: 1 },
+  '37': { pp: 3, psoe: 1 },
+  '38': { pp: 3, psoe: 3, cc: 1 },
+  '39': { pp: 2, psoe: 2, vox: 1 },
+  '40': { pp: 2, psoe: 1 },
+  '41': { psoe: 5, pp: 4, fa: 2, vox: 1 },
+  '42': { pp: 1, psoe: 1 },
+  '43': { psoe: 2, pp: 1, fa: 1, erc: 1, junts: 1 },
+  '44': { pp: 2, psoe: 1 },
+  '45': { pp: 3, psoe: 2, vox: 1 },
+  '46': { pp: 6, psoe: 5, fa: 3, vox: 2 },
+  '47': { pp: 2, psoe: 2, vox: 1 },
+  '48': { psoe: 2, bildu: 2, pnv: 2, pp: 1, fa: 1 },
+  '49': { pp: 2, psoe: 1 },
+  '50': { pp: 3, psoe: 2, vox: 1, fa: 1 },
+  '51': { pp: 1 },
+  '52': { pp: 1 },
+};
+
+/**
  * Circunscripciones del Senado (LOREG, art. 165): 209 senadores elegidos. Cada provincia peninsular elige 4; Ceuta y
  * Melilla, 2; en Baleares y Canarias cada isla o agrupación de islas es una circunscripción. Desde el 29N, Eivissa y
  * Formentera eligen un senador cada una (en 2023, uno entre las dos): así lo publica la API oficial de difusión. `share` es la parte del
