@@ -9,6 +9,7 @@ import Tag from '@/components/ui/Tag.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { CalendarEvent, CongressGroup, ElectionInfo } from '@/lib/election-data';
 import type { Municipality } from '@/lib/municipalities';
+import type { RoomPlan } from '@/lib/room-plan';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { routesFor } from '@/lib/routes';
 
@@ -18,6 +19,8 @@ interface Props {
   congressSeats?: number;
   absoluteMajority?: number;
   congressGroups?: CongressGroup[];
+  room?: RoomPlan | null;
+  current?: { fecha: string; fuente: { nombre: string; url: string }; groups: CongressGroup[] } | null;
   municipalities?: Municipality[];
   municipalSource?: { nombre: string; url: string; fecha: string } | null;
   totalCouncillors?: number;
@@ -29,6 +32,8 @@ const {
   congressSeats = 0,
   absoluteMajority = 0,
   congressGroups = [],
+  room = null,
+  current = null,
   municipalities = [],
   municipalSource = null,
   totalCouncillors = 0,
@@ -122,8 +127,28 @@ const hasOtherYear = dates.some((event) => !event.date.startsWith(year) || !(eve
           seats={congressSeats}
           majority={absoluteMajority}
           groups={congressGroups}
-          label={`Hemiciclo de 2023: ${congressSeats} escaños`}
+          label={room ? `Salón de plenos con los escaños de 2023: ${congressSeats} escaños` : `Hemiciclo de 2023: ${congressSeats} escaños`}
+          room={room}
         />
+        {current && (
+          <>
+            <SectionHeading title={`El pleno actual, a ${formatLongDate(current.fecha)}`}>
+              <p>
+                Los cambios de grupo desde 2023. Un diputado no adscrito no está en ningún grupo.
+                El sitio de cada asiento en este dibujo es aproximado. Fuente: <a href={current.fuente.url}>{current.fuente.nombre}</a>.
+              </p>
+            </SectionHeading>
+            <ChamberHemicycle
+              seats={congressSeats}
+              majority={absoluteMajority}
+              groups={current.groups}
+              label={`Salón de plenos con los escaños a ${formatLongDate(current.fecha)}`}
+              room={room}
+              parties={room?.actual}
+              legendLabel="Escaños de cada partido hoy"
+            />
+          </>
+        )}
       </>
     )}
 

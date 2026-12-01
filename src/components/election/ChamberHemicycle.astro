@@ -5,15 +5,22 @@
  */
 import type { CongressGroup } from '@/lib/election-data';
 import { HEMICYCLE, hemicyclePositions } from '@/lib/simulator';
+import type { RoomPlan } from '@/lib/room-plan';
 
 interface Props {
   seats: number;
   majority: number;
   groups: CongressGroup[];
   label: string;
+  /** The plan of the room: with it, the seats are as in the room and not in a semicircle. */
+  room?: RoomPlan | null;
+  /** The party of each seat of the plan (`room.elegido` or `room.actual`). */
+  parties?: string[];
+  legendLabel?: string;
 }
 
-const { seats, majority, groups, label } = Astro.props;
+const { seats, majority, groups, label, room = null, parties = room?.elegido ?? [], legendLabel = 'Escaños de cada partido en 2023' } = Astro.props;
+const groupOf = (acronym: string) => groups.find((group) => group.acronym === acronym);
 const rows = seats <= 35 ? 4 : seats <= 60 ? 5 : seats <= 105 ? 6 : 7;
 const { positions, seatRadius } = hemicyclePositions(seats, rows);
 
@@ -30,7 +37,26 @@ const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
 
 <div class="chamber-hemi">
   <div class="chamber-hemi__svg-wrap">
-    <svg
+    {room && (
+      <svg class="chamber-hemi__svg chamber-hemi__svg--room" viewBox={`0 0 ${room.ancho} ${room.alto}`} role="img" aria-label={label}>
+        {room.asientos.map(([x, y], index) => {
+          const group = groupOf(parties[index] ?? '');
+          return (
+            <circle
+              cx={x}
+              cy={y}
+              r={room.radio}
+              fill={group ? group.color : 'none'}
+              stroke={group ? 'var(--color-ink)' : 'var(--color-ink-subtle)'}
+              stroke-width={room.presidencia === index ? 3 : 1}
+            >
+              <title>{group ? `${group.acronym}${room.presidencia === index ? ', presidencia' : ''}` : 'Asiento vacío'}</title>
+            </circle>
+          );
+        })}
+      </svg>
+    )}
+    {!room && <svg
       class="chamber-hemi__svg"
       viewBox={`0 0 ${HEMICYCLE.width} ${HEMICYCLE.height}`}
       role="img"
@@ -57,10 +83,15 @@ const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
       <text class="chamber-hemi__majority" x={HEMICYCLE.centerX} y={HEMICYCLE.centerY - 4} text-anchor="middle">
         Mayoría: {majority}
       </text>
-    </svg>
+    </svg>}
+    {room && (
+      <p class="chamber-hemi__source">
+        Los asientos del salón de plenos, según <a href={room.fuente}>un plano de Wikimedia Commons</a>.
+      </p>
+    )}
   </div>
 
-  <ul class="chamber-hemi__legend" aria-label="Escaños de cada partido en 2023">
+  <ul class="chamber-hemi__legend" aria-label={legendLabel}>
     {legend.map((group) => (
       <li style={`--party-color:${group.color}`}>
         <span class="chamber-hemi__swatch" aria-hidden="true"></span>
@@ -85,6 +116,9 @@ const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
   .chamber-hemi__svg-wrap { max-width: 30rem; width: 100%; margin: 0 auto; }
   .chamber-hemi__svg { display: block; width: 100%; height: auto; overflow: visible; }
   .chamber-hemi__svg circle { vector-effect: non-scaling-stroke; }
+  /* A tall room (a long hall) does not grow as high as the page. */
+  .chamber-hemi__svg--room { max-height: 34rem; }
+  .chamber-hemi__source { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
   .chamber-hemi__total {
     fill: var(--color-ink);
     font-family: var(--font-display);

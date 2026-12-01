@@ -38,6 +38,75 @@ describe('municipios.json', () => {
   });
 });
 
+describe('plenos-actuales.json', () => {
+  type Groups = [string, number, string][];
+  const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+  const current: Record<string, { fecha: string; fuente: { url: string }; grupos: Groups }> = read('src/data/2027/municipales/plenos-actuales.json');
+  const elected: Record<string, Groups> = read('src/data/2027/municipales/concejales-2023.json').municipios;
+  const sum = (groups: Groups) => groups.reduce((total, [, seats]) => total + seats, 0);
+
+  it('keeps the size of the council of 2023 and gives a date and a source', () => {
+    for (const [code, council] of Object.entries(current)) {
+      expect([code, sum(council.grupos)]).toEqual([code, sum(elected[code])]);
+      expect(council.fecha).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(council.fuente.url).toMatch(/^https:/);
+    }
+  });
+});
+
+describe('the plans of the rooms', () => {
+  type Groups = [string, number, string][];
+  type Room = { fuente: string; presidencia: number | null; asientos: number[][]; elegido: string[]; actual?: string[] };
+  const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+  const councilRooms: Record<string, Room> = read('src/data/2027/municipales/salones.json');
+  const regionalRooms: Record<string, Room> = read('src/data/2027/autonomicas/salones.json');
+  const elected: Record<string, Groups> = read('src/data/2027/municipales/concejales-2023.json').municipios;
+  const current: Record<string, { grupos: Groups }> = read('src/data/2027/municipales/plenos-actuales.json');
+
+  /** The seats of the chamber after the election of 2023, by acronym: `seats2023` of the file of the region. */
+  const regional = (slug: string) => {
+    const source = readFileSync(`src/data/2027/autonomicas/${slug}/congreso.ts`, 'utf8');
+    return Object.fromEntries([...source.matchAll(/acronym: '([^']+)'.*?seats2023: (\d+)/g)].map((match) => [match[1], Number(match[2])]));
+  };
+  const count = (parties: string[]) => {
+    const total: Record<string, number> = {};
+    for (const party of parties.filter(Boolean)) total[party] = (total[party] ?? 0) + 1;
+    return total;
+  };
+  const sums = (groups: Groups) => Object.fromEntries(groups.map(([acronym, seats]) => [acronym, seats]));
+
+  it('seats each group of a council with as many councillors as it has', () => {
+    for (const [code, room] of Object.entries(councilRooms)) {
+      expect([code, count(room.elegido)]).toEqual([code, sums(elected[code])]);
+      if (room.actual) expect([code, count(room.actual)]).toEqual([code, sums(current[code].grupos)]);
+    }
+  });
+
+  it('seats each party of a parliament with as many members as it won in 2023', () => {
+    for (const [slug, room] of Object.entries(regionalRooms)) expect([slug, count(room.elegido)]).toEqual([slug, regional(slug)]);
+  });
+
+  it('gives every seat a place, and a chair that is a seat', () => {
+    for (const room of [...Object.values(councilRooms), ...Object.values(regionalRooms)]) {
+      expect(room.asientos.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y))).toBe(true);
+      expect(room.elegido).toHaveLength(room.asientos.length);
+      if (room.actual) expect(room.actual).toHaveLength(room.asientos.length);
+      if (room.presidencia !== null) expect(room.asientos[room.presidencia]).toBeDefined();
+      expect(room.fuente).toMatch(/^https:/);
+    }
+  });
+
+  it('gives the Assembly of Ceuta and Melilla the same groups and colors as the council', () => {
+    for (const [slug, code] of [['ceuta', '51001'], ['melilla', '52001']]) {
+      const groups = [...readFileSync(`src/data/2027/autonomicas/${slug}/congreso.ts`, 'utf8').matchAll(/acronym/g)];
+      // The file takes its groups from the council: it has no acronym written by hand.
+      expect(groups).toHaveLength(0);
+      expect(elected[code].length).toBeGreaterThan(0);
+      expect(Object.keys(regionalRooms)).not.toContain(slug);
+    }
+  });
+});
+
 describe('the page of a municipality', () => {
   const data = '[\n{"fecha":"2025-01-01"},\n["moya-cuenca","16135","Moya","Cuenca","cuenca",133,5],\n["moya-las-palmas","35013","Moya","Las Palmas","las-palmas",8007,13,[["PP",9,"#1d84ce"],["PSOE",4,"#e30613"]]]\n]\n';
   const template =
@@ -64,6 +133,18 @@ describe('the page of a municipality', () => {
     expect(html).toContain('<link rel="alternate" type="text/markdown" href="/2027/municipales/moya-las-palmas/index.md">');
     expect(html).not.toContain('noindex');
     expect(html).not.toContain('%%');
+  });
+
+  it('gives the current council only to a municipality that has one', () => {
+    const row = findMunicipality(data, 'moya-las-palmas')!;
+    const page = '<p>%%TITULO_PLENO%%</p><p>%%FECHA_HOY%%</p><div data-council="%%CONCEJALES_HOY%%"></div>';
+    expect(renderMunicipalityHtml(page, row, '/2027/municipales')).toBe(
+      '<p>Pleno elegido en mayo de 2023 (13 concejales)</p><p></p><div data-council="[]"></div>',
+    );
+    const withCurrent = [...row.slice(0, 8)] as typeof row;
+    withCurrent[8] = { fecha: '2026-11-18', fuente: { nombre: 'EFE', url: 'https://example.org/' }, grupos: [['No adscritos', 6, '#757575']] };
+    expect(renderMunicipalityHtml(page, withCurrent, '/2027/municipales')).toContain('<p>18 de noviembre de 2026</p>');
+    expect(renderMunicipalityMarkdown(withCurrent, 'https://electosfera.es', '/2027/municipales')).toContain('- No adscritos: 6 concejales');
   });
 
   it('matches the Markdown address of a municipality and renders its Markdown', () => {
