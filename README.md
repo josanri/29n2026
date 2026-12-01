@@ -95,7 +95,7 @@ election.config.mjs           elección que se compila (ELECTION, por defecto «
 src/data/2026/generales/      datos de la elección: programas/, calendario, Congreso, mapa, presencia…
   eleccion.ts                 nombre corto (29N), nombre, fecha: la interfaz toma los textos de aquí
 src/data/taxonomia.json       taxonomía común a todas las elecciones
-public/2026/generales/        archivos públicos de la elección: programas/, datos-electorales/, favicon.svg
+public/2026/generales/        archivos públicos de la elección: programas/, datos-electorales/
   og/                         portada.png, la vista previa de los enlaces a la portada, y la de cada sección; las dibuja `npm run og:secciones` (`scripts/og_sections.ts`). `python scripts/og_images.py` también escribe portada.png: usa solo uno de los dos. Las de cada partido y cada medida las dibuja el Worker al pedirlas (`worker/`, en `/og/tarjetas/…`; cuadradas para WhatsApp); `npm run og:preview` las escribe todas en `.cache/og-tarjetas/`
 public/comun/                 archivos públicos comunes: _headers, sw.js y los favicons en mapa de bits (favicon.ico, favicon-192.png, apple-touch-icon.png), que dibuja `python scripts/favicons.py`
 scripts/                      solo código: extracción y análisis de los PDF
@@ -107,9 +107,9 @@ scripts/                      solo código: extracción y análisis de los PDF
 - `src/pages/` tiene solo las páginas de todas las elecciones (calendario, accesibilidad, aviso legal, `elecciones/`). Las demás están en `src/secciones/<sección>/`, con las mismas reglas de rutas, y cada elección elige las suyas en `eleccion.ts` (`sections`; integración `integrations/sections.mjs`): `generales` (la web completa del 29N), `inicio` (la portada de una elección sin programas todavía) y `municipios`.
 - La carpeta pública de Astro es `public/<ELECTION>/`. Una integración de `astro.config.mjs` añade `public/comun/`: la sirve en desarrollo y la copia en la compilación. Un archivo de la elección con el mismo nombre tiene prioridad.
 - Los archivos de `public/` se publican en la misma ruta: `public/2026/generales/programas/pp.pdf` se publica en `/2026/generales/programas/pp.pdf`.
-- Otra elección: crea `src/data/<elección>/eleccion.ts` y `public/<elección>/favicon.svg`, y sus páginas en `src/pages/<elección>/`. La compilación las encuentra sola (`src/lib/elections.ts`); `ELECTION=<elección>` solo lo leen algunos scripts, como `npm run og:secciones`. `<elección>` es `<año>/<tipo>` (`2027/municipales`, para toda España) o `<año>/<tipo>/<lugar>` (`2027/autonomicas/madrid`).
+- Otra elección: crea `src/data/<elección>/eleccion.ts` y sus páginas en `src/pages/<elección>/`. La compilación las encuentra sola (`src/lib/elections.ts`); `ELECTION=<elección>` solo lo leen algunos scripts, como `npm run og:secciones`. `<elección>` es `<año>/<tipo>` (`2027/municipales`, para toda España) o `<año>/<tipo>/<lugar>` (`2027/autonomicas/madrid`).
 - Varias elecciones en la misma web: una sola compilación publica todas. Cada elección tiene sus páginas en `src/pages/<elección>/`; la portada `/` (`src/pages/index.astro`) las lista. Antes se compilaba cada elección por separado con `NESTED_OUTPUT` y `BASE_PATH`: ya no se usan.
-- Municipales: una sola elección para todos los municipios. `python scripts/municipios_ine.py` escribe `src/data/2027/municipales/municipios.json` (INE, tabla 29005: población y concejales por la LOREG, art. 179.1). La página de cada municipio (`/2027/municipales/<municipio>/`) no es un archivo: el Worker la compone con una línea de `/datos/municipios.json` y la plantilla `/municipio/` (`worker/municipality.ts`). Así, 8.132 municipios son 3 archivos en `dist/`. Cuando el INE publique la población del 1 de enero de 2026 (diciembre de 2026), vuelve a ejecutar el script: es la que usa el decreto de 2027.
+- Municipales: una sola elección para todos los municipios. `python scripts/municipios_ine.py` escribe `src/data/2027/municipales/municipios.json` (INE, tabla 29005: población y concejales por la LOREG, art. 179.1). La página de cada municipio (`/2027/municipales/<municipio>/`) no es un archivo: el Worker la compone con una línea de `/datos/municipios.json` y la plantilla `/municipio/` (`worker/municipality.ts`). Así, 8.132 municipios son 3 archivos en `dist/`. Cuando el INE publique la población del 1 de enero de 2026 (diciembre de 2026), vuelve a ejecutar el script: es la que usa el decreto de 2027. El pleno de 2023 sale de `concejales-2023.json`. Si un pleno cambió después (no adscritos, expulsiones), añade a mano su composición actual, con fecha y fuente, en `plenos-actuales.json`: la página muestra los dos. El dibujo es un hemiciclo, salvo si `salones.json` tiene el plano del salón de plenos del municipio.
 
 ## Páginas
 
@@ -416,6 +416,7 @@ src/data/2026/generales/programas/arames.json resultado que consume la web; los 
 src/data/2026/generales/programas/eaj-pnv.json      30 propuestas transcritas de la [página oficial del PNV](https://www.eaj-pnv.eus/es/programa-elecciones-generales-2026/)
 public/2026/generales/datos-electorales/candidaturas-proclamadas-2026.pdf BOE, candidaturas proclamadas el 3 de noviembre
 public/2026/generales/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf BOE, corrección oficial del 7 de noviembre
+public/2026/generales/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf BOE, corrección oficial del 21 de noviembre (solo la firma de la Junta de Burgos; no cambia listas)
 scripts/extract_candidaturas.py      extrae las listas, aplica las correcciones y genera la geometría del mapa
 public/2026/generales/datos-electorales/candidaturas.json listas oficiales por provincia, circunscripción y cámara
 src/data/2026/generales/provincias.json             geometrías simplificadas de las 52 provincias
@@ -427,7 +428,16 @@ src/data/2026/generales/posturas.ts  postura de cada partido en cada tema, con l
 src/data/2026/generales/encuestas.ts encuestas (fecha, enlace a la publicación original y porcentajes) y páginas oficiales de cada encuestadora (la skill `.claude/skills/actualizar-encuestas/` explica cómo añadir las nuevas)
 ```
 
-Para regenerar los datos del PP: `npm run data:pp` (necesita Python con PyMuPDF).
+Para regenerar los datos de cualquier partido o elección (definidos en `scripts/data/<año>/<tipo>.json`):
+
+```
+npm run data -- 2026/generales pp
+npm run data -- 2026/generales --list
+```
+
+Si omites `<año>/<tipo>`, usa `ELECTION` (por defecto `2026/generales`). Los scripts de PDF necesitan Python con PyMuPDF; los que admiten `--depurar <archivo>` escriben un volcado legible.
+
+Para regenerar los datos del PP: `npm run data -- 2026/generales pp` (necesita Python con PyMuPDF).
 Para regenerar los datos del BNG: `npm run data:bng` (necesita Python con PyMuPDF).
 Para regenerar los datos de Coalición Canaria: `npm run data:cc` (necesita Python con PyMuPDF).
 Para regenerar los datos de ERC: `npm run data:erc` (necesita Python con PyMuPDF).

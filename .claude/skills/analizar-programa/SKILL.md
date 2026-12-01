@@ -149,7 +149,7 @@ Usa los `id` de `src/data/taxonomia.json`. No inventes ninguno.
      postura (PACMA en vivienda: vivienda pública, pero sin tope del alquiler y con incentivos a los propietarios).
    - Que un programa defienda una causa cercana no es una postura sobre el tema: «contra toda discriminación» no es
      una postura sobre la ley trans, y luchar contra el fraude fiscal no es subir impuestos a las rentas altas.
-5. **README**: añade el PDF, el script y el JSON a la lista de «Datos», el comando `npm run data:<id>` y la ruta a la
+5. **README y manifiesto**: añade el extractor en `scripts/data/<año>/<tipo>.json`, el PDF y el JSON a la lista de «Datos», el comando `npm run data -- <año>/<tipo> <id>` y la ruta a la
    tabla de «Páginas».
 6. **Fecha de publicación**: añade `<id>: 'AAAA-MM-DD'` en `src/data/<e>/publicaciones.ts`, con el día en que el
    análisis se publica en la web (no la fecha del PDF). El feed RSS (`/novedades.xml`) anuncia el programa ese día.
