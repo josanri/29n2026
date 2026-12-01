@@ -718,6 +718,8 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
   const activeColorParty = () => (mapMetric && chamber !== 'senado' ? colorParties.get(mapColorBy) : undefined);
   /** The seats are given by province: only the map of Spain shows them. A province shows the share of its towns. */
   const seatsMetric = () => mapMetric === 'seats' && !selected;
+  /** What the maps show now: in a province, «Escaños ganados o perdidos» is the share. The select always says it. */
+  const shownMetric = () => (mapMetric === 'seats' && selected ? 'pct' : mapMetric);
   /** The intensity of a change of one seat: from it, the color grows up to the largest change of the map. */
   const SEATS_MIN_OPACITY = 0.35;
   /** The intensity of the ink of a province where the party keeps the same seats as in 2023. */
@@ -839,7 +841,24 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     }
     select.value = mapColorBy;
     select.disabled = !mapMetric;
-    $<HTMLSelectElement>('#map-metric').value = mapMetric;
+    // In a province the seats are one number, not a map: the option is off there, and the select says «% de voto».
+    const metricSelect = $<HTMLSelectElement>('#map-metric');
+    const seatsOption = metricSelect.querySelector<HTMLOptionElement>('option[value="seats"]');
+    if (seatsOption) {
+      seatsOption.disabled = Boolean(selected);
+      seatsOption.textContent = selected ? 'Escaños ganados o perdidos (solo en España)' : 'Escaños ganados o perdidos';
+    }
+    metricSelect.value = shownMetric();
+  };
+  /** In a province, with «Escaños ganados o perdidos» chosen in Spain: the seats of the party there, against 2023. */
+  const provinceSeatsLine = (area: AreaResult | undefined) => {
+    const party = activeColorParty();
+    if (mapMetric !== 'seats' || !selected || !party || !area) return '';
+    const now = withSeats(area).parties.find((entry) => entry.id === party.id)?.seats ?? 0;
+    const before = data.seatsBefore[selected]?.[party.id] ?? 0;
+    const change = now - before;
+    const seatText = (value: number) => `${value} ${value === 1 ? 'escaño' : 'escaños'}`;
+    return `<li><b>${escapeHtml(party.acronym)} en ${escapeHtml(data.names[selected])}: ${seatText(now)}, ${change === 0 ? 'los mismos que en 2023' : `${change > 0 ? '+' : '−'}${Math.abs(change)} sobre 2023`} (${before} en 2023)</b></li>`;
   };
   const shareHint = () => {
     const party = activeColorParty();
@@ -847,7 +866,6 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     if (seatsMetric()) {
       return ` En el color de ${party.acronym}, las provincias donde gana escaños respecto a 2023; en negro, donde los pierde. Cuanto más intenso, más escaños.`;
     }
-    if (mapMetric === 'seats') return ` Los escaños se reparten por provincia: este mapa muestra el % de voto de ${party.acronym}.`;
     return ` Cuanto más intenso, más votos de ${party.acronym}.`;
   };
 
@@ -1483,7 +1501,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       $('#close-seats').hidden = true;
       const province = feed.areas.find((area) => area.code === selected);
       const { towns, map, wins } = drawTowns();
-      $('#map-legend').innerHTML = townsShareLegend || legendHtml(wins);
+      $('#map-legend').innerHTML = provinceSeatsLine(province) + (townsShareLegend || legendHtml(wins));
       crumbs.push({ label: data.names[selected], go: selectedTown ? 'province' : undefined });
       const townArea = towns?.areas.find((area) => area.code === selectedTown);
       const townName = map?.municipios.find((town) => town.codigo === selectedTown)?.nombre;
