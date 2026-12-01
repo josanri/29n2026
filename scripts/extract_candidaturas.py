@@ -593,10 +593,12 @@ def main():
     apply_corrections(candidaturas)
     validate(candidaturas)
     data = {
-        "fecha": "7 de noviembre de 2026",
+        "fecha": "21 de noviembre de 2026",
         "fuentes": [
             "/datos-electorales/candidaturas-proclamadas-2026.pdf",
             "/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf",
+            # BOE 290: it corrects only the signature of the Burgos board. `apply_corrections` has nothing to change.
+            "/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf",
         ],
         "provincias": [
             {

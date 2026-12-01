@@ -58,6 +58,14 @@ const events: CalendarEvent[] = [
     documentPath: '/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf',
   },
   {
+    id: 'segunda-correccion-proclamacion',
+    date: '2026-11-21',
+    title: 'Segunda corrección de la proclamación',
+    description: 'El BOE corrige el apellido del presidente de la Junta Electoral de Burgos en la proclamación. Las listas no cambian.',
+    source: 'official',
+    documentPath: '/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf',
+  },
+  {
     id: 'consulta-censo',
     date: '2026-10-12',
     endDate: '2026-10-19',
