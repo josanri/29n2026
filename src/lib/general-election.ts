@@ -1,0 +1,335 @@
+/**
+ * Multi-election context for general elections (`2026/generales`, `2023/generales`).
+ * Every shared component and page template reads election data, routes, presence, sphere,
+ * congress/senate groups, results config, and available tools from here instead of hardcoding `@eleccion/*`.
+ */
+import type {
+  CalendarEvent,
+  CongressGroup,
+  ElectionInfo,
+  KeyFinding,
+  ResultsParty,
+  ResultsStatus,
+  ScheduleItem,
+  SenateConstituency,
+  SenateGroup,
+} from './election-data';
+import { announcedMeasures, programs, programs2023, type Measure, type Program } from './programs';
+import { createPresence } from './presence';
+import { createRelations } from './relations';
+import { buildSphereData, type SphereData } from './sphere';
+import { DEFAULT_ELECTION_ID, routesFor } from './routes';
+import { partyResultsFor, type PartyResults } from './party-results';
+
+// 2026/generales modules
+import * as election2026 from '@/data/2026/generales/eleccion';
+import * as congress2026 from '@/data/2026/generales/congreso';
+import * as senate2026 from '@/data/2026/generales/senado';
+import * as results2026 from '@/data/2026/generales/resultados';
+import * as calendar2026 from '@/data/2026/generales/calendario';
+import * as analysis2026 from '@/data/2026/generales/analysis';
+import * as downloadNames2026 from '@/data/2026/generales/download-names';
+import presence2026Raw from '@/data/2026/generales/presencia.json';
+import relations2026Raw from '@/data/2026/generales/relaciones.json';
+
+// 2023/generales modules
+import * as election2023 from '@/data/2023/generales/eleccion';
+import * as congress2023 from '@/data/2023/generales/congreso';
+import * as senate2023 from '@/data/2023/generales/senado';
+import * as results2023 from '@/data/2023/generales/resultados';
+import * as calendar2023 from '@/data/2023/generales/calendario';
+import presence2023Raw from '@/data/2023/generales/presencia.json';
+
+export type GeneralElectionId = '2026/generales' | '2023/generales';
+
+export interface GeneralElectionFeatures {
+  hasBanner: boolean;
+  hasPolls: boolean;
+  hasDebates: boolean;
+  hasTests: boolean;
+  hasInfo: boolean;
+  hasFeed: boolean;
+  hasSenate: boolean;
+  hasCandidaciesJson: boolean;
+  hasShareCards: boolean;
+}
+
+export interface GeneralResultsConfig {
+  status: ResultsStatus;
+  opensAt: string;
+  feedUrl: string;
+  municipalFeedUrl?: string;
+  districtFeedUrl?: string;
+  districtMapUrl?: string;
+  districtTowns?: readonly string[];
+  sectionFeedUrl?: string;
+  sectionIndexUrl?: string;
+  sectionMapUrl?: string;
+  municipalMapUrl?: string;
+  senateFeedUrl?: string;
+  evolutionFeedUrl?: string;
+  turnoutFeedUrl?: string;
+  turnoutTownsFeedUrl?: string;
+  refreshSeconds: number;
+  source: { name: string; url: string };
+}
+
+export interface GeneralElectionContext {
+  id: GeneralElectionId;
+  election: ElectionInfo;
+  electionLabel: string;
+  routes: ReturnType<typeof routesFor>;
+  programs: Program[];
+  publishedPrograms: Program[];
+  allMeasures: Measure[];
+  totalMeasures: number;
+  getProgram: (id: string) => Program;
+  presence: ReturnType<typeof createPresence>;
+  relations: ReturnType<typeof createRelations>;
+  sphere: SphereData;
+  congress: {
+    seats: number;
+    majority: number;
+    groups: CongressGroup[];
+  };
+  senate: {
+    seats: number;
+    electedSeats: number;
+    autonomousSeats: number;
+    majority: number;
+    groups: SenateGroup[];
+  };
+  results: {
+    config: GeneralResultsConfig;
+    constituencySeats: Record<string, number>;
+    constituencySeatsPrevious: Record<string, Record<string, number>>;
+    constituencySharesPrevious: Record<string, Record<string, number>>;
+    spainSharesPrevious: Record<string, number>;
+    /** The election that the comparison of the results is against (2023 for 2026, 2019 for 2023). */
+    previousYear: string;
+    /** The elected senators of the previous election are known. */
+    hasSenatePrevious: boolean;
+    regionalAcronyms: Record<string, Record<string, string>>;
+    senateConstituencies: SenateConstituency[];
+    senateElectedSeats: number;
+    parties: ResultsParty[];
+    otherPartyColor: string;
+  };
+  calendar: {
+    electionDate: string;
+    schedule: ScheduleItem[];
+    events: CalendarEvent[];
+    officialSite: string;
+    officialResultsSite: string;
+  };
+  keyFindingsByParty: Record<string, KeyFinding[]>;
+  downloadFileNames: Record<string, string>;
+  summaryDownloadFileName: string;
+  features: GeneralElectionFeatures;
+  tools: { name: string; href: string; text: string }[];
+  partyResults: (program: Program) => PartyResults | null;
+}
+
+const cache = new Map<GeneralElectionId, GeneralElectionContext>();
+
+function build2026(): GeneralElectionContext {
+  const id: GeneralElectionId = '2026/generales';
+  const r = routesFor(id);
+  const published = programs.filter((program) => program.hasProgram);
+  const measures = programs.flatMap(announcedMeasures);
+  const presence = createPresence(presence2026Raw, programs);
+  const relations = createRelations(relations2026Raw, programs);
+  const sphere = buildSphereData(measures);
+
+  return {
+    id,
+    election: election2026.election,
+    electionLabel: election2026.electionLabel,
+    routes: r,
+    programs,
+    publishedPrograms: published,
+    allMeasures: measures,
+    totalMeasures: measures.length,
+    getProgram: (partyId: string) => {
+      const found = programs.find((p) => p.id === partyId);
+      if (!found) throw new Error(`Unknown program (${id}): ${partyId}`);
+      return found;
+    },
+    presence,
+    relations,
+    sphere,
+    congress: {
+      seats: congress2026.CONGRESS_SEATS,
+      majority: congress2026.ABSOLUTE_MAJORITY,
+      groups: congress2026.congressGroups,
+    },
+    senate: {
+      seats: senate2026.SENATE_SEATS,
+      electedSeats: senate2026.SENATE_ELECTED_SEATS,
+      autonomousSeats: senate2026.SENATE_AUTONOMOUS_SEATS,
+      majority: senate2026.SENATE_ABSOLUTE_MAJORITY,
+      groups: senate2026.senateGroups,
+    },
+    results: {
+      config: results2026.resultsConfig,
+      constituencySeats: results2026.constituencySeats,
+      constituencySeatsPrevious: results2026.constituencySeatsPrevious,
+      constituencySharesPrevious: results2026.constituencySharesPrevious,
+      spainSharesPrevious: results2026.spainSharesPrevious,
+      previousYear: '2023',
+      hasSenatePrevious: true,
+      regionalAcronyms: results2026.regionalAcronyms,
+      senateConstituencies: results2026.senateConstituencies,
+      senateElectedSeats: results2026.senateElectedSeats,
+      parties: results2026.resultsParties,
+      otherPartyColor: results2026.OTHER_PARTY_COLOR,
+    },
+    calendar: {
+      electionDate: calendar2026.ELECTION_DATE,
+      schedule: calendar2026.ELECTION_DAY_SCHEDULE,
+      events: calendar2026.calendarEvents,
+      officialSite: calendar2026.OFFICIAL_SITE,
+      officialResultsSite: calendar2026.OFFICIAL_RESULTS_SITE,
+    },
+    keyFindingsByParty: analysis2026.keyFindingsByParty,
+    downloadFileNames: downloadNames2026.downloadFileNames,
+    summaryDownloadFileName: downloadNames2026.summaryDownloadFileName,
+    features: {
+      hasBanner: true,
+      hasPolls: true,
+      hasDebates: true,
+      hasTests: true,
+      hasInfo: true,
+      hasFeed: true,
+      hasSenate: true,
+      hasCandidaciesJson: true,
+      hasShareCards: true,
+    },
+    tools: [
+      { name: 'Categorías', href: r.categories(), text: 'Compara el peso de cada tema en cada programa.' },
+      {
+        name: 'Simulador',
+        href: r.simulator(),
+        text: `Reparte los ${congress2026.CONGRESS_SEATS} escaños del Congreso (mayoría en ${congress2026.ABSOLUTE_MAJORITY}) o los ${senate2026.SENATE_SEATS} del Senado (${senate2026.SENATE_ABSOLUTE_MAJORITY}) y prueba pactos.`,
+      },
+      { name: 'Sin siglas', href: r.partyQuiz(), text: 'Lee las medidas sin el nombre del partido y di si estás a favor o en contra.' },
+      { name: 'Temas', href: r.topicQuiz(), text: 'Elige tu postura en los debates que más dividen y mira qué partidos la defienden.' },
+      { name: 'Encuestas', href: r.polls(), text: 'La estimación de voto del CIS, 40dB., Sigma Dos, SocioMétrica y GAD3, y su evolución.' },
+      { name: 'Calendario', href: r.calendar(), text: 'Las fechas de la campaña y del voto, para añadirlas a tu agenda.' },
+      { name: 'Info', href: r.info(), text: 'Cómo votar: documentos, voto por correo, permiso laboral, accesibilidad y fechas.' },
+    ],
+    partyResults: (program) => partyResultsFor(program, id, results2026.resultsParties),
+  };
+}
+
+function build2023(): GeneralElectionContext {
+  const id: GeneralElectionId = '2023/generales';
+  const r = routesFor(id);
+  const published = programs2023.filter((program) => program.hasProgram);
+  const measures = programs2023.flatMap(announcedMeasures);
+  const presence = createPresence(presence2023Raw, programs2023);
+  const relations = createRelations({ relaciones: [] }, programs2023);
+  const sphere = buildSphereData(measures);
+  const r2023 = results2023 as unknown as {
+    resultsConfig: GeneralResultsConfig;
+    constituencySeats: Record<string, number>;
+    constituencySeatsPrevious?: Record<string, Record<string, number>>;
+    constituencySharesPrevious?: Record<string, Record<string, number>>;
+    spainSharesPrevious?: Record<string, number>;
+    previousElection: { year: string };
+    regionalAcronyms?: Record<string, Record<string, string>>;
+    senateConstituencies?: SenateConstituency[];
+    senateElectedSeats?: number;
+    resultsParties: ResultsParty[];
+    OTHER_PARTY_COLOR: string;
+  };
+
+  return {
+    id,
+    election: election2023.election,
+    electionLabel: election2023.electionLabel,
+    routes: r,
+    programs: programs2023,
+    publishedPrograms: published,
+    allMeasures: measures,
+    totalMeasures: measures.length,
+    getProgram: (partyId: string) => {
+      const found = programs2023.find((p) => p.id === partyId);
+      if (!found) throw new Error(`Unknown program (${id}): ${partyId}`);
+      return found;
+    },
+    presence,
+    relations,
+    sphere,
+    congress: {
+      seats: congress2023.CONGRESS_SEATS,
+      majority: congress2023.ABSOLUTE_MAJORITY,
+      groups: congress2023.congressGroups,
+    },
+    senate: {
+      seats: senate2023.SENATE_SEATS,
+      electedSeats: senate2023.SENATE_ELECTED_SEATS,
+      autonomousSeats: senate2023.SENATE_AUTONOMOUS_SEATS,
+      majority: senate2023.SENATE_ABSOLUTE_MAJORITY,
+      groups: senate2023.senateGroups,
+    },
+    results: {
+      config: r2023.resultsConfig,
+      constituencySeats: r2023.constituencySeats,
+      constituencySeatsPrevious: r2023.constituencySeatsPrevious ?? {},
+      constituencySharesPrevious: r2023.constituencySharesPrevious ?? {},
+      spainSharesPrevious: r2023.spainSharesPrevious ?? {},
+      previousYear: r2023.previousElection.year,
+      hasSenatePrevious: false,
+      regionalAcronyms: r2023.regionalAcronyms ?? {},
+      senateConstituencies: r2023.senateConstituencies ?? [],
+      senateElectedSeats: r2023.senateElectedSeats ?? 0,
+      parties: r2023.resultsParties,
+      otherPartyColor: r2023.OTHER_PARTY_COLOR,
+    },
+    calendar: {
+      electionDate: calendar2023.ELECTION_DATE,
+      schedule: calendar2023.ELECTION_DAY_SCHEDULE,
+      events: calendar2023.calendarEvents,
+      officialSite: calendar2023.OFFICIAL_SITE,
+      officialResultsSite: calendar2023.OFFICIAL_RESULTS_SITE,
+    },
+    keyFindingsByParty: {},
+    downloadFileNames: {},
+    summaryDownloadFileName: '',
+    features: {
+      hasBanner: false,
+      hasPolls: false,
+      hasDebates: false,
+      hasTests: false,
+      hasInfo: false,
+      hasFeed: false,
+      hasSenate: true,
+      hasCandidaciesJson: true,
+      hasShareCards: false,
+    },
+    tools: [
+      { name: 'Resultados', href: r.results(), text: 'Escaños, votos y participación definitivos del 23J, provincia a provincia.' },
+      { name: 'Categorías', href: r.categories(), text: 'Compara el peso de cada tema en los programas del 23J.' },
+      {
+        name: 'Simulador',
+        href: r.simulator(),
+        text: `Reparte los ${congress2023.CONGRESS_SEATS} escaños del Congreso (mayoría en ${congress2023.ABSOLUTE_MAJORITY}) o los ${senate2023.SENATE_SEATS} del Senado (${senate2023.SENATE_ABSOLUTE_MAJORITY}) y prueba pactos del 23J.`,
+      },
+      { name: 'Calendario', href: r.calendar(), text: 'Fechas clave de la convocatoria, campaña y constitución de las Cortes del 23J.' },
+    ],
+    partyResults: (program) => partyResultsFor(program, id, r2023.resultsParties),
+  };
+}
+
+export function getGeneralElection(electionId: string = DEFAULT_ELECTION_ID): GeneralElectionContext {
+  const id: GeneralElectionId = electionId === '2023/generales' ? '2023/generales' : '2026/generales';
+  const existing = cache.get(id);
+  if (existing) return existing;
+  const built = id === '2023/generales' ? build2023() : build2026();
+  cache.set(id, built);
+  return built;
+}
+
+export const isGeneralElection = (electionId: string): electionId is GeneralElectionId =>
+  electionId === '2026/generales' || electionId === '2023/generales';

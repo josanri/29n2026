@@ -6,16 +6,18 @@
 import type { Program } from '@/lib/programs';
 import { measureNoun, padNumber, percentOf } from '@/lib/format';
 import { blockColor } from '@/lib/blocks';
-import { routes } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, routesFor } from '@/lib/routes';
 import { tooltip } from '@/lib/tooltip';
 import Bilingual from '@/components/ui/Bilingual.astro';
 import { translatedBlockMotto, translatedBlockTitle } from '@/lib/translations';
 
 interface Props {
   program: Program;
+  electionId?: string;
 }
 
-const { program } = Astro.props;
+const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const r = routesFor(electionId);
 const total = program.measures.length;
 const segments = program.blocks.map((block) => {
   const blockMeasures = program.measures.filter((measure) => measure.blockId === block.id);
@@ -39,7 +41,7 @@ const segments = program.blocks.map((block) => {
       segments.map(({ block, count, pending, sections, color }) => (
         <a
           class="block-bar__segment"
-          href={routes.block(program.id, block.id)}
+          href={r.block(program.id, block.id)}
           aria-label={`Bloque ${block.id}, ${block.title}: ${count} ${measureNoun(program, count)}`}
           style={`flex:${count} 1 0;background:${color}`}
           data-tooltip={tooltip(
@@ -47,8 +49,8 @@ const segments = program.blocks.map((block) => {
             `${count} ${measureNoun(program, count)} (${percentOf(count, total)} %)`,
             `${sections} secciones${pending ? `, ${pending} por anunciar` : ''}`,
           )}
-          data-tooltip-es={translatedBlockTitle(program.id, block.id) ? tooltip(
-            `${padNumber(block.id)}. ${translatedBlockTitle(program.id, block.id)}`,
+          data-tooltip-es={translatedBlockTitle(program.id, block.id, electionId) ? tooltip(
+            `${padNumber(block.id)}. ${translatedBlockTitle(program.id, block.id, electionId)}`,
             `${count} ${measureNoun(program, count)} (${percentOf(count, total)} %)`,
             `${sections} secciones${pending ? `, ${pending} por anunciar` : ''}`,
           ) : undefined}
@@ -59,13 +61,13 @@ const segments = program.blocks.map((block) => {
   <div class="block-cells">
     {
       segments.map(({ block, count, color }) => (
-        <a class="block-cells__cell" href={routes.block(program.id, block.id)}>
+        <a class="block-cells__cell" href={r.block(program.id, block.id)}>
           <span class="block-cells__top">
             <span class="block-cells__number">{block.id}</span>
             <span class="block-cells__swatch" aria-hidden="true" style={`background:${color}`}></span>
           </span>
-          <span class="block-cells__title"><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id)} /></span>
-          {block.motto && <span class="block-cells__motto"><Bilingual orig={block.motto} es={translatedBlockMotto(program.id, block.id)} /></span>}
+          <span class="block-cells__title"><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id, electionId)} /></span>
+          {block.motto && <span class="block-cells__motto"><Bilingual orig={block.motto} es={translatedBlockMotto(program.id, block.id, electionId)} /></span>}
           <span class="block-cells__count">
             {count} {measureNoun(program, count)} ({percentOf(count, total)} %)
           </span>

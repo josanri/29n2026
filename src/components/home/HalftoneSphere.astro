@@ -4,12 +4,19 @@
  * The home page shows it large (as a link to the categories) and the categories page small; both have the
  * same `view-transition-name`, so the sphere moves from one page to the other.
  */
-import { routes } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, routesFor } from '@/lib/routes';
+
+interface Props {
+  electionId?: string;
+}
+
+const { electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const electionRoutes = routesFor(electionId);
 ---
 
 <img
   class="halftone-sphere"
-  src={routes.asset('/halftone-sphere.svg')}
+  src={electionRoutes.asset('/halftone-sphere.svg')}
   alt=""
   width="680"
   height="680"

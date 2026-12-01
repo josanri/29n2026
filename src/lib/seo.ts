@@ -5,7 +5,8 @@
  * what the page holds. The party name goes first, so no article is needed («del Partido Popular», «de VOX»).
  */
 import { createHash } from 'node:crypto';
-import { election } from '@eleccion/eleccion';
+import { election as defaultElection } from '@eleccion/eleccion';
+import type { ElectionInfo } from './election-data';
 import type { MeasureCard, PartyCard } from '../../worker/og/card.ts';
 import { CARD_VERSION } from '../../worker/og/version.ts';
 import { allOf } from './format';
@@ -19,33 +20,33 @@ export const partyLabel = (program: Program) =>
     : `${program.partyName} (${program.acronym})`;
 
 /** «elecciones generales del 29 de noviembre de 2026». */
-const electionText = `${election.name.toLowerCase()} del ${election.longDate}`;
+const electionText = (info: ElectionInfo = defaultElection) => `${info.name.toLowerCase()} del ${info.longDate}`;
 
 /** «Partido Popular (PP): Programa electoral 2026»; «Frente Amplio (FA): programa pendiente» without one. */
 export const partyPageTitle = (program: Program) =>
   `${partyLabel(program)}: ${program.hasProgram ? program.programName || 'programa electoral' : 'programa pendiente'}`;
 
-export const partyPageDescription = (program: Program) => {
+export const partyPageDescription = (program: Program, info: ElectionInfo = defaultElection) => {
   if (!program.hasProgram) {
-    return `${partyLabel(program)} aún no ha publicado su programa para las ${electionText}. Aquí, dónde presenta candidatura al Congreso y al Senado, y el programa en cuanto se publique.`;
+    return `${partyLabel(program)}: aún no hemos analizado su programa para las ${electionText(info)} (puede existir en otra fuente). Aquí, dónde presenta candidatura al Congreso y al Senado.`;
   }
   const count = announcedMeasures(program).length;
-  return `${partyLabel(program)}, ${electionText}: ${allOf(program, count)} de su programa, por categoría, con sus cifras, sus plazos y el texto original.`;
+  return `${partyLabel(program)}, ${electionText(info)}: ${allOf(program, count)} de su programa, por categoría, con sus cifras, sus plazos y el texto original.`;
 };
 
-export const measuresPageDescription = (program: Program) => {
+export const measuresPageDescription = (program: Program, info: ElectionInfo = defaultElection) => {
   // Its own text, not the one of the party page: two pages with the same description compete in the search results.
   if (!program.hasProgram) {
-    return `Las medidas de ${partyLabel(program)} para el ${election.shortName} aparecerán aquí cuando publique su programa. Mientras, su ficha dice dónde presenta candidatura.`;
+    return `Las medidas de ${partyLabel(program)} para el ${info.shortName} aparecerán aquí cuando incorporemos y analicemos su programa. Mientras, su ficha dice dónde presenta candidatura.`;
   }
   const count = announcedMeasures(program).length;
-  return `${partyLabel(program)}: ${allOf(program, count)} de su programa para el ${election.shortName}, con el texto original y filtros por categoría, colectivo y palanca.`;
+  return `${partyLabel(program)}: ${allOf(program, count)} de su programa para el ${info.shortName}, con el texto original y filtros por categoría, colectivo y palanca.`;
 };
 
-export const blockPageDescription = (program: Program, block: Block) => {
+export const blockPageDescription = (program: Program, block: Block, info: ElectionInfo = defaultElection) => {
   const count = announcedMeasures(program).filter((measure) => measure.blockId === block.id).length;
   const noun = count === 1 ? program.measureUnit : program.measureUnitPlural;
-  return `${partyLabel(program)}, bloque ${block.id} de su programa para el ${election.shortName}: ${block.title}. ${count} ${noun} con su texto original, su categoría y su página en el PDF.`;
+  return `${partyLabel(program)}, bloque ${block.id} de su programa para el ${info.shortName}: ${block.title}. ${count} ${noun} con su texto original, su categoría y su página en el PDF.`;
 };
 
 /**
@@ -81,11 +82,11 @@ export const measureCardData = (program: Program, measure: Measure): MeasureCard
 });
 
 /** The link preview of a party page: its own card when it has a program, else the site's card. */
-export const partyShareImage = (program: Program): ShareImage | undefined =>
+export const partyShareImage = (program: Program, info: ElectionInfo = defaultElection): ShareImage | undefined =>
   program.hasProgram
     ? {
         path: `/og/tarjetas/${program.id}.png?v=${cardVersion(partyCardData(program))}`,
-        alt: `${partyLabel(program)}: ${announcedMeasures(program).length} ${program.measureUnitPlural} de su programa para el ${election.shortName}, en Electosfera.`,
+        alt: `${partyLabel(program)}: ${announcedMeasures(program).length} ${program.measureUnitPlural} de su programa para el ${info.shortName}, en Electosfera.`,
       }
     : undefined;
 
@@ -107,8 +108,8 @@ export const measureExcerpt = (measure: Measure, max = 200) => {
   return sentenceEnd > max / 2 ? cut.slice(0, sentenceEnd + 1) : `${cut.replace(/\s+\S*$/, '')}…`;
 };
 
-export const measurePageDescription = (program: Program, measure: Measure) =>
-  `${partyLabel(program)}, ${electionText}${measure.page ? `, pág. ${measure.page}` : ''}: ${measureExcerpt(measure)}`;
+export const measurePageDescription = (program: Program, measure: Measure, info: ElectionInfo = defaultElection) =>
+  `${partyLabel(program)}, ${electionText(info)}${measure.page ? `, pág. ${measure.page}` : ''}: ${measureExcerpt(measure)}`;
 
 export const measureShareImage = (program: Program, measure: Measure): ShareImage => ({
   path: `/og/tarjetas/${program.id}/${measure.number}.png?v=${cardVersion(measureCardData(program, measure))}`,

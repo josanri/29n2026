@@ -6,7 +6,8 @@
 import type { Program } from './programs';
 import { readResultsFile } from './results-files';
 import { nationalTotal, share, withSeats, type ResultsFeed } from './results';
-import { resultsParties } from '@eleccion/resultados';
+import type { ResultsParty } from './election-data';
+import { resultsParties as defaultResultsParties } from '@eleccion/resultados';
 
 export interface PartyProvinceResult {
   code: string;
@@ -33,16 +34,25 @@ export interface PartyResults {
 
 /** The key of /resultados/: no accents, no spaces, no dots. */
 const key = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9+]/g, '');
-const catalogAll = new Set(resultsParties.map((party) => party.id));
 
-let feedCache: ResultsFeed | null | undefined;
-const feed = () => (feedCache === undefined ? (feedCache = readResultsFile<ResultsFeed>('espana.json')) : feedCache);
+const feedCache = new Map<string, ResultsFeed | null>();
+const feedFor = (electionId: string) => {
+  if (!feedCache.has(electionId)) {
+    feedCache.set(electionId, readResultsFile<ResultsFeed>('espana.json', electionId));
+  }
+  return feedCache.get(electionId) ?? null;
+};
 
-/** The results of a party, or `null` with no results or when the party has no list anywhere. */
-export const partyResults = (program: Program): PartyResults | null => {
-  const data = feed();
+/** The results of a party for a specific election, or `null` with no results or when the party has no list anywhere. */
+export const partyResultsFor = (
+  program: Program,
+  electionId = '2026/generales',
+  catalog: readonly ResultsParty[] = defaultResultsParties,
+): PartyResults | null => {
+  const data = feedFor(electionId);
   if (!data || !Array.isArray(data.areas)) return null;
-  const catalogIds = new Set(resultsParties.filter((party) => party.programId === program.id).map((party) => party.id));
+  const catalogAll = new Set(catalog.map((party) => party.id));
+  const catalogIds = new Set(catalog.filter((party) => party.programId === program.id).map((party) => party.id));
   const ownKeys = new Set([program.acronym, program.partyName, program.id].filter(Boolean).map((text) => key(text!)));
   const isOwn = (party: { id: string; acronym: string; name?: string }) =>
     catalogIds.has(party.id) ||
@@ -69,7 +79,7 @@ export const partyResults = (program: Program): PartyResults | null => {
   const votes = total.parties.filter(isOwn).reduce((sum, party) => sum + party.votes, 0);
   return {
     seats: provinces.reduce((sum, province) => sum + province.seats, 0),
-    seats2023: catalogIds.size ? resultsParties.filter((party) => catalogIds.has(party.id)).reduce((sum, party) => sum + party.seats2023, 0) : null,
+    seats2023: catalogIds.size ? catalog.filter((party) => catalogIds.has(party.id)).reduce((sum, party) => sum + party.seats2023, 0) : null,
     votes,
     share: share(votes, total),
     counted: typeof data.counted === 'number' ? data.counted : total.counted,
@@ -77,3 +87,6 @@ export const partyResults = (program: Program): PartyResults | null => {
     provinces,
   };
 };
+
+/** The results of a party, or `null` with no results or when the party has no list anywhere. */
+export const partyResults = (program: Program): PartyResults | null => partyResultsFor(program);

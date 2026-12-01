@@ -3,16 +3,19 @@
 import type { Program } from '@/lib/programs';
 import Tag from '@/components/ui/Tag.astro';
 import { readableTextColor } from '@/lib/color';
-import { jointListMembers } from '@/lib/relations';
-import { routes } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID } from '@/lib/routes';
+import { getGeneralElection } from '@/lib/general-election';
 import RelatedParties from '@/components/party/RelatedParties.astro';
 
 interface Props {
   program: Program;
+  electionId?: string;
 }
 
-const { program } = Astro.props;
-const list = jointListMembers(program);
+const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const ctx = getGeneralElection(electionId);
+const r = ctx.routes;
+const list = ctx.relations.jointListMembers(program);
 ---
 
 <section class="container notice">
@@ -20,7 +23,7 @@ const list = jointListMembers(program);
     <Tag variant="party" size="lg" style={`--party-color:${program.color};--party-on-color:${readableTextColor(program.color)}`}>{program.acronym}</Tag>
     {program.partyName}
   </p>
-  <h1 class="headline">{list ? 'Lista conjunta' : 'Programa vacío'}</h1>
+  <h1 class="headline">{list ? 'Lista conjunta' : 'Programa aún no analizado'}</h1>
   {
     list ? (
       <>
@@ -30,17 +33,17 @@ const list = jointListMembers(program);
           {list.members.map((member, index) => (
             <>
               {index > 0 && ', '}
-              <a href={routes.party(member.id)}>{member.acronym}</a>
+              <a href={r.party(member.id)}>{member.acronym}</a>
             </>
           ))}
         </p>
       </>
     ) : (
-      <p>Este partido aún no ha publicado su programa electoral.</p>
+      <p>Todavía no hemos analizado el programa electoral de esta candidatura, aunque es posible que exista publicado en otra fuente.</p>
     )
   }
   {program.notes.map((note) => <p class="notice__note">{note}</p>)}
-  <RelatedParties program={program} />
+  <RelatedParties program={program} electionId={ctx.id} />
 </section>
 
 <style>

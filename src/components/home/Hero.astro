@@ -5,22 +5,25 @@
  * there, the same sphere (same `view-transition-name`) turns into the pie chart of the categories, and each
  * slice goes to the page of its category.
  */
-import { election, electionLabel } from '@eleccion/eleccion';
 import { formatNumber } from '@/lib/format';
-import { routes, SEARCH_PARAMS } from '@/lib/routes';
-import { sphereCategories, sphereTotal } from '@/lib/sphere';
+import { DEFAULT_ELECTION_ID, SEARCH_PARAMS } from '@/lib/routes';
+import { getGeneralElection } from '@/lib/general-election';
 import HalftoneSphere from './HalftoneSphere.astro';
 
 interface Props {
+  /** Election id (defaults to 2026/generales). */
+  electionId?: string;
   /** JSON with the example parties for the placeholder of the search field. */
   examplesJson: string;
   /** Example reforms for the placeholder of the search field. */
   topics: string[];
 }
 
-const { examplesJson, topics } = Astro.props;
+const { electionId = DEFAULT_ELECTION_ID, examplesJson, topics } = Astro.props;
+const ctx = getGeneralElection(electionId);
+const { election, electionLabel, routes: r, sphere } = ctx;
 
-const total = formatNumber(sphereTotal);
+const total = formatNumber(sphere.total);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -39,12 +42,12 @@ const total = formatNumber(sphereTotal);
     <div class="hero__sphere-wrap">
     <a
       class="hero__sphere"
-      href={routes.categories()}
-      aria-label={`Esfera de ${total} puntos: cada punto es una medida. Ver las medidas en ${sphereCategories.length} categorías.`}
+      href={r.categories()}
+      aria-label={`Esfera de ${total} puntos: cada punto es una medida. Ver las medidas en ${sphere.categories.length} categorías.`}
     >
-      <HalftoneSphere />
+      <HalftoneSphere electionId={ctx.id} />
       <span class="hero__sphere-cta" aria-hidden="true">
-        <strong>{sphereCategories.length}</strong>
+        <strong>{sphere.categories.length}</strong>
         <span>categorías</span>
       </span>
     </a>
@@ -52,7 +55,7 @@ const total = formatNumber(sphereTotal);
     </div>
 
     <div class="hero__tools">
-      <form class="hero__search" action={routes.search()} method="get" role="search">
+      <form class="hero__search" action={r.search()} method="get" role="search">
         <label class="sr-only" for="hero-q">Busca un partido o una reforma</label>
         <input
           id="hero-q"

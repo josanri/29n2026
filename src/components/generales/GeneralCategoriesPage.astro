@@ -1,0 +1,804 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Panel from '@/components/ui/Panel.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import Icon from '@/components/ui/Icon.astro';
+import CategoryRose from '@/components/charts/CategoryRose.astro';
+import { announcedMeasures } from '@/lib/programs';
+import { categories } from '@/lib/taxonomy';
+import { formatNumber, measureNoun, normalizeForSearch } from '@/lib/format';
+import { DEFAULT_ELECTION_ID } from '@/lib/routes';
+import { SECTION_SHARE_IMAGES } from '@/lib/site';
+import { tooltip } from '@/lib/tooltip';
+import { getGeneralElection } from '@/lib/general-election';
+
+interface Props {
+  electionId?: string;
+}
+
+const { electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const ctx = getGeneralElection(electionId);
+const { election, programs, publishedPrograms, routes: r, sphere } = ctx;
+const sphereCategories = sphere.categories;
+const sphereTotal = sphere.total;
+
+// Only parties with a program: the others have no measures to compare.
+const comparable = publishedPrograms.filter((program) => announcedMeasures(program).length > 0);
+const withoutProgram = programs.length - comparable.length;
+
+const rows = categories
+  .map((category) => {
+    const cells = comparable.map((program) => {
+      const count = announcedMeasures(program).filter((measure) => measure.categoryId === category.id).length;
+      return { program, count, share: (count / announcedMeasures(program).length) * 100 };
+    });
+    return {
+      category,
+      cells,
+      total: cells.reduce((sum, cell) => sum + cell.count, 0),
+      // Sort by the average weight of the topic in each program (not the total, which long programs dominate).
+      averageShare: cells.reduce((sum, cell) => sum + cell.share, 0) / cells.length,
+    };
+  })
+  .sort((a, b) => b.averageShare - a.averageShare);
+
+// Five steps: the stronger the background of the cell, the more weight the category has in the program.
+const steps = [
+  { upTo: 3, label: 'menos de 3 %' },
+  { upTo: 6, label: '3–6 %' },
+  { upTo: 10, label: '6–10 %' },
+  { upTo: 15, label: '10–15 %' },
+  { upTo: Infinity, label: '15 % o más' },
+];
+const stepOf = (share: number) => (share === 0 ? 0 : steps.findIndex((step) => share < step.upTo) + 1);
+const shareLabel = (share: number) => (share === 0 ? '–' : share < 1 ? '<1' : String(Math.round(share)));
+const shareDecimal = (share: number) => share.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+
+// The categories of the hero, from the biggest: the sphere of the home page opens here as a «rosa» (same
+// `view-transition-name`), one petal per category, with the list of the full names beside it.
+const categoryPetals = sphereCategories.map((category) => ({
+  id: category.id,
+  href: r.category(category.id),
+  name: category.name,
+  code: categories.find((item) => item.id === category.id)?.code ?? '',
+  count: category.count,
+  percent: shareDecimal((category.count / sphereTotal) * 100),
+}));
+---
+
+<BaseLayout
+  title="Categorías"
+  description={`Las medidas de todos los programas del ${election.shortName} agrupadas por categoría temática, con una tabla que compara el peso de cada tema en cada programa.`}
+  election={election}
+  markdown={ctx.id === DEFAULT_ELECTION_ID}
+  image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.categories : undefined}
+>
+  <section class="page-hero">
+    <div class="container hero-rose">
+      <CategoryRose
+        petals={categoryPetals}
+        defaultFigure={formatNumber(sphereTotal)}
+        defaultLabel="medidas"
+        unit="medidas"
+        label="Medidas por categoría, de más a menos. El área de cada pétalo es su número de medidas. Cada pétalo enlaza con las medidas de su categoría."
+      >
+        <div class="page-hero__text">
+          <Tag variant="ink">Taxonomía común</Tag>
+          <h1 class="headline">{categories.length} categorías</h1>
+          <p class="page-hero__lede">
+            La misma clasificación temática para todos los programas. Elige una categoría en la rosa o en la lista para
+            leer sus {formatNumber(sphereTotal)} medidas. La tabla, más abajo, compara qué parte de cada programa dedica a cada tema.
+          </p>
+        </div>
+      </CategoryRose>
+    </div>
+  </section>
+
+  <div class="container">
+    <SectionHeading title="El peso de cada tema">
+      <p>
+        Porcentaje de las medidas de cada programa que corresponden a cada categoría. Pulsa una casilla (o un partido, en el móvil) para ver esas
+        medidas. {withoutProgram > 0 && `No aparecen los ${withoutProgram} partidos sin programa analizado todavía.`}
+      </p>
+    </SectionHeading>
+
+    <Panel>
+      <div class="scale" aria-hidden="true">
+        <span class="scale__title">% del programa</span>
+        <span class="scale__step"><i data-step="0"></i>0</span>
+        {steps.map((step, index) => <span class="scale__step"><i data-step={index + 1}></i>{step.label}</span>)}
+      </div>
+      <div class="heat-filters" role="group" aria-label="Filtrar la tabla">
+        <label class="heat-filters__field" for="heat-category">
+          Categoría
+          <input id="heat-category" type="search" placeholder="Vivienda, Sanidad…" autocomplete="off" />
+        </label>
+        <div class="heat-filters__field multi" id="heat-multi">
+          <label for="heat-party">Partidos</label>
+          <div class="multi__box">
+            <span class="multi__chips" id="heat-chips"></span>
+            <input
+              id="heat-party"
+              type="text"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="heat-options"
+              aria-autocomplete="list"
+              placeholder="Busca y elige: PP, PSOE, ERC…"
+              autocomplete="off"
+            />
+          </div>
+          <ul class="multi__list" id="heat-options" role="listbox" aria-label="Partidos" aria-multiselectable="true" hidden>
+            {comparable.map((program) => (
+              <li
+                role="option"
+                id={`heat-option-${program.id}`}
+                aria-selected="false"
+                data-party={program.id}
+                data-acronym={program.acronym}
+                data-search={normalizeForSearch(`${program.acronym} ${program.partyName}`)}
+              >
+                <span class="multi__check" aria-hidden="true"></span>
+                <b>{program.acronym}</b>
+                <span class="multi__name">{program.partyName}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button type="button" class="heat-filters__reset" id="heat-reset" hidden>Quitar filtros</button>
+        <p class="heat-filters__summary" id="heat-summary" aria-live="polite"></p>
+      </div>
+      <p class="heat-empty" id="heat-empty" hidden>Ninguna categoría o partido coincide con los filtros.</p>
+      <p class="swipe-hint" aria-hidden="true">Desliza la tabla para ver todos los partidos <Icon name="arrow-right" inline /></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla: peso de cada categoría en cada programa">
+        <table class="heatmap" style={`--cols:${comparable.length}`}>
+          <caption class="sr-only">
+            Porcentaje de las medidas de cada programa en cada categoría. Filas: categorías, de más a menos peso medio.
+            Columnas: programas.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" class="heatmap__corner">Categoría</th>
+              {comparable.map((program) => (
+                <th scope="col" class="heatmap__party" data-party={program.id}>
+                  <a
+                    href={r.party(program.id)}
+                    data-tooltip={tooltip(
+                      program.partyName,
+                      `${formatNumber(announcedMeasures(program).length)} ${measureNoun(program, announcedMeasures(program).length)}`,
+                    )}
+                  >
+                    <span class:list={['heatmap__acronym', { 'heatmap__acronym--long': program.acronym.length > 7 }]}>{program.acronym.replace(/\+/g, '+​')}</span>
+                    <span class="heatmap__total">{formatNumber(announcedMeasures(program).length)}</span>
+                  </a>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ category, cells }) => (
+              <tr data-category-search={normalizeForSearch(`${category.code} ${category.name}`)}>
+                <th scope="row" class="heatmap__category">
+                  <a href={r.category(category.id)}>
+                    <span class="heatmap__code">{category.code}</span>
+                    {category.name}
+                  </a>
+                </th>
+                {cells.map(({ program, count, share }) => (
+                  <td class="heatmap__cell" data-step={stepOf(share)} data-party={program.id}>
+                    {count > 0 ? (
+                      <a
+                        href={r.measures(program.id, { category: category.id })}
+                        aria-label={`${program.acronym}, ${category.name}: ${count} ${measureNoun(program, count)}, ${shareDecimal(share)} % del programa`}
+                        data-tooltip={tooltip(
+                          `${program.acronym}: ${category.name}`,
+                          `${count} de ${formatNumber(announcedMeasures(program).length)} ${measureNoun(program, announcedMeasures(program).length)} (${shareDecimal(share)} %)`,
+                        )}
+                      >{shareLabel(share)}</a>
+                    ) : (
+                      <span aria-label={`${program.acronym}, ${category.name}: ninguna medida`}>–</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Phones: a table with this many columns does not fit, so each category is a list of parties, from more to less weight. -->
+      <div class="heatlist">
+        {rows.map(({ category, cells, total }) => {
+          const ranked = cells.filter((cell) => cell.count > 0).sort((a, b) => b.share - a.share);
+          const maxShare = Math.max(1, ...ranked.map((cell) => cell.share));
+          const lead = ranked[0];
+          return (
+            <details class="heatlist__category" data-category-search={normalizeForSearch(`${category.code} ${category.name}`)}>
+              <summary>
+                <span class="heatlist__name">{category.name}</span>
+                <span class="heatlist__lead">
+                  {lead ? `Más peso: ${lead.program.acronym} ${shareDecimal(lead.share)} %` : 'Ningún programa'}
+                </span>
+              </summary>
+              <p class="heatlist__about">{category.description}</p>
+              <ol class="heatlist__items">
+                {ranked.map(({ program, count, share }) => (
+                  <li data-party={program.id}>
+                    <a
+                      href={r.measures(program.id, { category: category.id })}
+                      aria-label={`${program.acronym}, ${category.name}: ${count} ${measureNoun(program, count)}, ${shareDecimal(share)} % del programa`}
+                    >
+                      <span class="heatlist__acronym">{program.acronym}</span>
+                      <span class="heatlist__bar" aria-hidden="true">
+                        <span data-step={stepOf(share)} style={`width: ${(share / maxShare) * 100}%`}></span>
+                      </span>
+                      <span class="heatlist__value">{shareDecimal(share)} %</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <a class="heatlist__all" href={r.category(category.id)}>
+                Ver las {formatNumber(total)} medidas de {category.name.toLowerCase()} <Icon name="arrow-right" inline />
+              </a>
+            </details>
+          );
+        })}
+      </div>
+    </Panel>
+
+    <div class="read-section">
+    <SectionHeading title="Las medidas por tema">
+      <p>Cada categoría reúne las medidas de todos los programas sobre ese tema.</p>
+    </SectionHeading>
+    <ul class="category-list">
+      {rows.map(({ category, cells, total }) => {
+        const top = cells.filter((cell) => cell.count > 0).sort((a, b) => b.count - a.count).slice(0, 3);
+        const programCount = cells.filter((cell) => cell.count > 0).length;
+        return (
+          <li>
+            <a class="category-card box box--interactive" href={r.category(category.id)}>
+              <span class="category-card__code">{category.code}</span>
+              <span class="category-card__body">
+                <h3>{category.name}</h3>
+                <p>{category.description}</p>
+                <span class="category-card__stats">
+                  <strong>{formatNumber(total)}</strong> medidas en {programCount} de {comparable.length} programas
+                </span>
+                {top.length > 0 && (
+                  <span class="category-card__top">
+                    Más medidas: {top.map((cell) => `${cell.program.acronym} (${cell.count})`).join(', ')}
+                  </span>
+                )}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { normalizeForSearch } from '@/lib/format';
+
+  const categoryInput = document.querySelector<HTMLInputElement>('#heat-category')!;
+  const partyInput = document.querySelector<HTMLInputElement>('#heat-party')!;
+  const multi = document.querySelector<HTMLElement>('#heat-multi')!;
+  const chips = document.querySelector<HTMLElement>('#heat-chips')!;
+  const listbox = document.querySelector<HTMLElement>('#heat-options')!;
+  const options = [...listbox.querySelectorAll<HTMLElement>('[role="option"]')];
+  const resetButton = document.querySelector<HTMLButtonElement>('#heat-reset')!;
+  const summary = document.querySelector<HTMLElement>('#heat-summary')!;
+  const emptyMessage = document.querySelector<HTMLElement>('#heat-empty')!;
+  const table = document.querySelector<HTMLTableElement>('.heatmap')!;
+  const wrap = table.closest<HTMLElement>('.table-wrap')!;
+  const rows = [...table.querySelectorAll<HTMLElement>('tbody tr')];
+  const partyCells = [...table.querySelectorAll<HTMLElement>('[data-party]')];
+  const totalParties = partyCells.filter((cell) => cell.tagName === 'TH').length;
+  const listCategories = [...document.querySelectorAll<HTMLElement>('.heatlist__category')];
+  const listItems = [...document.querySelectorAll<HTMLElement>('.heatlist__items [data-party]')];
+
+  // Parties picked in the combobox, in the order of the pick. No pick = all the parties.
+  const selected = new Set<string>();
+  let activeIndex = -1;
+
+  const visibleOptions = () => options.filter((option) => !option.hidden);
+
+  const setActive = (index: number) => {
+    const list = visibleOptions();
+    activeIndex = list.length ? (index + list.length) % list.length : -1;
+    for (const option of options) option.classList.remove('is-active');
+    const active = list[activeIndex];
+    if (active) {
+      active.classList.add('is-active');
+      active.scrollIntoView({ block: 'nearest' });
+      partyInput.setAttribute('aria-activedescendant', active.id);
+    } else {
+      partyInput.removeAttribute('aria-activedescendant');
+    }
+  };
+
+  const filterOptions = () => {
+    const query = normalizeForSearch(partyInput.value);
+    for (const option of options) option.hidden = !option.dataset.search!.includes(query);
+    setActive(0);
+  };
+
+  const setOpen = (open: boolean) => {
+    listbox.hidden = !open;
+    partyInput.setAttribute('aria-expanded', String(open));
+    if (open) filterOptions();
+  };
+
+  const renderChips = () => {
+    chips.replaceChildren(
+      ...[...selected].map((id) => {
+        const option = options.find((item) => item.dataset.party === id)!;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'multi__chip';
+        chip.dataset.party = id;
+        chip.setAttribute('aria-label', `Quitar ${option.dataset.acronym}`);
+        const label = document.createElement('span');
+        label.className = 'multi__chip-label';
+        label.textContent = option.dataset.acronym!;
+        const cross = document.createElement('span');
+        cross.className = 'multi__chip-remove';
+        cross.setAttribute('aria-hidden', 'true');
+        chip.append(label, cross);
+        return chip;
+      }),
+    );
+    for (const option of options) option.setAttribute('aria-selected', String(selected.has(option.dataset.party!)));
+  };
+
+  const apply = () => {
+    const categoryQuery = normalizeForSearch(categoryInput.value);
+    let visibleRows = 0;
+    for (const row of rows) {
+      row.hidden = !row.dataset.categorySearch!.includes(categoryQuery);
+      if (!row.hidden) visibleRows += 1;
+    }
+    for (const item of listCategories) item.hidden = !item.dataset.categorySearch!.includes(categoryQuery);
+    for (const item of listItems) item.hidden = selected.size > 0 && !selected.has(item.dataset.party!);
+    const visibleParties = selected.size || totalParties;
+    for (const cell of partyCells) cell.hidden = selected.size > 0 && !selected.has(cell.dataset.party!);
+    // The table width follows the columns that remain.
+    table.style.setProperty('--cols', String(visibleParties));
+    const filtered = Boolean(categoryQuery || selected.size);
+    const isEmpty = visibleRows === 0;
+    wrap.hidden = isEmpty;
+    emptyMessage.hidden = !isEmpty;
+    resetButton.hidden = !filtered;
+    summary.textContent = filtered
+      ? `${visibleRows} de ${rows.length} categorías y ${visibleParties} de ${totalParties} partidos`
+      : '';
+  };
+
+  const toggleParty = (id: string) => {
+    if (!selected.delete(id)) selected.add(id);
+    renderChips();
+    apply();
+  };
+
+  categoryInput.addEventListener('input', apply);
+  partyInput.addEventListener('input', () => setOpen(true));
+  partyInput.addEventListener('focus', () => setOpen(true));
+  partyInput.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (listbox.hidden) setOpen(true);
+      else setActive(activeIndex + (event.key === 'ArrowDown' ? 1 : -1));
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const active = visibleOptions()[activeIndex];
+      if (!listbox.hidden && active) toggleParty(active.dataset.party!);
+    } else if (event.key === 'Escape') {
+      if (!listbox.hidden) {
+        event.preventDefault();
+        setOpen(false);
+      }
+    } else if (event.key === 'Backspace' && !partyInput.value && selected.size) {
+      toggleParty([...selected].pop()!);
+    }
+  });
+  // The mouse down keeps the focus in the field, so the list stays open after a pick.
+  listbox.addEventListener('mousedown', (event) => event.preventDefault());
+  listbox.addEventListener('click', (event) => {
+    const option = (event.target as Element).closest<HTMLElement>('[role="option"]');
+    if (!option) return;
+    toggleParty(option.dataset.party!);
+    partyInput.focus();
+  });
+  chips.addEventListener('click', (event) => {
+    const chip = (event.target as Element).closest<HTMLElement>('[data-party]');
+    if (!chip) return;
+    toggleParty(chip.dataset.party!);
+    partyInput.focus();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!multi.contains(event.target as Node)) setOpen(false);
+  });
+  multi.addEventListener('focusout', (event) => {
+    if (!multi.contains(event.relatedTarget as Node | null)) setOpen(false);
+  });
+  resetButton.addEventListener('click', () => {
+    categoryInput.value = '';
+    partyInput.value = '';
+    selected.clear();
+    renderChips();
+    apply();
+    setOpen(false);
+    categoryInput.focus();
+  });
+</script>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; margin-bottom: 0; }
+  .page-hero__text { min-width: 0; container-type: inline-size; }
+  /* The «rosa»: the sphere of the home page, opened in petals. The heading and the list are at its left, so the
+     rose starts at the top of the page and fits in the window. Only the rose takes the transition from the sphere. */
+  .hero-rose :global(.rose__fig) { view-transition-name: sphere; }
+
+  /* The scale: a background that gets stronger with the weight. `data-step` picks the step (0 is no measure). */
+  .scale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-bottom: 14px;
+    font: 700 1rem var(--font-body);
+  }
+  .scale__step { display: inline-flex; align-items: center; gap: 8px; }
+  .scale i {
+    flex: none;
+    display: block;
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--heat, var(--color-paper));
+  }
+  .scale i[data-step='1'], .heatmap__cell[data-step='1'] { --heat: var(--color-heat-1); --on-heat: var(--color-on-heat-1); }
+  .scale i[data-step='2'], .heatmap__cell[data-step='2'] { --heat: var(--color-heat-2); --on-heat: var(--color-on-heat-2); }
+  .scale i[data-step='3'], .heatmap__cell[data-step='3'] { --heat: var(--color-heat-3); --on-heat: var(--color-on-heat-3); }
+  .scale i[data-step='4'], .heatmap__cell[data-step='4'] { --heat: var(--color-heat-4); --on-heat: var(--color-on-heat-4); }
+  .scale i[data-step='5'], .heatmap__cell[data-step='5'] { --heat: var(--color-heat-5); --on-heat: var(--color-on-heat-5); }
+
+  .heat-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px 20px;
+    margin-bottom: var(--space-4);
+  }
+  .heat-filters__field { display: grid; gap: 6px; font: 700 1rem var(--font-body); }
+  .heat-filters__field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: min(100%, 220px);
+    min-height: 48px;
+    border: var(--border-thin) solid var(--color-ink);
+    border-radius: 0;
+    padding: 7px 10px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 600 0.9375rem var(--font-body);
+  }
+  .heat-filters__field.multi { position: relative; flex: 1 1 320px; max-width: 560px; }
+  .multi__box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 5px 6px;
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .multi__box:focus-within { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .heat-filters__field .multi__box input {
+    flex: 1 1 140px;
+    width: auto;
+    min-width: 0;
+    min-height: 32px;
+    border: 0;
+    padding: 0 4px;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: var(--color-ink);
+    font: 600 0.9375rem var(--font-body);
+  }
+  .multi__chips { display: contents; }
+  /* The script makes the chips, so their rules are global, under the scoped box.
+     A chip: the acronym, and a square with a cross that removes it, apart by a thin line. */
+  .multi__box :global(.multi__chip) {
+    display: inline-flex;
+    align-items: stretch;
+    height: 36px;
+    padding: 0;
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font: 700 0.9375rem / 1 var(--font-body);
+    cursor: pointer;
+  }
+  .multi__box :global(.multi__chip-label) { display: flex; align-items: center; padding: 0 8px 0 9px; }
+  .multi__box :global(.multi__chip-remove) {
+    position: relative;
+    width: 34px;
+    border-left: var(--border-fine) solid currentColor;
+  }
+  /* The cross: two thin bars, drawn in the text color. */
+  .multi__box :global(.multi__chip-remove)::before,
+  .multi__box :global(.multi__chip-remove)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  .multi__box :global(.multi__chip-remove)::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .multi__box :global(.multi__chip:hover),
+  .multi__box :global(.multi__chip:focus-visible) { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .multi__box :global(.multi__chip:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 1px; }
+  .multi__list {
+    position: absolute;
+    z-index: var(--z-sticky);
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin: 4px 0 0;
+    padding: 0;
+    max-height: 280px;
+    overflow-y: auto;
+    list-style: none;
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-paper);
+    text-transform: none;
+    font-family: var(--font-body);
+  }
+  .multi__list[hidden] { display: none; }
+  .multi__list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 40px;
+    padding: 4px 10px;
+    color: var(--color-ink);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .multi__list li[hidden] { display: none; }
+  .multi__list li b { font: 700 1rem var(--font-body); flex: none; }
+  .multi__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+  .multi__list li.is-active, .multi__list li:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .multi__check { flex: none; width: 16px; height: 16px; border: var(--border-thin) solid currentColor; }
+  .multi__list li[aria-selected='true'] .multi__check {
+    background: currentColor;
+    box-shadow: inset 0 0 0 3px var(--color-paper);
+  }
+  .multi__list li.is-active[aria-selected='true'] .multi__check,
+  .multi__list li:hover[aria-selected='true'] .multi__check { box-shadow: inset 0 0 0 3px var(--color-highlight); }
+  .heat-filters__reset {
+    min-height: 48px;
+    padding: 7px var(--space-3);
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 700 1rem var(--font-body);
+    cursor: pointer;
+  }
+  .heat-filters__reset:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .heat-filters__reset[hidden], .heat-empty[hidden], .table-wrap[hidden], .heatmap [hidden] { display: none; }
+  .heat-filters__summary { margin: 0 0 10px auto; font: 700 1rem var(--font-body); }
+  .heat-empty { margin: 0; font-weight: 600; }
+  @media (max-width: 560px) {
+    .heat-filters { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .heat-filters__field input { min-width: 0; min-height: 48px; }
+    .heat-filters__summary { margin: 0; text-align: right; }
+  }
+
+  .table-wrap { position: relative; overflow-x: auto; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  .table-wrap:focus-visible { outline-offset: 2px; }
+  /* Fixed layout: the category column has one width and the party columns share the rest in equal parts. */
+  .heatmap {
+    --cat-w: 190px;
+    --cell-w: 72px;
+    border-collapse: separate;
+    border-spacing: 2px;
+    table-layout: fixed;
+    width: 100%;
+    min-width: calc(var(--cat-w) + var(--cols) * (var(--cell-w) + 2px));
+  }
+  .heatmap th, .heatmap td { padding: 0; }
+  /* A rule on the right of the fixed column. When the table scrolls, the cells slide under this column:
+     the rule is the edge where they are cut, so a cut cell does not look as if it had no border. */
+  .heatmap__corner,
+  .heatmap__category { border-right: var(--border-thin) solid var(--color-ink); }
+  .heatmap thead th { vertical-align: bottom; }
+  .heatmap__corner {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--color-paper);
+    text-align: left;
+    font: 700 1rem var(--font-body);
+    padding: 0 var(--space-2) 6px 0;
+    width: var(--cat-w);
+    /* Paper color over the 2px table spacing on every side, and 2px to the right, so scrolled cells never show in the gaps. */
+    box-shadow: 0 0 0 2px var(--color-paper), 2px 0 0 var(--color-paper);
+  }
+  .heatmap__party a {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 0 0 6px;
+    min-width: 0;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  /* The global link hover paints a yellow background: the text must be dark on it, in both themes. */
+  .heatmap__party a:hover,
+  .heatmap__party a:hover .heatmap__total,
+  .heatmap__category a:hover { color: var(--color-on-highlight); }
+  .heatmap__acronym { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; white-space: nowrap; }
+  /* A long acronym (MUNDO+JUSTO) is smaller and breaks after the "+", so its column is as wide as the others. */
+  .heatmap__acronym--long { font-size: 0.875rem; white-space: normal; overflow-wrap: anywhere; max-width: 100%; text-align: center; line-height: 1.1; }
+  .heatmap__total { font: 500 0.875rem var(--font-body); }
+  .heatmap__category {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--color-paper);
+    text-align: left;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    line-height: 1.2;
+    width: var(--cat-w);
+    /* Paper color over the 2px table spacing on every side, and 2px to the right, so scrolled cells never show in the gaps. */
+    box-shadow: 0 0 0 2px var(--color-paper), 2px 0 0 var(--color-paper);
+    overflow: hidden;
+  }
+  .heatmap__category a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) 10px var(--space-1) 0;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .heatmap__code {
+    flex: none;
+    min-width: 34px;
+    padding: 2px var(--space-1);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font: 700 0.875rem var(--font-body);
+    text-align: center;
+  }
+  .heatmap__cell { height: 40px; text-align: center; font: 700 0.9375rem var(--font-body); }
+  .heatmap__cell > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    min-height: 40px;
+    text-decoration: none;
+  }
+  /* The background of the cell gets stronger with the share of the program. The number stays as text. */
+  .heatmap__cell > a { background: var(--heat, transparent); color: var(--on-heat, var(--color-ink)); }
+  /* Cell under the pointer or with focus: it keeps its step and gets a frame of paper and ink inside it. */
+  .heatmap__cell a:hover,
+  .heatmap__cell a:focus-visible {
+    background: var(--heat, transparent);
+    color: var(--on-heat, var(--color-ink));
+    box-shadow: inset 0 0 0 var(--border-thick) var(--color-ink), inset 0 0 0 calc(var(--border-thick) + 2px) var(--color-paper);
+    text-decoration: underline;
+    outline: none;
+  }
+
+  .swipe-hint { display: none; margin: 0 0 var(--space-2); font: 700 1rem var(--font-body); }
+
+  /* The list of the phones. On a wide screen the table is shown, and the list is not. */
+  .heatlist { display: none; }
+  .heatlist__category { border-top: var(--border-fine) solid var(--color-ink); }
+  .heatlist__category:last-child { border-bottom: var(--border-thick) solid var(--color-ink); }
+  .heatlist__category[hidden] { display: none; }
+  .heatlist__category summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-3);
+    min-height: 56px;
+    padding: var(--space-2) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .heatlist__category summary::-webkit-details-marker { display: none; }
+  .heatlist__category summary::after {
+    content: '+';
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    font: 700 1.25rem var(--font-body);
+  }
+  .heatlist__category[open] summary::after { content: '–'; }
+  .heatlist__name { font-weight: 700; font-size: 1.0625rem; line-height: 1.2; }
+  .heatlist__lead { grid-column: 1; font: 500 1rem var(--font-body); }
+  .heatlist__about { margin: 0 0 var(--space-3); font-size: 1rem; }
+  .heatlist__all { display: block; margin: 0 0 var(--space-4); padding: var(--space-3) 0; font-weight: 700; font-size: 1rem; }
+  .heatlist__items { list-style: none; margin: 0; padding: 0 0 var(--space-3); }
+  .heatlist__items li[hidden] { display: none; }
+  .heatlist__items a {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) 3.5rem;
+    align-items: center;
+    column-gap: var(--space-2);
+    min-height: 40px;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .heatlist__items a:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .heatlist__acronym { font: 700 1rem var(--font-body); overflow-wrap: anywhere; line-height: 1.1; }
+  .heatlist__bar { height: 14px; }
+  .heatlist__bar > span {
+    display: block;
+    height: 100%;
+    color: var(--color-ink);
+    background-image: var(--trama-medium);
+    background-size: var(--trama-size);
+  }
+  .heatlist__value { text-align: right; font-size: 1rem; font-weight: 700; }
+
+  @media (max-width: 700px) {
+    .table-wrap, .swipe-hint { display: none; }
+    .heatlist { display: block; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+    /* The list already has each category, its text and its link: the second section would say the same. */
+    .read-section { display: none; }
+  }
+
+  .category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 22px;
+  }
+  .category-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: 18px;
+    height: 100%;
+  }
+  .category-card__code {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    line-height: 1;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: var(--space-2) var(--space-2) 6px;
+    height: fit-content;
+    font-weight: 900;
+  }
+  .category-card__body { display: grid; gap: var(--space-2); align-content: start; }
+  .category-card h3 { font-size: 2.25rem; margin: 0; overflow-wrap: anywhere; }
+  .category-card p { font-size: 1rem; margin: 0; }
+  .category-card__stats { font-size: 1rem; }
+  .category-card__stats strong { font-weight: 700; font-size: 1.125rem; }
+  .category-card__top { font-size: 1rem; }
+</style>

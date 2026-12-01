@@ -35,9 +35,67 @@ const relationSchema = z
     };
   });
 
-const relations = z.object({ relaciones: z.array(relationSchema) }).parse(rawRelations).relaciones;
+export interface Relation {
+  id: string;
+  jointList?: Program;
+  parties: Program[];
+  chambers: ('congress' | 'senate')[];
+  provinceCodes: string[];
+  note?: string;
+  isCoalition: boolean;
+  partners: Program[];
+}
 
-export type Relation = (typeof relations)[number] & { partners: Program[] };
+export function createRelations(raw: unknown, programList: Program[]) {
+  const byId = new Map(programList.map((p) => [p.id, p]));
+  const lookup = (id: string) => {
+    const found = byId.get(id);
+    if (!found) throw new Error(`Unknown program in relations: ${id}`);
+    return found;
+  };
+  const schema = z
+    .object({
+      id: z.string(),
+      lista: z.string().optional(),
+      partidos: z.array(z.string()).min(1),
+      camaras: z.array(z.enum(['congreso', 'senado'])).min(1),
+      provincias: z.array(z.string()).optional(),
+      nota: z.string().optional(),
+      coalicion: z.boolean().optional(),
+    })
+    .transform((item) => {
+      const jointList = item.lista ? lookup(item.lista) : undefined;
+      const members = item.partidos.map(lookup);
+      return {
+        id: item.id,
+        jointList,
+        parties: unique([...(jointList ? [jointList] : []), ...members]),
+        chambers: item.camaras.map((chamber) => (chamber === 'congreso' ? ('congress' as const) : ('senate' as const))),
+        provinceCodes: item.provincias ?? [],
+        note: item.nota,
+        isCoalition: item.coalicion ?? false,
+      };
+    });
+  const list = z.object({ relaciones: z.array(schema) }).parse(raw).relaciones;
+
+  const relationsOf = (program: Program): Relation[] =>
+    list
+      .filter((relation) => relation.parties.some((party) => party.id === program.id))
+      .map((relation) => ({ ...relation, partners: relation.parties.filter((party) => party.id !== program.id) }));
+
+  const jointListMembers = (program: Program): { members: Program[]; ownList: boolean } | null => {
+    const own = list.filter((relation) => relation.jointList?.id === program.id);
+    const coalitions = list.filter((relation) => relation.isCoalition && relation.parties.some((party) => party.id === program.id));
+    const found = own.length > 0 ? own : coalitions;
+    if (found.length === 0) return null;
+    const members = unique(found.flatMap((relation) => relation.parties.filter((party) => party.id !== program.id)));
+    return { members, ownList: own.length > 0 };
+  };
+
+  return { relations: list, relationsOf, jointListMembers };
+}
+
+const relations = z.object({ relaciones: z.array(relationSchema) }).parse(rawRelations).relaciones;
 
 /** The relations of one party, each with the other parties of the relation. */
 export function relationsOf(program: Program): Relation[] {

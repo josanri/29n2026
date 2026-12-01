@@ -1,14 +1,19 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { programSchema } from './lib/program-schema';
+import { createProgramSchema, programSchema } from './lib/program-schema';
 import { debateSchema } from './lib/debate';
 
 /** One JSON file per party program. The schema validates it and maps it to the English model.
  *  Astro caches parsed entries and only clears them when this file changes: after editing
- *  `program-schema.ts`, touch this line too (schema v2: «documents»). */
+ *  `program-schema.ts`, touch this line too (schema v3: election-scoped `documentUrl`). */
 const programs = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/data/2026/generales/programas' }),
   schema: programSchema,
+});
+
+const programs2023 = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/data/2023/generales/programas' }),
+  schema: createProgramSchema('2023/generales'),
 });
 
 /** One JSON file per debate, written by `scripts/`. Read it with `debates` from `@/lib/debates`.
@@ -18,4 +23,4 @@ const debates = defineCollection({
   schema: debateSchema,
 });
 
-export const collections = { programs, debates };
+export const collections = { programs, programs2023, debates };

@@ -6,7 +6,7 @@
  * domain model. Code outside this file never sees a Spanish key.
  */
 import { z } from 'astro/zod';
-import { withBase } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, withElectionBase, withSiteBase } from '@/lib/routes';
 
 const measureSchema = z
   .object({
@@ -107,83 +107,90 @@ const deadlineSchema = z
   .object({ plazo: z.string(), texto: z.string(), medida: z.number() })
   .transform((raw) => ({ deadline: raw.plazo, text: raw.texto, measureNumber: raw.medida }));
 
-export const programSchema = z
-  .object({
-    id: z.string(),
-    partido: z.string(),
-    siglas: z.string(),
-    comunidad: z.string().optional(),
-    observaciones: z.array(z.string()).optional(),
-    vacio: z.boolean().optional(),
-    coalicion: z.boolean().optional(),
-    color: z.string(),
-    colorClaro: z.string(),
-    programa: z.string(),
-    subtitulo: z.string(),
-    elecciones: z.string().optional(),
-    pdf: z.string(),
-    fuentePdf: z.string().optional(),
-    paginas: z.number().optional(),
-    fechaPdf: z.string().optional(),
-    fechaFuente: z.string().optional(),
-    tipoDocumento: z.enum(['pdf', 'web']).optional(),
-    origenMedidas: z.enum(['pdf', 'web']).optional(),
-    unidadMedida: z.string().optional(),
-    unidadMedidas: z.string().optional(),
-    pdfResumen: z.string().optional(),
-    /** A program published as several PDF (D21): the reader picks one in a dialog. */
-    documentos: z
-      .array(z.object({ titulo: z.string(), pdf: z.string(), nombreDescarga: z.string(), paginas: z.number().optional() }))
-      .optional(),
-    presentacion: z.object({ titulo: z.string(), texto: z.string() }),
-    cifras: z.array(keyFigureSchema),
-    plazos: z.array(deadlineSchema),
-    ordenPlazos: z.array(z.string()),
-    verbos: z.array(z.object({ verbo: z.string(), n: z.number() })),
-    bloques: z.array(blockSchema),
-    secciones: z.array(sectionSchema),
-    medidas: z.array(measureSchema),
-  })
-  .transform((raw) => ({
-    id: raw.id,
-    partyName: raw.partido,
-    acronym: raw.siglas,
-    region: raw.comunidad,
-    notes: raw.observaciones ?? [],
-    /** `false` when the party has not published a program yet. */
-    hasProgram: !raw.vacio,
-    isCoalition: raw.coalicion ?? false,
-    color: raw.color,
-    lightColor: raw.colorClaro,
-    programName: raw.programa,
-    subtitle: raw.subtitulo,
-    election: raw.elecciones,
-    documentUrl: withBase(raw.pdf),
-    sourceUrl: raw.fuentePdf,
-    pageCount: raw.paginas,
-    documentDate: raw.fechaPdf,
-    sourceDate: raw.fechaFuente,
-    documentType: raw.tipoDocumento ?? 'pdf',
-    measureOrigin: raw.origenMedidas ?? 'pdf',
-    measureUnit: raw.unidadMedida ?? 'medida',
-    measureUnitPlural: raw.unidadMedidas ?? 'medidas',
-    summaryUrl: raw.pdfResumen ? withBase(raw.pdfResumen) : raw.pdfResumen,
-    documents: (raw.documentos ?? []).map((doc) => ({
-      title: doc.titulo,
-      url: withBase(doc.pdf),
-      file: doc.pdf,
-      downloadName: doc.nombreDescarga,
-      pageCount: doc.paginas,
-    })),
-    introduction: { title: raw.presentacion.titulo, text: raw.presentacion.texto },
-    figures: raw.cifras,
-    deadlines: raw.plazos,
-    deadlineOrder: raw.ordenPlazos,
-    verbs: raw.verbos.map(({ verbo, n }) => ({ verb: verbo, count: n })),
-    blocks: raw.bloques,
-    sections: raw.secciones,
-    measures: raw.medidas,
-  }));
+export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
+  const resolveAsset = (path: string) =>
+    path.startsWith(`/${electionId}/`) ? withSiteBase(path) : withElectionBase(electionId, path);
+
+  return z
+    .object({
+      id: z.string(),
+      partido: z.string(),
+      siglas: z.string(),
+      comunidad: z.string().optional(),
+      observaciones: z.array(z.string()).optional(),
+      vacio: z.boolean().optional(),
+      coalicion: z.boolean().optional(),
+      color: z.string(),
+      colorClaro: z.string(),
+      programa: z.string(),
+      subtitulo: z.string(),
+      elecciones: z.string().optional(),
+      pdf: z.string(),
+      fuentePdf: z.string().optional(),
+      paginas: z.number().optional(),
+      fechaPdf: z.string().optional(),
+      fechaFuente: z.string().optional(),
+      tipoDocumento: z.enum(['pdf', 'web']).optional(),
+      origenMedidas: z.enum(['pdf', 'web']).optional(),
+      unidadMedida: z.string().optional(),
+      unidadMedidas: z.string().optional(),
+      pdfResumen: z.string().optional(),
+      /** A program published as several PDF (D21): the reader picks one in a dialog. */
+      documentos: z
+        .array(z.object({ titulo: z.string(), pdf: z.string(), nombreDescarga: z.string(), paginas: z.number().optional() }))
+        .optional(),
+      presentacion: z.object({ titulo: z.string(), texto: z.string() }),
+      cifras: z.array(keyFigureSchema),
+      plazos: z.array(deadlineSchema),
+      ordenPlazos: z.array(z.string()),
+      verbos: z.array(z.object({ verbo: z.string(), n: z.number() })),
+      bloques: z.array(blockSchema),
+      secciones: z.array(sectionSchema),
+      medidas: z.array(measureSchema),
+    })
+    .transform((raw) => ({
+      id: raw.id,
+      partyName: raw.partido,
+      acronym: raw.siglas,
+      region: raw.comunidad,
+      notes: raw.observaciones ?? [],
+      /** `false` when the party has not published a program yet. */
+      hasProgram: !raw.vacio,
+      isCoalition: raw.coalicion ?? false,
+      color: raw.color,
+      lightColor: raw.colorClaro,
+      programName: raw.programa,
+      subtitle: raw.subtitulo,
+      election: raw.elecciones,
+      documentUrl: resolveAsset(raw.pdf),
+      sourceUrl: raw.fuentePdf,
+      pageCount: raw.paginas,
+      documentDate: raw.fechaPdf,
+      sourceDate: raw.fechaFuente,
+      documentType: raw.tipoDocumento ?? 'pdf',
+      measureOrigin: raw.origenMedidas ?? 'pdf',
+      measureUnit: raw.unidadMedida ?? 'medida',
+      measureUnitPlural: raw.unidadMedidas ?? 'medidas',
+      summaryUrl: raw.pdfResumen ? resolveAsset(raw.pdfResumen) : raw.pdfResumen,
+      documents: (raw.documentos ?? []).map((doc) => ({
+        title: doc.titulo,
+        url: resolveAsset(doc.pdf),
+        file: doc.pdf,
+        downloadName: doc.nombreDescarga,
+        pageCount: doc.paginas,
+      })),
+      introduction: { title: raw.presentacion.titulo, text: raw.presentacion.texto },
+      figures: raw.cifras,
+      deadlines: raw.plazos,
+      deadlineOrder: raw.ordenPlazos,
+      verbs: raw.verbos.map(({ verbo, n }) => ({ verb: verbo, count: n })),
+      blocks: raw.bloques,
+      sections: raw.secciones,
+      measures: raw.medidas,
+    }));
+}
+
+export const programSchema = createProgramSchema();
 
 export type Program = z.output<typeof programSchema>;
 export type Measure = Program['measures'][number];

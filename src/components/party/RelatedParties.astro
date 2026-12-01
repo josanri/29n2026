@@ -1,15 +1,19 @@
 ---
 /** Parties that run together with this one (joint list or coalition), with links to their pages. */
 import type { Program } from '@/lib/programs';
-import { chamberLabel, provincesLabel, relationsOf } from '@/lib/relations';
-import { routes } from '@/lib/routes';
+import { chamberLabel, provincesLabel } from '@/lib/relations';
+import { DEFAULT_ELECTION_ID } from '@/lib/routes';
+import { getGeneralElection } from '@/lib/general-election';
 
 interface Props {
   program: Program;
+  electionId?: string;
 }
 
-const { program } = Astro.props;
-const relations = relationsOf(program);
+const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const ctx = getGeneralElection(electionId);
+const r = ctx.routes;
+const relations = ctx.relations.relationsOf(program);
 ---
 
 {
@@ -27,7 +31,7 @@ const relations = relationsOf(program);
               {relation.partners.map((partner, index) => (
                 <>
                   {index > 0 && ', '}
-                  <a href={routes.party(partner.id)}>
+                  <a href={r.party(partner.id)}>
                     {partner.acronym}
                     {partner.partyName !== partner.acronym && <span class="sr-only"> ({partner.partyName})</span>}
                   </a>

@@ -11,16 +11,18 @@ import type { Program, Measure } from '@/lib/programs';
 import { categoryById } from '@/lib/taxonomy';
 import { measureNoun, padNumber, percentOf } from '@/lib/format';
 import { blockColor } from '@/lib/blocks';
-import { routes } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, routesFor } from '@/lib/routes';
 import { tooltip } from '@/lib/tooltip';
 import Bilingual from '@/components/ui/Bilingual.astro';
 import { translatedBlockTitle, translatedPhraseTitle, translatedSectionTitle } from '@/lib/translations';
 
 interface Props {
   program: Program;
+  electionId?: string;
 }
 
-const { program } = Astro.props;
+const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const r = routesFor(electionId);
 
 const groups = program.blocks.map((block) => {
   const sections = program.sections
@@ -51,7 +53,7 @@ const cellTooltip = (measure: Measure) =>
     : tooltip(`Nº ${measure.number} · ${categoryById[measure.categoryId].code}`, measure.phraseTitle);
 // The same tooltip in Spanish, for a program with a translation.
 const cellTooltipEs = (measure: Measure) => {
-  const title = measure.isPending ? null : translatedPhraseTitle(program.id, measure.number);
+  const title = measure.isPending ? null : translatedPhraseTitle(program.id, measure.number, electionId);
   return title ? tooltip(`Nº ${measure.number} · ${categoryById[measure.categoryId].code}`, title) : undefined;
 };
 ---
@@ -63,9 +65,9 @@ const cellTooltipEs = (measure: Measure) => {
     <ol class="measure-map__mini">
       {groups.map(({ block, sections, total }) => (
         <li style={`--block-color:${blockColor(block.id).color};--block-on:${blockColor(block.id).on}`}>
-          <a href={routes.block(program.id, block.id)}>
+          <a href={r.block(program.id, block.id)}>
             <span class="measure-map__mini-number">{padNumber(block.id)}</span>
-            <span class="measure-map__mini-title"><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id)} /></span>
+            <span class="measure-map__mini-title"><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id, electionId)} /></span>
             <span class="measure-map__mini-count">{total}</span>
             <span class="measure-map__mini-dots" aria-hidden="true">
               {sections.flatMap(({ measures }) => measures).map((measure) => <i class:list={{ 'is-pending': measure.isPending }} />)}
@@ -87,13 +89,13 @@ const cellTooltipEs = (measure: Measure) => {
   {
     groups.map(({ block, sections, total }) => (
       <section class="measure-map__block" style={`--block-color:${blockColor(block.id).color};--block-on:${blockColor(block.id).on}`}>
-        <a class="measure-map__number" href={routes.block(program.id, block.id)} aria-label={`Bloque ${block.id}: ${block.title}`}>
+        <a class="measure-map__number" href={r.block(program.id, block.id)} aria-label={`Bloque ${block.id}: ${block.title}`}>
           {padNumber(block.id)}
         </a>
         <div class="measure-map__body">
           <div class="measure-map__head">
             <h4 class="measure-map__title">
-              <a href={routes.block(program.id, block.id)}><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id)} /></a>
+              <a href={r.block(program.id, block.id)}><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id, electionId)} /></a>
             </h4>
             <span class="measure-map__total">
               {total} {measureNoun(program, total)}
@@ -114,7 +116,7 @@ const cellTooltipEs = (measure: Measure) => {
                 <a
                   class:list={['measure-map__cell', { 'is-pending': measure.isPending }]}
                   data-number={measure.number}
-                  href={routes.measure(program.id, measure.number)}
+                  href={r.measure(program.id, measure.number)}
                   aria-label={cellLabel(measure)}
                   data-tooltip={cellTooltip(measure)}
                   data-tooltip-es={cellTooltipEs(measure)}
@@ -126,8 +128,8 @@ const cellTooltipEs = (measure: Measure) => {
               {sections.map(({ section, measures }) => (
                 <div class:list={['measure-map__row', { 'measure-map__row--tag': section.id.length > 4 }]}>
                   <span class="measure-map__id">{section.id}</span>
-                  <a class="measure-map__section" href={routes.section(program.id, block.id, section.id)}>
-                    <Bilingual orig={section.phraseTitle} es={translatedSectionTitle(program.id, section.id)} />
+                  <a class="measure-map__section" href={r.section(program.id, block.id, section.id)}>
+                    <Bilingual orig={section.phraseTitle} es={translatedSectionTitle(program.id, section.id, electionId)} />
                   </a>
                   <span class="measure-map__count">{measures.length}</span>
                   <div class="measure-map__cells">
@@ -135,7 +137,7 @@ const cellTooltipEs = (measure: Measure) => {
                       <a
                         class:list={['measure-map__cell', { 'is-pending': measure.isPending }]}
                         data-number={measure.number}
-                        href={routes.measure(program.id, measure.number)}
+                        href={r.measure(program.id, measure.number)}
                         aria-label={cellLabel(measure)}
                         data-tooltip={cellTooltip(measure)}
                         data-tooltip-es={cellTooltipEs(measure)}

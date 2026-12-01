@@ -7,9 +7,15 @@ import { withReview } from './review';
 export type { Program, Measure, Block, Section, KeyFigure, DeadlineEntry } from './program-schema';
 
 const entries = await getCollection('programs');
+const entries2023 = await getCollection('programs2023');
 
 // Each program goes through the review: corrected categories and repeals.
 export const programs: Program[] = entries.map((entry) => withReview(entry.data)).sort((a, b) => compareText(a.acronym, b.acronym));
+export const programs2023: Program[] = entries2023.map((entry) => entry.data).sort((a, b) => compareText(a.acronym, b.acronym));
+
+export function programsFor(electionId: string): Program[] {
+  return electionId === '2023/generales' ? programs2023 : programs;
+}
 
 export function getProgram(id: string): Program {
   const program = programs.find((candidate) => candidate.id === id);

@@ -8,16 +8,21 @@
 import type { Program } from '@/lib/programs';
 import { geography, MAP_HIT_MARGIN } from '@/lib/geography';
 import { PAPER, shiftForContrast } from '@/lib/color';
-import { routes } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { tooltip } from '@/lib/tooltip';
-import { partyResults } from '@/lib/party-results';
+import { getGeneralElection } from '@/lib/general-election';
 
 interface Props {
   program: Program;
+  electionId?: string;
 }
-const { program } = Astro.props;
+const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const ctx = getGeneralElection(electionId);
+const r = ctx.routes;
+const isDefinitive = ctx.results.config.status === 'definitivo';
+const showDelta2023 = ctx.id === '2026/generales';
 
-const result = partyResults(program);
+const result = ctx.partyResults(program);
 const rows = result?.provinces ?? [];
 const running = rows.filter((row) => row.runs);
 const show = Boolean(result);
@@ -25,7 +30,7 @@ const seats = result?.seats ?? 0;
 const nationalVotes = result?.votes ?? 0;
 const nationalShare = result?.share ?? 0;
 const counted = result?.counted ?? 0;
-const hasCatalog = result?.seats2023 !== null && result?.seats2023 !== undefined;
+const hasCatalog = showDelta2023 && result?.seats2023 !== null && result?.seats2023 !== undefined;
 const change = seats - (result?.seats2023 ?? 0);
 
 const number = (value: number) => value.toLocaleString('es-ES');
@@ -44,11 +49,11 @@ const { canaryIslands, cityInset } = geography;
 
 {show && (
   <figure class="results" style={`--results-light:${colorForLight}; --results-dark:${colorForDark}`}>
-    <p class="results__kicker">Resultados del 29N · Congreso</p>
+    <p class="results__kicker">Resultados del {ctx.election.shortName} · Congreso</p>
     <dl class="results__figures">
       <div><dt>Escaños</dt><dd><b>{seats}</b>{hasCatalog && <span>{change === 0 ? 'igual que en 2023' : `${change > 0 ? '+' : '−'}${Math.abs(change)} sobre 2023`}</span>}</dd></div>
       <div><dt>Votos</dt><dd><b>{number(nationalVotes)}</b><span>{percent(nationalShare)} en España</span></dd></div>
-      <div><dt>Escrutado</dt><dd><b>{percent(counted)}</b><span>datos provisionales, {updated}</span></dd></div>
+      <div><dt>Escrutado</dt><dd><b>{percent(counted)}</b><span>{isDefinitive ? 'escrutinio general' : `datos provisionales, ${updated}`}</span></dd></div>
     </dl>
     <svg class="results__map" viewBox={`0 0 ${geography.width} ${geography.height}`} role="group" aria-label={`Mapa de España: porcentaje de voto de ${program.acronym} en cada provincia, de ${percent(low)} a ${percent(high)}`}>
       <rect class="results__frame" x={canaryIslands.x} y={canaryIslands.y} width={canaryIslands.width} height={canaryIslands.height} />
@@ -65,7 +70,7 @@ const { canaryIslands, cityInset } = geography;
         return (
           <a
             class="results__province"
-            href={routes.results(province.code)}
+            href={r.results(province.code)}
             aria-label={`${province.name}: ${percent(row.share)}${row.seats ? `, ${row.seats} ${row.seats === 1 ? 'escaño' : 'escaños'}` : ''}. Ver los resultados`}
             data-tooltip={tooltip(province.name, `${number(row.votes)} votos (${percent(row.share)})`, row.seats ? `${row.seats} ${row.seats === 1 ? 'escaño' : 'escaños'}` : 'Sin escaño', `Escrutado: ${percent(row.counted)}`)}
           >
@@ -85,7 +90,7 @@ const { canaryIslands, cityInset } = geography;
       {withSeatsRows.length > 0 && (
         <p class="results__seats"><b>Escaños por provincia:</b> {withSeatsRows.map((row) => `${row.name} ${row.seats}`).join(' · ')}.</p>
       )}
-      <p class="results__credit">Resultados provisionales del Ministerio del Interior. <a href={routes.results()}>Todos los resultados</a>.</p>
+      <p class="results__credit">{isDefinitive ? 'Resultados oficiales del Ministerio del Interior.' : 'Resultados provisionales del Ministerio del Interior.'} <a href={r.results()}>Todos los resultados</a>.</p>
     </figcaption>
   </figure>
 )}

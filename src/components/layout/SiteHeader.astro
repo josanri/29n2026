@@ -1,8 +1,7 @@
 ---
 import { publishedFirst, type Program } from '@/lib/programs';
-import { nationalPrograms, regionalPrograms, regionalRegions, regionalProgramsIn } from '@/lib/presence';
 import { routes, routesFor } from '@/lib/routes';
-import { jointListMembers } from '@/lib/relations';
+import { getGeneralElection } from '@/lib/general-election';
 import { categories } from '@/lib/taxonomy';
 import Wordmark from './Wordmark.astro';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
@@ -42,7 +41,17 @@ const path = Astro.url.pathname;
 // The full menu of a general election (programs, results, polls, debates), or a short menu for an election whose
 // site has only some sections (`election.sections`).
 const fullSite = election.sections.includes('generales');
-const isCurrent = (program: Program) => path.startsWith(routes.party(program.id));
+const ctx = fullSite ? getGeneralElection(election.id) : null;
+const r = ctx?.routes ?? electionRoutes;
+const { nationalPrograms, regionalPrograms, regionalRegions, regionalProgramsIn } = ctx?.presence ?? {
+  nationalPrograms: [] as Program[],
+  regionalPrograms: [] as Program[],
+  regionalRegions: [] as string[],
+  regionalProgramsIn: () => [] as Program[],
+};
+const jointListMembers = ctx ? ctx.relations.jointListMembers : () => null;
+const features = ctx?.features;
+const isCurrent = (program: Program) => path.startsWith(r.party(program.id));
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 const slug = (text: string) =>
   text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -52,7 +61,7 @@ const nationalSorted = publishedFirst(nationalPrograms);
 const nationalGroups = [
   { title: 'Con programa analizado', parties: nationalSorted.filter((party) => party.hasProgram) },
   { title: 'Listas conjuntas, sin programa propio', parties: nationalSorted.filter((party) => !party.hasProgram && jointListMembers(party)) },
-  { title: 'Sin programa publicado', parties: nationalSorted.filter((party) => !party.hasProgram && !jointListMembers(party)) },
+  { title: 'Sin programa analizado', parties: nationalSorted.filter((party) => !party.hasProgram && !jointListMembers(party)) },
 ].filter((group) => group.parties.length > 0);
 const regions = regionalRegions.map((region) => {
   const parties = publishedFirst(regionalProgramsIn(region));
@@ -67,19 +76,23 @@ const regions = regionalRegions.map((region) => {
 // The region that the panel shows first: the region of the party of this page, else the first region.
 const activeRegion = (regions.find((region) => region.parties.some(isCurrent)) ?? regions[0])?.id;
 const programsCurrent =
-  nationalPrograms.some(isCurrent) || regionalPrograms.some(isCurrent) || path.startsWith(routes.categories());
+  nationalPrograms.some(isCurrent) || regionalPrograms.some(isCurrent) || path.startsWith(r.categories());
 
 // ---- «Previsiones»: the polls and the simulator, the two ways to look ahead at the result ----
 const toolLinks = [
+  ...(features?.hasPolls
+    ? [
+        {
+          href: r.polls(),
+          label: 'Encuestas',
+          text: 'Sondeos y su evolución',
+          // A line that goes up and down over an axis.
+          icon: '<path d="M2 2v12h12"/><path d="m5 9.5 2.5-3.5 2.5 2 3.5-4.5"/>',
+        },
+      ]
+    : []),
   {
-    href: routes.polls(),
-    label: 'Encuestas',
-    text: 'Sondeos y su evolución',
-    // A line that goes up and down over an axis.
-    icon: '<path d="M2 2v12h12"/><path d="m5 9.5 2.5-3.5 2.5 2 3.5-4.5"/>',
-  },
-  {
-    href: routes.simulator(),
+    href: r.simulator(),
     label: 'Simulador',
     text: 'Reparte los escaños con tus porcentajes',
     icon: '<path d="M2 12.5a6 6 0 0 1 12 0"/><circle cx="5.2" cy="11.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="8" cy="9.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="10.8" cy="11.5" r="1.25" fill="currentColor" stroke="none"/>',
@@ -89,22 +102,26 @@ const toolLinks = [
 // ---- «Guía»: the dates and how to vote ----
 const guideLinks = [
   {
-    href: routes.calendar(),
+    href: r.calendar(),
     label: 'Calendario',
     text: 'Fechas clave y horario',
     icon: '<rect x="2" y="3.5" width="12" height="10.5"/><path d="M2 7h12M5.5 1.5v2M10.5 1.5v2"/><rect x="8.8" y="9.3" width="2.7" height="2.7" fill="currentColor" stroke="none"/>',
   },
+  ...(features?.hasInfo
+    ? [
+        {
+          href: r.info(),
+          label: 'Info',
+          text: 'Cómo votar y el escrutinio',
+          // A circle with an «i»: a solid square dot and a stem, matching the site icons.
+          icon: '<circle cx="8" cy="8" r="6"/><rect x="6.9" y="4.3" width="2.2" height="2.2" fill="currentColor" stroke="none"/><path d="M8 8.2v3.5"/>',
+        },
+      ]
+    : []),
   {
-    href: routes.info(),
-    label: 'Info',
-    text: 'Cómo votar y el escrutinio',
-    // A circle with an «i»: a solid square dot and a stem, matching the site icons.
-    icon: '<circle cx="8" cy="8" r="6"/><rect x="6.9" y="4.3" width="2.2" height="2.2" fill="currentColor" stroke="none"/><path d="M8 8.2v3.5"/>',
-  },
-  {
-    href: routes.allElections(),
+    href: r.allElections(),
     label: 'Todas las elecciones',
-    text: '2026, 2027 y próximas citas',
+    text: '2023, 2026, 2027 y próximas citas',
     icon: '<path d="M2 6 8 2.5 14 6z"/><path d="M4.5 8.5v4.5M8 8.5v4.5M11.5 8.5v4.5M2 13.5h12"/>',
   },
 ];
@@ -115,18 +132,21 @@ const guideCurrent = guideLinks.some((link) => path.startsWith(link.href));
 // A draft debate shows only on the dev server.
 const debateDay = (date: string) =>
   new Date(`${date}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const siteDebates = debates.map((debate) => {
-  const names = debate.speakers
-    .filter((speaker) => speaker.words > 0 && speaker.partyId)
-    .map((speaker) => speaker.name.split(' ').slice(-1)[0]);
-  const who = names.length > 1 ? `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}` : names.join('');
-  return {
-    href: routes.debate(debate.slug),
-    name: debate.title,
-    text: [debate.date && debateDay(debate.date), debate.channel, who].filter(Boolean).join(' · '),
-  };
-});
-const mixCurrent = path.startsWith(routes.debate()) || path.startsWith(routes.tests());
+const siteDebates = features?.hasDebates
+  ? debates.map((debate) => {
+      const names = debate.speakers
+        .filter((speaker) => speaker.words > 0 && speaker.partyId)
+        .map((speaker) => speaker.name.split(' ').slice(-1)[0]);
+      const who = names.length > 1 ? `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}` : names.join('');
+      return {
+        href: r.debate(debate.slug),
+        name: debate.title,
+        text: [debate.date && debateDay(debate.date), debate.channel, who].filter(Boolean).join(' · '),
+      };
+    })
+  : [];
+const showMix = Boolean(features?.hasDebates || features?.hasTests);
+const mixCurrent = showMix && (path.startsWith(r.debate()) || path.startsWith(r.tests()));
 
 // Icons: the inner markup of a 16×16 stroke SVG (shared with the front page).
 const icons = navIcons;
@@ -187,7 +207,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
                 <span class="nav-row__count">{plural(regions.length, 'comunidad', 'comunidades')}</span>
                 <svg class="nav-row__go" viewBox="0 0 9 14" aria-hidden="true" set:html={chevronRight} />
               </button>
-              <a class="nav-row" href={routes.categories()} aria-current={path.startsWith(routes.categories()) ? 'page' : undefined}>
+              <a class="nav-row" href={r.categories()} aria-current={path.startsWith(r.categories()) ? 'page' : undefined}>
                 <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.categories} />
                 <span class="nav-row__label">Por tema</span>
                 <span class="nav-row__count">{plural(categories.length, 'categoría', 'categorías')}</span>
@@ -206,7 +226,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
                   <div class="party-list party-list--two">
                     {group.parties.map((party) => (
                       <a
-                        href={routes.party(party.id)}
+                        href={r.party(party.id)}
                         class:list={{ 'is-unpublished': !party.hasProgram }}
                         aria-current={isCurrent(party) ? 'page' : undefined}
                         style={`--party-color:${party.color}`}
@@ -259,14 +279,14 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
                   <div class="party-list">
                     {region.parties.map((party) => (
                       <a
-                        href={routes.party(party.id)}
+                        href={r.party(party.id)}
                         class:list={{ 'is-unpublished': !party.hasProgram }}
                         aria-current={isCurrent(party) ? 'page' : undefined}
                         style={`--party-color:${party.color}`}
                       >
                         <b>{party.acronym}</b>
                         <span>{party.partyName}</span>
-                        {!party.hasProgram && <small>{jointListMembers(party) ? 'Lista conjunta' : 'Sin programa'}</small>}
+                        {!party.hasProgram && <small>{jointListMembers(party) ? 'Lista conjunta' : 'Sin analizar'}</small>}
                       </a>
                     ))}
                   </div>
@@ -274,7 +294,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
               ))}
             </div>
 
-            <a class="programs__topics" href={routes.categories()} aria-current={path.startsWith(routes.categories()) ? 'page' : undefined}>
+            <a class="programs__topics" href={r.categories()} aria-current={path.startsWith(r.categories()) ? 'page' : undefined}>
               <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.categories} />
               <b>Por tema</b>
               <span>Compara lo que dicen los programas en {categories.length} categorías.</span>
@@ -283,77 +303,86 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
         </div>
       </details>
 
-      <a class="nav__link nav__results" href={routes.results()} aria-current={path.startsWith(routes.results()) ? 'page' : undefined}>
+      <a class="nav__link nav__results" href={r.results()} aria-current={path.startsWith(r.results()) ? 'page' : undefined}>
         <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.results} />
         <span class="nav__results-label">Resultados</span>
-        <span class="nav__results-text">Escaños del Congreso y del Senado</span>
+        <span class="nav__results-text">{features?.hasSenate ? 'Escaños del Congreso y del Senado' : 'Escaños del Congreso'}</span>
       </a>
 
       <!-- On a wide screen a menu like «Guía»; on a phone, two tiles under the results. -->
-      <details class="nav-dropdown nav-dropdown--tools">
-        <summary aria-current={toolsCurrent ? 'page' : undefined}>
+      {toolLinks.length > 1 ? (
+        <details class="nav-dropdown nav-dropdown--tools">
+          <summary aria-current={toolsCurrent ? 'page' : undefined}>
+            <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={toolLinks[0].icon} />
+            Previsiones
+            <svg class="nav-dropdown__chevron" viewBox="0 0 12 8" aria-hidden="true" set:html={chevronDown} />
+          </summary>
+          <div class="nav-dropdown__panel">
+            <p class="nav-section__title" aria-hidden="true">Previsiones</p>
+            <div class="guide guide--tiles">
+              {toolLinks.map((link) => (
+                <a href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>
+                  <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={link.icon} />
+                  <b>{link.label}</b>
+                  <span>{link.text}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </details>
+      ) : (
+        <a class="nav__link" href={toolLinks[0].href} aria-current={path.startsWith(toolLinks[0].href) ? 'page' : undefined}>
           <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={toolLinks[0].icon} />
-          Previsiones
-          <svg class="nav-dropdown__chevron" viewBox="0 0 12 8" aria-hidden="true" set:html={chevronDown} />
-        </summary>
-        <div class="nav-dropdown__panel">
-          <p class="nav-section__title" aria-hidden="true">Previsiones</p>
-          <div class="guide guide--tiles">
-            {toolLinks.map((link) => (
-              <a href={link.href} aria-current={path.startsWith(link.href) ? 'page' : undefined}>
-                <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={link.icon} />
-                <b>{link.label}</b>
-                <span>{link.text}</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </details>
+          {toolLinks[0].label}
+        </a>
+      )}
 
-      <details class="nav-dropdown nav-dropdown--mix">
-        <summary aria-current={mixCurrent ? 'page' : undefined}>
-          <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.debates} />
-          Debates y tests
-          <svg class="nav-dropdown__chevron" viewBox="0 0 12 8" aria-hidden="true" set:html={chevronDown} />
-        </summary>
-        <div class="nav-dropdown__panel">
-          <p class="nav-section__title" aria-hidden="true">Debates y tests</p>
-          <div class="mix nav-rows">
-            <section>
-              <a class="nav-row mix__title" href={routes.debate()} aria-current={path === routes.debate() ? 'page' : undefined}>
-                <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.debates} />
-                <span class="nav-row__label">Debates</span>
-                <span class="nav-row__count">{plural(siteDebates.length, 'debate', 'debates')}</span>
-                <svg class="nav-row__go" viewBox="0 0 9 14" aria-hidden="true" set:html={chevronRight} />
-              </a>
-              <div class="nav-tests">
-                {siteDebates.map((debate) => (
-                  <a href={debate.href} aria-current={path.startsWith(debate.href) ? 'page' : undefined}>
-                    <b>{debate.name}</b>
-                    <span>{debate.text}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
-            <section>
-              <a class="nav-row mix__title" href={routes.tests()} aria-current={path === routes.tests() ? 'page' : undefined}>
-                <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.tests} />
-                <span class="nav-row__label">Tests</span>
-                <span class="nav-row__count">{plural(siteTests.length, 'test', 'tests')}</span>
-                <svg class="nav-row__go" viewBox="0 0 9 14" aria-hidden="true" set:html={chevronRight} />
-              </a>
-              <div class="nav-tests">
-                {siteTests.map((test) => (
-                  <a href={test.href} aria-current={path.startsWith(test.href) ? 'page' : undefined}>
-                    <b>{test.name}</b>
-                    <span>{test.text}</span>
-                  </a>
-                ))}
-              </div>
-            </section>
+      {showMix && (
+        <details class="nav-dropdown nav-dropdown--mix">
+          <summary aria-current={mixCurrent ? 'page' : undefined}>
+            <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.debates} />
+            Debates y tests
+            <svg class="nav-dropdown__chevron" viewBox="0 0 12 8" aria-hidden="true" set:html={chevronDown} />
+          </summary>
+          <div class="nav-dropdown__panel">
+            <p class="nav-section__title" aria-hidden="true">Debates y tests</p>
+            <div class="mix nav-rows">
+              <section>
+                <a class="nav-row mix__title" href={r.debate()} aria-current={path === r.debate() ? 'page' : undefined}>
+                  <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.debates} />
+                  <span class="nav-row__label">Debates</span>
+                  <span class="nav-row__count">{plural(siteDebates.length, 'debate', 'debates')}</span>
+                  <svg class="nav-row__go" viewBox="0 0 9 14" aria-hidden="true" set:html={chevronRight} />
+                </a>
+                <div class="nav-tests">
+                  {siteDebates.map((debate) => (
+                    <a href={debate.href} aria-current={path.startsWith(debate.href) ? 'page' : undefined}>
+                      <b>{debate.name}</b>
+                      <span>{debate.text}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+              <section>
+                <a class="nav-row mix__title" href={r.tests()} aria-current={path === r.tests() ? 'page' : undefined}>
+                  <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.tests} />
+                  <span class="nav-row__label">Tests</span>
+                  <span class="nav-row__count">{plural(siteTests.length, 'test', 'tests')}</span>
+                  <svg class="nav-row__go" viewBox="0 0 9 14" aria-hidden="true" set:html={chevronRight} />
+                </a>
+                <div class="nav-tests">
+                  {siteTests.map((test) => (
+                    <a href={test.href} aria-current={path.startsWith(test.href) ? 'page' : undefined}>
+                      <b>{test.name}</b>
+                      <span>{test.text}</span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
+      )}
 
       <details class="nav-dropdown nav-dropdown--guide">
         <summary aria-current={guideCurrent ? 'page' : undefined}>
@@ -376,7 +405,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
         </div>
       </details>
 
-      <a href={routes.search()} class="nav__link nav__link--search" aria-current={path.startsWith(routes.search()) ? 'page' : undefined}>
+      <a href={r.search()} class="nav__link nav__link--search" aria-current={path.startsWith(r.search()) ? 'page' : undefined}>
         <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.search} />
         Buscar
         <span class="nav__hint">partidos y medidas</span>

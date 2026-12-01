@@ -2,21 +2,25 @@
 /** Card of one party on the home page: acronym, a sphere that grows with the program, name, facts and the link. */
 import { acronymWidths } from '@/lib/acronym-width';
 import { measureNoun } from '@/lib/format';
-import { presenceOf, provinceByCode, provincesOf } from '@/lib/presence';
-import { relationSummary, relationsOf } from '@/lib/relations';
-import { routes } from '@/lib/routes';
+import { provinceByCode } from '@/lib/presence';
+import { relationSummary } from '@/lib/relations';
+import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { readableTextColor, sphereStyle } from '@/lib/color';
 import type { Program } from '@/lib/programs';
 import { announcedMeasures } from '@/lib/programs';
+import { getGeneralElection } from '@/lib/general-election';
 
 interface Props {
   program: Program;
+  electionId?: string;
 }
 
-const { program } = Astro.props;
+const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const ctx = getGeneralElection(electionId);
+const r = ctx.routes;
 
-const presence = presenceOf(program);
-const provinceCodes = provincesOf(program);
+const presence = ctx.presence.presenceOf(program);
+const provinceCodes = ctx.presence.provincesOf(program);
 const TOTAL_CONSTITUENCIES = 52;
 const MAX_PROVINCES_LISTED = 3;
 
@@ -30,7 +34,7 @@ const whereItRuns =
         ? `${provinceCodes.length} provincias de ${presence.regions.join(' y ')}`
         : `${provinceCodes.length} de ${TOTAL_CONSTITUENCIES} circunscripciones`;
 const senateOnly = presence.congress.length === 0 && presence.senate.length > 0;
-const relations = relationsOf(program);
+const relations = ctx.relations.relationsOf(program);
 
 // The announced measures (one source: `programs.ts`). A reserved number is told apart.
 const count = announcedMeasures(program).length;
@@ -53,7 +57,7 @@ const sphereSize = program.hasProgram ? 112 : 56;
 
 <a
   class:list={['program-card', { 'is-unpublished': !program.hasProgram }]}
-  href={routes.party(program.id)}
+  href={r.party(program.id)}
   style={`--party-color:${program.color}; --party-color-light:${program.lightColor}; --party-on-color:${readableTextColor(program.color)}; --acronym-line:${acronym.line}; --acronym-word:${acronym.word}; --sphere:${sphereSize}px; ${sphereStyle(program.color, program.lightColor)}`}
 >
   <span class="program-card__top">
@@ -74,7 +78,7 @@ const sphereSize = program.hasProgram ? 112 : 56;
         <span class="program-card__facts">{facts}.{isWeb ? ' Programa en la web del partido.' : ''}</span>
       </>
     ) : (
-      <span class="program-card__facts">Aún no ha publicado su programa electoral.</span>
+      <span class="program-card__facts">Programa aún no analizado (puede existir en otra fuente).</span>
     )
   }
   {

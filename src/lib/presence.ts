@@ -40,9 +40,41 @@ const presenceSchema = z
     ),
   }));
 
-export type Presence = (typeof presenceData.parties)[string];
+export type PresenceData = z.infer<typeof presenceSchema>;
+export type Presence = PresenceData['parties'][string];
 
-const presenceData = presenceSchema.parse(rawPresence);
+export function createPresence(raw: unknown, programList: Program[]) {
+  const data = presenceSchema.parse(raw);
+  const presenceOf = (program: Program): Presence =>
+    data.parties[program.id] ?? {
+      scope: program.region ? 'regional' : 'national',
+      regions: program.region ? [program.region] : [],
+      congress: [],
+      senate: [],
+    };
+  const provincesOf = (program: Program) => {
+    const { congress, senate } = presenceOf(program);
+    return unique([...congress, ...senate]).sort();
+  };
+  const nationalPrograms = programList.filter((program) => presenceOf(program).scope === 'national');
+  const regionalPrograms = programList.filter((program) => presenceOf(program).scope === 'regional');
+  const regionalRegions = unique(regionalPrograms.flatMap((program) => presenceOf(program).regions)).sort(compareText);
+  const regionalProgramsIn = (region: string) =>
+    regionalPrograms.filter((program) => presenceOf(program).regions.includes(region));
+
+  return {
+    data,
+    presenceOf,
+    provincesOf,
+    nationalPrograms,
+    regionalPrograms,
+    regionalRegions,
+    regionalProgramsIn,
+  };
+}
+
+const defaultPresence = createPresence(rawPresence, programs);
+const presenceData = defaultPresence.data;
 
 export const provinces = geography.provinces.map(({ code, name }) => ({
   code,
@@ -52,29 +84,16 @@ export const provinces = geography.provinces.map(({ code, name }) => ({
 export const provinceByCode = Object.fromEntries(provinces.map((province) => [province.code, province]));
 export const provinceRegions = unique(provinces.map((province) => province.region)).sort(compareText);
 
-export function presenceOf(program: Program): Presence {
-  return (
-    presenceData.parties[program.id] ?? {
-      scope: program.region ? 'regional' : 'national',
-      regions: program.region ? [program.region] : [],
-      congress: [],
-      senate: [],
-    }
-  );
-}
+export const presenceOf = defaultPresence.presenceOf;
 
 /** Province codes where the party runs a list (Congress or Senate). */
-export const provincesOf = (program: Program) => {
-  const { congress, senate } = presenceOf(program);
-  return unique([...congress, ...senate]).sort();
-};
+export const provincesOf = defaultPresence.provincesOf;
 
-export const nationalPrograms = programs.filter((program) => presenceOf(program).scope === 'national');
-export const regionalPrograms = programs.filter((program) => presenceOf(program).scope === 'regional');
+export const nationalPrograms = defaultPresence.nationalPrograms;
+export const regionalPrograms = defaultPresence.regionalPrograms;
 
 /** Regions with at least one regional party, in alphabetical order. */
-export const regionalRegions = unique(regionalPrograms.flatMap((program) => presenceOf(program).regions)).sort(compareText);
+export const regionalRegions = defaultPresence.regionalRegions;
 
 /** Regional parties of one region. A party shows in every region where it runs. */
-export const regionalProgramsIn = (region: string) =>
-  regionalPrograms.filter((program) => presenceOf(program).regions.includes(region));
+export const regionalProgramsIn = defaultPresence.regionalProgramsIn;
