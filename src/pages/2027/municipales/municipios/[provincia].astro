@@ -146,7 +146,10 @@ const townMap: TownMapFile | null = existsSync(mapPath) ? (JSON.parse(readFileSy
   .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
   .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
   .province-town-map { margin-top: var(--space-6); }
-  .province-town-map__status { margin: 0 0 var(--space-3); font-weight: 700; min-height: 1.5em; }
+  .province-town-map__status { margin: 0 0 var(--space-3); font-weight: 700; line-height: 1.4; min-height: 1.5em; }
+  @media (max-width: 640px) {
+    .province-town-map__status { min-height: 2.8em; }
+  }
   .province-town-map__wrap { max-width: 44rem; margin: 0 auto; display: flex; justify-content: center; }
   .town-svg { display: block; width: auto; max-width: 100%; max-height: min(60vh, 480px); height: auto; }
   .town-svg path {
