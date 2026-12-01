@@ -15,15 +15,17 @@ Uso:
   python scripts/traducir.py unir <id> <carpeta> <idioma de origen>
 """
 import json
+import os
 import re
 import sys
 from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-PROGRAMAS = RAIZ / 'src' / 'data' / '2026' / 'generales' / 'programas'
-SALIDA = RAIZ / 'src' / 'data' / '2026' / 'generales' / 'traducciones'
-FECHA = '2026-11-18'
+ELECCION = os.environ.get('ELECTION', '2026/generales')
+PROGRAMAS = RAIZ / 'src' / 'data' / ELECCION / 'programas'
+SALIDA = RAIZ / 'src' / 'data' / ELECCION / 'traducciones'
+FECHA = os.environ.get('FECHA', '2026-11-18')
 
 
 def cargar(id_programa):
