@@ -195,7 +195,10 @@ export default defineConfig({
             ? 1
             : /^\/2026\/generales\/partidos\/[^/]+\/$/.test(ruta)
               ? 0.9
-              : 0.6;
+              : // Todos los partidos y la historia de cada uno en las generales.
+                /^\/partidos\/(?:[^/]+\/)?$/.test(ruta)
+                ? 0.8
+                : 0.6;
         return item;
       },
     }),
