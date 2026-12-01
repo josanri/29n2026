@@ -102,16 +102,44 @@ class Palette {
   }
 }
 
-function createCanvas(accentHex = YELLOW): Canvas {
+function createCanvas(accentHex = YELLOW, width = WIDTH, height = HEIGHT): Canvas {
   const pal = new Palette();
-  const stride = WIDTH + 1;
-  const rows = new Uint8Array(stride * HEIGHT);
+  const stride = width + 1;
+  const rows = new Uint8Array(stride * height);
   rows.fill(pal.solid(BLACK));
-  for (let y = 0; y < HEIGHT; y++) rows[y * stride] = 0;
-  const c: Canvas = { width: WIDTH, height: HEIGHT, stride, rows, atlas, pal };
-  fillRect(c, 0, 0, WIDTH, 12, pal.solid(accentHex));
-  fillRect(c, 0, HEIGHT - 6, WIDTH, 6, pal.solid(accentHex));
+  for (let y = 0; y < height; y++) rows[y * stride] = 0;
+  const c: Canvas = { width, height, stride, rows, atlas, pal };
+  fillRect(c, 0, 0, width, 12, pal.solid(accentHex));
+  fillRect(c, 0, height - 6, width, 6, pal.solid(accentHex));
   return c;
+}
+
+function drawHalftoneSphere(c: Canvas, cx: number, cy: number, radius: number, dotCount = 1150, accentHex = YELLOW) {
+  fillCircle(c, cx, cy, radius, c.pal.ramp(BLACK, accentHex));
+  const grid: { x: number; y: number; dist: number }[] = [];
+  const half = Math.ceil(Math.sqrt(dotCount / 2.7)) + 4;
+  for (let j = -half; j <= half; j++) {
+    for (let i = -half; i <= half; i++) {
+      const gx = i + (j % 2 !== 0 ? 0.5 : 0);
+      const gy = j * 0.866;
+      grid.push({ x: gx, y: gy, dist: Math.hypot(gx, gy) });
+    }
+  }
+  grid.sort((a, b) => a.dist - b.dist);
+  const pts = grid.slice(0, dotCount);
+  const maxDist = pts[pts.length - 1].dist + 0.5;
+  const unit = (radius - 1.5) / maxDist;
+  const [lx, ly, lz] = [-0.5, -0.6, 0.62];
+  const dotRamp = c.pal.ramp(accentHex, BLACK);
+  for (const pt of pts) {
+    const nx = pt.x / maxDist, ny = pt.y / maxDist;
+    const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny));
+    const light = Math.max(0, nx * lx + ny * ly + nz * lz);
+    const shade = Math.min(0.95, 0.14 + 0.88 * (1 - light));
+    fillCircle(c, cx + pt.x * unit, cy + pt.y * unit, (shade * unit) / 2, dotRamp);
+  }
+  fillRect(c, 0, 0, c.width, 12, c.pal.solid(accentHex));
+  fillRect(c, 0, c.height - 6, c.width, 6, c.pal.solid(accentHex));
 }
 
 function fillRect(c: Canvas, x: number, y: number, w: number, h: number, idx: number) {
@@ -939,9 +967,9 @@ function drawDotMap(
   map: MapGeometry,
   box: { x: number; y: number; width: number },
   style: (code: string) => { hex: string; r: number },
+  spacing = 8.4,
 ) {
   const scale = box.width / map.width;
-  const spacing = 8.4;
   const rowStep = spacing * 0.866;
   const frame = c.pal.solid(SUBTLE);
   for (const inset of map.insets) {
@@ -969,46 +997,54 @@ function drawDotMap(
   return box.y + height;
 }
 
-/** The card of the front page (`/`): the elections of the site, and the 29N by province. */
+/** The evergreen brand card of the site hub (`/`): Electosfera's signature halftone sphere and timeless copy. */
 function renderSitePortada() {
-  const map = readMap();
-  const feedPath = join(ROOT, 'public', '2026', 'generales', 'resultados', 'datos', 'espana.json');
-  const feed = existsSync(feedPath) ? JSON.parse(readFileSync(feedPath, 'utf8')) : null;
-  const usable = feed && Array.isArray(feed.areas) && feed.kind !== 'simulacion';
-  const catalog: { id: string; acronym: string; color: string }[] = resultsData.resultsParties;
-  const colorOf = (id: string) => catalog.find((party) => party.id === id)?.color ?? resultsData.OTHER_PARTY_COLOR;
-  // The most voted list of each province.
-  const winner = new Map<string, string>();
-  if (usable) {
-    for (const area of feed.areas) {
-      const first = [...area.parties].sort((a: ResultsParty, b: ResultsParty) => b.votes - a.votes)[0];
-      if (first) winner.set(area.code, first.id);
-    }
-  }
-  const total = usable ? nationalTotal(feed.areas) : null;
-  const bySeats: ResultsParty[] = total
-    ? total.parties.filter((party: ResultsParty) => (party.seats ?? 0) > 0).sort((a: ResultsParty, b: ResultsParty) => (b.seats ?? 0) - (a.seats ?? 0))
-    : [];
-
+  const towns = JSON.parse(readFileSync(join(ROOT, 'src', 'data', '2027', 'municipales', 'municipios.json'), 'utf8')).municipios as unknown[];
   const c = createCanvas();
-  const mapBox = { x: 704, y: 150, width: 468 };
-  const bottom = drawDotMap(c, map, mapBox, (code) =>
-    winner.has(code) ? { hex: colorOf(winner.get(code)!), r: 3.3 } : { hex: '#6e6e6e', r: 1.8 },
-  );
-  if (winner.size > 0) {
-    drawText(c, atlas.font('archivo-500-26'), 'Más votado en cada provincia · 29N', mapBox.x + mapBox.width / 2, baseline(atlas.font('archivo-500-26'), bottom + 20, 32), c.pal.ramp(BLACK, MUTED), 0, 'center');
-  }
+  drawHalftoneSphere(c, 1055, 342, 290, 1150, YELLOW);
 
   drawLeftColumn(c, {
-    kicker: '29N · 23M',
+    colW: 668,
+    kicker: 'DATOS ELECTORALES',
     line1: 'ELECCIONES',
     line2: 'EN ESPAÑA',
     line2Drop: 14,
-    subtitle: bySeats.length > 0 ? 'Del 29N al 23M, punto por punto.' : 'Programas, mapas y resultados.',
-    stats: bySeats.slice(0, 3).map((party) => [String(party.seats), party.acronym.slice(0, 10)] as [string, string]),
-    footerRight: 'Programas y resultados',
+    subtitle: 'Programas, mapas, resultados y calendario electoral.',
+    stats: [
+      ['52', 'provincias'],
+      [formatInt(towns.length), 'municipios'],
+    ],
+    footerRight: 'Datos claros, sin ruido',
   });
   return save(c, 'portada.png', SITE_OG_DIR);
+}
+
+/** Square 600×600 variant of `portada.png` for WhatsApp previews (matches `worker/og/card.ts` square layout). */
+function renderSitePortadaSquare() {
+  const S = 600;
+  const padX = 42;
+  const c = createCanvas(YELLOW, S, S);
+  const whiteRamp = c.pal.ramp(BLACK, WHITE);
+  const accRamp = c.pal.ramp(BLACK, YELLOW);
+  const mutedRamp = c.pal.ramp(BLACK, MUTED);
+
+  // Monumental halftone sphere anchored in the lower-right corner, bleeding off the frame like `STAMP_SQUARE`.
+  drawHalftoneSphere(c, 535, 555, 230, 520, YELLOW);
+  drawWordmark(c, padX, 40, YELLOW);
+
+  const disp = atlas.font('bsd-900-100');
+  drawText(c, disp, 'ELECCIONES', padX, baseline(disp, 130, 92), whiteRamp, 1);
+  drawText(c, disp, 'EN ESPAÑA', padX, baseline(disp, 236, 92), accRamp, 1);
+
+  const subFont = atlas.font('archivo-600-28');
+  let sy = 360;
+  for (const line of wrap(subFont, 'Programas, mapas, resultados y calendario.', 280, 3)) {
+    drawText(c, subFont, line, padX, baseline(subFont, sy, 36), mutedRamp);
+    sy += 36;
+  }
+
+  drawBadge(c, 'electosfera.es', padX, S - 84, YELLOW, BLACK, 16, 7);
+  return save(c, 'portada-cuadrada.png', SITE_OG_DIR);
 }
 
 /** The card of the pages of the 23M: the municipal elections and the 12 regional ones. */
@@ -1020,14 +1056,22 @@ function render23M() {
   const territories = Object.keys(REGION_PROVINCES).length;
 
   const c = createCanvas();
-  const mapBox = { x: 704, y: 150, width: 468 };
-  const bottom = drawDotMap(c, map, mapBox, (code) => (voting.has(code) ? { hex: YELLOW, r: 3.4 } : { hex: '#8a8a8a', r: 2 }));
-  drawText(c, atlas.font('archivo-500-26'), `Amarillo: las ${territories} autonómicas`, mapBox.x + mapBox.width / 2, baseline(atlas.font('archivo-500-26'), bottom + 20, 32), c.pal.ramp(BLACK, MUTED), 0, 'center');
+  const mapWidth = 492;
+  const mapHeight = map.height * (mapWidth / map.width);
+  const mapBox = { x: 684, y: Math.round((c.height - mapHeight) / 2), width: mapWidth };
+  drawDotMap(
+    c,
+    map,
+    mapBox,
+    (code) => (voting.has(code) ? { hex: YELLOW, r: 3.8 } : { hex: '#8a8a8a', r: 2.1 }),
+    8.8,
+  );
 
   drawLeftColumn(c, {
     kicker: '23 DE MAYO DE 2027',
     line1: 'MUNICIPALES',
     line2: 'Y AUTONÓMICAS',
+    line2Drop: 14,
     subtitle: `Todos los ayuntamientos y ${territories} parlamentos, el mismo día.`,
     stats: [
       [formatInt(towns.length), 'municipios'],
@@ -1038,9 +1082,53 @@ function render23M() {
   return save(c, '23m-2027.png', SITE_OG_DIR);
 }
 
+/** Square 600×600 variant of `23m-2027.png` for WhatsApp previews. */
+function render23MSquare() {
+  const S = 600;
+  const padX = 40;
+  const innerW = S - padX * 2;
+  const map = readMap();
+  const towns = JSON.parse(readFileSync(join(ROOT, 'src', 'data', '2027', 'municipales', 'municipios.json'), 'utf8')).municipios as [string, string, string, number, number][];
+  const voting = new Set(Object.values(REGION_PROVINCES as Record<string, string[]>).flat());
+
+  const c = createCanvas(YELLOW, S, S);
+  const whiteRamp = c.pal.ramp(BLACK, WHITE);
+  const accRamp = c.pal.ramp(BLACK, YELLOW);
+  const mutedRamp = c.pal.ramp(BLACK, MUTED);
+
+  drawWordmark(c, padX, 34, YELLOW);
+  const badge = '23M · 2027';
+  const bw = Math.round(measure(atlas.font('archivo-800-26'), badge) + 28);
+  drawBadge(c, badge, padX + innerW - bw, 38, YELLOW, BLACK);
+  fillRect(c, padX, 102, innerW, 3, c.pal.solid(YELLOW));
+
+  const disp = atlas.font('bsd-900-84');
+  drawText(c, disp, 'MUNICIPALES', padX, baseline(disp, 118, 76), whiteRamp, 1);
+  drawText(c, disp, 'Y AUTONÓMICAS', padX, baseline(disp, 206, 76), accRamp, 1);
+
+  const mapWidth = 324;
+  const mapBox = { x: Math.round((S - mapWidth) / 2), y: 286, width: mapWidth };
+  drawDotMap(
+    c,
+    map,
+    mapBox,
+    (code) => (voting.has(code) ? { hex: YELLOW, r: 2.9 } : { hex: '#8a8a8a', r: 1.7 }),
+    6.8,
+  );
+
+  const footY = S - 84;
+  fillRect(c, padX, footY, innerW, 4, c.pal.solid(YELLOW));
+  drawBadge(c, 'electosfera.es', padX, footY + 16, YELLOW, BLACK, 14, 6);
+  drawText(c, atlas.font('archivo-800-26'), `${formatInt(towns.length)} municipios`, padX + innerW, baseline(atlas.font('archivo-800-26'), footY + 19, 32), mutedRamp, 0, 'right');
+
+  return save(c, '23m-2027-cuadrada.png', SITE_OG_DIR);
+}
+
 const results = [
   renderSitePortada(),
+  renderSitePortadaSquare(),
   render23M(),
+  render23MSquare(),
   renderResultados(),
   renderPortada(),
   renderSimulador(),

@@ -6,7 +6,9 @@
   "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Serve the 600×600 square variant of static site OG cards to WhatsApp (and ?formato=cuadrada).
+    "run_worker_first": ["/og/portada.png", "/og/23m-2027.png"]
   },
   "workers_dev": false,
   "preview_urls": false

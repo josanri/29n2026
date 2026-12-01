@@ -38,6 +38,10 @@ const atlas = loadAtlas(atlasData);
 warmUp(atlas);
 
 const CARD = /^(.*)\/og\/tarjetas\/([a-z0-9-]+)(?:\/(\d+))?\.png$/;
+const STATIC_SQUARE_OG: Record<string, string> = {
+  '/og/portada.png': '/og/portada-cuadrada.png',
+  '/og/23m-2027.png': '/og/23m-2027-cuadrada.png',
+};
 const MEASURE_MD = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)\/index\.md$/;
 const MEASURE_PAGE = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)(\/?)$/;
 const LEGACY_PARTY = /^(\/2026\/generales)\/([a-z0-9-]+)(\/.*)?$/;
@@ -157,6 +161,16 @@ export default {
   async fetch(request: Request, env: Env, context: Context): Promise<Response> {
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
     const url = new URL(request.url);
+
+    const squareAsset = STATIC_SQUARE_OG[url.pathname];
+    if (squareAsset) {
+      const square = url.searchParams.get('formato') === 'cuadrada' || /WhatsApp/i.test(request.headers.get('User-Agent') ?? '');
+      const target = square ? new URL(squareAsset, url.origin).href : request;
+      const asset = await env.ASSETS.fetch(target);
+      const response = new Response(asset.body, asset);
+      response.headers.set('Vary', 'User-Agent');
+      return response;
+    }
 
     const cardMatch = CARD.exec(url.pathname);
     if (cardMatch) {
