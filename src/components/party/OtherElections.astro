@@ -1,0 +1,47 @@
+---
+/** Links from the page of a party to the page of the same party in the other general elections. */
+import Icon from '@/components/ui/Icon.astro';
+import { getGeneralElection, type GeneralElectionId } from '@/lib/general-election';
+
+interface Props {
+  partyId: string;
+  electionId: string;
+}
+
+const { partyId, electionId } = Astro.props;
+const ids: GeneralElectionId[] = ['2026/generales', '2023/generales'];
+const others = ids
+  .filter((id) => id !== getGeneralElection(electionId).id)
+  .map((id) => ({ ctx: getGeneralElection(id), program: getGeneralElection(id).programs.find((p) => p.id === partyId) }))
+  .filter((entry) => entry.program)
+  .map(({ ctx, program }) => ({
+    href: ctx.routes.party(partyId),
+    label: `${ctx.election.name} ${ctx.election.shortName}`,
+    detail: program!.hasProgram ? program!.programName : 'sin programa publicado',
+  }));
+---
+
+{
+  others.length > 0 && (
+    <nav class="other-elections" aria-label="Este partido en otras elecciones">
+      <div class="container other-elections__inner">
+        <span class="other-elections__title">Este partido en otras elecciones</span>
+        {others.map((other) => (
+          <a class="other-elections__link" href={other.href}>
+            <span>{other.label}</span>
+            <span class="other-elections__detail">{other.detail}</span>
+            <Icon name="arrow-right" inline />
+          </a>
+        ))}
+      </div>
+    </nav>
+  )
+}
+
+<style>
+  .other-elections { border-bottom: var(--border-thick) solid var(--color-ink); background: var(--color-paper); }
+  .other-elections__inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); padding-block: var(--space-2); }
+  .other-elections__title { font-weight: 600; font-size: 0.9rem; }
+  .other-elections__link { display: inline-flex; align-items: baseline; gap: 8px; font-weight: 700; color: var(--color-ink); }
+  .other-elections__detail { font-weight: 400; font-size: 0.9rem; }
+</style>

@@ -9,6 +9,7 @@ import ResultsMap from '@/components/party/ResultsMap.astro';
 import UnpublishedNotice from '@/components/party/UnpublishedNotice.astro';
 import TranslationNotice from '@/components/party/TranslationNotice.astro';
 import RelatedParties from '@/components/party/RelatedParties.astro';
+import OtherElections from '@/components/party/OtherElections.astro';
 import DocumentsDialog from '@/components/party/DocumentsDialog.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
@@ -180,6 +181,7 @@ for (const figure of program.figures) {
     { name: partyLabel(program) },
   ])}
 >
+  <OtherElections partyId={program.id} electionId={ctx.id} />
   {
     !program.hasProgram ? (
       <>
