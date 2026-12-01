@@ -345,6 +345,9 @@ scripts/extract_ehbildu.py           extracción de 188 propuestas (cada viñeta
 src/data/2026/generales/programas/eh-bildu.json     resultado que consume la web; las propuestas no tienen número ni título, y la última de la sección 2.5 pierde su viñeta en el PDF
 scripts/extract_pacma.py             extracción de 102 propuestas en 3 bloques; comprueba los apartados contra el índice del PDF
 src/data/2026/generales/programas/pacma.json        resultado que consume la web; cada apartado de último nivel del PDF (1.1.8.1) es una propuesta
+public/2023/generales/programas/pacma-programa-2023.pdf PDF de PACMA para el 23J (76 páginas, 6 de julio de 2023, fecha de los metadatos), copia de pacma.es sin optimizar: pesa 1,1 MB
+scripts/extract_pacma_2023.py        extracción de 93 propuestas en 3 bloques y 30 secciones (PDF de Word, otra maqueta que la de 2026); comprueba los apartados contra el índice del PDF. `npm run data -- 2023/generales pacma`
+src/data/2023/generales/programas/pacma.json        resultado que consume la web de 2023; mismo criterio de propuestas y de categorías que el programa de 2026
 public/2026/generales/programas/fe-jons-programa-electoral-2026.pdf PDF de FE de las JONS (60 páginas, 13 de noviembre de 2026), facilitado a la redacción en Google Drive; optimizado: 3,3 MB frente a los 19,2 MB del original
 scripts/extract_fe_jons.py           extracción de 262 medidas en 6 bloques: los puntos numerados (1.1, 1.2…) y las 25 piezas del Anexo I sin numerar; comprueba los capítulos contra el índice del PDF
 src/data/2026/generales/programas/fe-jons.json      resultado que consume la web; las medidas no tienen título y el del anexo lleva la fase del plan como plazo
