@@ -12,7 +12,7 @@ import HubTimeline from '@/components/hub/HubTimeline.astro';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { CalendarEvent } from '@/lib/election-data';
-import { splitByDate, type ElectionSummary } from '@/lib/elections';
+import { splitByDate } from '@/lib/elections';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { congressSnapshot, isCountActive, milestones, senateSnapshot, type CongressSnapshot } from '@/lib/hub';
 import { readResultsFile } from '@/lib/results-files';
@@ -26,7 +26,6 @@ import { SENATE_AUTONOMOUS_SEATS } from '@eleccion/senado';
 const today = new Date().toISOString().slice(0, 10);
 const { past, next } = splitByDate(today);
 const daysTo = (date: string) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86_400_000);
-const plural = (count: number, one: string, many: string) => `${formatNumber(count)} ${count === 1 ? one : many}`;
 
 // Elections on the same day go together: on 23 May 2027, the municipal and the 12 regional elections.
 const nextDate = next[0]?.date ?? null;
@@ -47,12 +46,19 @@ const nextCalendar = (() => {
 
 // While the count goes on (`ACTIVE_COUNT` in hub.ts), its result leads the page. After it, the page shows the
 // timeline, and the election moves to «Archivo histórico».
-const pastWithArchive = past.map((election) => ({
-  election,
-  routes: routesFor(election.id),
-  congress: election.kind === 'generales' ? congressSnapshot(readResultsFile<ResultsFeed>('espana.json', election.id), resultsParties, OTHER_PARTY_COLOR) : null,
-  isActiveCount: isCountActive(election.id, today),
-}));
+const resultsModules = import.meta.glob<{ resultsParties?: typeof resultsParties; OTHER_PARTY_COLOR?: string }>('/src/data/**/resultados.ts', { eager: true });
+
+const pastWithArchive = past.map((election) => {
+  const resMod = resultsModules[`/src/data/${election.id}/resultados.ts`];
+  const catalog = resMod?.resultsParties ?? resultsParties;
+  const otherColor = resMod?.OTHER_PARTY_COLOR ?? OTHER_PARTY_COLOR;
+  return {
+    election,
+    routes: routesFor(election.id),
+    congress: election.kind === 'generales' ? congressSnapshot(readResultsFile<ResultsFeed>('espana.json', election.id), catalog, otherColor) : null,
+    isActiveCount: isCountActive(election.id, today),
+  };
+});
 
 const active = pastWithArchive.find((item) => item.isActiveCount && item.congress) ?? null;
 const activeSenateFeed = active ? readResultsFile<SenateFeed>('senado.json', active.election.id) : null;
@@ -75,17 +81,17 @@ const nextText = nextDay
   ? [nextDay.municipal && 'Municipales', nextDay.regional.length > 0 && `${nextDay.regional.length} autonómicas`].filter(Boolean).join(' y ')
   : '';
 
-const figuresLine = (election: ElectionSummary) =>
-  [
-    election.programs > 0 && plural(election.programs, 'programa analizado', 'programas analizados'),
-    election.parties > 0 && plural(election.parties, 'candidatura', 'candidaturas'),
-    election.debates > 0 && plural(election.debates, 'debate', 'debates'),
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
 // The poster of the archive: the six parties with most seats, and the rest as «Otros».
 const OTHERS_COLOR = '#757575';
+// The text inside a segment of the bar: white when it reaches 3:1 on the party color, else black (same as HubResults.astro).
+const textOn = (hex: string) => {
+  const channel = (start: number) => {
+    const value = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+  return 1.05 / (luminance + 0.05) >= 3 ? '#ffffff' : '#000000';
+};
 const posterSeats = (congress: CongressSnapshot) => ({
   top: congress.parties.slice(0, 6),
   others: congress.parties.slice(6).reduce((sum, party) => sum + party.seats, 0),
@@ -153,25 +159,45 @@ const posterSeats = (congress: CongressSnapshot) => ({
                     <h3 class="poster__title">
                       <a href={election.href}>{election.name} {election.shortName}</a>
                     </h3>
-                    {election.measures > 0 && <p class="poster__figure">{formatNumber(election.measures)} medidas</p>}
-                    {figuresLine(election) && <p class="poster__summary">{figuresLine(election)}</p>}
+                    <dl class="poster__stats">
+                      {election.measures > 0 && (
+                        <div class="poster__stat poster__stat--lead"><dt>medidas</dt><dd>{formatNumber(election.measures)}</dd></div>
+                      )}
+                      {election.programs > 0 && (
+                        <div class="poster__stat"><dt>{election.programs === 1 ? 'programa' : 'programas'}</dt><dd>{formatNumber(election.programs)}</dd></div>
+                      )}
+                      {election.parties > 0 && (
+                        <div class="poster__stat"><dt>{election.parties === 1 ? 'candidatura' : 'candidaturas'}</dt><dd>{formatNumber(election.parties)}</dd></div>
+                      )}
+                      {election.debates > 0 && (
+                        <div class="poster__stat"><dt>{election.debates === 1 ? 'debate' : 'debates'}</dt><dd>{formatNumber(election.debates)}</dd></div>
+                      )}
+                      {congress && (
+                        <div class="poster__stat"><dt>participación</dt><dd>{congress.turnout.toFixed(1).replace('.', ',')} %</dd></div>
+                      )}
+                    </dl>
                     {congress && seats && (
                       <div class="poster-results" aria-label="Reparto de escaños del Congreso">
-                        <div class="poster-results__head">
-                          <span>Congreso ({congress.totalSeats} escaños)</span>
-                          <span>Participación: {congress.turnout.toFixed(1).replace('.', ',')} %</span>
-                        </div>
+                        <p class="poster-results__head">
+                          <span>Congreso · {congress.totalSeats} escaños</span>
+                          <span>Mayoría absoluta: {Math.floor(congress.totalSeats / 2) + 1}</span>
+                        </p>
                         <div
                           class="poster-results__bar"
                           role="img"
                           aria-label={`Escaños: ${congress.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}
                         >
                           {seats.top.map((party) => (
-                            <span class="poster-results__seg" style={`flex:${party.seats};background:${party.color}`} title={`${party.acronym}: ${party.seats} escaños`} />
+                            <span class="poster-results__seg" style={`flex:${party.seats};background:${party.color};color:${textOn(party.color)}`} title={`${party.acronym}: ${party.seats} escaños`}>
+                              {party.seats / congress.totalSeats >= 0.07 ? party.seats : ''}
+                            </span>
                           ))}
                           {seats.others > 0 && (
-                            <span class="poster-results__seg" style={`flex:${seats.others};background:${OTHERS_COLOR}`} title={`Otros: ${seats.others} escaños`} />
+                            <span class="poster-results__seg" style={`flex:${seats.others};background:${OTHERS_COLOR};color:${textOn(OTHERS_COLOR)}`} title={`Otros: ${seats.others} escaños`}>
+                              {seats.others / congress.totalSeats >= 0.07 ? seats.others : ''}
+                            </span>
                           )}
+                          <span class="poster-results__majority" style={`left:${((Math.floor(congress.totalSeats / 2) + 1) / congress.totalSeats) * 100}%`} aria-hidden="true"></span>
                         </div>
                         <ul class="poster-results__legend">
                           {seats.top.map((party) => (
@@ -201,8 +227,9 @@ const posterSeats = (congress: CongressSnapshot) => ({
                       <a href={election.href}>Portada</a>
                       <a href={elRoutes.parties()}>Partidos</a>
                       <a href={elRoutes.categories()}>Categorías</a>
-                      <a href={elRoutes.debate()}>Debates</a>
+                      {election.debates > 0 && <a href={elRoutes.debate()}>Debates</a>}
                       <a href={elRoutes.simulator()}>Simulador</a>
+                      <a href={elRoutes.calendar()}>Calendario</a>
                     </nav>
                   )}
                 </div>
@@ -234,7 +261,7 @@ const posterSeats = (congress: CongressSnapshot) => ({
 </script>
 
 <style>
-  /* ---- Poster of the archive: paper and ink of the theme (light in the light theme, black in the dark one) ---- */
+  /* ---- Poster of the archive: same thick ink border and paper/ink palette as the rest of the site ---- */
   .poster {
     --poster-bg: var(--color-paper);
     --poster-fg: var(--color-ink);
@@ -246,10 +273,7 @@ const posterSeats = (congress: CongressSnapshot) => ({
     justify-content: space-between;
     background: var(--poster-bg);
     color: var(--poster-fg);
-    border-top: 8px solid var(--color-highlight);
-    border-bottom: 8px solid var(--color-highlight);
-    border-left: var(--border-thick) solid var(--color-ink);
-    border-right: var(--border-thick) solid var(--color-ink);
+    border: var(--border-thick) solid var(--color-ink);
     padding: clamp(20px, 3vw, 34px);
     overflow: hidden;
   }
@@ -260,22 +284,22 @@ const posterSeats = (congress: CongressSnapshot) => ({
     align-items: center;
     gap: var(--space-2) var(--space-4);
     padding-bottom: var(--space-3);
-    border-bottom: 2px solid var(--poster-rule);
+    border-bottom: var(--border-fine) solid var(--poster-rule);
     margin-bottom: var(--space-4);
   }
   .poster__tag {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 3px 10px;
-    background: var(--color-highlight);
+    padding: 4px 10px;
+    background: var(--color-ink);
     font-family: var(--font-display);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 900;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--color-on-highlight);
-    --mark-accent: var(--color-on-highlight);
+    color: var(--color-paper);
+    --mark-accent: var(--color-highlight);
   }
   .poster__date { font-size: var(--text-sm); font-weight: 700; color: var(--poster-fg); }
   .poster__body {
@@ -293,24 +317,45 @@ const posterSeats = (congress: CongressSnapshot) => ({
     line-height: 0.88;
     text-transform: uppercase;
   }
-  .poster__title a { color: var(--poster-fg); text-decoration: none; }
+  .poster__title a {
+    display: inline-block;
+    padding: 0.06em 0.1em 0.02em;
+    margin: -0.06em -0.1em -0.02em;
+    color: var(--poster-fg);
+    text-decoration: none;
+  }
   .poster__title a:hover,
   .poster__title a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .poster__figure {
-    display: inline-block;
-    justify-self: start;
+  /* The figures of the election: one big display figure per column. */
+  .poster__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    gap: var(--space-3) 0;
     margin: 0;
-    padding: 2px 8px;
-    background: var(--color-highlight);
+    border-top: var(--border-fine) solid var(--poster-rule);
+    border-bottom: var(--border-fine) solid var(--poster-rule);
+  }
+  .poster__stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    margin: 0;
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  }
+  .poster__stat + .poster__stat { padding-left: var(--space-3); border-left: 1px solid var(--poster-divider); }
+  .poster__stat dt { font-size: var(--text-sm); font-weight: 700; color: var(--poster-muted); }
+  .poster__stat dd {
+    margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
     font-weight: 900;
-    line-height: 0.92;
-    text-transform: uppercase;
-    color: var(--color-on-highlight);
+    line-height: 0.95;
     font-variant-numeric: tabular-nums;
   }
-  .poster__summary { margin: 0; font-size: var(--text-base); font-weight: 600; color: var(--poster-fg); }
+  .poster__stat--lead dd {
+    color: var(--poster-fg);
+  }
 
   .poster-results {
     margin-top: var(--space-1);
@@ -324,15 +369,41 @@ const posterSeats = (congress: CongressSnapshot) => ({
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-2);
-    font-size: var(--text-xs);
+    margin: 0;
+    font-size: var(--text-sm);
     font-weight: 700;
-    color: var(--poster-muted);
+    color: var(--poster-fg);
   }
-  .poster-results__bar { display: flex; height: 15px; gap: 2px; background: var(--poster-bg); }
-  .poster-results__seg { display: block; min-width: 3px; }
-  .poster-results__legend {
+  .poster-results__bar {
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
+    height: 34px;
+    gap: 2px;
+    border: 2px solid var(--poster-fg);
+    background: var(--poster-fg);
+  }
+  .poster-results__seg {
+    display: grid;
+    place-items: center;
+    min-width: 3px;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The line of the absolute majority: the party that crosses it can govern alone. */
+  .poster-results__majority {
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 3px;
+    transform: translateX(-50%);
+    background: var(--poster-fg);
+    box-shadow: 0 0 0 1px var(--poster-bg);
+  }
+  .poster-results__legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
     gap: var(--space-1) var(--space-3);
     margin: 0;
     padding: 0;
@@ -340,9 +411,9 @@ const posterSeats = (congress: CongressSnapshot) => ({
     font-size: var(--text-sm);
     font-variant-numeric: tabular-nums;
   }
-  .poster-results__legend li { display: inline-flex; align-items: center; gap: 5px; }
-  .poster-results__legend i { display: inline-block; width: 10px; height: 10px; flex: none; }
-  .poster-results__legend b { font-weight: 700; color: var(--poster-fg); }
+  .poster-results__legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .poster-results__legend i { display: inline-block; width: 14px; height: 14px; flex: none; border: 1px solid var(--poster-fg); }
+  .poster-results__legend b { font-weight: 800; color: var(--poster-fg); }
   .poster-results__legend span { color: var(--poster-muted); }
 
   .poster__sphere { display: block; width: 100%; max-width: 320px; justify-self: end; background: transparent; }
@@ -358,21 +429,22 @@ const posterSeats = (congress: CongressSnapshot) => ({
     gap: var(--space-3);
     margin-top: var(--space-4);
     padding-top: var(--space-3);
-    border-top: 2px solid var(--poster-rule);
+    border-top: var(--border-fine) solid var(--poster-rule);
   }
   .poster__cta {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: 10px 18px;
-    background: var(--color-highlight);
-    color: var(--color-on-highlight);
-    font-weight: 900;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-weight: 800;
     font-size: var(--text-md);
     text-decoration: none;
   }
   .poster__cta:hover,
-  .poster__cta:focus-visible { background: var(--poster-fg); color: var(--poster-bg); }
+  .poster__cta:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
   .poster__links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
   .poster__links a {
     display: inline-flex;

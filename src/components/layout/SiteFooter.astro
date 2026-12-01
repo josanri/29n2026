@@ -1,6 +1,7 @@
 ---
 import { election as defaultElection } from '@eleccion/eleccion';
 import type { ElectionInfo } from '@/lib/election-data';
+import { getGeneralElection, isGeneralElection } from '@/lib/general-election';
 import { routes } from '@/lib/routes';
 import { SOCIAL_ACCOUNTS } from '@/lib/site';
 import XIcon from '@/assets/icons/x.svg';
@@ -18,7 +19,7 @@ interface Props {
   election?: ElectionInfo;
 }
 const { hub = false, election = defaultElection } = Astro.props;
-const showFeed = hub || election.sections.includes('generales');
+const showFeed = hub || (isGeneralElection(election.id) && getGeneralElection(election.id).features.hasFeed);
 ---
 
 <footer class="site-footer">

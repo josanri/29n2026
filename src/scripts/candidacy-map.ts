@@ -87,7 +87,7 @@ const renderProvinceParties = (provinceCode: string) => {
     const link = document.createElement('a');
     link.className = party.hasProgram ? 'candidacies__party' : 'candidacies__party candidacies__party--empty';
     link.href = party.href;
-    link.dataset.tooltip = tooltip(party.name, party.hasProgram ? 'Ver programa' : 'Sin programa publicado · Ver ficha');
+    link.dataset.tooltip = tooltip(party.name, party.hasProgram ? 'Ver programa' : 'Sin programa analizado · Ver ficha');
     const swatch = document.createElement('span');
     swatch.className = 'candidacies__party-swatch';
     swatch.style.background = party.color;
@@ -111,9 +111,11 @@ const sortCandidacies = (items: RawCandidacy[]) => {
 };
 let renderId = 0;
 
+const candidaciesUrl = partiesNav.dataset.candidaciesUrl ?? routes.asset('/datos-electorales/candidaturas.json');
+
 const loadData = async () => {
   if (data) return data;
-  const response = await fetch(routes.asset('/datos-electorales/candidaturas.json'));
+  const response = await fetch(candidaciesUrl);
   if (!response.ok) throw new Error(`No se pudieron cargar las candidaturas (${response.status}).`);
   data = (await response.json()) as RawData;
   return data;
@@ -290,7 +292,7 @@ const renderCandidacy = (candidacy: RawCandidacy, provinceCode: string) => {
     link.href = matchedParty.href;
     link.dataset.tooltip = tooltip(
       matchedParty.name,
-      matchedParty.hasProgram ? 'Ver programa' : 'Sin programa publicado · Ver ficha',
+      matchedParty.hasProgram ? 'Ver programa' : 'Sin programa analizado · Ver ficha',
     );
     const swatch = document.createElement('span');
     swatch.className = 'candidacies__party-swatch';
@@ -330,8 +332,15 @@ const render = async () => {
     return;
   }
   renderProvinceParties(provinceSelect.value);
-  if (isWideScreen.matches) setExpanded(true);
   provinceName.textContent = provinceSelect.selectedOptions[0]?.textContent ?? '';
+  if (!candidaciesUrl) {
+    const count = (partiesData.byProvince[provinceSelect.value] ?? []).length;
+    toggleButton.hidden = true;
+    setExpanded(false);
+    summary.textContent = `${count} candidaturas al Congreso en esta provincia.`;
+    return;
+  }
+  if (isWideScreen.matches) setExpanded(true);
   summary.textContent = 'Cargando candidaturas…';
   try {
     const loaded = await loadData();

@@ -8,7 +8,7 @@ import { categoryById, leverById, targetGroupById } from '@/lib/taxonomy';
 import { normalizeForSearch, splitParagraphs } from '@/lib/format';
 import { blockColor } from '@/lib/blocks';
 import { partyScaleStyle, readableTextColor } from '@/lib/color';
-import { MEASURE_ID_PREFIX, routes, withBase } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, MEASURE_ID_PREFIX, routesFor, withElectionBase } from '@/lib/routes';
 import { translationOf } from '@/lib/translations';
 import Tag from '@/components/ui/Tag.astro';
 import BlockChip from '@/components/ui/BlockChip.astro';
@@ -16,6 +16,7 @@ import BlockChip from '@/components/ui/BlockChip.astro';
 interface Props {
   measure: Measure;
   program: Program;
+  electionId?: string;
   open?: boolean;
   showParty?: boolean;
   /** False on the page of a category: every card there has the same category. */
@@ -24,13 +25,14 @@ interface Props {
   showShare?: boolean;
 }
 
-const { measure, program, open = false, showParty = false, showCategory = true, showShare = true } = Astro.props;
+const { measure, program, electionId = DEFAULT_ELECTION_ID, open = false, showParty = false, showCategory = true, showShare = true } = Astro.props;
+const r = routesFor(electionId);
 const category = categoryById[measure.categoryId];
 // A translation is a separate layer, closed by default and marked as automatic.
 // The header cuts a long title with «…». Only when the short title is the start of the full one (not a rewrite or a change of case).
 const titleIsCut =
   !measure.isPending && measure.phraseTitle.endsWith('…') && measure.title.startsWith(measure.phraseTitle.slice(0, -1).trimEnd());
-const translation = measure.isPending ? null : translationOf(program.id, measure.number);
+const translation = measure.isPending ? null : translationOf(program.id, measure.number, electionId);
 const block = program.blocks.find((candidate) => candidate.id === measure.blockId)!;
 // On a page with measures of several parties, each card carries the color scale of its party.
 const stripeStyle = `--stripe-color: ${blockColor(measure.blockId).color}${showParty ? `;${partyScaleStyle(program.color, program.lightColor)}` : ''}`;
@@ -71,7 +73,7 @@ const documentLabel = measure.page
           <BlockChip blockId={measure.blockId} title={`Bloque ${measure.blockId}: ${block.title}`}>
             {measure.sectionId}
           </BlockChip>
-          {showCategory && <Tag variant="ink" size="sm" href={routes.category(category.id)}>{category.name}</Tag>}
+          {showCategory && <Tag variant="ink" size="sm" href={r.category(category.id)}>{category.name}</Tag>}
           {measure.deadline && <Tag variant="bold" size="sm">Plazo: {measure.deadline}</Tag>}
           {measure.repeals && <Tag variant="bold" size="sm">Deroga: {measure.repeals}</Tag>}
         </span>
@@ -128,14 +130,14 @@ const documentLabel = measure.page
             {showShare && (
               <div>
                 <dt>Compartir</dt>
-                <dd><a href={routes.measureShare(program.id, measure.number)}>Enlace con vista previa</a></dd>
+                <dd><a href={r.measureShare(program.id, measure.number)}>Enlace con vista previa</a></dd>
               </div>
             )}
             <div>
               <dt>Fuente</dt>
               <dd>
                 {measure.sourceUrl ? (
-                  <a href={withBase(measure.sourceUrl)} target="_blank" rel="noopener">Ficha oficial</a>
+                  <a href={withElectionBase(electionId, measure.sourceUrl)} target="_blank" rel="noopener">Ficha oficial</a>
                 ) : (
                   <a href={documentLink} target="_blank" rel="noopener">{documentLabel}</a>
                 )}

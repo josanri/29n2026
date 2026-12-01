@@ -6,13 +6,23 @@
  */
 import { geography } from '@/lib/geography';
 import ProvinceMap from './ProvinceMap.astro';
-import { CANDIDACIES_HEADING_ID, routes } from '@/lib/routes';
+import { CANDIDACIES_HEADING_ID, DEFAULT_ELECTION_ID } from '@/lib/routes';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
-import { programs, publishedFirst } from '@/lib/programs';
-import { provincesOf } from '@/lib/presence';
+import { publishedFirst } from '@/lib/programs';
+import { getGeneralElection } from '@/lib/general-election';
+
+interface Props {
+  electionId?: string;
+}
+
+const { electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const ctx = getGeneralElection(electionId);
+const r = ctx.routes;
+const hasFullLists = ctx.features.hasCandidaciesJson;
+const candidaciesUrl = hasFullLists ? r.asset('/datos-electorales/candidaturas.json') : '';
 
 const { provinces } = geography;
-const orderedPrograms = publishedFirst(programs);
+const orderedPrograms = publishedFirst(ctx.programs);
 const partiesData = {
   meta: Object.fromEntries(
     orderedPrograms.map((program) => [
@@ -21,21 +31,25 @@ const partiesData = {
         acronym: program.acronym,
         name: program.partyName,
         color: program.color,
-        href: routes.party(program.id),
+        href: r.party(program.id),
         hasProgram: program.hasProgram,
       },
     ]),
   ),
   byProvince: orderedPrograms.reduce<Record<string, string[]>>((acc, program) => {
-    for (const code of provincesOf(program)) (acc[code] ??= []).push(program.id);
+    for (const code of ctx.presence.provincesOf(program)) (acc[code] ??= []).push(program.id);
     return acc;
   }, {}),
 };
 ---
 
-<section class="container candidacies" aria-labelledby={CANDIDACIES_HEADING_ID}>
+<section class:list={['container candidacies', { 'candidacies--parties-only': !hasFullLists }]} aria-labelledby={CANDIDACIES_HEADING_ID}>
   <SectionHeading title="Quién se presenta" headingId={CANDIDACIES_HEADING_ID}>
-    <p>Selecciona una provincia para consultar todas las candidaturas proclamadas al Congreso y al Senado, incluidas sus suplencias.</p>
+    <p>
+      {hasFullLists
+        ? 'Selecciona una provincia para consultar todas las candidaturas proclamadas al Congreso y al Senado, incluidas sus suplencias.'
+        : 'Selecciona una provincia para consultar las candidaturas que concurrieron al Congreso en esa circunscripción.'}
+    </p>
   </SectionHeading>
 
   <div class="candidacies__panel">
@@ -83,6 +97,7 @@ const partiesData = {
         class="candidacies__parties"
         aria-label="Partidos que se presentan en esta provincia"
         data-parties={JSON.stringify(partiesData)}
+        data-candidacies-url={candidaciesUrl}
         hidden
       ></nav>
       <!-- The lists are long, so they stay closed until the reader asks for them. -->
@@ -112,12 +127,14 @@ const partiesData = {
           </div>
         </div>
         <div id="candidacies-list" class="candidacies__list" aria-live="polite"></div>
-        <p class="candidacies__note">
-          Fuente:{' '}
-          <a href={routes.asset('/datos-electorales/candidaturas-proclamadas-2026.pdf')}>proclamación oficial (3 de noviembre)</a>
-          {' '}y correcciones oficiales del <a href={routes.asset('/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf')}>7 de noviembre</a>
-          {' '}y del <a href={routes.asset('/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf')}>21 de noviembre</a>.
-        </p>
+        {hasFullLists && (
+          <p class="candidacies__note">
+            Fuente:{' '}
+            <a href={r.asset('/datos-electorales/candidaturas-proclamadas-2026.pdf')}>proclamación oficial (3 de noviembre)</a>
+            {' '}y correcciones oficiales del <a href={r.asset('/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf')}>7 de noviembre</a>
+            {' '}y del <a href={r.asset('/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf')}>21 de noviembre</a>.
+          </p>
+        )}
       </div>
       </div>
     </div>
@@ -457,7 +474,8 @@ const partiesData = {
   /* Wide screen: the map sets the height. The results fill it and the list scrolls. */
   @media (min-width: 821px) {
     /* On desktop the candidacies list is already open with direct links, so the extra chips stay hidden. */
-    .candidacies__parties { display: none; }
+    .candidacies:not(.candidacies--parties-only) .candidacies__parties { display: none; }
+    .candidacies--parties-only .candidacies__parties { overflow-y: auto; align-content: start; flex: 1; min-height: 0; }
     .candidacies__panel { align-items: stretch; }
     .candidacies__results {
       display: flex;

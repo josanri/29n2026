@@ -166,6 +166,10 @@ export interface ResultsParty {
   seats2023: number;
   /** Senadores elegidos en la elección anterior (2023), sin los designados por los parlamentos autonómicos. */
   senateSeats2023?: number;
+  /** Escaños en la elección anterior a esta, si no es 2023. En las generales de 2023 son los de noviembre de 2019. Sustituye a `seats2023` como base de la comparación. */
+  seatsPrevious?: number;
+  /** Senadores elegidos en la elección anterior a esta (si se conocen). */
+  senateSeatsPrevious?: number;
   /** Siglas con que el Ministerio puede publicar la candidatura (con federaciones y coaliciones). */
   aliases: string[];
   /** Provincias donde se presenta, solo para los partidos de ámbito autonómico. La simulación lo usa. */

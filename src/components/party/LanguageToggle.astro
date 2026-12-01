@@ -1,14 +1,16 @@
 ---
 /** «Original / Castellano»: swaps the texts of the page between the original language and the translation. */
 import type { Program } from '@/lib/programs';
+import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { translationInfo } from '@/lib/translations';
 
 interface Props {
   program: Program;
+  electionId?: string;
 }
 
-const { program } = Astro.props;
-const info = translationInfo(program.id);
+const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
+const info = translationInfo(program.id, electionId);
 ---
 
 {

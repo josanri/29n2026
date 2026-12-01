@@ -7,6 +7,7 @@
  * reviews, `scripts/traducir.py unir` joins the result and checks it (same measures, same figures).
  */
 import { z } from 'astro/zod';
+import { DEFAULT_ELECTION_ID } from './routes';
 
 const translationSchema = z.object({
   id: z.string(),
@@ -26,14 +27,26 @@ const translationSchema = z.object({
 
 export type Translation = z.infer<typeof translationSchema>;
 
-const files = import.meta.glob('@eleccion/traducciones/*.json', { eager: true, import: 'default' });
-const translations = new Map<string, Translation>();
-for (const raw of Object.values(files)) {
+const files = import.meta.glob('/src/data/**/traducciones/*.json', { eager: true, import: 'default' });
+const translationsByElection = new Map<string, Map<string, Translation>>();
+for (const [path, raw] of Object.entries(files)) {
+  const match = /^\/src\/data\/(.+)\/traducciones\/[^/]+\.json$/.exec(path);
+  if (!match) continue;
+  const electionId = match[1];
   const translation = translationSchema.parse(raw);
-  translations.set(translation.id, translation);
+  let map = translationsByElection.get(electionId);
+  if (!map) {
+    map = new Map();
+    translationsByElection.set(electionId, map);
+  }
+  map.set(translation.id, translation);
 }
 
-export const hasTranslation = (programId: string) => translations.has(programId);
+const getTranslation = (programId: string, electionId: string = DEFAULT_ELECTION_ID) =>
+  translationsByElection.get(electionId)?.get(programId);
+
+export const hasTranslation = (programId: string, electionId: string = DEFAULT_ELECTION_ID) =>
+  Boolean(getTranslation(programId, electionId));
 
 export function translationNotice(translation: Translation): string {
   const unreviewed = translation.estado === 'automatica' ? ' Sin revisar.' : '';
@@ -41,16 +54,16 @@ export function translationNotice(translation: Translation): string {
 }
 
 /** The translation of one measure, with the notice that goes with it, or `null`. */
-export function translationOf(programId: string, measureNumber: number) {
-  const translation = translations.get(programId);
+export function translationOf(programId: string, measureNumber: number, electionId: string = DEFAULT_ELECTION_ID) {
+  const translation = getTranslation(programId, electionId);
   const measure = translation?.medidas[String(measureNumber)];
   if (!translation || !measure) return null;
   return { title: measure.titulo, text: measure.texto, notice: translationNotice(translation), language: translation.idiomaOrigen };
 }
 
 /** The language of the original and the notice of the translation of a program, or `null` when it has none. */
-export function translationInfo(programId: string) {
-  const translation = translations.get(programId);
+export function translationInfo(programId: string, electionId: string = DEFAULT_ELECTION_ID) {
+  const translation = getTranslation(programId, electionId);
   return translation ? { language: translation.idiomaOrigen, notice: translationNotice(translation) } : null;
 }
 
@@ -63,12 +76,16 @@ const shortTitle = (title: string) => {
   return `${space > 0 ? head.slice(0, space) : head}…`;
 };
 
-export const translatedBlockTitle = (programId: string, blockId: number) => translations.get(programId)?.bloques?.[String(blockId)] ?? null;
-export const translatedBlockMotto = (programId: string, blockId: number) => translations.get(programId)?.lemas?.[String(blockId)] ?? null;
-export const translatedSectionTitle = (programId: string, sectionId: string) => translations.get(programId)?.secciones?.[sectionId] ?? null;
-export const translatedQuote = (programId: string, quote: string) => translations.get(programId)?.citas?.[quote] ?? null;
+export const translatedBlockTitle = (programId: string, blockId: number, electionId: string = DEFAULT_ELECTION_ID) =>
+  getTranslation(programId, electionId)?.bloques?.[String(blockId)] ?? null;
+export const translatedBlockMotto = (programId: string, blockId: number, electionId: string = DEFAULT_ELECTION_ID) =>
+  getTranslation(programId, electionId)?.lemas?.[String(blockId)] ?? null;
+export const translatedSectionTitle = (programId: string, sectionId: string, electionId: string = DEFAULT_ELECTION_ID) =>
+  getTranslation(programId, electionId)?.secciones?.[sectionId] ?? null;
+export const translatedQuote = (programId: string, quote: string, electionId: string = DEFAULT_ELECTION_ID) =>
+  getTranslation(programId, electionId)?.citas?.[quote] ?? null;
 /** The short title of a measure in Spanish, as the map and the tooltips show it. */
-export const translatedPhraseTitle = (programId: string, measureNumber: number) => {
-  const title = translations.get(programId)?.medidas[String(measureNumber)]?.titulo;
+export const translatedPhraseTitle = (programId: string, measureNumber: number, electionId: string = DEFAULT_ELECTION_ID) => {
+  const title = getTranslation(programId, electionId)?.medidas[String(measureNumber)]?.titulo;
   return title ? shortTitle(title) : null;
 };

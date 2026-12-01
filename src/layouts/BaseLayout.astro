@@ -19,6 +19,7 @@ import { routes, routesFor } from '@/lib/routes';
 import { jsonLdText } from '@/lib/structured-data';
 import { election as defaultElection } from '@eleccion/eleccion';
 import type { ElectionInfo } from '@/lib/election-data';
+import { getGeneralElection, isGeneralElection } from '@/lib/general-election';
 
 interface Props {
   title: string;
@@ -51,23 +52,27 @@ const { title, description = DEFAULT_DESCRIPTION, accent, accentLight, noindex =
 const currentElection = election ?? defaultElection;
 const electionRoutes = routesFor(currentElection.id);
 const hasFullSite = !hub && currentElection.sections.includes('generales');
+const hasFeed = hub || (isGeneralElection(currentElection.id) && getGeneralElection(currentElection.id).features.hasFeed);
+const hasElectionShareImage =
+  hasFullSite &&
+  existsSync(join(process.cwd(), 'public', ...currentElection.id.split('/'), ...DEFAULT_SHARE_IMAGE.path.replace(/^\//, '').split('/')));
 // An election with no full site (the 23M) uses the card of its election day, `/og/<day>-<year>.png`
 // (`scripts/og_sections.ts`), when it exists; else the card of the front page.
 const dayImagePath = `/og/${currentElection.shortName.toLowerCase()}-${currentElection.date.slice(0, 4)}.png`;
 const dayImage: ShareImage | null =
-  !hub && !hasFullSite && existsSync(join(process.cwd(), 'public', ...dayImagePath.split('/')))
+  !hub && !hasElectionShareImage && existsSync(join(process.cwd(), 'public', ...dayImagePath.split('/')))
     ? {
         path: dayImagePath,
         alt: `Electosfera: ${currentElection.shortName}, elecciones del ${currentElection.longDate}. Mapa con los territorios que votan.`,
       }
     : null;
-const activeImage = image ?? (hasFullSite ? DEFAULT_SHARE_IMAGE : (dayImage ?? HUB_SHARE_IMAGE));
+const activeImage = image ?? (hasElectionShareImage ? DEFAULT_SHARE_IMAGE : (dayImage ?? HUB_SHARE_IMAGE));
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
 // The Markdown version is the file `index.md` next to the page (see `src/lib/markdown/shared.ts`).
 const markdownHref = `${Astro.url.pathname.replace(/\/$/, '')}/index.md`;
 const fullTitle = title.startsWith(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 // A link preview needs the full URL of its picture.
-const imagePath = hasFullSite ? electionRoutes.asset(activeImage.path) : routes.rootAsset(activeImage.path);
+const imagePath = image ? electionRoutes.asset(image.path) : hasElectionShareImage ? electionRoutes.asset(activeImage.path) : routes.rootAsset(activeImage.path);
 const imageUrl = new URL(imagePath, Astro.site).href;
 
 // Party theme: the accent takes the party color (and its readable text). The brand stays black and white,
@@ -110,7 +115,7 @@ const faviconHref =
     <link rel="canonical" href={canonicalUrl} />
     {markdown && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     <link rel="sitemap" href={routes.rootAsset('/sitemap-index.xml')} />
-    {(hub || hasFullSite) && <link rel="alternate" type="application/rss+xml" title={FEED_TITLE} href={routes.feed()} />}
+    {hasFeed && <link rel="alternate" type="application/rss+xml" title={FEED_TITLE} href={routes.feed()} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={SITE_NAME} />
