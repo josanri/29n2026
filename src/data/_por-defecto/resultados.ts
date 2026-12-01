@@ -22,6 +22,10 @@ export const resultsConfig = {
 };
 
 export const constituencySeats: Record<string, number> = {};
+/** Escaños de cada partido en cada circunscripción en las elecciones anteriores: vacío si no hay comparación. */
+/** El nombre de un partido en algunas circunscripciones, cuando allí se presenta con otro. */
+export const regionalAcronyms: Record<string, Record<string, string>> = {};
+export const constituencySeatsPrevious: Record<string, Record<string, number>> = {};
 export const senateConstituencies: SenateConstituency[] = [];
 export const senateElectedSeats = 0;
 export const resultsParties: ResultsParty[] = [];
