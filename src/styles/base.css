@@ -7,7 +7,7 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 90px; scrollbar-gutter: stable; }
 
 /* ---------- Scrollbars (Chromium / Safari) ---------- */
 html::-webkit-scrollbar,
