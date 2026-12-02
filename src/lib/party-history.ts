@@ -128,8 +128,13 @@ export function partyHistories(): PartyHistory[] {
   return cache;
 }
 
+/** The history of a party, or `undefined` when it ran in none of `HISTORY_ELECTIONS`. */
+export function findPartyHistory(id: string): PartyHistory | undefined {
+  return partyHistories().find((history) => history.id === id);
+}
+
 export function partyHistory(id: string): PartyHistory {
-  const found = partyHistories().find((history) => history.id === id);
+  const found = findPartyHistory(id);
   if (!found) throw new Error(`Unknown party in the general elections: ${id}`);
   return found;
 }

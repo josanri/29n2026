@@ -4,9 +4,10 @@
  * election above it) and a last square segment, only an icon, to its history (`/partidos/<id>/`). The segment of
  * the page is filled with ink; the others are links. The segments grow with the elections of the site (2019, 2023,
  * 2026…), so the control has no fixed width. It has no arrows. The page that uses it decides where it goes.
+ * A party with no history (it ran only in an election outside `HISTORY_ELECTIONS`) shows nothing.
  */
 import Icon from '@/components/ui/Icon.astro';
-import { partyHistory } from '@/lib/party-history';
+import { findPartyHistory } from '@/lib/party-history';
 import { routes } from '@/lib/routes';
 
 interface Props {
@@ -16,9 +17,10 @@ interface Props {
 }
 
 const { partyId, electionId } = Astro.props;
-const history = partyHistory(partyId);
+const history = findPartyHistory(partyId);
 ---
 
+{history && (
 <nav class="party-elections" aria-label="Este partido en las elecciones generales">
   <ul class="party-elections__list">
     {history.entries.map((entry) => (
@@ -44,6 +46,7 @@ const history = partyHistory(partyId);
     </li>
   </ul>
 </nav>
+)}
 
 <style>
   .party-elections {
