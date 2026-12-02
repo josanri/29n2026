@@ -1,6 +1,6 @@
 /**
  * Unified directory of political parties across all elections in Electosfera (1977–2026):
- *   - General elections 2016–2026 from `partyHistories()` (with program links, measures, Congress & Senate seats).
+ *   - General elections 2015–2026 from `partyHistories()` (with program links, measures, Congress & Senate seats).
  *   - Historical general elections 1977–2015 from `public/archivo/congreso/<ym>/resumen.json`.
  *   - European Parliament (1987–2024, with exact D'Hondt MEP seats), Municipal (1987–2023), and Cabildos Insulares (1987–2023)
  *     from `public/archivo/<kind>/<ym>/resumen.json`.
@@ -25,7 +25,7 @@ export interface PartyAppearance {
   share: number;
   measureCount: number;
   hasProgram: boolean;
-  /** Rich Electosfera entry when available (2016–2026 general elections). */
+  /** Rich Electosfera entry when available (2015–2026 general elections). */
   historyEntry?: PartyElectionEntry;
 }
 
@@ -232,7 +232,13 @@ function canonicalId(rawIdOrLabel: string): string {
   if (s === 'SALF' || s.includes('SE ACABO LA FIESTA')) return 'salf';
   if (s === 'EB' || s === 'ESCANOS-EN-BLANCO' || s === 'ESCANOS EN BLANCO') return 'escanos-en-blanco';
   if (s === 'PUM-J' || s === 'PUM+J' || s === 'MUNDO-MAS-JUSTO' || s === 'MUNDO+JUSTO') return 'mundo-mas-justo';
-  if (s === 'FE-JONS' || s === 'FE-DE-LAS-JONS' || s === 'FE DE LAS JONS') return 'fe-jons';
+  if (s === 'FE-JONS' || s === 'FE-DE-LAS-JONS' || s === 'FE DE LAS JONS' || s === 'FE DE LAS J') return 'fe-jons';
+  // The archive of 20D 2015 cuts the acronyms at 11 letters: the same parties as the ids of its programs.
+  if (s.startsWith('RECORTES CE') || s.startsWith('RECORTES-CE')) return 'recortes-cero';
+  if (s === 'CENTRO MODE' || s === 'CENTRO MODERADO' || s === 'CENTRO-MODERADO') return 'centro-moderado';
+  if (s === 'CANARIAS DE' || s === 'CANARIAS DECIDE' || s === 'CANARIAS-DECIDE') return 'canarias-decide';
+  if (s === 'X LA IZQUIE' || s === 'X LA IZQUIERDA' || s === 'X-LA-IZQUIERDA') return 'x-la-izquierda';
+  if (s === 'UNIOCAT' || s === 'UNIO-CAT') return 'unio-cat';
   if (s === 'NC' || s === 'NCA' || s === 'NC-BC' || s === 'NC-FA' || s === 'NC-FAC' || s.startsWith('NUEVA CANARIAS')) return 'nc';
   if (s === 'ANDECHA' || s === 'ANDECHA-ASTUR' || s === 'ANDECHA ASTUR') return 'andecha-astur';
   if (s === 'CNV' || s === 'CONVERGENTS') return 'convergents';
@@ -307,7 +313,7 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
     return cur;
   };
 
-  // 1. Rich Electosfera party histories (2016–2026 general elections)
+  // 1. Rich Electosfera party histories (2015–2026 general elections)
   const coveredGeneralYears = new Set<string>();
   for (const h of partyHistories()) {
     const id = canonicalId(h.id);

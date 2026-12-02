@@ -56,6 +56,7 @@ export const partyResultsFor = (
   const ownKeys = new Set([program.acronym, program.partyName, program.id].filter(Boolean).map((text) => key(text!)));
   const isOwn = (party: { id: string; acronym: string; name?: string }) =>
     catalogIds.has(party.id) ||
+    (program.resultsIds ?? []).includes(party.id) ||
     (!catalogAll.has(party.id) &&
       [party.acronym, party.name, party.id.replace(/^x-/, ''), party.acronym.split(/[-,]/)[0]].some(
         (text) => text && key(text).length >= 3 && ownKeys.has(key(text)),

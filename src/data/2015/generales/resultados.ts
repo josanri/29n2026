@@ -50,6 +50,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#00c1a2",
     seats2023: 7,
     seatsPrevious: 7,
+    programId: "eh-bildu",
     aliases: [],
   },
   {
@@ -59,6 +60,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#ffa51f",
     seats2023: 0,
     seatsPrevious: 0,
+    programId: "erc",
     aliases: [],
   },
   {
@@ -68,6 +70,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#a91e22",
     seats2023: 11,
     seatsPrevious: 11,
+    programId: "iu",
     aliases: [],
   },
   {
@@ -77,6 +80,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#7a2c85",
     seats2023: 0,
     seatsPrevious: 0,
+    programId: "podemos",
     aliases: [],
   },
   {
@@ -86,6 +90,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#e30613",
     seats2023: 110,
     seatsPrevious: 110,
+    programId: "psoe",
     aliases: [],
   },
   {
@@ -95,6 +100,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#2e8b57",
     seats2023: 5,
     seatsPrevious: 5,
+    programId: "eaj-pnv",
     aliases: [],
   },
   {
@@ -104,6 +110,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#0a4a9e",
     seats2023: 0,
     seatsPrevious: 0,
+    programId: "cdc",
     aliases: [],
   },
   {
@@ -113,6 +120,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#f4d03f",
     seats2023: 0,
     seatsPrevious: 0,
+    programId: "cc",
     aliases: [],
   },
   {
@@ -122,6 +130,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#f48f1d",
     seats2023: 0,
     seatsPrevious: 0,
+    programId: "cs",
     aliases: [],
   },
   {
@@ -131,6 +140,7 @@ export const resultsParties: ResultsParty[] = [
     color: "#1d84ce",
     seats2023: 186,
     seatsPrevious: 186,
+    programId: "pp",
     aliases: [],
   },
 ];
