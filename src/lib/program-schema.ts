@@ -117,6 +117,8 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       partido: z.string(),
       siglas: z.string(),
       comunidad: z.string().optional(),
+      /** The ids of its lists in the results, when they are not its id (20D 2015 cut the acronyms: `x-recortes-ce`). */
+      resultados: z.array(z.string()).optional(),
       observaciones: z.array(z.string()).optional(),
       vacio: z.boolean().optional(),
       coalicion: z.boolean().optional(),
@@ -153,6 +155,7 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       partyName: raw.partido,
       acronym: raw.siglas,
       region: raw.comunidad,
+      resultsIds: raw.resultados ?? [],
       notes: raw.observaciones ?? [],
       /** `false` when the party has not published a program yet. */
       hasProgram: !raw.vacio,
