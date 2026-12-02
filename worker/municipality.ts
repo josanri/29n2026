@@ -138,3 +138,228 @@ export function renderMunicipalityMarkdown(row: MunicipalityRow, origin: string,
   }
   return `${lines.join('\n').trimEnd()}\n`;
 }
+
+export interface HistoricalMunicipalMeta {
+  year: string;
+  ym: string;
+  date: string;
+  name: string;
+}
+
+export interface ArchiveMunicipalityArea {
+  code: string;
+  name: string;
+  census: number;
+  voters: number;
+  valid: number;
+  parties?: [label: string, votes: number][];
+}
+
+const HISTORICAL_MUNICIPALES: Record<string, Omit<HistoricalMunicipalMeta, 'year'>> = {
+  '2023': { ym: '202305', date: '2023-05-28', name: 'Elecciones municipales 2023' },
+  '2019': { ym: '201905', date: '2019-05-26', name: 'Elecciones municipales 2019' },
+  '2015': { ym: '201505', date: '2015-05-24', name: 'Elecciones municipales 2015' },
+  '2011': { ym: '201105', date: '2011-05-22', name: 'Elecciones municipales 2011' },
+  '2007': { ym: '200705', date: '2007-05-27', name: 'Elecciones municipales 2007' },
+  '2003': { ym: '200305', date: '2003-05-25', name: 'Elecciones municipales 2003' },
+  '1999': { ym: '199906', date: '1999-06-13', name: 'Elecciones municipales 1999' },
+  '1995': { ym: '199505', date: '1995-05-28', name: 'Elecciones municipales 1995' },
+  '1991': { ym: '199105', date: '1991-05-26', name: 'Elecciones municipales 1991' },
+  '1987': { ym: '198706', date: '1987-06-10', name: 'Elecciones municipales 1987' },
+};
+
+const ALL_MUNICIPAL_YEARS = ['2027', ...Object.keys(HISTORICAL_MUNICIPALES)];
+
+const HISTORICAL_BASE = /^\/(\d{4})\/municipales$/;
+
+/** Metadata for a past municipal election base path (e.g. `/2011/municipales`), or `null`. */
+export function historicalMunicipalMeta(base: string): HistoricalMunicipalMeta | null {
+  const match = HISTORICAL_BASE.exec(base);
+  if (!match) return null;
+  const entry = HISTORICAL_MUNICIPALES[match[1]];
+  return entry ? { year: match[1], ...entry } : null;
+}
+
+/** Find and parse one municipality entry inside `public/archivo/municipales/<ym>/municipios/<prov>.json`. */
+export function findArchiveArea(data: string, code: string): ArchiveMunicipalityArea | null {
+  const needle = `"code":"${code}"`;
+  const idx = data.indexOf(needle);
+  if (idx < 0) return null;
+  const start = data.lastIndexOf('{', idx);
+  if (start < 0) return null;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = start; i < data.length; i += 1) {
+    const ch = data[i];
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === '\\') escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === '{') depth += 1;
+    else if (ch === '}') {
+      depth -= 1;
+      if (depth === 0) return JSON.parse(data.slice(start, i + 1)) as ArchiveMunicipalityArea;
+    }
+  }
+  return null;
+}
+
+const decimal = (value: number) => value.toFixed(1).replace('.', ',');
+
+const textOn = (hex: string) => {
+  if (!hex.startsWith('#') || hex.length !== 7) return '#000000';
+  const channel = (start: number) => {
+    const value = parseInt(hex.slice(start, start + 2), 16) / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+  return 1.05 / (luminance + 0.05) >= 3 ? '#ffffff' : '#000000';
+};
+
+const colorForLabel = (label: string): string => {
+  const s = label.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\./g, '').toUpperCase().trim();
+  if (s === 'PSOE' || s.startsWith('PSOE') || s.startsWith('PSC') || s.endsWith('-PSOE')) return '#e30613';
+  if (s === 'PP' || s.startsWith('PP-') || s === 'AP' || s.startsWith('AP-')) return '#1d84ce';
+  if (s === 'VOX') return '#63be21';
+  if (s === 'CS' || s === "C'S" || s.startsWith('CIUDADANOS')) return '#f48f1d';
+  if (s.startsWith('PODEMOS') || s.startsWith('UNIDAS') || s.startsWith('UNIDOS')) return '#7a2c85';
+  if (s.startsWith('SUMAR')) return '#e51c55';
+  if (s === 'IU' || s.startsWith('IU-') || s.startsWith('IZQUIERDA')) return '#a91e22';
+  if (s === 'UCD' || s === 'CDS') return '#1a8b5c';
+  if (s === 'CIU' || s === 'CDC' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return '#1b4f9c';
+  if (s.startsWith('ERC') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
+  if (s.includes('PNV') || s.includes('CEUS')) return '#2e8b57';
+  if (s.includes('BILDU')) return '#00c1a2';
+  if (s === 'CC' || s.startsWith('CCA') || s.startsWith('CC-') || s.startsWith('COALICION CANARIA') || s === 'AIC') return '#f4d03f';
+  if (s.startsWith('NC') || s.startsWith('NUEVA CANARIAS')) return '#5ea630';
+  if (s === 'UPYD') return '#e91e8c';
+  if (s === 'BNG') return '#5bb5e6';
+  if (s === 'SALF' || s.includes('SE ACABO LA FIESTA')) return '#111111';
+  return '#525252';
+};
+
+/** Render `/<year>/municipales/<slug>/` for a past municipal election (1987–2023). */
+export function renderHistoricalMunicipalityHtml(
+  template: string,
+  row: MunicipalityRow,
+  area: ArchiveMunicipalityArea,
+  base: string,
+): string {
+  const [slug, code, name, province] = row;
+  const currentYear = HISTORICAL_BASE.exec(base)?.[1] ?? '';
+  const turnout = area.census > 0 ? (area.voters / area.census) * 100 : 0;
+  const parties = (area.parties ?? []).map(([label, votes]) => ({
+    label,
+    votes,
+    share: area.valid > 0 ? (votes / area.valid) * 100 : 0,
+    color: colorForLabel(label),
+  }));
+  const topBar = parties.slice(0, 6);
+  const restShare = Math.max(0, Math.round((100 - topBar.reduce((sum, p) => sum + p.share, 0)) * 10) / 10);
+  const othersColor = '#757575';
+
+  const barParts = topBar.map((p) => {
+    const labelEsc = escapeHtml(p.label);
+    const pctText = p.share >= 9 ? `${Math.round(p.share)}%` : '';
+    return `<span class="bar__seg" style="flex:${p.share.toFixed(2)};background:${p.color};color:${textOn(p.color)}" title="${labelEsc}: ${decimal(p.share)} %">${pctText}</span>`;
+  });
+  if (restShare > 0.5) {
+    barParts.push(
+      `<span class="bar__seg" style="flex:${restShare.toFixed(2)};background:${othersColor};color:${textOn(othersColor)}">${restShare >= 10 ? `${Math.round(restShare)}%` : ''}</span>`,
+    );
+  }
+
+  const legendParts = topBar.map(
+    (p) =>
+      `<li><i style="background:${p.color}" aria-hidden="true"></i><b>${escapeHtml(p.label)}</b><span>${decimal(p.share)} % (${formatNumber(p.votes)})</span></li>`,
+  );
+  if (restShare > 0.5) {
+    legendParts.push(`<li><i style="background:${othersColor}" aria-hidden="true"></i><b>Resto</b><span>${decimal(restShare)} %</span></li>`);
+  }
+
+  const tableRows = parties.map(
+    (p) =>
+      `<tr><td><span class="party-cell"><i style="background:${p.color}" aria-hidden="true"></i><b>${escapeHtml(p.label)}</b></span></td><td class="num">${formatNumber(p.votes)}</td><td class="num">${decimal(p.share)} %</td></tr>`,
+  );
+
+  const yearLinks = ALL_MUNICIPAL_YEARS.map((yr) =>
+    yr === currentYear
+      ? `<li><span class="is-current" aria-current="page">${yr}</span></li>`
+      : `<li><a href="/${yr}/municipales/${escapeHtml(slug)}/">${yr}</a></li>`,
+  );
+
+  const fields: Record<string, string> = {
+    NOMBRE: name,
+    INE: code,
+    PROVINCIA: province,
+    PROVINCIA_CODE: code.slice(0, 2),
+    PARTICIPACION: decimal(turnout),
+    VOTANTES: formatNumber(area.voters),
+    CENSO: formatNumber(area.census),
+    VALIDOS: formatNumber(area.valid),
+    PRIMERA_FUERZA: parties[0] ? `${parties[0].label} · ${decimal(parties[0].share)} %` : '—',
+    BARRA_ARIA: topBar.map((p) => `${p.label} ${decimal(p.share)} %`).join(', '),
+  };
+
+  const rawHtml: Record<string, string> = {
+    BARRA_HTML: barParts.join(''),
+    LEYENDA_HTML: legendParts.join(''),
+    TABLA_HTML: tableRows.join(''),
+    OTRAS_ELECCIONES_HTML: yearLinks.join(''),
+  };
+
+  const escapedBase = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const markdownLink = `<link rel="alternate" type="text/markdown" href="${base}/${slug}/index.md">`;
+  return template
+    .replace(/%%([A-Z0-9_]+)%%/g, (token, field: string) => {
+      if (field in rawHtml) return rawHtml[field];
+      if (field in fields) return escapeHtml(fields[field]);
+      return token;
+    })
+    .replace(new RegExp(`(?<!/src/pages)${escapedBase}/municipio/`, 'g'), `${base}/${slug}/`)
+    .replace('<meta name="robots" content="noindex, follow">', `<meta name="robots" content="max-image-preview:large">${markdownLink}`);
+}
+
+/** Render `/<year>/municipales/<slug>/index.md` for a past municipal election (1987–2023). */
+export function renderHistoricalMunicipalityMarkdown(
+  row: MunicipalityRow,
+  area: ArchiveMunicipalityArea,
+  meta: HistoricalMunicipalMeta,
+  origin: string,
+  base: string,
+): string {
+  const [slug, code, name, province] = row;
+  const turnout = area.census > 0 ? (area.voters / area.census) * 100 : 0;
+  const canonicalUrl = `${origin}${base}/${slug}/`;
+  const resultsUrl = `${origin}${base}/resultados/`;
+  const lines = [
+    '---',
+    `title: ${JSON.stringify(`${name} · ${meta.name}`)}`,
+    `url: ${canonicalUrl}`,
+    `description: ${JSON.stringify(`Resultados oficiales de ${name} (${province}) en las ${meta.name.toLowerCase()} (${formatDate(meta.date)}).`)}`,
+    '---',
+    '',
+    `# ${name}`,
+    '',
+    `- Elección: [${meta.name}](${resultsUrl}) (${formatDate(meta.date)})`,
+    `- Provincia: ${province}`,
+    `- Código INE: ${code}`,
+    `- Participación: ${decimal(turnout)} % (${formatNumber(area.voters)} de ${formatNumber(area.census)} electores)`,
+    `- Votos válidos: ${formatNumber(area.valid)}`,
+    '',
+  ];
+  const parties = area.parties ?? [];
+  if (parties.length > 0) {
+    lines.push('## Candidaturas', '');
+    for (const [label, votes] of parties) {
+      const share = area.valid > 0 ? (votes / area.valid) * 100 : 0;
+      lines.push(`- ${label}: ${formatNumber(votes)} votos (${decimal(share)} %)`);
+    }
+    lines.push('');
+  }
+  return `${lines.join('\n').trimEnd()}\n`;
+}

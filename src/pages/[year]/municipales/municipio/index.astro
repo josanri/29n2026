@@ -1,0 +1,200 @@
+---
+/**
+ * The template of the page of one municipality in a past municipal election (`/<year>/municipales/<slug>/`).
+ * It is not a public page: the Worker (`worker/municipality.ts`) reads it, fills each `%%FIELD%%` from
+ * `public/archivo/municipales/<ym>/municipios/<province>.json`, replaces `/municipio/` with `/<slug>/`,
+ * and removes `noindex`.
+ */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { formatLongDate } from '@/lib/format';
+
+export function getStaticPaths() {
+  const catalogPath = join(process.cwd(), 'public', 'archivo', 'catalogo.json');
+  if (!existsSync(catalogPath)) return [];
+  const data = JSON.parse(readFileSync(catalogPath, 'utf8')) as {
+    elections?: { kind: string; ym: string; name: string; shortName: string; date: string }[];
+  };
+  return (data.elections ?? [])
+    .filter((e) => e.kind === 'municipales')
+    .map((e) => ({
+      params: { year: e.date.slice(0, 4) },
+      props: { meta: e },
+    }));
+}
+
+const { year } = Astro.params;
+const { meta } = Astro.props as { meta: { kind: string; ym: string; name: string; shortName: string; date: string } };
+const longDate = formatLongDate(meta.date);
+---
+
+<BaseLayout
+  title={`%%NOMBRE%% · ${meta.name}`}
+  description={`Resultados oficiales de %%NOMBRE%% (%%PROVINCIA%%) en las ${meta.name.toLowerCase()} (${longDate}): participación y candidaturas.`}
+  canonicalPath={`/${year}/municipales/municipio/`}
+  noindex
+  markdown={false}
+  hub
+>
+  <section class="arch-hero">
+    <div class="container">
+      <div class="arch-hero__top">
+        <a class="arch-back" href={`/${year}/municipales/resultados/`}>
+          <Icon name="arrow-left" inline />
+          <span>{meta.name}</span>
+        </a>
+        <Tag variant="ink">Elecciones municipales</Tag>
+      </div>
+      <h1 class="headline">%%NOMBRE%%</h1>
+      <p class="arch-hero__date">%%PROVINCIA%% · Código INE %%INE%% · {longDate} · Fuente: Ministerio del Interior (Infoelectoral)</p>
+
+      <dl class="kpis">
+        <div class="kpi"><dt>Participación</dt><dd>%%PARTICIPACION%% %</dd></div>
+        <div class="kpi"><dt>Votantes</dt><dd>%%VOTANTES%%</dd></div>
+        <div class="kpi"><dt>Censo electoral</dt><dd>%%CENSO%%</dd></div>
+        <div class="kpi"><dt>Votos válidos</dt><dd>%%VALIDOS%%</dd></div>
+        <div class="kpi"><dt>Primera fuerza</dt><dd>%%PRIMERA_FUERZA%%</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="container arch-body">
+    <section class="arch-block" aria-labelledby="resultado-municipio">
+      <h2 id="resultado-municipio" class="arch-block__title">Reparto del voto válido</h2>
+      <div class="bar-wrap">
+        <div class="bar" role="img" aria-label="%%BARRA_ARIA%%">%%BARRA_HTML%%</div>
+        <ul class="legend">%%LEYENDA_HTML%%</ul>
+      </div>
+    </section>
+
+    <section class="arch-block" aria-labelledby="tabla-candidaturas">
+      <h2 id="tabla-candidaturas" class="arch-block__title">Candidaturas en %%NOMBRE%%</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Candidatura</th>
+              <th class="num">Votos</th>
+              <th class="num">% válido</th>
+            </tr>
+          </thead>
+          <tbody>%%TABLA_HTML%%</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="arch-block" aria-labelledby="otras-elecciones">
+      <h2 id="otras-elecciones" class="arch-block__title">%%NOMBRE%% en otras elecciones municipales</h2>
+      <ul class="year-links">%%OTRAS_ELECCIONES_HTML%%</ul>
+    </section>
+
+    <footer class="arch-foot">
+      <p>
+        Datos electorales oficiales del Ministerio del Interior (Infoelectoral), reutilizados bajo licencia{' '}
+        <a href="https://publications.europa.eu/resource/authority/licence/CC_BY_4_0" target="_blank" rel="noopener">CC BY 4.0</a>.
+      </p>
+      <a class="doc-btn" href={`/archivo/municipales/${meta.ym}/municipios/%%PROVINCIA_CODE%%.json`}>
+        <Icon name="download" inline />
+        <span>Descargar JSON provincial</span>
+      </a>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .arch-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 36px 0 40px; }
+  .arch-hero__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .arch-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+  .arch-back:hover,
+  .arch-back:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); text-decoration: none; }
+  .arch-hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 0.9; margin: 0 0 var(--space-2); }
+  .arch-hero__date { margin: 0; font-size: var(--text-md); font-weight: 700; color: var(--color-ink-muted); }
+
+  .kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) 0;
+    margin: var(--space-5) 0 0;
+    border-top: var(--border-fine) solid var(--color-ink);
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .kpi {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    padding: var(--space-3) var(--space-5) var(--space-3) 0;
+  }
+  .kpi + .kpi { padding-left: var(--space-5); border-left: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper)); }
+  .kpi dt { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); }
+  .kpi dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.65rem, 2.8vw, 2.3rem); font-weight: 900; line-height: 0.95; font-variant-numeric: tabular-nums; }
+
+  .arch-body { padding-top: var(--space-6); padding-bottom: var(--space-8); display: grid; gap: var(--space-7); }
+  .arch-block__title { margin: 0 0 var(--space-3); font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 0.95; }
+
+  .bar-wrap { display: grid; gap: var(--space-3); }
+  .bar { position: relative; display: flex; height: 38px; gap: 2px; border: 2px solid var(--color-ink); background: var(--color-ink); }
+  .bar :global(.bar__seg) { display: grid; place-items: center; min-width: 3px; overflow: hidden; font-size: var(--text-sm); font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .legend :global(li) { display: inline-flex; align-items: center; gap: 6px; }
+  .legend :global(i) { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--color-ink); }
+  .legend :global(span) { color: var(--color-ink-muted); }
+
+  .table-wrap { overflow-x: auto; border: var(--border-thick) solid var(--color-ink); }
+  .data-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  .data-table th,
+  .data-table :global(td) { padding: 10px 14px; text-align: left; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 20%, var(--color-paper)); }
+  .data-table thead th { background: var(--color-ink); color: var(--color-paper); font-size: var(--text-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; }
+  .data-table .num,
+  .data-table :global(.num) { text-align: right; white-space: nowrap; }
+  .data-table :global(.party-cell) { display: inline-flex; align-items: center; gap: 8px; }
+  .data-table :global(.party-cell i) { display: inline-block; width: 12px; height: 12px; flex: none; border: 1px solid var(--color-ink); }
+
+  .year-links { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .year-links :global(a),
+  .year-links :global(span) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 14px;
+    border: var(--border-thick) solid var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .year-links :global(a:hover),
+  .year-links :global(a:focus-visible) { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .year-links :global(.is-current) { background: var(--color-ink); color: var(--color-paper); }
+
+  .doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: var(--border-thick) solid var(--color-ink);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .doc-btn:hover,
+  .doc-btn:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  .arch-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); border-top: var(--border-thick) solid var(--color-ink); }
+  .arch-foot p { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .arch-foot a { color: var(--color-ink); font-weight: 700; }
+</style>

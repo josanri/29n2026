@@ -1,9 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  findArchiveArea,
   findMunicipality,
+  historicalMunicipalMeta,
   MUNICIPALITY_MD,
   MUNICIPALITY_PAGE,
+  renderHistoricalMunicipalityHtml,
+  renderHistoricalMunicipalityMarkdown,
   renderMunicipalityHtml,
   renderMunicipalityMarkdown,
 } from '../../worker/municipality';
@@ -33,7 +37,7 @@ describe('municipios.json', () => {
 
   it('gives no municipality the address of a page of the site', () => {
     // The static pages win over the Worker: a municipality with one of these slugs would have no page.
-    const pages = new Set(['_astro', ...readdirSync('src/pages/2027/municipales').map((name) => name.replace(/\..*$/, ''))]);
+    const pages = new Set(['_astro', 'resultados', ...readdirSync('src/pages/2027/municipales').map((name) => name.replace(/\..*$/, ''))]);
     expect(towns.filter((town) => pages.has(town[2])).map((town) => town[2])).toEqual([]);
   });
 });
@@ -162,5 +166,50 @@ describe('the page of a municipality', () => {
     expect(md).toContain('url: https://electosfera.es/2027/municipales/moya-las-palmas/');
     expect(md).toContain('- PP: 9 concejales');
     expect(md).toContain('- PSOE: 4 concejales');
+  });
+
+  it('resolves historical municipal elections and renders HTML and Markdown for a past municipality', () => {
+    expect(historicalMunicipalMeta('/2011/municipales')).toEqual({
+      year: '2011',
+      ym: '201105',
+      date: '2011-05-22',
+      name: 'Elecciones municipales 2011',
+    });
+    expect(historicalMunicipalMeta('/2027/municipales')).toBeNull();
+
+    const archiveJson =
+      '{"ym":"201105","province":"28","areas":[{"code":"28078","name":"Madarcos","census":40,"voters":34,"valid":33,"parties":[["P.P.",21]]},{"code":"28079","name":"Madrid","census":2308360,"voters":1551613,"valid":1523374,"parties":[["P.P.",756952],["P.S.O.E.",364600]]}]}';
+    const area = findArchiveArea(archiveJson, '28079');
+    expect(area?.name).toBe('Madrid');
+    expect(area?.parties?.[0]).toEqual(['P.P.', 756952]);
+    expect(findArchiveArea(archiveJson, '28999')).toBeNull();
+
+    const row = ['madrid', '28079', 'Madrid', 'Madrid', 'madrid', 3332035, 57] as [string, string, string, string, string, number, number];
+    const histTemplate =
+      '<link rel="canonical" href="https://electosfera.es/2011/municipales/municipio/"><meta name="robots" content="noindex, follow">' +
+      '<h1>%%NOMBRE%%</h1><p>%%PARTICIPACION%% %</p><p>%%PRIMERA_FUERZA%%</p>' +
+      '<div class="bar">%%BARRA_HTML%%</div><ul>%%LEYENDA_HTML%%</ul><table><tbody>%%TABLA_HTML%%</tbody></table>' +
+      '<ul>%%OTRAS_ELECCIONES_HTML%%</ul><a href="/archivo/municipales/201105/municipios/%%PROVINCIA_CODE%%.json">JSON</a>';
+    const html = renderHistoricalMunicipalityHtml(histTemplate, row, area!, '/2011/municipales');
+    expect(html).toContain('<h1>Madrid</h1>');
+    expect(html).toContain('https://electosfera.es/2011/municipales/madrid/');
+    expect(html).toContain('<link rel="alternate" type="text/markdown" href="/2011/municipales/madrid/index.md">');
+    expect(html).toContain('P.P. · 49,7 %');
+    expect(html).toContain('href="/2027/municipales/madrid/"');
+    expect(html).toContain('/archivo/municipales/201105/municipios/28.json');
+    expect(html).not.toContain('noindex');
+    expect(html).not.toContain('%%');
+
+    const md = renderHistoricalMunicipalityMarkdown(
+      row,
+      area!,
+      historicalMunicipalMeta('/2011/municipales')!,
+      'https://electosfera.es',
+      '/2011/municipales',
+    );
+    expect(md).toContain('# Madrid');
+    expect(md).toContain('url: https://electosfera.es/2011/municipales/madrid/');
+    expect(md).toContain('[Elecciones municipales 2011](https://electosfera.es/2011/municipales/resultados/)');
+    expect(md).toContain('- P.P.: 756.952 votos (49,7 %)');
   });
 });
