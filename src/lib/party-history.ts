@@ -10,7 +10,13 @@ import { readResultsFile } from './results-files';
 import { senateTotal, type SenateFeed } from './results';
 
 /** The general elections of the site, from the oldest to the newest: the order of a timeline. */
-export const HISTORY_ELECTIONS: readonly GeneralElectionId[] = ['2023/generales', '2026/generales'];
+export const HISTORY_ELECTIONS: readonly GeneralElectionId[] = [
+  'repeticiones/2016/generales',
+  '2019/generales',
+  'repeticiones/2019/generales',
+  '2023/generales',
+  '2026/generales',
+];
 
 export interface PartyElectionResults {
   /** Seats won in the Congress. */

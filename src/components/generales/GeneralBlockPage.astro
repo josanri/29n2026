@@ -51,7 +51,6 @@ const byCategory = countBy(blockMeasures, (measure) => measure.categoryId).map((
   title={`Bloque ${blockId}: ${block.title} (${program.acronym})`}
   description={blockPageDescription(program, block, election)}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   accent={program.color}
   accentLight={program.lightColor}
   image={ctx.features.hasShareCards ? partyShareImage(program, election) : undefined}

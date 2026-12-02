@@ -172,7 +172,6 @@ for (const figure of program.figures) {
   title={partyPageTitle(program)}
   description={partyPageDescription(program, election)}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   accent={program.color}
   accentLight={program.lightColor}
   image={ctx.features.hasShareCards ? partyShareImage(program, election) : undefined}
@@ -336,12 +335,12 @@ for (const figure of program.figures) {
                     <span class="figure-card__text">{figure.text}</span>
                     {figure.context && (
                       <span class="figure-card__context">
-                        {translatedQuote(program.id, figure.context) && (
+                        {translatedQuote(program.id, figure.context, ctx.id) && (
                           <span class="figure-card__source">
-                            <Bilingual orig={`Palabras del programa, en ${translationInfo(program.id)?.language}:`} es="Palabras del programa, traducidas:" />
+                            <Bilingual orig={`Palabras del programa, en ${translationInfo(program.id, ctx.id)?.language}:`} es="Palabras del programa, traducidas:" />
                           </span>
                         )}
-                        «<Bilingual orig={figure.context} es={translatedQuote(program.id, figure.context)} />»
+                        «<Bilingual orig={figure.context} es={translatedQuote(program.id, figure.context, ctx.id)} />»
                       </span>
                     )}
                     <span class="figure-card__link">Leer la {singular} {figure.measureNumber}</span>
@@ -493,7 +492,11 @@ for (const figure of program.figures) {
           </div>
 
           <SectionHeading title="Resultados y dónde se presenta">
-            <p>Los votos y los escaños de {program.acronym} el 29N en cada provincia, y las provincias en las que presenta candidatura al Congreso o al Senado, según la proclamación oficial.</p>
+            <p>
+              {ctx.id === DEFAULT_ELECTION_ID
+                ? `Los votos y los escaños de ${program.acronym} el ${election.shortName} en cada provincia, y las provincias en las que presenta candidatura al Congreso o al Senado, según la proclamación oficial.`
+                : `Los votos y los escaños de ${program.acronym} el ${election.shortName} en cada provincia, y las provincias en las que presentó candidatura al Congreso o al Senado, según los resultados oficiales.`}
+            </p>
           </SectionHeading>
           <Panel>
             <ResultsMap program={program} electionId={ctx.id} />

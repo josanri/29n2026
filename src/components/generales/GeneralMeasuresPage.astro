@@ -49,7 +49,6 @@ const categoryPetals = categoryCounts.map(([id, count]) => ({
   title={`${partyLabel(program)}: ${plural}`}
   description={measuresPageDescription(program, election)}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   accent={program.color}
   accentLight={program.lightColor}
   image={ctx.features.hasShareCards ? partyShareImage(program, election) : undefined}

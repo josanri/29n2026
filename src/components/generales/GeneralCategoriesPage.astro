@@ -71,7 +71,6 @@ const categoryPetals = sphereCategories.map((category) => ({
   title="Categorías"
   description={`Las medidas de todos los programas del ${election.shortName} agrupadas por categoría temática, con una tabla que compara el peso de cada tema en cada programa.`}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.categories : undefined}
 >
   <section class="page-hero">

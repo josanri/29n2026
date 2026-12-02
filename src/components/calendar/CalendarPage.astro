@@ -50,10 +50,11 @@ const WEEKDAYS = [
 ];
 const monthTitleFormat = dateFormat({ month: 'long', year: 'numeric' });
 const monthNameFormat = dateFormat({ month: 'long' });
-const firstMonth = calendarEvents[0].date.slice(0, 7);
-const lastMonth = calendarEvents[calendarEvents.length - 1].date.slice(0, 7);
+// An election with no events yet has no month grids.
+const firstMonth = calendarEvents[0]?.date.slice(0, 7) ?? '';
+const lastMonth = calendarEvents[calendarEvents.length - 1]?.date.slice(0, 7) ?? '';
 const monthKeys: string[] = [];
-{
+if (firstMonth) {
   let [year, month] = firstMonth.split('-').map(Number);
   while (`${year}-${padNumber(month)}` <= lastMonth) {
     monthKeys.push(`${year}-${padNumber(month)}`);

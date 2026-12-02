@@ -79,6 +79,8 @@ interface ChamberConfig {
   presetNowDetail: string;
   preset2023Label: string;
   preset2023Detail: string;
+  /** False when the seats of the previous election are the seats of «now» (a past election): the preset is hidden. */
+  hasPreviousPreset?: boolean;
   hasAutonomousPreset: boolean;
   voteHeading: string;
   voteLead: string;
@@ -175,6 +177,9 @@ const CHAMBERS: Record<ChamberId, ChamberConfig> = {
 const ALL_DEFAULT_TITLES = new Set(Object.values(CHAMBERS).flatMap((chamber) => Object.values(chamber.defaultTitles)));
 
 const root = document.querySelector<HTMLElement>('#sim')!;
+// The texts of a past election (the page gives them): «Congreso del 26J», not «Congreso actual».
+const chamberOverrides: Partial<Record<ChamberId, Partial<ChamberConfig>>> = JSON.parse(root.dataset.chamberTexts ?? '{}');
+for (const id of Object.keys(chamberOverrides) as ChamberId[]) Object.assign(CHAMBERS[id], chamberOverrides[id]);
 const baseDataByChamber: Record<ChamberId, RawGroup[]> = JSON.parse(root.dataset.chambers!);
 const baseGroupsFor = (id: ChamberId): Group[] =>
   baseDataByChamber[id].map(({ next, seatsAutonomous, ...group }) => ({
@@ -1581,6 +1586,7 @@ const applyChamberChrome = () => {
   setPresetText(presetNow, chamber.presetNowLabel, chamber.presetNowDetail);
   presetAutonomous.hidden = !chamber.hasAutonomousPreset;
   setPresetText(preset2023, chamber.preset2023Label, chamber.preset2023Detail);
+  preset2023.hidden = chamber.hasPreviousPreset === false;
   setPresetText(presetZero, 'Todo a cero', `Reparte los ${chamber.totalSeats} desde el principio`);
   sheetWhatSeats.textContent = chamber.noun;
   sheetWhatVote.textContent = chamber.voteOptionLabel;
@@ -1682,7 +1688,11 @@ function setPresetText(button: HTMLButtonElement, label: string, detail: string)
 // gives no preset («Tu reparto»). The custom parties have 0 seats in every preset.
 const currentPreset = () =>
   (Object.keys(PRESET_SEATS) as PresetId[]).find(
-    (id) => (id !== 'autonomous' || cfg().hasAutonomousPreset) && state().groups.every((group) => group.seats === PRESET_SEATS[id](group)),
+    (id) =>
+      (id !== 'autonomous' || cfg().hasAutonomousPreset) &&
+      // A hidden preset (the previous election of a past one) can have the same seats as a shown one.
+      !presetButtons.find((item) => item.dataset.preset === id)?.hidden &&
+      state().groups.every((group) => group.seats === PRESET_SEATS[id](group)),
   );
 const renderStart = () => {
   const button = presetButtons.find((item) => item.dataset.preset === currentPreset());

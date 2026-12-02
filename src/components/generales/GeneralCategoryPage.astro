@@ -45,7 +45,6 @@ const nextCategory = categories[(categories.findIndex((item) => item.id === cate
   title={category.name}
   description={`Medidas sobre ${category.name.toLowerCase()} en los programas electorales del ${election.shortName}.`}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.categories : undefined}
   structuredData={breadcrumbStructuredData(Astro.site!, [
     { name: 'Inicio', path: r.home() },

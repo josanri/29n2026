@@ -5,16 +5,16 @@
  *   Senate), then the next election day in one block.
  * - After that: a timeline from the last election to the next one, the next election day, and the archive.
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import HubArchive, { type CatalogElection } from '@/components/hub/HubArchive.astro';
 import HubNext from '@/components/hub/HubNext.astro';
 import HubResults from '@/components/hub/HubResults.astro';
 import HubTimeline from '@/components/hub/HubTimeline.astro';
-import ElectionMark from '@/components/ui/ElectionMark.astro';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
 import type { CalendarEvent } from '@/lib/election-data';
 import { splitByDate } from '@/lib/elections';
-import { formatLongDate, formatNumber } from '@/lib/format';
-import { congressSnapshot, isCountActive, milestones, senateSnapshot, type CongressSnapshot } from '@/lib/hub';
+import { congressSnapshot, isCountActive, milestones, senateSnapshot } from '@/lib/hub';
 import { readResultsFile } from '@/lib/results-files';
 import type { ResultsFeed, SenateFeed } from '@/lib/results';
 import { routesFor } from '@/lib/routes';
@@ -81,21 +81,10 @@ const nextText = nextDay
   ? [nextDay.municipal && 'Municipales', nextDay.regional.length > 0 && `${nextDay.regional.length} autonómicas`].filter(Boolean).join(' y ')
   : '';
 
-// The poster of the archive: the six parties with most seats, and the rest as «Otros».
-const OTHERS_COLOR = '#757575';
-// The text inside a segment of the bar: white when it reaches 3:1 on the party color, else black (same as HubResults.astro).
-const textOn = (hex: string) => {
-  const channel = (start: number) => {
-    const value = parseInt(hex.slice(start, start + 2), 16) / 255;
-    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  };
-  const luminance = 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
-  return 1.05 / (luminance + 0.05) >= 3 ? '#ffffff' : '#000000';
-};
-const posterSeats = (congress: CongressSnapshot) => ({
-  top: congress.parties.slice(0, 6),
-  others: congress.parties.slice(6).reduce((sum, party) => sum + party.seats, 0),
-});
+const catalogPath = join(process.cwd(), 'public', 'archivo', 'catalogo.json');
+const archiveCatalog: CatalogElection[] = existsSync(catalogPath)
+  ? (JSON.parse(readFileSync(catalogPath, 'utf8')) as { elections?: CatalogElection[] }).elections ?? []
+  : [];
 ---
 
 <BaseLayout
@@ -135,110 +124,7 @@ const posterSeats = (congress: CongressSnapshot) => ({
       />
     )}
 
-    {archived.length > 0 && (
-      <section class="archive" aria-labelledby="archivo-historico">
-        <SectionHeading title="Archivo histórico" headingId="archivo-historico">
-          <p>Especiales completos que permanecen abiertos para consultar programas, medidas, debates y resultados.</p>
-        </SectionHeading>
-
-        <div class="archive-list">
-          {archived.map(({ election, routes: elRoutes, congress }) => {
-            const seats = congress ? posterSeats(congress) : null;
-            return (
-              <article class="poster">
-                <div class="poster__bar">
-                  <span class="poster__tag">
-                    <ElectionMark kind={election.kind} size={18} />
-                    Archivo · {election.shortName}
-                  </span>
-                  <span class="poster__date">{formatLongDate(election.date)} · {election.place}</span>
-                </div>
-
-                <div class="poster__body">
-                  <div class="poster__main">
-                    <h3 class="poster__title">
-                      <a href={election.href}>{election.name} {election.shortName}</a>
-                    </h3>
-                    <dl class="poster__stats">
-                      {election.measures > 0 && (
-                        <div class="poster__stat poster__stat--lead"><dt>medidas</dt><dd>{formatNumber(election.measures)}</dd></div>
-                      )}
-                      {election.programs > 0 && (
-                        <div class="poster__stat"><dt>{election.programs === 1 ? 'programa' : 'programas'}</dt><dd>{formatNumber(election.programs)}</dd></div>
-                      )}
-                      {election.parties > 0 && (
-                        <div class="poster__stat"><dt>{election.parties === 1 ? 'candidatura' : 'candidaturas'}</dt><dd>{formatNumber(election.parties)}</dd></div>
-                      )}
-                      {election.debates > 0 && (
-                        <div class="poster__stat"><dt>{election.debates === 1 ? 'debate' : 'debates'}</dt><dd>{formatNumber(election.debates)}</dd></div>
-                      )}
-                      {congress && (
-                        <div class="poster__stat"><dt>participación</dt><dd>{congress.turnout.toFixed(1).replace('.', ',')} %</dd></div>
-                      )}
-                    </dl>
-                    {congress && seats && (
-                      <div class="poster-results" aria-label="Reparto de escaños del Congreso">
-                        <p class="poster-results__head">
-                          <span>Congreso · {congress.totalSeats} escaños</span>
-                          <span>Mayoría absoluta: {Math.floor(congress.totalSeats / 2) + 1}</span>
-                        </p>
-                        <div
-                          class="poster-results__bar"
-                          role="img"
-                          aria-label={`Escaños: ${congress.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}
-                        >
-                          {seats.top.map((party) => (
-                            <span class="poster-results__seg" style={`flex:${party.seats};background:${party.color};color:${textOn(party.color)}`} title={`${party.acronym}: ${party.seats} escaños`}>
-                              {party.seats / congress.totalSeats >= 0.07 ? party.seats : ''}
-                            </span>
-                          ))}
-                          {seats.others > 0 && (
-                            <span class="poster-results__seg" style={`flex:${seats.others};background:${OTHERS_COLOR};color:${textOn(OTHERS_COLOR)}`} title={`Otros: ${seats.others} escaños`}>
-                              {seats.others / congress.totalSeats >= 0.07 ? seats.others : ''}
-                            </span>
-                          )}
-                          <span class="poster-results__majority" style={`left:${((Math.floor(congress.totalSeats / 2) + 1) / congress.totalSeats) * 100}%`} aria-hidden="true"></span>
-                        </div>
-                        <ul class="poster-results__legend">
-                          {seats.top.map((party) => (
-                            <li><i style={`background:${party.color}`} aria-hidden="true"></i><b>{party.acronym}</b><span>{party.seats}</span></li>
-                          ))}
-                          {seats.others > 0 && (
-                            <li><i style={`background:${OTHERS_COLOR}`} aria-hidden="true"></i><b>Otros</b><span>{seats.others}</span></li>
-                          )}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-
-                  {election.kind === 'generales' && (
-                    <a class="poster__sphere" href={election.href} tabindex="-1" aria-hidden="true">
-                      <img src={elRoutes.asset('/halftone-sphere.svg')} alt="" width="420" height="420" loading="lazy" decoding="async" />
-                    </a>
-                  )}
-                </div>
-
-                <div class="poster__foot">
-                  <a class="poster__cta" href={congress ? elRoutes.results() : election.href}>
-                    {congress ? `Ver resultados del ${election.shortName}` : `Entrar al especial ${election.shortName}`}
-                  </a>
-                  {election.kind === 'generales' && (
-                    <nav class="poster__links" aria-label={`Accesos directos de ${election.shortName}`}>
-                      <a href={election.href}>Portada</a>
-                      <a href={elRoutes.parties()}>Partidos</a>
-                      <a href={elRoutes.categories()}>Categorías</a>
-                      {election.debates > 0 && <a href={elRoutes.debate()}>Debates</a>}
-                      <a href={elRoutes.simulator()}>Simulador</a>
-                      <a href={elRoutes.calendar()}>Calendario</a>
-                    </nav>
-                  )}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-    )}
+    {archived.length > 0 && <HubArchive items={archived} catalog={archiveCatalog} />}
   </div>
 </BaseLayout>
 
@@ -259,213 +145,3 @@ const posterSeats = (congress: CongressSnapshot) => ({
     inlineEl.textContent = days > 1 ? `Faltan ${days.toLocaleString('es-ES')} días` : days === 1 ? 'Mañana' : 'Hoy';
   }
 </script>
-
-<style>
-  /* ---- Poster of the archive: same thick ink border and paper/ink palette as the rest of the site ---- */
-  .poster {
-    --poster-bg: var(--color-paper);
-    --poster-fg: var(--color-ink);
-    --poster-muted: var(--color-ink-muted);
-    --poster-divider: color-mix(in srgb, var(--color-ink) 25%, var(--color-paper));
-    --poster-rule: var(--color-ink);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--poster-bg);
-    color: var(--poster-fg);
-    border: var(--border-thick) solid var(--color-ink);
-    padding: clamp(20px, 3vw, 34px);
-    overflow: hidden;
-  }
-  .poster__bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-    padding-bottom: var(--space-3);
-    border-bottom: var(--border-fine) solid var(--poster-rule);
-    margin-bottom: var(--space-4);
-  }
-  .poster__tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 10px;
-    background: var(--color-ink);
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-paper);
-    --mark-accent: var(--color-highlight);
-  }
-  .poster__date { font-size: var(--text-sm); font-weight: 700; color: var(--poster-fg); }
-  .poster__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(180px, 0.78fr);
-    gap: var(--space-5);
-    align-items: center;
-  }
-  .poster__main { display: grid; gap: var(--space-3); min-width: 0; }
-  .poster__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.75rem, 5.5vw, 4.75rem);
-    font-weight: 900;
-    line-height: 0.88;
-    text-transform: uppercase;
-  }
-  .poster__title a {
-    display: inline-block;
-    padding: 0.06em 0.1em 0.02em;
-    margin: -0.06em -0.1em -0.02em;
-    color: var(--poster-fg);
-    text-decoration: none;
-  }
-  .poster__title a:hover,
-  .poster__title a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
-  /* The figures of the election: one big display figure per column. */
-  .poster__stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
-    gap: var(--space-3) 0;
-    margin: 0;
-    border-top: var(--border-fine) solid var(--poster-rule);
-    border-bottom: var(--border-fine) solid var(--poster-rule);
-  }
-  .poster__stat {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 4px;
-    margin: 0;
-    padding: var(--space-3) var(--space-3) var(--space-3) 0;
-  }
-  .poster__stat + .poster__stat { padding-left: var(--space-3); border-left: 1px solid var(--poster-divider); }
-  .poster__stat dt { font-size: var(--text-sm); font-weight: 700; color: var(--poster-muted); }
-  .poster__stat dd {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    font-weight: 900;
-    line-height: 0.95;
-    font-variant-numeric: tabular-nums;
-  }
-  .poster__stat--lead dd {
-    color: var(--poster-fg);
-  }
-
-  .poster-results {
-    margin-top: var(--space-1);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--poster-divider);
-    display: grid;
-    gap: var(--space-2);
-  }
-  .poster-results__head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-2);
-    margin: 0;
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--poster-fg);
-  }
-  .poster-results__bar {
-    position: relative;
-    display: flex;
-    height: 34px;
-    gap: 2px;
-    border: 2px solid var(--poster-fg);
-    background: var(--poster-fg);
-  }
-  .poster-results__seg {
-    display: grid;
-    place-items: center;
-    min-width: 3px;
-    overflow: hidden;
-    font-size: var(--text-sm);
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-  }
-  /* The line of the absolute majority: the party that crosses it can govern alone. */
-  .poster-results__majority {
-    position: absolute;
-    top: -6px;
-    bottom: -6px;
-    width: 3px;
-    transform: translateX(-50%);
-    background: var(--poster-fg);
-    box-shadow: 0 0 0 1px var(--poster-bg);
-  }
-  .poster-results__legend {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
-    gap: var(--space-1) var(--space-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-sm);
-    font-variant-numeric: tabular-nums;
-  }
-  .poster-results__legend li { display: inline-flex; align-items: center; gap: 6px; }
-  .poster-results__legend i { display: inline-block; width: 14px; height: 14px; flex: none; border: 1px solid var(--poster-fg); }
-  .poster-results__legend b { font-weight: 800; color: var(--poster-fg); }
-  .poster-results__legend span { color: var(--poster-muted); }
-
-  .poster__sphere { display: block; width: 100%; max-width: 320px; justify-self: end; background: transparent; }
-  .poster__sphere:hover,
-  .poster__sphere:focus-visible { background: transparent; }
-  .poster__sphere img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
-
-  .poster__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
-    padding-top: var(--space-3);
-    border-top: var(--border-fine) solid var(--poster-rule);
-  }
-  .poster__cta {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 10px 18px;
-    border: var(--border-thick) solid var(--color-ink);
-    background: var(--color-ink);
-    color: var(--color-paper);
-    font-weight: 800;
-    font-size: var(--text-md);
-    text-decoration: none;
-  }
-  .poster__cta:hover,
-  .poster__cta:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .poster__links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-  .poster__links a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 0 4px;
-    color: var(--poster-fg);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 2px;
-  }
-  .poster__links a:hover,
-  .poster__links a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); text-decoration: none; }
-
-  .archive { margin-bottom: var(--space-8); }
-  .archive :global(.section-heading) { margin-top: 0; }
-  .archive-list { display: grid; gap: var(--space-6); }
-
-  @media (max-width: 820px) {
-    .poster__body { grid-template-columns: 1fr; }
-    .poster__sphere { max-width: 240px; justify-self: start; }
-  }
-</style>

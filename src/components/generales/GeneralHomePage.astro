@@ -48,7 +48,6 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
   title={`${SITE_NAME}: programas electorales del ${election.shortName}, medida a medida`}
   description={`Programas electorales, medidas y resultados de las ${election.name.toLowerCase()} del ${election.longDate}.`}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   structuredData={ctx.id === DEFAULT_ELECTION_ID ? siteStructuredData(Astro.site!) : undefined}
 >
   {features.hasBanner && <ElectionBanner />}

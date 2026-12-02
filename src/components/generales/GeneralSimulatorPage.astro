@@ -27,7 +27,25 @@ const SENATE_ELECTED_SEATS = ctx.senate.electedSeats;
 const SENATE_AUTONOMOUS_SEATS = ctx.senate.autonomousSeats;
 const SENATE_ABSOLUTE_MAJORITY = ctx.senate.majority;
 const senateGroups = ctx.senate.groups;
-const hasSenate = ctx.features.hasSenate && senateGroups.length > 0;
+// A past election (not the one of the site now) starts from its own results, with its own names.
+const isArchive = ctx.id !== DEFAULT_ELECTION_ID;
+// The Senate of a past election has only its elected senators when the designated ones are not known by party
+// (`seatsAutonomous` 0 everywhere): a chamber of 266 with 208 seats would mislead, so the simulator shows the Congress.
+const senateOnlyElected = senateGroups.length > 0 && senateGroups.every((group) => group.seatsAutonomous === 0);
+const hasSenate = ctx.features.hasSenate && senateGroups.length > 0 && !(isArchive && senateOnlyElected);
+const hasPreviousPreset = !isArchive || congressGroups.some((group) => group.seats2023 !== group.seatsNow);
+const nowLabel = isArchive ? `Congreso del ${election.shortName}` : 'Congreso actual';
+const nowDetail = isArchive ? `Resultados del ${election.longDate}` : 'XV legislatura, disuelta el 6 de octubre';
+const chamberTexts = isArchive
+  ? {
+      congreso: {
+        presetNowLabel: nowLabel,
+        presetNowDetail: nowDetail,
+        hasPreviousPreset,
+        heroLede: `Reparte los ${CONGRESS_SEATS} escaños, crea partidos y prueba qué pactos investirían a un presidente. Empiezas con el Congreso del ${election.shortName}.`,
+      },
+    }
+  : {};
 
 // The networks of the share buttons. The script gives each link its address (see `shareUrls` in the script).
 const networks = [
@@ -60,7 +78,6 @@ const chamberData = {
     ? 'Reparte los 350 escaños del Congreso o los 266 del Senado, crea tus propios partidos, prueba pactos y mayorías y comparte el resultado.'
     : `Reparte los ${CONGRESS_SEATS} escaños del Congreso del ${election.shortName}, crea tus propios partidos, prueba pactos y mayorías y comparte el resultado.`}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.simulator : undefined}
 >
   <section class="page-hero">
@@ -83,7 +100,7 @@ const chamberData = {
     </div>
   </section>
 
-  <div class="container sim" id="sim" data-step="seats" data-chambers={JSON.stringify(chamberData)}>
+  <div class="container sim" id="sim" data-step="seats" data-chambers={JSON.stringify(chamberData)} data-chamber-texts={JSON.stringify(chamberTexts)}>
     <!-- On a phone or a tablet (900 px or less), the simulator is three steps: one task on each screen.
          The third step opens the share sheet (the image first, then the link). On a wide screen the steps are hidden and all is visible. -->
     <nav class="steps" aria-label="Pasos del simulador">
@@ -118,12 +135,12 @@ const chamberData = {
           </button>
           <div class="start__menu" id="start-menu" hidden>
             <button type="button" class="start__item" id="preset-now" data-preset="now" aria-pressed="true">
-              <b data-preset-label>Congreso actual</b><small data-preset-detail>XV legislatura, disuelta el 6 de octubre</small>
+              <b data-preset-label>{nowLabel}</b><small data-preset-detail>{nowDetail}</small>
             </button>
             <button type="button" class="start__item" id="preset-autonomous" data-preset="autonomous" aria-pressed="false" hidden>
               <b data-preset-label>Solo autonómicos ({SENATE_AUTONOMOUS_SEATS})</b><small data-preset-detail>Deja libres los {SENATE_ELECTED_SEATS} escaños del 29N</small>
             </button>
-            <button type="button" class="start__item" id="preset-2023" data-preset="2023" aria-pressed="false">
+            <button type="button" class="start__item" id="preset-2023" data-preset="2023" aria-pressed="false" hidden={!hasPreviousPreset}>
               <b data-preset-label>Resultados de 2023</b><small data-preset-detail>Elecciones del 23 de julio de 2023</small>
             </button>
             <button type="button" class="start__item" id="preset-zero" data-preset="zero" aria-pressed="false">
@@ -395,12 +412,21 @@ const chamberData = {
     <!-- The sources and the details are closed by default: they are long, and few readers need them. -->
     <details class="sim-notes">
     <summary>Fuentes y notas</summary>
+    {isArchive ? (
+    <p class="sim-note" id="sim-note-congreso">
+      Los escaños son los resultados oficiales del {election.shortName} ({election.longDate}) por candidatura, del Ministerio del Interior.
+      Un partido suma sus listas: el PSOE incluye al PSC, y Podemos a sus confluencias (En Comú Podem, En Marea o Compromís, según la
+      elección). El orden del hemiciclo y los colores son aproximados. El simulador aplica el artículo 99 de la Constitución y no tiene en
+      cuenta cómo se reparten los escaños por provincia.
+    </p>
+    ) : (
     <p class="sim-note" id="sim-note-congreso">
       Los escaños actuales son los del Congreso de la XV legislatura, que se disolvió el 6 de octubre de 2026 (fuente: la ficha de la
       legislatura en Wikipedia, que no da fecha de esas cifras). Los de 2023 son los resultados oficiales por candidatura: el PSOE
       incluye al PSC y Sumar a sus coaliciones. Sumar se presenta el 29N como Frente Amplio (FA): con «Congreso actual» y «Resultados de 2023» se llama Sumar, y con «Todo a cero», que empieza el Congreso del 29N, Frente Amplio, cada uno con su color. En la lista, el botón «Frente Amplio» cambia el nombre y el color sin cambiar los escaños, y el botón «Sumar» lo deshace. El orden del hemiciclo y los colores son aproximados. El simulador aplica el artículo 99
       de la Constitución y no tiene en cuenta cómo se reparten los escaños por provincia.
     </p>
+    )}
     <p class="sim-note" id="sim-note-senado" hidden>
       El Senado de la XV legislatura tiene {SENATE_SEATS} escaños: {SENATE_ELECTED_SEATS} elegidos en las urnas por provincia e isla y{' '}
       {SENATE_AUTONOMOUS_SEATS} por designación autonómica (art. 69.5 de la Constitución), que no se renuevan el 29N. «Senado actual»
