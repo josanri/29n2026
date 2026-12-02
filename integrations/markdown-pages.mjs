@@ -10,12 +10,30 @@
  * says it has a Markdown version always has the file: the build stops if it does not.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import TurndownService from 'turndown';
 import { gfm } from 'turndown-plugin-gfm';
 
 const ALTERNATE = /<link rel="alternate" type="text\/markdown"/;
+const META_REFRESH = /<meta\s+http-equiv=["']refresh["']\s+content=["'][^"']*url=([^"'\s>]+)/i;
+/** Internal HTML templates fetched by the Cloudflare Worker; they are not public pages. */
+const INTERNAL_TEMPLATES = [/(?:^|\/)datos\/medidas\/[^/]+\/index\.html$/, /(?:^|\/)municipales\/municipio\/index\.html$/];
+
+/**
+ * True when a built HTML file is an internal Worker template rather than a public URL.
+ * @param {string} relPath Path relative to `dist/`, using `/` separators.
+ */
+export const isInternalTemplate = (relPath) => INTERNAL_TEMPLATES.some((pattern) => pattern.test(relPath));
+
+/**
+ * Extract the target URL from a `<meta http-equiv="refresh" content="0;url=...">` redirect page.
+ * @param {string} html
+ */
+export const extractMetaRefreshTarget = (html) => {
+  const match = html.match(META_REFRESH);
+  return match ? decode(match[1]) : null;
+};
 
 /**
  * The pages of a folder: every `index.html`, at any depth.
@@ -52,7 +70,7 @@ const headValue = (html, pattern) => {
 const yaml = (value) => JSON.stringify(value);
 
 /** @param {URL} site */
-function makeConverter(site) {
+export function makeConverter(site) {
   const converter = new TurndownService({ headingStyle: 'atx', bulletListMarker: '-', codeBlockStyle: 'fenced', emDelimiter: '*' });
   converter.use(gfm);
   // A table with no rows (a script fills it in the browser) says nothing, and the GFM table rule fails on it:
@@ -86,7 +104,7 @@ function makeConverter(site) {
  * @param {string} html
  * @param {TurndownService} converter
  */
-function htmlToMarkdown(html, converter) {
+export function htmlToMarkdown(html, converter) {
   if (!ALTERNATE.test(html)) return null;
   const main = html.match(/<main[^>]*>([\s\S]*)<\/main>/);
   if (!main) return 'missing-main';
@@ -137,7 +155,22 @@ export default function markdownPages() {
             if (!pageRes.ok) return next();
             const html = await pageRes.text();
             const md = htmlToMarkdown(html, makeConverter(new URL(origin)));
-            if (!md || md === 'missing-main') return next();
+            if (!md) {
+              const target = extractMetaRefreshTarget(html);
+              if (target) {
+                const targetPath = new URL(target, origin).pathname.replace(/\/$/, '');
+                const targetRes = await fetch(`${origin}${targetPath}/index.md`);
+                if (targetRes.ok) {
+                  const body = await targetRes.text();
+                  res.statusCode = 200;
+                  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+                  res.end(req.method === 'HEAD' ? '' : body);
+                  return;
+                }
+              }
+              return next();
+            }
+            if (md === 'missing-main') return next();
 
             res.statusCode = 200;
             res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
@@ -151,14 +184,22 @@ export default function markdownPages() {
       'astro:build:done': ({ dir }) => {
         const converter = makeConverter(site);
         const folder = fileURLToPath(dir);
+        const allPages = [...pagesIn(folder)];
         const written = [];
         const failed = [];
-        for (const page of pagesIn(folder)) {
-          const html = readFileSync(page, 'utf8');
+        /** @type {{ page: string; target: string }[]} */
+        const redirects = [];
+
+        for (const page of allPages) {
           const target = join(page, '..', 'index.md');
           if (existsSync(target)) continue;
+          const html = readFileSync(page, 'utf8');
           const md = htmlToMarkdown(html, converter);
-          if (!md) continue;
+          if (!md) {
+            const redirectTarget = extractMetaRefreshTarget(html);
+            if (redirectTarget) redirects.push({ page, target: redirectTarget });
+            continue;
+          }
           if (md === 'missing-main') {
             failed.push(page);
             continue;
@@ -167,9 +208,30 @@ export default function markdownPages() {
           writeFileSync(target, md, 'utf8');
           written.push(page);
         }
+
+        // Redirect pages (`Astro.redirect`, `astro.config.mjs` redirects, meta-refresh aliases) copy their target's Markdown.
+        for (const { page, target: redirectTarget } of redirects) {
+          const outFile = join(page, '..', 'index.md');
+          if (existsSync(outFile)) continue;
+          const targetPath = new URL(redirectTarget, site).pathname.replace(/^\/|\/$/g, '');
+          const sourceMd = targetPath ? join(folder, ...targetPath.split('/'), 'index.md') : join(folder, 'index.md');
+          if (existsSync(sourceMd)) {
+            writeFileSync(outFile, readFileSync(sourceMd, 'utf8'), 'utf8');
+            written.push(page);
+          }
+        }
+
         if (failed.length) {
           throw new Error(`markdown-pages: estas páginas anuncian Markdown pero no tienen <main>:\n${failed.join('\n')}`);
         }
+
+        const missing = allPages
+          .filter((page) => !isInternalTemplate(relative(folder, page).replace(/\\/g, '/')))
+          .filter((page) => !existsSync(join(page, '..', 'index.md')));
+        if (missing.length) {
+          throw new Error(`markdown-pages: estas páginas no tienen archivo index.md:\n${missing.join('\n')}`);
+        }
+
         console.log(`[markdown-pages] ${written.length} páginas convertidas desde el HTML.`);
       },
     },

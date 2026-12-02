@@ -157,12 +157,21 @@ const hasTurnoutFile = hasPublicFile(withBase(resultsConfig.turnoutFeedUrl));
 // The chamber after 29N: the 209 elected senators and the designated ones, which do not change tonight.
 const senateSeats = senateElectedSeats + SENATE_AUTONOMOUS_SEATS;
 const senateMajority = Math.floor(senateSeats / 2) + 1;
+// A past election (not the one of the site now) is an archive: its texts speak in the past, with no «tonight».
+const isArchive = ctx.id !== DEFAULT_ELECTION_ID;
+// The dates of the official count, from the calendar of the election: «, del 4 al 7 de diciembre».
+const countEvent = ctx.calendar.events.find((event) => event.id === 'escrutinio-general');
+const dayMonth = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
+const countDates = countEvent
+  ? countEvent.endDate
+    ? `, del ${dayMonth(countEvent.date).replace(/ de \S+$/, '')} al ${dayMonth(countEvent.endDate)}`
+    : `, desde el ${dayMonth(countEvent.date)}`
+  : '';
 ---
 
 <BaseLayout
   title={`Resultados de las elecciones generales (${election.shortName})`}
   election={election}
-  markdown={ctx.id === DEFAULT_ELECTION_ID}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.results : undefined}
   description={hasSenate
     ? `Resultados del Congreso y del Senado del ${election.shortName}: escaños, senadores, votos y participación por partido, provincia, municipio y distrito.${isComingSoon ? ' Hasta que se publiquen aquí, el recuento está en la web oficial.' : ''}`
@@ -174,11 +183,13 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
       <h1 class="headline">Resultados</h1>
       <p class="page-hero__lede">
         {hasSenate
-          ? `Escaños, senadores, votos y participación de cada partido, en España, en cada provincia y en cada municipio. Los datos de la noche son los provisionales del ${resultsConfig.source.name}; los oficiales salen del escrutinio general.`
+          ? isArchive
+            ? `Escaños, senadores, votos y participación de cada partido, en España, en cada provincia y en cada municipio, en las elecciones del ${election.longDate}. Son los datos definitivos del escrutinio general (${resultsConfig.source.name}).`
+            : `Escaños, senadores, votos y participación de cada partido, en España, en cada provincia y en cada municipio. Los datos de la noche son los provisionales del ${resultsConfig.source.name}; los oficiales salen del escrutinio general.`
           : `Escaños, votos y participación definitivos de cada candidatura en España y en cada provincia en las elecciones del ${election.longDate}. Fuente: ${resultsConfig.source.name}.`}
       </p>
       <p class="status">
-        Estado actual: <b id="live-label">{isComingSoon ? 'Próximamente' : resultsConfig.status === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'}</b>
+        {isArchive ? 'Datos' : 'Estado actual'}: <b id="live-label">{isComingSoon ? 'Próximamente' : resultsConfig.status === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'}</b>
       </p>
     </div>
   </section>
@@ -237,7 +248,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         <div class="summary__item"><span class="summary__value" data-summary="blank">–</span><span class="summary__label">en blanco</span></div>
         <div class="summary__item"><span class="summary__value" data-summary="null">–</span><span class="summary__label">nulos</span></div>
       </div>
-      <p class="updated" id="updated"></p>
+      <p class="updated" id="updated" data-archive={isArchive ? '' : undefined}></p>
 
       <!-- The seats of one chamber at a time: the Congress, or the 209 elected senators. Its own switch; `?camara=senado` opens both switches on the Senate. -->
       <section class="seats" id="seats" aria-labelledby="seats-title">
@@ -249,7 +260,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         </div>
       </div>
       <div class="grid grid--congress" id="congress-board">
-        <Panel class="hemi-panel" title="Congreso" lead={`Mayoría absoluta: ${ABSOLUTE_MAJORITY} escaños. Con el recuento a medias, los escaños salen de los votos ya contados.`}>
+        <Panel class="hemi-panel" title="Congreso" lead={`Mayoría absoluta: ${ABSOLUTE_MAJORITY} escaños.${isArchive ? '' : ' Con el recuento a medias, los escaños salen de los votos ya contados.'}`}>
           <Hemicycle id="hemi" label="Hemiciclo del Congreso con los escaños de cada partido">
             <text class="hemi__total" id="hemi-total" x="200" y="172" text-anchor="middle">–</text>
             <text class="hemi__caption" id="hemi-caption" x="200" y="192" text-anchor="middle">escaños del primero</text>
@@ -270,7 +281,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
             <table class="parties" id="parties-national">
               <caption class="sr-only">Escaños y votos de cada partido en España</caption>
               <thead>
-                <tr><th scope="col">Partido</th><th scope="col" class="num">Escaños</th><th scope="col" class="num">Dif.<br />{previousYear}</th><th scope="col" class="num votes">Votos</th><th class="bar-cell" aria-hidden="true"></th><th scope="col" class="num">%</th></tr>
+                <tr><th scope="col">Partido</th><th scope="col" class="num">Escaños</th><th scope="col" class="num">Dif.{previousYear && <><br />{previousYear}</>}</th><th scope="col" class="num votes">Votos</th><th class="bar-cell" aria-hidden="true"></th><th scope="col" class="num">%</th></tr>
               </thead>
               <tbody></tbody>
             </table>
@@ -285,7 +296,9 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
           <Panel
             class="hemi-panel"
             title={`${senateElectedSeats} senadores elegidos`}
-            lead={`El Senado tendrá ${senateSeats} escaños: los parlamentos autonómicos designan otros ${SENATE_AUTONOMOUS_SEATS}, que no cambian esta noche. Mayoría absoluta de la cámara: ${senateMajority}.`}
+            lead={isArchive
+              ? `El Senado tenía ${senateSeats} escaños: estos ${senateElectedSeats} elegidos y ${SENATE_AUTONOMOUS_SEATS} designados por los parlamentos autonómicos, que no se votan en las generales. Mayoría absoluta de la cámara: ${senateMajority}.`
+              : `El Senado tendrá ${senateSeats} escaños: los parlamentos autonómicos designan otros ${SENATE_AUTONOMOUS_SEATS}, que no cambian esta noche. Mayoría absoluta de la cámara: ${senateMajority}.`}
           >
             <Hemicycle id="senate-hemi" seats={senateElectedSeats} rows={8} label="Hemiciclo de los senadores elegidos de cada partido">
               <text class="hemi__total" id="senate-hemi-total" x="200" y="172" text-anchor="middle">–</text>
@@ -306,7 +319,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
             </div>
             <p class="note">
               Cada votante marca hasta 3 candidatos (2 en Gran Canaria, Mallorca, Tenerife, Ceuta y Melilla; 1 en las demás islas). Los
-              escaños son de los candidatos más votados de cada provincia o isla. Con el recuento a medias, salen de los votos ya contados.
+              escaños son de los candidatos más votados de cada provincia o isla.{isArchive ? '' : ' Con el recuento a medias, salen de los votos ya contados.'}
             </p>
           </Panel>
         </div>
@@ -749,11 +762,28 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     <section class="about" aria-labelledby="about-title">
       <h2 id="about-title">De dónde salen los datos</h2>
       <ul>
-        <li>
-          <b>Noche electoral:</b> resultados provisionales del <a href={resultsConfig.source.url} rel="noopener" target="_blank">{resultsConfig.source.name}<span class="sr-only"> (se abre en otra pestaña)</span></a>,
-          a partir de las actas de las mesas. Son orientativos.
-        </li>
-        <li><b>Resultados oficiales:</b> los del escrutinio general de las Juntas Electorales Provinciales, del 4 al 7 de diciembre, que publica el BOE.</li>
+        {isArchive ? (
+          <li>
+            <b>Resultados:</b> los definitivos del <a href={resultsConfig.source.url} rel="noopener" target="_blank">{resultsConfig.source.name}<span class="sr-only"> (se abre en otra pestaña)</span></a>,
+            tras el escrutinio general de las Juntas Electorales Provinciales{countDates}: por circunscripción, por municipio y por mesa. Los de
+            España, las provincias y el Senado cuentan el voto de los residentes en el extranjero (CERA); los de los municipios, los
+            distritos y la participación, no.
+          </li>
+        ) : (
+          <>
+            <li>
+              <b>Noche electoral:</b> resultados provisionales del <a href={resultsConfig.source.url} rel="noopener" target="_blank">{resultsConfig.source.name}<span class="sr-only"> (se abre en otra pestaña)</span></a>,
+              a partir de las actas de las mesas. Son orientativos.
+            </li>
+            <li><b>Resultados oficiales:</b> los del escrutinio general de las Juntas Electorales Provinciales{countDates}, que publica el BOE.</li>
+          </>
+        )}
+        {ctx.results.previousYear && (
+          <li>
+            <b>Comparación:</b> con las elecciones generales anteriores ({ctx.results.previousYear}), por partido y provincia.
+            {ctx.results.previousYear === '20D' && ' En el 20D, Podemos (con sus confluencias) e IU se presentaron por separado: aquí suman los dos en Unidos Podemos, y Democràcia i Llibertat cuenta como CDC.'}
+          </li>
+        )}
         <li><b>Mapas:</b> límites municipales del Instituto Geográfico Nacional (paquete es-atlas); los distritos de las siete grandes ciudades, de las secciones censales de 2025 del Instituto Nacional de Estadística.</li>
       </ul>
     </section>
@@ -1310,7 +1340,7 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
         '<tr>',
         partyCell(party),
         `<td class="num seats">${party.seats ?? 0}</td>`,
-        national ? `<td class="num">${diff(party.seats ?? 0, byId.get(party.id)?.seatsPrevious ?? 0)}</td>` : '',
+        national ? `<td class="num">${data.previousYear ? diff(party.seats ?? 0, byId.get(party.id)?.seatsPrevious ?? 0) : '–'}</td>` : '',
         `<td class="num votes">${integer(party.votes)}</td>`,
         barCell(value, max, party.id),
         pctCell(value, party.votes),
@@ -1347,7 +1377,11 @@ const senateMajority = Math.floor(senateSeats / 2) + 1;
     const updated = $('#updated');
     updated.hidden = kind === 'simulacion';
     const time = new Date(updatedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
-    updated.textContent = `${kind === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'} · actualizado a las ${time} (hora peninsular).`;
+    // A past election has no time of update: its data are the final ones.
+    updated.textContent =
+      'archive' in updated.dataset
+        ? 'Escrutinio general · datos definitivos.'
+        : `${kind === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'} · actualizado a las ${time} (hora peninsular).`;
   };
 
   /**

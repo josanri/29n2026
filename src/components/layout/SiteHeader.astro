@@ -42,6 +42,7 @@ const path = Astro.url.pathname;
 // site has only some sections (`election.sections`).
 const fullSite = election.sections.includes('generales');
 const ctx = fullSite ? getGeneralElection(election.id) : null;
+const hasPrograms = Boolean(ctx && ctx.programs.length > 0);
 const r = ctx?.routes ?? electionRoutes;
 const { nationalPrograms, regionalPrograms, regionalRegions, regionalProgramsIn } = ctx?.presence ?? {
   nationalPrograms: [] as Program[],
@@ -188,6 +189,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
         </>
       ) : fullSite ? (
         <>
+      {hasPrograms && (
       <details class="nav-dropdown nav-dropdown--programs">
         <summary aria-current={programsCurrent ? 'page' : undefined}>
           <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.programs} />
@@ -319,6 +321,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
           </div>
         </div>
       </details>
+      )}
 
       <a class="nav__link nav__results" href={r.results()} aria-current={path.startsWith(r.results()) ? 'page' : undefined}>
         <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.results} />
@@ -422,11 +425,13 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
         </div>
       </details>
 
+      {hasPrograms && (
       <a href={r.search()} class="nav__link nav__link--search" aria-current={path.startsWith(r.search()) ? 'page' : undefined}>
         <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.search} />
         Buscar
         <span class="nav__hint">partidos y medidas</span>
       </a>
+      )}
         </>
       ) : (
         <>

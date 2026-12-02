@@ -16,6 +16,7 @@
     "check": "astro check",
     "test": "node scripts/vitest.ts run",
     "resultados:importar": "node scripts/results_import.ts",
+    "infoelectoral:importar": "node scripts/infoelectoral_import.ts",
     "resultados:oficial": "node scripts/results_official.ts",
     "resultados:mesas": "node scripts/results_mesas.ts",
     "resultados:mesas:comprobar": "node scripts/check_official_mesas.ts",

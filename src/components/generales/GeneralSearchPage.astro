@@ -47,7 +47,6 @@ const filterParties = publishedPrograms
   title="Buscar"
   description={`Busca un partido o una palabra en las medidas de todos los programas electorales del ${election.shortName}. La búsqueda tolera erratas.`}
   election={election}
-  markdown={false}
   noindex
 >
   <section class="container search">
@@ -64,7 +63,7 @@ const filterParties = publishedPrograms
       role="search"
       id="search-form"
       toolname="mostrar_busqueda"
-      tooldescription="Escribe una búsqueda en el formulario de esta página y muestra al usuario los partidos y las medidas de los programas del 29N que coinciden. Tolera erratas. Devuelve el número de medidas y las primeras, con su enlace."
+      tooldescription={`Escribe una búsqueda en el formulario de esta página y muestra al usuario los partidos y las medidas de los programas del ${election.shortName} que coinciden. Tolera erratas. Devuelve el número de medidas y las primeras, con su enlace.`}
       toolautosubmit
     >
       <label for="search-input">Buscar</label>

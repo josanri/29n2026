@@ -1,0 +1,4992 @@
+{
+ "format": "electosfera-resultados/1",
+ "kind": "definitivo",
+ "updatedAt": "2016-06-26T00:00:00.000Z",
+ "counted": 100,
+ "areas": [
+  {
+   "code": "04",
+   "name": "Almería",
+   "seats": 6,
+   "counted": 100,
+   "census": 491496,
+   "voters": 308989,
+   "null": 2315,
+   "blank": 2213,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 131801,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 84988,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 41897,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 40578,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2689,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 684,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 435,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 347,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 334,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 323,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 280,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-izar",
+     "acronym": "IZAR",
+     "name": "IZAR",
+     "votes": 105,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "11",
+   "name": "Cádiz",
+   "seats": 9,
+   "counted": 100,
+   "census": 993689,
+   "voters": 622252,
+   "null": 6497,
+   "blank": 6938,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 198876,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 175498,
+     "seats": 3,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 130643,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 88029,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 9719,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1750,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1417,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 1253,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 767,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 472,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-p-lib",
+     "acronym": "P-LIB",
+     "name": "P-LIB",
+     "votes": 393,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "14",
+   "name": "Córdoba",
+   "seats": 6,
+   "counted": 100,
+   "census": 651184,
+   "voters": 452038,
+   "null": 5220,
+   "blank": 4489,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 153750,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 139281,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 85058,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 55248,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 4234,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 743,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 708,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 663,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcoe",
+     "acronym": "PCOE",
+     "name": "PCOE",
+     "votes": 627,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 614,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-and",
+     "acronym": "AND",
+     "name": "AND",
+     "votes": 606,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 467,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 330,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "18",
+   "name": "Granada",
+   "seats": 7,
+   "counted": 100,
+   "census": 748579,
+   "voters": 494171,
+   "null": 4631,
+   "blank": 3424,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 172721,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 151445,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 86975,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 66000,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 5228,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1158,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 993,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 763,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 641,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-izar",
+     "acronym": "IZAR",
+     "name": "IZAR",
+     "votes": 192,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "21",
+   "name": "Huelva",
+   "seats": 5,
+   "counted": 100,
+   "census": 396117,
+   "voters": 249269,
+   "null": 3450,
+   "blank": 2526,
+   "parties": [
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 88100,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 81959,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 40023,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 28685,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2850,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 470,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 464,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 398,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 344,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "23",
+   "name": "Jaén",
+   "seats": 5,
+   "counted": 100,
+   "census": 532211,
+   "voters": 375082,
+   "null": 4320,
+   "blank": 2545,
+   "parties": [
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 138612,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 131234,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 53239,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 38884,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 3238,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-cilus",
+     "acronym": "CILUS",
+     "name": "CILUS",
+     "votes": 830,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 638,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 589,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 498,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 455,
+     "seats": 0,
+     "color": "#00843d"
+    }
+   ]
+  },
+  {
+   "code": "29",
+   "name": "Málaga",
+   "seats": 11,
+   "counted": 100,
+   "census": 1163657,
+   "voters": 752086,
+   "null": 7228,
+   "blank": 6178,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 256033,
+     "seats": 4,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 201444,
+     "seats": 3,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 140829,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 121294,
+     "seats": 2,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 11523,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1832,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 1770,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1461,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-and",
+     "acronym": "AND",
+     "name": "AND",
+     "votes": 1121,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 983,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-izar",
+     "acronym": "IZAR",
+     "name": "IZAR",
+     "votes": 390,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "41",
+   "name": "Sevilla",
+   "seats": 12,
+   "counted": 100,
+   "census": 1531806,
+   "voters": 1044851,
+   "null": 11739,
+   "blank": 9582,
+   "parties": [
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 347470,
+     "seats": 4,
+     "color": "#e30613"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 299884,
+     "seats": 4,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 214663,
+     "seats": 3,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 138086,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 13389,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 2712,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 2146,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1950,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 1306,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcoe",
+     "acronym": "PCOE",
+     "name": "PCOE",
+     "votes": 1069,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 855,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "22",
+   "name": "Huesca",
+   "seats": 3,
+   "counted": 100,
+   "census": 173546,
+   "voters": 118018,
+   "null": 1134,
+   "blank": 1204,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 42332,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 29915,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 22430,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 17934,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 909,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 487,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 399,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-entaban",
+     "acronym": "ENTABAN",
+     "name": "ENTABAN",
+     "votes": 377,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 349,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 239,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 216,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-mas",
+     "acronym": "MAS",
+     "name": "MAS",
+     "votes": 93,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "44",
+   "name": "Teruel",
+   "seats": 3,
+   "counted": 100,
+   "census": 109380,
+   "voters": 75932,
+   "null": 1010,
+   "blank": 704,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 30913,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 19724,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 12558,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 9871,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 402,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 245,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 160,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 125,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 71,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-mas",
+     "acronym": "MAS",
+     "name": "MAS",
+     "votes": 62,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-udt",
+     "acronym": "UDT",
+     "name": "UDT",
+     "votes": 48,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-independientes-fia",
+     "acronym": "INDEPENDIENTES-FIA",
+     "name": "INDEPENDIENTES-FIA",
+     "votes": 39,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "50",
+   "name": "Zaragoza",
+   "seats": 7,
+   "counted": 100,
+   "census": 734064,
+   "voters": 517144,
+   "null": 4009,
+   "blank": 4124,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 179211,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 125321,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 104199,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 86434,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 5025,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 3032,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 1614,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1395,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1137,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-mas",
+     "acronym": "MAS",
+     "name": "MAS",
+     "votes": 568,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 564,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-independientes-fia",
+     "acronym": "INDEPENDIENTES-FIA",
+     "name": "INDEPENDIENTES-FIA",
+     "votes": 511,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "33",
+   "name": "Asturias",
+   "seats": 8,
+   "counted": 100,
+   "census": 982837,
+   "voters": 600463,
+   "null": 5764,
+   "blank": 5374,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 209632,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 147920,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 141845,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 74961,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 6398,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 2517,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 1442,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1391,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 1383,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1086,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-ph",
+     "acronym": "PH",
+     "name": "PH",
+     "votes": 414,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-puede",
+     "acronym": "PUEDE",
+     "name": "PUEDE",
+     "votes": 336,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "07",
+   "name": "Illes Balears",
+   "seats": 8,
+   "counted": 100,
+   "census": 772939,
+   "voters": 469437,
+   "null": 4650,
+   "blank": 4226,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 163045,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 118082,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 93363,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 67700,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "x-si",
+     "acronym": "SI",
+     "name": "SI",
+     "votes": 7418,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 7266,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1644,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1197,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-pfyv",
+     "acronym": "PFyV",
+     "name": "PFyV",
+     "votes": 846,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "35",
+   "name": "Las Palmas",
+   "seats": 8,
+   "counted": 100,
+   "census": 842916,
+   "voters": 508957,
+   "null": 6451,
+   "blank": 3502,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 170316,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 119351,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 113256,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 65172,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "cc",
+     "acronym": "CC",
+     "name": "Coalición Canaria",
+     "votes": 17982,
+     "seats": 0,
+     "color": "#f4d03f"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 6730,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1552,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 978,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 900,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 882,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-unidad-del-pueblo",
+     "acronym": "UNIDAD DEL PUEBLO",
+     "name": "UNIDAD DEL PUEBLO",
+     "votes": 686,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-jxc",
+     "acronym": "JXC",
+     "name": "JXC",
+     "votes": 537,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-ph",
+     "acronym": "PH",
+     "name": "PH",
+     "votes": 450,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 212,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "38",
+   "name": "Santa Cruz de Tenerife",
+   "seats": 7,
+   "counted": 100,
+   "census": 833373,
+   "voters": 481925,
+   "null": 5259,
+   "blank": 2783,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 163129,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 101120,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 85178,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cc",
+     "acronym": "CC",
+     "name": "Coalición Canaria",
+     "votes": 60271,
+     "seats": 1,
+     "color": "#f4d03f"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 52576,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 8243,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1417,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-jxc",
+     "acronym": "JXC",
+     "name": "JXC",
+     "votes": 653,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 649,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 647,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "39",
+   "name": "Cantabria",
+   "seats": 5,
+   "counted": 100,
+   "census": 498203,
+   "voters": 341348,
+   "null": 3781,
+   "blank": 2454,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 140252,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 79407,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 59845,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 48626,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 3369,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1051,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 713,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 596,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 483,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 468,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 156,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-p-lib",
+     "acronym": "P-LIB",
+     "name": "P-LIB",
+     "votes": 147,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "02",
+   "name": "Albacete",
+   "seats": 4,
+   "counted": 100,
+   "census": 310083,
+   "voters": 221706,
+   "null": 2233,
+   "blank": 1430,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 89717,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 59617,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 33509,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 31976,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1985,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 430,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 321,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 255,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 233,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "13",
+   "name": "Ciudad Real",
+   "seats": 5,
+   "counted": 100,
+   "census": 400552,
+   "voters": 282634,
+   "null": 3238,
+   "blank": 1939,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 121622,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 81728,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 37510,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 33126,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2334,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 679,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 458,
+     "seats": 0,
+     "color": "#00843d"
+    }
+   ]
+  },
+  {
+   "code": "16",
+   "name": "Cuenca",
+   "seats": 3,
+   "counted": 100,
+   "census": 157835,
+   "voters": 117118,
+   "null": 1269,
+   "blank": 823,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 53004,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 34426,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 15263,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 10868,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 785,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 274,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 195,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 130,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 81,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "19",
+   "name": "Guadalajara",
+   "seats": 3,
+   "counted": 100,
+   "census": 182408,
+   "voters": 132903,
+   "null": 1365,
+   "blank": 822,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 52047,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 30282,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 23884,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 21586,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1349,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 541,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 413,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 245,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 206,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcoe",
+     "acronym": "PCOE",
+     "name": "PCOE",
+     "votes": 126,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 37,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "45",
+   "name": "Toledo",
+   "seats": 6,
+   "counted": 100,
+   "census": 518206,
+   "voters": 371866,
+   "null": 4363,
+   "blank": 1974,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 159521,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 97733,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 53994,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 47705,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 3386,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 1013,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 695,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 564,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 334,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 330,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-fe",
+     "acronym": "FE",
+     "name": "FE",
+     "votes": 254,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "05",
+   "name": "Ávila",
+   "seats": 3,
+   "counted": 100,
+   "census": 139218,
+   "voters": 100106,
+   "null": 1189,
+   "blank": 717,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 50931,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 19277,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 14096,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 12527,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 610,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 357,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 261,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 141,
+     "seats": 0,
+     "color": "#00843d"
+    }
+   ]
+  },
+  {
+   "code": "09",
+   "name": "Burgos",
+   "seats": 4,
+   "counted": 100,
+   "census": 300243,
+   "voters": 209246,
+   "null": 2265,
+   "blank": 1812,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 88785,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 45724,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 35705,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 30361,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1782,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 788,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 647,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 456,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-imc",
+     "acronym": "IMC",
+     "name": "IMC",
+     "votes": 356,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 287,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 278,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "24",
+   "name": "León",
+   "seats": 4,
+   "counted": 100,
+   "census": 440263,
+   "voters": 284076,
+   "null": 3218,
+   "blank": 2397,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 112723,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 73681,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 49484,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 35870,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2184,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-upl",
+     "acronym": "UPL",
+     "name": "UPL",
+     "votes": 2094,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 620,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 618,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 430,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 381,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-prepal",
+     "acronym": "PREPAL",
+     "name": "PREPAL",
+     "votes": 277,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-alcd",
+     "acronym": "ALCD",
+     "name": "ALCD",
+     "votes": 99,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "34",
+   "name": "Palencia",
+   "seats": 3,
+   "counted": 100,
+   "census": 143769,
+   "voters": 101838,
+   "null": 1212,
+   "blank": 838,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 45965,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 24751,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 15077,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 12428,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 761,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 273,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 202,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 184,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 90,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 57,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "37",
+   "name": "Salamanca",
+   "seats": 4,
+   "counted": 100,
+   "census": 308612,
+   "voters": 204615,
+   "null": 2132,
+   "blank": 1443,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 97672,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 43252,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 31878,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 25441,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1359,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 683,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 326,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-prepal",
+     "acronym": "PREPAL",
+     "name": "PREPAL",
+     "votes": 233,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 196,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "40",
+   "name": "Segovia",
+   "seats": 3,
+   "counted": 100,
+   "census": 120823,
+   "voters": 89662,
+   "null": 1137,
+   "blank": 615,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 40172,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 19014,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 13595,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 13440,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 612,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 352,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 277,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 202,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 129,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 117,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "42",
+   "name": "Soria",
+   "seats": 2,
+   "counted": 100,
+   "census": 76814,
+   "voters": 50337,
+   "null": 719,
+   "blank": 600,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 22264,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 12762,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 7599,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 5679,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 260,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 125,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 119,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 90,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 63,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 57,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "47",
+   "name": "Valladolid",
+   "seats": 5,
+   "counted": 100,
+   "census": 433056,
+   "voters": 319280,
+   "null": 3512,
+   "blank": 2234,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 132026,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 71780,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 51637,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 49283,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "x-ccd-ci",
+     "acronym": "CCD-CI",
+     "name": "CCD-CI",
+     "votes": 2672,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2225,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 1078,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1068,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 524,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 454,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 316,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 210,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-p-lib",
+     "acronym": "P-LIB",
+     "name": "P-LIB",
+     "votes": 146,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-alcd",
+     "acronym": "ALCD",
+     "name": "ALCD",
+     "votes": 115,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "49",
+   "name": "Zamora",
+   "seats": 3,
+   "counted": 100,
+   "census": 173320,
+   "voters": 110339,
+   "null": 1446,
+   "blank": 1010,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 52555,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 26045,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 15403,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 12423,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 537,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 256,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-upl",
+     "acronym": "UPL",
+     "name": "UPL",
+     "votes": 201,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 174,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-prepal",
+     "acronym": "PREPAL",
+     "name": "PREPAL",
+     "votes": 158,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 131,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "08",
+   "name": "Barcelona",
+   "seats": 31,
+   "counted": 100,
+   "census": 4131319,
+   "voters": 2659818,
+   "null": 15885,
+   "blank": 21081,
+   "parties": [
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 694315,
+     "seats": 9,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 444812,
+     "seats": 5,
+     "color": "#e30613"
+    },
+    {
+     "id": "erc",
+     "acronym": "ERC",
+     "name": "Esquerra Republicana de Catalunya",
+     "votes": 438126,
+     "seats": 5,
+     "color": "#ffa51f"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 357759,
+     "seats": 4,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "cdc",
+     "acronym": "CDC",
+     "name": "Convergència Democràtica de Catalunya",
+     "votes": 323824,
+     "seats": 4,
+     "color": "#0a4a9e"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 305075,
+     "seats": 4,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 47660,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 8006,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 3275,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "17",
+   "name": "Girona",
+   "seats": 6,
+   "counted": 100,
+   "census": 512366,
+   "voters": 310377,
+   "null": 2524,
+   "blank": 2642,
+   "parties": [
+    {
+     "id": "erc",
+     "acronym": "ERC",
+     "name": "Esquerra Republicana de Catalunya",
+     "votes": 80824,
+     "seats": 2,
+     "color": "#ffa51f"
+    },
+    {
+     "id": "cdc",
+     "acronym": "CDC",
+     "name": "Convergència Democràtica de Catalunya",
+     "votes": 71453,
+     "seats": 2,
+     "color": "#0a4a9e"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 53277,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 38558,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 31035,
+     "seats": 0,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 23748,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 4627,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-pxc",
+     "acronym": "PxC",
+     "name": "PxC",
+     "votes": 724,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 583,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 382,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "25",
+   "name": "Lleida",
+   "seats": 4,
+   "counted": 100,
+   "census": 313207,
+   "voters": 182909,
+   "null": 1750,
+   "blank": 2156,
+   "parties": [
+    {
+     "id": "erc",
+     "acronym": "ERC",
+     "name": "Esquerra Republicana de Catalunya",
+     "votes": 45525,
+     "seats": 1,
+     "color": "#ffa51f"
+    },
+    {
+     "id": "cdc",
+     "acronym": "CDC",
+     "name": "Convergència Democràtica de Catalunya",
+     "votes": 40985,
+     "seats": 1,
+     "color": "#0a4a9e"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 30182,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 24503,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 22533,
+     "seats": 0,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 12592,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1930,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 288,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 267,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 198,
+     "seats": 0,
+     "color": "#63be21"
+    }
+   ]
+  },
+  {
+   "code": "43",
+   "name": "Tarragona",
+   "seats": 6,
+   "counted": 100,
+   "census": 562990,
+   "voters": 347861,
+   "null": 3241,
+   "blank": 3060,
+   "parties": [
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 75328,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "erc",
+     "acronym": "ERC",
+     "name": "Esquerra Republicana de Catalunya",
+     "votes": 67759,
+     "seats": 1,
+     "color": "#ffa51f"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 53967,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 51241,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "cdc",
+     "acronym": "CDC",
+     "name": "Convergència Democràtica de Catalunya",
+     "votes": 47226,
+     "seats": 1,
+     "color": "#0a4a9e"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 39082,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 5680,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 853,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 424,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "06",
+   "name": "Badajoz",
+   "seats": 6,
+   "counted": 100,
+   "census": 558228,
+   "voters": 382981,
+   "null": 5032,
+   "blank": 2719,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 149603,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 133392,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 47182,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 40417,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2766,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 639,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 617,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 614,
+     "seats": 0,
+     "color": "#00843d"
+    }
+   ]
+  },
+  {
+   "code": "10",
+   "name": "Cáceres",
+   "seats": 4,
+   "counted": 100,
+   "census": 349082,
+   "voters": 239735,
+   "null": 3530,
+   "blank": 1539,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 95419,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 78767,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 33164,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 24343,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1690,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 459,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 415,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 409,
+     "seats": 0,
+     "color": "#63be21"
+    }
+   ]
+  },
+  {
+   "code": "15",
+   "name": "A Coruña",
+   "seats": 8,
+   "counted": 100,
+   "census": 1087472,
+   "voters": 651065,
+   "null": 7676,
+   "blank": 6693,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 257855,
+     "seats": 4,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 148566,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 139973,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 60347,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "bng",
+     "acronym": "BNG",
+     "name": "Bloque Nacionalista Galego",
+     "votes": 19343,
+     "seats": 0,
+     "color": "#5bb5e6"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 6857,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1583,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 1026,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 754,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 392,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "27",
+   "name": "Lugo",
+   "seats": 4,
+   "counted": 100,
+   "census": 348561,
+   "voters": 196272,
+   "null": 3315,
+   "blank": 2088,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 91516,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 45796,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 32752,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 13343,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "bng",
+     "acronym": "BNG",
+     "name": "Bloque Nacionalista Galego",
+     "votes": 5009,
+     "seats": 0,
+     "color": "#5bb5e6"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1939,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 514,
+     "seats": 0,
+     "color": "#00843d"
+    }
+   ]
+  },
+  {
+   "code": "32",
+   "name": "Ourense",
+   "seats": 4,
+   "counted": 100,
+   "census": 364469,
+   "voters": 188562,
+   "null": 2385,
+   "blank": 1527,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 92539,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 43429,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 29136,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 13133,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "bng",
+     "acronym": "BNG",
+     "name": "Bloque Nacionalista Galego",
+     "votes": 4107,
+     "seats": 0,
+     "color": "#5bb5e6"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1671,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 417,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 218,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "36",
+   "name": "Pontevedra",
+   "seats": 7,
+   "counted": 100,
+   "census": 901233,
+   "voters": 551762,
+   "null": 7089,
+   "blank": 4418,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 208921,
+     "seats": 3,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 137088,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 118816,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 48302,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "bng",
+     "acronym": "BNG",
+     "name": "Bloque Nacionalista Galego",
+     "votes": 16793,
+     "seats": 0,
+     "color": "#5bb5e6"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 6497,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1360,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 975,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 785,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 718,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "28",
+   "name": "Madrid",
+   "seats": 36,
+   "counted": 100,
+   "census": 4927932,
+   "voters": 3489376,
+   "null": 23581,
+   "blank": 18137,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 1325665,
+     "seats": 15,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 737885,
+     "seats": 8,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 678340,
+     "seats": 7,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 616503,
+     "seats": 6,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 39117,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 16803,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 14659,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 7377,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 3946,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 3110,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-ph",
+     "acronym": "PH",
+     "name": "PH",
+     "votes": 2148,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-p-lib",
+     "acronym": "P-LIB",
+     "name": "P-LIB",
+     "votes": 1111,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 994,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "31",
+   "name": "Navarra",
+   "seats": 5,
+   "counted": 100,
+   "census": 502530,
+   "voters": 338720,
+   "null": 3385,
+   "blank": 3468,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 106976,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 94972,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 58173,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "bildu",
+     "acronym": "EH Bildu",
+     "name": "Euskal Herria Bildu",
+     "votes": 31374,
+     "seats": 0,
+     "color": "#00c1a2"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 20505,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "x-gbai",
+     "acronym": "GBAI",
+     "name": "GBAI",
+     "votes": 14343,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2757,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1089,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 591,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-ln",
+     "acronym": "Ln",
+     "name": "Ln",
+     "votes": 548,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 539,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "01",
+   "name": "Araba/Álava",
+   "seats": 4,
+   "counted": 100,
+   "census": 254579,
+   "voters": 169331,
+   "null": 1691,
+   "blank": 1078,
+   "parties": [
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 51827,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 34276,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "pnv",
+     "acronym": "EAJ-PNV",
+     "name": "Partido Nacionalista Vasco",
+     "votes": 26703,
+     "seats": 1,
+     "color": "#2e8b57"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 26381,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "bildu",
+     "acronym": "EH Bildu",
+     "name": "Euskal Herria Bildu",
+     "votes": 15858,
+     "seats": 0,
+     "color": "#00c1a2"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 8372,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1657,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 599,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 306,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 298,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 211,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-ln",
+     "acronym": "Ln",
+     "name": "Ln",
+     "votes": 74,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "20",
+   "name": "Gipuzkoa",
+   "seats": 6,
+   "counted": 100,
+   "census": 580706,
+   "voters": 367464,
+   "null": 1971,
+   "blank": 2711,
+   "parties": [
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 104566,
+     "seats": 2,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pnv",
+     "acronym": "EAJ-PNV",
+     "name": "Partido Nacionalista Vasco",
+     "votes": 85015,
+     "seats": 2,
+     "color": "#2e8b57"
+    },
+    {
+     "id": "bildu",
+     "acronym": "EH Bildu",
+     "name": "Euskal Herria Bildu",
+     "votes": 69828,
+     "seats": 1,
+     "color": "#00c1a2"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 51449,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 35312,
+     "seats": 0,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 11683,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2788,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1172,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 478,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 284,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-p-lib",
+     "acronym": "P-LIB",
+     "name": "P-LIB",
+     "votes": 207,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "48",
+   "name": "Bizkaia",
+   "seats": 8,
+   "counted": 100,
+   "census": 948080,
+   "voters": 625444,
+   "null": 4225,
+   "blank": 3907,
+   "parties": [
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 179347,
+     "seats": 3,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pnv",
+     "acronym": "EAJ-PNV",
+     "name": "Partido Nacionalista Vasco",
+     "votes": 175296,
+     "seats": 2,
+     "color": "#2e8b57"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 86425,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 78965,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "bildu",
+     "acronym": "EH Bildu",
+     "name": "Euskal Herria Bildu",
+     "votes": 67653,
+     "seats": 1,
+     "color": "#00c1a2"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 20685,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 4865,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1176,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 1026,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 766,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 641,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 467,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "30",
+   "name": "Murcia",
+   "seats": 10,
+   "counted": 100,
+   "census": 1034075,
+   "voters": 719536,
+   "null": 5944,
+   "blank": 3713,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 333109,
+     "seats": 5,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 144937,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 111961,
+     "seats": 2,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 103522,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 8209,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 2622,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 2083,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1305,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 1069,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 627,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-sain",
+     "acronym": "SAIn",
+     "name": "SAIn",
+     "votes": 235,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-fme",
+     "acronym": "FME",
+     "name": "FME",
+     "votes": 200,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "26",
+   "name": "La Rioja",
+   "seats": 4,
+   "counted": 100,
+   "census": 247670,
+   "voters": 174913,
+   "null": 1931,
+   "blank": 1225,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 73708,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 42010,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 28772,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 24180,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 1350,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 425,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 366,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 312,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-eb",
+     "acronym": "EB",
+     "name": "EB",
+     "votes": 304,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 250,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-hrts-ln",
+     "acronym": "HRTS-Ln",
+     "name": "HRTS-Ln",
+     "votes": 80,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "03",
+   "name": "Alicante",
+   "seats": 12,
+   "counted": 100,
+   "census": 1253296,
+   "voters": 882601,
+   "null": 7432,
+   "blank": 4838,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 329628,
+     "seats": 5,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 193263,
+     "seats": 3,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 187484,
+     "seats": 2,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 138517,
+     "seats": 2,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 10632,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-centro-moderado",
+     "acronym": "CENTRO MODERADO",
+     "name": "CENTRO MODERADO",
+     "votes": 3011,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 2003,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 1961,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 1582,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 1293,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-somval",
+     "acronym": "SOMVAL",
+     "name": "SOMVAL",
+     "votes": 554,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-p-lib",
+     "acronym": "P-LIB",
+     "name": "P-LIB",
+     "votes": 403,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "12",
+   "name": "Castellón",
+   "seats": 5,
+   "counted": 100,
+   "census": 416491,
+   "voters": 302324,
+   "null": 3120,
+   "blank": 2069,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 106746,
+     "seats": 2,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 72281,
+     "seats": 1,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 66062,
+     "seats": 1,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 44121,
+     "seats": 1,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 2985,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-ccd",
+     "acronym": "CCD",
+     "name": "CCD",
+     "votes": 1712,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 711,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 662,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 561,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 476,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-somval",
+     "acronym": "SOMVAL",
+     "name": "SOMVAL",
+     "votes": 415,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 403,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "46",
+   "name": "Valencia",
+   "seats": 16,
+   "counted": 100,
+   "census": 1946046,
+   "voters": 1431843,
+   "null": 12322,
+   "blank": 8508,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 482855,
+     "seats": 6,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 394227,
+     "seats": 5,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 285732,
+     "seats": 3,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 205489,
+     "seats": 2,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 18994,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "x-somval",
+     "acronym": "SOMVAL",
+     "name": "SOMVAL",
+     "votes": 5678,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-ccd",
+     "acronym": "CCD",
+     "name": "CCD",
+     "votes": 4561,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 3381,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 2962,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 2944,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "x-pcpe",
+     "acronym": "PCPE",
+     "name": "PCPE",
+     "votes": 1566,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-fe-de-las-jons",
+     "acronym": "FE de las JONS",
+     "name": "FE de las JONS",
+     "votes": 1465,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-p-lib",
+     "acronym": "P-LIB",
+     "name": "P-LIB",
+     "votes": 589,
+     "seats": 0,
+     "color": "#8c8c8c"
+    },
+    {
+     "id": "x-repo",
+     "acronym": "REPO",
+     "name": "REPO",
+     "votes": 570,
+     "seats": 0,
+     "color": "#8c8c8c"
+    }
+   ]
+  },
+  {
+   "code": "51",
+   "name": "Ceuta",
+   "seats": 1,
+   "counted": 100,
+   "census": 61587,
+   "voters": 31194,
+   "null": 357,
+   "blank": 316,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 15991,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 6974,
+     "seats": 0,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 3549,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 3345,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 333,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "vox",
+     "acronym": "VOX",
+     "name": "Vox",
+     "votes": 139,
+     "seats": 0,
+     "color": "#63be21"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 118,
+     "seats": 0,
+     "color": "#00843d"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 72,
+     "seats": 0,
+     "color": "#e91e8c"
+    }
+   ]
+  },
+  {
+   "code": "52",
+   "name": "Melilla",
+   "seats": 1,
+   "counted": 100,
+   "census": 57795,
+   "voters": 27483,
+   "null": 362,
+   "blank": 268,
+   "parties": [
+    {
+     "id": "pp",
+     "acronym": "PP",
+     "name": "Partido Popular",
+     "votes": 13522,
+     "seats": 1,
+     "color": "#1d84ce"
+    },
+    {
+     "id": "psoe",
+     "acronym": "PSOE",
+     "name": "Partido Socialista Obrero Español",
+     "votes": 6805,
+     "seats": 0,
+     "color": "#e30613"
+    },
+    {
+     "id": "cs",
+     "acronym": "Cs",
+     "name": "Ciudadanos",
+     "votes": 3352,
+     "seats": 0,
+     "color": "#f48f1d"
+    },
+    {
+     "id": "unidas-podemos",
+     "acronym": "UP",
+     "name": "Unidos Podemos",
+     "votes": 2667,
+     "seats": 0,
+     "color": "#7a2c85"
+    },
+    {
+     "id": "pacma",
+     "acronym": "PACMA",
+     "name": "Partido Animalista Contra el Maltrato Animal",
+     "votes": 317,
+     "seats": 0,
+     "color": "#0BEC52"
+    },
+    {
+     "id": "upyd",
+     "acronym": "UPyD",
+     "name": "Unión, Progreso y Democracia",
+     "votes": 146,
+     "seats": 0,
+     "color": "#e91e8c"
+    },
+    {
+     "id": "recortes-cero",
+     "acronym": "Recortes Cero",
+     "name": "Recortes Cero",
+     "votes": 44,
+     "seats": 0,
+     "color": "#00843d"
+    }
+   ]
+  }
+ ]
+}

@@ -1,242 +1,602 @@
 ---
 /**
- * Every party that has run in a general election of the site (`/partidos/`), outside any one election: one row per
- * party, one column per election, with its program and its seats. Each row goes to the history of the party.
+ * Directory of political parties across all elections in Electosfera (1977–2026):
+ *   - Covers Generales (1977–2026), Europeas (1987–2024), Municipales (1987–2023), and Cabildos (1987–2023).
+ *   - Filtered to «Con escaños» by default so the initial view is clean and focused.
+ *   - Supports instant search, multi-select election types, and multi-select years.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Tag from '@/components/ui/Tag.astro';
-import { compareText, formatNumber } from '@/lib/format';
+import { allUnifiedParties, type ArchivePartyKind, type UnifiedParty } from '@/lib/all-parties';
+import { formatNumber } from '@/lib/format';
 import { routes } from '@/lib/routes';
 import { breadcrumbStructuredData } from '@/lib/structured-data';
-import { getGeneralElection } from '@/lib/general-election';
-import { HISTORY_ELECTIONS, partyHistories, type PartyHistory } from '@/lib/party-history';
 
-const elections = HISTORY_ELECTIONS.map((id) => getGeneralElection(id));
-const label = (ctx: (typeof elections)[number]) => `${ctx.election.shortName} ${ctx.election.date.slice(0, 4)}`;
-// A share under 0,1 % keeps two decimals, so a small party does not read «0,0 %».
+const { parties, years } = allUnifiedParties();
+
 const decimal = (value: number) => value.toFixed(value > 0 && value < 0.1 ? 2 : 1).replace('.', ',');
-const all = partyHistories();
+const CHIPS_DEFAULT = 8;
 
-// The best result first: the seats of the newest election the party ran in, then its vote share, then the acronym.
-const latestEntry = (history: PartyHistory) => history.entries[history.entries.length - 1];
-const byWeight = (a: PartyHistory, b: PartyHistory) =>
-  (latestEntry(b).congress?.seats ?? 0) - (latestEntry(a).congress?.seats ?? 0) ||
-  (latestEntry(b).congress?.share ?? 0) - (latestEntry(a).congress?.share ?? 0) ||
-  compareText(a.latest.acronym, b.latest.acronym);
+const withSeatsCount = parties.filter((p) => p.hasSeats).length;
+const withProgramCount = parties.filter((p) => p.hasProgram).length;
 
-const groups = [
-  {
-    id: 'todas',
-    title: 'En todas las elecciones',
-    chip: 'en todas las elecciones',
-    lead: `Los partidos que se han presentado a las ${elections.length} elecciones generales con la misma ficha.`,
-    parties: all.filter((history) => history.entries.length === elections.length),
-  },
-  ...[...elections].reverse().map((ctx) => ({
-    id: ctx.election.shortName.toLowerCase(),
-    title: `Solo en el ${ctx.election.shortName} de ${ctx.election.date.slice(0, 4)}`,
-    chip: `solo en el ${ctx.election.shortName} de ${ctx.election.date.slice(0, 4)}`,
-    lead: `Partidos que figuran solo en las elecciones generales del ${ctx.election.longDate}.`,
-    parties: all.filter((history) => history.entries.length === 1 && history.ranIn[ctx.id]),
-  })),
-]
-  .filter((group) => group.parties.length > 0)
-  .map((group) => ({ ...group, parties: [...group.parties].sort(byWeight) }));
+const KIND_LABELS: Record<ArchivePartyKind, string> = {
+  generales: 'Generales',
+  europeas: 'Europeas',
+  municipales: 'Municipales',
+  cabildos: 'Cabildos',
+};
+
+const ALL_KINDS: ArchivePartyKind[] = ['generales', 'europeas', 'municipales', 'cabildos'];
+
+const searchKey = (p: UnifiedParty) =>
+  `${p.acronym} ${p.name} ${p.region ?? ''}`
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 ---
 
 <BaseLayout
-  title="Partidos en las elecciones generales"
-  description={`Los ${all.length} partidos que se han presentado a las elecciones generales de ${elections.map(label).join(' y ')}: su programa, sus medidas y sus escaños en cada elección, y la historia de cada uno.`}
+  title="Partidos en las elecciones en España (1977–2026)"
+  description={`Los ${parties.length} partidos registrados en Electosfera entre 1977 y 2026 en elecciones generales, europeas, municipales y cabildos.`}
   hub
   structuredData={breadcrumbStructuredData(Astro.site!, [{ name: 'Inicio', path: routes.allElections() }, { name: 'Partidos' }])}
 >
   <section class="page-hero">
     <div class="container">
-      <Tag variant="ink">Elecciones generales · {elections.map(label).join(' y ')}</Tag>
+      <Tag variant="ink">Hemeroteca de partidos · {years[years.length - 1]}–{years[0]}</Tag>
       <h1 class="headline">Partidos</h1>
       <p class="page-hero__lede">
-        Los {all.length} partidos que se han presentado a alguna de las elecciones generales que recoge Electosfera, con su
-        programa y sus escaños en cada una. Pulsa un partido para ver su historia, elección a elección.
+        Trayectoria de {parties.length} partidos en elecciones generales, europeas, municipales y cabildos desde {years[years.length - 1]}.
+        Por defecto se muestran los partidos con representación; activa cualquier combinación de tipos y años para comparar.
       </p>
-      <ul class="page-hero__groups">
-        {groups.map((group) => (
-          <li><a href={`#${group.id}`}><b>{group.parties.length}</b> {group.chip}</a></li>
-        ))}
-      </ul>
+
+      <dl class="hero-kpis">
+        <div><dt>Con escaños</dt><dd>{withSeatsCount}</dd></div>
+        <div><dt>Partidos totales</dt><dd>{parties.length}</dd></div>
+        <div><dt>Con programa analizado</dt><dd>{withProgramCount}</dd></div>
+        <div><dt>Años electorales</dt><dd>{years.length}</dd></div>
+      </dl>
     </div>
   </section>
 
-  <div class="container">
-    {groups.map((group) => (
-      <section aria-labelledby={group.id}>
-        <SectionHeading title={group.title} headingId={group.id}>
-          <p>{group.lead}</p>
-        </SectionHeading>
-        <div class="history-list" style={`--columns:${elections.length}`}>
-          <div class="history-list__head" aria-hidden="true">
-            <span>Partido</span>
-            {elections.map((ctx) => <span>{ctx.election.shortName} · {ctx.election.longDate}</span>)}
-          </div>
-          <ul>
-            {group.parties.map((history) => (
-              <li class="history-row" style={`--party-color:${history.latest.color}`}>
-                <a class="history-row__party" href={routes.partyHistory(history.id)}>
-                  <span class="history-row__swatch" aria-hidden="true"></span>
-                  <b>{history.latest.acronym}</b>
-                  <span class="history-row__name">{history.latest.partyName}</span>
-                  {history.latest.region && <small>{history.latest.region}</small>}
-                </a>
-                {elections.map((ctx) => {
-                  const entry = history.ranIn[ctx.id];
-                  if (!entry) {
-                    return (
-                      <span class="history-cell history-cell--absent">
-                        <span class="history-cell__election">{ctx.election.shortName}</span>
-                        <span>No figura</span>
-                      </span>
-                    );
-                  }
-                  const seats = entry.congress?.seats ?? 0;
-                  return (
-                    <a class="history-cell" href={ctx.routes.party(history.id)}>
-                      <span class="history-cell__election">{ctx.election.shortName}</span>
-                      <span class:list={['history-cell__program', { 'history-cell__program--none': !entry.program.hasProgram }]}>
-                        {entry.program.hasProgram
-                          ? `${formatNumber(entry.measureCount)} ${entry.program.measureUnitPlural}`
-                          : entry.jointList
-                            ? 'Lista conjunta'
-                            : 'Sin programa analizado'}
-                      </span>
-                      <span class="history-cell__result">
-                        {entry.congress
-                          ? `${seats} ${seats === 1 ? 'escaño' : 'escaños'} · ${decimal(entry.congress.share)} %`
-                          : 'Sin lista propia al Congreso'}
-                        {entry.senateSeats ? ` · ${entry.senateSeats} ${entry.senateSeats === 1 ? 'senador' : 'senadores'}` : ''}
-                      </span>
-                    </a>
-                  );
-                })}
-              </li>
-            ))}
-          </ul>
+  <div class="container parties-main" data-parties-root>
+    <div class="toolbar" role="search" aria-label="Filtrar partidos">
+      <div class="toolbar__row">
+        <label class="toolbar__search">
+          <Icon name="search" size={18} />
+          <input
+            type="search"
+            placeholder="Buscar por siglas, nombre o territorio…"
+            autocomplete="off"
+            data-party-search
+          />
+        </label>
+
+        <div class="toolbar__mode" role="group" aria-label="Filtro de representación">
+          <button type="button" class="pill" data-mode-filter="seats" aria-pressed="true">Con escaños ({withSeatsCount})</button>
+          <button type="button" class="pill" data-mode-filter="program" aria-pressed="false">Con programa ({withProgramCount})</button>
+          <button type="button" class="pill" data-mode-filter="all" aria-pressed="false">Todos ({parties.length})</button>
         </div>
-      </section>
-    ))}
+      </div>
+
+      <div class="toolbar__group">
+        <span class="toolbar__label">Tipo (multiselección)</span>
+        <div class="toolbar__pills" role="group" aria-label="Filtrar por tipo de elección">
+          {ALL_KINDS.map((kind) => (
+            <button type="button" class="pill" data-kind-filter={kind} aria-pressed="false">
+              {KIND_LABELS[kind]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="toolbar__group">
+        <div class="toolbar__label-row">
+          <span class="toolbar__label">Años (multiselección)</span>
+          <button type="button" class="toolbar__clear" data-clear-years hidden>Limpiar años</button>
+        </div>
+        <div class="toolbar__years" role="group" aria-label="Filtrar por años">
+          {years.map((year) => (
+            <button type="button" class="pill pill--year" data-year-filter={String(year)} aria-pressed="false">
+              {year}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p class="toolbar__status" data-party-status aria-live="polite">
+        Mostrando {withSeatsCount} de {parties.length} partidos (filtro: con escaños)
+      </p>
+    </div>
+
+    <ul class="party-list" data-party-list>
+      {parties.map((party) => {
+        const extraChips = Math.max(0, party.appearances.length - CHIPS_DEFAULT);
+        return (
+          <li
+            class="party-row"
+            style={`--party-color:${party.color}`}
+            data-party-row
+            data-search={searchKey(party)}
+            data-has-seats={party.hasSeats ? '1' : '0'}
+            data-has-program={party.hasProgram ? '1' : '0'}
+            data-kinds={party.kinds.join(',')}
+            data-years={party.years.join(',')}
+            hidden={!party.hasSeats}
+          >
+            <div class="party-id">
+              <a class="party-id__link" href={party.profileHref}>
+                <span class="party-id__swatch" aria-hidden="true"></span>
+                <span class="party-id__text">
+                  <span class="party-id__top">
+                    <b>{party.acronym}</b>
+                    {party.peakCongressSeats > 0 && (
+                      <span class="party-id__peak" title={`Máximo en el Congreso: ${party.peakCongressSeats} escaños en ${party.peakSeatsYear}`}>
+                        máx. {party.peakCongressSeats} esc.
+                      </span>
+                    )}
+                  </span>
+                  <span class="party-id__name">{party.name}</span>
+                  <span class="party-id__meta">
+                    {party.region && <span>{party.region}</span>}
+                    <span>{party.appearances.length} {party.appearances.length === 1 ? 'convocatoria' : 'convocatorias'}</span>
+                    <span>{party.years[party.years.length - 1]}–{party.years[0]}</span>
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div class="party-chips" data-chips-wrap>
+              {party.appearances.map((app, idx) => {
+                const isOverflow = idx >= CHIPS_DEFAULT;
+                return (
+                  <a
+                    class:list={['chip', `chip--${app.kind}`, { 'chip--won': app.seats > 0 || app.senateSeats > 0 }]}
+                    href={app.href}
+                    data-chip
+                    data-chip-kind={app.kind}
+                    data-chip-year={String(app.year)}
+                    data-chip-overflow={isOverflow ? '1' : '0'}
+                    hidden={isOverflow}
+                    title={`${party.acronym} · ${app.shortLabel}`}
+                  >
+                    <span class="chip__head">{app.shortLabel}</span>
+                    {app.seats > 0 ? (
+                      <span class="chip__main">
+                        <strong>{formatNumber(app.seats)}</strong>
+                        <small>{app.kind === 'municipales' ? 'conc.' : 'esc.'}</small>
+                      </span>
+                    ) : (
+                      <span class="chip__main chip__main--share">
+                        <strong>{decimal(app.share)} %</strong>
+                      </span>
+                    )}
+                    {app.seats > 0 && app.share > 0 && (
+                      <span class="chip__sub">{decimal(app.share)} %</span>
+                    )}
+                    {app.senateSeats > 0 && (
+                      <span class="chip__sub">+{app.senateSeats} sen.</span>
+                    )}
+                    {app.hasProgram && (
+                      <span class="chip__prog">{formatNumber(app.measureCount)} med.</span>
+                    )}
+                  </a>
+                );
+              })}
+
+              {extraChips > 0 && (
+                <button
+                  type="button"
+                  class="chip-more"
+                  data-chips-expand
+                  data-more-text={`+${extraChips} más`}
+                  data-less-text="Ver menos"
+                  aria-expanded="false"
+                >
+                  +{extraChips} más
+                </button>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+
+    <p class="empty-msg" data-party-empty hidden>
+      Ningún partido coincide con esa combinación de filtros. Prueba a quitar algún año o cambiar a «Todos».
+    </p>
 
     <p class="note">
-      Un partido es el mismo en dos elecciones solo cuando su ficha tiene el mismo identificador. Un partido que cambió de
-      nombre o se presentó dentro de otra coalición aparece en dos filas, sin unir.
+      Datos electorales oficiales del Ministerio del Interior (Infoelectoral), reutilizados bajo licencia{' '}
+      <a href="https://publications.europa.eu/resource/authority/licence/CC_BY_4_0" target="_blank" rel="noopener">CC BY 4.0</a>.
     </p>
   </div>
 </BaseLayout>
 
-<style>
-  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 44px 0; }
-  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
-  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; margin: 0; }
-  .page-hero__groups { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
-  .page-hero__groups a {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 8px;
-    min-height: 44px;
-    box-sizing: border-box;
-    padding: 8px 14px;
-    border: var(--border-thick) solid var(--color-ink);
-    color: var(--color-ink);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .page-hero__groups b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
-  .page-hero__groups a:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+<script>
+  const root = document.querySelector<HTMLElement>('[data-parties-root]');
+  if (root) {
+    const searchInput = root.querySelector<HTMLInputElement>('[data-party-search]');
+    const modeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-mode-filter]')];
+    const kindBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-kind-filter]')];
+    const yearBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-year-filter]')];
+    const clearYearsBtn = root.querySelector<HTMLButtonElement>('[data-clear-years]');
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-party-row]')];
+    const status = root.querySelector<HTMLElement>('[data-party-status]');
+    const emptyMsg = root.querySelector<HTMLElement>('[data-party-empty]');
+    const total = rows.length;
 
-  /* One row per party: the party, then one cell per election, oldest first (the order of a timeline). */
-  .history-list { --row: minmax(0, 1.25fr) repeat(var(--columns), minmax(0, 1fr)); border-bottom: var(--border-thick) solid var(--color-ink); }
-  .history-list ul { margin: 0; padding: 0; list-style: none; }
-  .history-list__head {
-    display: grid;
-    grid-template-columns: var(--row);
-    gap: var(--space-3);
-    padding: 0 0 8px;
-    border-bottom: var(--border-thick) solid var(--color-ink);
-    font-size: 0.875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    let mode: 'seats' | 'program' | 'all' = 'seats';
+    const selectedKinds = new Set<string>();
+    const selectedYears = new Set<string>();
+
+    const normalize = (text: string) =>
+      text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+    const apply = () => {
+      const q = normalize(searchInput?.value ?? '');
+      const hasKindFilter = selectedKinds.size > 0;
+      const hasYearFilter = selectedYears.size > 0;
+      if (clearYearsBtn) clearYearsBtn.hidden = !hasYearFilter;
+
+      let visible = 0;
+
+      for (const row of rows) {
+        const matchesQuery = !q || (row.dataset.search ?? '').includes(q);
+        const matchesMode =
+          mode === 'all' ||
+          (mode === 'seats' && row.dataset.hasSeats === '1') ||
+          (mode === 'program' && row.dataset.hasProgram === '1');
+
+        if (!matchesQuery || !matchesMode) {
+          row.hidden = true;
+          continue;
+        }
+
+        const chips = [...row.querySelectorAll<HTMLElement>('[data-chip]')];
+        const expandBtn = row.querySelector<HTMLButtonElement>('[data-chips-expand]');
+        const isExpanded = expandBtn?.getAttribute('aria-expanded') === 'true';
+
+        let matchingChips = 0;
+        for (const chip of chips) {
+          const okKind = !hasKindFilter || selectedKinds.has(chip.dataset.chipKind ?? '');
+          const okYear = !hasYearFilter || selectedYears.has(chip.dataset.chipYear ?? '');
+          const matchesChip = okKind && okYear;
+          if (matchesChip) {
+            matchingChips += 1;
+            const hideOverflow = !hasKindFilter && !hasYearFilter && !isExpanded && chip.dataset.chipOverflow === '1';
+            chip.hidden = hideOverflow;
+          } else {
+            chip.hidden = true;
+          }
+        }
+
+        if (expandBtn) {
+          expandBtn.hidden = hasKindFilter || hasYearFilter;
+        }
+
+        const showRow = matchingChips > 0;
+        row.hidden = !showRow;
+        if (showRow) visible += 1;
+      }
+
+      if (emptyMsg) emptyMsg.hidden = visible > 0;
+      if (status) {
+        const parts: string[] = [];
+        if (mode === 'seats') parts.push('con escaños');
+        if (mode === 'program') parts.push('con programa');
+        if (selectedKinds.size > 0) parts.push([...selectedKinds].join(', '));
+        if (selectedYears.size > 0) parts.push([...selectedYears].sort().reverse().join(', '));
+        const suffix = parts.length > 0 ? ` (${parts.join(' · ')})` : '';
+        status.textContent = `Mostrando ${visible} de ${total} partidos${suffix}`;
+      }
+    };
+
+    searchInput?.addEventListener('input', apply);
+
+    for (const btn of modeBtns) {
+      btn.addEventListener('click', () => {
+        mode = (btn.dataset.modeFilter as 'seats' | 'program' | 'all') ?? 'seats';
+        for (const b of modeBtns) b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        apply();
+      });
+    }
+
+    for (const btn of kindBtns) {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.kindFilter!;
+        if (selectedKinds.has(k)) selectedKinds.delete(k);
+        else selectedKinds.add(k);
+        btn.setAttribute('aria-pressed', selectedKinds.has(k) ? 'true' : 'false');
+        apply();
+      });
+    }
+
+    for (const btn of yearBtns) {
+      btn.addEventListener('click', () => {
+        const y = btn.dataset.yearFilter!;
+        if (selectedYears.has(y)) selectedYears.delete(y);
+        else selectedYears.add(y);
+        btn.setAttribute('aria-pressed', selectedYears.has(y) ? 'true' : 'false');
+        apply();
+      });
+    }
+
+    clearYearsBtn?.addEventListener('click', () => {
+      selectedYears.clear();
+      for (const b of yearBtns) b.setAttribute('aria-pressed', 'false');
+      apply();
+    });
+
+    for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-chips-expand]')) {
+      btn.addEventListener('click', () => {
+        const next = btn.getAttribute('aria-expanded') !== 'true';
+        btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        btn.textContent = next ? (btn.dataset.lessText ?? 'Ver menos') : (btn.dataset.moreText ?? '+');
+        apply();
+      });
+    }
   }
-  .history-row {
+</script>
+
+<style>
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 40px 0 36px; }
+  .page-hero h1 { font-size: clamp(3rem, 10cqi, 7.5rem); margin: var(--space-3) 0; line-height: 0.88; }
+  .page-hero__lede { font-size: 1.125rem; font-weight: 600; max-width: 66ch; margin: 0; }
+
+  .hero-kpis {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) 0;
+    margin: var(--space-5) 0 0;
+    border-top: var(--border-fine) solid var(--color-ink);
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .hero-kpis > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 3px;
+    padding: var(--space-3) var(--space-5) var(--space-3) 0;
+  }
+  .hero-kpis > div + div {
+    padding-left: var(--space-5);
+    border-left: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
+  }
+  .hero-kpis dt { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); }
+  .hero-kpis dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    font-weight: 900;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .parties-main { padding-top: var(--space-5); padding-bottom: var(--space-8); }
+
+  /* ---- Multi-select toolbar ---- */
+  .toolbar {
     display: grid;
-    grid-template-columns: var(--row);
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    margin-bottom: var(--space-5);
+  }
+  .toolbar__row {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-3);
     align-items: stretch;
-    padding: 6px 0;
-    border-top: var(--border-fine) solid var(--color-ink);
   }
-  .history-row:first-child { border-top: 0; }
-  .history-row__party {
+  .toolbar__search {
+    flex: 1 1 280px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 12px;
+    min-height: 44px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .toolbar__search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    font-weight: 600;
+    outline: none;
+  }
+  .toolbar__search:focus-within { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
+  .toolbar__mode { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .toolbar__group { display: grid; gap: 6px; }
+  .toolbar__label-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+  .toolbar__label {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+  }
+  .toolbar__clear {
+    padding: 2px 8px;
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .toolbar__clear:hover,
+  .toolbar__clear:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .toolbar__pills,
+  .toolbar__years { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .pill {
+    min-height: 36px;
+    padding: 5px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pill:hover,
+  .pill:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .pill[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+  .pill--year {
+    min-height: 32px;
+    padding: 3px 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pill--year[aria-pressed='true'] {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    border-color: var(--color-ink);
+  }
+  .toolbar__status { margin: 0; font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+
+  /* ---- Party trajectory rows ---- */
+  .party-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .party-row {
     display: grid;
-    grid-template-columns: 18px minmax(0, 1fr);
-    align-content: center;
-    column-gap: 10px;
-    min-height: 56px;
-    padding: 6px 8px;
+    grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-3) var(--space-4);
+    border-left: 6px solid var(--party-color);
+  }
+  .party-row + .party-row { border-top: var(--border-fine) solid var(--color-ink); }
+  .party-row[hidden] { display: none; }
+
+  .party-id__link {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 4px;
+    margin: -4px;
     color: var(--color-ink);
     text-decoration: none;
   }
-  /* The square of the party color has an ink border, so a light color still shows on the paper of both themes. */
-  .history-row__swatch {
-    grid-row: span 3;
-    align-self: start;
+  .party-id__link:hover,
+  .party-id__link:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .party-id__swatch {
+    width: 14px;
+    height: 14px;
     margin-top: 4px;
-    width: 18px;
-    height: 18px;
-    box-sizing: border-box;
-    border: var(--border-fine) solid var(--color-ink);
+    border: 1.5px solid var(--color-ink);
     background: var(--party-color);
   }
-  .history-row__party b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; overflow-wrap: anywhere; }
-  .history-row__name { font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
-  .history-row__party small { grid-column: 2; font-size: 0.875rem; }
-  .history-row__party:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .party-id__text { display: grid; gap: 2px; min-width: 0; }
+  .party-id__top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .party-id__top b { font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; line-height: 0.92; }
+  .party-id__peak {
+    padding: 1px 6px;
+    border: 1px solid var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .party-id__name { font-size: var(--text-xs); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+  .party-id__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 0.8125rem;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
 
-  .history-cell {
+  /* ---- Compact election chips ---- */
+  .party-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .chip {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     justify-content: center;
-    gap: 2px;
-    min-height: 56px;
-    padding: 6px 10px;
-    border-left: var(--border-fine) solid var(--color-ink);
+    gap: 1px;
+    min-width: 92px;
+    padding: 6px 9px;
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-paper);
     color: var(--color-ink);
     text-decoration: none;
-    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
   }
-  a.history-cell:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .history-cell__program { font-weight: 700; }
-  .history-cell__program--none { font-weight: 600; font-style: italic; }
-  .history-cell__result { font-size: 0.9375rem; }
-  .history-cell--absent { font-size: 0.9375rem; }
-  /* The election of each cell: hidden on a wide screen, where the head of the list names the columns. */
-  .history-cell__election { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chip[hidden] { display: none; }
+  .chip:hover,
+  .chip:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .chip--generales { border-top: 3px solid var(--party-color); }
+  .chip__head {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--color-ink-muted);
+  }
+  .chip:hover .chip__head,
+  .chip:focus-visible .chip__head { color: var(--color-on-highlight); }
+  .chip__main { display: inline-flex; align-items: baseline; gap: 3px; }
+  .chip__main strong { font-family: var(--font-display); font-size: 1.45rem; font-weight: 900; line-height: 0.95; }
+  .chip__main small { font-size: 0.75rem; font-weight: 700; }
+  .chip__main--share strong { font-size: 1.25rem; }
+  .chip__sub { font-size: 0.75rem; font-weight: 700; color: var(--color-ink-muted); }
+  .chip__prog {
+    margin-top: 2px;
+    padding: 1px 5px;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: 0.7rem;
+    font-weight: 800;
+  }
 
-  .note { margin-top: var(--space-6); max-width: 70ch; padding-left: 12px; border-left: var(--border-thick) solid var(--color-ink); }
+  .chip-more {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1.5px dashed var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .chip-more[hidden] { display: none; }
+  .chip-more:hover,
+  .chip-more:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
 
-  /* Phone: the party goes across the row, and the cells of the elections go side by side under it. */
-  @media (max-width: 700px) {
-    .history-list__head { display: none; }
-    .history-row { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 0; padding: 8px 0; }
-    .history-row__party { grid-column: 1 / -1; }
-    .history-cell { border-left: 0; border-top: var(--border-fine) dashed var(--color-ink); }
-    .history-cell + .history-cell { border-left: var(--border-fine) solid var(--color-ink); }
-    .history-cell__election {
-      position: static;
-      width: auto;
-      height: auto;
-      overflow: visible;
-      clip: auto;
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-    }
+  .empty-msg {
+    margin-top: var(--space-5);
+    padding: var(--space-4);
+    border: var(--border-thick) solid var(--color-ink);
+    font-weight: 700;
+  }
+  .note { margin-top: var(--space-6); max-width: 72ch; padding-left: 12px; border-left: var(--border-thick) solid var(--color-ink); font-size: var(--text-sm); }
+  .note a { color: var(--color-ink); font-weight: 700; }
+
+  @media (max-width: 820px) {
+    .party-row { grid-template-columns: 1fr; gap: var(--space-3); }
   }
 </style>
