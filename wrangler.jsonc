@@ -10,6 +10,9 @@
     // Serve the 600×600 square variant of static site OG cards to WhatsApp (and ?formato=cuadrada).
     "run_worker_first": ["/og/portada.png", "/og/23m-2027.png"]
   },
+  // Request logs, to see which paths and bots run the Worker. The free plan keeps 0.5 GB a day: one request in five
+  // is enough to see the pattern and stays far below that limit.
+  "observability": { "enabled": true, "head_sampling_rate": 0.2 },
   "workers_dev": false,
   "preview_urls": false
 }
