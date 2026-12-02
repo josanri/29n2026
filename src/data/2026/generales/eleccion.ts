@@ -17,6 +17,14 @@ export const election = {
   date: '2026-11-29',
   /** Day of the vote, as text. */
   longDate: '29 de noviembre de 2026',
+  /** Official candidacies proclamation and corrections in the BOE. */
+  candidacies: {
+    proclamation: { path: '/datos-electorales/candidaturas-proclamadas-2026.pdf', date: '2026-11-03' },
+    corrections: [
+      { path: '/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf', date: '2026-11-07' },
+      { path: '/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf', date: '2026-11-21' },
+    ],
+  },
   /** The sections of the site (`src/secciones/`). */
   sections: ['generales'],
 } as const satisfies ElectionInfo;

@@ -10,6 +10,9 @@ export const election = {
   name: 'Elecciones generales',
   date: '2023-07-23',
   longDate: '23 de julio de 2023',
+  candidacies: {
+    proclamation: { path: '/datos-electorales/candidaturas-proclamadas-2023.pdf', date: '2023-06-27' },
+  },
   sections: ['generales'],
 } as const satisfies ElectionInfo;
 

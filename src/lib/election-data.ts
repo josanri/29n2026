@@ -7,6 +7,22 @@
 /** Type of the election. */
 export type ElectionKind = 'generales' | 'autonomicas' | 'municipales';
 
+/** A proclamation or correction of the official candidacies in the BOE (local PDF path or external BOE URL). */
+export interface CandidaciesDocument {
+  /** Path relative to the election's `public/<election>/` folder. */
+  path?: string;
+  /** Official BOE URL when the PDF is not hosted locally. */
+  url?: string;
+  /** Publication date in the BOE, ISO format (YYYY-MM-DD). */
+  date: string;
+}
+
+/** Official candidacies proclamation and any subsequent corrections for an election. */
+export interface CandidaciesSource {
+  proclamation: CandidaciesDocument;
+  corrections?: readonly CandidaciesDocument[];
+}
+
 /** The election of a folder (`eleccion.ts`). The interface and the texts of the site take its names from here. */
 export interface ElectionInfo {
   /** Folder of the election, `<year>/<type>` or `<year>/<type>/<place>`. The same value as ELECTION in election.config.mjs. */
@@ -23,6 +39,8 @@ export interface ElectionInfo {
   date: string;
   /** Day of the vote, as text. */
   longDate: string;
+  /** Official candidacies proclamation and corrections (shown in «Quién se presenta»). */
+  candidacies?: CandidaciesSource;
   /**
    * The sections of the site of this election: the folders of `src/secciones/` (integration `election-sections`).
    * «generales»: the full site of a general election. «inicio»: the home page of an election without programs yet.

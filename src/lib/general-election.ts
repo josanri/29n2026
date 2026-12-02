@@ -405,6 +405,17 @@ function historicalPrograms(id: HistoricalElectionId): Program[] {
     .sort((a, b) => a.acronym.localeCompare(b.acronym));
 }
 
+const HISTORICAL_CANDIDACIES_IDS = new Set<HistoricalElectionId>([
+  '1996/generales',
+  '2000/generales',
+  '2008/generales',
+  '2011/generales',
+  '2015/generales',
+  'repeticiones/2016/generales',
+  '2019/generales',
+  'repeticiones/2019/generales',
+]);
+
 function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
   const m = historicalModules(id);
   const r = routesFor(id);
@@ -488,7 +499,7 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
       hasInfo: false,
       hasFeed: false,
       hasSenate: Boolean(res.resultsConfig.senateFeedUrl),
-      hasCandidaciesJson: false,
+      hasCandidaciesJson: HISTORICAL_CANDIDACIES_IDS.has(id),
       hasShareCards: false,
     },
     tools: [

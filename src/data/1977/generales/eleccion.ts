@@ -9,6 +9,9 @@ export const election = {
   name: 'Elecciones generales',
   date: '1977-06-15',
   longDate: '15 de junio de 1977',
+  candidacies: {
+    proclamation: { url: 'https://www.boe.es/boe/dias/1977/05/20/', date: '1977-05-20' },
+  },
   sections: ['generales'],
 } as const satisfies ElectionInfo;
 

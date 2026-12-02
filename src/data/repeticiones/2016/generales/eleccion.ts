@@ -10,6 +10,12 @@ export const election = {
   name: 'Elecciones generales',
   date: '2016-06-26',
   longDate: '26 de junio de 2016',
+  candidacies: {
+    proclamation: { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2016-5186', date: '2016-05-31' },
+    corrections: [
+      { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2016-5626', date: '2016-06-08' },
+    ],
+  },
   sections: ['generales'],
 } as const satisfies ElectionInfo;
 

@@ -80,6 +80,7 @@ const events: CalendarEvent[] = [
     description: 'El BOE publica las candidaturas proclamadas al Congreso y al Senado.',
     source: 'derived',
     basis: 'LOREG, art. 47.5: día siguiente a la proclamación.',
+    officialUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2016-5186',
   },
   {
     id: 'campana',
