@@ -9,6 +9,14 @@ export const election = {
   name: 'Elecciones generales',
   date: '2015-12-20',
   longDate: '20 de diciembre de 2015',
+  candidacies: {
+    proclamation: { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2015-12734', date: '2015-11-24' },
+    corrections: [
+      { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2015-13053', date: '2015-12-01' },
+      { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2015-13247', date: '2015-12-05' },
+      { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2015-13868', date: '2015-12-18' },
+    ],
+  },
   sections: ['generales'],
 } as const satisfies ElectionInfo;
 

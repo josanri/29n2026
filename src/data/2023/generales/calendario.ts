@@ -41,6 +41,7 @@ const events: CalendarEvent[] = [
     title: 'Candidaturas proclamadas',
     description: 'Publicación en el BOE de las candidaturas proclamadas al Congreso y al Senado.',
     source: 'official',
+    documentPath: '/datos-electorales/candidaturas-proclamadas-2023.pdf',
   },
   {
     id: 'campana-inicio',

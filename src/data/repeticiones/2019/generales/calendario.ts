@@ -72,6 +72,7 @@ const events: CalendarEvent[] = [
     description: 'El BOE publica las candidaturas proclamadas al Congreso y al Senado.',
     source: 'official',
     basis: 'LOREG, disposición adicional séptima, 2.h).',
+    officialUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2019-14801',
   },
   {
     id: 'campana',

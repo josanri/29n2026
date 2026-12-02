@@ -9,6 +9,9 @@ export const election = {
   name: 'Elecciones generales',
   date: '1989-10-29',
   longDate: '29 de octubre de 1989',
+  candidacies: {
+    proclamation: { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1989-23194', date: '1989-09-30' },
+  },
   sections: ['generales'],
 } as const satisfies ElectionInfo;
 

@@ -9,6 +9,9 @@ export const election = {
   name: 'Elecciones generales',
   date: '1982-10-28',
   longDate: '28 de octubre de 1982',
+  candidacies: {
+    proclamation: { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1982-25721', date: '1982-10-02' },
+  },
   sections: ['generales'],
 } as const satisfies ElectionInfo;
 

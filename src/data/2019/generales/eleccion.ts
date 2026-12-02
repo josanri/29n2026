@@ -10,6 +10,14 @@ export const election = {
   name: 'Elecciones generales',
   date: '2019-04-28',
   longDate: '28 de abril de 2019',
+  candidacies: {
+    proclamation: { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2019-4902', date: '2019-04-02' },
+    corrections: [
+      { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2019-4948', date: '2019-04-03' },
+      { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2019-5083', date: '2019-04-05' },
+      { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2019-5322', date: '2019-04-09' },
+    ],
+  },
   sections: ['generales'],
 } as const satisfies ElectionInfo;
 

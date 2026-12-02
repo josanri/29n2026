@@ -20,6 +20,11 @@ const ctx = getGeneralElection(electionId);
 const r = ctx.routes;
 const hasFullLists = ctx.features.hasCandidaciesJson;
 const candidaciesUrl = hasFullLists ? r.asset('/datos-electorales/candidaturas.json') : '';
+const candidaciesSource = ctx.election.candidacies;
+const dayMonthFormat = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const formatDayMonth = (iso: string) => dayMonthFormat.format(new Date(`${iso}T00:00:00Z`));
+const docHref = (doc: { path?: string; url?: string }) => (doc.path ? r.asset(doc.path) : doc.url ?? '#');
+const docExternal = (doc: { path?: string }) => !doc.path;
 
 const { provinces } = geography;
 const orderedPrograms = publishedFirst(ctx.programs);
@@ -127,15 +132,41 @@ const partiesData = {
           </div>
         </div>
         <div id="candidacies-list" class="candidacies__list" aria-live="polite"></div>
-        {hasFullLists && (
-          <p class="candidacies__note">
-            Fuente:{' '}
-            <a href={r.asset('/datos-electorales/candidaturas-proclamadas-2026.pdf')}>proclamación oficial (3 de noviembre)</a>
-            {' '}y correcciones oficiales del <a href={r.asset('/datos-electorales/candidaturas-proclamadas-2026-correccion.pdf')}>7 de noviembre</a>
-            {' '}y del <a href={r.asset('/datos-electorales/candidaturas-proclamadas-2026-correccion-2.pdf')}>21 de noviembre</a>.
-          </p>
-        )}
       </div>
+      {candidaciesSource ? (
+        <p class="candidacies__note">
+          Fuente:{' '}
+          <a
+            href={docHref(candidaciesSource.proclamation)}
+            target={docExternal(candidaciesSource.proclamation) ? '_blank' : undefined}
+            rel={docExternal(candidaciesSource.proclamation) ? 'noreferrer' : undefined}
+          >
+            proclamación oficial ({formatDayMonth(candidaciesSource.proclamation.date)})
+          </a>
+          {candidaciesSource.corrections && candidaciesSource.corrections.length > 0 && (
+            <>
+              {' '}y {candidaciesSource.corrections.length === 1 ? 'corrección oficial' : 'correcciones oficiales'} del{' '}
+              {candidaciesSource.corrections.map((correction, i) => (
+                <>
+                  {i > 0 && (i === candidaciesSource.corrections!.length - 1 ? ' y del ' : ', del ')}
+                  <a
+                    href={docHref(correction)}
+                    target={docExternal(correction) ? '_blank' : undefined}
+                    rel={docExternal(correction) ? 'noreferrer' : undefined}
+                  >
+                    {formatDayMonth(correction.date)}
+                  </a>
+                </>
+              ))}
+            </>
+          )}.
+        </p>
+      ) : (
+        <p class="candidacies__note">
+          Fuente:{' '}
+          <a href={ctx.results.config.source.url} target="_blank" rel="noreferrer">{ctx.results.config.source.name}</a>.
+        </p>
+      )}
       </div>
     </div>
   </div>
