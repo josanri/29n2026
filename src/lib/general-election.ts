@@ -18,6 +18,7 @@ import { announcedMeasures, programs, programs2023, type Measure, type Program }
 import { createPresence } from './presence';
 import { createProgramSchema } from './program-schema';
 import { createRelations } from './relations';
+import { runningPartyCount } from './running-parties';
 import { buildSphereData, type SphereData } from './sphere';
 import { DEFAULT_ELECTION_ID, routesFor } from './routes';
 import { partyResultsFor, type PartyResults } from './party-results';
@@ -119,6 +120,8 @@ export interface GeneralElectionContext {
   publishedPrograms: Program[];
   allMeasures: Measure[];
   totalMeasures: number;
+  /** The parties that ran for the Congress, with or without a program (`programs` can hold only the analysed ones). */
+  partiesRunning: number;
   getProgram: (id: string) => Program;
   presence: ReturnType<typeof createPresence>;
   relations: ReturnType<typeof createRelations>;
@@ -186,6 +189,7 @@ function build2026(): GeneralElectionContext {
     publishedPrograms: published,
     allMeasures: measures,
     totalMeasures: measures.length,
+    partiesRunning: runningPartyCount(id, programs.length),
     getProgram: (partyId: string) => {
       const found = programs.find((p) => p.id === partyId);
       if (!found) throw new Error(`Unknown program (${id}): ${partyId}`);
@@ -289,6 +293,7 @@ function build2023(): GeneralElectionContext {
     publishedPrograms: published,
     allMeasures: measures,
     totalMeasures: measures.length,
+    partiesRunning: runningPartyCount(id, programs2023.length),
     getProgram: (partyId: string) => {
       const found = programs2023.find((p) => p.id === partyId);
       if (!found) throw new Error(`Unknown program (${id}): ${partyId}`);
@@ -447,6 +452,7 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
     publishedPrograms: published,
     allMeasures: measures,
     totalMeasures: measures.length,
+    partiesRunning: runningPartyCount(id, programs.length),
     getProgram: (partyId: string) => {
       const found = programs.find((program) => program.id === partyId);
       if (!found) throw new Error(`Unknown program (${id}): ${partyId}`);

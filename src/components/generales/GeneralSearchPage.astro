@@ -53,7 +53,7 @@ const filterParties = publishedPrograms
     <h1 class="headline">Buscar</h1>
     <p class="search__lede">
       Busca un partido o una palabra en las {formatNumber(totalMeasures)} medidas de {publishedPrograms.length} programas
-      (hay {programs.length} partidos; los demás aún no tienen programa analizado). La búsqueda tolera erratas.
+      (hay {formatNumber(ctx.partiesRunning)} partidos; los demás aún no tienen programa analizado). La búsqueda tolera erratas.
     </p>
 
     <!-- WebMCP, declarative: the AI agent of the browser can fill this form and search, and gets the results back

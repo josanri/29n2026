@@ -406,7 +406,7 @@ const hasLedger = tabs.length > 0;
                     {election.kind === 'generales' && (
                       <nav class="ledger__links" aria-label={`Accesos directos de ${election.shortName}`}>
                         <a href={election.href}>Portada</a>
-                        {election.parties > 0 && <a href={elRoutes.parties()}>Partidos</a>}
+                        {election.hasPartyPages && <a href={elRoutes.parties()}>Partidos</a>}
                         {election.measures > 0 && <a href={elRoutes.categories()}>Categorías</a>}
                         {election.debates > 0 && <a href={elRoutes.debate()}>Debates</a>}
                         <a href={elRoutes.simulator()}>Simulador</a>
