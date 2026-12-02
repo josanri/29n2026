@@ -25,7 +25,17 @@ import atlasData from './og/atlas.bin';
 import { loadAtlas } from './og/atlas.ts';
 import { measureCardPng, partyCardPng, squareMeasureCardPng, squarePartyCardPng, warmUp, type PartyCard } from './og/card.ts';
 import { parseMeasureData, renderMeasureHtml, renderMeasureMarkdown } from './measure.ts';
-import { findMunicipality, MUNICIPALITY_MD, MUNICIPALITY_PAGE, renderMunicipalityHtml, renderMunicipalityMarkdown } from './municipality.ts';
+import {
+  findArchiveArea,
+  findMunicipality,
+  historicalMunicipalMeta,
+  MUNICIPALITY_MD,
+  MUNICIPALITY_PAGE,
+  renderHistoricalMunicipalityHtml,
+  renderHistoricalMunicipalityMarkdown,
+  renderMunicipalityHtml,
+  renderMunicipalityMarkdown,
+} from './municipality.ts';
 
 interface Env {
   ASSETS: { fetch: (request: Request | string) => Promise<Response> };
@@ -111,6 +121,29 @@ async function serveMeasureHtml(request: Request, env: Env, base: string, party:
 }
 
 async function serveMunicipality(request: Request, env: Env, base: string, slug: string): Promise<Response> {
+  const historical = historicalMunicipalMeta(base);
+  if (historical) {
+    const [dataRes, templateRes] = await Promise.all([
+      env.ASSETS.fetch(new URL('/2027/municipales/datos/municipios.json', request.url).href),
+      env.ASSETS.fetch(new URL(`${base}/municipio/`, request.url).href),
+    ]);
+    if (!dataRes.ok || !templateRes.ok) return env.ASSETS.fetch(request);
+    const row = findMunicipality(await dataRes.text(), slug);
+    if (!row) return env.ASSETS.fetch(request);
+    const provCode = row[1].slice(0, 2);
+    const provRes = await env.ASSETS.fetch(new URL(`/archivo/municipales/${historical.ym}/municipios/${provCode}.json`, request.url).href);
+    if (!provRes.ok) return env.ASSETS.fetch(request);
+    const area = findArchiveArea(await provRes.text(), row[1]);
+    if (!area) return env.ASSETS.fetch(request);
+    return new Response(renderHistoricalMunicipalityHtml(await templateRes.text(), row, area, base), {
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+    });
+  }
   const [dataRes, templateRes] = await Promise.all([
     env.ASSETS.fetch(new URL(`${base}/datos/municipios.json`, request.url).href),
     env.ASSETS.fetch(new URL(`${base}/municipio/`, request.url).href),
@@ -129,6 +162,26 @@ async function serveMunicipality(request: Request, env: Env, base: string, slug:
 }
 
 async function serveMunicipalityMarkdown(request: Request, env: Env, base: string, slug: string): Promise<Response> {
+  const historical = historicalMunicipalMeta(base);
+  if (historical) {
+    const dataRes = await env.ASSETS.fetch(new URL('/2027/municipales/datos/municipios.json', request.url).href);
+    if (!dataRes.ok) return env.ASSETS.fetch(request);
+    const row = findMunicipality(await dataRes.text(), slug);
+    if (!row) return env.ASSETS.fetch(request);
+    const provCode = row[1].slice(0, 2);
+    const provRes = await env.ASSETS.fetch(new URL(`/archivo/municipales/${historical.ym}/municipios/${provCode}.json`, request.url).href);
+    if (!provRes.ok) return env.ASSETS.fetch(request);
+    const area = findArchiveArea(await provRes.text(), row[1]);
+    if (!area) return env.ASSETS.fetch(request);
+    return new Response(renderHistoricalMunicipalityMarkdown(row, area, historical, new URL(request.url).origin, base), {
+      headers: {
+        'Content-Type': 'text/markdown; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+    });
+  }
   const dataRes = await env.ASSETS.fetch(new URL(`${base}/datos/municipios.json`, request.url).href);
   if (!dataRes.ok) return env.ASSETS.fetch(request);
   const row = findMunicipality(await dataRes.text(), slug);

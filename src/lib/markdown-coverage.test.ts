@@ -11,6 +11,7 @@ import { extractMetaRefreshTarget, htmlToMarkdown, isInternalTemplate, makeConve
 
 const ALLOWED_MARKDOWN_PROP = new Set([
   'src/pages/2027/municipales/municipio/index.astro',
+  'src/pages/[year]/municipales/municipio/index.astro',
   'src/pages/2026/generales/datos/medidas/[party].astro',
 ]);
 
