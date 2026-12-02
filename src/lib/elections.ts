@@ -5,12 +5,15 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ElectionInfo } from '@/lib/election-data';
+import { runningPartyCount } from '@/lib/running-parties';
 
 export interface ElectionSummary extends ElectionInfo {
   /** The address of its site: `/<id>/`, at the root of the domain. */
   href: string;
-  /** Candidacies with a file in `programas/`. */
+  /** Parties that ran: the files in `programas/` or the parties of the official results, whichever is larger. */
   parties: number;
+  /** The election has a file in `programas/`, so it has pages of parties. */
+  hasPartyPages: boolean;
   /** Candidacies whose program the site analyses. */
   programs: number;
   measures: number;
@@ -32,7 +35,8 @@ function summarize(election: ElectionInfo): ElectionSummary {
   return {
     ...election,
     href: `/${election.id}/`,
-    parties: programs.length,
+    parties: election.kind === 'generales' ? runningPartyCount(election.id, programs.length) : programs.length,
+    hasPartyPages: programs.length > 0,
     programs: programs.filter((program) => !program.vacio).length,
     measures: programs.reduce((sum, program) => sum + (program.medidas?.filter((m) => !m.oculta).length ?? 0), 0),
     debates: jsonFiles(join(dir, 'debates')).length,

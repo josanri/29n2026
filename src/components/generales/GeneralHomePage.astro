@@ -21,7 +21,7 @@ interface Props {
 
 const { electionId = DEFAULT_ELECTION_ID } = Astro.props;
 const ctx = getGeneralElection(electionId);
-const { election, programs, publishedPrograms, totalMeasures, routes: r, sphere, tools, features } = ctx;
+const { election, programs, publishedPrograms, totalMeasures, partiesRunning, routes: r, sphere, tools, features } = ctx;
 const { nationalPrograms, provincesOf, regionalProgramsIn, regionalRegions } = ctx.presence;
 
 const nationalSorted = publishedFirst(nationalPrograms);
@@ -59,7 +59,7 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
       <h2 class="band__kicker" id="band-title">La elección en una frase</h2>
       <p class="band__sentence">
         {election.name} del <span class="band__date">{election.longDate}</span>. Se presentan{' '}
-        <b class="band__figure">{programs.length}</b>{' '}partidos y{' '}<b class="band__figure">{publishedPrograms.length}</b>{' '}tienen
+        <b class="band__figure">{formatNumber(partiesRunning)}</b>{' '}partidos y{' '}<b class="band__figure">{publishedPrograms.length}</b>{' '}tienen
         programa analizado. Aquí están sus{' '}<b class="band__figure">{formatNumber(totalMeasures)}</b>{' '}medidas, en{' '}
         <a class="band__figure band__figure--link" href={r.categories()}>{sphere.categories.length}</a>{' '}categorías.
       </p>
@@ -71,7 +71,7 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
   <section class="container" id="programas">
     <SectionHeading title="Programas analizados">
       <p>
-        Se incorporan los programas con fuente oficial disponible. {publishedPrograms.length} de los {programs.length} partidos que se
+        Se incorporan los programas con fuente oficial disponible. {publishedPrograms.length} de los {formatNumber(partiesRunning)} partidos que se
         presentan tienen programa analizado. Cada partido tiene una esfera de su color.
       </p>
     </SectionHeading>

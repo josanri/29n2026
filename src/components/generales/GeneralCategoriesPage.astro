@@ -19,13 +19,13 @@ interface Props {
 
 const { electionId = DEFAULT_ELECTION_ID } = Astro.props;
 const ctx = getGeneralElection(electionId);
-const { election, programs, publishedPrograms, routes: r, sphere } = ctx;
+const { election, publishedPrograms, routes: r, sphere } = ctx;
 const sphereCategories = sphere.categories;
 const sphereTotal = sphere.total;
 
 // Only parties with a program: the others have no measures to compare.
 const comparable = publishedPrograms.filter((program) => announcedMeasures(program).length > 0);
-const withoutProgram = programs.length - comparable.length;
+const withoutProgram = ctx.partiesRunning - comparable.length;
 
 const rows = categories
   .map((category) => {
