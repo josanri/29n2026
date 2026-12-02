@@ -74,6 +74,8 @@ export function routesFor(electionId: string) {
     home: () => scoped('/'),
     /** The main page of Electosfera, with every election: the root of the domain. */
     allElections: () => withSiteBase('/'),
+    /** The «Archivo histórico» of the main page: every past election since 1976. */
+    archive: () => withSiteBase('/#archivo-historico'),
     /** The municipalities of a municipal election, by province. */
     municipalities: () => scoped('/municipios/'),
     /** The municipalities of one province (its slug, «a-coruna»). */

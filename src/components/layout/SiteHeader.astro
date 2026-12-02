@@ -125,6 +125,12 @@ const guideLinks = [
     text: '2023, 2026, 2027 y próximas citas',
     icon: '<path d="M2 6 8 2.5 14 6z"/><path d="M4.5 8.5v4.5M8 8.5v4.5M11.5 8.5v4.5M2 13.5h12"/>',
   },
+  {
+    href: r.archive(),
+    label: 'Archivo histórico',
+    text: 'Todas las elecciones desde 1976',
+    icon: navIcons.archive,
+  },
 ];
 const toolsCurrent = toolLinks.some((link) => path.startsWith(link.href));
 const guideCurrent = guideLinks.some((link) => path.startsWith(link.href));
@@ -186,6 +192,10 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
           <a class="nav__link nav__link--utility" href={routes.allParties()} aria-current={path.startsWith(routes.allParties()) ? 'page' : undefined}>
             <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.programs} />
             Partidos
+          </a>
+          <a class="nav__link nav__link--archive" href={routes.archive()}>
+            <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.archive} />
+            Archivo histórico
           </a>
         </>
       ) : fullSite ? (
@@ -466,6 +476,10 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
         <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.national} />
         Todas las elecciones
       </a>
+      <a class="nav__link" href={electionRoutes.archive()}>
+        <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.archive} />
+        Archivo histórico
+      </a>
         </>
       )}
     </nav>
@@ -593,6 +607,13 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     }
   };
   menuToggle.addEventListener('click', () => setMenuOpen(!header.classList.contains('is-menu-open')));
+  // A link to a part of the same page («Archivo histórico» on the main page) does not load a page: close the menu.
+  nav.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!link || link.pathname !== location.pathname) return;
+    setMenuOpen(false);
+    for (const dropdown of dropdowns) if (!isCompact()) dropdown.open = false;
+  });
   compactQuery.addEventListener('change', syncMode);
   for (const dropdown of dropdowns) dropdown.open = isCompact();
 

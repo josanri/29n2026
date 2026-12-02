@@ -18,5 +18,7 @@ export const navIcons = {
   debates: '<path d="M2 2h8.5v5.5H5.5L3 9.5v-2H2z"/><path d="M12 6.5h2V12h-1.5v2L10 12H7"/>',
   // A box with a check mark: a test.
   tests: '<path d="M10 2H2v12h12V8.5"/><path d="m5.5 7.8 2.5 2.5L14 3.5"/>',
+  /** A box of files: the archive of the past elections. */
+  archive: '<rect x="1.5" y="2.5" width="13" height="3.5"/><path d="M2.5 6v7.5h11V6M6 9h4"/>',
   search: '<circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4.5 4.5"/>',
 } as const;
