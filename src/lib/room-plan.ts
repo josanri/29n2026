@@ -1,7 +1,7 @@
 /**
  * The plan of the room of a chamber (a council or a regional parliament): where each seat is, from a plan drawn
  * on Wikimedia Commons. The seats are dots in a box of `ancho` by `alto`; `elegido` and `actual` say the party of
- * each seat, in the same order. `""` is an empty chair. The data is in `src/data/2027/**/salones.json`.
+ * each seat, in the same order. `""` is an empty chair. The data is in `src/data/2027/<tipo>/salones.json` (autonomicas, municipales).
  */
 export interface RoomPlan {
   /** The page of the plan, as the source. */
