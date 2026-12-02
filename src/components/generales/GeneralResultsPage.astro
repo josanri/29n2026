@@ -353,7 +353,7 @@ const countDates = countEvent
                   {Object.keys(constituencySharesPrevious).length > 0 && <option value="pct-change">Porcentaje ganado o perdido</option>}
                 </select>
               </label>
-              <label class="district-color__field" for="district-color">
+              <label class="district-color__field" id="district-color-field" for="district-color" hidden>
                 <span>Partido</span>
                 <select id="district-color" disabled></select>
               </label>
@@ -1257,6 +1257,7 @@ const countDates = countEvent
     }
     select.value = mapColorBy;
     select.disabled = !mapMetric;
+    $('#district-color-field').hidden = !mapMetric;
     // In a province the data of 2023 are one number, not a map: those options are off there, and the select says
     // «% de voto».
     const metricSelect = $<HTMLSelectElement>('#map-metric');
@@ -2313,6 +2314,7 @@ const countDates = countEvent
     // A party by default: the most voted of Spain.
     if (mapMetric && !colorParties.has(mapColorBy)) mapColorBy = colorParties.keys().next().value ?? '';
     $<HTMLSelectElement>('#district-color').disabled = !mapMetric;
+    $('#district-color-field').hidden = !mapMetric;
     render();
   });
   $<HTMLSelectElement>('#district-color').addEventListener('change', (event) => {
@@ -3727,6 +3729,7 @@ const countDates = countEvent
   /* Two rows, «Colorear por» and «Partido»: the labels in one column, the two selects of the same width. */
   .district-color { display: grid; grid-template-columns: auto minmax(0, 360px); align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); font-weight: 700; font-size: 0.9375rem; }
   .district-color__field { display: contents; }
+  .district-color__field[hidden] { display: none; }
   .district-color__field > span { white-space: nowrap; }
   /* The figure of the change of seats on each province: ink with a line of paper, so it reads on any color. */
   :global(#results-map .seat-labels) { pointer-events: none; }
