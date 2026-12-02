@@ -229,6 +229,7 @@ const searchKey = (p: UnifiedParty) =>
     const total = rows.length;
 
     let mode: 'seats' | 'program' | 'all' = 'seats';
+    let modeLocked = false;
     const selectedKinds = new Set<string>();
     const selectedYears = new Set<string>();
 
@@ -239,6 +240,8 @@ const searchKey = (p: UnifiedParty) =>
       const q = normalize(searchInput?.value ?? '');
       const hasKindFilter = selectedKinds.size > 0;
       const hasYearFilter = selectedYears.size > 0;
+      // Searching from the default view searches across all parties so parties without seats (e.g. Volt) still appear.
+      const effectiveMode = q && !modeLocked ? 'all' : mode;
       if (clearYearsBtn) clearYearsBtn.hidden = !hasYearFilter;
 
       let visible = 0;
@@ -246,9 +249,9 @@ const searchKey = (p: UnifiedParty) =>
       for (const row of rows) {
         const matchesQuery = !q || (row.dataset.search ?? '').includes(q);
         const matchesMode =
-          mode === 'all' ||
-          (mode === 'seats' && row.dataset.hasSeats === '1') ||
-          (mode === 'program' && row.dataset.hasProgram === '1');
+          effectiveMode === 'all' ||
+          (effectiveMode === 'seats' && row.dataset.hasSeats === '1') ||
+          (effectiveMode === 'program' && row.dataset.hasProgram === '1');
 
         if (!matchesQuery || !matchesMode) {
           row.hidden = true;
@@ -285,8 +288,9 @@ const searchKey = (p: UnifiedParty) =>
       if (emptyMsg) emptyMsg.hidden = visible > 0;
       if (status) {
         const parts: string[] = [];
-        if (mode === 'seats') parts.push('con escaños');
-        if (mode === 'program') parts.push('con programa');
+        if (effectiveMode === 'seats') parts.push('con escaños');
+        else if (effectiveMode === 'program') parts.push('con programa');
+        else if (q && !modeLocked) parts.push('búsqueda en todos');
         if (selectedKinds.size > 0) parts.push([...selectedKinds].join(', '));
         if (selectedYears.size > 0) parts.push([...selectedYears].sort().reverse().join(', '));
         const suffix = parts.length > 0 ? ` (${parts.join(' · ')})` : '';
@@ -299,6 +303,7 @@ const searchKey = (p: UnifiedParty) =>
     for (const btn of modeBtns) {
       btn.addEventListener('click', () => {
         mode = (btn.dataset.modeFilter as 'seats' | 'program' | 'all') ?? 'seats';
+        modeLocked = true;
         for (const b of modeBtns) b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
         apply();
       });

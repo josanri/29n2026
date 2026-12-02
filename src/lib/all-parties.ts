@@ -104,9 +104,86 @@ const CANONICAL_META: Record<string, { acronym: string; name: string; color: str
   prc: { acronym: 'PRC', name: 'Partido Regionalista de Cantabria', color: '#7f1d1d' },
   fac: { acronym: 'FAC', name: 'Foro Asturias', color: '#1e40af' },
   gbai: { acronym: 'Geroa Bai', name: 'Geroa Bai', color: '#f97316' },
-  'teruel-existe': { acronym: 'Teruel Existe', name: 'Teruel Existe', color: '#6b7280' },
+  'teruel-existe': { acronym: 'Teruel Existe', name: 'Teruel Existe', color: '#2b9348' },
   pacma: { acronym: 'PACMA', name: 'Partido Animalista Contra el Maltrato Animal', color: '#0BEC52' },
+  salf: { acronym: 'SALF', name: 'Se Acabó La Fiesta', color: '#111111' },
+  'ahora-republicas': { acronym: 'Ahora Repúblicas', name: 'Ahora Repúblicas (ERC–EH Bildu–BNG)', color: '#ffa51f' },
+  'escanos-en-blanco': { acronym: 'EB', name: 'Escaños en Blanco', color: '#000000' },
+  nc: { acronym: 'NC', name: 'Nueva Canarias', color: '#5ea630' },
+  icv: { acronym: 'ICV-EUiA', name: 'Iniciativa per Catalunya Verds – EUiA', color: '#3b8c3e' },
   psp: { acronym: 'PSP', name: 'Partido Socialista Popular', color: '#dc2626' },
+  volt: { acronym: 'Volt', name: 'Volt España', color: '#502379' },
+  'udc-idcc': { acronym: 'UDC-IDCC', name: 'Unió del Centre i la Democràcia Cristiana de Catalunya', color: '#003194' },
+  indep: { acronym: 'INDEP', name: 'Candidaturas Independientes', color: '#64748b' },
+  cg: { acronym: 'CG', name: 'Coalición Galega', color: '#3282a8' },
+  un: { acronym: 'UN', name: 'Unión Nacional', color: '#ec008c' },
+  'c-upc': { acronym: 'C-UPC', name: 'Unión del Pueblo Canario', color: '#c71585' },
+  'ruiz-mateos': { acronym: 'Ruiz-Mateos', name: 'Agrupación Ruiz-Mateos', color: '#28365d' },
+  ceu: { acronym: 'CEU', name: 'Coalición por Europa', color: '#1b4f9c' },
+  ce: { acronym: 'CE', name: 'Coalición Europea', color: '#2563eb' },
+  ceus: { acronym: 'CEUS', name: 'Coalición por una Europa Solidaria', color: '#2e8b57' },
+  cn: { acronym: 'CN', name: 'Coalición Nacionalista', color: '#2e8b57' },
+  ip: { acronym: 'IP', name: 'Izquierda de los Pueblos', color: '#3b9c5c' },
+  pep: { acronym: 'P.E.P.', name: 'Por la Europa de los Pueblos', color: '#ffa51f' },
+  eh: { acronym: 'EH', name: 'Euskal Herritarrok', color: '#ad0039' },
+  'la-izquierda-plural': { acronym: 'La Izquierda Plural', name: 'La Izquierda Plural', color: '#a91e22' },
+  galeusca: { acronym: 'Galeusca', name: 'Galeusca - Pueblos de Europa', color: '#1b4f9c' },
+  epdd: { acronym: 'EPDD', name: "L'Esquerra pel Dret a Decidir", color: '#ffa51f' },
+  'cn-ep': { acronym: 'CN+EP', name: 'Coalición Nacionalista - Europa de los Pueblos', color: '#2e8b57' },
+  'edp-v': { acronym: 'Edp-V', name: 'Europa de los Pueblos - Verdes', color: '#ffa51f' },
+  edp: { acronym: 'EDP', name: 'Europa de los Pueblos', color: '#ffa51f' },
+  lpd: { acronym: 'LPD', name: 'Los Pueblos Deciden', color: '#b5cf18' },
+  'primavera-europea': { acronym: 'Primavera Europea', name: 'Primavera Europea', color: '#f0861e' },
+  'ea-erc-png': { acronym: 'EA-ERC-PNG', name: 'Coalición por la Europa de los Pueblos', color: '#0f7a3e' },
+  pcpe: { acronym: 'PCPE', name: 'Partido Comunista de los Pueblos de España', color: '#bf0e1d' },
+  verdes: { acronym: 'Los Verdes', name: 'Los Verdes', color: '#00a550' },
+  lv: { acronym: 'LV', name: 'Los Verdes', color: '#00a550' },
+  'lv-gv': { acronym: 'LV-GV', name: 'Los Verdes - Grupo Verde', color: '#16a34a' },
+  lve: { acronym: 'LVE', name: 'Los Verdes Ecologistas', color: '#22c55e' },
+  verde: { acronym: 'VERDE', name: 'Vértice Español Reivindicación Desarrollo Ecológico', color: '#15803d' },
+  pst: { acronym: 'PST', name: 'Partido Socialista de los Trabajadores', color: '#ef1c27' },
+  um: { acronym: 'UM', name: 'Unió Mallorquina', color: '#005994' },
+  upv: { acronym: 'UPV', name: 'Unitat del Poble Valencià', color: '#f0861e' },
+  'bloc-verds': { acronym: 'BLOC-Verds', name: 'Bloc Nacionalista Valencià - Els Verds', color: '#f0861e' },
+  iuc: { acronym: 'IUC', name: 'Izquierda Unida Canaria', color: '#a91e22' },
+  pnc: { acronym: 'PNC', name: 'Partido Nacionalista Canario', color: '#008000' },
+  pil: { acronym: 'PIL', name: 'Partido de Independientes de Lanzarote', color: '#d97706' },
+  ati: { acronym: 'ATI', name: 'Agrupación Tinerfeña de Independientes', color: '#000088' },
+  ican: { acronym: 'ICAN', name: 'Iniciativa Canaria Nacionalista', color: '#c8102e' },
+  uxgc: { acronym: 'UxGC', name: 'Unidos por Gran Canaria', color: '#1e3a8a' },
+  'ac-inc': { acronym: 'AC-INC', name: 'Asamblea Canaria - Izquierda Nacionalista Canaria', color: '#b91c1c' },
+  aralar: { acronym: 'Aralar', name: 'Aralar', color: '#ea5438' },
+  'el-pi': { acronym: 'El Pi', name: 'El Pi - Proposta per les Illes Balears', color: '#00a99d' },
+  axsi: { acronym: 'AxSÍ', name: 'Andalucía por Sí', color: '#a53042' },
+  pxc: { acronym: 'PxC', name: 'Plataforma per Catalunya', color: '#0ea5e9' },
+  gil: { acronym: 'GIL', name: 'Grupo Independiente Liberal', color: '#1e3a8a' },
+  'psm-en': { acronym: 'PSM-EN', name: 'PSM - Entesa Nacionalista', color: '#b91c1c' },
+  fn: { acronym: 'FN', name: 'Fuerza Nueva', color: '#1f2937' },
+  'pte-uc': { acronym: 'PTE-UC', name: 'Partido de los Trabajadores de España - Unidad Comunista', color: '#b91c1c' },
+  pcoe: { acronym: 'PCOE', name: 'Partido Comunista Obrero Español', color: '#b91c1c' },
+  fe: { acronym: 'FE', name: 'La Falange', color: '#1f2937' },
+  'fe-jons': { acronym: 'FE de las JONS', name: 'Falange Española de las JONS', color: '#1f2937' },
+  dn: { acronym: 'DN', name: 'Democracia Nacional', color: '#1e293b' },
+  'mundo-mas-justo': { acronym: 'PUM+J', name: 'Por un Mundo Más Justo', color: '#0ea5e9' },
+  'por-avila': { acronym: 'XAV', name: 'Por Ávila', color: '#eab308' },
+  'andecha-astur': { acronym: 'Andecha', name: 'Andecha Astur', color: '#0284c7' },
+  convergents: { acronym: 'CNV', name: 'Convergents', color: '#1b4f9c' },
+  pr: { acronym: 'PR+', name: 'Partido Riojano', color: '#15803d' },
+  uras: { acronym: 'URAS', name: 'Unión Renovadora Asturiana', color: '#0284c7' },
+  pas: { acronym: 'PAS', name: 'Partíu Asturianista', color: '#0284c7' },
+  cdn: { acronym: 'CDN', name: 'Convergencia de Demócratas de Navarra', color: '#1d4ed8' },
+  si: { acronym: 'SI', name: 'Sobirania per a les Illes', color: '#eab308' },
+  'uc-cds': { acronym: 'UC-CDS', name: 'Unión Centrista - Centro Democrático y Social', color: '#2ea44f' },
+  'p-lib': { acronym: 'P-LIB', name: 'Partido Libertario', color: '#f59e0b' },
+  sain: { acronym: 'SAIn', name: 'Solidaridad y Autogestión Internacionalista', color: '#0d9488' },
+  pfyv: { acronym: 'PFyV', name: 'Familia y Vida', color: '#1d4ed8' },
+  izqp: { acronym: 'IZQP', name: 'Izquierda en Positivo', color: '#e11d48' },
+  'psg-eg': { acronym: 'PSG-EG', name: 'Partido Socialista Galego - Esquerda Galega', color: '#dc2626' },
+  ua: { acronym: 'UA', name: 'Unidad Alavesa', color: '#1d4ed8' },
+  upca: { acronym: 'UPCA', name: 'Unión para el Progreso de Cantabria', color: '#1d4ed8' },
+  'gib-bolin': { acronym: 'GIB BOLIN', name: 'Grupo Independiente de Benalmádena', color: '#1e3a8a' },
+  'pa-gipmtm': { acronym: 'PA-GIPMTM', name: 'PA - Grupo Independiente Pro-Municipio de Torre del Mar', color: '#00a58e' },
+  uvc: { acronym: 'UVC', name: 'Unión de Vecinos por el Cambio', color: '#0891b2' },
 };
 
 const norm = (text: string) =>
@@ -121,7 +198,7 @@ function canonicalId(rawIdOrLabel: string): string {
   if (s === 'PP' || s.startsWith('PP-') || s === 'AP' || s.startsWith('AP-') || s === 'CP' || s === 'CD' || s === 'UPN-PP') return 'pp';
   if (s === 'VOX') return 'vox';
   if (s === 'SUMAR' || s.startsWith('SUMAR')) return 'sumar';
-  if (s === 'UNIDAS-PODEMOS' || s === 'PODEMOS' || s.startsWith('PODEMOS') || s.startsWith('UNIDAS PODEMOS') || s.startsWith('UNIDOS PODEMOS')) return 'podemos';
+  if (s === 'UNIDAS-PODEMOS' || s.startsWith('UNIDAS-PODEMOS') || s === 'PODEMOS' || s.startsWith('PODEMOS') || s.startsWith('UNIDAS PODEMOS') || s.startsWith('UNIDOS PODEMOS')) return 'podemos';
   if (s === 'CS' || s === "C'S" || s.startsWith('CIUDADANOS')) return 'cs';
   if (s === 'UCD' || s.startsWith('UCD-')) return 'ucd';
   if (s === 'CDS') return 'cds';
@@ -130,28 +207,40 @@ function canonicalId(rawIdOrLabel: string): string {
   if (s === 'CIU') return 'ciu';
   if (s === 'CDC' || s === 'DL') return 'cdc';
   if (s === 'JUNTS' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return 'junts';
-  if (s === 'ERC' || s.startsWith('ERC-') || s.startsWith('ERC ')) return 'erc';
+  if (s === 'ERC' || s.startsWith('ERC-') || s.startsWith('ERC ') || s === 'ESQUERRA' || s.startsWith('ESQUERRA-') || s === 'ERFN') return 'erc';
   if (s === 'PNV' || s === 'EAJ-PNV' || s.startsWith('EAJ-PNV')) return 'eaj-pnv';
-  if (s === 'BILDU' || s === 'EHBILDU' || s === 'EH-BILDU' || s.startsWith('EH BILDU') || s === 'AMAIUR') return 'eh-bildu';
+  if (s === 'BILDU' || s.startsWith('BILDU-') || s === 'EHBILDU' || s === 'EH-BILDU' || s.startsWith('EH BILDU') || s === 'AMAIUR') return 'eh-bildu';
+  if (s.startsWith('AHORA REPUBLICAS')) return 'ahora-republicas';
   if (s === 'HB') return 'hb';
   if (s === 'EE') return 'ee';
   if (s === 'EA') return 'ea';
   if (s === 'BNG' || s.startsWith('BNG-')) return 'bng';
   if (s === 'CC' || s === 'CCA' || s.startsWith('CCA-') || s.startsWith('CC-') || s.startsWith('COALICION CANARIA') || s === 'AIC') return 'cc';
-  if (s === 'UPN' || s === 'NA+') return 'upn';
-  if (s === 'PA' || s === 'PSA') return 'pa';
+  if (s === 'UPN' || s === 'NA+' || s === 'NAVARRA-SUMA' || s === 'NAVARRA SUMA') return 'upn';
+  if (s === 'PA' || s === 'PSA' || s === 'PA-PAP') return 'pa';
   if (s === 'PAR') return 'par';
   if (s === 'CHA') return 'cha';
-  if (s === 'UV') return 'uv';
-  if (s === 'COMPROMIS' || s.startsWith('COMPROMIS')) return 'compromis';
+  if (s === 'UV' || s === 'UV-CCV') return 'uv';
+  if (s === 'COMPROMIS' || s.startsWith('COMPROMIS') || (s.includes('COMPROMIS') && !s.includes('COMPROMISO'))) return 'compromis';
   if (s === 'CUP' || s.startsWith('CUP-')) return 'cup';
   if (s === 'UPYD' || s === 'UP Y D') return 'upyd';
   if (s === 'PRC') return 'prc';
   if (s === 'FAC' || s === 'FORO') return 'fac';
-  if (s === 'GBAI' || s === 'GEROA BAI' || s === 'NABAI') return 'gbai';
+  if (s === 'GBAI' || s === 'GEROA BAI' || s === 'GEROA-BAI' || s === 'NABAI') return 'gbai';
   if (s === 'TERUEL-EXISTE' || s.includes('TERUEL EXISTE')) return 'teruel-existe';
   if (s === 'PACMA') return 'pacma';
+  if (s === 'SALF' || s.includes('SE ACABO LA FIESTA')) return 'salf';
+  if (s === 'EB' || s === 'ESCANOS-EN-BLANCO' || s === 'ESCANOS EN BLANCO') return 'escanos-en-blanco';
+  if (s === 'PUM-J' || s === 'PUM+J' || s === 'MUNDO-MAS-JUSTO' || s === 'MUNDO+JUSTO') return 'mundo-mas-justo';
+  if (s === 'FE-JONS' || s === 'FE-DE-LAS-JONS' || s === 'FE DE LAS JONS') return 'fe-jons';
+  if (s === 'NC' || s === 'NCA' || s === 'NC-BC' || s === 'NC-FA' || s === 'NC-FAC' || s.startsWith('NUEVA CANARIAS')) return 'nc';
+  if (s === 'ANDECHA' || s === 'ANDECHA-ASTUR' || s === 'ANDECHA ASTUR') return 'andecha-astur';
+  if (s === 'CNV' || s === 'CONVERGENTS') return 'convergents';
+  if (s === 'XAV' || s === 'POR-AVILA' || s === 'POR AVILA') return 'por-avila';
+  if (s === 'ICV' || s.startsWith('ICV-') || s.startsWith('IC-V-')) return 'icv';
+  if (s === 'FIA' || s === 'INDEPENDIENTES-FIA') return 'fia';
   if (s === 'PSP') return 'psp';
+  if (s === 'VOLT' || s.startsWith('VOLT ')) return 'volt';
   return slugOf(rawIdOrLabel);
 }
 
@@ -189,8 +278,11 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
     color: string;
     lightColor?: string;
     region?: string;
+    latestHistoryDate?: string;
     appearances: Map<string, PartyAppearance>;
   }>();
+
+  const isPlaceholderColor = (color?: string) => !color || color === '#8c8c8c' || color === '#525252';
 
   const ensure = (
     id: string,
@@ -199,12 +291,13 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
     let cur = map.get(id);
     if (!cur) {
       const canon = CANONICAL_META[id];
+      const useFallbackColor = fallback.preferFallback && !isPlaceholderColor(fallback.color);
       cur = {
         id,
         aliases: new Set([id]),
         acronym: fallback.preferFallback ? fallback.acronym : (canon?.acronym ?? fallback.acronym),
         name: fallback.preferFallback ? fallback.name : (canon?.name ?? fallback.name),
-        color: fallback.preferFallback ? fallback.color : (canon?.color ?? fallback.color),
+        color: useFallbackColor ? fallback.color : (canon?.color ?? fallback.color),
         lightColor: fallback.lightColor,
         region: fallback.region,
         appearances: new Map(),
@@ -227,8 +320,23 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
       preferFallback: true,
     });
     entry.aliases.add(h.id);
-    entry.lightColor ??= h.latest.lightColor;
-    entry.region ??= h.latest.region;
+    const latestDate = h.entries[h.entries.length - 1]?.ctx.election.date ?? '';
+    if (
+      !entry.latestHistoryDate ||
+      latestDate > entry.latestHistoryDate ||
+      (latestDate === entry.latestHistoryDate && h.id === id)
+    ) {
+      entry.latestHistoryDate = latestDate;
+      entry.acronym = h.latest.acronym;
+      entry.name = h.latest.partyName;
+      const isPlaceholder = !h.latest.color || h.latest.color === '#8c8c8c' || h.latest.color === '#525252';
+      const entryPlaceholder = !entry.color || entry.color === '#8c8c8c' || entry.color === '#525252';
+      if (!isPlaceholder || entryPlaceholder) {
+        entry.color = h.latest.color;
+      }
+      entry.lightColor = h.latest.lightColor ?? entry.lightColor;
+      entry.region = h.latest.region ?? entry.region;
+    }
 
     for (const e of h.entries) {
       const ym = `${e.ctx.election.date.slice(0, 4)}${e.ctx.election.date.slice(5, 7)}`;
@@ -287,9 +395,7 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
             share: data.valid > 0 ? Math.round((votes / data.valid) * 10000) / 100 : 0,
           }));
       } else {
-        list = (data.parties ?? [])
-          .filter((pt) => (pt.seats ?? 0) > 0 || (mepSeats?.get(pt.label ?? pt.acronym ?? '') ?? 0) > 0 || (pt.share ?? 0) >= 0.5)
-          .slice(0, 18);
+        list = data.parties ?? [];
       }
 
       for (const pt of list) {

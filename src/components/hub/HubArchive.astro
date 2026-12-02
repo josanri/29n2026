@@ -75,13 +75,29 @@ const colorForLabel = (label: string): string => {
   if (s === 'IU' || s.startsWith('IU-') || s.startsWith('IZQUIERDA')) return '#a91e22';
   if (s === 'UCD' || s === 'CDS') return '#1a8b5c';
   if (s === 'CIU' || s === 'CDC' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return '#1b4f9c';
-  if (s.startsWith('ERC') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
+  if (s.startsWith('ERC') || s === 'ESQUERRA' || s.startsWith('ESQUERRA-') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
   if (s.includes('PNV') || s.includes('CEUS')) return '#2e8b57';
   if (s.includes('BILDU')) return '#00c1a2';
   if (s === 'CC' || s.startsWith('CCA') || s.startsWith('CC-') || s.startsWith('COALICION CANARIA') || s === 'AIC') return '#f4d03f';
   if (s.startsWith('NC') || s.startsWith('NUEVA CANARIAS')) return '#5ea630';
   if (s === 'UPYD') return '#e91e8c';
   if (s === 'BNG') return '#5bb5e6';
+  if (s === 'SALF' || s.includes('SE ACABO LA FIESTA')) return '#111111';
+  if (s === 'CEU' || s === 'GALEUSCA') return '#1b4f9c';
+  if (s === 'CE') return '#2563eb';
+  if (s === 'CN' || s === 'CN+EP') return '#2e8b57';
+  if (s === 'LA IZQUIERDA PLURAL') return '#a91e22';
+  if (s === 'EPDD' || s === 'EDP' || s === 'EDP-V' || s === 'PEP') return '#ffa51f';
+  if (s === 'LPD') return '#b5cf18';
+  if (s === 'PRIMAVERA EUROPEA') return '#f0861e';
+  if (s === 'EH') return '#ad0039';
+  if (s === 'RUIZ-MATEOS') return '#28365d';
+  if (s === 'EA-ERC-PNG') return '#0f7a3e';
+  if (s === 'IP') return '#3b9c5c';
+  if (s === 'PA' || s === 'PSA' || s === 'PA-PAP') return '#16a34a';
+  if (s === 'PA-GIPMTM' || s === 'GIPMTM') return '#00a58e';
+  if (s === 'GIB BOLIN' || s === 'GIB') return '#1e3a8a';
+  if (s === 'UVC') return '#0891b2';
   return '#525252';
 };
 
@@ -223,8 +239,16 @@ const hasLedger = tabs.length > 0;
 
       <div class="archive-lead__foot">
         <a class="archive-lead__cta" href={lead.congress ? lead.routes.results() : lead.election.href}>
-          <span>{lead.congress ? `Ver resultados del ${lead.election.shortName}` : `Entrar al especial ${lead.election.shortName}`}</span>
-          <Icon name="arrow-right" inline />
+          <span class="archive-lead__cta-mark" aria-hidden="true">
+            {lead.congress ? (
+              <Icon name="count" size={18} />
+            ) : (
+              <ElectionMark kind={lead.election.kind} size={18} />
+            )}
+          </span>
+          <span class="archive-lead__cta-label">
+            {lead.congress ? `Ver resultados del ${lead.election.shortName}` : `Entrar al especial ${lead.election.shortName}`}
+          </span>
         </a>
         {lead.election.kind === 'generales' && (
           <nav class="archive-links" aria-label={`Accesos directos de ${lead.election.shortName}`}>
@@ -370,8 +394,14 @@ const hasLedger = tabs.length > 0;
 
                   <div class="ledger__actions">
                     <a class="ledger__primary" href={congress ? elRoutes.results() : election.href}>
-                      <span>{congress ? 'Resultados' : 'Abrir especial'}</span>
-                      <Icon name="arrow-right" inline />
+                      <span class="ledger__primary-mark" aria-hidden="true">
+                        {congress ? (
+                          <Icon name="count" size={15} />
+                        ) : (
+                          <ElectionMark kind={election.kind} size={15} />
+                        )}
+                      </span>
+                      <span class="ledger__primary-label">{congress ? 'Resultados' : 'Abrir especial'}</span>
                     </a>
                     {election.kind === 'generales' && (
                       <nav class="ledger__links" aria-label={`Accesos directos de ${election.shortName}`}>
@@ -393,12 +423,15 @@ const hasLedger = tabs.length > 0;
                 type="button"
                 class="ledger__more"
                 data-archive-toggle
-                data-more-label={`Ver las ${older.length - VISIBLE_BY_DEFAULT} convocatorias anteriores (${older[older.length - 1].election.year}–${older[VISIBLE_BY_DEFAULT].election.year})`}
+                data-more-label={`Ver las ${older.length - VISIBLE_BY_DEFAULT} convocatorias anteriores`}
                 data-less-label={`Mostrar solo las ${VISIBLE_BY_DEFAULT} más recientes`}
                 aria-expanded="false"
               >
-                <span data-toggle-text>{`Ver las ${older.length - VISIBLE_BY_DEFAULT} convocatorias anteriores (${older[older.length - 1].election.year}–${older[VISIBLE_BY_DEFAULT].election.year})`}</span>
-                <Icon name="arrow-down" inline class="ledger__more-icon" />
+                <span class="ledger__more-main">
+                  <span class="ledger__more-span">{`${older[older.length - 1].election.year}–${older[VISIBLE_BY_DEFAULT].election.year}`}</span>
+                  <span class="ledger__more-label" data-toggle-text>{`Ver las ${older.length - VISIBLE_BY_DEFAULT} convocatorias anteriores`}</span>
+                </span>
+                <span class="ledger__more-sign" aria-hidden="true"></span>
               </button>
             )}
           </div>
@@ -507,9 +540,11 @@ const hasLedger = tabs.length > 0;
                   </div>
 
                   <div class="ledger__actions">
-                    <a class="ledger__primary" href={`/${entry.date.slice(0, 4)}/${id}/`}>
-                      <span>Ver resultados</span>
-                      <Icon name="arrow-right" inline />
+                    <a class="ledger__primary" href={`/${entry.date.slice(0, 4)}/${id}/resultados/`}>
+                      <span class="ledger__primary-mark" aria-hidden="true">
+                        <Icon name="count" size={15} />
+                      </span>
+                      <span class="ledger__primary-label">Ver resultados</span>
                     </a>
                     <p class="ledger__meta-note">{formatNumber(entry.valid)} votos válidos</p>
                   </div>
@@ -522,12 +557,15 @@ const hasLedger = tabs.length > 0;
                 type="button"
                 class="ledger__more"
                 data-archive-toggle
-                data-more-label={`Ver las ${list.length - VISIBLE_BY_DEFAULT} convocatorias anteriores (${list[list.length - 1].date.slice(0, 4)}–${list[VISIBLE_BY_DEFAULT].date.slice(0, 4)})`}
+                data-more-label={`Ver las ${list.length - VISIBLE_BY_DEFAULT} convocatorias anteriores`}
                 data-less-label={`Mostrar solo las ${VISIBLE_BY_DEFAULT} más recientes`}
                 aria-expanded="false"
               >
-                <span data-toggle-text>{`Ver las ${list.length - VISIBLE_BY_DEFAULT} convocatorias anteriores (${list[list.length - 1].date.slice(0, 4)}–${list[VISIBLE_BY_DEFAULT].date.slice(0, 4)})`}</span>
-                <Icon name="arrow-down" inline class="ledger__more-icon" />
+                <span class="ledger__more-main">
+                  <span class="ledger__more-span">{`${list[list.length - 1].date.slice(0, 4)}–${list[VISIBLE_BY_DEFAULT].date.slice(0, 4)}`}</span>
+                  <span class="ledger__more-label" data-toggle-text>{`Ver las ${list.length - VISIBLE_BY_DEFAULT} convocatorias anteriores`}</span>
+                </span>
+                <span class="ledger__more-sign" aria-hidden="true"></span>
               </button>
             )}
           </div>
@@ -617,9 +655,11 @@ const hasLedger = tabs.length > 0;
                   </div>
 
                   <div class="ledger__actions">
-                    <a class="ledger__primary" href={`/${entry.date.slice(0, 4)}/referendum/`}>
-                      <span>Pregunta y mapa</span>
-                      <Icon name="arrow-right" inline />
+                    <a class="ledger__primary" href={`/${entry.date.slice(0, 4)}/referendum/resultados/`}>
+                      <span class="ledger__primary-mark" aria-hidden="true">
+                        <Icon name="vote-valid" size={15} />
+                      </span>
+                      <span class="ledger__primary-label">Pregunta y mapa</span>
                     </a>
                     <p class="ledger__meta-note">{formatNumber(entry.valid)} votos válidos</p>
                   </div>
@@ -819,19 +859,42 @@ const hasLedger = tabs.length > 0;
   }
   .archive-lead__cta {
     display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 18px;
+    align-items: stretch;
+    min-height: 46px;
     border: var(--border-thick) solid var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
     font-weight: 800;
     font-size: var(--text-md);
+    line-height: 1.2;
     text-decoration: none;
   }
+  .archive-lead__cta-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    flex: none;
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    border-right: var(--border-thick) solid var(--color-ink);
+    --mark-accent: var(--color-on-highlight);
+  }
+  .archive-lead__cta-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 18px;
+  }
   .archive-lead__cta:hover,
-  .archive-lead__cta:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .archive-lead__cta:focus-visible {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+  .archive-lead__cta:hover .archive-lead__cta-mark,
+  .archive-lead__cta:focus-visible .archive-lead__cta-mark {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    --mark-accent: var(--color-highlight);
+  }
 
   .archive-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
   .archive-links a {
@@ -1065,26 +1128,50 @@ const hasLedger = tabs.length > 0;
   .ledger__actions {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: var(--space-2);
     padding-left: var(--space-4);
     border-left: 1px solid var(--divider);
   }
   .ledger__primary {
     display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    align-items: stretch;
+    width: 100%;
     min-height: 38px;
-    padding: 6px 12px;
     border: var(--border-fine) solid var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
     font-size: var(--text-xs);
     font-weight: 800;
+    line-height: 1.2;
     text-decoration: none;
   }
+  .ledger__primary-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    flex: none;
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    border-right: var(--border-fine) solid var(--color-ink);
+    --mark-accent: var(--color-on-highlight);
+  }
+  .ledger__primary-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+  }
   .ledger__primary:hover,
-  .ledger__primary:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .ledger__primary:focus-visible {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+  .ledger__primary:hover .ledger__primary-mark,
+  .ledger__primary:focus-visible .ledger__primary-mark {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    --mark-accent: var(--color-highlight);
+  }
 
   .ledger__meta-note {
     margin: 0;
@@ -1093,47 +1180,98 @@ const hasLedger = tabs.length > 0;
     font-variant-numeric: tabular-nums;
   }
 
-  .ledger__links { display: flex; flex-wrap: wrap; gap: 2px var(--space-2); }
+  .ledger__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-3);
+  }
   .ledger__links a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 32px;
-    padding: 0 2px;
+    min-height: 28px;
+    padding: 3px 4px;
+    margin: 0 -4px;
+    border-bottom: 1px solid var(--divider);
     color: var(--color-ink);
     font-size: var(--text-xs);
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-thickness: 1.5px;
+    text-decoration: none;
   }
   .ledger__links a:hover,
-  .ledger__links a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); text-decoration: none; }
+  .ledger__links a:focus-visible {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    border-bottom-color: var(--color-ink);
+  }
 
   .ledger__more {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    align-items: stretch;
+    justify-content: space-between;
     width: 100%;
-    min-height: 48px;
-    padding: 12px var(--space-4);
+    min-height: 52px;
+    padding: 0;
     border: 0;
     border-top: var(--border-thick) solid var(--color-ink);
+    border-left: 6px solid var(--color-ink);
     background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 800;
+    text-align: left;
     cursor: pointer;
   }
+  .ledger__more-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    padding: 10px var(--space-4);
+    min-width: 0;
+  }
+  .ledger__more-span {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: var(--border-fine) solid currentColor;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger__more-label { line-height: 1.25; }
+  .ledger__more-sign {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    flex: none;
+    border-left: var(--border-fine) solid var(--color-ink);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+  .ledger__more-sign::before,
+  .ledger__more-sign::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+  .ledger__more-sign::before { width: 14px; height: 2.2px; }
+  .ledger__more-sign::after { width: 2.2px; height: 14px; }
+  .ledger__more[aria-expanded='true'] .ledger__more-sign::after { transform: scaleY(0); }
   .ledger__more:hover,
   .ledger__more:focus-visible {
     background: var(--color-highlight);
     color: var(--color-on-highlight);
     outline: none;
   }
-  .ledger__more[aria-expanded='true'] :global(.ledger__more-icon) {
-    transform: rotate(180deg);
+  .ledger__more:hover .ledger__more-sign,
+  .ledger__more:focus-visible .ledger__more-sign {
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   .archive-license {
     margin: var(--space-3) 0 0;
@@ -1165,6 +1303,17 @@ const hasLedger = tabs.length > 0;
       border-left: 0;
       border-top: 1px solid var(--divider);
       gap: var(--space-2) var(--space-4);
+    }
+    .ledger__primary { width: auto; }
+    .ledger__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px var(--space-3);
+    }
+    .ledger__links a {
+      margin: 0;
+      padding: 4px 2px;
+      border-bottom-color: var(--color-ink);
     }
   }
 
