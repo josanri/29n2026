@@ -2,26 +2,67 @@
  "id": "eb",
  "partido": "Escaños en Blanco",
  "siglas": "EB",
- "color": "#8c8c8c",
- "colorClaro": "#e2e2e2",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "observaciones": [
+  "El partido no publicó un PDF nuevo para el 10 de noviembre. El 23 de octubre de 2019 su web mostraba este texto como «Programa Electoral para las Elecciones Generales 2019» y enlazaba el PDF del 28 de abril.",
+  "La categoría principal es una asignación editorial."
+ ],
+ "vacio": false,
+ "color": "#000000",
+ "colorClaro": "#FFFFFF",
+ "programa": "Programa electoral de artículo único",
+ "subtitulo": "No tomar posesión del cargo y dejar el escaño vacío",
  "elecciones": "Elecciones generales · 10 de noviembre de 2019",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "tipoDocumento": "web",
+ "origenMedidas": "web",
+ "pdf": "https://web.archive.org/web/20191023071155/http://escanos.org/programa-electoral/",
+ "fechaFuente": "2019-10-23",
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
  "presentacion": {
-  "titulo": "",
+  "titulo": "Artículo único",
   "texto": ""
  },
  "cifras": [],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
- "comunidad": "Andalucía"
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Artículo único",
+   "lema": "No tomaremos posesión del cargo",
+   "cita": "",
+   "intro": ""
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Artículo único",
+   "tituloFrase": "Dejar el escaño vacío",
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "titulo": "No tomaremos posesión del cargo",
+   "tituloFrase": "Dejar el escaño vacío y renunciar a su remuneración",
+   "texto": "Nuestros candidatos, si resultan elegidos, no adquirirán la condición plena de diputado. Al no ejercer como tales, no tendrán derecho a ningún tipo de remuneración económica en forma de sueldo, dietas o complementos.\n\nAsimismo, el partido Escaños en Blanco ni solicitará ni aceptará subvenciones públicas (en particular las adjudicables por escaños, votos y envío de propaganda electoral).\n\nCon este programa deseamos visibilizar y hacer eficaz, mediante los correspondientes escaños vacíos, la voluntad de los electores que deseando participar, no se encuentran representados por ninguna de las formaciones políticas que concurren a las elecciones, formalizando así su opinión dentro de los parlamentos en igualdad de condiciones con el resto de votantes.\n\nLa fundamentación ideológica está expresada en nuestro Manifiesto, que recoge la propia disolución del partido cuando el voto en blanco se traduzca en escaños vacíos.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null,
+   "fuente": "https://web.archive.org/web/20191023071155/http://escanos.org/programa-electoral/"
+  }
+ ]
 }

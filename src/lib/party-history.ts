@@ -11,6 +11,8 @@ import { senateTotal, type SenateFeed } from './results';
 
 /** The general elections of the site, from the oldest to the newest: the order of a timeline. */
 export const HISTORY_ELECTIONS: readonly GeneralElectionId[] = [
+  '2008/generales',
+  '2011/generales',
   '2015/generales',
   'repeticiones/2016/generales',
   '2019/generales',

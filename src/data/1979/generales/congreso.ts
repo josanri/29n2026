@@ -14,8 +14,8 @@ export const congressGroups: CongressGroup[] = [
   { id: "par", acronym: "PAR", name: "Partido Aragonés", seatsNow: 1, seats2023: 1, color: "#eab308" },
   { id: "ucd", acronym: "UCD", name: "Unión de Centro Democrático", seatsNow: 168, seats2023: 168, color: "#1a8b5c" },
   { id: "upn", acronym: "UPN", name: "Unión del Pueblo Navarro", seatsNow: 1, seats2023: 1, color: "#1b4a8a" },
-  { id: "x-un", acronym: "UN", name: "UN", seatsNow: 1, seats2023: 1, color: "#8c8c8c" },
+  { id: "x-un", acronym: "UN", name: "UN", seatsNow: 1, seats2023: 1, color: "#ec008c" },
   { id: "x-erfn", acronym: "ERFN", name: "ERFN", seatsNow: 1, seats2023: 1, color: "#8c8c8c" },
-  { id: "x-c-upc", acronym: "C-UPC", name: "C-UPC", seatsNow: 1, seats2023: 1, color: "#8c8c8c" },
+  { id: "x-c-upc", acronym: "C-UPC", name: "C-UPC", seatsNow: 1, seats2023: 1, color: "#c71585" },
   { id: "pp", acronym: "CD", name: "Coalición Democrática", seatsNow: 9, seats2023: 9, color: "#1d84ce" },
 ];

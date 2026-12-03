@@ -11,7 +11,7 @@ import { blockColor } from '@/lib/blocks';
 import { blockPageDescription, partyLabel, partyShareImage } from '@/lib/seo';
 import { DEFAULT_ELECTION_ID, SECTION_ID_PREFIX } from '@/lib/routes';
 import { breadcrumbStructuredData } from '@/lib/structured-data';
-import { getGeneralElection } from '@/lib/general-election';
+import { getProgramElection } from '@/lib/program-election';
 
 interface Props {
   partyId: string;
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { partyId, blockId, electionId = DEFAULT_ELECTION_ID } = Astro.props;
-const ctx = getGeneralElection(electionId);
+const ctx = getProgramElection(electionId);
 const { election, routes } = ctx;
 const program = ctx.getProgram(partyId);
 const block = program.blocks.find((candidate) => candidate.id === blockId)!;

@@ -14,6 +14,6 @@ export const congressGroups: CongressGroup[] = [
   { id: "par", acronym: "PAR", name: "Partido Aragonés", seatsNow: 1, seats2023: 1, color: "#eab308" },
   { id: "uv", acronym: "UV", name: "Unió Valenciana", seatsNow: 1, seats2023: 1, color: "#2563eb" },
   { id: "cds", acronym: "CDS", name: "Centro Democrático y Social", seatsNow: 19, seats2023: 19, color: "#2ea44f" },
-  { id: "x-cg", acronym: "CG", name: "CG", seatsNow: 1, seats2023: 1, color: "#8c8c8c" },
+  { id: "x-cg", acronym: "CG", name: "CG", seatsNow: 1, seats2023: 1, color: "#026CED" },
   { id: "pp", acronym: "CP", name: "Coalición Popular", seatsNow: 105, seats2023: 105, color: "#1d84ce" },
 ];

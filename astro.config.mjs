@@ -169,6 +169,8 @@ export default defineConfig({
     // «@eleccion/…»: el módulo de 2026/generales o, si no lo tiene, el de «src/data/_por-defecto/».
     // tsconfig.json repite las dos carpetas para los tipos del editor.
     plugins: [electionModules],
+    // «.cache/» guarda las descargas y los resultados intermedios de los scripts: `astro dev` no la vigila.
+    server: { watch: { ignored: ['**/.cache/**'] } },
   },
   integrations: [
     workerRoutesDev,

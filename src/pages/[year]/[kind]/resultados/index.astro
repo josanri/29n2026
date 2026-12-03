@@ -16,42 +16,143 @@ import { geography } from '@/lib/geography';
 import { routes, routesFor } from '@/lib/routes';
 import { breadcrumbStructuredData } from '@/lib/structured-data';
 
+interface ReferendumPreamble {
+  label: string;
+  intro: string;
+  terms: string[];
+}
+
+interface ReferendumArticle {
+  heading: string;
+  paragraphs: string[];
+}
+
 interface ReferendumContext {
   question: string;
   decree: string;
   boeUrl: string;
   boePdfUrl: string;
   summary: string;
+  preamble?: ReferendumPreamble;
+  keyPointsTitle: string;
+  keyPoints: string[];
+  literalTextTitle?: string;
+  literalText?: ReferendumArticle[];
 }
 
 const REFERENDUM_INFO: Record<string, ReferendumContext> = {
   '200502': {
     question: '¿Aprueba usted el Tratado por el que se establece una Constitución para Europa?',
     decree: 'Real Decreto 5/2005, de 14 de enero (BOE núm. 13, 15 de enero de 2005)',
-    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2005-808',
-    boePdfUrl: 'https://www.boe.es/boe/dias/2005/01/15/pdfs/A01610-01610.pdf',
-    summary: 'Consulta consultiva sobre la ratificación del Tratado Constitucional de la Unión Europea firmado en Roma en octubre de 2004.',
+    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2005-721',
+    boePdfUrl: '/archivo/referendum/200502/BOE-A-2005-721.pdf',
+    summary: 'Referéndum consultivo (no vinculante, art. 92 de la Constitución) sobre la ratificación del Tratado Constitucional de la Unión Europea firmado en Roma el 29 de octubre de 2004. En las comunidades con lengua cooficial la pregunta se formuló en ambas lenguas.',
+    keyPointsTitle: 'Claves del tratado sometido a consulta',
+    keyPoints: [
+      'Reemplazaba los tratados comunitarios anteriores por un único texto constitucional para la Unión Europea.',
+      'Incorporaba con valor jurídico vinculante la Carta de los Derechos Fundamentales de la Unión Europea.',
+      'Creaba una presidencia estable del Consejo Europeo, un Ministro de Asuntos Exteriores de la Unión y un nuevo sistema de doble mayoría en el Consejo.',
+      'Aunque fue aprobado en España y ratificado por las Cortes, el tratado nunca entró en vigor tras el rechazo en los referéndums de Francia y Países Bajos, y gran parte de su contenido pasó al Tratado de Lisboa (2007).',
+    ],
   },
   '198603': {
     question: '¿Considera conveniente para España permanecer en la Alianza Atlántica en los términos acordados por el Gobierno de la Nación?',
     decree: 'Real Decreto 214/1986, de 6 de febrero (BOE núm. 33, 7 de febrero de 1986)',
-    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1986-3325',
-    boePdfUrl: 'https://www.boe.es/boe/dias/1986/02/07/pdfs/A05107-05108.pdf',
-    summary: 'Consulta consultiva sobre la permanencia de España en la OTAN con tres condiciones: no incorporación a la estructura militar integrada, prohibición de armas nucleares y reducción de bases estadounidenses.',
+    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1986-3251',
+    boePdfUrl: '/archivo/referendum/198603/BOE-A-1986-3251.pdf',
+    preamble: {
+      label: 'Texto íntegro de la decisión política incluido en la papeleta (art. 1)',
+      intro: 'El Gobierno considera conveniente, para los intereses nacionales, que España permanezca en la Alianza Atlántica, y acuerda que dicha permanencia se establezca en los siguientes términos:',
+      terms: [
+        'La participación de España en la Alianza Atlántica no incluirá su incorporación a la estructura militar integrada.',
+        'Se mantendrá la prohibición de instalar, almacenar o introducir armas nucleares en territorio español.',
+        'Se procederá a la reducción progresiva de la presencia militar de los Estados Unidos en España.',
+      ],
+    },
+    summary: 'Referéndum consultivo (art. 92 de la Constitución) celebrado el 12 de marzo de 1986, tras el ingreso de España en la OTAN en 1982 y en las Comunidades Europeas el 1 de enero de 1986.',
+    keyPointsTitle: 'Contexto de la consulta',
+    keyPoints: [
+      'La papeleta reproducía primero el Acuerdo del Gobierno del 31 de enero de 1986 con las tres condiciones y después la pregunta de votación.',
+      'España se mantuvo en la Alianza Atlántica tras vencer el «SÍ»; en 1999 se integró finalmente en la estructura militar de la OTAN.',
+    ],
   },
   '197812': {
     question: '¿Aprueba el Proyecto de Constitución?',
     decree: 'Real Decreto 2560/1978, de 3 de noviembre (BOE núm. 265, 6 de noviembre de 1978)',
-    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1978-27502',
-    boePdfUrl: 'https://www.boe.es/boe/dias/1978/11/06/pdfs/A25352-25353.pdf',
-    summary: 'Ratificación de la Constitución Española aprobada por las Cortes Generales el 31 de octubre de 1978.',
+    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1978-27525',
+    boePdfUrl: '/archivo/referendum/197812/BOE-A-1978-27525.pdf',
+    summary: 'Referéndum de ratificación del proyecto de Constitución aprobado por el Congreso de los Diputados y el Senado el 31 de octubre de 1978, convocado en aplicación del artículo 3.3 de la Ley para la Reforma Política. El PDF del BOE incluye el texto íntegro del proyecto (169 artículos y disposiciones).',
+    keyPointsTitle: 'Claves del proyecto sometido a votación',
+    keyPoints: [
+      'Constituía España en un Estado social y democrático de Derecho, con soberanía nacional en el pueblo español y monarquía parlamentaria como forma política.',
+      'Garantizaba un catálogo amplio de derechos fundamentales y libertades públicas protegidos ante los tribunales y el Tribunal Constitucional.',
+      'Establecía la separación de poderes, unas Cortes Generales bicamerales elegidas por sufragio universal y un Gobierno responsable ante el Congreso.',
+      'Reconocía el derecho a la autonomía de las nacionalidades y regiones que integran España (Estado de las autonomías).',
+      'Derogaba expresamente la Ley para la Reforma Política de 1977 y todas las Leyes Fundamentales del régimen anterior.',
+    ],
   },
   '197612': {
     question: '¿Aprueba el Proyecto de Ley para la Reforma Política?',
-    decree: 'Real Decreto 2635/1976, de 24 de noviembre (BOE núm. 283, 25 de noviembre de 1976)',
-    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1976-23892',
-    boePdfUrl: 'https://www.boe.es/boe/dias/1976/11/25/pdfs/A23462-23462.pdf',
-    summary: 'Consulta sobre la Ley para la Reforma Política que abrió el paso a las primeras elecciones democráticas de junio de 1977.',
+    decree: 'Real Decreto 2635/1976, de 24 de noviembre (BOE núm. 282, 24 de noviembre de 1976)',
+    boeUrl: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1976-23788',
+    boePdfUrl: '/archivo/referendum/197612/BOE-A-1976-23788.pdf',
+    summary: 'Referéndum sobre el proyecto de Ley Fundamental aprobado por las Cortes franquistas el 18 de noviembre de 1976. Su aprobación abrió la vía legal para disolver el régimen anterior y convocar las primeras elecciones democráticas de junio de 1977.',
+    keyPointsTitle: 'Qué establecía el proyecto de ley',
+    keyPoints: [
+      'Proclamaba la democracia basada en la supremacía de la ley como expresión de la voluntad soberana del pueblo y declaraba inviolables los derechos fundamentales.',
+      'Creaba unas Cortes bicamerales con mandato de cuatro años: Congreso de 350 diputados elegidos por sufragio universal, directo y secreto con criterios proporcionales y circunscripción provincial, y Senado de 207 senadores elegidos por escrutinio mayoritario (más hasta una quinta parte de designación real).',
+      'Exigía mayoría absoluta en ambas Cámaras y referéndum nacional para cualquier reforma constitucional.',
+      'Facultaba al Rey para someter directamente a referéndum una opción política de interés nacional con resultado vinculante para todos los órganos del Estado.',
+    ],
+    literalTextTitle: 'Leer el texto literal del Proyecto de Ley incluido en el BOE (5 artículos y 3 disposiciones transitorias)',
+    literalText: [
+      {
+        heading: 'Artículo primero',
+        paragraphs: [
+          'Uno. La democracia, en el Estado español se basa en la supremacía de la Ley, expresión de la voluntad soberana del pueblo. Los derechos fundamentales de la persona son inviolables y vinculan a todos los órganos del Estado.',
+          'Dos. La potestad de elaborar y aprobar las leyes reside en las Cortes. El Rey sanciona y promulga las leyes.',
+        ],
+      },
+      {
+        heading: 'Artículo segundo',
+        paragraphs: [
+          'Uno. Las Cortes se componen del Congreso de los Diputados y del Senado.',
+          'Dos. Los Diputados del Congreso serán elegidos por sufragio universal, directo y secreto de los españoles mayores de edad.',
+          'Tres. Los Senadores serán elegidos en representación de las Entidades territoriales. El Rey podrá designar para cada Legislatura Senadores en número no superior a la quinta parte del de los elegidos.',
+          'Cuatro. La duración del mandato de Diputados y Senadores será de cuatro años.',
+          'Cinco. El Congreso y el Senado establecerán sus propios Reglamentos y elegirán sus respectivos Presidentes.',
+          'Seis. El Presidente de las Cortes y del Consejo del Reino será nombrado por el Rey.',
+        ],
+      },
+      {
+        heading: 'Artículo tercero',
+        paragraphs: [
+          'Uno. La iniciativa de reforma constitucional corresponderá: a) Al Gobierno; b) Al Congreso de Diputados.',
+          'Dos. Cualquier reforma constitucional requerirá la aprobación por la mayoría absoluta de los miembros del Congreso y del Senado. En caso de discrepancias, se someterán a una Comisión Mixta; si no hubiera acuerdo, decidirán ambas Cámaras en reunión conjunta por mayoría absoluta.',
+          'Tres. El Rey, antes de sancionar una Ley de reforma constitucional, deberá someter el Proyecto a referéndum de la Nación.',
+        ],
+      },
+      {
+        heading: 'Artículo cuarto',
+        paragraphs: [
+          'En la tramitación de los Proyectos de Ley ordinaria, el Senado deliberará sobre el texto previamente aprobado por el Congreso. En caso de discrepancias intervendrá una Comisión Mixta y, si no hubiera acuerdo por mayoría simple de ambas Cámaras, el Gobierno podrá pedir al Congreso de los Diputados que resuelva definitivamente por mayoría absoluta de sus miembros.',
+        ],
+      },
+      {
+        heading: 'Artículo quinto',
+        paragraphs: [
+          'El Rey podrá someter directamente al pueblo una opción política de interés nacional sea o no de carácter constitucional, para que decida mediante referéndum, cuyos resultados se impondrán a todos los órganos del Estado. Si las Cortes no tomaran la decisión correspondiente en materia de su competencia, quedarán disueltas, procediéndose a la convocatoria de nuevas elecciones.',
+        ],
+      },
+      {
+        heading: 'Disposiciones transitorias y final',
+        paragraphs: [
+          'Primera: El Gobierno regulará las primeras elecciones a Cortes para constituir un Congreso de 350 Diputados (representación proporcional con dispositivos correctores y circunscripción provincial con mínimo inicial) y elegir 207 Senadores (cuatro por provincia, uno más por provincia insular, dos por Ceuta y dos por Melilla, por escrutinio mayoritario).',
+          'Segunda y Tercera: Regulan las comisiones parlamentarias, la elección de Consejeros del Reino y la vigencia provisional del Reglamento de las Cortes.',
+          'Disposición final: La presente Ley tendrá rango de Ley Fundamental.',
+        ],
+      },
+    ],
   },
 };
 
@@ -194,14 +295,17 @@ const colorForLabel = (label: string): string => {
   if (s.startsWith('SUMAR')) return '#e51c55';
   if (s === 'IU' || s.startsWith('IU-') || s.startsWith('IZQUIERDA')) return '#a91e22';
   if (s === 'UCD' || s === 'CDS') return '#1a8b5c';
-  if (s === 'CIU' || s === 'CDC' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return '#1b4f9c';
-  if (s.startsWith('ERC') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
+  if (s === 'CIU' || s === 'CDC') return '#1b4f9c';
+  if (s.startsWith('JUNTS') || s.startsWith('JXCAT') || (s === 'CM' && ym === '202305')) return '#00a99d';
+  if (s === 'MM-VQ' || s.startsWith('MAS MADRID')) return '#0fdbb9';
+  if (s.startsWith('ERC') || (s === 'AM' && ym === '202305') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
   if (s.includes('PNV') || s.includes('CEUS')) return '#2e8b57';
   if (s.includes('BILDU')) return '#00c1a2';
   if (s === 'CC' || s.startsWith('CCA') || s.startsWith('CC-') || s.startsWith('COALICION CANARIA') || s === 'AIC') return '#f4d03f';
   if (s.startsWith('NC') || s.startsWith('NUEVA CANARIAS')) return '#5ea630';
   if (s === 'UPYD') return '#e91e8c';
   if (s === 'BNG') return '#5bb5e6';
+  if (s === 'UPN' || s === 'NA+' || s.startsWith('NAVARRA SUMA')) return '#1b4a8a';
   if (s === 'SALF' || s.includes('SE ACABO LA FIESTA')) return '#111111';
   if (s === 'PA' || s === 'PSA' || s === 'PA-PAP') return '#16a34a';
   if (s === 'PA-GIPMTM' || s === 'GIPMTM') return '#00a58e';
@@ -379,7 +483,35 @@ const municipalRoutes = routesFor('2027/municipales');
         <div class="ref-question">
           <p class="ref-question__label">Pregunta sometida a votación</p>
           <blockquote class="ref-question__text">{refInfo.question}</blockquote>
+          {refInfo.preamble && (
+            <div class="ref-question__preamble">
+              <p class="ref-question__sublabel">{refInfo.preamble.label}</p>
+              <p class="ref-question__preamble-intro">{refInfo.preamble.intro}</p>
+              <ol class="ref-question__terms">
+                {refInfo.preamble.terms.map((term) => <li>{term}</li>)}
+              </ol>
+            </div>
+          )}
           <p class="ref-question__summary">{refInfo.summary}</p>
+          <div class="ref-question__details">
+            <p class="ref-question__sublabel">{refInfo.keyPointsTitle}</p>
+            <ul class="ref-question__list">
+              {refInfo.keyPoints.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+          {refInfo.literalText && refInfo.literalTextTitle && (
+            <details class="ref-question__literal">
+              <summary>{refInfo.literalTextTitle}</summary>
+              <div class="ref-question__literal-body">
+                {refInfo.literalText.map((art) => (
+                  <section class="ref-question__article">
+                    <h3>{art.heading}</h3>
+                    {art.paragraphs.map((p) => <p>{p}</p>)}
+                  </section>
+                ))}
+              </div>
+            </details>
+          )}
           <div class="ref-question__docs">
             <a class="doc-btn doc-btn--primary" href={refInfo.boePdfUrl} target="_blank" rel="noopener">
               <Icon name="download" inline />
@@ -855,6 +987,9 @@ const municipalRoutes = routesFor('2027/municipales');
     return 'var(--color-turnout-1)';
   };
 
+  // «AM» (Acord Municipal) and «CM» (Compromís Municipal) belong to ERC and Junts in the 2023 municipal elections.
+  const pageYm = document.querySelector<HTMLElement>('[data-ym]')?.dataset.ym;
+
   const colorForLabel = (label: string): string => {
     const s = label.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\./g, '').toUpperCase().trim();
     if (s === 'PSOE' || s.startsWith('PSOE') || s.startsWith('PSC') || s.endsWith('-PSOE')) return '#e30613';
@@ -865,14 +1000,17 @@ const municipalRoutes = routesFor('2027/municipales');
     if (s.startsWith('SUMAR')) return '#e51c55';
     if (s === 'IU' || s.startsWith('IU-') || s.startsWith('IZQUIERDA')) return '#a91e22';
     if (s === 'UCD' || s === 'CDS') return '#1a8b5c';
-    if (s === 'CIU' || s === 'CDC' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return '#1b4f9c';
-    if (s.startsWith('ERC') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
+    if (s === 'CIU' || s === 'CDC') return '#1b4f9c';
+    if (s.startsWith('JUNTS') || s.startsWith('JXCAT') || (s === 'CM' && pageYm === '202305')) return '#00a99d';
+    if (s === 'MM-VQ' || s.startsWith('MAS MADRID')) return '#0fdbb9';
+    if (s.startsWith('ERC') || (s === 'AM' && pageYm === '202305') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
     if (s.includes('PNV') || s.includes('CEUS')) return '#2e8b57';
     if (s.includes('BILDU')) return '#00c1a2';
     if (s === 'CC' || s.startsWith('CCA') || s.startsWith('CC-') || s.startsWith('COALICION CANARIA') || s === 'AIC') return '#f4d03f';
     if (s.startsWith('NC') || s.startsWith('NUEVA CANARIAS')) return '#5ea630';
     if (s === 'UPYD') return '#e91e8c';
     if (s === 'BNG') return '#5bb5e6';
+  if (s === 'UPN' || s === 'NA+' || s.startsWith('NAVARRA SUMA')) return '#1b4a8a';
     if (s === 'SALF' || s.includes('SE ACABO LA FIESTA')) return '#111111';
     if (s === 'PA' || s === 'PSA' || s === 'PA-PAP') return '#16a34a';
     if (s === 'PA-GIPMTM' || s === 'GIPMTM') return '#00a58e';
@@ -1190,7 +1328,66 @@ const municipalRoutes = routesFor('2027/municipales');
     line-height: 1.02;
     text-transform: none;
   }
-  .ref-question__summary { margin: 0 0 var(--space-4); max-width: 68ch; font-size: var(--text-base); }
+  .ref-question__summary { margin: 0 0 var(--space-4); max-width: 72ch; font-size: var(--text-base); }
+  .ref-question__sublabel {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-muted);
+  }
+  .ref-question__preamble {
+    margin: 0 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-left: 4px solid var(--color-ink);
+    background: var(--color-surface);
+    max-width: 72ch;
+  }
+  .ref-question__preamble-intro { margin: 0 0 var(--space-2); font-size: var(--text-sm); font-weight: 700; }
+  .ref-question__terms {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 6px;
+    font-size: var(--text-sm);
+  }
+  .ref-question__details { margin: 0 0 var(--space-4); max-width: 72ch; }
+  .ref-question__list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 6px;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+  .ref-question__literal {
+    margin: 0 0 var(--space-4);
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--color-surface);
+    max-width: 72ch;
+  }
+  .ref-question__literal summary {
+    cursor: pointer;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 800;
+  }
+  .ref-question__literal-body {
+    padding: 0 var(--space-4) var(--space-4);
+    border-top: var(--border-thin) solid var(--color-ink);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .ref-question__article h3 {
+    margin: var(--space-3) 0 var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .ref-question__article p { margin: 0 0 6px; font-size: var(--text-sm); line-height: 1.5; }
+  .ref-question__article p:last-child { margin-bottom: 0; }
   .ref-question__docs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
   .doc-btn {
