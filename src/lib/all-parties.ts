@@ -9,6 +9,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compareText } from './format';
 import { partyHistories, type PartyElectionEntry } from './party-history';
+import { MUNICIPAL_PROGRAM_ELECTIONS, municipalPrograms, type MunicipalProgramElectionId } from './program-election';
+import { announcedMeasures } from './programs';
+import { routesFor } from './routes';
 
 export type ArchivePartyKind = 'generales' | 'europeas' | 'municipales' | 'cabildos';
 
@@ -27,6 +30,8 @@ export interface PartyAppearance {
   hasProgram: boolean;
   /** Rich Electosfera entry when available (2015–2026 general elections). */
   historyEntry?: PartyElectionEntry;
+  /** The program of a municipal election, when the site has analysed it (`src/lib/program-election.ts`). */
+  municipalProgram?: { acronym: string; partyName: string; name: string; href: string; measuresHref: string };
 }
 
 export interface UnifiedParty {
@@ -158,11 +163,11 @@ const CANONICAL_META: Record<string, { acronym: string; name: string; color: str
   pxc: { acronym: 'PxC', name: 'Plataforma per Catalunya', color: '#0ea5e9' },
   gil: { acronym: 'GIL', name: 'Grupo Independiente Liberal', color: '#1e3a8a' },
   'psm-en': { acronym: 'PSM-EN', name: 'PSM - Entesa Nacionalista', color: '#b91c1c' },
-  fn: { acronym: 'FN', name: 'Fuerza Nueva', color: '#1f2937' },
+  fn: { acronym: 'FN', name: 'Fuerza Nueva', color: '#2A52BE' },
   'pte-uc': { acronym: 'PTE-UC', name: 'Partido de los Trabajadores de España - Unidad Comunista', color: '#b91c1c' },
   pcoe: { acronym: 'PCOE', name: 'Partido Comunista Obrero Español', color: '#b91c1c' },
   fe: { acronym: 'FE', name: 'La Falange', color: '#1f2937' },
-  'fe-jons': { acronym: 'FE de las JONS', name: 'Falange Española de las JONS', color: '#1f2937' },
+  'fe-jons': { acronym: 'FE de las JONS', name: 'Falange Española de las JONS', color: '#DA141C' },
   dn: { acronym: 'DN', name: 'Democracia Nacional', color: '#1e293b' },
   'mundo-mas-justo': { acronym: 'PUM+J', name: 'Por un Mundo Más Justo', color: '#0ea5e9' },
   'por-avila': { acronym: 'XAV', name: 'Por Ávila', color: '#eab308' },
@@ -184,6 +189,7 @@ const CANONICAL_META: Record<string, { acronym: string; name: string; color: str
   'gib-bolin': { acronym: 'GIB BOLIN', name: 'Grupo Independiente de Benalmádena', color: '#1e3a8a' },
   'pa-gipmtm': { acronym: 'PA-GIPMTM', name: 'PA - Grupo Independiente Pro-Municipio de Torre del Mar', color: '#00a58e' },
   uvc: { acronym: 'UVC', name: 'Unión de Vecinos por el Cambio', color: '#0891b2' },
+  'mas-madrid': { acronym: 'Más Madrid', name: 'Más Madrid', color: '#0fdbb9' },
 };
 
 const norm = (text: string) =>
@@ -247,6 +253,7 @@ function canonicalId(rawIdOrLabel: string): string {
   if (s === 'FIA' || s === 'INDEPENDIENTES-FIA') return 'fia';
   if (s === 'PSP') return 'psp';
   if (s === 'VOLT' || s.startsWith('VOLT ')) return 'volt';
+  if (s === 'MM-VQ' || s.startsWith('MAS MADRID')) return 'mas-madrid';
   return slugOf(rawIdOrLabel);
 }
 
@@ -407,7 +414,14 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
       for (const pt of list) {
         const rawLabel = pt.acronym ?? pt.label ?? pt.id ?? '';
         if (!rawLabel) continue;
-        const id = canonicalId(pt.id && !pt.id.startsWith('x-') ? pt.id : rawLabel);
+        // 28M 2023: the official results call «AM» ERC - Acord Municipal and «CM» Junts - Compromís Municipal.
+        const isAcordMunicipal = kind === 'municipales' && ym === '202305' && rawLabel === 'AM';
+        const isCompromisMunicipal = kind === 'municipales' && ym === '202305' && rawLabel === 'CM';
+        const id = isAcordMunicipal
+          ? 'erc'
+          : isCompromisMunicipal
+            ? 'junts'
+            : canonicalId(pt.id && !pt.id.startsWith('x-') ? pt.id : rawLabel);
         const key = `${kind}:${ym}`;
         if (skipExisting && map.get(id)?.appearances.has(key)) continue;
 
@@ -458,6 +472,26 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
   readKind('europeas', 'europeas');
   readKind('municipales', 'municipales');
   readKind('cabildos', 'cabildos');
+
+  // The programs of municipal elections go to the stop of that election in the history of the party.
+  for (const electionId of Object.keys(MUNICIPAL_PROGRAM_ELECTIONS) as MunicipalProgramElectionId[]) {
+    const { election } = MUNICIPAL_PROGRAM_ELECTIONS[electionId];
+    const key = `municipales:${election.date.slice(0, 4)}${election.date.slice(5, 7)}`;
+    for (const program of municipalPrograms(electionId)) {
+      const appearance = map.get(canonicalId(program.id))?.appearances.get(key);
+      if (!appearance) throw new Error(`No results for the municipal program ${electionId}/${program.id}`);
+      const routes = routesFor(electionId);
+      appearance.hasProgram = true;
+      appearance.measureCount = announcedMeasures(program).length;
+      appearance.municipalProgram = {
+        acronym: program.acronym,
+        partyName: program.partyName,
+        name: program.programName,
+        href: routes.party(program.id),
+        measuresHref: routes.measures(program.id),
+      };
+    }
+  }
 
   const allYears = new Set<number>();
   const parties: UnifiedParty[] = [];

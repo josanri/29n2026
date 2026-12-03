@@ -8,7 +8,7 @@
  ],
  "color": "#63be21",
  "colorClaro": "#b7e297",
- "programa": "100 medidas para España",
+ "programa": "100 medidas para la España viva",
  "subtitulo": "Elecciones generales del 28 de abril de 2019",
  "elecciones": "28 de abril de 2019",
  "pdf": "/2019/generales/programas/vox-100-medidas-2019.pdf",
@@ -17,9 +17,84 @@
   "titulo": "Texto del programa",
   "texto": "Programa de cien medidas de VOX para las elecciones generales de abril de 2019."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "22 %",
+   "unidad": "IRPF",
+   "texto": "tipo único fijo hasta los 60.000 euros anuales, y 30 % por encima",
+   "contexto": "Tipo único fijo del 22%",
+   "medida": 39
+  },
+  {
+   "valor": "12,5 %",
+   "unidad": "Impuesto de Sociedades",
+   "texto": "tipo general: primero el 22 % y de forma paulatina el 12,5 %",
+   "contexto": "de forma paulatina hasta el 12,5%",
+   "medida": 40
+  },
+  {
+   "valor": "4 %",
+   "unidad": "IVA",
+   "texto": "para productos y fármacos infantiles y geriátricos",
+   "contexto": "Reducción del IVA al 4%",
+   "medida": 41
+  },
+  {
+   "valor": "50 %",
+   "unidad": "menos IBI",
+   "texto": "como mínimo, para las familias con hijos; las numerosas quedan exentas",
+   "contexto": "Reducción mínima del 50% en el Impuesto sobre Bienes Inmuebles",
+   "medida": 44
+  },
+  {
+   "valor": "50 €",
+   "unidad": "cuota de autónomos",
+   "texto": "cuota progresiva desde esa cantidad, según los ingresos",
+   "contexto": "cuota progresiva desde los 50 euros",
+   "medida": 48
+  },
+  {
+   "valor": "10 años",
+   "unidad": "de permanencia",
+   "texto": "para que los residentes legales no paguen copago en la sanidad",
+   "contexto": "un mínimo de 10 años de permanencia",
+   "medida": 59
+  },
+  {
+   "valor": "100 €",
+   "unidad": "al mes por hijo",
+   "texto": "como mínimo, en una prestación universal para las familias españolas",
+   "contexto": "por un mínimo de 100 euros al mes",
+   "medida": 73
+  },
+  {
+   "valor": "180 días",
+   "unidad": "de maternidad",
+   "texto": "de permiso, y un año si el hijo tiene discapacidad",
+   "contexto": "permiso por maternidad a 180 días",
+   "medida": 78
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "De inmediato",
+   "texto": "Devolver al Estado las competencias de Educación, Sanidad, Seguridad y Justicia",
+   "medida": 6
+  },
+  {
+   "plazo": "De inmediato",
+   "texto": "Derogar la Ley de Memoria Histórica",
+   "medida": 9
+  },
+  {
+   "plazo": "De inmediato",
+   "texto": "Bajar el Impuesto de Sociedades al 22 %",
+   "medida": 40
+  }
+ ],
+ "ordenPlazos": [
+  "De inmediato"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -27,105 +102,105 @@
    "titulo": "España, unidad y soberanía",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "Para regenerar España y retornar a la unidad nacional hay que implantar un “proyecto sugestivo de vida en común”, con ideas y conceptos nuevos. No hay nación en el mundo que pueda soportar indefinidamente que su Constitución sea continuamente ignorada o despreciada. Un sistema político que pone al Gobierno a merced de fuerzas cuyo propósito explícito es liquidar la unidad nacional no es viable y debe ser reformado."
   },
   {
    "id": 2,
    "titulo": "Ley electoral y transparencia",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "Debemos establecer un vínculo directo entre representantes y representados y así hacer posible un Parlamento unicameral verdaderamente representativo. Para ello es ineludible acometer una reforma del sistema electoral vigente, culpable de la enorme desconexión entre ciudadanos y Parlamento, escenificada públicamente con la frase “no nos representan” referida a los actuales diputados."
   },
   {
    "id": 3,
    "titulo": "Inmigración",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "En VOX afrontamos la cuestión de la inmigración de una manera serena y responsable, con un respeto absoluto a la legalidad y con el sentido común que supone su capacidad de integración y las posibilidades de la economía española."
   },
   {
    "id": 4,
    "titulo": "Lucha contra el fundamentalismo islámico",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "El fracaso en el proceso de integración, la exclusión social, la falta de control sobre aquellos imanes que aleccionan en el radicalismo, la mala inserción en el mercado laboral o la falta de asociación con la identidad española pueden convertirse en un caldo de cultivo propicio para que algunos individuos abracen el credo yihadista."
   },
   {
    "id": 5,
    "titulo": "Defensa, seguridad y fronteras",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "El ejercicio en libertad de los derechos y obligaciones de los españoles solo es posible si el Estado, en cumplimiento de una de sus obligaciones principales, garantiza su seguridad. VOX promoverá una política de Defensa y de Seguridad Nacional integral, bajo los principios de coordinación de efectivos, medios suficientes, especialización y profesionalización."
   },
   {
    "id": 6,
    "titulo": "Economía y recursos",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "VOX plantea un programa sólido y consistente basado no en dogmas sino en la razón, en el sentido común y, por encima de todo, en el principio de la libertad y la igualdad de todos ante la Ley. Desde esta perspectiva, VOX contempla la economía española como un sistema integrado en el cual las políticas emprendidas han de ser complementarias entre sí para conseguir los objetivos perseguidos. No caben reformas aisladas o medidas parciales sino un enfoque amplio y profundo que afecte al conjunto de las instituciones y de las políticas económicas. La estrategia macroeconómica ha de crear un entorno de estabilidad dentro del cual las familias y las empresas planifiquen su futuro y tomen sus decisiones de trabajo ahorro e inversión sin que éstas se vean alteradas por acciones discrecionales del gobierno."
   },
   {
    "id": 7,
    "titulo": "Un nuevo sistema impositivo",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "En VOX creemos firmemente que el individuo, generador de rentas, obtenidas de forma lícita y honesta, es el legítimo beneficiario del fruto de su trabajo, de su esfuerzo y de su dedicación. Respetando esta premisa, creemos también en el principio de capacidad de pago. Por ello, VOX defiende la existencia de un sistema fiscal progresivo que consiga transferir renta desde los contribuyentes más pudientes a los menos favorecidos. Esta progresividad debe ser, no obstante, moderada alejándose de diseños confiscatorios y centrando el objetivo redistributivo en los verdaderamente necesitados. El sistema fiscal no debe convertirse en una loseta infranqueable que hunda al contribuyente en “la trampa del desaliento personal y profesional”, condenándole a una renta disponible muy alejada de la que, con su talento y esfuerzo, es capaz de generar."
   },
   {
    "id": 8,
    "titulo": "Salud",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "La propuesta de VOX es caminar hacia un sistema que contemple la recuperación de las competencias en Sanidad como mejor camino para asegurar una concepción integral del sistema y la igualdad efectiva en el acceso al sistema, independientemente de su lugar de nacimiento y de residencia. Un modelo en el que el paciente sea realmente el centro del sistema y que cuente con la participación de toda la comunidad sanitaria."
   },
   {
    "id": 9,
    "titulo": "Educación",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "VOX valora el esencial papel de la educación como vehículo de transformación, de desarrollo, de solución a los problemas y de crecimiento de España. Por ello impulsará un gran pacto nacional de educación con toda la comunidad educativa, para crear un nuevo modelo educativo, acorde a la realidad en la que vivimos. Un nuevo modelo en el que la educación debe ser recuperada como proyecto común de todos los españoles, y por tanto como una competencia de ámbito estatal."
   },
   {
    "id": 10,
    "titulo": "Tradiciones y cultura",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "VOX cree que el Estado debe llevar a cabo acciones para el conocimiento, difusión y protección de la identidad nacional, nuestra riqueza cultural, nuestras tradiciones y nuestro patrimonio nacional, con campañas de difusión y promoción nacionales e internacionales, invirtiendo en su recuperación y conservación y animando a la creación artística como fuente permanente de la expresión cultural de los españoles."
   },
   {
    "id": 11,
    "titulo": "Vida y familia",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "VOX propone medidas para promover los valores que debemos volver a asumir como paso previo para solucionar los múltiples problemas que asolan a España. El primero de los valores que debemos preservar es el mero derecho a existir como individuos. Sin el derecho a la vida, todos los demás derechos y valores resultan estériles. En segundo lugar, si nuestra vida en común se basa en la existencia de células sociales de convivencia, la primera de esas células, base para todas las demás, es la familia. Por lo tanto, resulta esencial apreciar y defender esta institución. En tercer lugar, defendemos la importancia de crear políticas de natalidad que garanticen el relevo generacional en el modelo de sociedad que defendemos."
   },
   {
    "id": 12,
    "titulo": "España por encima de los partidos políticos",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "En el terreno de la calidad de nuestra democracia, el Estado constitucional ha degenerado en Estado de partidos que defienden más sus intereses que los de todos los españoles"
   },
   {
    "id": 13,
    "titulo": "Libertades y justicia",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "La derrota completa del terrorismo debe suponer también su desaparición como organización política o social capaz de ejercer la más mínima influencia. De igual modo, sabemos que su verdadera derrota es absolutamente indisociable del derecho a la justicia de las víctimas que jamás les puede ser hurtado. El ejercicio en libertad de los derechos y obligaciones de los españoles solo es posible si el Estado, en cumplimiento de una de sus obligaciones principales, asegura que se toman medidas eficaces que garanticen la seguridad de los españoles."
   },
   {
    "id": 14,
    "titulo": "Justicia independiente y eficaz",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "La Justicia en España solo es posible si quienes tienen encomendada la responsabilidad profesional de juzgar a sus semejantes, lo hacen desde la más absoluta independencia en sus resoluciones, con los medios humanos y materiales necesarios y con una legislación que ampare procedimientos eficaces que garanticen de manera real, y no solo formal, el respeto al Estado de Derecho."
   },
   {
    "id": 15,
    "titulo": "Europa e internacional",
    "lema": "",
    "cita": "",
-   "intro": ""
+   "intro": "España debe recuperar protagonismo en la acción exterior y para ello debe tener claro que sólo si se respeta a sí misma será respetada en el exterior. VOX es radical, sincera y abiertamente europeísta. Ahora bien, VOX reclamamos que la Unión Europea sea la Europa de las Naciones-Estado, y no una Europa de las regiones y de los identitarismos que amenazan la unidad de las grandes naciones europeas, y por ello, la propia unidad de Europa. Creemos en una Europa que sepa aunar el espíritu común de las naciones que la conforman, y los valores y principios esenciales que compartimos."
   }
  ],
  "secciones": [
@@ -295,7 +370,7 @@
    "subapartado": null,
    "titulo": "Dotar de la máxima protección jurídica a los símbolos de la nación, especialmente la Bandera, el Himno y…",
    "tituloFrase": "Dotar de la máxima protección jurídica a los símbolos de la nación, especialmente la Bandera, el Himno y…",
-   "texto": "Dotar de la máxima protección jurídica a los símbolos de la nación, especialmente la Bandera, el Himno y la Corona. Agravamiento de las penas por las ofensas y ultrajes a España y sus símbolos o emblemas. Ninguna afrenta a ellos debe quedar impune. 3",
+   "texto": "Dotar de la máxima protección jurídica a los símbolos de la nación, especialmente la Bandera, el Himno y la Corona. Agravamiento de las penas por las ofensas y ultrajes a España y sus símbolos o emblemas. Ninguna afrenta a ellos debe quedar impune.",
    "oculta": false,
    "categoria": "identidad",
    "colectivos": [],
@@ -334,7 +409,9 @@
    "texto": "Supresión de las policías autonómicas y, hasta que se haga efectiva, alcanzar la equiparación salarial real entre el Cuerpo Nacional de Policía, Guardia Civil y las policías autonómicas. Todas las FCSE dependerán en última instancia del Gobierno Central.",
    "oculta": false,
    "categoria": "territorio",
-   "colectivos": [],
+   "colectivos": [
+    "agentes"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -356,7 +433,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "De inmediato",
    "deroga": null
   },
   {
@@ -367,7 +444,7 @@
    "subapartado": null,
    "titulo": "Intensidad y determinación en las acciones diplomáticas para la devolución de Gibraltar, y el…",
    "tituloFrase": "Intensidad y determinación en las acciones diplomáticas para la devolución de Gibraltar, y el…",
-   "texto": "Intensidad y determinación en las acciones diplomáticas para la devolución de Gibraltar, y el desmantelamiento de las redes de piratería, narcotráfico, contrabando y blanqueo de capitales que se extienden desde la colonia. 4",
+   "texto": "Intensidad y determinación en las acciones diplomáticas para la devolución de Gibraltar, y el desmantelamiento de las redes de piratería, narcotráfico, contrabando y blanqueo de capitales que se extienden desde la colonia.",
    "oculta": false,
    "categoria": "exterior",
    "colectivos": [],
@@ -389,7 +466,9 @@
    "oculta": false,
    "categoria": "identidad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -407,11 +486,13 @@
    "oculta": false,
    "categoria": "identidad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
-   "deroga": null
+   "plazo": "De inmediato",
+   "deroga": "Ley de Memoria Histórica"
   },
   {
    "n": 10,
@@ -421,7 +502,7 @@
    "subapartado": null,
    "titulo": "Supresión del Concierto Económico Vasco y el Convenio Navarro y la incorporación de ambas regiones y sus…",
    "tituloFrase": "Supresión del Concierto Económico Vasco y el Convenio Navarro y la incorporación de ambas regiones y sus…",
-   "texto": "Supresión del Concierto Económico Vasco y el Convenio Navarro y la incorporación de ambas regiones y sus Diputaciones Forales al Régimen Común. 5 LEY ELECTORAL Y TRANSPARENCIA Debemos establecer un vínculo directo entre representantes y representados y así hacer posible un Parlamento unicameral verdaderamente representativo. Para ello es ineludible acometer una reforma del sistema electoral vigente, culpable de la enorme desconexión entre ciudadanos y Parlamento, escenificada públicamente con la frase “no nos representan” referida a los actuales diputados.",
+   "texto": "Supresión del Concierto Económico Vasco y el Convenio Navarro y la incorporación de ambas regiones y sus Diputaciones Forales al Régimen Común.",
    "oculta": false,
    "categoria": "territorio",
    "colectivos": [],
@@ -443,7 +524,9 @@
    "oculta": false,
    "categoria": "democracia",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -475,11 +558,13 @@
    "subapartado": null,
    "titulo": "Control de los cargos públicos antes, durante y después de su mandato.",
    "tituloFrase": "Control de los cargos públicos antes, durante y después de su mandato.",
-   "texto": "Control de los cargos públicos antes, durante y después de su mandato. Reforzar normativa incompatibilidades de los políticos tras el abandono de los cargos públicos y la exigencia de devolución de los caudales públicos. 6 INMIGRACIÓN En VOX afrontamos la cuestión de la inmigración de una manera serena y responsable, con un respeto absoluto a la legalidad y con el sentido común que supone su capacidad de integración y las posibilidades de la economía española.",
+   "texto": "Control de los cargos públicos antes, durante y después de su mandato. Reforzar normativa incompatibilidades de los políticos tras el abandono de los cargos públicos y la exigencia de devolución de los caudales públicos.",
    "oculta": false,
    "categoria": "democracia",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -496,7 +581,9 @@
    "texto": "Deportación de los inmigrantes ilegales a sus países de origen.",
    "oculta": false,
    "categoria": "inmigracion",
-   "colectivos": [],
+   "colectivos": [
+    "inmigrantes"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -514,7 +601,9 @@
    "texto": "Deportación de los inmigrantes que estén de forma legal en territorio español pero que hayan reincidido en la comisión de delitos leves o hayan cometido algún delito grave.",
    "oculta": false,
    "categoria": "inmigracion",
-   "colectivos": [],
+   "colectivos": [
+    "inmigrantes"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -532,7 +621,9 @@
    "texto": "Revisión de los tipos penales (y endurecimiento de sus penas) para combatir a las mafias de la inmigración ilegal, así como para quienes colaboren con ellas, ya sean ONGs, empresas o particulares.",
    "oculta": false,
    "categoria": "inmigracion",
-   "colectivos": [],
+   "colectivos": [
+    "empresas"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -551,7 +642,9 @@
    "oculta": false,
    "categoria": "inmigracion",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -583,7 +676,7 @@
    "subapartado": null,
    "titulo": "Suprimir la institución del arraigo como forma de regular la inmigración ilegal.",
    "tituloFrase": "Suprimir la institución del arraigo como forma de regular la inmigración ilegal.",
-   "texto": "Suprimir la institución del arraigo como forma de regular la inmigración ilegal. Revocación de las pasarelas rápidas para adquirir la nacionalidad española. 7",
+   "texto": "Suprimir la institución del arraigo como forma de regular la inmigración ilegal. Revocación de las pasarelas rápidas para adquirir la nacionalidad española.",
    "oculta": false,
    "categoria": "inmigracion",
    "colectivos": [],
@@ -605,7 +698,9 @@
    "oculta": false,
    "categoria": "inmigracion",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "impuestos"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -619,11 +714,16 @@
    "subapartado": null,
    "titulo": "Ayudar a los países en desarrollo, víctimas también de las mafias de tráfico de personas, que debilitan…",
    "tituloFrase": "Ayudar a los países en desarrollo, víctimas también de las mafias de tráfico de personas, que debilitan…",
-   "texto": "Ayudar a los países en desarrollo, víctimas también de las mafias de tráfico de personas, que debilitan sus naciones extrayendo sus recursos humanos y económicos para ofrecerlos luego como esclavos en Europa. Condicionar la ayuda al desarrollo a que los países acepten la repatriación de inmigrantes ilegales y delincuentes. 8 LUCHA CONTRA EL FUNDAMENTALISMO ISLÁMICO El fracaso en el proceso de integración, la exclusión social, la falta de control sobre aquellos imanes que aleccionan en el radicalismo, la mala inserción en el mercado laboral o la falta de asociación con la identidad española pueden convertirse en un caldo de cultivo propicio para que algunos individuos abracen el credo yihadista.",
+   "texto": "Ayudar a los países en desarrollo, víctimas también de las mafias de tráfico de personas, que debilitan sus naciones extrayendo sus recursos humanos y económicos para ofrecerlos luego como esclavos en Europa. Condicionar la ayuda al desarrollo a que los países acepten la repatriación de inmigrantes ilegales y delincuentes.",
    "oculta": false,
    "categoria": "inmigracion",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "victimas",
+    "inmigrantes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -658,7 +758,9 @@
    "texto": "Cierre de mezquitas fundamentalistas. Expulsión de los imanes que propaguen el integrismo, el menosprecio a la mujer o la yihad.",
    "oculta": false,
    "categoria": "seguridad",
-   "colectivos": [],
+   "colectivos": [
+    "mujeres"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -677,7 +779,10 @@
    "oculta": false,
    "categoria": "seguridad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -691,7 +796,7 @@
    "subapartado": null,
    "titulo": "Exigir a los responsables de la religión islámica en España una absoluta colaboración para la detección de…",
    "tituloFrase": "Exigir a los responsables de la religión islámica en España una absoluta colaboración para la detección de…",
-   "texto": "Exigir a los responsables de la religión islámica en España una absoluta colaboración para la detección de radicales. Exclusión de la enseñanza del islam en la escuela pública. 9 DEFENSA, SEGURIDAD Y FRONTERAS El ejercicio en libertad de los derechos y obligaciones de los españoles solo es posible si el Estado, en cumplimiento de una de sus obligaciones principales, garantiza su seguridad. VOX promoverá una política de Defensa y de Seguridad Nacional integral, bajo los principios de coordinación de efectivos, medios suficientes, especialización y profesionalización.",
+   "texto": "Exigir a los responsables de la religión islámica en España una absoluta colaboración para la detección de radicales. Exclusión de la enseñanza del islam en la escuela pública.",
    "oculta": false,
    "categoria": "seguridad",
    "colectivos": [],
@@ -731,7 +836,9 @@
    "oculta": false,
    "categoria": "defensa",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -763,10 +870,13 @@
    "subapartado": null,
    "titulo": "Los españoles que cumplan 20 años de servicio en el ejército tendrán prioridad en las oposiciones a…",
    "tituloFrase": "Los españoles que cumplan 20 años de servicio en el ejército tendrán prioridad en las oposiciones a…",
-   "texto": "Los españoles que cumplan 20 años de servicio en el ejército tendrán prioridad en las oposiciones a cuerpos de policía, municipales, forestales, funcionarios penitenciarios, etcétera. 10",
+   "texto": "Los españoles que cumplan 20 años de servicio en el ejército tendrán prioridad en las oposiciones a cuerpos de policía, municipales, forestales, funcionarios penitenciarios, etcétera.",
    "oculta": false,
    "categoria": "defensa",
-   "colectivos": [],
+   "colectivos": [
+    "funcionarios",
+    "agentes"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -784,7 +894,9 @@
    "texto": "Consideración de delito de atentado contra la autoridad las agresiones a profesionales sanitarios y docentes del sector privado (equiparándose por tanto con aquellos que trabajan en el sector público), así como al personal de seguridad privada, funcionarios de prisiones y agentes portuarios en el ejercicio de sus funciones.",
    "oculta": false,
    "categoria": "seguridad",
-   "colectivos": [],
+   "colectivos": [
+    "funcionarios"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -835,7 +947,7 @@
    "subapartado": null,
    "titulo": "Suspender el espacio Schengen hasta que exista la garantía europea de que no lo utilizarán los criminales…",
    "tituloFrase": "Suspender el espacio Schengen hasta que exista la garantía europea de que no lo utilizarán los criminales…",
-   "texto": "Suspender el espacio Schengen hasta que exista la garantía europea de que no lo utilizarán los criminales para huir de la justicia (como han hecho los golpistas separatistas) ni lo aprovechen las mafias de la inmigración ilegal para introducir personas. 11 ECONOMÍA Y RECURSOS VOX plantea un programa sólido y consistente basado no en dogmas sino en la razón, en el sentido común y, por encima de todo, en el principio de la libertad y la igualdad de todos ante la Ley. Desde esta perspectiva, VOX contempla la economía española como un sistema integrado en el cual las políticas emprendidas han de ser complementarias entre sí para conseguir los objetivos perseguidos. No caben reformas aisladas o medidas parciales sino un enfoque amplio y profundo que afecte al conjunto de las instituciones y de las políticas económicas. La estrategia macroeconómica ha de crear un entorno de estabilidad dentro del cual las familias y las empresas planifiquen su futuro y tomen sus decisiones de trabajo ahorro e inversión sin que éstas se vean alteradas por acciones discrecionales del gobierno. 12",
+   "texto": "Suspender el espacio Schengen hasta que exista la garantía europea de que no lo utilizarán los criminales para huir de la justicia (como han hecho los golpistas separatistas) ni lo aprovechen las mafias de la inmigración ilegal para introducir personas.",
    "oculta": false,
    "categoria": "inmigracion",
    "colectivos": [],
@@ -857,7 +969,9 @@
    "oculta": false,
    "categoria": "infraestructuras",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -875,7 +989,9 @@
    "oculta": false,
    "categoria": "administracion",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "organizacion"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -892,7 +1008,9 @@
    "texto": "Fusión de ayuntamientos y significativa reducción en el número de representantes locales. Reducir al mínimo el número de asesores contratados por las diferentes administraciones públicas potenciando de esta manera la carrera profesional de los empleados públicos.",
    "oculta": false,
    "categoria": "administracion",
-   "colectivos": [],
+   "colectivos": [
+    "funcionarios"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -910,8 +1028,13 @@
    "texto": "Simplificación de normativas, trámites y procedimientos. Derogar cinco normativas por cada una promulgada para el comercio y la industria. Eliminar todo tipo de coste público (tasas e impuestos) para la constitución y puesta en marcha de una empresa sea cual sea la forma jurídica que adopte.",
    "oculta": false,
    "categoria": "innovacion",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -925,11 +1048,13 @@
    "subapartado": null,
    "titulo": "Desarrollar un Plan de la Energía con el objetivo de conseguir la autosuficiencia energética de España…",
    "tituloFrase": "Desarrollar un Plan de la Energía con el objetivo de conseguir la autosuficiencia energética de España…",
-   "texto": "Desarrollar un Plan de la Energía con el objetivo de conseguir la autosuficiencia energética de España sobre las bases de una energía barata, sostenible, eficiente y limpia. 13 UN NUEVO SISTEMA IMPOSITIVO En VOX creemos firmemente que el individuo, generador de rentas, obtenidas de forma lícita y honesta, es el legítimo beneficiario del fruto de su trabajo, de su esfuerzo y de su dedicación. Respetando esta premisa, creemos también en el principio de capacidad de pago. Por ello, VOX defiende la existencia de un sistema fiscal progresivo que consiga transferir renta desde los contribuyentes más pudientes a los menos favorecidos. Esta progresividad debe ser, no obstante, moderada alejándose de diseños confiscatorios y centrando el objetivo redistributivo en los verdaderamente necesitados. El sistema fiscal no debe convertirse en una loseta infranqueable que hunda al contribuyente en “la trampa del desaliento personal y profesional”, condenándole a una renta disponible muy alejada de la que, con su talento y esfuerzo, es capaz de generar.",
+   "texto": "Desarrollar un Plan de la Energía con el objetivo de conseguir la autosuficiencia energética de España sobre las bases de una energía barata, sostenible, eficiente y limpia.",
    "oculta": false,
    "categoria": "energia",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -943,13 +1068,19 @@
    "subapartado": null,
    "titulo": "Rebaja radical del Impuesto sobre la Renta.",
    "tituloFrase": "Rebaja radical del Impuesto sobre la Renta.",
-   "texto": "Rebaja radical del Impuesto sobre la Renta. Aumento significativo del mínimo personal y familiar exento hasta conseguir una cuantía totalmente libre del pago del IRPF que oscilará entre los 10.000 y los 15.000 euros para cada uno de los contribuyentes en la inmensa mayoría de hogares españoles. Tipo único fijo del 22% hasta los 60.000 € anuales, tributando al 30% cualquier exceso sobre el mencionado límite. Creación de un fuerte incentivo fiscal a los planes de pensiones con posibilidad de desgravar anualmente entre 10.000 y 25.500 euros. 14",
+   "texto": "Rebaja radical del Impuesto sobre la Renta. Aumento significativo del mínimo personal y familiar exento hasta conseguir una cuantía totalmente libre del pago del IRPF que oscilará entre los 10.000 y los 15.000 euros para cada uno de los contribuyentes en la inmensa mayoría de hogares españoles. Tipo único fijo del 22% hasta los 60.000 € anuales, tributando al 30% cualquier exceso sobre el mencionado límite. Creación de un fuerte incentivo fiscal a los planes de pensiones con posibilidad de desgravar anualmente entre 10.000 y 25.500 euros.",
    "oculta": false,
    "categoria": "fiscalidad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "impuestos",
+    "organizacion",
+    "plan"
+   ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Tipo único fijo del 22% hasta los 60.000 € anuales, tributando al 30% cualquier exceso sobre el mencionado límite."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -964,11 +1095,18 @@
    "texto": "Reducir el tipo general del Impuesto sobre Sociedades hasta el 22% de manera inmediata y de forma paulatina hasta el 12,5% para convertir España en un gran captador de empresas, empleo y talento. Creación urgente de un tipo beneficiado del 12,5% para la atracción de beneficios generados por las empresas españolas en el exterior.",
    "oculta": false,
    "categoria": "fiscalidad",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "impuestos",
+    "organizacion"
+   ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Reducir el tipo general del Impuesto sobre Sociedades hasta el 22% de manera inmediata y de forma paulatina hasta el 12,5% para convertir España en un gran captador de empresas, empleo y talento."
+   ],
+   "plazo": "De inmediato",
    "deroga": null
   },
   {
@@ -983,9 +1121,13 @@
    "oculta": false,
    "categoria": "fiscalidad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "impuestos"
+   ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reducción del IVA al 4% para la compra de productos y fármacos infantiles y geriátricos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1000,8 +1142,12 @@
    "texto": "Minimización de los trámites burocráticos para la implantación y aprobación administrativa de las Pymes. Apoyo a las Pymes para que no se las penalice a la hora de recibir financiación.",
    "oculta": false,
    "categoria": "innovacion",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1018,8 +1164,12 @@
    "texto": "Fomentar la reindustrialización de España en el contexto de la cooperación empresa - estado y así aumentar el peso de la industria en el PIB. Apoyar a las empresas españolas incorporando como computable, en los criterios de evaluación de los concursos públicos, que la empresa tenga su sede y que tribute en España. Apoyo a la I+D+I y a la expansión internacional de las empresas españolas.",
    "oculta": false,
    "categoria": "innovacion",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "impuestos"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1033,13 +1183,19 @@
    "subapartado": null,
    "titulo": "Amplio sistema de beneficios fiscales para las familias, en especial para las numerosas.",
    "tituloFrase": "Amplio sistema de beneficios fiscales para las familias, en especial para las numerosas.",
-   "texto": "Amplio sistema de beneficios fiscales para las familias, en especial para las numerosas. Reducción mínima del 50% en el Impuesto sobre Bienes Inmuebles para familias con hijos y exención del pago del mismo a las familias numerosas. Tratamiento conjunto de la renta familiar repartida entre los dos cónyuges, para 15 no penalizar que uno de los miembros de la familia se dedique al cuidado de los hijos o de los dependientes.",
+   "texto": "Amplio sistema de beneficios fiscales para las familias, en especial para las numerosas. Reducción mínima del 50% en el Impuesto sobre Bienes Inmuebles para familias con hijos y exención del pago del mismo a las familias numerosas. Tratamiento conjunto de la renta familiar repartida entre los dos cónyuges, para no penalizar que uno de los miembros de la familia se dedique al cuidado de los hijos o de los dependientes.",
    "oculta": false,
    "categoria": "fiscalidad",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "impuestos"
+   ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reducción mínima del 50% en el Impuesto sobre Bienes Inmuebles para familias con hijos y exención del pago del mismo a las familias numerosas."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1055,7 +1211,9 @@
    "oculta": false,
    "categoria": "energia",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "impuestos"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1073,7 +1231,9 @@
    "oculta": false,
    "categoria": "fiscalidad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "impuestos"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1108,10 +1268,14 @@
    "texto": "Apoyo a los trabajadores autónomos. Rebaja en las cotizaciones en todos sus tramos salariales y cuota progresiva desde los 50 euros en función de sus ingresos. Bonificación del 100% de la cuota mientras el trabajador por cuenta propia esté de baja.",
    "oculta": false,
    "categoria": "empleo",
-   "colectivos": [],
+   "colectivos": [
+    "autonomos"
+   ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Rebaja en las cotizaciones en todos sus tramos salariales y cuota progresiva desde los 50 euros en función de sus ingresos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1126,7 +1290,9 @@
    "texto": "Apoyo a los desempleados mayores de 50 años y a aquellos desempleados de larga duración mediante la reducción de un 20% de las cotizaciones de la empresa para nuevos contratos de carácter indefinido.",
    "oculta": false,
    "categoria": "empleo",
-   "colectivos": [],
+   "colectivos": [
+    "empresas"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1141,10 +1307,12 @@
    "subapartado": null,
    "titulo": "Apoyo a los trabajadores españoles mediante la reducción de un 10% de las cotizaciones de la empresa, para…",
    "tituloFrase": "Apoyo a los trabajadores españoles mediante la reducción de un 10% de las cotizaciones de la empresa, para…",
-   "texto": "Apoyo a los trabajadores españoles mediante la reducción de un 10% de las cotizaciones de la empresa, para nuevos contratos indefinidos para trabajadores 16 de nacionalidad española en situación de desempleo (siempre que el desempleo se sitúe por encima del 8%).",
+   "texto": "Apoyo a los trabajadores españoles mediante la reducción de un 10% de las cotizaciones de la empresa, para nuevos contratos indefinidos para trabajadores de nacionalidad española en situación de desempleo (siempre que el desempleo se sitúe por encima del 8%).",
    "oculta": false,
    "categoria": "empleo",
-   "colectivos": [],
+   "colectivos": [
+    "empresas"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1162,8 +1330,12 @@
    "texto": "Crear un dispositivo de “primer empleo” que exonere de las cargas sociales en la primera contratación de jóvenes menores de 24 años y por un período máximo de dos años.",
    "oculta": false,
    "categoria": "empleo",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1181,7 +1353,9 @@
    "oculta": false,
    "categoria": "fiscalidad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "impuestos"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1213,11 +1387,15 @@
    "subapartado": null,
    "titulo": "Revisión de la Ley del Suelo y corregir sobrevaloraciones a efectos de IBI de construcciones agrarias.",
    "tituloFrase": "Revisión de la Ley del Suelo y corregir sobrevaloraciones a efectos de IBI de construcciones agrarias.",
-   "texto": "Revisión de la Ley del Suelo y corregir sobrevaloraciones a efectos de IBI de construcciones agrarias. Fomentar la renovación del parque de maquinaria con convocatoria de planes que tengan continuidad y rebajar los impuestos directos del gasóleo agrícola (combustible, fertilizantes, herbicidas, plásticos) por encarecer los costes de producción. 17 SALUD La propuesta de VOX es caminar hacia un sistema que contemple la recuperación de las competencias en Sanidad como mejor camino para asegurar una concepción integral del sistema y la igualdad efectiva en el acceso al sistema, independientemente de su lugar de nacimiento y de residencia. Un modelo en el que el paciente sea realmente el centro del sistema y que cuente con la participación de toda la comunidad sanitaria.",
+   "texto": "Revisión de la Ley del Suelo y corregir sobrevaloraciones a efectos de IBI de construcciones agrarias. Fomentar la renovación del parque de maquinaria con convocatoria de planes que tengan continuidad y rebajar los impuestos directos del gasóleo agrícola (combustible, fertilizantes, herbicidas, plásticos) por encarecer los costes de producción.",
    "oculta": false,
    "categoria": "rural",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1252,7 +1430,9 @@
    "texto": "Suprimir en la sanidad pública las intervenciones quirúrgicas ajenas a la salud (cambio de sexo, aborto…) Las vacunas infantiles serán obligatorias y gratuitas.",
    "oculta": false,
    "categoria": "sanidad",
-   "colectivos": [],
+   "colectivos": [
+    "pacientes"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1285,7 +1465,7 @@
    "subapartado": null,
    "titulo": "Establecimiento de un Sistema de Compras centralizado, mediante el uso de Internet, que permita optimizar…",
    "tituloFrase": "Establecimiento de un Sistema de Compras centralizado, mediante el uso de Internet, que permita optimizar…",
-   "texto": "Establecimiento de un Sistema de Compras centralizado, mediante el uso de Internet, que permita optimizar la eficiencia y la garantizar la transparencia de las decisiones económicas. Análisis de la suficiencia de los medios y dotaciones de los hospitales. 18",
+   "texto": "Establecimiento de un Sistema de Compras centralizado, mediante el uso de Internet, que permita optimizar la eficiencia y la garantizar la transparencia de las decisiones económicas. Análisis de la suficiencia de los medios y dotaciones de los hospitales.",
    "oculta": false,
    "categoria": "sanidad",
    "colectivos": [],
@@ -1303,13 +1483,17 @@
    "subapartado": null,
    "titulo": "Eliminación del acceso gratuito a la sanidad para inmigrantes ilegales y copago para todos los residentes…",
    "tituloFrase": "Eliminación del acceso gratuito a la sanidad para inmigrantes ilegales y copago para todos los residentes…",
-   "texto": "Eliminación del acceso gratuito a la sanidad para inmigrantes ilegales y copago para todos los residentes legales que no tengan un mínimo de 10 años de permanencia en nuestro suelo. Se cubrirán únicamente servicios de urgencia. 19 EDUCACIÓN VOX valora el esencial papel de la educación como vehículo de transformación, de desarrollo, de solución a los problemas y de crecimiento de España. Por ello impulsará un gran pacto nacional de educación con toda la comunidad educativa, para crear un nuevo modelo educativo, acorde a la realidad en la que vivimos. Un nuevo modelo en el que la educación debe ser recuperada como proyecto común de todos los españoles, y por tanto como una competencia de ámbito estatal.",
+   "texto": "Eliminación del acceso gratuito a la sanidad para inmigrantes ilegales y copago para todos los residentes legales que no tengan un mínimo de 10 años de permanencia en nuestro suelo. Se cubrirán únicamente servicios de urgencia.",
    "oculta": false,
    "categoria": "sanidad",
-   "colectivos": [],
+   "colectivos": [
+    "inmigrantes"
+   ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Eliminación del acceso gratuito a la sanidad para inmigrantes ilegales y copago para todos los residentes legales que no tengan un mínimo de 10 años de permanencia en nuestro suelo."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1357,7 +1541,7 @@
    "subapartado": null,
    "titulo": "Garantizar el derecho a ser educado en español en todo el territorio nacional.",
    "tituloFrase": "Garantizar el derecho a ser educado en español en todo el territorio nacional.",
-   "texto": "Garantizar el derecho a ser educado en español en todo el territorio nacional. El español debe ser legua vehicular obligatoria y las lenguas cooficiales como opcionales. Los padres deben tener derecho a elegir la lengua de escolarización de sus hijos. 20",
+   "texto": "Garantizar el derecho a ser educado en español en todo el territorio nacional. El español debe ser legua vehicular obligatoria y las lenguas cooficiales como opcionales. Los padres deben tener derecho a elegir la lengua de escolarización de sus hijos.",
    "oculta": false,
    "categoria": "identidad",
    "colectivos": [],
@@ -1411,10 +1595,12 @@
    "subapartado": null,
    "titulo": "Implantar un generoso y exigente sistema de becas para las familias con menos recursos.",
    "tituloFrase": "Implantar un generoso y exigente sistema de becas para las familias con menos recursos.",
-   "texto": "Implantar un generoso y exigente sistema de becas para las familias con menos recursos. 21 TRADICIONES Y CULTURA VOX cree que el Estado debe llevar a cabo acciones para el conocimiento, difusión y protección de la identidad nacional, nuestra riqueza cultural, nuestras tradiciones y nuestro patrimonio nacional, con campañas de difusión y promoción nacionales e internacionales, invirtiendo en su recuperación y conservación y animando a la creación artística como fuente permanente de la expresión cultural de los españoles.",
+   "texto": "Implantar un generoso y exigente sistema de becas para las familias con menos recursos.",
    "oculta": false,
    "categoria": "educacion",
-   "colectivos": [],
+   "colectivos": [
+    "familias"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1432,8 +1618,14 @@
    "texto": "Impulsar una ley de mecenazgo, para que particulares y empresas puedan participar en la creación cultural, aumentando la deducción fiscal de las aportaciones así como en la restauración y protección del extenso patrimonio cultural nacional. A nivel cultural fomento del arraigo a la tierra, manifestaciones folclóricas y tradiciones de España y de sus pueblos dentro de la óptica de la Hispanidad.",
    "oculta": false,
    "categoria": "identidad",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "organizacion"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1451,7 +1643,9 @@
    "oculta": false,
    "categoria": "identidad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1465,11 +1659,15 @@
    "subapartado": null,
    "titulo": "Se protegerán la caza y la pesca, como actividades necesarias y tradicionales del mundo rural.",
    "tituloFrase": "Se protegerán la caza y la pesca, como actividades necesarias y tradicionales del mundo rural.",
-   "texto": "Se protegerán la caza y la pesca, como actividades necesarias y tradicionales del mundo rural. Desarrollaremos una Ley de Caza y Pesca única para toda España, consensuada con los colectivos, que perdure en el tiempo y que asegure el futuro de los sectores de la caza y de la pesca, su defensa y su protección. Implantaremos una licencia única a nivel nacional eliminando el sistema de 22 licencias autonómicas e inter autonómicas.",
+   "texto": "Se protegerán la caza y la pesca, como actividades necesarias y tradicionales del mundo rural. Desarrollaremos una Ley de Caza y Pesca única para toda España, consensuada con los colectivos, que perdure en el tiempo y que asegure el futuro de los sectores de la caza y de la pesca, su defensa y su protección. Implantaremos una licencia única a nivel nacional eliminando el sistema de licencias autonómicas e inter autonómicas.",
    "oculta": false,
    "categoria": "rural",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1483,10 +1681,12 @@
    "subapartado": null,
    "titulo": "Combatir las desigualdades de oportunidades que separan a los ciudadanos del medio rural y del urbano.",
    "tituloFrase": "Combatir las desigualdades de oportunidades que separan a los ciudadanos del medio rural y del urbano.",
-   "texto": "Combatir las desigualdades de oportunidades que separan a los ciudadanos del medio rural y del urbano. Desigualdad digital (acceso de calidad a internet), de infraestructuras (transporte, energía y agua), educativa, cultural y asistencial sanitaria. Incentivos para los profesionales del mundo rural y potenciar cursos de formación. 23 VIDA Y FAMILIA VOX propone medidas para promover los valores que debemos volver a asumir como paso previo para solucionar los múltiples problemas que asolan a España. El primero de los valores que debemos preservar es el mero derecho a existir como individuos. Sin el derecho a la vida, todos los demás derechos y valores resultan estériles. En segundo lugar, si nuestra vida en común se basa en la existencia de células sociales de convivencia, la primera de esas células, base para todas las demás, es la familia. Por lo tanto, resulta esencial apreciar y defender esta institución. En tercer lugar, defendemos la importancia de crear políticas de natalidad que garanticen el relevo generacional en el modelo de sociedad que defendemos.",
+   "texto": "Combatir las desigualdades de oportunidades que separan a los ciudadanos del medio rural y del urbano. Desigualdad digital (acceso de calidad a internet), de infraestructuras (transporte, energía y agua), educativa, cultural y asistencial sanitaria. Incentivos para los profesionales del mundo rural y potenciar cursos de formación.",
    "oculta": false,
    "categoria": "rural",
-   "colectivos": [],
+   "colectivos": [
+    "rural"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1504,12 +1704,18 @@
    "texto": "Derogación de todas las leyes que desde la llamada “perspectiva de género” generan desigualdad y discordia social, facilitan la malversación de dinero público, adoctrinan a los menores e imponen un pensamiento único a través de severas sanciones administrativas y un subvencionado apoyo mediático. En su lugar, promulgar una ley de violencia intrafamiliar que proteja por igual a ancianos, hombres, mujeres y niños. Supresión de organismos feministas radicales subvencionados, persecución efectiva de denuncias falsas. Protección del menor en los procesos de divorcio.",
    "oculta": false,
    "categoria": "seguridad",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "mujeres",
+    "infancia"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
-   "deroga": null
+   "deroga": "Las leyes basadas en la «perspectiva de género»"
   },
   {
    "n": 71,
@@ -1519,11 +1725,18 @@
    "subapartado": null,
    "titulo": "Creación de un Ministerio de Familia.",
    "tituloFrase": "Creación de un Ministerio de Familia.",
-   "texto": "Creación de un Ministerio de Familia. Promulgación de una ley orgánica de protección de la familia natural que la reconozca como institución anterior al Estado. Y a la vez incorporando a toda acción legislativa y administrativa 24 la perspectiva de familia; esto es, analizar qué efectos producirán para las familias, positivos o negativos, jurídicos o económicos, las normas, legales o reglamentarias, los contratos públicos, los planes de formación, los sistemas de ayudas, en fin, la total actividad administrativa. Buscaremos la todavía lejana convergencia con la media europea en cuanto a prestaciones familiares.",
+   "texto": "Creación de un Ministerio de Familia. Promulgación de una ley orgánica de protección de la familia natural que la reconozca como institución anterior al Estado. Y a la vez incorporando a toda acción legislativa y administrativa la perspectiva de familia; esto es, analizar qué efectos producirán para las familias, positivos o negativos, jurídicos o económicos, las normas, legales o reglamentarias, los contratos públicos, los planes de formación, los sistemas de ayudas, en fin, la total actividad administrativa. Buscaremos la todavía lejana convergencia con la media europea en cuanto a prestaciones familiares.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1540,8 +1753,13 @@
    "texto": "Apoyo decidido a las familias numerosas y a la natalidad en general. Creación de cheques servicio que subvencionen parte de las necesidades familiares como los libros escolares, transporte público, etc. Establecer bonificaciones proporcionales al número de miembros de las familias en todo tipo de suministros básicos como luz o gas o el acceso a bienes culturales.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1558,10 +1776,19 @@
    "texto": "Crear y dotar anualmente en los Presupuestos Generales del Estado una prestación universal por hijo a cargo para las familias españolas, por un mínimo de 100 euros al mes. Esta prestación será creciente a partir del tercer hijo y se actualizará anualmente. Serán beneficiarias las mujeres que sean madres, sea cual sea su situación familiar y laboral, y mientras los hijos sean menores de edad si previamente no tienen un trabajo retribuido.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "mujeres",
+    "familias",
+    "infancia"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Crear y dotar anualmente en los Presupuestos Generales del Estado una prestación universal por hijo a cargo para las familias españolas, por un mínimo de 100 euros al mes."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1576,7 +1803,9 @@
    "texto": "Tratar las bajas por enfermedades relacionadas con el embarazo como baja por maternidad, cero coste para la empresa.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
+   "colectivos": [
+    "empresas"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1591,11 +1820,15 @@
    "subapartado": null,
    "titulo": "Defensa de la vida desde la concepción hasta la muerte natural.",
    "tituloFrase": "Defensa de la vida desde la concepción hasta la muerte natural.",
-   "texto": "Defensa de la vida desde la concepción hasta la muerte natural. Es fundamental que las mujeres con embarazo inesperado tengan información veraz, asistencia 25 y alternativas. Reforma de la ley de adopción nacional.",
+   "texto": "Defensa de la vida desde la concepción hasta la muerte natural. Es fundamental que las mujeres con embarazo inesperado tengan información veraz, asistencia y alternativas. Reforma de la ley de adopción nacional.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1612,7 +1845,9 @@
    "texto": "El Estado proporcionará una protección especial a la infancia, en sus espacios educativos, recreativos y de comunicación pública. Se restaurará el tipo penal que persiga con más eficacia y dureza la perversión de menores.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
+   "colectivos": [
+    "infancia"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1630,8 +1865,12 @@
    "texto": "Conciliación vida familiar y laboral, fomento del teletrabajo y trabajos de media jornada. Fomentar la flexibilidad de horarios e implantar un plan específico de reincorporación, para facilitar que los padres que hayan estado un tiempo dedicados al cuidado de los hijos puedan reincorporarse a la actividad laboral.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1648,10 +1887,14 @@
    "texto": "Ampliar el vigente permiso por maternidad a 180 días que se prolongaría a un año en el caso de hijos con discapacidad.",
    "oculta": false,
    "categoria": "familia",
-   "colectivos": [],
+   "colectivos": [
+    "discapacidad"
+   ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ampliar el vigente permiso por maternidad a 180 días que se prolongaría a un año en el caso de hijos con discapacidad."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1666,8 +1909,12 @@
    "texto": "Desarrollo de un plan integración de las personas con síndrome de Down. Tratadas como una condición personal, no una discapacidad, y amparándoles ante la persecución que sufren por parte de quienes se han propuesto exterminarles.",
    "oculta": false,
    "categoria": "social",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "discapacidad"
+   ],
+   "palancas": [
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1685,7 +1932,9 @@
    "oculta": false,
    "categoria": "familia",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1699,7 +1948,7 @@
    "subapartado": null,
    "titulo": "Defensa de la custodia compartida como regla general y proteger el derecho de los menores a relacionarse…",
    "tituloFrase": "Defensa de la custodia compartida como regla general y proteger el derecho de los menores a relacionarse…",
-   "texto": "Defensa de la custodia compartida como regla general y proteger el derecho de los menores a relacionarse con ambos progenitores y con sus abuelos. 26 ESPAÑA POR ENCIMA DE LOS PARTIDOS POLÍTICOS En el terreno de la calidad de nuestra democracia, el Estado constitucional ha degenerado en Estado de partidos que defienden más sus intereses que los de todos los españoles",
+   "texto": "Defensa de la custodia compartida como regla general y proteger el derecho de los menores a relacionarse con ambos progenitores y con sus abuelos.",
    "oculta": false,
    "categoria": "familia",
    "colectivos": [],
@@ -1721,7 +1970,9 @@
    "oculta": false,
    "categoria": "administracion",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1735,7 +1986,7 @@
    "subapartado": null,
    "titulo": "Anteponer las necesidades de España y de los españoles a los intereses de oligarquías, caciques, lobbys u…",
    "tituloFrase": "Anteponer las necesidades de España y de los españoles a los intereses de oligarquías, caciques, lobbys u…",
-   "texto": "Anteponer las necesidades de España y de los españoles a los intereses de oligarquías, caciques, lobbys u organizaciones supranacionales. 27 LIBERTADES Y JUSTICIA La derrota completa del terrorismo debe suponer también su desaparición como organización política o social capaz de ejercer la más mínima influencia. De igual modo, sabemos que su verdadera derrota es absolutamente indisociable del derecho a la justicia de las víctimas que jamás les puede ser hurtado. El ejercicio en libertad de los derechos y obligaciones de los españoles solo es posible si el Estado, en cumplimiento de una de sus obligaciones principales, asegura que se toman medidas eficaces que garanticen la seguridad de los españoles.",
+   "texto": "Anteponer las necesidades de España y de los españoles a los intereses de oligarquías, caciques, lobbys u organizaciones supranacionales.",
    "oculta": false,
    "categoria": "democracia",
    "colectivos": [],
@@ -1756,8 +2007,12 @@
    "texto": "Ley de memoria, dignidad y justicia para las víctimas del terrorismo. Impedirá de forma efectiva los homenajes a los asesinos, desterrando cualquier recuerdo de los criminales y honrando la memoria de todas las víctimas del terrorismo separatista e islamista, desde los colegios hasta el último de los organismos oficiales.",
    "oculta": false,
    "categoria": "identidad",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "victimas"
+   ],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1774,8 +2029,12 @@
    "texto": "Creación de un memorial de las víctimas del terrorismo.",
    "oculta": false,
    "categoria": "identidad",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "victimas"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1789,11 +2048,14 @@
    "subapartado": null,
    "titulo": "Promulgar leyes antiokupacion y anti usura.",
    "tituloFrase": "Promulgar leyes antiokupacion y anti usura.",
-   "texto": "Promulgar leyes antiokupacion y anti usura. Los españoles podrán hacer uso de la fuerza proporcional para defender su hogar, para ello se ampliará el concepto de legítima defensa de forma que los españoles que dispongan legalmente de 28 un arma puedan usarla en situaciones de amenaza real para su vida sin tener que enfrentarse a un infierno judicial, a penas de cárcel o a indemnizaciones a los familiares de los delincuentes que les asaltaron. Tipificar la ocupación de viviendas como delito contra la propiedad privada. Reforma legislativa para que los okupas sean expulsados en cuestión de horas de las viviendas donde han entrado. La participación en estas conductas ilegales excluirá de las ayudas sociales",
+   "texto": "Promulgar leyes antiokupacion y anti usura. Los españoles podrán hacer uso de la fuerza proporcional para defender su hogar, para ello se ampliará el concepto de legítima defensa de forma que los españoles que dispongan legalmente de un arma puedan usarla en situaciones de amenaza real para su vida sin tener que enfrentarse a un infierno judicial, a penas de cárcel o a indemnizaciones a los familiares de los delincuentes que les asaltaron. Tipificar la ocupación de viviendas como delito contra la propiedad privada. Reforma legislativa para que los okupas sean expulsados en cuestión de horas de las viviendas donde han entrado. La participación en estas conductas ilegales excluirá de las ayudas sociales",
    "oculta": false,
    "categoria": "seguridad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1807,11 +2069,14 @@
    "subapartado": null,
    "titulo": "Desarticulación efectiva de ETA y sus satélites mediáticos y financieros.",
    "tituloFrase": "Desarticulación efectiva de ETA y sus satélites mediáticos y financieros.",
-   "texto": "Desarticulación efectiva de ETA y sus satélites mediáticos y financieros. Investigación de todos los crímenes de la banda aún no resueltos. Modificación de la ley para eliminar la prescripción de los crímenes de terrorismo separatista e islamista. 29",
+   "texto": "Desarticulación efectiva de ETA y sus satélites mediáticos y financieros. Investigación de todos los crímenes de la banda aún no resueltos. Modificación de la ley para eliminar la prescripción de los crímenes de terrorismo separatista e islamista.",
    "oculta": false,
    "categoria": "seguridad",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1828,7 +2093,9 @@
    "texto": "Depuración de responsabilidades a quienes, desde el Estado o desde las fuerzas de seguridad, hayan negociado y pactado con terroristas. Inhabilitación de por vida para ocupar cargos públicos a quienes hayan formado parte o apoyado a una organización terrorista o cualquier asociación mafiosa.",
    "oculta": false,
    "categoria": "justicia",
-   "colectivos": [],
+   "colectivos": [
+    "agentes"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1846,7 +2113,9 @@
    "texto": "Las víctimas serán oídas en las distintas fases del procedimiento, y también en la ejecución de la sentencia.",
    "oculta": false,
    "categoria": "justicia",
-   "colectivos": [],
+   "colectivos": [
+    "victimas"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1897,10 +2166,12 @@
    "subapartado": null,
    "titulo": "Eliminación de los privilegios penitenciarios (salarios, seguridad social) a los presos condenados por…",
    "tituloFrase": "Eliminación de los privilegios penitenciarios (salarios, seguridad social) a los presos condenados por…",
-   "texto": "Eliminación de los privilegios penitenciarios (salarios, seguridad social) a los presos condenados por terrorismo y a inmigrantes ilegales. 30 JUSTICIA INDEPENDIENTE Y EFICAZ La Justicia en España solo es posible si quienes tienen encomendada la responsabilidad profesional de juzgar a sus semejantes, lo hacen desde la más absoluta independencia en sus resoluciones, con los medios humanos y materiales necesarios y con una legislación que ampare procedimientos eficaces que garanticen de manera real, y no solo formal, el respeto al Estado de Derecho.",
+   "texto": "Eliminación de los privilegios penitenciarios (salarios, seguridad social) a los presos condenados por terrorismo y a inmigrantes ilegales.",
    "oculta": false,
    "categoria": "justicia",
-   "colectivos": [],
+   "colectivos": [
+    "inmigrantes"
+   ],
    "palancas": [],
    "territorios": [],
    "cifras": [],
@@ -1919,7 +2190,9 @@
    "oculta": false,
    "categoria": "justicia",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1937,7 +2210,10 @@
    "oculta": false,
    "categoria": "justicia",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -1951,7 +2227,7 @@
    "subapartado": null,
    "titulo": "Eliminación del Jurado.",
    "tituloFrase": "Eliminación del Jurado.",
-   "texto": "Eliminación del Jurado. 31 EUROPA E INTERNACIONAL España debe recuperar protagonismo en la acción exterior y para ello debe tener claro que sólo si se respeta a sí misma será respetada en el exterior. VOX es radical, sincera y abiertamente europeísta. Ahora bien, VOX reclamamos que la Unión Europea sea la Europa de las Naciones-Estado, y no una Europa de las regiones y de los identitarismos que amenazan la unidad de las grandes naciones europeas, y por ello, la propia unidad de Europa. Creemos en una Europa que sepa aunar el espíritu común de las naciones que la conforman, y los valores y principios esenciales que compartimos.",
+   "texto": "Eliminación del Jurado.",
    "oculta": false,
    "categoria": "justicia",
    "colectivos": [],
@@ -1987,7 +2263,7 @@
    "subapartado": null,
    "titulo": "Reducción del gasto político europeo eliminar duplicidades y agencias que se inmiscuyan en la soberanía…",
    "tituloFrase": "Reducción del gasto político europeo eliminar duplicidades y agencias que se inmiscuyan en la soberanía…",
-   "texto": "Reducción del gasto político europeo eliminar duplicidades y agencias que se inmiscuyan en la soberanía nacional. Exclusividad del Estado, en lo que se refiere a relaciones internacionales (art. 149 de la Constitución). Supresión de toda representación política exterior de regiones o municipios. 32",
+   "texto": "Reducción del gasto político europeo eliminar duplicidades y agencias que se inmiscuyan en la soberanía nacional. Exclusividad del Estado, en lo que se refiere a relaciones internacionales (art. 149 de la Constitución). Supresión de toda representación política exterior de regiones o municipios.",
    "oculta": false,
    "categoria": "exterior",
    "colectivos": [],
@@ -2009,7 +2285,9 @@
    "oculta": false,
    "categoria": "rural",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "gasto"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -2027,7 +2305,10 @@
    "oculta": false,
    "categoria": "exterior",
    "colectivos": [],
-   "palancas": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
@@ -2044,13 +2325,21 @@
    "texto": "Impulsar un gran Plan Nacional de Cooperación Internacional con las naciones de la comunidad histórica hispana para la ordenación de las inversiones, ayuda a las empresas españolas, garantizar la seguridad jurídica en los países de acogida y ordenar el flujo migratorio.",
    "oculta": false,
    "categoria": "exterior",
-   "colectivos": [],
-   "palancas": [],
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
    "territorios": [],
    "cifras": [],
    "plazo": null,
    "deroga": null
   }
  ],
- "fuentePdf": "https://www.voxespana.es/wp-content/uploads/2019/04/maqueta_100_medidas_2019.pdf"
+ "fuentePdf": "https://www.voxespana.es/wp-content/uploads/2019/04/maqueta_100_medidas_2019.pdf",
+ "vacio": false,
+ "unidadMedida": "medida",
+ "unidadMedidas": "medidas"
 }

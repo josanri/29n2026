@@ -110,6 +110,7 @@ scripts/                      solo código: extracción y análisis de los PDF
 - Otra elección: crea `src/data/<elección>/eleccion.ts` y sus páginas en `src/pages/<elección>/`. La compilación las encuentra sola (`src/lib/elections.ts`); `ELECTION=<elección>` solo lo leen algunos scripts, como `npm run og:secciones`. `<elección>` es `<año>/<tipo>` (`2027/municipales`, para toda España) o `<año>/<tipo>/<lugar>` (`2027/autonomicas/madrid`).
 - Varias elecciones en la misma web: una sola compilación publica todas. Cada elección tiene sus páginas en `src/pages/<elección>/`; la portada `/` (`src/pages/index.astro`) las lista. Antes se compilaba cada elección por separado con `NESTED_OUTPUT` y `BASE_PATH`: ya no se usan.
 - Municipales: una sola elección para todos los municipios. `python scripts/municipios_ine.py` escribe `src/data/2027/municipales/municipios.json` (INE, tabla 29005: población y concejales por la LOREG, art. 179.1). La página de cada municipio (`/2027/municipales/<municipio>/`) no es un archivo: el Worker la compone con una línea de `/datos/municipios.json` y la plantilla `/municipio/` (`worker/municipality.ts`). Así, 8.132 municipios son 3 archivos en `dist/`. Cuando el INE publique la población del 1 de enero de 2026 (diciembre de 2026), vuelve a ejecutar el script: es la que usa el decreto de 2027. El pleno de 2023 sale de `concejales-2023.json`. Si un pleno cambió después (no adscritos, expulsiones), añade a mano su composición actual, con fecha y fuente, en `plenos-actuales.json`: la página muestra los dos. El dibujo es un hemiciclo, salvo si `salones.json` tiene el plano del salón de plenos del municipio.
+- Programa de unas municipales pasadas (ERC-AM, 2023): no tiene web propia de elección. El JSON va en `src/data/<año>/municipales/programas/`, la elección se declara en `src/lib/program-election.ts` y sus páginas están en `src/pages/<año>/municipales/partidos/`. El historial del partido (`/partidos/<id>/`) enlaza el programa en la parada de esa elección.
 
 ## Páginas
 
@@ -348,6 +349,43 @@ src/data/2026/generales/programas/pacma.json        resultado que consume la web
 public/2023/generales/programas/pacma-programa-2023.pdf PDF de PACMA para el 23J (76 páginas, 6 de julio de 2023, fecha de los metadatos), copia de pacma.es sin optimizar: pesa 1,1 MB
 scripts/extract_pacma_2023.py        extracción de 93 propuestas en 3 bloques y 30 secciones (PDF de Word, otra maqueta que la de 2026); comprueba los apartados contra el índice del PDF. `npm run data -- 2023/generales pacma`
 src/data/2023/generales/programas/pacma.json        resultado que consume la web de 2023; mismo criterio de propuestas y de categorías que el programa de 2026
+public/2019/generales/programas/pacma-reevolucion-28a-2019.pdf PDF de PACMA para el 28A (92 páginas, 8 de abril de 2019), copia de pacma.es sin optimizar: pesa 0,9 MB
+public/repeticiones/2019/generales/programas/pacma-reevolucion-10n-2019.pdf PDF de PACMA para el 10N (91 páginas), copia de pacma.es sin optimizar; el texto es el mismo del 28A
+scripts/extract_pacma_2019.py        extracción de 119 propuestas en 3 bloques, para el 28A y el 10N; corrige las ligaduras de la fuente. `npm run data -- 2019/generales pacma 28a`; el 10N, llamando al script con `10n`
+src/data/{2019,repeticiones/2019}/generales/programas/pacma.json resultado que consume la web de cada elección
+scripts/extract_vox_2019.py          vuelve a leer las 100 medidas de VOX de 2019 (el mismo documento en el 28A y el 10N), con cifras y plazos. `npm run data -- 2019/generales vox`
+scripts/extract_plib.py              las 80 propuestas de P-LIB (tabla de cuatro fases) de 2015, 26J, 28A y 10N. `npm run data -- 2015/generales p-lib 2015` y `npm run data -- 2019/generales p-lib 2019`; las repeticiones, llamando al script con `repeticiones/2016` o `repeticiones/2019`
+public/repeticiones/2016/generales/programas/vox-hacer-espana-grande-otra-vez-2016.pdf PDF de VOX «Hacer España grande otra vez» para el 26J (86 páginas, 10 de junio de 2016), copia de la web del partido en Internet Archive, sin optimizar: pesa 0,9 MB
+scripts/extract_vox_2016.py          extracción de 506 medidas en 15 bloques y 94 secciones; `python scripts/extract_vox_2016.py <pdf> src/data/repeticiones/2016/generales/programas/vox.json`
+src/data/repeticiones/2016/generales/programas/vox.json resultado que consume la web; el PDF repite los números 8 a 13 y muchas medidas no tienen título
+public/2015/generales/programas/iu-cuadernos-unidad-popular-2015.pdf PDF oficial de Izquierda Unida «Cuadernos programáticos para la Unidad Popular» para el 20D (340 páginas, 1 de diciembre de 2015, fecha de los metadatos), copia del archivo histórico de izquierdaunida.org sin optimizar: pesa 0,95 MB
+scripts/extract_iu_2015.py           extracción de 1.173 propuestas (cada viñeta «−» de primer nivel) en 10 cuadernos y 37 secciones; descarta los ladillos marginales del Cuaderno 5. `npm run data -- 2015/generales iu`
+src/data/2015/generales/programas/iu.json resultado que consume la web; las propuestas no tienen número ni título propio
+public/2015/generales/programas/vox-tu-voz-en-el-congreso-2015.pdf PDF de VOX «Tu voz en el Congreso» para el 20D (106 páginas, 7 de diciembre de 2015), copia de la web del partido en Internet Archive, optimizado: 0,5 MB frente a los 0,7 MB del original
+scripts/extract_cs_2015.py           programa de Cs del 20D (338 páginas con el texto dibujado como imágenes, copia del PDF oficial en Internet Archive, 82 MB, sin copia en `public/`): lee el OCR de Windows (`scripts/ocr_pages.ps1`, tras `--render`) y corrige «a»/«o» por la forma de la letra (`scripts/ocr_glyphs.py`). `npm run data -- 2015/generales cs`
+scripts/extract_erc_am_2023.py       programa marco de ERC-AM para las municipales de 2023 (160 páginas, viñetas sin numerar: 1.215 propuestas en 5 bloques y 36 temas; PDF optimizado de 3,5 MB a 1,1 MB). `npm run data -- 2023/municipales erc`
+src/data/2015/generales/programas/cs.json resultado que consume la web
+scripts/extract_vox_2015.py          extracción de 544 propuestas (cada punto de primer nivel de una lista) en 15 bloques; usa el lector de extract_vox_2016.py. `npm run data -- 2015/generales vox`
+src/data/2015/generales/programas/vox.json resultado que consume la web; los títulos de los bloques son los mismos del 26J
+public/2015/generales/programas/pacma-programa-20d-2015.pdf PDF de PACMA para el 20D (56 páginas, 26 de noviembre de 2015, fecha de los metadatos), copia de pacma.es sin optimizar: pesa 0,7 MB
+public/repeticiones/2016/generales/programas/pacma-programa-26j-2016.pdf PDF de PACMA para el 26J (56 páginas, 7 de junio de 2016), copia de pacma.es sin optimizar: pesa 0,7 MB
+scripts/extract_pacma_2015.py        extracción de 78 propuestas (2015) y 81 (2016) en 7 bloques. `npm run data -- 2015/generales pacma 2015`; el 26J, llamando al script con `2016`
+src/data/{2015,repeticiones/2016}/generales/programas/pacma.json resultado que consume la web de cada elección; cada apartado de último nivel es una propuesta
+public/2015/generales/programas/upyd-mas-espana-20d-2015.pdf PDF de UPyD «Más España» para el 20D (80 páginas, 2 de diciembre de 2015), copia de todoliteratura.es (no es una fuente del partido), sin optimizar: pesa 0,4 MB
+scripts/extract_upyd_2015.py         extracción de 483 propuestas numeradas en 12 capítulos; `npm run data -- 2015/generales upyd`
+src/data/2015/generales/programas/upyd.json resultado que consume la web; las propuestas no tienen título propio
+public/repeticiones/2016/generales/programas/upyd-nuestro-pacto-es-contigo-26j-2016.pdf UPyD «Nuestro pacto es contigo» para el 26J (53 páginas): imágenes de una copia en SlideShare, subida por un usuario el 22 de junio de 2016 (no es una fuente del partido), reducidas a cuatro colores: 2,8 MB
+scripts/extract_upyd_2016.py         parte de upyd.json del 20D, aplica los cambios de redacción y comprueba cada propuesta contra el texto del 26J; `python scripts/extract_upyd_2016.py <slideshare.html> src/data/2015/generales/programas/upyd.json src/data/repeticiones/2016/generales/programas/upyd.json --pdf <imágenes> <pdf>`
+src/data/repeticiones/2016/generales/programas/upyd.json resultado que consume la web; 483 propuestas
+public/2011/generales/programas/pacma-programa-20n-2011.pdf PDF de PACMA para el 20N (24 páginas, 31 de octubre de 2011, fecha de los metadatos), copia de pacma.es sin optimizar: pesa 0,1 MB
+scripts/extract_pacma_2011.py        extracción de las 65 propuestas numeradas en 11 áreas. `npm run data -- 2011/generales pacma`
+src/data/2011/generales/programas/pacma.json resultado que consume la web
+public/2011/generales/programas/upyd-programa-20n-2011.pdf PDF de UPyD para el 20N (50 páginas, 26 de octubre de 2011), copia del servidor s01.s3c.es (no es una fuente del partido), sin optimizar: pesa 0,8 MB
+scripts/extract_upyd_2011.py         extracción de 424 propuestas en 11 capítulos; el PDF repite los números 86 y 87 y salta el 232. `npm run data -- 2011/generales upyd`
+src/data/2011/generales/programas/upyd.json resultado que consume la web; las propuestas no tienen título propio
+public/2008/generales/programas/upyd-programa-9m-2008.pdf PDF de UPyD para el 9M (105 páginas, 16 de febrero de 2008), copia publicada por El Mundo (no es una fuente del partido), sin optimizar: pesa 0,6 MB
+scripts/extract_upyd_2008.py         extracción de 311 propuestas en 10 capítulos: cada punto o viñeta de primer nivel de las listas de propuestas. `npm run data -- 2008/generales upyd`
+src/data/2008/generales/programas/upyd.json resultado que consume la web; las propuestas no tienen número ni título propio
 public/2026/generales/programas/fe-jons-programa-electoral-2026.pdf PDF de FE de las JONS (60 páginas, 13 de noviembre de 2026), facilitado a la redacción en Google Drive; optimizado: 3,3 MB frente a los 19,2 MB del original
 scripts/extract_fe_jons.py           extracción de 262 medidas en 6 bloques: los puntos numerados (1.1, 1.2…) y las 25 piezas del Anexo I sin numerar; comprueba los capítulos contra el índice del PDF
 src/data/2026/generales/programas/fe-jons.json      resultado que consume la web; las medidas no tienen título y el del anexo lleva la fase del plan como plazo

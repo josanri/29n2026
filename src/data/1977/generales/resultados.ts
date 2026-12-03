@@ -128,7 +128,7 @@ export const resultsParties: ResultsParty[] = [
     id: "x-udc-idcc",
     acronym: "UDC-IDCC",
     name: "UDC-IDCC",
-    color: "#8c8c8c",
+    color: "#003194",
     seats2023: 0,
     seatsPrevious: 0,
     aliases: [],

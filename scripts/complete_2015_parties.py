@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 from import_historical_generales import OTHER_COLOR, light_color, program_id  # noqa: E402
+from party_colors import color_of  # noqa: E402
 
 ELECTION_ID = '2015/generales'
 LONG_DATE = '20 de diciembre de 2015'
@@ -127,6 +128,13 @@ def party_of(name: str, area_parties: list[dict]) -> str | None:
     return None
 
 
+# State-wide parties with lists in fewer than 26 provinces.
+STATE_WIDE = {
+    'ccd', 'contigo', 'dn', 'eb', 'fe-de-las-jons', 'i-fem', 'izqp', 'mas-pais', 'p-lib',
+    'pact', 'pcoe', 'pcpe', 'pdsje', 'ph', 'pum-j', 'sain', 'verdes', 'x-la-izquierda',
+}
+
+
 def main() -> None:
     regions: dict[str, str] = json.loads(REGIONS.read_text(encoding='utf-8'))['comunidadPorProvincia']
     results = json.loads(RESULTS.read_text(encoding='utf-8'))
@@ -174,7 +182,7 @@ def main() -> None:
         for code in provinces:
             counts[regions[code]] = counts.get(regions[code], 0) + 1
         parties[program_id_2015(pid)] = {
-            'ambito': 'estatal' if len(provinces) >= 26 else 'autonomico',
+            'ambito': 'estatal' if len(provinces) >= 26 or program_id_2015(pid) in STATE_WIDE else 'autonomico',
             'comunidades': sorted(counts, key=lambda r: (-counts[r], r)),
             'congreso': sorted(congress[pid]),
             'senado': sorted(senate.get(pid, set())),
@@ -197,16 +205,16 @@ def main() -> None:
             continue
         if pid in NAMES:
             acronym, name = NAMES[pid]
-            color = OTHER_COLOR
+            color = color_of(program)
         elif pid.startswith('x-') and names.get(pid):
             # The most common BOE name of the list: the results cut the acronyms at 11 letters («RECORTES CE»).
             common = max(set(names[pid]), key=names[pid].count)
             long_name, acronym = split_name(common)
             name = title_case(long_name)
             acronym = acronym or party['acronym']
-            color = OTHER_COLOR
+            color = color_of(program)
         else:
-            name, acronym, color = party['name'], party['acronym'], party.get('color') or OTHER_COLOR
+            name, acronym, color = party['name'], party['acronym'], party.get('color') or color_of(program)
         doc = {
             'id': program, 'partido': name, 'siglas': acronym, 'color': color, 'colorClaro': light_color(color),
             'programa': '', 'subtitulo': 'Programa vacío', 'elecciones': f'Elecciones generales · {LONG_DATE}',

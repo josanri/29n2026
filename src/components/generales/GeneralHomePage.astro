@@ -59,8 +59,7 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
       <h2 class="band__kicker" id="band-title">La elección en una frase</h2>
       <p class="band__sentence">
         {election.name} del <span class="band__date">{election.longDate}</span>. Se presentan{' '}
-        <b class="band__figure">{formatNumber(partiesRunning)}</b>{' '}partidos y{' '}<b class="band__figure">{publishedPrograms.length}</b>{' '}tienen
-        programa analizado. Aquí están sus{' '}<b class="band__figure">{formatNumber(totalMeasures)}</b>{' '}medidas, en{' '}
+        <b class="band__figure">{formatNumber(partiesRunning)}</b>{' '}partidos y{' '}<b class="band__figure">{publishedPrograms.length}</b>{' '}{publishedPrograms.length === 1 ? 'tiene' : 'tienen'}{' '}programa analizado. Aquí están sus{' '}<b class="band__figure">{formatNumber(totalMeasures)}</b>{' '}medidas, en{' '}
         <a class="band__figure band__figure--link" href={r.categories()}>{sphere.categories.length}</a>{' '}categorías.
       </p>
     </div>
@@ -71,8 +70,10 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
   <section class="container" id="programas">
     <SectionHeading title="Programas analizados">
       <p>
-        Se incorporan los programas con fuente oficial disponible. {publishedPrograms.length} de los {formatNumber(partiesRunning)} partidos que se
-        presentan tienen programa analizado. Cada partido tiene una esfera de su color.
+        {publishedPrograms.some((program) => program.unofficialSource)
+          ? 'Se incorporan los programas con fuente disponible; la ficha avisa cuando la copia no es oficial.'
+          : 'Se incorporan los programas con fuente oficial disponible.'}{' '}{publishedPrograms.length} de los {formatNumber(partiesRunning)} partidos que se
+        presentan {publishedPrograms.length === 1 ? 'tiene' : 'tienen'} programa analizado. Cada partido tiene una esfera de su color.
       </p>
     </SectionHeading>
 

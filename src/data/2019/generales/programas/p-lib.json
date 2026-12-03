@@ -2,26 +2,1878 @@
  "id": "p-lib",
  "partido": "Partido Libertario",
  "siglas": "P-LIB",
- "color": "#8c8c8c",
- "colorClaro": "#e2e2e2",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "observaciones": [
+  "Copia del PDF oficial de p-lib.es (Internet Archive). El documento son «80 propuestas de gobierno», una tabla con cuatro fases; la web del partido la enlazaba como su programa de gobierno.",
+  "El pie del documento dice que el Comité Ejecutivo Federal lo aprobó el 16 de marzo de 2015.",
+  "El texto conserva las erratas del original. La categoría principal de cada medida es una asignación editorial.",
+  "Es la revisión de noviembre de 2018 de la tabla de 2015: cambia la propuesta del IVA y añade la eliminación de las plusvalías."
+ ],
+ "vacio": false,
+ "color": "#1c3f95",
+ "colorClaro": "#c6cfea",
+ "programa": "80 propuestas de gobierno",
+ "subtitulo": "Para el avance de la libertad",
  "elecciones": "Elecciones generales · 28 de abril de 2019",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "pdf": "/2019/generales/programas/p-lib-80-propuestas-2018.pdf",
+ "fuentePdf": "https://web.archive.org/web/20190505192429id_/http://www.p-lib.es/wp-content/uploads/2018/11/TABLA-DE-PROPUESTAS-PROGRAM%C3%81TICAS-DEL-P-LIB.pdf",
+ "paginas": 5,
+ "fechaPdf": "2018-11-27",
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "80 propuestas de gobierno para el avance de la libertad",
+  "texto": "Medidas concretas que el Partido Libertario se compromete a ejecutar en las fases indicadas"
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "15 %",
+   "unidad": "%",
+   "texto": "IVA que se restaura de inmediato",
+   "contexto": "IVA del 15%",
+   "medida": 52
+  },
+  {
+   "valor": "10 %",
+   "unidad": "%",
+   "texto": "Tipo único del IRPF en la primera legislatura",
+   "contexto": "tipo único del 10% en la primera legislatura",
+   "medida": 50
+  },
+  {
+   "valor": "10 %",
+   "unidad": "%",
+   "texto": "Tipo único del impuesto de sociedades en la primera legislatura",
+   "contexto": "tipo único del 10% en la primera legislatura",
+   "medida": 53
+  },
+  {
+   "valor": "5 %",
+   "unidad": "%",
+   "texto": "IRPF en la segunda legislatura, antes de eliminarlo",
+   "contexto": "Objetivo del 5% en la segunda legislatura",
+   "medida": 50
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Inmediato",
+   "texto": "Abolición inmediata del impuesto de Patrimonio",
+   "medida": 49
+  },
+  {
+   "plazo": "Primera legislatura",
+   "texto": "Eliminación de la cuota de autónomos",
+   "medida": 40
+  },
+  {
+   "plazo": "En cinco años",
+   "texto": "Anuncio de legalización unilateral de las drogas",
+   "medida": 10
+  },
+  {
+   "plazo": "En seis años",
+   "texto": "Plan de liberalización del sector energético",
+   "medida": 65
+  },
+  {
+   "plazo": "En diez años",
+   "texto": "Anuncio de abolición unilateral de la banca central",
+   "medida": 61
+  }
+ ],
+ "ordenPlazos": [
+  "Inmediato",
+  "Primera legislatura",
+  "En cinco años",
+  "En seis años",
+  "En diez años"
+ ],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
- "comunidad": "Cantabria"
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Libertades personales",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 1
+  },
+  {
+   "id": 2,
+   "titulo": "Servicios y pensiones",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 2
+  },
+  {
+   "id": 3,
+   "titulo": "Marco jurídico y político",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 2
+  },
+  {
+   "id": 4,
+   "titulo": "Cultura y medios",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 5,
+   "titulo": "Emprendimiento",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 6,
+   "titulo": "Consumo",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 7,
+   "titulo": "Fiscalidad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 8,
+   "titulo": "Economía",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 9,
+   "titulo": "Política exterior",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 10,
+   "titulo": "Medio ambiente",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Libertades personales",
+   "tituloFrase": "Libertades personales",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Servicios y pensiones",
+   "tituloFrase": "Servicios y pensiones",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Marco jurídico y político",
+   "tituloFrase": "Marco jurídico y político",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Cultura y medios",
+   "tituloFrase": "Cultura y medios",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Emprendimiento",
+   "tituloFrase": "Emprendimiento",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Consumo",
+   "tituloFrase": "Consumo",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Fiscalidad",
+   "tituloFrase": "Fiscalidad",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "8.1",
+   "bloque": 8,
+   "titulo": "Economía",
+   "tituloFrase": "Economía",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "9.1",
+   "bloque": 9,
+   "titulo": "Política exterior",
+   "tituloFrase": "Política exterior",
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "10.1",
+   "bloque": 10,
+   "titulo": "Medio ambiente",
+   "tituloFrase": "Medio ambiente",
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Bioética: Legalización inmediata de la donación mitocondrial",
+   "tituloFrase": "Bioética: Legalización inmediata de la donación mitocondrial",
+   "texto": "– Aplicación inmediata: Legalización inmediata de la donación mitocondrial.\n\n– Primera legislatura: Desideologización de la normativa bioética.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Eutanasia: Legalización con garantías, testamento vital efectivo",
+   "tituloFrase": "Eutanasia: Legalización con garantías, testamento vital efectivo",
+   "texto": "– Aplicación inmediata: Legalización con garantías, testamento vital efectivo.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Objeción de conciencia: Pleno derecho a objetar ante las cuestiones bioéticas",
+   "tituloFrase": "Objeción de conciencia: Pleno derecho a objetar ante las cuestiones bioéticas",
+   "texto": "– Aplicación inmediata: Pleno derecho a objetar ante las cuestiones bioéticas.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Maternidad subrogada: Legalización tanto interna como exterior",
+   "tituloFrase": "Maternidad subrogada: Legalización tanto interna como exterior",
+   "texto": "– Aplicación inmediata: Legalización tanto interna como exterior.\n\n– Primera legislatura: Acción diplomática contra las trabas.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Adopción: Flexibilización drástica de procedimientos",
+   "tituloFrase": "Adopción: Flexibilización drástica de procedimientos",
+   "texto": "– Aplicación inmediata: Flexibilización drástica de procedimientos.\n\n– Primera legislatura: Diplomacia activa pro libertad de adopción.\n\n– En 2-3 legislaturas más: Fin del monopolio estatal en la gestión.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Custodia compartida: Asignación por defecto, salvo decisión judicial basada en el acuerdo de las partes, motivos…",
+   "tituloFrase": "Custodia compartida: Asignación por defecto, salvo decisión judicial basada en el acuerdo de las partes, motivos…",
+   "texto": "– Aplicación inmediata: Asignación por defecto, salvo decisión judicial basada en el acuerdo de las partes, motivos tutelares u otros.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Libertad educativa: Libertad de ideario, currículo y lenguas en cada escuela",
+   "tituloFrase": "Libertad educativa: Libertad de ideario, currículo y lenguas en cada escuela",
+   "texto": "– Aplicación inmediata: Libertad de ideario, currículo y lenguas en cada escuela. Plan de devolución a la sociedad civil y cheque escolar.\n\n– Primera legislatura: Privatización de las escuelas, prioritariamente a pymes y cooperativas de su personal actual.\n\n– En 2-3 legislaturas más: Supresión de la injerencia estatal en los planes de estudios.\n\n– Largo plazo: Fin del carácter forzoso de la enseñanza.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Enseñanza en el hogar: Legalización y marco jurídico ad hoc tras diálogo con las familias afectadas y los expertos",
+   "tituloFrase": "Enseñanza en el hogar: Legalización y marco jurídico ad hoc tras diálogo con las familias afectadas y los expertos",
+   "texto": "– Aplicación inmediata: Legalización y marco jurídico ad hoc tras diálogo con las familias afectadas y los expertos.\n\n– Primera legislatura: Política de asilo a las familias homeschoolers exiliadas de países donde está prohibido.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "familias",
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Idioma: Abolición de privilegios normativos a cualquier lengua",
+   "tituloFrase": "Idioma: Abolición de privilegios normativos a cualquier lengua",
+   "texto": "– Aplicación inmediata: Abolición de privilegios normativos a cualquier lengua.\n\n– Primera legislatura: Garantía de neutralidad lingüística del Estado.\n\n– En 2-3 legislaturas más: Supresión del concepto de lengua oficial.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Drogas: Legalización unilateral del cannabis y de las demás drogas llamadas “blandas”, con garantías al consumidor",
+   "tituloFrase": "Drogas: Legalización unilateral del cannabis y de las demás drogas llamadas “blandas”, con garantías al consumidor",
+   "texto": "– Aplicación inmediata: Legalización unilateral del cannabis y de las demás drogas llamadas “blandas”, con garantías al consumidor.\n\n– Primera legislatura: Diplomacia antiprohibicionista y anuncio de legalización unilateral en cinco años.\n\n– En 2-3 legislaturas más: Legalización coordinada o, en caso necesario, unilateral de todas las drogas.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "En cinco años",
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Prostitución: Legalización y marco jurídico ad hoc tras dialogar con las personas afectadas para incorporar su visión a…",
+   "tituloFrase": "Prostitución: Legalización y marco jurídico ad hoc tras dialogar con las personas afectadas para incorporar su visión a…",
+   "texto": "– Aplicación inmediata: Legalización y marco jurídico ad hoc tras dialogar con las personas afectadas para incorporar su visión a la norma.\n\n– Primera legislatura: Acción diplomática a favor de la legalización y contra la trata de personas.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Internet: Derogación de la ley Sinde-Wert",
+   "tituloFrase": "Internet: Derogación de la ley Sinde-Wert",
+   "texto": "– Aplicación inmediata: Derogación de la ley Sinde-Wert.\n\n– Primera legislatura: Eliminación de controles estatales. Ley de libertad online y derecho de encriptación.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "Ley Sinde-Wert"
+  },
+  {
+   "n": 13,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Derechos civiles: Derogación de la “ley mordaza” y de las medidas que vulneran la inviolabilidad del domicilio",
+   "tituloFrase": "Derechos civiles: Derogación de la “ley mordaza” y de las medidas que vulneran la inviolabilidad del domicilio",
+   "texto": "– Aplicación inmediata: Derogación de la “ley mordaza” y de las medidas que vulneran la inviolabilidad del domicilio.\n\n– Primera legislatura: Refuerzo jurídico general de los derechos civiles del individuo frente al Estado.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "«Ley mordaza»"
+  },
+  {
+   "n": 14,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Residentes legales: Sufragio activo y pasivo en todos los comicios",
+   "tituloFrase": "Residentes legales: Sufragio activo y pasivo en todos los comicios",
+   "texto": "– Aplicación inmediata: Sufragio activo y pasivo en todos los comicios.\n\n– Primera legislatura: Plena equiparación de derechos y deberes.\n\n– En 2-3 legislaturas más: Nacionalidad automática por residencia.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Políticas de igualdad: Abolición de todas las cuotas y subvenciones por edad, género, extracción étnica, creencias, etc",
+   "tituloFrase": "Políticas de igualdad: Abolición de todas las cuotas y subvenciones por edad, género, extracción étnica, creencias, etc",
+   "texto": "– Aplicación inmediata: Abolición de todas las cuotas y subvenciones por edad, género, extracción étnica, creencias, etc.\n\n– Primera legislatura: Tramitación parlamentaria de una reforma que impida toda discriminación penal por sexos.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 1,
+   "titulo": "Personas LGBTI: Mantenimiento de los avances en esta materia",
+   "tituloFrase": "Personas LGBTI: Mantenimiento de los avances en esta materia",
+   "texto": "– Aplicación inmediata: Mantenimiento de los avances en esta materia.\n\n– Primera legislatura: Acción diplomática en apoyo de sus derechos.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Derechos del paciente: Respeto a la plena libertad de elección de los pacientes y a los acuerdos privados entre estos y…",
+   "tituloFrase": "Derechos del paciente: Respeto a la plena libertad de elección de los pacientes y a los acuerdos privados entre estos y…",
+   "texto": "– Aplicación inmediata: Respeto a la plena libertad de elección de los pacientes y a los acuerdos privados entre estos y los profesionales.\n\n– Primera legislatura: Reforma legislativa para la simplificación de las regulaciones sanitarias y farmacológicas.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Seguridad personal: Reconocimiento del derecho a la autodefensa de las personas y liberalización de la seguridad privada",
+   "tituloFrase": "Seguridad personal: Reconocimiento del derecho a la autodefensa de las personas y liberalización de la seguridad privada",
+   "texto": "– Aplicación inmediata: Reconocimiento del derecho a la autodefensa de las personas y liberalización de la seguridad privada.\n\n– Primera legislatura: Reforma legislativa que mejore los derechos del ciudadano frente a sus agresores.\n\n– En 2-3 legislaturas más: Flexibilización de la tenencia de armas conforme al modelo de controles suizo.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Servicios esenciales: Educación, sanidad, etc.: Inicio de la transición al sistema de cheque escolar/sanitario para las…",
+   "tituloFrase": "Servicios esenciales: Educación, sanidad, etc.: Inicio de la transición al sistema de cheque escolar/sanitario para las…",
+   "texto": "– Aplicación inmediata: Inicio de la transición al sistema de cheque escolar/sanitario para las rentas bajas, y a la devolución de los servicios a la sociedad civil.\n\n– Primera legislatura: Privatización social de estos servicios: pymes y cooperativas de padres y profesores, de médicos, etc.\n\n– En 2-3 legislaturas más: Completa desestatalización de los servicios esenciales, gestionados autónomamente por la sociedad civil.\n\n– Largo plazo: Preparación para la sustitución por sistemas privados de ayuda mutua.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Pensiones: Comienzo de la transición a un sistema basado en la capitalización individualizada privada, con un fondo para…",
+   "tituloFrase": "Pensiones: Comienzo de la transición a un sistema basado en la capitalización individualizada privada, con un fondo para…",
+   "texto": "– Aplicación inmediata: Comienzo de la transición a un sistema basado en la capitalización individualizada privada, con un fondo para cotizar por quien no pueda.\n\n– Primera legislatura: Reforma legislativa y constitucional para el cambio de sistema. Plan de transición que respete los derechos adquiridos.\n\n– En 2-3 legislaturas más: Finalización de la transición. Sistema plenamente privado.\n\n– Largo plazo: Preparación para la eliminación del carácter obligatorio de la previsión.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Previsión del desempleo: Implantación del sistema de “mochila austriaca” para indemnización y subsidio, con opciones de…",
+   "tituloFrase": "Previsión del desempleo: Implantación del sistema de “mochila austriaca” para indemnización y subsidio, con opciones de…",
+   "texto": "– Aplicación inmediata: Implantación del sistema de “mochila austriaca” para indemnización y subsidio, con opciones de cobro de golpe y de recuperación del fondo no usado al jubilarse.\n\n– Primera legislatura: Reforma legislativa y constitucional para el cambio de sistema, pasando a ser el fondo de cada trabajador propiedad inalienable.\n\n– En 2-3 legislaturas más: Paulatina reducción de la aportación obligatoria e incentivo fiscal a la aportación adicional voluntaria.\n\n– Largo plazo: Preparación para eliminar la parte obligatoria de la contribución al fondo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Reforma judicial: Abolición del CGPJ y sustitución por órganos internos de gobierno emanados de la propia carrera judicial",
+   "tituloFrase": "Reforma judicial: Abolición del CGPJ y sustitución por órganos internos de gobierno emanados de la propia carrera judicial",
+   "texto": "– Aplicación inmediata: Abolición del CGPJ y sustitución por órganos internos de gobierno emanados de la propia carrera judicial.\n\n– Primera legislatura: Sustitución del TC por el control de la constitucionalidad en la Justicia ordinaria.\n\n– En 2-3 legislaturas más: Impulso al arbitraje privado en las áreas idóneas del Derecho, como el mercantil.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Ministerio fiscal: Nombramiento de un Fiscal General independiente",
+   "tituloFrase": "Ministerio fiscal: Nombramiento de un Fiscal General independiente",
+   "texto": "– Aplicación inmediata: Nombramiento de un Fiscal General independiente.\n\n– Primera legislatura: Reforma para la plena despolitización.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Registros y notariado: Inicio de una reforma liberalizadora",
+   "tituloFrase": "Registros y notariado: Inicio de una reforma liberalizadora",
+   "texto": "– Aplicación inmediata: Inicio de una reforma liberalizadora. Fin de la obligatoriedad de notarización en los casos posibles.\n\n– Primera legislatura: Coste de servicios notariales independiente del monto de las operaciones.\n\n– En 2-3 legislaturas más: Culminación de la transición y libre mercado notarial.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Corrupción: De forma inmediata, auditoría general del problema para informar un plan anticorrupción a aprobar en la…",
+   "tituloFrase": "Corrupción: De forma inmediata, auditoría general del problema para informar un plan anticorrupción a aprobar en la…",
+   "texto": "– Aplicación inmediata: De forma inmediata, auditoría general del problema para informar un plan anticorrupción a aprobar en la primera parte de la legislatura.\n\n– Primera legislatura: Ejecución del plan, basado en la reducción de poder, discrecionalidad y presupuesto de los políticos, y por tanto del posibles cohechos.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Partidos políticos: Sustitución de toda financiación pública por la privada, pero transparente y deducible mientras…",
+   "tituloFrase": "Partidos políticos: Sustitución de toda financiación pública por la privada, pero transparente y deducible mientras…",
+   "texto": "– Aplicación inmediata: Sustitución de toda financiación pública por la privada, pero transparente y deducible mientras persista el marco fiscal actual.\n\n– Primera legislatura: Reforma legislativa para reforzar los derechos de los afiliados y el debido procedimiento.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Marco electoral: Eliminación de todas las exigencias de avales, y de los umbrales de asignación de representación",
+   "tituloFrase": "Marco electoral: Eliminación de todas las exigencias de avales, y de los umbrales de asignación de representación",
+   "texto": "– Aplicación inmediata: Eliminación de todas las exigencias de avales, y de los umbrales de asignación de representación.\n\n– Primera legislatura: Reforma para el voto directo a personas, sin listas, garantizando el voto por prioridad.\n\n– En 2-3 legislaturas más: Parlamentarios con dedicación parcial, sin sueldo en la mayoría de los casos.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Tercer Sector: Congelación de todas las subvenciones",
+   "tituloFrase": "Tercer Sector: Congelación de todas las subvenciones",
+   "texto": "– Aplicación inmediata: Congelación de todas las subvenciones.\n\n– Primera legislatura: Reforma e inicio de una transición hacia la financiación ciudadana con alta deducción (mientras persista el marco fiscal actual).\n\n– En 2-3 legislaturas más: Culminación de la transición, erradicación de toda asignación presupuestaria.\n\n– Largo plazo: Tercer Sector libre de dirigismo vía subvenciones.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Jefatura del Estado: Consulta a la ciudadanía (formalmente no vinculante) sobre su preferencia por una u otra forma de Estado",
+   "tituloFrase": "Jefatura del Estado: Consulta a la ciudadanía (formalmente no vinculante) sobre su preferencia por una u otra forma de Estado",
+   "texto": "– Aplicación inmediata: Consulta a la ciudadanía (formalmente no vinculante) sobre su preferencia por una u otra forma de Estado.\n\n– Primera legislatura: En virtud del resultado, inicio del trámite de reforma total del título II de la Constitución.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Defensor del Pueblo y Consejo de Estado: Auditoría de ambas instituciones y de sus homólogas de ámbito autonómico, y…",
+   "tituloFrase": "Defensor del Pueblo y Consejo de Estado: Auditoría de ambas instituciones y de sus homólogas de ámbito autonómico, y…",
+   "texto": "– Aplicación inmediata: Auditoría de ambas instituciones y de sus homólogas de ámbito autonómico, y preparación para el cierre.\n\n– Primera legislatura: Reforma legislativa para la disolución de las instituciones de esta naturaleza.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Modelo territorial: Inicio del plan de reforma en clave federal, con plena libertad de circulación y asentamiento de…",
+   "tituloFrase": "Modelo territorial: Inicio del plan de reforma en clave federal, con plena libertad de circulación y asentamiento de…",
+   "texto": "– Aplicación inmediata: Inicio del plan de reforma en clave federal, con plena libertad de circulación y asentamiento de personas, bienes, capitales, servicios y datos.\n\n– Primera legislatura: Reforma constitucional federalista, con plena autonomía fiscal y con un senado orientado a la gestión de las relaciones interterritoriales.\n\n– En 2-3 legislaturas más: Flexibilización de los cambios internos de adscripción de los territorios.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 2,
+   "titulo": "Municipios y provincias: Contención del gasto y plan de eliminación del déficit",
+   "tituloFrase": "Municipios y provincias: Contención del gasto y plan de eliminación del déficit",
+   "texto": "– Aplicación inmediata: Contención del gasto y plan de eliminación del déficit. Eliminación de los “servicios impropios”.\n\n– Primera legislatura: Plan de fusiones locales voluntarias y de supresión de las diputaciones provinciales.\n\n– En 2-3 legislaturas más: Privatización en la segunda legislatura de todas las empresas públicas municipales.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Ingeniería social: Cese de toda intervención estatal en materia de valores",
+   "tituloFrase": "Ingeniería social: Cese de toda intervención estatal en materia de valores",
+   "texto": "– Aplicación inmediata: Cese de toda intervención estatal en materia de valores.\n\n– Primera legislatura: Ley de neutralidad ideológica del Estado.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Entidades de gestión: Auditoría general de todas las entidades de gestión de derechos de autores, editores,…",
+   "tituloFrase": "Entidades de gestión: Auditoría general de todas las entidades de gestión de derechos de autores, editores,…",
+   "texto": "– Aplicación inmediata: Auditoría general de todas las entidades de gestión de derechos de autores, editores, reprográficos, etc.\n\n– Primera legislatura: Abolición de toda adscripción obligatoria a estas entidades, y fin de sus privilegios.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Financiación de la cultura: Plan de supresión paulatina de las subvenciones y sustitución ordenada por un marco de montos…",
+   "tituloFrase": "Financiación de la cultura: Plan de supresión paulatina de las subvenciones y sustitución ordenada por un marco de montos…",
+   "texto": "– Aplicación inmediata: Plan de supresión paulatina de las subvenciones y sustitución ordenada por un marco de montos equivalentes en mecenazgo ciudadano libre.\n\n– Primera legislatura: Ley de mecenazgo ciudadano plenamente deducible con tope muy alto, sin dirigismo, mientras persista el marco fiscal actual.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Medios públicos: Nombramiento inicial de gestores independientes y despolitización de los medios públicos",
+   "tituloFrase": "Medios públicos: Nombramiento inicial de gestores independientes y despolitización de los medios públicos",
+   "texto": "– Aplicación inmediata: Nombramiento inicial de gestores independientes y despolitización de los medios públicos.\n\n– Primera legislatura: Privatización de todos los medios públicos y plena liberalización del sector.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Medios privados: Congelación de subvenciones y publicidad institucional",
+   "tituloFrase": "Medios privados: Congelación de subvenciones y publicidad institucional",
+   "texto": "– Aplicación inmediata: Congelación de subvenciones y publicidad institucional.\n\n– Primera legislatura: Abolición de las subvenciones.\n\n– En 2-3 legislaturas más: Eliminación de la publicidad institucional.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Nuevas pymes: Fuerte reducción de trámites y costes por vía ejecutiva",
+   "tituloFrase": "Nuevas pymes: Fuerte reducción de trámites y costes por vía ejecutiva",
+   "texto": "– Aplicación inmediata: Fuerte reducción de trámites y costes por vía ejecutiva.\n\n– Primera legislatura: Simplificación mediante reforma legislativa.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 39,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Hostelería: Supresión de normas sobre tabaco y otras injerencias",
+   "tituloFrase": "Hostelería: Supresión de normas sobre tabaco y otras injerencias",
+   "texto": "– Aplicación inmediata: Supresión de normas sobre tabaco y otras injerencias.\n\n– Primera legislatura: Autoridad normativa de cada establecimiento.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Autónomos: Plan de eliminación de la cuota, y extrema simplificación de trámites",
+   "tituloFrase": "Autónomos: Plan de eliminación de la cuota, y extrema simplificación de trámites",
+   "texto": "– Aplicación inmediata: Plan de eliminación de la cuota, y extrema simplificación de trámites.\n\n– Primera legislatura: Eliminación de la cuota en una legislatura, con acogimiento a servicios básicos privados.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Primera legislatura",
+   "deroga": null
+  },
+  {
+   "n": 41,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Colegiación y cámaras de comercio: Abolición de la colegiación obligatoria y de toda obligación de inscripción en las cámaras",
+   "tituloFrase": "Colegiación y cámaras de comercio: Abolición de la colegiación obligatoria y de toda obligación de inscripción en las cámaras",
+   "texto": "– Aplicación inmediata: Abolición de la colegiación obligatoria y de toda obligación de inscripción en las cámaras.\n\n– Primera legislatura: Reforma constitucional para privatizar estas entidades y eliminar todo privilegio.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 42,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "E-commerce: Restauración del IVA del país vendedor",
+   "tituloFrase": "E-commerce: Restauración del IVA del país vendedor",
+   "texto": "– Aplicación inmediata: Restauración del IVA del país vendedor.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 43,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Crowdfunding: Abolición de las restricciones recientes",
+   "tituloFrase": "Crowdfunding: Abolición de las restricciones recientes",
+   "texto": "– Aplicación inmediata: Abolición de las restricciones recientes.\n\n– Primera legislatura: Eliminación de privilegios de la banca.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 44,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Consumo colaborativo: Eliminación de las numerosas trabas recientes",
+   "tituloFrase": "Consumo colaborativo: Eliminación de las numerosas trabas recientes",
+   "texto": "– Aplicación inmediata: Eliminación de las numerosas trabas recientes.\n\n– Primera legislatura: Ley de exención de trámites y tributos.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 45,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Pagos en efectivo: Restauración del libre pago en efectivo sin topes",
+   "tituloFrase": "Pagos en efectivo: Restauración del libre pago en efectivo sin topes",
+   "texto": "– Aplicación inmediata: Restauración del libre pago en efectivo sin topes.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 46,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Competencia low cost: Fin de trabas administrativas a servicios de bajo coste",
+   "tituloFrase": "Competencia low cost: Fin de trabas administrativas a servicios de bajo coste",
+   "texto": "– Aplicación inmediata: Fin de trabas administrativas a servicios de bajo coste.\n\n– Primera legislatura: Reforma general desreguladora.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 47,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Autoconsumo energético: Inmediata liberalización del autoconsumo",
+   "tituloFrase": "Autoconsumo energético: Inmediata liberalización del autoconsumo",
+   "texto": "– Aplicación inmediata: Inmediata liberalización del autoconsumo.\n\n– Primera legislatura: Eliminación de los privilegios de las eléctricas.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 48,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Sucesiones y donaciones: Abolición inmediata",
+   "tituloFrase": "Sucesiones y donaciones: Abolición inmediata",
+   "texto": "– Aplicación inmediata: Abolición inmediata. Eliminación de las plusvalías.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 49,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Patrimonio: Abolición inmediata",
+   "tituloFrase": "Patrimonio: Abolición inmediata",
+   "texto": "– Aplicación inmediata: Abolición inmediata.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Inmediato",
+   "deroga": null
+  },
+  {
+   "n": 50,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "IRPF: Plan de transición hacia la eliminación del IRPF, de forma paralela a la devolución de los servicios a la sociedad…",
+   "tituloFrase": "IRPF: Plan de transición hacia la eliminación del IRPF, de forma paralela a la devolución de los servicios a la sociedad…",
+   "texto": "– Aplicación inmediata: Plan de transición hacia la eliminación del IRPF, de forma paralela a la devolución de los servicios a la sociedad civil.\n\n– Primera legislatura: Objetivo: tipo único del 10% en la primera legislatura, con eliminación de deducciones.\n\n– En 2-3 legislaturas más: Objetivo del 5% en la segunda legislatura, y de eliminación del tributo en la tercera (servicios ya devueltos a la sociedad civil).",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Primera legislatura: Objetivo: tipo único del 10% en la primera legislatura, con eliminación de deducciones.",
+    "En 2-3 legislaturas más: Objetivo del 5% en la segunda legislatura, y de eliminación del tributo en la tercera (servicios ya devueltos a la sociedad civil)."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 51,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Cotizaciones sociales: Transición rápida hacia una reforma basada en el principio de proporcionalidad y en la simplificación",
+   "tituloFrase": "Cotizaciones sociales: Transición rápida hacia una reforma basada en el principio de proporcionalidad y en la simplificación",
+   "texto": "– Aplicación inmediata: Transición rápida hacia una reforma basada en el principio de proporcionalidad y en la simplificación.\n\n– Primera legislatura: Mantenimiento del régimen de cotizaciones para financiar la transición al sistema de pensiones por capitalización individualizada.\n\n– En 2-3 legislaturas más: Concluida la reforma de las pensiones, reducción acelerada de las cotizaciones.\n\n– Largo plazo: Eliminación de las cotizaciones sociales.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 52,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "IVA: Restauración inmediata del IVA del 15%, sin discriminación por tipología de bien o servicio",
+   "tituloFrase": "IVA: Restauración inmediata del IVA del 15%, sin discriminación por tipología de bien o servicio",
+   "texto": "– Aplicación inmediata: Restauración inmediata del IVA del 15%, sin discriminación por tipología de bien o servicio. Plan de reducción a largo plazo, único impuesto futuro.\n\n– Primera legislatura: Objetivo de reducción al 10% en la primera legislatura.\n\n– En 2-3 legislaturas más: Objetivo del 5% de IVA en la segunda legislatura o como máximo en la tercera.\n\n– Largo plazo: Estado mínimo sostenido con el 5% de IVA o, en caso posible, aún más reducido.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Aplicación inmediata: Restauración inmediata del IVA del 15%, sin discriminación por tipología de bien o servicio."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 53,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Sociedades: Plan de transición para la eliminación del impuestos de sociedades paralelamente a la devolución de servicios…",
+   "tituloFrase": "Sociedades: Plan de transición para la eliminación del impuestos de sociedades paralelamente a la devolución de servicios…",
+   "texto": "– Aplicación inmediata: Plan de transición para la eliminación del impuestos de sociedades paralelamente a la devolución de servicios a la sociedad civil.\n\n– Primera legislatura: Objetivo de: tipo único del 10% en la primera legislatura con eliminación de deducciones.\n\n– En 2-3 legislaturas más: Objetivo del 5% en la segunda legislatura, y de eliminación del tributo en la tercera (servicios ya devueltos a la sociedad civil).",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Primera legislatura: Objetivo de: tipo único del 10% en la primera legislatura con eliminación de deducciones."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 54,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Impuestos especiales: Contención y plan de bajada de todos los impuestos especiales, y especialmente a la energía y…",
+   "tituloFrase": "Impuestos especiales: Contención y plan de bajada de todos los impuestos especiales, y especialmente a la energía y…",
+   "texto": "– Aplicación inmediata: Contención y plan de bajada de todos los impuestos especiales, y especialmente a la energía y carburantes.\n\n– Primera legislatura: Reforma para la eliminación de los impuestos especiales en un máximo de dos legislaturas.\n\n– En 2-3 legislaturas más: Eliminados los impuestos especiales, estos productos se gravan sólo con el IVA.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 55,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Tasas: Auditoría de tasas para su simplificación",
+   "tituloFrase": "Tasas: Auditoría de tasas para su simplificación",
+   "texto": "– Aplicación inmediata: Auditoría de tasas para su simplificación.\n\n– Primera legislatura: Ley de tasas, preferibles a los impuestos. Tope tasado y coste real de los servicios.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 56,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Tope constitucional: Inicio de la reforma constitucional",
+   "tituloFrase": "Tope constitucional: Inicio de la reforma constitucional",
+   "texto": "– Aplicación inmediata: Inicio de la reforma constitucional.\n\n– Primera legislatura: Derecho a un tope definido a la carga tributaria de las personas física y jurídicas.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 57,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Competencia fiscal: Transición hacia una fiscalidad federal",
+   "tituloFrase": "Competencia fiscal: Transición hacia una fiscalidad federal",
+   "texto": "– Aplicación inmediata: Transición hacia una fiscalidad federal.\n\n– Primera legislatura: Inicio en la primera legislatura del proceso de reforma constitucional necesario.\n\n– En 2-3 legislaturas más: Sistema de conciertos económicos y haciendas propias en competencia.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 58,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Circulación de capitales: Elevación de los topes de declaración obligatoria",
+   "tituloFrase": "Circulación de capitales: Elevación de los topes de declaración obligatoria",
+   "texto": "– Aplicación inmediata: Elevación de los topes de declaración obligatoria.\n\n– Primera legislatura: Reforma para la liberalización del tránsito.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 59,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Canarias, Ceuta y Melilla: Plan de incorporación de las dos ciudades autónomas y del archipiélago al sector de centros…",
+   "tituloFrase": "Canarias, Ceuta y Melilla: Plan de incorporación de las dos ciudades autónomas y del archipiélago al sector de centros…",
+   "texto": "– Aplicación inmediata: Plan de incorporación de las dos ciudades autónomas y del archipiélago al sector de centros offshore.\n\n– Primera legislatura: Reforma de los tres estatutos y adecuación de los correspondientes marcos jurídico-fiscales.\n\n– En 2-3 legislaturas más: Plena capacidad operativa offshore de los tres territorios.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 60,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Moneda y patrón: Eliminación de restricciones al uso de moneda diferente de la oficial en todas las transacciones",
+   "tituloFrase": "Moneda y patrón: Eliminación de restricciones al uso de moneda diferente de la oficial en todas las transacciones",
+   "texto": "– Aplicación inmediata: Eliminación de restricciones al uso de moneda diferente de la oficial en todas las transacciones.\n\n– Primera legislatura: Reforma legal: eliminación del curso forzoso. Diplomacia en esta misma línea. Patrón oro para el euro y banca libre.\n\n– En 2-3 legislaturas más: Mantenimiento (para el Estado) de un euro con patrón oro, o salida del mismo. Banca totalmente libre para el sector privado.\n\n– Largo plazo: Privatización de la moneda estatal.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 61,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Banca central: Flexibilización normativa unilateral frente al BCE y los organismos monetarios multilaterales",
+   "tituloFrase": "Banca central: Flexibilización normativa unilateral frente al BCE y los organismos monetarios multilaterales",
+   "texto": "– Aplicación inmediata: Flexibilización normativa unilateral frente al BCE y los organismos monetarios multilaterales.\n\n– Primera legislatura: Diplomacia abolicionista y anuncio de abolición unilateral en diez años.\n\n– En 2-3 legislaturas más: Abolición del carácter oficial del BdE y desanclaje del sistema multilateral.\n\n– Largo plazo: Privatización o cierre del banco actualmente central. Libertad monetaria plena.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "En diez años",
+   "deroga": null
+  },
+  {
+   "n": 62,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Cibermonedas: Eliminación de cualquier traba a Bitcoin y a las demás cibermonedas distribuidas",
+   "tituloFrase": "Cibermonedas: Eliminación de cualquier traba a Bitcoin y a las demás cibermonedas distribuidas",
+   "texto": "– Aplicación inmediata: Eliminación de cualquier traba a Bitcoin y a las demás cibermonedas distribuidas.\n\n– Primera legislatura: Reconocimiento legal de las cibermonedas.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 63,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Deuda y déficit: Contención inicial de la deuda pública y del déficit",
+   "tituloFrase": "Deuda y déficit: Contención inicial de la deuda pública y del déficit",
+   "texto": "– Aplicación inmediata: Contención inicial de la deuda pública y del déficit.\n\n– Primera legislatura: Plan de reducción de la deuda de todas las administraciones públicas.\n\n– En 2-3 legislaturas más: Acción coordinada exterior para acabar con la calificación forzosa de deuda.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 64,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Sector primario: Liberalización unilateral hasta el límite posible dentro de nuestros compromisos europeos e internacionales",
+   "tituloFrase": "Sector primario: Liberalización unilateral hasta el límite posible dentro de nuestros compromisos europeos e internacionales",
+   "texto": "– Aplicación inmediata: Liberalización unilateral hasta el límite posible dentro de nuestros compromisos europeos e internacionales.\n\n– Primera legislatura: Intensa diplomacia abolicionista de la PAC en el seno de la UE.\n\n– En 2-3 legislaturas más: Eliminación de la PAC o desenganche ordenado de la misma.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 65,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Sector energético: Reorientación inicial de la política en torno a energías competitivas como el carbón y el fracking, y…",
+   "tituloFrase": "Sector energético: Reorientación inicial de la política en torno a energías competitivas como el carbón y el fracking, y…",
+   "texto": "– Aplicación inmediata: Reorientación inicial de la política en torno a energías competitivas como el carbón y el fracking, y abolición de todas las subvenciones a cualquier tipo de energía.\n\n– Primera legislatura: Plan de liberalización general en seis años. Fin del monopolio de Red Eléctrica, y cierre.\n\n– En 2-3 legislaturas más: Culminación de la liberalización del sector energético en la segunda legislatura.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "En seis años",
+   "deroga": null
+  },
+  {
+   "n": 66,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Crédito público: Abolición del ICO y de toda entidad pública de crédito",
+   "tituloFrase": "Crédito público: Abolición del ICO y de toda entidad pública de crédito",
+   "texto": "– Aplicación inmediata: Abolición del ICO y de toda entidad pública de crédito.\n\n– Primera legislatura: Prohibición legislativa de toda forma de crédito público al sector privado.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 67,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Sector financiero: Flexibilización de los requisitos de constitución de entidades bancarias, y eliminación de las trabas…",
+   "tituloFrase": "Sector financiero: Flexibilización de los requisitos de constitución de entidades bancarias, y eliminación de las trabas…",
+   "texto": "– Aplicación inmediata: Flexibilización de los requisitos de constitución de entidades bancarias, y eliminación de las trabas a la libre competencia en el sector financiero.\n\n– Primera legislatura: Inicio de un proceso de reforma liberalizadora y pro competencia. Impulso a la misma también en el marco europeo y global.\n\n– En 2-3 legislaturas más: Culminación del proceso de reformas, en caso necesario unilaterales.\n\n– Largo plazo: Libre provisión de servicios en el sector financiero, sin trabas ni privilegios.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 68,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Otros sectores: Plan de liberalización general de la economía",
+   "tituloFrase": "Otros sectores: Plan de liberalización general de la economía",
+   "texto": "– Aplicación inmediata: Plan de liberalización general de la economía.\n\n– Primera legislatura: Fin del plan en la primera legislatura.\n\n– En 2-3 legislaturas más: Segundo plan para resquicios, en su caso.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 69,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Subvención y rescate a empresas privadas: Congelación inmediata y plan de reducción acelerada",
+   "tituloFrase": "Subvención y rescate a empresas privadas: Congelación inmediata y plan de reducción acelerada",
+   "texto": "– Aplicación inmediata: Congelación inmediata y plan de reducción acelerada. Prohibición del rescate a bancos, empresas o sectores.\n\n– Primera legislatura: Supresión de las subvenciones en una legislatura, y prohibición posterior.\n\n– En 2-3 legislaturas más: Acción en la UE contra las subvenciones a bancos y empresas, y los rescates.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 70,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Empresas públicas: Plan de venta o cierre de todas las empresas",
+   "tituloFrase": "Empresas públicas: Plan de venta o cierre de todas las empresas",
+   "texto": "– Aplicación inmediata: Plan de venta o cierre de todas las empresas.\n\n– Primera legislatura: Culminación del plan (administración central).\n\n– En 2-3 legislaturas más: Ejecución (resto de niveles territoriales).",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 71,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Suelo público: Plan de subasta de todos los terrenos no usados y de racionalización de necesidades inmobiliarias estatales",
+   "tituloFrase": "Suelo público: Plan de subasta de todos los terrenos no usados y de racionalización de necesidades inmobiliarias estatales",
+   "texto": "– Aplicación inmediata: Plan de subasta de todos los terrenos no usados y de racionalización de necesidades inmobiliarias estatales.\n\n– Primera legislatura: Reforma legislativa para la limitación de la titularidad estatal de inmuebles.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 72,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Comercio internacional: Máxima apertura comercial en el marco europeo actual",
+   "tituloFrase": "Comercio internacional: Máxima apertura comercial en el marco europeo actual",
+   "texto": "– Aplicación inmediata: Máxima apertura comercial en el marco europeo actual.\n\n– Primera legislatura: Diplomacia: apertura comercial plena (UE).\n\n– En 2-3 legislaturas más: Abolición de trabas o salida del marco UE.\n\n– Largo plazo: Desarme arancelario general.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 73,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Reforma laboral: liberalización: Abolición del Salario Mínimo Interprofesional",
+   "tituloFrase": "Reforma laboral: liberalización: Abolición del Salario Mínimo Interprofesional",
+   "texto": "– Aplicación inmediata: Abolición del Salario Mínimo Interprofesional.\n\n– Primera legislatura: Reforma liberalizadora, fin de la negociación colectiva forzosa, libertad de contratos.\n\n– En 2-3 legislaturas más: Consolidación de un mercado de trabajo plenamente libre.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 74,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Reforma laboral: previsión del desempleo: Plan de implantación de la “mochila austriaca” en sustitución del actual…",
+   "tituloFrase": "Reforma laboral: previsión del desempleo: Plan de implantación de la “mochila austriaca” en sustitución del actual…",
+   "texto": "– Aplicación inmediata: Plan de implantación de la “mochila austriaca” en sustitución del actual sistema de gestión del desempleo.\n\n– Primera legislatura: Reforma legislativa para la culminación del plan en el plazo de la primera legislatura.\n\n– En 2-3 legislaturas más: Consolidación de un marco de previsión del desempleo completamente libre.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 75,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Política de defensa: Auditoría del gasto militar e inicio de un plan de reducción del mismo",
+   "tituloFrase": "Política de defensa: Auditoría del gasto militar e inicio de un plan de reducción del mismo",
+   "texto": "– Aplicación inmediata: Auditoría del gasto militar e inicio de un plan de reducción del mismo.\n\n– Primera legislatura: Fin de las misiones exteriores y comunicación exterior de la no disponibilidad futura salvo en casos excepcionales a regular por ley.\n\n– En 2-3 legislaturas más: Reorientación de la defensa en un marco estrictamente territorial.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 76,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Neutralidad activa: Inicio de la transición hacia una política de neutralidad",
+   "tituloFrase": "Neutralidad activa: Inicio de la transición hacia una política de neutralidad",
+   "texto": "– Aplicación inmediata: Inicio de la transición hacia una política de neutralidad.\n\n– Primera legislatura: Inicio del plan de salida de la estructura militar de la OTAN.\n\n– En 2-3 legislaturas más: Implementación de la salida de la estructura militar de la OTAN.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 77,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Gibraltar: Fin tanto de la colonización como de la reivindicación",
+   "tituloFrase": "Gibraltar: Fin tanto de la colonización como de la reivindicación",
+   "texto": "– Aplicación inmediata: Fin tanto de la colonización como de la reivindicación.\n\n– Primera legislatura: Microestado vinculado mediante tratado.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 78,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Sáhara Occidental: Intensificación de la acción diplomática para la celebración de un referéndum de autodeterminación",
+   "tituloFrase": "Sáhara Occidental: Intensificación de la acción diplomática para la celebración de un referéndum de autodeterminación",
+   "texto": "– Aplicación inmediata: Intensificación de la acción diplomática para la celebración de un referéndum de autodeterminación.\n\n– Primera legislatura: Reforma legal para reconocer la nacionalidad a los antiguos ciudadanos de la provincia.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 79,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Fincas estatales: Valoración y plan de enajenación de todas las fincas de caza y espacios asimilables de carácter estatal",
+   "tituloFrase": "Fincas estatales: Valoración y plan de enajenación de todas las fincas de caza y espacios asimilables de carácter estatal",
+   "texto": "– Aplicación inmediata: Valoración y plan de enajenación de todas las fincas de caza y espacios asimilables de carácter estatal.\n\n– Primera legislatura: Culminación del plan en la primera legislatura.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 80,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Espacios protegidos: Análisis del valor económico y de los servicios ecosistémicos de los espacios protegidos: protección…",
+   "tituloFrase": "Espacios protegidos: Análisis del valor económico y de los servicios ecosistémicos de los espacios protegidos: protección…",
+   "texto": "– Aplicación inmediata: Análisis del valor económico y de los servicios ecosistémicos de los espacios protegidos: protección ante avenidas, biodiversidad, captación de CO2 y agua, etc.\n\n– Primera legislatura: Privatización de los espacios protegidos, que inicialmente se orientará prioritariamente a organizaciones conservacionistas.\n\n– En 2-3 legislaturas más: Tras un periodo inicial, apertura de los espacios restantes, en su caso, a cualquier otra clase de oferentes.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
 }
