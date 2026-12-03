@@ -24,7 +24,10 @@ export const MUNICIPAL_PROGRAM_ELECTIONS = {
       sections: [],
     } satisfies ElectionInfo,
     keyFindingsByParty: findings2023,
-    downloadFileNames: { erc: 'programa-erc-am-programa-marc-municipals-2023.pdf' } as Record<string, string>,
+    downloadFileNames: {
+      erc: 'programa-erc-am-programa-marc-municipals-2023.pdf',
+      upn: 'programa-upn-foral-municipal-2023.pdf',
+    } as Record<string, string>,
   },
 };
 
