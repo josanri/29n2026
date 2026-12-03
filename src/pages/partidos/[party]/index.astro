@@ -225,6 +225,16 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
                 <p class="stop__as">Se presentó como <b>{he.program.acronym}</b> ({he.program.partyName}).</p>
               )}
 
+              {app.municipalProgram && (
+                <>
+                  <p class="stop__as">Se presentó como <b>{app.municipalProgram.acronym}</b> ({app.municipalProgram.partyName}).</p>
+                  <div class="stop__prog">
+                    <p class="stop__kicker">Programa analizado</p>
+                    <h3 class="stop__program">{app.municipalProgram.name}</h3>
+                  </div>
+                </>
+              )}
+
               {he?.program.hasProgram && (
                 <div class="stop__prog">
                   <p class="stop__kicker">Programa analizado</p>
@@ -289,6 +299,15 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
                       <a class="stop__link" href={he.ctx.routes.measures(he.program.id)}>Medidas</a>
                     )}
                     <a class="stop__link" href={he.ctx.routes.results()}>Resultados</a>
+                  </>
+                ) : app.municipalProgram ? (
+                  <>
+                    <a class="stop__cta" href={app.municipalProgram.href}>
+                      <span>Ver programa</span>
+                      <Icon name="arrow-right" inline />
+                    </a>
+                    <a class="stop__link" href={app.municipalProgram.measuresHref}>Medidas</a>
+                    <a class="stop__link" href={app.href}>Resultados</a>
                   </>
                 ) : (
                   <a class="stop__cta" href={app.href}>

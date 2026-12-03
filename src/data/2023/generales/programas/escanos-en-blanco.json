@@ -1,26 +1,68 @@
 {
  "id": "escanos-en-blanco",
  "partido": "Escaños en Blanco",
- "siglas": "ESCAÑOS EN BLANCO",
+ "siglas": "EB",
+ "observaciones": [
+  "La web del partido publicaba este programa sin nombrar una elección concreta. El enlace va a la copia del Internet Archive del 8 de marzo de 2023, anterior a la convocatoria del 23J.",
+  "La categoría principal es una asignación editorial."
+ ],
+ "vacio": false,
  "color": "#000000",
  "colorClaro": "#FFFFFF",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "programa": "Programa electoral de artículo único",
+ "subtitulo": "No tomar posesión del cargo y dejar el escaño vacío",
  "elecciones": "Elecciones generales · 23 de julio de 2023",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "tipoDocumento": "web",
+ "origenMedidas": "web",
+ "pdf": "https://web.archive.org/web/20230308145618/http://escanos.org/programa-electoral/",
+ "fechaFuente": "2023-03-08",
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
  "presentacion": {
-  "titulo": "",
+  "titulo": "Artículo único",
   "texto": ""
  },
  "cifras": [],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": []
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Artículo único",
+   "lema": "No tomaremos posesión del cargo",
+   "cita": "",
+   "intro": ""
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Artículo único",
+   "tituloFrase": "Dejar el escaño vacío",
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "titulo": "No tomaremos posesión del cargo",
+   "tituloFrase": "Dejar el escaño vacío y renunciar a su remuneración",
+   "texto": "Nuestros candidatos, si resultan elegidos, no adquirirán la condición plena de diputado. Al no ejercer como tales, no tendrán derecho a ningún tipo de remuneración económica en forma de sueldo, dietas o complementos.\n\nAsimismo, el partido Escaños en Blanco ni solicitará ni aceptará subvenciones públicas (en particular las adjudicables por escaños, votos y envío de propaganda electoral).\n\nCon este programa deseamos visibilizar y hacer eficaz, mediante los correspondientes escaños vacíos, la voluntad de los electores que no están conformes con el sistema representativo vigente y/o no se encuentran representados por ninguna de las formaciones políticas que concurren a las elecciones, formalizando así su opinión dentro de los parlamentos en igualdad de condiciones con el resto de votantes.\n\nLa fundamentación ideológica está expresada en nuestro Manifiesto, que recoge la propia disolución del partido cuando el voto en blanco se traduzca en escaños vacíos.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null,
+   "fuente": "https://web.archive.org/web/20230308145618/http://escanos.org/programa-electoral/"
+  }
+ ]
 }

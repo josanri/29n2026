@@ -40,6 +40,7 @@ import * as congress2023 from '@/data/2023/generales/congreso';
 import * as senate2023 from '@/data/2023/generales/senado';
 import * as results2023 from '@/data/2023/generales/resultados';
 import * as calendar2023 from '@/data/2023/generales/calendario';
+import * as analysis2023 from '@/data/2023/generales/analysis';
 import presence2023Raw from '@/data/2023/generales/presencia.json';
 
 export type HistoricalElectionId =
@@ -335,7 +336,7 @@ function build2023(): GeneralElectionContext {
       officialSite: calendar2023.OFFICIAL_SITE,
       officialResultsSite: calendar2023.OFFICIAL_RESULTS_SITE,
     },
-    keyFindingsByParty: {},
+    keyFindingsByParty: analysis2023.keyFindingsByParty,
     downloadFileNames: {},
     summaryDownloadFileName: '',
     features: {

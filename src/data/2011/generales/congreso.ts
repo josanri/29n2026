@@ -14,7 +14,7 @@ export const congressGroups: CongressGroup[] = [
   { id: "ciu", acronym: "CiU", name: "Convergència i Unió", seatsNow: 16, seats2023: 16, color: "#1b4f9c" },
   { id: "upyd", acronym: "UPyD", name: "Unión, Progreso y Democracia", seatsNow: 5, seats2023: 5, color: "#e91e8c" },
   { id: "fac", acronym: "FAC", name: "Foro Asturias", seatsNow: 1, seats2023: 1, color: "#1e40af" },
-  { id: "x-esquerra", acronym: "ESQUERRA", name: "ESQUERRA", seatsNow: 3, seats2023: 3, color: "#8c8c8c" },
-  { id: "x-cc-nc-pnc", acronym: "CC-NC-PNC", name: "CC-NC-PNC", seatsNow: 2, seats2023: 2, color: "#8c8c8c" },
+  { id: "x-esquerra", acronym: "ESQUERRA", name: "ESQUERRA", seatsNow: 3, seats2023: 3, color: "#ffa51f" },
+  { id: "x-cc-nc-pnc", acronym: "CC-NC-PNC", name: "CC-NC-PNC", seatsNow: 2, seats2023: 2, color: "#f4d03f" },
   { id: "pp", acronym: "PP", name: "Partido Popular", seatsNow: 186, seats2023: 186, color: "#1d84ce" },
 ];

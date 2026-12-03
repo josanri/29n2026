@@ -8,6 +8,7 @@ import { categoryById, leverById, targetGroupById } from '@/lib/taxonomy';
 import { normalizeForSearch, splitParagraphs } from '@/lib/format';
 import { blockColor } from '@/lib/blocks';
 import { partyScaleStyle, readableTextColor } from '@/lib/color';
+import { isMunicipalProgramElection } from '@/lib/program-election';
 import { DEFAULT_ELECTION_ID, MEASURE_ID_PREFIX, routesFor, withElectionBase } from '@/lib/routes';
 import { translationOf } from '@/lib/translations';
 import Tag from '@/components/ui/Tag.astro';
@@ -73,7 +74,9 @@ const documentLabel = measure.page
           <BlockChip blockId={measure.blockId} title={`Bloque ${measure.blockId}: ${block.title}`}>
             {measure.sectionId}
           </BlockChip>
-          {showCategory && <Tag variant="ink" size="sm" href={r.category(category.id)}>{category.name}</Tag>}
+          {showCategory && (
+            <Tag variant="ink" size="sm" href={isMunicipalProgramElection(electionId) ? undefined : r.category(category.id)}>{category.name}</Tag>
+          )}
           {measure.deadline && <Tag variant="bold" size="sm">Plazo: {measure.deadline}</Tag>}
           {measure.repeals && <Tag variant="bold" size="sm">Deroga: {measure.repeals}</Tag>}
         </span>

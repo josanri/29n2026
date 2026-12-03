@@ -2,6 +2,7 @@
 import { publishedFirst, type Program } from '@/lib/programs';
 import { routes, routesFor } from '@/lib/routes';
 import { getGeneralElection } from '@/lib/general-election';
+import { isMunicipalProgramElection } from '@/lib/program-election';
 import { categories } from '@/lib/taxonomy';
 import Wordmark from './Wordmark.astro';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
@@ -462,10 +463,17 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
           Municipios
         </a>
       )}
-      <a class="nav__link" href={electionRoutes.calendar()} aria-current={path.startsWith(electionRoutes.calendar()) ? 'page' : undefined}>
-        <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={guideLinks[0].icon} />
-        Calendario
-      </a>
+      {isMunicipalProgramElection(election.id) ? (
+        <a class="nav__link" href={electionRoutes.results()}>
+          <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.national} />
+          Resultados
+        </a>
+      ) : (
+        <a class="nav__link" href={electionRoutes.calendar()} aria-current={path.startsWith(electionRoutes.calendar()) ? 'page' : undefined}>
+          <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={guideLinks[0].icon} />
+          Calendario
+        </a>
+      )}
       {election.kind === 'autonomicas' && (
         <a class="nav__link" href="/2027/autonomicas/">
           <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.regional} />
@@ -1009,7 +1017,8 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     font-size: 1.375rem;
     line-height: 1;
     font-weight: 900;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere; /* long short names break inside their column */
     text-decoration: underline;
     text-decoration-color: var(--party-color);
     text-decoration-thickness: 3px;

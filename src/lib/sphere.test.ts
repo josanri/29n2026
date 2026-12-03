@@ -7,6 +7,8 @@ import { GET as get2019 } from '../pages/2019/generales/halftone-sphere.svg';
 import { GET as get201911 } from '../pages/repeticiones/2019/generales/halftone-sphere.svg';
 import { GET as get2016 } from '../pages/repeticiones/2016/generales/halftone-sphere.svg';
 import { GET as get2015 } from '../pages/2015/generales/halftone-sphere.svg';
+import { GET as get2011 } from '../pages/2011/generales/halftone-sphere.svg';
+import { GET as get2008 } from '../pages/2008/generales/halftone-sphere.svg';
 
 type ProgramElectionId =
   | '2026/generales'
@@ -14,7 +16,9 @@ type ProgramElectionId =
   | '2019/generales'
   | 'repeticiones/2019/generales'
   | 'repeticiones/2016/generales'
-  | '2015/generales';
+  | '2015/generales'
+  | '2011/generales'
+  | '2008/generales';
 
 const SPHERE_ROUTES: Record<ProgramElectionId, APIRoute> = {
   '2026/generales': get2026,
@@ -23,6 +27,8 @@ const SPHERE_ROUTES: Record<ProgramElectionId, APIRoute> = {
   'repeticiones/2019/generales': get201911,
   'repeticiones/2016/generales': get2016,
   '2015/generales': get2015,
+  '2011/generales': get2011,
+  '2008/generales': get2008,
 };
 
 const PROGRAM_ELECTION_IDS = Object.keys(SPHERE_ROUTES) as ProgramElectionId[];
@@ -47,8 +53,9 @@ describe('general election contexts', () => {
     expect(ctx.election.id).toBe(id);
   });
 
-  it('pre-2015 elections have no 2026 programs attached', () => {
+  it('an election only has the programs of its own folder', () => {
     expect(getGeneralElection('1977/generales').programs).toEqual([]);
-    expect(getGeneralElection('2011/generales').programs).toEqual([]);
+    expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['upyd']);
+    expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['pacma', 'upyd']);
   });
 });

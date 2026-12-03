@@ -30,7 +30,7 @@ import { programVerbs } from '@/lib/verbs';
 import { partyLabel, partyPageDescription, partyPageTitle, partyShareImage } from '@/lib/seo';
 import { breadcrumbStructuredData } from '@/lib/structured-data';
 import type { KeyFinding } from '@/lib/election-data';
-import { getGeneralElection } from '@/lib/general-election';
+import { getProgramElection } from '@/lib/program-election';
 
 interface Props {
   partyId: string;
@@ -38,7 +38,7 @@ interface Props {
 }
 
 const { partyId, electionId = DEFAULT_ELECTION_ID } = Astro.props;
-const ctx = getGeneralElection(electionId);
+const ctx = getProgramElection(electionId);
 const { election, routes, keyFindingsByParty, downloadFileNames, summaryDownloadFileName } = ctx;
 const withBase = (path: string) => withElectionBase(ctx.id, path);
 const program = ctx.getProgram(partyId);
@@ -130,7 +130,7 @@ const heroSentence = [
   isWebProgram
     ? 'El programa se publica en la web del partido.'
     : program.pageCount
-      ? `El programa oficial tiene ${program.pageCount} páginas${documentDate ? ` y es del ${documentDate}` : ''}.`
+      ? `${program.unofficialSource ? 'La copia del programa' : 'El programa oficial'} tiene ${program.pageCount} páginas${documentDate ? ` y es del ${documentDate}` : ''}.`
       : null,
   `Aquí está dividido en ${allOf(program, total)}, ${eachOne} con su texto original.`,
 ]
@@ -206,9 +206,11 @@ for (const figure of program.figures) {
               <div class:list={['hero__party', { 'hero__party--long': program.acronym.length > 5 }]}>
                 <span class="hero__acronym">{program.acronym}</span>
                 <span class="hero__party-name">{program.partyName}</span>
-                <div class="hero__elections hero__elections--narrow">
-                  <PartyHistoryLink partyId={program.id} electionId={ctx.id} />
-                </div>
+                {!ctx.isMunicipal && (
+                  <div class="hero__elections hero__elections--narrow">
+                    <PartyHistoryLink partyId={program.id} electionId={ctx.id} />
+                  </div>
+                )}
               </div>
               <h1 class="hero__title">{program.programName}</h1>
               <p class="hero__subtitle">{program.subtitle}</p>
@@ -227,6 +229,9 @@ for (const figure of program.figures) {
                     download={isWebProgram ? undefined : downloadFileNames[program.id]}
                   ><Icon name={isLocalDocument ? 'download' : 'external'} />{documentLabel}</Button>
                 )}
+                {ctx.isMunicipal && (
+                  <Button href={routes.partyHistory(program.id)}><Icon name="clock" />Historial del partido</Button>
+                )}
                 {program.summaryUrl && (
                   <Button href={program.summaryUrl} download={summaryDownloadFileName}><Icon name="summary" />Resumen: las 29 medidas</Button>
                 )}
@@ -236,14 +241,18 @@ for (const figure of program.figures) {
                     target="_blank"
                     rel="noopener"
                     title={isLocalDocument ? 'El documento original, en la web del partido' : undefined}
-                  ><Icon name="external" />{isLocalDocument && /\.pdf($|\?)/i.test(program.sourceUrl) ? 'PDF original del partido' : 'Fuente oficial'}</Button>
+                  ><Icon name="external" />{program.unofficialSource
+                    ? 'Fuente de la copia (no oficial)'
+                    : isLocalDocument && /\.pdf($|\?)/i.test(program.sourceUrl) ? 'PDF original del partido' : 'Fuente oficial'}</Button>
                 )}
               </div>
             </div>
             <div class="party-sphere-wrap">
-              <div class="hero__elections hero__elections--wide">
-                <PartyHistoryLink partyId={program.id} electionId={ctx.id} />
-              </div>
+              {!ctx.isMunicipal && (
+                <div class="hero__elections hero__elections--wide">
+                  <PartyHistoryLink partyId={program.id} electionId={ctx.id} />
+                </div>
+              )}
               <!-- The sphere goes to the measures: there it turns into the wheel of the categories, which filters them. -->
               <a class="party-sphere" href={routes.measures(program.id)} aria-label={`Explorar ${allOf(program, total)} por categoría`}>
                 <span class="party-sphere__dots" aria-hidden="true"></span>
@@ -468,41 +477,56 @@ for (const figure of program.figures) {
             </>
           )}
 
-          <div class="details details--first">
-            <Panel>
-              <details>
-                <summary><h3>Presentación: {program.introduction.title}</h3></summary>
-                <div class="introduction">
-                  {splitParagraphs(program.introduction.text).map((paragraph) => <p>{paragraph}</p>)}
-                </div>
-              </details>
-            </Panel>
-          </div>
+          {program.introduction.text && (
+            <div class="details details--first">
+              <Panel>
+                <details>
+                  <summary><h3>Presentación: {program.introduction.title}</h3></summary>
+                  <div class="introduction">
+                    {splitParagraphs(program.introduction.text).map((paragraph) => <p>{paragraph}</p>)}
+                  </div>
+                </details>
+              </Panel>
+            </div>
+          )}
 
-          <div class="details">
+          <div class:list={['details', !program.introduction.text && 'details--first']}>
             <Panel>
               <details>
                 <summary><h3>Nota de método</h3></summary>
                 <p>{methodNote(program)}</p>
                 {program.sourceUrl && (
-                  <p><a href={withBase(program.sourceUrl)} target="_blank" rel="noopener">Consultar la fuente oficial</a>.</p>
+                  <p><a href={withBase(program.sourceUrl)} target="_blank" rel="noopener">{program.unofficialSource ? 'Consultar la fuente de la copia' : 'Consultar la fuente oficial'}</a>.</p>
                 )}
               </details>
             </Panel>
           </div>
 
-          <SectionHeading title="Resultados y dónde se presenta">
-            <p>
-              {ctx.id === DEFAULT_ELECTION_ID
-                ? `Los votos y los escaños de ${program.acronym} el ${election.shortName} en cada provincia, y las provincias en las que presenta candidatura al Congreso o al Senado, según la proclamación oficial.`
-                : `Los votos y los escaños de ${program.acronym} el ${election.shortName} en cada provincia, y las provincias en las que presentó candidatura al Congreso o al Senado, según los resultados oficiales.`}
-            </p>
-          </SectionHeading>
-          <Panel>
-            <ResultsMap program={program} electionId={ctx.id} />
-            <PresenceMap program={program} electionId={ctx.id} />
-            <RelatedParties program={program} electionId={ctx.id} />
-          </Panel>
+          {ctx.isMunicipal ? (
+            <>
+              <SectionHeading title="Resultados">
+                <p>Los votos de {program.acronym} el {election.shortName} de {election.year}, provincia a provincia y municipio a municipio.</p>
+              </SectionHeading>
+              <Panel>
+                <p><a href={routes.results()}>Ver los resultados de las municipales de {election.year}</a></p>
+              </Panel>
+            </>
+          ) : (
+            <>
+            <SectionHeading title="Resultados y dónde se presenta">
+              <p>
+                {ctx.id === DEFAULT_ELECTION_ID
+                  ? `Los votos y los escaños de ${program.acronym} el ${election.shortName} en cada provincia, y las provincias en las que presenta candidatura al Congreso o al Senado, según la proclamación oficial.`
+                  : `Los votos y los escaños de ${program.acronym} el ${election.shortName} en cada provincia, y las provincias en las que presentó candidatura al Congreso o al Senado, según los resultados oficiales.`}
+              </p>
+            </SectionHeading>
+            <Panel>
+              <ResultsMap program={program} electionId={ctx.id} />
+              <PresenceMap program={program} electionId={ctx.id} />
+              <RelatedParties program={program} electionId={ctx.id} />
+            </Panel>
+            </>
+          )}
         </div>
       </>
     )
