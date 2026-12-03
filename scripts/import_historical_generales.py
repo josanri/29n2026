@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 from import_2023_results import read_xlsx_rows  # noqa: E402
+from party_colors import color_of  # noqa: E402
 
 CACHE = ROOT / '.cache' / 'interior'
 PROVINCIAS = ROOT / 'src' / 'data' / '2026' / 'generales' / 'provincias.json'
@@ -282,7 +283,7 @@ def resolver(election_id: str):
         if family:
             return (family, *names_of(family, election_id))
         clean = label.strip()
-        return (f'x-{slug(clean)}', clean, clean, OTHER_COLOR)
+        return (f'x-{slug(clean)}', clean, clean, color_of(slug(clean)))
     return resolve
 
 
@@ -292,7 +293,7 @@ def merged_parties(parties: list[dict], election_id: str) -> list[dict]:
     for p in parties:
         key = party_key(p)
         if key not in merged:
-            name, full, color = names_of(key, election_id) if key in FAMILIES else (p['label'], p['label'], OTHER_COLOR)
+            name, full, color = names_of(key, election_id) if key in FAMILIES else (p['label'], p['label'], color_of(key))
             merged[key] = {'id': key, 'acronym': name, 'name': full, 'votes': 0, 'seats': 0, 'color': color}
         merged[key]['votes'] += p['votes']
         merged[key]['seats'] += p['seats']
@@ -345,6 +346,13 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding='utf-8')
 
 
+# State-wide parties with lists in fewer than 26 provinces.
+STATE_WIDE = {
+    'ccd', 'contigo', 'dn', 'eb', 'fe-de-las-jons', 'i-fem', 'izqp', 'mas-pais', 'p-lib',
+    'pact', 'pcoe', 'pcpe', 'pdsje', 'ph', 'pum-j', 'sain', 'verdes', 'x-la-izquierda',
+}
+
+
 def presence(areas: list[dict], senate_feed: Path, regions: dict[str, str], election_id: str) -> dict:
     """The provinces where each party had a list, keyed by the id of its program (`presencia.json`)."""
     congress: dict[str, set[str]] = {}
@@ -364,7 +372,7 @@ def presence(areas: list[dict], senate_feed: Path, regions: dict[str, str], elec
         for code in provinces:
             counts[regions[code]] = counts.get(regions[code], 0) + 1
         parties[program_id(family, election_id)] = {
-            'ambito': 'estatal' if len(provinces) >= 26 else 'autonomico',
+            'ambito': 'estatal' if len(provinces) >= 26 or program_id(family, election_id) in STATE_WIDE else 'autonomico',
             'comunidades': sorted(counts, key=lambda r: (-counts[r], r)),
             'congreso': sorted(congress.get(family, set())),
             'senado': sorted(senate.get(family, set())),
@@ -399,7 +407,7 @@ def write_empty_programs(folder: Path, election_id: str, election: dict, areas: 
         else:
             acronym = label.strip()
             name = long_names.get(ascii_upper(acronym), acronym)
-            color = OTHER_COLOR
+            color = color_of(pid)
         info = presence_of.get(pid, {})
         doc = {
             'id': pid, 'partido': name, 'siglas': acronym, 'color': color, 'colorClaro': light_color(color),

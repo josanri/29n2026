@@ -137,7 +137,7 @@ export const resultsParties: ResultsParty[] = [
     id: "x-cg",
     acronym: "CG",
     name: "CG",
-    color: "#8c8c8c",
+    color: "#026CED",
     seats2023: 0,
     seatsPrevious: 0,
     aliases: [],

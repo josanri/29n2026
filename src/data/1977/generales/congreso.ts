@@ -13,7 +13,7 @@ export const congressGroups: CongressGroup[] = [
   { id: "ciu", acronym: "CiU", name: "Convergència i Unió", seatsNow: 11, seats2023: 11, color: "#1b4f9c" },
   { id: "par", acronym: "PAR", name: "Partido Aragonés", seatsNow: 1, seats2023: 1, color: "#eab308" },
   { id: "ucd", acronym: "UCD", name: "Unión de Centro Democrático", seatsNow: 165, seats2023: 165, color: "#1a8b5c" },
-  { id: "x-udc-idcc", acronym: "UDC-IDCC", name: "UDC-IDCC", seatsNow: 2, seats2023: 2, color: "#8c8c8c" },
+  { id: "x-udc-idcc", acronym: "UDC-IDCC", name: "UDC-IDCC", seatsNow: 2, seats2023: 2, color: "#003194" },
   { id: "x-indep", acronym: "INDEP", name: "INDEP", seatsNow: 1, seats2023: 1, color: "#8c8c8c" },
   { id: "pp", acronym: "AP", name: "Alianza Popular", seatsNow: 16, seats2023: 16, color: "#1d84ce" },
 ];

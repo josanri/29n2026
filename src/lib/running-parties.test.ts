@@ -18,9 +18,9 @@ describe('parties that ran in each general election', () => {
     });
   }
 
-  it('20D 2015: 53 parties ran, not the 3 with a program', () => {
+  it('20D 2015: 53 parties ran, not only those with a program', () => {
     const ctx = getGeneralElection('2015/generales');
-    expect(ctx.publishedPrograms.length).toBe(3);
+    expect(ctx.publishedPrograms.map((program) => program.id)).toEqual(expect.arrayContaining(['eb', 'podemos', 'pp', 'psoe']));
     expect(ctx.partiesRunning).toBe(53);
   });
 

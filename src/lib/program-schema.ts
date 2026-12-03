@@ -134,6 +134,8 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       fechaFuente: z.string().optional(),
       tipoDocumento: z.enum(['pdf', 'web']).optional(),
       origenMedidas: z.enum(['pdf', 'web']).optional(),
+      /** `true` when the document comes from a third party: the party page does not call it official. */
+      fuenteNoOficial: z.boolean().optional(),
       unidadMedida: z.string().optional(),
       unidadMedidas: z.string().optional(),
       pdfResumen: z.string().optional(),
@@ -167,6 +169,7 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       election: raw.elecciones,
       documentUrl: resolveAsset(raw.pdf),
       sourceUrl: raw.fuentePdf,
+      unofficialSource: raw.fuenteNoOficial ?? false,
       pageCount: raw.paginas,
       documentDate: raw.fechaPdf,
       sourceDate: raw.fechaFuente,
