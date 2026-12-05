@@ -27,6 +27,7 @@ import re
 import sys
 import unicodedata
 import urllib.request
+import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ELECTION = os.environ.get("ELECTION", "2027/municipales")
@@ -76,6 +77,21 @@ def load_rows():
         return list(csv.reader(file, delimiter=";"))
 
 
+def archive_existing_snapshot():
+    if not os.path.exists(OUT):
+        return
+    with open(OUT, encoding="utf-8") as file:
+        existing = json.load(file)
+    date = existing.get("fuente", {}).get("fecha", "")
+    match = re.fullmatch(r"(\d{4})-01-01", date)
+    if not match:
+        return
+    archive = os.path.join(os.path.dirname(OUT), f"municipios-{match.group(1)}.json")
+    if not os.path.exists(archive):
+        shutil.copy2(OUT, archive)
+        print(f"Copia conservada: {os.path.relpath(archive, ROOT)}")
+
+
 def main():
     rows = load_rows()
     totals = [row for row in rows[1:] if len(row) == 4 and row[1] == "Total"]
@@ -112,6 +128,7 @@ def main():
         "campos": ["ine", "nombre", "slug", "poblacion", "concejales"],
     }
     body = json.dumps(header, ensure_ascii=False, indent=1)[:-2]
+    archive_existing_snapshot()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as out:
         out.write(f'{body},\n "municipios": [\n  ' + ",\n  ".join(lines) + "\n ]\n}\n")
