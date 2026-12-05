@@ -68,7 +68,7 @@ export const constituencySeats: Record<string, number> = {
 
 /**
  * Escaños de cada partido en cada circunscripción en las generales del 23 de julio de 2023 (código INE de la
- * provincia), con los ids de `resultsParties`: Sumar es `fa` y el PSC cuenta con el PSOE, como en `seats2023`.
+ * provincia), con los ids de `resultsParties`: Sumar es `fa` (en Baleares, `arames`) y el PSC cuenta con el PSOE, como en `seats2023`.
  * Fuente: resultados de la Junta Electoral Central, BOE-A-2023-18907 (1 de septiembre de 2023). La suma es 350.
  * El mapa de /resultados/ los usa para colorear los escaños ganados o perdidos de cada partido.
  */
@@ -87,7 +87,7 @@ export const constituencySeatsPrevious: Record<string, Record<string, number>> =
   '04': { pp: 3, psoe: 2, vox: 1 },
   '05': { pp: 2, psoe: 1 },
   '06': { pp: 2, psoe: 2, vox: 1 },
-  '07': { pp: 3, psoe: 3, vox: 1, fa: 1 },
+  '07': { pp: 3, psoe: 3, vox: 1, arames: 1 },
   '08': { psoe: 13, pp: 5, fa: 5, erc: 4, junts: 3, vox: 2 },
   '09': { pp: 2, psoe: 2 },
   '10': { pp: 2, psoe: 2 },
@@ -149,7 +149,7 @@ export const constituencySharesPrevious: Record<string, Record<string, number>> 
   '04': { pp: 40.94, psoe: 29.04, vox: 21.28, fa: 6.69 },
   '05': { pp: 43.25, psoe: 27.39, vox: 15.38, fa: 5.13 },
   '06': { psoe: 39.21, pp: 37.82, vox: 13.66, fa: 6.84 },
-  '07': { pp: 35.63, psoe: 30.16, fa: 16.59, vox: 15.21 },
+  '07': { pp: 35.63, psoe: 30.16, arames: 16.59, vox: 15.21 },
   '08': { psoe: 35.7, fa: 15.22, pp: 13.78, erc: 12.32, junts: 9.68, vox: 7.56 },
   '09': { pp: 40.64, psoe: 34.45, vox: 12.77, fa: 8.64 },
   '10': { psoe: 38.88, pp: 38, vox: 13.6, fa: 6.93 },
@@ -198,7 +198,7 @@ export const constituencySharesPrevious: Record<string, Record<string, number>> 
 };
 
 /** El mismo porcentaje en toda España (2023). En Navarra, aquí PP y UPN van por separado, como se presentaron. */
-export const spainSharesPrevious: Record<string, number> = { pp: 33.06, psoe: 31.68, vox: 12.38, fa: 12.33, erc: 1.89, junts: 1.6, bildu: 1.36, pnv: 1.12, bng: 0.62, cc: 0.47, upn: 0.21, adelante: 0.04 };
+export const spainSharesPrevious: Record<string, number> = { pp: 33.06, psoe: 31.68, vox: 12.38, fa: 11.99, erc: 1.89, junts: 1.6, bildu: 1.36, pnv: 1.12, bng: 0.62, cc: 0.47, upn: 0.21, arames: 0.34, adelante: 0.04 };
 
 /**
  * Circunscripciones del Senado (LOREG, art. 165): 209 senadores elegidos. Cada provincia peninsular elige 4; Ceuta y
@@ -242,7 +242,11 @@ const ANDALUSIA = ['04', '11', '14', '18', '21', '23', '29', '41'];
 
 /** Las candidaturas con grupo o representación probable. El orden es el del hemiciclo, de izquierda a derecha. */
 export const resultsParties: ResultsParty[] = [
-  { id: 'fa', acronym: 'FA', name: 'Frente Amplio', color: '#f03c00', seats2023: 31, aliases: ['FA', 'FRENTE AMPLIO', 'SUMAR', 'COMUNS-FRONT AMPLI', 'C-DEM', 'FRENTE AMPLIO-FRONTE AMPLA', 'FRENTE AMPLIO - FRONTE AMPLA', 'FRENTE AMPLIO-FRONTE ZABALA', 'CHA-IU-MS-FRENTE AMPLIO', 'ARAMÉS-EU-MS'], programId: 'fa' },
+  { id: 'fa', acronym: 'FA', name: 'Frente Amplio', color: '#f03c00', seats2023: 30, aliases: ['FA', 'FRENTE AMPLIO', 'SUMAR', 'COMUNS-FRONT AMPLI', 'C-DEM', 'FRENTE AMPLIO-FRONTE AMPLA', 'FRENTE AMPLIO - FRONTE AMPLA', 'FRENTE AMPLIO-FRONTE ZABALA', 'CHA-IU-MS-FRENTE AMPLIO'], programId: 'fa' },
+  // Aramés-Front Ampli: the list of Més per Mallorca, Més per Menorca, Ara Eivissa, EUIB and Movimiento Sumar in the
+  // Balearic Islands. It belongs to the group of Frente Amplio in the official data, but it is its own candidacy, with
+  // its own program: it continues Sumar in Baleares, so the seat of Sumar there in 2023 is its comparison.
+  { id: 'arames', acronym: 'Aramés', name: 'Aramés-Front Ampli', color: '#5a96b4', seats2023: 1, aliases: ['ARAMÉS-EU-MS', 'ARAMES-EU-MS', 'ARAMÉS-FRONT AMPLI', 'ARAMÉS', 'ARAMES'], territory: ['07'], programId: 'arames' },
   { id: 'podemos', acronym: 'Podemos', name: 'Podemos', color: '#6b2d8f', seats2023: 0, aliases: ['PODEMOS', 'PAZ,CASA Y TRABAJO'], programId: 'podemos' },
   { id: 'compromis', acronym: 'Compromís', name: 'Compromís: Front Valencià', color: '#f0861e', seats2023: 0, aliases: ['COMPROMIS-EUPV-PODEM-ERPV', 'COMPROMÍS: FRONT VALENCIÀ', 'COMPROMIS', 'COMPROMÍS'], territory: ['03', '12', '46'], programId: 'compromis-front-valencia' },
   { id: 'adelante', acronym: 'AA', name: 'Adelante Andalucía', color: '#00a35a', seats2023: 0, aliases: ['ADELANTE', 'ADELANTE ANDALUCIA'], territory: ANDALUSIA, programId: 'adelante' },
