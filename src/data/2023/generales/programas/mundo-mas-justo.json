@@ -4,23 +4,2917 @@
  "siglas": "PUM+J",
  "color": "#E7B88A",
  "colorClaro": "#F3DCC4",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "vacio": false,
+ "programa": "Conectamos buena gente",
+ "subtitulo": "Programa de Por un Mundo Más Justo para las elecciones generales de 2023",
  "elecciones": "Elecciones generales · 23 de julio de 2023",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
+ "pdf": "/programas/pumj-programa-23j-2023.pdf",
+ "fuentePdf": "https://www.porunmundomasjusto.es/wp-content/uploads/2023/07/Programa-Electoral-Por-Un-Mundo-Mas-Justo-Elecciones-Generales-2023.pdf",
+ "paginas": 39,
+ "fechaPdf": "2023-07-16",
  "unidadMedida": "medida",
  "unidadMedidas": "medidas",
+ "observaciones": [
+  "Las 125 medidas llevan la numeración del PDF. Las listas de candidaturas (páginas 8 a 15) no se recogen.",
+  "El partido explica que 30 medidas vienen de organizaciones de la sociedad civil: sus fuentes van entre paréntesis en el texto.",
+  "La taxonomía común no tiene protección animal: la medida 117 va a Energía y clima."
+ ],
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Conectamos buena gente",
+  "texto": "Ante la desigualdad, la crisis ecológica y la crispación, CONECTAMOS BUENA GENTE PARA HACER BUENA POLÍTICA. Necesitamos buena política para solucionar la crispación actual. Una política basada en el rigor, el respeto y la fraternidad. Convocamos a la buena gente que hay en todas partes para participar, conectar lo diverso y lograr que se prioricen decisiones políticas que solucionen la desigualdad de España y cuiden el planeta.\n\nNos necesitamos todos. Con tu participación, habrá más buena gente conectada. Con tu voto, habrá más buena política. Vota Por Un Mundo Más Justo."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "0,05 %",
+   "unidad": "del censo",
+   "texto": "en avales para presentarse a las generales, en lugar del 0,1 %",
+   "contexto": "del 0,1% del censo electoral al 0,05%",
+   "medida": 14
+  },
+  {
+   "valor": "24",
+   "unidad": "semanas",
+   "texto": "de permiso por nacimiento, acogimiento o adopción",
+   "contexto": "a 24 semanas",
+   "medida": 27
+  },
+  {
+   "valor": "35",
+   "unidad": "horas",
+   "texto": "de jornada laboral, con una reducción gradual",
+   "contexto": "Reducir la jornada laboral a 35 horas",
+   "medida": 55
+  },
+  {
+   "valor": "3 %",
+   "unidad": "del PIB",
+   "texto": "de inversión en ciencia e innovación",
+   "contexto": "hasta llegar al 3% del PIB",
+   "medida": 113
+  },
+  {
+   "valor": "25 %",
+   "unidad": "mínimo global",
+   "texto": "de impuesto a las multinacionales, en lugar del 15 %",
+   "contexto": "una tasa mínima global del 25%",
+   "medida": 120
+  },
+  {
+   "valor": "0,7 %",
+   "unidad": "de la renta nacional",
+   "texto": "para ayuda oficial al desarrollo en 2030",
+   "contexto": "destinar el 0,7% de la Renta Nacional Bruta",
+   "medida": 123
+  },
+  {
+   "valor": "2.000 M€",
+   "unidad": "como mínimo",
+   "texto": "de presupuesto para la agencia de cooperación (AECID)",
+   "contexto": "al menos, los 2.000 millones de euros",
+   "medida": 124
+  },
+  {
+   "valor": "5",
+   "unidad": "años",
+   "texto": "como mínimo sin fichar por empresas del sector tras dejar un alto cargo",
+   "contexto": "por, al menos, 5 años",
+   "medida": 7
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "En 3 años",
+   "texto": "Implantar de forma gradual una Renta Básica Universal",
+   "medida": 54
+  },
+  {
+   "plazo": "En los próximos años",
+   "texto": "Reducir de forma gradual la jornada laboral a 35 horas",
+   "medida": 55
+  },
+  {
+   "plazo": "En 2030",
+   "texto": "Destinar el 0,7 % de la renta nacional a ayuda al desarrollo",
+   "medida": 123
+  },
+  {
+   "plazo": "En tres décadas",
+   "texto": "Eliminar como máximo las fuentes de energía fósil",
+   "medida": 114
+  }
+ ],
+ "ordenPlazos": [
+  "En 3 años",
+  "En los próximos años",
+  "En 2030",
+  "En tres décadas"
+ ],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": []
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "La buena política",
+   "lema": "",
+   "cita": "",
+   "intro": "En M+J nos comprometemos a impulsar y apoyar estas acciones y medidas que buscan luchar contra la corrupción, reducir la crispación, generar diálogo y acuerdos, y promover una mayor participación política de la ciudadanía:",
+   "pagina": 16
+  },
+  {
+   "id": 2,
+   "titulo": "Cuidar a las personas y derrotar las desigualdades injustas",
+   "lema": "",
+   "cita": "",
+   "intro": "Asumimos el compromiso de cuidar a las personas y derrotar desigualdades injustas, defendiendo la equidad y el cumplimiento de los derechos humanos y sociales de toda persona en España, por medio del impulso de las siguientes acciones y medidas:",
+   "pagina": 20
+  },
+  {
+   "id": 3,
+   "titulo": "Cuidar el planeta y la paz mundial",
+   "lema": "",
+   "cita": "",
+   "intro": "Por último, nos comprometemos a esta serie de medidas y acciones para buscar impulsar una Economía con propósito social, que sirva a las personas y cuide el planeta, y una política exterior que promueva con fuerza la justicia y la paz mundial.",
+   "pagina": 33
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Transparencia y control de los poderes públicos",
+   "tituloFrase": "Transparencia y control de los poderes públicos",
+   "intro": "",
+   "pagina": 16,
+   "subapartados": []
+  },
+  {
+   "id": "1.2",
+   "bloque": 1,
+   "titulo": "Política del respeto, del diálogo y el acuerdo",
+   "tituloFrase": "Política del respeto, del diálogo y el acuerdo",
+   "intro": "",
+   "pagina": 17,
+   "subapartados": []
+  },
+  {
+   "id": "1.3",
+   "bloque": 1,
+   "titulo": "Participación ciudadana, proceso legislativo y representatividad",
+   "tituloFrase": "Participación ciudadana, proceso legislativo y representatividad",
+   "intro": "",
+   "pagina": 18,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Derechos humanos",
+   "tituloFrase": "Derechos humanos",
+   "intro": "",
+   "pagina": 20,
+   "subapartados": []
+  },
+  {
+   "id": "2.2",
+   "bloque": 2,
+   "titulo": "Derecho a la salud física y mental",
+   "tituloFrase": "Derecho a la salud física y mental",
+   "intro": "",
+   "pagina": 21,
+   "subapartados": []
+  },
+  {
+   "id": "2.3",
+   "bloque": 2,
+   "titulo": "Derecho al cuidado integral desde la infancia al final de los días",
+   "tituloFrase": "Derecho al cuidado integral desde la infancia al final de los días",
+   "intro": "",
+   "pagina": 21,
+   "subapartados": []
+  },
+  {
+   "id": "2.4",
+   "bloque": 2,
+   "titulo": "Derecho a la vivienda y solución al sinhogarismo y chabolismo",
+   "tituloFrase": "Derecho a la vivienda y solución al sinhogarismo y chabolismo",
+   "intro": "",
+   "pagina": 22,
+   "subapartados": []
+  },
+  {
+   "id": "2.5",
+   "bloque": 2,
+   "titulo": "Prisiones",
+   "tituloFrase": "Prisiones",
+   "intro": "",
+   "pagina": 23,
+   "subapartados": []
+  },
+  {
+   "id": "2.6",
+   "bloque": 2,
+   "titulo": "Derecho a la educación y a la cultura",
+   "tituloFrase": "Derecho a la educación y a la cultura",
+   "intro": "",
+   "pagina": 24,
+   "subapartados": []
+  },
+  {
+   "id": "2.7",
+   "bloque": 2,
+   "titulo": "Trabajo digno y pensiones",
+   "tituloFrase": "Trabajo digno y pensiones",
+   "intro": "",
+   "pagina": 26,
+   "subapartados": []
+  },
+  {
+   "id": "2.8",
+   "bloque": 2,
+   "titulo": "Inclusión y derechos de las personas migrantes",
+   "tituloFrase": "Inclusión y derechos de las personas migrantes",
+   "intro": "",
+   "pagina": 26,
+   "subapartados": []
+  },
+  {
+   "id": "2.9",
+   "bloque": 2,
+   "titulo": "Derechos de la mujer e igualdad de género",
+   "tituloFrase": "Derechos de la mujer e igualdad de género",
+   "intro": "",
+   "pagina": 27,
+   "subapartados": []
+  },
+  {
+   "id": "2.10",
+   "bloque": 2,
+   "titulo": "Embarazo no deseado y aborto",
+   "tituloFrase": "Embarazo no deseado y aborto",
+   "intro": "",
+   "pagina": 28,
+   "subapartados": []
+  },
+  {
+   "id": "2.11",
+   "bloque": 2,
+   "titulo": "Derechos LGTBIQ+",
+   "tituloFrase": "Derechos LGTBIQ+",
+   "intro": "",
+   "pagina": 28,
+   "subapartados": []
+  },
+  {
+   "id": "2.12",
+   "bloque": 2,
+   "titulo": "Apoyo a los jóvenes",
+   "tituloFrase": "Apoyo a los jóvenes",
+   "intro": "",
+   "pagina": 29,
+   "subapartados": []
+  },
+  {
+   "id": "2.13",
+   "bloque": 2,
+   "titulo": "Pobreza y exclusión",
+   "tituloFrase": "Pobreza y exclusión",
+   "intro": "",
+   "pagina": 30,
+   "subapartados": []
+  },
+  {
+   "id": "2.14",
+   "bloque": 2,
+   "titulo": "Cuidado al trabajador/a autónomo/a",
+   "tituloFrase": "Cuidado al trabajador/a autónomo/a",
+   "intro": "",
+   "pagina": 31,
+   "subapartados": []
+  },
+  {
+   "id": "2.15",
+   "bloque": 2,
+   "titulo": "Recursos públicos y eficacia para garantizar derechos sociales",
+   "tituloFrase": "Recursos públicos y eficacia para garantizar derechos sociales",
+   "intro": "",
+   "pagina": 32,
+   "subapartados": []
+  },
+  {
+   "id": "2.16",
+   "bloque": 2,
+   "titulo": "Participación de la sociedad civil organizada",
+   "tituloFrase": "Participación de la sociedad civil organizada",
+   "intro": "",
+   "pagina": 32,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Economía del bien común, justa e innovadora",
+   "tituloFrase": "Economía del bien común, justa e innovadora",
+   "intro": "",
+   "pagina": 33,
+   "subapartados": []
+  },
+  {
+   "id": "3.2",
+   "bloque": 3,
+   "titulo": "Transición ecológica y cuidado del planeta",
+   "tituloFrase": "Transición ecológica y cuidado del planeta",
+   "intro": "",
+   "pagina": 34,
+   "subapartados": []
+  },
+  {
+   "id": "3.3",
+   "bloque": 3,
+   "titulo": "Política exterior al servicio de la paz, el cuidado del planeta y la justicia",
+   "tituloFrase": "Política exterior al servicio de la paz, el cuidado del planeta y la justicia",
+   "intro": "",
+   "pagina": 35,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Transparentar la contabilidad en tiempo real de los partidos políticos y la administración del Estado (movimientos…",
+   "tituloFrase": "Transparentar la contabilidad en tiempo real de los partidos políticos y la administración del Estado (movimientos…",
+   "texto": "Transparentar la contabilidad en tiempo real de los partidos políticos y la administración del Estado (movimientos diarios de cuentas bancarias, recibos y facturas), tal como lo viene haciendo M+J desde 2019.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Responsabilizar patrimonialmente a los partidos políticos en casos de actos de corrupción y financiamiento ilegal",
+   "tituloFrase": "Responsabilizar patrimonialmente a los partidos políticos en casos de actos de corrupción y financiamiento ilegal",
+   "texto": "",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Aplicar la suspensión del ejercicio de su cargo a un representante o alto cargo del partido que sea imputado por un…",
+   "tituloFrase": "Aplicar la suspensión del ejercicio de su cargo a un representante o alto cargo del partido que sea imputado por un…",
+   "texto": "Aplicar la suspensión del ejercicio de su cargo a un representante o alto cargo del partido que sea imputado por un delito; y exigir la dimisión en caso de sentencia firme.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Aumentar la independencia del poder judicial respecto al poder político cambiando la forma de elegir los vocales del…",
+   "tituloFrase": "Aumentar la independencia del poder judicial respecto al poder político cambiando la forma de elegir los vocales del…",
+   "texto": "Aumentar la independencia del poder judicial respecto al poder político cambiando la forma de elegir los vocales del Consejo General del Poder Judicial. Que un tercio de ellos sea propuesto por el Parlamento (por garantía democrática), un tercio por las asociaciones de jueces, y un tercio por los jueces no asociados.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Exigir el cumplimiento de más de dos tercios de las medidas propuestas en los programas electorales por los partidos en…",
+   "tituloFrase": "Exigir el cumplimiento de más de dos tercios de las medidas propuestas en los programas electorales por los partidos en…",
+   "texto": "Exigir el cumplimiento de más de dos tercios de las medidas propuestas en los programas electorales por los partidos en el gobierno, a modo de contrato con la ciudadanía. Los programas debieran ser transparentes en las posibilidades de concretar las medidas y el grado de apertura a la negociación.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Exigir el cumplimiento de más de dos tercios de las medidas propuestas en los programas electorales por los partidos en el gobierno, a modo de contrato con la ciudadanía."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Independizar a los organismos públicos que ejercen funciones de control, regulación y consulta",
+   "tituloFrase": "Independizar a los organismos públicos que ejercen funciones de control, regulación y consulta",
+   "texto": "Estos organismos se elegirán por consenso entre los partidos con representación parlamentaria, más allá de los dos que han ostentado el poder, y, siempre, en base a los méritos de la candidata/o.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Profundizar en la autonomía de cada poder del Estado respecto a poderes fácticos y/o económicos",
+   "tituloFrase": "Profundizar en la autonomía de cada poder del Estado respecto a poderes fácticos y/o económicos",
+   "texto": "Se debe avanzar en desarrollar medidas que dificulten las llamadas “puertas giratorias” y los conflictos de intereses de políticos en ejercicio. Un alto cargo de la administración que abandona la política no podrá ser contratado por una empresa del sector de su responsabilidad por, al menos, 5 años.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Un alto cargo de la administración que abandona la política no podrá ser contratado por una empresa del sector de su responsabilidad por, al menos, 5 años."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 1,
+   "seccion": "1.2",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Aprobar un código de buenas prácticas para todos los representantes públicos que impida y sancione el insulto, la…",
+   "tituloFrase": "Aprobar un código de buenas prácticas para todos los representantes públicos que impida y sancione el insulto, la…",
+   "texto": "Aprobar un código de buenas prácticas para todos los representantes públicos que impida y sancione el insulto, la humillación, y la burla al adversario político.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 1,
+   "seccion": "1.2",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Cambiar el modo de abordar las problemáticas ciudadanas, con más diálogo, acuerdo y cuidado de las personas, que no…",
+   "tituloFrase": "Cambiar el modo de abordar las problemáticas ciudadanas, con más diálogo, acuerdo y cuidado de las personas, que no…",
+   "texto": "Cambiar el modo de abordar las problemáticas ciudadanas, con más diálogo, acuerdo y cuidado de las personas, que no descarte a actores políticos ni sociales desde la estigmatización, que se abra a conectar, dialogar y acordar avances con toda persona y organización, sea de izquierda o de derecha.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 1,
+   "seccion": "1.2",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Impulsar políticas de justicia restaurativa para sanar heridas sociales y políticas del último siglo (guerra civil,…",
+   "tituloFrase": "Impulsar políticas de justicia restaurativa para sanar heridas sociales y políticas del último siglo (guerra civil,…",
+   "texto": "Impulsar políticas de justicia restaurativa para sanar heridas sociales y políticas del último siglo (guerra civil, dictadura, terrorismo de ETA, entre otras). Estas políticas deben incluir las necesidades de las víctimas directas y sus familiares, la búsqueda de la verdad y el paradero de las personas detenidas desaparecidas, y la promoción de acompañamientos personales y encuentros restaurativos entre víctimas, familiares y personas que han cometido crímenes.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "victimas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 1,
+   "seccion": "1.2",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Crear una red de museos de la reconciliación, donde se trabaje con profundidad, amplitud de mirada y pedagogía social las…",
+   "tituloFrase": "Crear una red de museos de la reconciliación, donde se trabaje con profundidad, amplitud de mirada y pedagogía social las…",
+   "texto": "Crear una red de museos de la reconciliación, donde se trabaje con profundidad, amplitud de mirada y pedagogía social las heridas históricas no cerradas, se promueva el respeto a los derechos humanos, y se aborden los caminos de reconciliación que tenemos por delante.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 1,
+   "seccion": "1.3",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Facilitar el acceso a iniciativas de legislación popular (ILP) y referéndum para consultar a la ciudadanía determinados temas",
+   "tituloFrase": "Facilitar el acceso a iniciativas de legislación popular (ILP) y referéndum para consultar a la ciudadanía determinados temas",
+   "texto": "Una democracia más participativa es un gran deseo y compromiso del partido, aunque supone el desafío de enriquecer el diálogo y la deliberación común.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 1,
+   "seccion": "1.3",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Limitar eficazmente el número de prórrogas aplicables a las propuestas legislativas durante el trámite parlamentario para…",
+   "tituloFrase": "Limitar eficazmente el número de prórrogas aplicables a las propuestas legislativas durante el trámite parlamentario para…",
+   "texto": "Limitar eficazmente el número de prórrogas aplicables a las propuestas legislativas durante el trámite parlamentario para evitar que esta práctica bloquee el buen funcionamiento del poder legislativo. Tras la convocatoria de elecciones generales, quedaron suspendidos 59 proyectos de ley (propuestas presentadas por el Gobierno) y 157 proposiciones de ley (presentadas por grupos parlamentarios, comunidades autónomas, iniciativas legislativas populares o enviadas desde el Senado) que tendrán que iniciar por completo todo el trámite. Se trata de legislación tan relevante sobre: la Regularización Extraordinaria de personas migrantes, la Coordinación de Servicios de Bomberos, las Familias que incorporaba permisos para el cuidado de menores, las Enseñanzas Artísticas, el derecho de defensa o la función pública, la creación de una autoridad administrativa independiente de defensa del cliente financiero y los servicios de atención a la clientela, etc.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [
+    "familias",
+    "autonomos",
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 1,
+   "seccion": "1.3",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Igualar las condiciones en las que compiten los partidos políticos",
+   "tituloFrase": "Igualar las condiciones en las que compiten los partidos políticos",
+   "texto": "Promovemos una reforma a la Ley Electoral que incluya: un cambio en la financiación pública de los partidos políticos para que esta no dependa exclusivamente del número de escaños obtenidos, sino también del número de votos; y que disminuya el número de avales exigidos para los partidos políticos para presentarse a las elecciones generales, del 0,1% del censo electoral al 0,05%. Las barreras de entrada al sistema político son desproporcionadas y poco equitativas.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Promovemos una reforma a la Ley Electoral que incluya: un cambio en la financiación pública de los partidos políticos para que esta no dependa exclusivamente del número de escaños obtenidos, sino también del número de votos; y que disminuya el número de avales exigidos para los partidos políticos para presentarse a las elecciones generales, del 0,1% del censo electoral al 0,05%."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 1,
+   "seccion": "1.3",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Promover una normativa que establezca un cambio en los Portales de Transparencia de los organismos públicos y que…",
+   "tituloFrase": "Promover una normativa que establezca un cambio en los Portales de Transparencia de los organismos públicos y que…",
+   "texto": "Promover una normativa que establezca un cambio en los Portales de Transparencia de los organismos públicos y que considere no solo a los expertos como audiencia objetivo de sus explicaciones.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 1,
+   "seccion": "1.3",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Modificar la Ley de Partidos Políticos, favoreciendo la democracia y la participación al interior de ellos",
+   "tituloFrase": "Modificar la Ley de Partidos Políticos, favoreciendo la democracia y la participación al interior de ellos",
+   "texto": "En particular, se debe exigir la elección por votación directa de la afiliación de determinados cargos orgánicos y la selección de candidaturas a la presidencia nacional y autonómica. Además, se debe asegurar la presencia de equipos de trabajo que sirvan de consulta y nutran de contenido y fondo a las propuestas políticas. Por último, habría que incluir mecanismos innovadores para tomar decisiones.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Modificar la Ley de Tratados y otros Acuerdos Internacionales (Ley 25/2014, de 27 noviembre) para buscar garantizar: el…",
+   "tituloFrase": "Modificar la Ley de Tratados y otros Acuerdos Internacionales (Ley 25/2014, de 27 noviembre) para buscar garantizar: el…",
+   "texto": "Modificar la Ley de Tratados y otros Acuerdos Internacionales (Ley 25/2014, de 27 noviembre) para buscar garantizar: el cumplimiento de las obligaciones mínimas y de carácter inmediato”, como son la prohibición de discriminación y la protección de grupos vulnerables; y el cumplimiento de las obligaciones progresivas, a ser cumplidas en un plazo razonable de tiempo y con el máximo de recursos posibles (Caritas, 2023, 5).",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Crear el Comité de Seguimiento de las Resoluciones de los Órganos Internacionales de Derechos Humanos, con el objeto de…",
+   "tituloFrase": "Crear el Comité de Seguimiento de las Resoluciones de los Órganos Internacionales de Derechos Humanos, con el objeto de…",
+   "texto": "Crear el Comité de Seguimiento de las Resoluciones de los Órganos Internacionales de Derechos Humanos, con el objeto de “adoptar leyes y políticas públicas, tanto el ámbito local como nacional, que hagan efectivas las recomendaciones y los dictámenes de los órganos de tratados de derechos humanos ratificados por el Estado Español” (Caritas, 2023, 5).",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Adoptar una nueva Ley de Secretos Oficiales “que garantice el principio de transparencia y el acceso a información que…",
+   "tituloFrase": "Adoptar una nueva Ley de Secretos Oficiales “que garantice el principio de transparencia y el acceso a información que…",
+   "texto": "Adoptar una nueva Ley de Secretos Oficiales “que garantice el principio de transparencia y el acceso a información que pueda servir para prevenir o investigar abusos y violaciones de derechos humanos. Nunca las violaciones de DDHH podrán ser secretas” (Amnistía Internacional, 2023, 1).",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Garantizar que las armas españolas no sean utilizadas para la violación de los derechos humanos, “mejorando la evaluación…",
+   "tituloFrase": "Garantizar que las armas españolas no sean utilizadas para la violación de los derechos humanos, “mejorando la evaluación…",
+   "texto": "Garantizar que las armas españolas no sean utilizadas para la violación de los derechos humanos, “mejorando la evaluación de riesgo de las autorizaciones de exportación, la transparencia y el control parlamentario previo” (Amnístía Internacional, 2023, 2).",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Aprobar un Plan Nacional contra el Racismo, “en el marco de la Unión Europea, siguiendo la línea del Plan de Acción de la…",
+   "tituloFrase": "Aprobar un Plan Nacional contra el Racismo, “en el marco de la Unión Europea, siguiendo la línea del Plan de Acción de la…",
+   "texto": "Aprobar un Plan Nacional contra el Racismo, “en el marco de la Unión Europea, siguiendo la línea del Plan de Acción de la UE Antirracismo para 2020- 2025” (Plataforma del Tercer Sector, 2023, 6).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 2,
+   "seccion": "2.2",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Reestructurar el modelo sanitario, para garantizar una sanidad pública y universal",
+   "tituloFrase": "Reestructurar el modelo sanitario, para garantizar una sanidad pública y universal",
+   "texto": "Para ello se debe aumentar la inversión, potenciar el Comité Interterritorial y modificar el Real Decreto-Ley 7/2018, de 27 de julio, para incluir a todas las personas que se encuentren en el territorio español independientemente de su situación jurídica.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 2,
+   "seccion": "2.2",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Modificar el Estatuto Marco del Personal Estatutario de los Servicios de Salud, en acuerdo con todos los actores…",
+   "tituloFrase": "Modificar el Estatuto Marco del Personal Estatutario de los Servicios de Salud, en acuerdo con todos los actores…",
+   "texto": "Modificar el Estatuto Marco del Personal Estatutario de los Servicios de Salud, en acuerdo con todos los actores implicados, para plantear las bases de captación y retención de talento en nuestro país.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 2,
+   "seccion": "2.2",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Potenciar la atención primaria y la salud pública, con el objetivo de impulsar la prevención y la promoción de la salud,…",
+   "tituloFrase": "Potenciar la atención primaria y la salud pública, con el objetivo de impulsar la prevención y la promoción de la salud,…",
+   "texto": "Potenciar la atención primaria y la salud pública, con el objetivo de impulsar la prevención y la promoción de la salud, como eje estructural del sistema sanitario.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 2,
+   "seccion": "2.2",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Fortalecer la atención a la salud mental, velando por la implementación eficaz de la Estrategia de Salud Mental 2022-2026…",
+   "tituloFrase": "Fortalecer la atención a la salud mental, velando por la implementación eficaz de la Estrategia de Salud Mental 2022-2026…",
+   "texto": "Fortalecer la atención a la salud mental, velando por la implementación eficaz de la Estrategia de Salud Mental 2022-2026 y el Plan de Acción de Salud Mental 2022-2024.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 2,
+   "seccion": "2.2",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Reforzar el Plan Nacional contra la droga, insistiendo principalmente en la dotación de recursos, la prevención, la…",
+   "tituloFrase": "Reforzar el Plan Nacional contra la droga, insistiendo principalmente en la dotación de recursos, la prevención, la…",
+   "texto": "Reforzar el Plan Nacional contra la droga, insistiendo principalmente en la dotación de recursos, la prevención, la educación escolar y el acceso a los tratamientos.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 2,
+   "seccion": "2.3",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Apoyar a la crianza",
+   "tituloFrase": "Apoyar a la crianza",
+   "texto": "En particular, establecer una ayuda a la crianza de carácter universal a través de deducciones fiscales reembolsables en el IRPF; ampliar el permiso por nacimiento, acogimiento, adopción y guarda con fines de adopción a 24 semanas; asegurar un mínimo de permiso parental remunerado de cuatro meses por progenitor o progenitora (Plataforma de Infancia, 2023, 6).",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "En particular, establecer una ayuda a la crianza de carácter universal a través de deducciones fiscales reembolsables en el IRPF; ampliar el permiso por nacimiento, acogimiento, adopción y guarda con fines de adopción a 24 semanas; asegurar un mínimo de permiso parental remunerado de cuatro meses por progenitor o progenitora (Plataforma de Infancia, 2023, 6)."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 2,
+   "seccion": "2.3",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Aprobar una Ley Orgánica de universalización de la Atención Temprana, “que garantice la atención temprana universal,…",
+   "tituloFrase": "Aprobar una Ley Orgánica de universalización de la Atención Temprana, “que garantice la atención temprana universal,…",
+   "texto": "Aprobar una Ley Orgánica de universalización de la Atención Temprana, “que garantice la atención temprana universal, gratuita, intersectorial y especializada como derecho subjetivo de todo niño o niña de 0-6 años” (Plataforma del Tercer Sector, 2023, 6).",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 2,
+   "seccion": "2.3",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Trabajar por erradicar la violencia contra la infancia, a través de: la creación de una Fiscalía y Juzgado especializado,…",
+   "tituloFrase": "Trabajar por erradicar la violencia contra la infancia, a través de: la creación de una Fiscalía y Juzgado especializado,…",
+   "texto": "Trabajar por erradicar la violencia contra la infancia, a través de: la creación de una Fiscalía y Juzgado especializado, con personas titulares especializadas, en violencia contra la infancia; y el aseguramiento de una dotación presupuestaria suficiente para el desarrollo e implementación de todos los ámbitos e instrumentos que regula la LOPIVI, para todos los niveles administrativos , y para garantizar el cumplimiento de la Estrategia de erradicación de la violencia hacia la infancia (Plataforma de Infancia, 2023, 15).",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 2,
+   "seccion": "2.3",
+   "subapartado": null,
+   "pagina": 22,
+   "titulo": "Seguir impulsando la Estrategia Estatal de Desinstitucionalización, “poniendo el foco en la garantía de los derechos de…",
+   "tituloFrase": "Seguir impulsando la Estrategia Estatal de Desinstitucionalización, “poniendo el foco en la garantía de los derechos de…",
+   "texto": "Seguir impulsando la Estrategia Estatal de Desinstitucionalización, “poniendo el foco en la garantía de los derechos de las personas, con especial atención a las personas en situación de sinhogarismo de calle, sin vivienda, vivienda inadecuada y vivienda insegura; a las personas mayores, con discapacidad, con problemas de salud mental, niños, niñas y adolescentes en situación de riesgo o de desamparo y personas jóvenes ex-tuteladas y otros colectivos institucionalizados” (Plataforma del Tercer Sector, 2023, 4-5). En particular, es hora que se garantice que ningún niño o niña de 0 a 6 años esté en centros residenciales, priorizando, a su vez, el acogimiento familiar por sobre otras medidas de protección (Plataforma de Infancia, 2023, 20).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "jovenes",
+    "mayores",
+    "infancia",
+    "discapacidad"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 2,
+   "seccion": "2.3",
+   "subapartado": null,
+   "pagina": 22,
+   "titulo": "Plan integral de Cuidados, que considere una evaluación de la situación actual tras la aplicación de la Ley de dependencia",
+   "tituloFrase": "Plan integral de Cuidados, que considere una evaluación de la situación actual tras la aplicación de la Ley de dependencia",
+   "texto": "Promover ciudades compasivas en colaboración con los entes locales, aplicar medidas que reviertan el edadismo y mejoren la calidad de vida de nuestros mayores. El Estado debe asegurar los cuidados y el buen trato laboral de quienes cuidan (Caritas, 2023, 7).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 2,
+   "seccion": "2.3",
+   "subapartado": null,
+   "pagina": 22,
+   "titulo": "Aprobar una ley estatal que armonice los derechos y garantías de cuidados paliativos en todo el Estado y vigile y…",
+   "tituloFrase": "Aprobar una ley estatal que armonice los derechos y garantías de cuidados paliativos en todo el Estado y vigile y…",
+   "texto": "Aprobar una ley estatal que armonice los derechos y garantías de cuidados paliativos en todo el Estado y vigile y sancione el cumplimiento de la equidad en el acceso a esta atención” (Plataforma del Tercer Sector, 2023, 9). Se deben poner todos los medios posibles para que la vejez y la enfermedad terminal sean vividas con la mayor dignidad y sentido posible.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 2,
+   "seccion": "2.3",
+   "subapartado": null,
+   "pagina": 22,
+   "titulo": "Revisar los sistemas de valoración y de otorgación de las retribuciones ligadas a discapacidades",
+   "tituloFrase": "Revisar los sistemas de valoración y de otorgación de las retribuciones ligadas a discapacidades",
+   "texto": "Aplicar los mecanismos necesarios para la creación de una ventanilla única social que facilite los trámites y atienda las necesidades de las personas con funcionalidad diversa.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 2,
+   "seccion": "2.4",
+   "subapartado": null,
+   "pagina": 22,
+   "titulo": "Apoyar la aplicación de la nueva Ley por el Derecho a la Vivienda, que nos parece un gran avance para este país,…",
+   "tituloFrase": "Apoyar la aplicación de la nueva Ley por el Derecho a la Vivienda, que nos parece un gran avance para este país,…",
+   "texto": "Apoyar la aplicación de la nueva Ley por el Derecho a la Vivienda, que nos parece un gran avance para este país, especialmente por cómo impulsa la vivienda pública y la rehabilitación y mejora de las viviendas antiguas, limita el precio del alquiler en situaciones específicas y apoya especialmente a jóvenes y colectivos más vulnerables, como las personas sin hogar. No creemos que esta ley favorezca la ocupación ilegal de viviendas.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 2,
+   "seccion": "2.4",
+   "subapartado": null,
+   "pagina": 22,
+   "titulo": "Mejorar y completar esta nueva Ley, incorporando soluciones innovadoras y contrastadas con otros países europeos, como el…",
+   "tituloFrase": "Mejorar y completar esta nueva Ley, incorporando soluciones innovadoras y contrastadas con otros países europeos, como el…",
+   "texto": "Mejorar y completar esta nueva Ley, incorporando soluciones innovadoras y contrastadas con otros países europeos, como el Cohousing, la creación de nuevos modelos de vivienda pública o el aumento de la cooperación entre el sector privado y el público para garantizar el cumplimiento del artículo 47 de la Constitución Española.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 2,
+   "seccion": "2.4",
+   "subapartado": null,
+   "pagina": 23,
+   "titulo": "Velar por el cumplimiento de la nueva Ley hipotecaria en cuanto a protección de los derechos efectivos del consumidor y…",
+   "tituloFrase": "Velar por el cumplimiento de la nueva Ley hipotecaria en cuanto a protección de los derechos efectivos del consumidor y…",
+   "texto": "Velar por el cumplimiento de la nueva Ley hipotecaria en cuanto a protección de los derechos efectivos del consumidor y proponer una nueva regulación normativa que trate cuestiones como la ejecución hipotecaria, los mecanismos de tasación, subasta y adjudicación, así como la dación en pago, especialmente en situaciones de vulnerabilidad.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 2,
+   "seccion": "2.4",
+   "subapartado": null,
+   "pagina": 23,
+   "titulo": "Hacer seguimiento a la aplicación del Acuerdo Marco para dar solución al sinhogarismo, promovido por la Estrategia…",
+   "tituloFrase": "Hacer seguimiento a la aplicación del Acuerdo Marco para dar solución al sinhogarismo, promovido por la Estrategia…",
+   "texto": "Hacer seguimiento a la aplicación del Acuerdo Marco para dar solución al sinhogarismo, promovido por la Estrategia nacional para la lucha contra el sinhogarismo en España 2023-2030. Se deben dotar de presupuestos y las herramientas necesarias para su desarrollo y poner especial énfasis en: trabajo con familias para prevenir la pérdida de la vivienda; formación de funcionarios para una atención personalizada y digna a las personas sin hogar; implementación de servicios de atención de urgencia.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "familias",
+    "funcionarios"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 2,
+   "seccion": "2.4",
+   "subapartado": null,
+   "pagina": 23,
+   "titulo": "Apoyar la erradicación del chabolismo y las infraviviendas, a través de un fondo estatal que dote de recursos a las…",
+   "tituloFrase": "Apoyar la erradicación del chabolismo y las infraviviendas, a través de un fondo estatal que dote de recursos a las…",
+   "texto": "Apoyar la erradicación del chabolismo y las infraviviendas, a través de un fondo estatal que dote de recursos a las CC.AA. para garantizar una intervención social integral, que incluya acompañamiento a las familias sostenido en el tiempo y cuidando de ayudar a potenciar el capital social de estas y su mejor integración social y urbana.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 39,
+   "bloque": 2,
+   "seccion": "2.5",
+   "subapartado": null,
+   "pagina": 23,
+   "titulo": "Potenciar políticas de inserción laboral que lleve a las empresas a contratar a personas reclusas que salgan de prisión…",
+   "tituloFrase": "Potenciar políticas de inserción laboral que lleve a las empresas a contratar a personas reclusas que salgan de prisión…",
+   "texto": "Potenciar políticas de inserción laboral que lleve a las empresas a contratar a personas reclusas que salgan de prisión para que puedan tener una reinserción real.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 2,
+   "seccion": "2.5",
+   "subapartado": null,
+   "pagina": 23,
+   "titulo": "Aumentar los medios y los profesionales de las cárceles, para hacer de ésta un lugar de reinserción tal y como está…",
+   "tituloFrase": "Aumentar los medios y los profesionales de las cárceles, para hacer de ésta un lugar de reinserción tal y como está…",
+   "texto": "Aumentar los medios y los profesionales de las cárceles, para hacer de ésta un lugar de reinserción tal y como está recogido en el reglamento penitenciario.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 41,
+   "bloque": 2,
+   "seccion": "2.5",
+   "subapartado": null,
+   "pagina": 23,
+   "titulo": "Hacer efectivo en todos los centros penitenciarios el acceso a los medios digitales, con las debidas restricciones",
+   "tituloFrase": "Hacer efectivo en todos los centros penitenciarios el acceso a los medios digitales, con las debidas restricciones",
+   "texto": "Dicho acceso hoy es necesario para la formación de la población penitenciaria y su reinserción laboral y social. Hasta ahora existe un permiso que está supeditado a las posibilidades materiales y técnicas de cada centro.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 42,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 24,
+   "titulo": "Realizar un acuerdo educativo que se materialice en una ley educativa consensuada, que genere estabilidad al sistema y se…",
+   "tituloFrase": "Realizar un acuerdo educativo que se materialice en una ley educativa consensuada, que genere estabilidad al sistema y se…",
+   "texto": "Realizar un acuerdo educativo que se materialice en una ley educativa consensuada, que genere estabilidad al sistema y se focalice en el interés superior de los niños, niñas y adolescentes (NNA). Resulta fundamental la participación de los distintos actores y que pueda desarrollarse con independencia de los ciclos políticos. El acuerdo debe incluir competencias, capacidades y aprendizajes mínimos que deben trabajarse con los NNA.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 43,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 24,
+   "titulo": "Dentro de ese amplio pacto educativo, apoyamos: el derecho de todo NNA a recibir una educación afectivo sexual acorde a…",
+   "tituloFrase": "Dentro de ese amplio pacto educativo, apoyamos: el derecho de todo NNA a recibir una educación afectivo sexual acorde a…",
+   "texto": "Dentro de ese amplio pacto educativo, apoyamos: el derecho de todo NNA a recibir una educación afectivo sexual acorde a su etapa de desarrollo y necesidades; una educación obligatoria en derechos humanos, para la ciudadanía democrática y la paz, sensible al cuidado del medioambiente y las injusticias sociales y la introducción de la perspectiva de género de forma transversal para disminuir las violencias y construir una sociedad más igualitaria. Las familias tienen la responsabilidad de co-educar y el derecho a participar de estos acuerdos, al igual que la comunidad educativa y el Estado. Este último tiene, a su vez, el deber de acordar y asegurar ciertos mínimos educativos.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 44,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 24,
+   "titulo": "Apoyar con firmeza el fortalecimiento de una educación pública gratuita y de calidad",
+   "tituloFrase": "Apoyar con firmeza el fortalecimiento de una educación pública gratuita y de calidad",
+   "texto": "Hoy la gran mayoría de los NNA en España son educados en centros públicos y con una proporción bastante mayor de NNA en situación socioeconómica baja. Es responsabilidad del Estado garantizar a través de los centros públicos, espacios de educación cualificados, inclusivos, y que toda familia que quiera optar por ellos encuentre allí un lugar para el cuidado y desarrollo de sus hijos e hijas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 45,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Apoyar la coexistencia de la educación pública y privada (concertada y no-concertada) garantizando calidad e inclusión",
+   "tituloFrase": "Apoyar la coexistencia de la educación pública y privada (concertada y no-concertada) garantizando calidad e inclusión",
+   "texto": "En particular, respecto de la educación concertada, apreciando su aportación social, defendemos que esta no deba cobrar a los padres por la educación que imparte, entre otras razones, para que el dinero no pueda ser nunca un motivo de selección del alumnado de unos niños/niñas y otros no. Cumpliendo este requisito, apoyamos aumentar la financiación pública, reduciendo la brecha de financiación existente hoy respecto de los colegios públicos.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 46,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Universalizar la educación de 0-3 años de calidad, “garantizando el acceso a los niños y niñas en situación de riesgo de…",
+   "tituloFrase": "Universalizar la educación de 0-3 años de calidad, “garantizando el acceso a los niños y niñas en situación de riesgo de…",
+   "texto": "Universalizar la educación de 0-3 años de calidad, “garantizando el acceso a los niños y niñas en situación de riesgo de pobreza y exclusión social, así como a aquellos con discapacidad, mediante becas y tarificación social, y priorizando la equidad en los criterios de acceso” (Plataforma de Infancia, 2023, 11).",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia",
+    "discapacidad"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 47,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Desarrollo de un plan estatal de educación inclusiva, “para asegurar el derecho a la educación del alumnado con…",
+   "tituloFrase": "Desarrollo de un plan estatal de educación inclusiva, “para asegurar el derecho a la educación del alumnado con…",
+   "texto": "Desarrollo de un plan estatal de educación inclusiva, “para asegurar el derecho a la educación del alumnado con discapacidad desde la presencia, el progreso, la participación y la convivencia en la comunidad educativa” (Plena Inclusión, 2023, 3).",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia",
+    "discapacidad"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 48,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Revisar a fondo el plan de formación del profesorado y el sistema de acceso a la profesión",
+   "tituloFrase": "Revisar a fondo el plan de formación del profesorado y el sistema de acceso a la profesión",
+   "texto": "Es necesario garantizar una dilatada formación práctica, una evaluación rigurosa de las capacidades pedagógicas y una evaluación psicológica de los aspirantes.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 49,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Desarrollar la normativa de la nueva Ley de Ordenación e Integración de la Formación Profesional, aportando los recursos…",
+   "tituloFrase": "Desarrollar la normativa de la nueva Ley de Ordenación e Integración de la Formación Profesional, aportando los recursos…",
+   "texto": "Desarrollar la normativa de la nueva Ley de Ordenación e Integración de la Formación Profesional, aportando los recursos presupuestarios necesarios para convertir esta vía formativa en una alternativa real y sin prejuicio social. La capacidad de transformación económica y social de la Formación Profesional para el país depende de la asignación de recursos para garantizar la imbricación de centros formativos, profesionales, ciudadanos, servicios de información y empresas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 50,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Promover y fortalecer la formación profesional dual como una alternativa de calidad para la educación y el empleo en España",
+   "tituloFrase": "Promover y fortalecer la formación profesional dual como una alternativa de calidad para la educación y el empleo en España",
+   "texto": "Reconocemos la importancia de esta formación para aproximar a los jóvenes a las necesidades reales del mercado laboral, y por ello proponemos establecer incentivos fiscales para las empresas que participen en programas de formación profesional dual, en colaboración con los centros educativos. Asimismo, apostamos por incrementar las becas y ayudas para estudiantes de formación profesional dual con el fin de garantizar la igualdad de oportunidades en el acceso a este tipo de formación.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes",
+    "empresas"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 51,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Trabajar por una enseñanza universitaria pública, gratuita y de calidad, que se convierta en un referente europeo",
+   "tituloFrase": "Trabajar por una enseñanza universitaria pública, gratuita y de calidad, que se convierta en un referente europeo",
+   "texto": "Donde se incentive la excelencia y la retención del talento. Con una oferta formativa acorde a las necesidades de la sociedad y con medidas que faciliten la contratación del profesorado y la equiparación de sus condiciones laborales al de otras universidades europeas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 52,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 25,
+   "titulo": "Dotar al Estado de una Ley de Cultura que desarrolle el derecho a la cultura, el cuidado del patrimonio y la creación…",
+   "tituloFrase": "Dotar al Estado de una Ley de Cultura que desarrolle el derecho a la cultura, el cuidado del patrimonio y la creación…",
+   "texto": "Dotar al Estado de una Ley de Cultura que desarrolle el derecho a la cultura, el cuidado del patrimonio y la creación cultural. Regulando aspectos tan fundamentales como la participación de la ciudadanía en la vida cultural, la libertad de creación, la diversidad cultural, la financiación pública y privada o la competencia transversal de la cultura.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 53,
+   "bloque": 2,
+   "seccion": "2.6",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Proveer canales de comunicación cultural entre el Estado y las CCAA, potenciando un estilo de gestión que entiende a la…",
+   "tituloFrase": "Proveer canales de comunicación cultural entre el Estado y las CCAA, potenciando un estilo de gestión que entiende a la…",
+   "texto": "Proveer canales de comunicación cultural entre el Estado y las CCAA, potenciando un estilo de gestión que entiende a la ciudadanía como generadora de cultura.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 54,
+   "bloque": 2,
+   "seccion": "2.7",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Implantar una Renta Básica Universal e incondicional en un periodo de tres años que, de modo gradual y acorde a las…",
+   "tituloFrase": "Implantar una Renta Básica Universal e incondicional en un periodo de tres años que, de modo gradual y acorde a las…",
+   "texto": "Implantar una Renta Básica Universal e incondicional en un periodo de tres años que, de modo gradual y acorde a las posibilidades del Estado, se vaya haciendo cargo de la disminución de la necesidad de empleo por el proceso de automatización de la economía. Los beneficios económicos de este proceso deben ser distribuidos a las personas, reconociéndose un derecho de propiedad básico que, a su vez, facilita una vida más plena.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "En 3 años",
+   "deroga": null
+  },
+  {
+   "n": 55,
+   "bloque": 2,
+   "seccion": "2.7",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Reducir la jornada laboral a 35 horas",
+   "tituloFrase": "Reducir la jornada laboral a 35 horas",
+   "texto": "También en coherencia con el proceso paulatino de automatización de la economía, apoyamos la reducción gradual de la jornada laboral en los próximos años para favorecer una mayor oferta de puestos de trabajo y la disponibilidad de mayor tiempo para el cuidado.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Reducir la jornada laboral a 35 horas."
+   ],
+   "plazo": "En los próximos años",
+   "deroga": null
+  },
+  {
+   "n": 56,
+   "bloque": 2,
+   "seccion": "2.7",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Potenciar la Agencia Española de Empleo en su rol de coordinador y planificador de las políticas de empleo, de tal modo…",
+   "tituloFrase": "Potenciar la Agencia Española de Empleo en su rol de coordinador y planificador de las políticas de empleo, de tal modo…",
+   "texto": "Potenciar la Agencia Española de Empleo en su rol de coordinador y planificador de las políticas de empleo, de tal modo de garantizar: empleabilidad adecuada a la situación personal y familiar de la persona; accesibilidad a la cartera de servicios, sin excluir a las personas que tienen carencia de medios y/o conocimientos digitales; programas formativos, acompañadas de acciones socioeducativas, con foco en personas más excluidas; desarrollo de mercados de trabajo en poblaciones más despobladas; diálogo con entidades del tercer sector especializadas (Caritas, 2023, 9).",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 57,
+   "bloque": 2,
+   "seccion": "2.7",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Blindar las pensiones a través de una reforma constitucional, reconociéndose como un derecho fundamental",
+   "tituloFrase": "Blindar las pensiones a través de una reforma constitucional, reconociéndose como un derecho fundamental",
+   "texto": "En ella debiera quedar prohibida la privatización de las pensiones públicas y la degradación de su poder adquisitivo. Como M+J, formamos parte, desde su creación, de la Mesa Estatal por el Blindaje de las Pensiones (MERP).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 58,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Aprobar la Iniciativa Legislativa Popular (ILP) para la regularización extraordinaria de las personas migrantes en España",
+   "tituloFrase": "Aprobar la Iniciativa Legislativa Popular (ILP) para la regularización extraordinaria de las personas migrantes en España",
+   "texto": "",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 59,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Subordinar los medios de coacción en las fronteras a los derechos humanos",
+   "tituloFrase": "Subordinar los medios de coacción en las fronteras a los derechos humanos",
+   "texto": "El derecho al asilo, los Derechos del Niño, el derecho al rescate en alta mar, y el respeto la dignidad e integridad física de las personas, deben estar por encima del derecho de los Estados a gestionar la frontera. Rechazamos los medios que actualmente siguen violando estos derechos.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 60,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 26,
+   "titulo": "Proteger los derechos de los niños y niñas migrantes no acompañados, garantizando la reforma del procedimiento de…",
+   "tituloFrase": "Proteger los derechos de los niños y niñas migrantes no acompañados, garantizando la reforma del procedimiento de…",
+   "texto": "Proteger los derechos de los niños y niñas migrantes no acompañados, garantizando la reforma del procedimiento de determinación de la edad, incorporando los Dictámenes del Comité de los Derechos del Niño y la jurisprudencia del Tribunal Supremo; dando continuidad al Plan de respuesta ante crisis migratorias para menores de edad migrantes 2022-2023 con el reparto de menores de edad bajo el enfoque de derechos de infancia; poniendo fin a las llamadas “devoluciones en caliente”; garantizando que el procedimiento de asilo y el sistema de acogida estén adaptados a la infancia; y aprobando la Ley integral contra la Trata, entre otras medidas (Plataforma de Infancia, 2023, 18)",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "infancia",
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 61,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Eliminar los Centros de Internamiento de Extranjeros (CIE), por las condiciones carcelarias a las que se somete a la…",
+   "tituloFrase": "Eliminar los Centros de Internamiento de Extranjeros (CIE), por las condiciones carcelarias a las que se somete a la…",
+   "texto": "Eliminar los Centros de Internamiento de Extranjeros (CIE), por las condiciones carcelarias a las que se somete a la población migrante",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 62,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Extender el derecho al asilo a personas que huyen de crisis humanitarias producidas por causas sanitarias, de hambre o…",
+   "tituloFrase": "Extender el derecho al asilo a personas que huyen de crisis humanitarias producidas por causas sanitarias, de hambre o…",
+   "texto": "Extender el derecho al asilo a personas que huyen de crisis humanitarias producidas por causas sanitarias, de hambre o carencia de servicios básicos.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 63,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Aumentar recursos, eficacia y foco en derechos del trabajo consular, especialmente en los países subsaharianos, para dar…",
+   "tituloFrase": "Aumentar recursos, eficacia y foco en derechos del trabajo consular, especialmente en los países subsaharianos, para dar…",
+   "texto": "Aumentar recursos, eficacia y foco en derechos del trabajo consular, especialmente en los países subsaharianos, para dar más facilidades a personas que deseen migrar de forma regular.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 64,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Establecer vías seguras de migración para evitar las más de mil muertes de jóvenes, mujeres y niños africanos en el…",
+   "tituloFrase": "Establecer vías seguras de migración para evitar las más de mil muertes de jóvenes, mujeres y niños africanos en el…",
+   "texto": "Establecer vías seguras de migración para evitar las más de mil muertes de jóvenes, mujeres y niños africanos en el Mediterráneo. Temporalmente, y hasta que se garanticen las vías seguras, permitir a las ONGs que salvan vidas en el Mediterráneo salir al mar.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "jovenes",
+    "mujeres",
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 65,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Promover una legislación de extranjería que también vele por los derechos humanos de las personas que deseen residir aquí…",
+   "tituloFrase": "Promover una legislación de extranjería que también vele por los derechos humanos de las personas que deseen residir aquí…",
+   "texto": "Promover una legislación de extranjería que también vele por los derechos humanos de las personas que deseen residir aquí y no solo por los derechos de las personas que residen en España y las necesidades económicas.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 66,
+   "bloque": 2,
+   "seccion": "2.8",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Reconocer la ciudadanía y defender los derechos sociales, políticos y culturales de las personas migrantes: apoyo al…",
+   "tituloFrase": "Reconocer la ciudadanía y defender los derechos sociales, políticos y culturales de las personas migrantes: apoyo al…",
+   "texto": "Reconocer la ciudadanía y defender los derechos sociales, políticos y culturales de las personas migrantes: apoyo al derecho a la salud, la educación y la vivienda; políticas de integración social, acompañamiento e inserción laboral; políticas de valoración y reconocimiento de la riqueza de la diversidad cultural y humana que aporta la migración; políticas de educación, concienciación y lucha contra los discursos xenófobos y aporofóbicos; impulso de su participación política.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 67,
+   "bloque": 2,
+   "seccion": "2.9",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Promover y defender la igualdad de género y la necesaria política que la resguarde, buscando formas de protección contra…",
+   "tituloFrase": "Promover y defender la igualdad de género y la necesaria política que la resguarde, buscando formas de protección contra…",
+   "texto": "Promover y defender la igualdad de género y la necesaria política que la resguarde, buscando formas de protección contra la violencia y la exclusión que se manifiesta en la vida política, económica, religiosa y sexual.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 68,
+   "bloque": 2,
+   "seccion": "2.9",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Abolir la prostitución, entendiéndola como una forma de explotación laboral y sexual",
+   "tituloFrase": "Abolir la prostitución, entendiéndola como una forma de explotación laboral y sexual",
+   "texto": "Junto a ello, se debe cuidar que esas personas no queden más desprotegidas y facilitar alternativas de trabajo digno.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 69,
+   "bloque": 2,
+   "seccion": "2.9",
+   "subapartado": null,
+   "pagina": 27,
+   "titulo": "Combatir la trata de personas, en especial a las mujeres víctimas de ella, con más y mejores recursos, coordinando las…",
+   "tituloFrase": "Combatir la trata de personas, en especial a las mujeres víctimas de ella, con más y mejores recursos, coordinando las…",
+   "texto": "Combatir la trata de personas, en especial a las mujeres víctimas de ella, con más y mejores recursos, coordinando las acciones de los diferentes actores implicados en la prevención, persecución del delito y la restauración de su dignidad.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "mujeres",
+    "victimas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 70,
+   "bloque": 2,
+   "seccion": "2.9",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Diseñar políticas públicas de lucha contra la violencia de género “que tengan en cuenta el conocimiento y la experiencia…",
+   "tituloFrase": "Diseñar políticas públicas de lucha contra la violencia de género “que tengan en cuenta el conocimiento y la experiencia…",
+   "texto": "Diseñar políticas públicas de lucha contra la violencia de género “que tengan en cuenta el conocimiento y la experiencia del Tercer Sector y resalten el papel que la acción voluntaria como ejercicio de implicación y participación ciudadana en la lucha contra este tipo de violencia” (Plataforma del Tercer Sector, 2023, 10).",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 71,
+   "bloque": 2,
+   "seccion": "2.9",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Aprobar un instrumento legal que permita, en materia de violencia de género, prestar un apoyo “más sólido, estable y…",
+   "tituloFrase": "Aprobar un instrumento legal que permita, en materia de violencia de género, prestar un apoyo “más sólido, estable y…",
+   "texto": "Aprobar un instrumento legal que permita, en materia de violencia de género, prestar un apoyo “más sólido, estable y prolongado en el tiempo” para los huérfanos y huérfanas como consecuencia de esta violencia (Plataforma del Tercer Sector, 2023, 10).",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 72,
+   "bloque": 2,
+   "seccion": "2.9",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Mantener la prohibición de la llamada “gestación subrogada” en España, al creer que es una práctica que, en su inmensa…",
+   "tituloFrase": "Mantener la prohibición de la llamada “gestación subrogada” en España, al creer que es una práctica que, en su inmensa…",
+   "texto": "Mantener la prohibición de la llamada “gestación subrogada” en España, al creer que es una práctica que, en su inmensa mayoría de casos, está posibilitada por situaciones de vulnerabilidad y pobreza de la mujer y termina siendo otra forma de explotación.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 73,
+   "bloque": 2,
+   "seccion": "2.9",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Regular, de forma positiva, aquellas situaciones que conlleven una feminización de la pobreza, atendiendo especialmente a…",
+   "tituloFrase": "Regular, de forma positiva, aquellas situaciones que conlleven una feminización de la pobreza, atendiendo especialmente a…",
+   "texto": "Regular, de forma positiva, aquellas situaciones que conlleven una feminización de la pobreza, atendiendo especialmente a las situaciones de vulnerabilidad (como la pobreza menstrual), precariedad laboral (como la situación de las trabajadoras informales de cuidados) y riesgo de exclusión social (como el colectivo de mujeres gitanas o migrantes). Revirtiendo especialmente la brecha salarial.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres",
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 74,
+   "bloque": 2,
+   "seccion": "2.10",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Promover las mejores políticas de prevención del embarazo no deseado: políticas de educación afectivo-sexual, de…",
+   "tituloFrase": "Promover las mejores políticas de prevención del embarazo no deseado: políticas de educación afectivo-sexual, de…",
+   "texto": "Promover las mejores políticas de prevención del embarazo no deseado: políticas de educación afectivo-sexual, de prevención de la violencia de género, apoyo a la mujer embarazada, a la paternidad y a la crianza.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 75,
+   "bloque": 2,
+   "seccion": "2.10",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Garantizar el apoyo integral a las mujeres embarazadas en situación de vulnerabilidad y con dudas si continuar o no su…",
+   "tituloFrase": "Garantizar el apoyo integral a las mujeres embarazadas en situación de vulnerabilidad y con dudas si continuar o no su…",
+   "texto": "Garantizar el apoyo integral a las mujeres embarazadas en situación de vulnerabilidad y con dudas si continuar o no su embarazo, ofreciendo asesoría legal e información sobre los distintos derechos, prestaciones y programas que ofrece el Estado. En particular, establecer y garantizar por ley, el derecho de las mujeres a recibir un apoyo psicológico previo y posterior a la decisión de abortar.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 76,
+   "bloque": 2,
+   "seccion": "2.11",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Proteger los derechos de las personas LGTBIQ+",
+   "tituloFrase": "Proteger los derechos de las personas LGTBIQ+",
+   "texto": "Celebramos los avances alcanzados en las últimas décadas en España y somos conscientes que estos no están totalmente garantizados.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 77,
+   "bloque": 2,
+   "seccion": "2.11",
+   "subapartado": null,
+   "pagina": 28,
+   "titulo": "Apoyar que en los centros educativos se acuerde incluir el respeto a la diversidad sexual y de género, como parte de la…",
+   "tituloFrase": "Apoyar que en los centros educativos se acuerde incluir el respeto a la diversidad sexual y de género, como parte de la…",
+   "texto": "Apoyar que en los centros educativos se acuerde incluir el respeto a la diversidad sexual y de género, como parte de la educación afectivo-sexual y adecuándose al proceso de desarrollo del niño, niña o adolescente.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 78,
+   "bloque": 2,
+   "seccion": "2.12",
+   "subapartado": null,
+   "pagina": 29,
+   "titulo": "Apoyar a jóvenes estudiantes que tienen que trabajar para pagar sus estudios, a través de fondos estatales y autonómicos…",
+   "tituloFrase": "Apoyar a jóvenes estudiantes que tienen que trabajar para pagar sus estudios, a través de fondos estatales y autonómicos…",
+   "texto": "Apoyar a jóvenes estudiantes que tienen que trabajar para pagar sus estudios, a través de fondos estatales y autonómicos para aquellos que no reciban ningún tipo de apoyo y hayan cotizado un mes en el último año.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 79,
+   "bloque": 2,
+   "seccion": "2.12",
+   "subapartado": null,
+   "pagina": 29,
+   "titulo": "Simplificar los requisitos de acceso a becas y ayudas a estudiantes contemplando la emergencia del alquiler de habitaciones",
+   "tituloFrase": "Simplificar los requisitos de acceso a becas y ayudas a estudiantes contemplando la emergencia del alquiler de habitaciones",
+   "texto": "La realidad es que muchos jóvenes no cambian su nuevo padrón y tienen dificultades por miedo a perder becas y ayudas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 80,
+   "bloque": 2,
+   "seccion": "2.12",
+   "subapartado": null,
+   "pagina": 29,
+   "titulo": "Equilibrar y atender la demanda de becas que fomenten en el extranjero, prácticas en empresas",
+   "tituloFrase": "Equilibrar y atender la demanda de becas que fomenten en el extranjero, prácticas en empresas",
+   "texto": "Nuestros jóvenes se quejan de la enorme diferencia de oferta que existe entre una Comunidad Autónoma y otra.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes",
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 81,
+   "bloque": 2,
+   "seccion": "2.12",
+   "subapartado": null,
+   "pagina": 29,
+   "titulo": "Aprobar medidas que incentiven el empleo juvenil",
+   "tituloFrase": "Aprobar medidas que incentiven el empleo juvenil",
+   "texto": "España es el país de la Unión Europea con mayor tasa de desempleo juvenil: casi 1 de cada 3 menores de 25 años está en esta situación.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 82,
+   "bloque": 2,
+   "seccion": "2.12",
+   "subapartado": null,
+   "pagina": 29,
+   "titulo": "Apoyar medidas específicas que cuiden la salud mental de los jóvenes",
+   "tituloFrase": "Apoyar medidas específicas que cuiden la salud mental de los jóvenes",
+   "texto": "En particular, en el marco del Plan de Acción de Salud Mental 2022-2024, impulsar políticas que protejan de malos tratos, conductas abusivas y discriminatorias, adicciones y suicidio; y garanticen una oferta de atención psicológica y psiquiátrica acorde a la dimensión de la problemática actual.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 83,
+   "bloque": 2,
+   "seccion": "2.12",
+   "subapartado": null,
+   "pagina": 29,
+   "titulo": "Seguimiento a la aplicación en las CC.AA. de la nueva Ley de vivienda, garantizando una dotación de recursos suficientes…",
+   "tituloFrase": "Seguimiento a la aplicación en las CC.AA. de la nueva Ley de vivienda, garantizando una dotación de recursos suficientes…",
+   "texto": "Seguimiento a la aplicación en las CC.AA. de la nueva Ley de vivienda, garantizando una dotación de recursos suficientes para apoyar el derecho a la vivienda de los jóvenes.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 84,
+   "bloque": 2,
+   "seccion": "2.13",
+   "subapartado": null,
+   "pagina": 30,
+   "titulo": "Suscribir un Pacto de Estado de Prevención y Lucha contra la Pobreza y la Exclusión Social, cuyo objetivo sea la…",
+   "tituloFrase": "Suscribir un Pacto de Estado de Prevención y Lucha contra la Pobreza y la Exclusión Social, cuyo objetivo sea la…",
+   "texto": "Suscribir un Pacto de Estado de Prevención y Lucha contra la Pobreza y la Exclusión Social, cuyo objetivo sea la reducción de la tasa de personas que se encuentran en situación de riesgo de pobreza y exclusión, los niños, niñas y adolescentes que se encuentran en situación de pobreza infantil y la desigualdad. En este pacto, es importante la participación de los distintos actores, incluyendo las ONGD especializadas en este trabajo (Plataforma del Tercer Sector, 2023, 7).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 85,
+   "bloque": 2,
+   "seccion": "2.13",
+   "subapartado": null,
+   "pagina": 30,
+   "titulo": "Aprobar una Ley de Servicios Sociales, “que regule las condiciones básicas para la igualdad en el acceso y disfrute de…",
+   "tituloFrase": "Aprobar una Ley de Servicios Sociales, “que regule las condiciones básicas para la igualdad en el acceso y disfrute de…",
+   "texto": "Aprobar una Ley de Servicios Sociales, “que regule las condiciones básicas para la igualdad en el acceso y disfrute de los servicios sociales mediante la definición de un suelo mínimo común de atención en todo el territorio y un sistema común de información” (Plataforma del Tercer Sector, 2023, 7). La competencia exclusiva en materia de servicios sociales asumida las CCAA “ha propiciado que actualmente coexistan en el conjunto del territorio español una diversidad de leyes que generan importantes diferencias en la oferta de prestaciones y servicios” (Consejo General de Colegios de Educadoras y Educadores Sociales et al, 2023, 4).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 86,
+   "bloque": 2,
+   "seccion": "2.13",
+   "subapartado": null,
+   "pagina": 30,
+   "titulo": "Mejorar la implantación y el alcance del Ingreso Mínimo Vital, incrementando su cobertura y cuantía",
+   "tituloFrase": "Mejorar la implantación y el alcance del Ingreso Mínimo Vital, incrementando su cobertura y cuantía",
+   "texto": "Se propone modificar la ley “reduciendo la unidad de convivencia y flexibilizando los requisitos para su solicitud y mantenimiento, así como igualar el umbral de acceso al Ingreso Mínimo Vital al de pobreza moderada y garantizar que alcanza a los niños y las niñas más vulnerable” (Plataforma del Tercer Sector, 2023, 7).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 87,
+   "bloque": 2,
+   "seccion": "2.13",
+   "subapartado": null,
+   "pagina": 30,
+   "titulo": "Luchar contra la pobreza infantil, garantizando acceso al comedor escolar a todos los niños y las niñas en situación de…",
+   "tituloFrase": "Luchar contra la pobreza infantil, garantizando acceso al comedor escolar a todos los niños y las niñas en situación de…",
+   "texto": "Luchar contra la pobreza infantil, garantizando acceso al comedor escolar a todos los niños y las niñas en situación de pobreza, garantizando el acceso al Ingreso Mínimo Vital a la infancia y adolescencia más vulnerable, incrementando medidas que garanticen el derecho de NNA a una vivienda digna, entre otras medidas (Plataforma de Infancia, 2023, 8).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 88,
+   "bloque": 2,
+   "seccion": "2.13",
+   "subapartado": null,
+   "pagina": 30,
+   "titulo": "Garantizar el derecho a la energía como un derecho social y erradicar la pobreza energética",
+   "tituloFrase": "Garantizar el derecho a la energía como un derecho social y erradicar la pobreza energética",
+   "texto": "Por ello apoyamos que el Estado pueda intervenir en la fijación o regulación de su precio y también en un uso eficiente de los recursos con el objeto de conseguir un reparto más igualitario. Con el fin de acabar con la pobreza energética es necesario reforzar la estrategia nacional con más medidas sociales, de eficiencia energética y de intervención del mercado.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 89,
+   "bloque": 2,
+   "seccion": "2.13",
+   "subapartado": null,
+   "pagina": 30,
+   "titulo": "Garantizar el acceso a la cultura a colectivos frecuentemente olvidados",
+   "tituloFrase": "Garantizar el acceso a la cultura a colectivos frecuentemente olvidados",
+   "texto": "Necesitamos invertir en iniciativas artísticas y culturales que fomenten la inclusión de personas en situación o riesgo de exclusión social, personas con diversidad funcional, personas con discapacidad, personas privadas de libertad, personas enfermas y personas mayores, entre otras. El arte y la cultura son poderosos factores de corrección de la desigualdad.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "mayores",
+    "discapacidad"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 90,
+   "bloque": 2,
+   "seccion": "2.14",
+   "subapartado": null,
+   "pagina": 31,
+   "titulo": "Apoyar el crecimiento y la financiación del trabajo autónomo y las pequeñas empresas; creando líneas de avales…",
+   "tituloFrase": "Apoyar el crecimiento y la financiación del trabajo autónomo y las pequeñas empresas; creando líneas de avales…",
+   "texto": "Apoyar el crecimiento y la financiación del trabajo autónomo y las pequeñas empresas; creando líneas de avales financieros para inversión y circulante; reforzando el asesoramiento a emprendedores; apoyando especialmente a los que inician su actividad en el medio rural.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos",
+    "empresas",
+    "rural"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 91,
+   "bloque": 2,
+   "seccion": "2.14",
+   "subapartado": null,
+   "pagina": 31,
+   "titulo": "Emprender una reforma fiscal adaptada al marco europeo, que tienda a equiparar la fiscalidad del autónomo con la de la…",
+   "tituloFrase": "Emprender una reforma fiscal adaptada al marco europeo, que tienda a equiparar la fiscalidad del autónomo con la de la…",
+   "texto": "Emprender una reforma fiscal adaptada al marco europeo, que tienda a equiparar la fiscalidad del autónomo con la de la empresa. El tipo impositivo real de las empresas españolas (13%, según UPTA, 2023) es notablemente inferior al de las personas que trabajan de forma autónoma (20%).",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 92,
+   "bloque": 2,
+   "seccion": "2.14",
+   "subapartado": null,
+   "pagina": 31,
+   "titulo": "Implementar y complementar el nuevo sistema de cotización por tramos adaptado a los ingresos reales, estableciendo…",
+   "tituloFrase": "Implementar y complementar el nuevo sistema de cotización por tramos adaptado a los ingresos reales, estableciendo…",
+   "texto": "Implementar y complementar el nuevo sistema de cotización por tramos adaptado a los ingresos reales, estableciendo bonificaciones adicionales para los autónomos que perciban menos ingresos, que sean jóvenes o realicen su primera contratación (ATA, 2023).",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes",
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 93,
+   "bloque": 2,
+   "seccion": "2.14",
+   "subapartado": null,
+   "pagina": 31,
+   "titulo": "Integrar las lagunas de cotización en RETA con las mismas condiciones que se aplican en el Régimen General, evitando los…",
+   "tituloFrase": "Integrar las lagunas de cotización en RETA con las mismas condiciones que se aplican en el Régimen General, evitando los…",
+   "texto": "Integrar las lagunas de cotización en RETA con las mismas condiciones que se aplican en el Régimen General, evitando los agravios comparativos a la hora de calcular la base reguladora de la pensión de jubilación.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 94,
+   "bloque": 2,
+   "seccion": "2.14",
+   "subapartado": null,
+   "pagina": 31,
+   "titulo": "Eliminar duplicidad de cotizaciones a la Seguridad Social como las derivadas de la pluriactividad",
+   "tituloFrase": "Eliminar duplicidad de cotizaciones a la Seguridad Social como las derivadas de la pluriactividad",
+   "texto": "Actualmente se benefician de la devolución del 50% de su exceso de cotización aquellos que superan los 13.822,06 euros anuales de cuotas satisfechas. Es decir, se devuelve a quienes más tienen. Por otro lado, los días en pluriactividad no computan doble en la vida laboral, pero sí se pagan a la Seguridad Social de forma duplicada.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 95,
+   "bloque": 2,
+   "seccion": "2.14",
+   "subapartado": null,
+   "pagina": 31,
+   "titulo": "Disponer de un máximo de un mes para el pago por parte de las administraciones públicas a los servicios realizados por…",
+   "tituloFrase": "Disponer de un máximo de un mes para el pago por parte de las administraciones públicas a los servicios realizados por…",
+   "texto": "Disponer de un máximo de un mes para el pago por parte de las administraciones públicas a los servicios realizados por autónomos, estableciendo sanciones en caso de incumplimiento.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Disponer de un máximo de un mes para el pago por parte de las administraciones públicas a los servicios realizados por autónomos, estableciendo sanciones en caso de incumplimiento."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 96,
+   "bloque": 2,
+   "seccion": "2.14",
+   "subapartado": null,
+   "pagina": 31,
+   "titulo": "En general, mejorar la eficiencia de la Administración en la tramitación de licencias, pagos, etc., estableciendo una…",
+   "tituloFrase": "En general, mejorar la eficiencia de la Administración en la tramitación de licencias, pagos, etc., estableciendo una…",
+   "texto": "En general, mejorar la eficiencia de la Administración en la tramitación de licencias, pagos, etc., estableciendo una mayor simetría entre las obligaciones, sanciones y plazos que se exigen a autónomos y empresarios, y los que se otorga la Administración en el ejercicio de sus competencias.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 97,
+   "bloque": 2,
+   "seccion": "2.15",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Aumentar considerablemente los recursos del Ministerio de Hacienda en la lucha contra el fraude fiscal y mejorar la…",
+   "tituloFrase": "Aumentar considerablemente los recursos del Ministerio de Hacienda en la lucha contra el fraude fiscal y mejorar la…",
+   "texto": "Aumentar considerablemente los recursos del Ministerio de Hacienda en la lucha contra el fraude fiscal y mejorar la equidad del sistema tributario, revirtiendo el proceso de disminución de impuesto de sociedades. En particular, apoyamos el incremento de la carga fiscal a las llamadas Sociedades de Inversión de Capital Variable (SICAVs).",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 98,
+   "bloque": 2,
+   "seccion": "2.15",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Luchar contra los paraísos fiscales y la competencia entre países en disminuir el impuesto de sociedades para atraer el…",
+   "tituloFrase": "Luchar contra los paraísos fiscales y la competencia entre países en disminuir el impuesto de sociedades para atraer el…",
+   "texto": "Luchar contra los paraísos fiscales y la competencia entre países en disminuir el impuesto de sociedades para atraer el dinero, aplicando la misma carga de impuestos a los rendimientos de capital generados en España que a los rendimientos de capital generados fuera de España. De manera que cuando se repatrian los beneficios a España se paga la diferencia entre el impuesto de sociedades en el extranjero y el impuesto de sociedades en España.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 99,
+   "bloque": 2,
+   "seccion": "2.15",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Quitar de la circulación billetes superiores a 100€ para ayudar a evitar grandes transacciones del mercado negro…",
+   "tituloFrase": "Quitar de la circulación billetes superiores a 100€ para ayudar a evitar grandes transacciones del mercado negro…",
+   "texto": "Quitar de la circulación billetes superiores a 100€ para ayudar a evitar grandes transacciones del mercado negro vinculadas a actividades delictivas como droga, prostitución, armamento y corrupción, que se blanquean comprando arte, antigüedades, lujo e inmuebles.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Quitar de la circulación billetes superiores a 100€ para ayudar a evitar grandes transacciones del mercado negro vinculadas a actividades delictivas como droga, prostitución, armamento y corrupción, que se blanquean comprando arte, antigüedades, lujo e inmuebles."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 100,
+   "bloque": 2,
+   "seccion": "2.15",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Registro central útil y transparente de titulares reales, para prevenir el blanqueo de capitales y otros delitos económicos",
+   "tituloFrase": "Registro central útil y transparente de titulares reales, para prevenir el blanqueo de capitales y otros delitos económicos",
+   "texto": "España se encuentra “en una situación de retraso en la materia que favorece la generación de estructuras corporativas opacas y empresas fantasma” (Transparency International España, 2022, 1).",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 101,
+   "bloque": 2,
+   "seccion": "2.15",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Mejorar la coordinación del Estado y aumentar la solidaridad territorial",
+   "tituloFrase": "Mejorar la coordinación del Estado y aumentar la solidaridad territorial",
+   "texto": "Necesitamos más y mejor articulación de los servicios públicos y sociales de las comunidades autónomas, a la vez que una mayor solidaridad entre territorios.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 102,
+   "bloque": 2,
+   "seccion": "2.15",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Cuidar de los recursos públicos, a través de un Estado social más eficaz, donde se actúe con más firmeza en contra de la…",
+   "tituloFrase": "Cuidar de los recursos públicos, a través de un Estado social más eficaz, donde se actúe con más firmeza en contra de la…",
+   "texto": "Cuidar de los recursos públicos, a través de un Estado social más eficaz, donde se actúe con más firmeza en contra de la corrupción y el despilfarro.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 103,
+   "bloque": 2,
+   "seccion": "2.16",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Potenciar el protagonismo de la sociedad civil organizada",
+   "tituloFrase": "Potenciar el protagonismo de la sociedad civil organizada",
+   "texto": "Como partido apoyamos fuertemente el rol de ONG, asociaciones, movimientos, iglesias, etc., en su rol por educar, visibilizar y concienciar a la sociedad sobre distintas realidades, además de defender derechos y ayudar a responder a necesidades allí donde el Estado no suele llegar.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 104,
+   "bloque": 2,
+   "seccion": "2.16",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Reconocer e implicar al Tercer Sector como portavoz ante los órganos institucionales “en todos los niveles de las…",
+   "tituloFrase": "Reconocer e implicar al Tercer Sector como portavoz ante los órganos institucionales “en todos los niveles de las…",
+   "texto": "Reconocer e implicar al Tercer Sector como portavoz ante los órganos institucionales “en todos los niveles de las Administraciones Públicas (estatal, autonómico y municipal)” (Plataforma del Tercer Sector, 2023, 11).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 105,
+   "bloque": 2,
+   "seccion": "2.16",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Reconocer e incluir al Tercer Sector en el Comité Económico y Social de España (CES) y en el Comité Económico y Social…",
+   "tituloFrase": "Reconocer e incluir al Tercer Sector en el Comité Económico y Social de España (CES) y en el Comité Económico y Social…",
+   "texto": "Reconocer e incluir al Tercer Sector en el Comité Económico y Social de España (CES) y en el Comité Económico y Social Europeo (CESE) (Plataforma del Tercer Sector, 2023, 12).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 106,
+   "bloque": 2,
+   "seccion": "2.16",
+   "subapartado": null,
+   "pagina": 32,
+   "titulo": "Desarrollo de una Estrategia Estatal de Voluntariado “que impulse el voluntariado en toda la sociedad y que establezca…",
+   "tituloFrase": "Desarrollo de una Estrategia Estatal de Voluntariado “que impulse el voluntariado en toda la sociedad y que establezca…",
+   "texto": "Desarrollo de una Estrategia Estatal de Voluntariado “que impulse el voluntariado en toda la sociedad y que establezca las alianzas y agentes necesarios para este impulso” (Plataforma del Tercer Sector, 2023, 12).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 107,
+   "bloque": 2,
+   "seccion": "2.16",
+   "subapartado": null,
+   "pagina": 33,
+   "titulo": "Implantar un marco para la financiación del Tercer Sector, “que sea estable, suficiente, garantizado, previsible y…",
+   "tituloFrase": "Implantar un marco para la financiación del Tercer Sector, “que sea estable, suficiente, garantizado, previsible y…",
+   "texto": "Implantar un marco para la financiación del Tercer Sector, “que sea estable, suficiente, garantizado, previsible y robusto y para todos los tipos de entidades sociales de ámbito estatal y de reconocida utilidad social” (Plataforma del Tercer Sector, 2023, 13).",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 108,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 33,
+   "titulo": "Ayudar a que crezca el protagonismo de empresas y cooperativas responsables socialmente, que no solo aspiren a tener los…",
+   "tituloFrase": "Ayudar a que crezca el protagonismo de empresas y cooperativas responsables socialmente, que no solo aspiren a tener los…",
+   "texto": "Ayudar a que crezca el protagonismo de empresas y cooperativas responsables socialmente, que no solo aspiren a tener los mejores resultados posibles, sino que estén comprometidos honestamente con el bienestar social y ecológico. En este sentido, apoyamos la nueva Ley Integral de Economía Social y la Estrategia Española de Economía Social 2023-2027 y trabajaremos por su desarrollo e implementación.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 109,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 33,
+   "titulo": "Facilitar la participación laboral de personas en situaciones de vulnerabilidad o exclusión social siguiendo unos…",
+   "tituloFrase": "Facilitar la participación laboral de personas en situaciones de vulnerabilidad o exclusión social siguiendo unos…",
+   "texto": "Facilitar la participación laboral de personas en situaciones de vulnerabilidad o exclusión social siguiendo unos itinerarios que promuevan su transición de empresas de inserción al mercado de empleo ordinario.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 110,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 33,
+   "titulo": "Favorecer las empresas de economía social en la contratación pública",
+   "tituloFrase": "Favorecer las empresas de economía social en la contratación pública",
+   "texto": "",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 111,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 33,
+   "titulo": "Impulsar la Economía Circular y de cercanía entre los distintos sectores, fomentando una cultura empresarial, orientada a…",
+   "tituloFrase": "Impulsar la Economía Circular y de cercanía entre los distintos sectores, fomentando una cultura empresarial, orientada a…",
+   "texto": "Impulsar la Economía Circular y de cercanía entre los distintos sectores, fomentando una cultura empresarial, orientada a los ODS, innovadora y socialmente responsable.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 112,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 33,
+   "titulo": "Apoyar el rol del Estado en investigación, ciencia, innovación y diseño de estrategias de largo plazo",
+   "tituloFrase": "Apoyar el rol del Estado en investigación, ciencia, innovación y diseño de estrategias de largo plazo",
+   "texto": "Es responsabilidad del Estado velar por el bien común, también en vistas del futuro económico. Apoyamos agendas que, consensuadas con los distintos actores, puedan ayudar a responder a los desafíos económicos a medio y largo plazo, así como a cuidar de la provisión de bienes y servicios que son estratégicos y donde estén involucrados los derechos sociales.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 113,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 33,
+   "titulo": "Incrementar la inversión en ciencia e innovación hasta llegar al 3% del PIB para que se equipare al de otros países europeos",
+   "tituloFrase": "Incrementar la inversión en ciencia e innovación hasta llegar al 3% del PIB para que se equipare al de otros países europeos",
+   "texto": "La ciencia ha de ser el motor de la economía y el único camino a construir un planeta sostenible. Apostamos por un gran pacto de estado por la ciencia, que refuerce los programas de atracción de talento y que dote a la Agencia Estatal de Investigación de las competencias necesarias para establecer estrategias y proyectos a largo plazo.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Incrementar la inversión en ciencia e innovación hasta llegar al 3% del PIB para que se equipare al de otros países europeos."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 114,
+   "bloque": 3,
+   "seccion": "3.2",
+   "subapartado": null,
+   "pagina": 34,
+   "titulo": "Apoyar la transición ecológica, que permita, como máximo en tres décadas, eliminar todas aquellas fuentes de energía que…",
+   "tituloFrase": "Apoyar la transición ecológica, que permita, como máximo en tres décadas, eliminar todas aquellas fuentes de energía que…",
+   "texto": "Apoyar la transición ecológica, que permita, como máximo en tres décadas, eliminar todas aquellas fuentes de energía que utilizan combustibles fósiles (carbón, petróleo y gas). Para ello apostamos por un Estado que regule la generación de la energía, incentivando mejoras e inversiones ecológicas, y que apoye la implantación de soluciones locales de autoconsumo.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "En tres décadas",
+   "deroga": null
+  },
+  {
+   "n": 115,
+   "bloque": 3,
+   "seccion": "3.2",
+   "subapartado": null,
+   "pagina": 34,
+   "titulo": "Incentivar un consumo responsable y sostenible",
+   "tituloFrase": "Incentivar un consumo responsable y sostenible",
+   "texto": "La crisis energética y el cambio climático son problemas de la humanidad, que no sólo pueden solucionarse con políticas gubernamentales, sino que requieren la implicación de todas las personas.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 116,
+   "bloque": 3,
+   "seccion": "3.2",
+   "subapartado": null,
+   "pagina": 34,
+   "titulo": "Cuidar del mundo rural, apoyando la inversión en servicios públicos, el incentivo a familias para el repoblamiento de…",
+   "tituloFrase": "Cuidar del mundo rural, apoyando la inversión en servicios públicos, el incentivo a familias para el repoblamiento de…",
+   "texto": "Cuidar del mundo rural, apoyando la inversión en servicios públicos, el incentivo a familias para el repoblamiento de zonas vaciadas y la inversión en una economía agraria justa, innovadora y ecológicamente responsable. En este sentido, apoyamos que junto al apoyo estatal a la inversión tecnológica, se desincentive la importación de productos agrícolas que proceden de economías que no cumplen con estándares mínimos de derechos laborales y sostenibilidad ecológica. También defendemos que la promoción de la cultura es un elemento indispensable para la regeneración del mundo rural.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "familias",
+    "rural"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 117,
+   "bloque": 3,
+   "seccion": "3.2",
+   "subapartado": null,
+   "pagina": 35,
+   "titulo": "Proteger a los animales del maltrato",
+   "tituloFrase": "Proteger a los animales del maltrato",
+   "texto": "Apoyamos una regulación más estricta frente a la experimentación de productos cosméticos en animales y el uso de animales para espectáculos circenses y fiestas populares. Además, apoyamos la prohibición del hacinamiento de animales para fines de mayor eficiencia productiva.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 118,
+   "bloque": 3,
+   "seccion": "3.2",
+   "subapartado": null,
+   "pagina": 35,
+   "titulo": "Proteger reservas de biodiversidad y lograr acuerdos nacionales de desarrollo humano sostenible, frente a intereses…",
+   "tituloFrase": "Proteger reservas de biodiversidad y lograr acuerdos nacionales de desarrollo humano sostenible, frente a intereses…",
+   "texto": "Proteger reservas de biodiversidad y lograr acuerdos nacionales de desarrollo humano sostenible, frente a intereses económicos cortoplacistas. Situaciones como las que se han vivido en el Mar Menor o ahora mismo en el Parque Doñana requieren acuerdos más amplios, en el nivel del Estado que, junto con hacerse cargo de las necesidades del mundo rural, no pongan en riesgo reservas únicas de vida en el mundo.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [
+    "Doñana",
+    "Mar Menor"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 119,
+   "bloque": 3,
+   "seccion": "3.3",
+   "subapartado": null,
+   "pagina": 35,
+   "titulo": "Aportar a la paz mundial y la defensa de los derechos humanos, desde la pertenencia e incidencia de España en la Unión…",
+   "tituloFrase": "Aportar a la paz mundial y la defensa de los derechos humanos, desde la pertenencia e incidencia de España en la Unión…",
+   "texto": "Aportar a la paz mundial y la defensa de los derechos humanos, desde la pertenencia e incidencia de España en la Unión Europea y también desde sus relaciones políticas y comerciales. Los objetivos de política interna de España, al igual que la búsqueda de beneficios económicos, no pueden ir en contra de la desestabilización de otros países, de la guerra, la pobreza o la opresión de otros; sino por el contrario: deben ser éticos y estratégicos, buscando apoyar procesos de paz, de desarrollo humano y de respeto de los derechos humanos.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 120,
+   "bloque": 3,
+   "seccion": "3.3",
+   "subapartado": null,
+   "pagina": 35,
+   "titulo": "Apoyar una reforma fiscal internacional donde las empresas multinacionales paguen más impuestos y lo hagan donde operan y…",
+   "tituloFrase": "Apoyar una reforma fiscal internacional donde las empresas multinacionales paguen más impuestos y lo hagan donde operan y…",
+   "texto": "Apoyar una reforma fiscal internacional donde las empresas multinacionales paguen más impuestos y lo hagan donde operan y obtienen beneficios, aplicando una tasa mínima global del 25% (actualmente hay un acuerdo entre los países de la OCDE que la fija en un 15%), abarcando a un número significativo de empresas y con un complemento de soluciones nacionales para la recaudación de actividades digitales (Oxfam, 2021). Los ingresos del impuesto internacional deben ser repartidos de manera equitativa con los países en desarrollo.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Apoyar una reforma fiscal internacional donde las empresas multinacionales paguen más impuestos y lo hagan donde operan y obtienen beneficios, aplicando una tasa mínima global del 25% (actualmente hay un acuerdo entre los países de la OCDE que la fija en un 15%), abarcando a un número significativo de empresas y con un complemento de soluciones nacionales para la recaudación de actividades digitales (Oxfam, 2021)."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 121,
+   "bloque": 3,
+   "seccion": "3.3",
+   "subapartado": null,
+   "pagina": 35,
+   "titulo": "Trabajar por el cumplimiento de los acuerdos para frenar el calentamiento global y la contaminación de las aguas, el…",
+   "tituloFrase": "Trabajar por el cumplimiento de los acuerdos para frenar el calentamiento global y la contaminación de las aguas, el…",
+   "texto": "Trabajar por el cumplimiento de los acuerdos para frenar el calentamiento global y la contaminación de las aguas, el suelo y el aire. Apoyamos los acuerdos globales en la materia y creemos que España debe influir para que se avance más rápido y el sacrificio principal lo asuman los países y las personas más ricas del planeta, en coherencia con su grado de responsabilidad en la crisis actual.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 122,
+   "bloque": 3,
+   "seccion": "3.3",
+   "subapartado": null,
+   "pagina": 35,
+   "titulo": "Desarrollar una Política de acción exterior alineada con la Agenda 2030 que oriente las políticas públicas, presupuestos…",
+   "tituloFrase": "Desarrollar una Política de acción exterior alineada con la Agenda 2030 que oriente las políticas públicas, presupuestos…",
+   "texto": "Desarrollar una Política de acción exterior alineada con la Agenda 2030 que oriente las políticas públicas, presupuestos y el desarrollo del VI Plan Director de la Cooperación Española, teniendo en cuenta la Coherencia de Políticas para el Desarrollo Sostenible (La Coordinadora, 2023).",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 123,
+   "bloque": 3,
+   "seccion": "3.3",
+   "subapartado": null,
+   "pagina": 35,
+   "titulo": "Impulsar la ejecución y el desarrollo reglamentario de la nueva Ley de Cooperación para el Desarrollo Sostenible y la…",
+   "tituloFrase": "Impulsar la ejecución y el desarrollo reglamentario de la nueva Ley de Cooperación para el Desarrollo Sostenible y la…",
+   "texto": "Impulsar la ejecución y el desarrollo reglamentario de la nueva Ley de Cooperación para el Desarrollo Sostenible y la Solidaridad Global, donde se da rango legal al compromiso de destinar el 0,7% de la Renta Nacional Bruta a Ayuda Oficial al Desarrollo en 2030 y, dentro de ella, un 10% a ayuda humanitaria. El VI Plan Director de la Cooperación Española debe estar a la altura de los nuevos desafíos que exige el acuerdo.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Impulsar la ejecución y el desarrollo reglamentario de la nueva Ley de Cooperación para el Desarrollo Sostenible y la Solidaridad Global, donde se da rango legal al compromiso de destinar el 0,7% de la Renta Nacional Bruta a Ayuda Oficial al Desarrollo en 2030 y, dentro de ella, un 10% a ayuda humanitaria."
+   ],
+   "plazo": "En 2030",
+   "deroga": null
+  },
+  {
+   "n": 124,
+   "bloque": 3,
+   "seccion": "3.3",
+   "subapartado": null,
+   "pagina": 36,
+   "titulo": "Fortalecer la Agencia Española de Cooperación Internacional para el Desarrollo (AECID) como institución especializada y…",
+   "tituloFrase": "Fortalecer la Agencia Española de Cooperación Internacional para el Desarrollo (AECID) como institución especializada y…",
+   "texto": "Fortalecer la Agencia Española de Cooperación Internacional para el Desarrollo (AECID) como institución especializada y articuladora de la política de cooperación con más capacidades humanas y presupuestarias, acorde a los retos de la nueva Ley de Cooperación. Su presupuesto debe alcanzar, al menos, los 2.000 millones de euros, recuperando el peso que tuvo antes de 2010 (La Coordinadora, 2023).",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Su presupuesto debe alcanzar, al menos, los 2.000 millones de euros, recuperando el peso que tuvo antes de 2010 (La Coordinadora, 2023)."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 125,
+   "bloque": 3,
+   "seccion": "3.3",
+   "subapartado": null,
+   "pagina": 36,
+   "titulo": "Desarrollar el Marco de Relación entre la Administración General del Estado y las ONG de Desarrollo aprobado…",
+   "tituloFrase": "Desarrollar el Marco de Relación entre la Administración General del Estado y las ONG de Desarrollo aprobado…",
+   "texto": "Desarrollar el Marco de Relación entre la Administración General del Estado y las ONG de Desarrollo aprobado recientemente, consolidando una relación preferente con éstas; dotando mayores recursos a las mismas y reconociendo el papel clave de las personas voluntarias y cooperantes en la acción exterior (La Coordinadora, 2023).",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
 }

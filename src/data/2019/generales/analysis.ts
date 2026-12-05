@@ -112,4 +112,74 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [60, 61, 62, 73],
     },
   ],
+  jxcat: [
+    {
+      title: 'El empleo, el apartado con más propuestas',
+      text:
+        'El apartado de ocupación tiene 75 de las 669 propuestas, y le sigue el de transporte y comunicaciones, con 70. Fija como objetivos un paro del 7 % y la mitad de temporalidad, pide un salario mínimo catalán y quiere el 1 % del PIB para políticas activas gestionadas por la Generalitat.',
+      measureNumbers: [225, 226, 232, 240],
+    },
+    {
+      title: 'La Generalitat, en 84 propuestas',
+      text:
+        'De las 669 propuestas, 84 nombran la Generalitat. Muchas piden para ella dinero o gestión: el coste completo de las prestaciones delegadas, las políticas activas de empleo o la inversión que el Estado no haga.',
+      measureNumbers: [7, 40, 240, 307],
+    },
+    {
+      title: 'Deudas e inversiones mientras se paguen impuestos al Estado',
+      text:
+        'Reclama el pago inmediato de 759 M€ y otros 3.052 M€ por la disposición adicional 3.ª del Estatuto, una inversión según el peso del PIB catalán (19 %) y, mientras tanto, el 20 % del presupuesto del ICEX para ACCIÓ.',
+      measureNumbers: [210, 211, 212, 307, 421],
+    },
+    {
+      title: 'Rodalies y autopistas, entre las reclamaciones de transporte',
+      text:
+        'Pide ejecutar en un máximo de tres años las inversiones previstas del Plan de Rodalies 2008-2015, cumplir el traspaso del servicio, traspasar las autopistas estatales de peaje y que la inversión del Estado se sitúe entre el 16 % y el 19 %.',
+      measureNumbers: [449, 450, 455, 483],
+    },
+    {
+      title: 'Derogaciones: de la LOMCE a la prisión permanente revisable',
+      text:
+        'Entre las normas que quiere derogar están la LOMCE, la LRSAL, la reforma de la Ley del Tribunal Constitucional, la prisión permanente revisable y la «ley mordaza».',
+      measureNumbers: [134, 543, 551, 565, 580],
+    },
+    {
+      title: 'Autodeterminación en pocas propuestas; la República, en ninguna',
+      text:
+        'La presentación habla de construir la República catalana, pero ninguna de las 669 propuestas usa la palabra «República». La autodeterminación aparece en tres: una pregunta a los catalanes y dos sobre la Unión Europea.',
+      measureNumbers: [539, 599, 602],
+    },
+  ],
+  'eaj-pnv': [
+    {
+      title: 'Energía y medio ambiente, el capítulo con más propuestas',
+      text:
+        'El capítulo de energía y medio ambiente tiene 27 propuestas, más que derechos y libertades, con 24. Apoya los objetivos europeos para 2030, el autoconsumo, el cierre paulatino de las centrales de carbón y nucleares y el gas como transición hasta 2050.',
+      measureNumbers: [42, 50, 53, 54],
+    },
+    {
+      title: 'Transferencias: prisiones, Seguridad Social, sanidad y aeropuertos',
+      text:
+        'Reclama la gestión de las prisiones, la del régimen económico de la Seguridad Social, las competencias sanitarias pendientes y los tres aeropuertos de la Comunidad Autónoma de Euskadi.',
+      measureNumbers: [5, 28, 32, 121],
+    },
+    {
+      title: 'Pensiones según el IPC y cambios en el Factor de Sostenibilidad',
+      text:
+        'Propone vincular las pensiones al IPC de forma definitiva, derogar los efectos indeseados de la Ley 23/2013, limitar con un tope del 3 % el uso del Fondo de Reserva y actuar contra la brecha de género.',
+      measureNumbers: [33, 34, 35, 36],
+    },
+    {
+      title: 'Eutanasia, memoria y fin de la prisión permanente revisable',
+      text:
+        'Pide una ley integral que despenalice la ayuda médica a morir y la eutanasia, aplicar del todo la Ley de Memoria Histórica, reformar el «rechazo en frontera» y derogar la prisión permanente revisable.',
+      measureNumbers: [12, 13, 18, 21],
+    },
+    {
+      title: 'Secretos oficiales, lobbies, aforamientos y corrupción',
+      text:
+        'En ética propone una nueva Ley de Secretos Oficiales, regular los lobbies, derogar la llamada «Ley Berlusconi» y suprimir los aforamientos y la inviolabilidad del Rey en actos no institucionales.',
+      measureNumbers: [128, 130, 131, 132],
+    },
+  ],
 };

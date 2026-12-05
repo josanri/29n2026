@@ -167,6 +167,44 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [63, 71, 73, 78, 80],
     },
   ],
+  'mas-pais': [
+    {
+      title: 'El Acuerdo Verde, columna vertebral',
+      text:
+        'El programa lo presenta como la columna vertebral de un nuevo modelo de país y abre con él: 23 propuestas, con un 55 % menos de emisiones de CO2 en 2030, todo el consumo de energía renovable en 2040 y 700.000 viviendas rehabilitadas al año.',
+      measureNumbers: [1, 6, 8, 21],
+    },
+    {
+      title: 'Menos horas y un suelo de ingresos',
+      text:
+        'Propone la semana de 32 horas o cuatro días, un salario mínimo de 1.200 euros al final de la legislatura, un proyecto piloto de renta básica universal, una renta garantizada desde 600 euros y una prestación por hijo de 1.200 euros al año.',
+      measureNumbers: [3, 54, 69, 70, 118],
+    },
+    {
+      title: 'Más impuestos a las grandes fortunas y empresas',
+      text:
+        'El bloque «Un país más justo» es el más largo, con 63 de las 340 propuestas. Pide un impuesto a los ricos, nuevos tramos del IRPF, un tipo efectivo mínimo del 15 % en Sociedades, 10 puntos más para la banca y perseguir el fraude.',
+      measureNumbers: [77, 80, 84, 87, 88],
+    },
+    {
+      title: 'Derogaciones con nombre',
+      text:
+        'Pide derogar la reforma laboral de 2012, la reforma de las pensiones de 2013, la LOMCE, la Ley 15/1997 de gestión sanitaria, la «Ley Mordaza» y la ley que protege la tauromaquia.',
+      measureNumbers: [52, 64, 156, 172, 253, 260],
+    },
+    {
+      title: 'Cuidados y violencia contra las mujeres',
+      text:
+        'El bloque feminista tiene 29 propuestas: prestación por hijo, permisos, escuelas de 0 a 3 años para el 80 % de los menores, un plan contra la violencia de género y 120 centros contra la violencia sexual.',
+      measureNumbers: [118, 119, 121, 133, 139],
+    },
+    {
+      title: 'Más PIB para ciencia y educación',
+      text:
+        'Fija el 2 % del PIB para I+D al final de la legislatura, con 10.000 puestos de trabajo, y el 5,5 % para la educación hasta 2023.',
+      measureNumbers: [18, 109, 170],
+    },
+  ],
   'p-lib': [
     {
       title: 'Ochenta propuestas con un calendario de cuatro fases',
@@ -197,6 +235,44 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       text:
         'Propone abolir el Salario Mínimo Interprofesional, el patrón oro para el euro, banca libre, reconocer las cibermonedas y anunciar la abolición de la banca central en diez años.',
       measureNumbers: [60, 61, 62, 73],
+    },
+  ],
+  'eaj-pnv': [
+    {
+      title: 'El programa de abril, con una propuesta menos',
+      text:
+        'Repite 131 de las 132 propuestas del 28 de abril. La que falta es la transferencia de la autopista AP-68 en régimen de concesión; el capítulo de infraestructuras pasa de 10 propuestas a 9.',
+      measureNumbers: [117, 118, 120],
+    },
+    {
+      title: 'Energía y medio ambiente, el capítulo con más propuestas',
+      text:
+        'El capítulo de energía y medio ambiente tiene 27 propuestas, más que derechos y libertades, con 24. Apoya los objetivos europeos para 2030, el autoconsumo, el cierre paulatino de las centrales de carbón y nucleares y el gas como transición hasta 2050.',
+      measureNumbers: [42, 50, 53, 54],
+    },
+    {
+      title: 'Transferencias: prisiones, Seguridad Social, sanidad y aeropuertos',
+      text:
+        'Reclama la gestión de las prisiones, la del régimen económico de la Seguridad Social, las competencias sanitarias pendientes y los tres aeropuertos de la Comunidad Autónoma de Euskadi.',
+      measureNumbers: [5, 28, 32, 120],
+    },
+    {
+      title: 'Pensiones según el IPC y cambios en el Factor de Sostenibilidad',
+      text:
+        'Propone vincular las pensiones al IPC de forma definitiva, derogar los efectos indeseados de la Ley 23/2013, limitar con un tope del 3 % el uso del Fondo de Reserva y actuar contra la brecha de género.',
+      measureNumbers: [33, 34, 35, 36],
+    },
+    {
+      title: 'Eutanasia, memoria y fin de la prisión permanente revisable',
+      text:
+        'Pide una ley integral que despenalice la ayuda médica a morir y la eutanasia, aplicar del todo la Ley de Memoria Histórica, reformar el «rechazo en frontera» y derogar la prisión permanente revisable.',
+      measureNumbers: [12, 13, 18, 21],
+    },
+    {
+      title: 'Secretos oficiales, lobbies, aforamientos y corrupción',
+      text:
+        'En ética propone una nueva Ley de Secretos Oficiales, regular los lobbies, derogar la llamada «Ley Berlusconi» y suprimir los aforamientos y la inviolabilidad del Rey en actos no institucionales.',
+      measureNumbers: [127, 129, 130, 131],
     },
   ],
 };

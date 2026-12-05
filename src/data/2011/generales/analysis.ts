@@ -78,4 +78,64 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [251, 252, 302],
     },
   ],
+  psoe: [
+    {
+      title: 'Cuatro bloques y 794 medidas frente a la crisis y por el empleo',
+      text:
+        'Una economía sana y competitiva (271 medidas), La igualdad del siglo XXI (244) y Democracia (173) concentran un programa de cuatro partes y 794 medidas. En la taxonomía común lideran Productividad e innovación (120), Empleo y emprendimiento (101), Pensiones y cohesión social (90) y Educación (70).',
+      measureNumbers: [1, 22, 794],
+    },
+    {
+      title: 'Impuesto a grandes fortunas, tasa financiera y austeridad',
+      text:
+        'Propone crear un impuesto sobre las grandes fortunas en sustitución del Impuesto de Patrimonio, impulsar una tasa europea a las transacciones financieras e intensificar la lucha contra el fraude fiscal.',
+      measureNumbers: [22, 724],
+    },
+    {
+      title: 'Dación en pago pactada, alquiler y escolarización 0-3',
+      text:
+        'Plantea incentivar la dación en pago pactada frente a los embargos hipotecarios, reforzar el alquiler y la rehabilitación, ampliar las becas y lanzar un programa de acompañamiento en 800 centros escolares.',
+      measureNumbers: [198, 231, 399],
+    },
+    {
+      title: 'Aconfesionalidad del Estado, desarme y ayuda al desarrollo',
+      text:
+        'Compromete suprimir privilegios registrales en la legislación hipotecaria para profundizar en la aconfesionalidad del Estado, mantener el compromiso del 0,7 % en cooperación y continuar las iniciativas de desarme.',
+      measureNumbers: [665, 754, 794],
+    },
+  ],
+  pp: [
+    {
+      title: 'Seis bloques y 844 medidas frente a la crisis económica',
+      text:
+        '«Lo que España necesita» organiza 42 secciones encabezadas por Estabilidad y reformas para el empleo (258 medidas), Comprometidos con el bienestar (180) y La administración, motor del cambio (106).',
+      measureNumbers: [1, 3, 18, 20],
+    },
+    {
+      title: 'Cuentas públicas en orden, reforma laboral y apoyo a emprendedores',
+      text:
+        'Prioriza la estabilidad presupuestaria en el euro, la reactivación del crédito, una reforma laboral flexible, el impulso a autónomos y pymes y una reforma fiscal para el crecimiento.',
+      measureNumbers: [4, 5, 21, 26],
+    },
+    {
+      title: 'Educación, austeridad administrativa y política europea',
+      text:
+        'Plantea reformas en educación y formación profesional (93 medidas), transparencia y austeridad en las Administraciones, regeneración institucional y protagonismo en la Unión Europea (80 medidas).',
+      measureNumbers: [8, 15, 28, 45],
+    },
+  ],
+  iu: [
+    {
+      title: 'Nueve ejes y 815 propuestas en la Convocatoria Social de 2011',
+      text:
+        'Servicios públicos y Estado del bienestar (230 propuestas) y Propuestas económicas para salir de la crisis (159) encabezan un programa liderado por Educación (134), Democracia (116) y Fiscalidad (108).',
+      measureNumbers: [1, 4, 7, 8],
+    },
+    {
+      title: 'Reforma fiscal, empleo público, feminismo y servicios públicos',
+      text:
+        'Propone situar el empleo por encima del déficit, combatir la economía sumergida, ampliar impuestos progresivos, proteger sanidad y educación públicas y blindar derechos feministas.',
+      measureNumbers: [9, 30, 78, 144],
+    },
+  ],
 };

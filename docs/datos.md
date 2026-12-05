@@ -24,8 +24,17 @@ Si se omite `<elección>`, se usa la variable `ELECTION` (por defecto `2026/gene
 - Los archivos intermedios y copias locales de páginas web se guardan en `.cache/<elección>/` (excluido de git).
 - Antes de publicar un PDF pesado en `public/<elección>/programas/`, puede optimizarse con `scripts/optimize_pdf.py` (recomprime imágenes y reduce fuentes a los glifos usados sin alterar el texto).
 
+Las repeticiones electorales no tienen manifiesto: su extractor se ejecuta directamente. Por ejemplo, EAJ-PNV (cada extractor sirve para dos convocatorias):
+
+```sh
+python scripts/extract_pnv_2015.py public/repeticiones/2016/generales/programas/pnv-lehenik-euskadi-2016.pdf src/data/repeticiones/2016/generales/programas/eaj-pnv.json
+python scripts/extract_pnv_2019.py public/repeticiones/2019/generales/programas/pnv-programa-10n-2019.pdf src/data/repeticiones/2019/generales/programas/eaj-pnv.json
+python scripts/extract_mas_pais_2019.py public/repeticiones/2019/generales/programas/mas-pais-programa-10n-2019.pdf src/data/repeticiones/2019/generales/programas/mas-pais.json
+```
+
 ## Fuentes y archivos por elección
 
+- **JxCat, 28 de abril de 2019**: `public/2019/generales/programas/jxcat-programa-28a-2019.pdf` (567 KB, sin optimizar) es la copia de Internet Archive del PDF oficial de juntspercatalunya.cat (15 de abril). `npm run data -- 2019/generales jxcat` genera `src/data/2019/generales/programas/jxcat.json`; la clasificación está en `scripts/junts_2019_datos.py`.
 - **Programas**: los PDF originales (o copias optimizadas) viven en `public/<elección>/programas/` y los JSON estructurados que consume Astro en `src/data/<elección>/programas/<id>.json`. Los programas publicados únicamente en web o carteles se extraen o transcriben desde sus fuentes oficiales.
 - **Taxonomía común**: `src/data/taxonomia.json` define las categorías, colectivos y palancas compartidos entre todas las elecciones.
 - **Análisis editorial**: `src/data/<elección>/analysis.ts` recoge «Las claves» de cada programa.

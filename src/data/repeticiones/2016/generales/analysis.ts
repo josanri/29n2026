@@ -162,4 +162,42 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [369, 374, 380, 381],
     },
   ],
+  'eaj-pnv': [
+    {
+      title: 'Las mismas 94 propuestas que seis meses antes',
+      text:
+        'El texto de las 94 propuestas es el del programa del 20 de diciembre de 2015, incluidos el salario mínimo de 800 euros y la llegada de la Alta Velocidad en 2019.',
+      measureNumbers: [1, 25, 49],
+    },
+    {
+      title: 'Derechos y libertades, el apartado más largo',
+      text:
+        'De las 94 propuestas, 21 están en el apartado de derechos y libertades: justicia vasca, memoria histórica, jurisdicción universal, rechazo de la cadena perpetua y derechos de las personas migrantes. Le sigue el medio ambiente, con 12.',
+      measureNumbers: [64, 70, 73, 74, 78],
+    },
+    {
+      title: 'Transferencias pendientes hacia Euskadi',
+      text:
+        'Pide para Euskadi competencias sobre crédito, banca y seguros, las pensiones, la formación sanitaria especializada y otras áreas de Sanidad, los aeropuertos y las prisiones.',
+      measureNumbers: [18, 30, 37, 46, 65],
+    },
+    {
+      title: 'Marco vasco de relaciones laborales y salario mínimo de 800 euros',
+      text:
+        'Quiere un marco autónomo propio de relaciones laborales, cambiar en profundidad la reforma laboral de 2012, subir el salario mínimo hasta 800 euros al final de la legislatura y alargar la prestación por desempleo hasta 36 meses.',
+      measureNumbers: [19, 21, 25, 26],
+    },
+    {
+      title: 'Pensiones según el IPC y viudedad al 80 %',
+      text:
+        'Propone revalorizar las pensiones con el IPC sin que bajen en su valor nominal, elevar viudedad y orfandad hasta el 80 % de los ingresos del cónyuge fallecido e impulsar los planes de empresa.',
+      measureNumbers: [31, 32, 33, 34],
+    },
+    {
+      title: 'Nuevo estatus político con derecho a decidir',
+      text:
+        'El último apartado no da medidas numeradas, sino cinco compromisos: la sociedad vasca es un Pueblo con derecho y capacidad para decidir su futuro, y los conflictos se resuelven con diálogo y negociación.',
+      measureNumbers: [90, 91, 92, 93, 94],
+    },
+  ],
 };
