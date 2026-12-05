@@ -243,7 +243,7 @@ describe('results_official adapter', () => {
       '12': 'podemos',
       '13': 'fa',
       '24': 'psoe',
-      '25': 'fa',
+      '25': 'arames',
       '30': 'x-nc-bc-podemos-iu-sumar',
       '45': 'fa',
       '56': 'bng',
