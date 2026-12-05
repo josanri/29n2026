@@ -77,42 +77,48 @@ const doors = [
 ---
 
 <section class="result" aria-labelledby="hub-result-title">
-  <p class="result__kicker">
-    <ElectionMark kind={election.kind} size={18} />
-    {election.shortName} · Congreso de los Diputados
-  </p>
-  <h1 class="result__title" id="hub-result-title">{headline}</h1>
-  <p class="result__meta">
-    <span class="result__counted">{counted}</span>
-    <span>Participación: {decimal(congress.turnout)} %</span>
-    <span>El voto exterior (CERA) todavía puede mover algún escaño.</span>
-  </p>
+  <div class="result__frame">
+    <div class="result__poster">
+      <div class="result__dateline">
+        <p class="result__kicker">
+          <ElectionMark kind={election.kind} size={18} />
+          {election.shortName} · Congreso de los Diputados
+        </p>
+        <p class="result__figures">
+          <span>{counted}</span>
+          <span>Participación: {decimal(congress.turnout)} %</span>
+        </p>
+      </div>
+      <h1 class="result__title" id="hub-result-title">{headline}</h1>
+      <p class="result__note">El voto exterior (CERA) todavía puede mover algún escaño.</p>
+    </div>
 
-  <!-- On a phone, one link in place of the six doors: the special of the election has all of them in its menu. -->
-  <a class="door-all" href={routes.home()}>
-    <b>
-      <ElectionMark kind={election.kind} size={18} />
-      Todo sobre el {election.shortName}
-      <Icon name="arrow-right" inline class="door-all__go" />
-    </b>
-    <span>Resultados por provincia, Senado, simulador de pactos, partidos, medidas y debates</span>
-  </a>
-  <nav class="doors" aria-label={`Más del ${election.shortName}`}>
-    {doors.map((door, index) => (
-      <a class:list={['doors__item', index === 0 && 'doors__item--main']} href={door.href}>
-        <b>
-          {door.icon ? (
-            <Icon name={door.icon} size={18} class="doors__icon" />
-          ) : (
-            <svg class="doors__icon doors__icon--nav" viewBox="0 0 16 16" aria-hidden="true" set:html={door.nav} />
-          )}
-          {door.title}
-          {index === 0 && <Icon name="arrow-right" inline class="doors__go" />}
-        </b>
-        <span>{door.text}</span>
-      </a>
-    ))}
-  </nav>
+    <!-- On a phone, one link in place of the six doors: the special of the election has all of them in its menu. -->
+    <a class="door-all" href={routes.home()}>
+      <b>
+        <ElectionMark kind={election.kind} size={18} />
+        Todo sobre el {election.shortName}
+        <Icon name="arrow-right" inline class="door-all__go" />
+      </b>
+      <span>Resultados por provincia, Senado, simulador de pactos, partidos, medidas y debates</span>
+    </a>
+    <nav class="doors" aria-label={`Más del ${election.shortName}`}>
+      {doors.map((door, index) => (
+        <a class:list={['doors__item', index === 0 && 'doors__item--main']} href={door.href}>
+          <b>
+            {door.icon ? (
+              <Icon name={door.icon} size={18} class="doors__icon" />
+            ) : (
+              <svg class="doors__icon doors__icon--nav" viewBox="0 0 16 16" aria-hidden="true" set:html={door.nav} />
+            )}
+            {door.title}
+            {index === 0 && <Icon name="arrow-right" inline class="doors__go" />}
+          </b>
+          <span>{door.text}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
 
   <div class="chamber-head">
     <h2 class="chamber-head__name">Congreso</h2>
@@ -221,48 +227,69 @@ const doors = [
     /* Change in seats. Light theme, on white: 5.4:1 and 6.5:1. Dark theme, on black: 13.7:1 and 10.3:1. */
     --result-up: light-dark(#2c7a0e, #9ee37a);
     --result-down: light-dark(#b3261e, #ff9b8f);
-    /* No frame: only a yellow line on top, on the edges of the page. */
     margin: var(--space-5) 0 var(--space-7);
-    padding: var(--space-4) 0 0;
     background: var(--result-bg);
     color: var(--result-fg);
-    border-top: 6px solid var(--color-highlight);
+  }
+  /* Unified poster frame: full-bleed yellow header above, six doors attached below. */
+  .result__frame {
+    margin: 0 0 var(--space-5);
+    border: var(--border-thick) solid var(--color-ink);
+  }
+  .result__poster {
+    padding: var(--space-4) var(--space-5);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    --mark-accent: var(--color-on-highlight);
+  }
+  .result__dateline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-3);
+    border-bottom: var(--border-fine) solid var(--color-on-highlight);
   }
   .result__kicker {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     margin: 0;
-    padding: 2px 8px;
-    background: var(--color-highlight);
-    color: var(--color-on-highlight);
-    --mark-accent: var(--color-on-highlight);
     font-family: var(--font-display);
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     font-weight: 900;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+  .result__figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
   .result__title {
     /* One line on a wide screen, so that the two chambers fit in the first screen. */
     max-width: none;
-    margin: var(--space-2) 0 var(--space-2);
+    margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+    font-size: clamp(2.3rem, 4.5vw, 3.8rem);
     font-weight: 900;
-    line-height: 0.9;
+    line-height: 0.88;
     text-transform: uppercase;
   }
-  .result__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin: 0 0 var(--space-4);
+  .result__note {
+    margin: var(--space-2) 0 0;
     font-size: var(--text-sm);
     font-weight: 700;
+    color: color-mix(in srgb, var(--color-on-highlight) 78%, var(--color-highlight));
   }
-  .result__meta span:last-child { color: var(--result-muted); font-weight: 600; }
-  .result__counted { padding: 0 6px; background: var(--color-highlight); color: var(--color-on-highlight); }
 
   .result__grid {
     display: grid;
@@ -373,13 +400,14 @@ const doors = [
   .seats__delta--up { color: var(--result-up); }
   .seats__delta--down { color: var(--result-down); }
 
-  /* The ways into the special: six doors in one row under the headline, the first one in yellow. On a wide screen
+  /* The ways into the special: six doors attached to the bottom of the poster frame. On a wide screen
      each door is one line, so that the two chambers still fit in the first screen. */
   .doors {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    margin: 0 0 var(--space-5);
-    border: var(--border-thick) solid var(--color-ink);
+    margin: 0;
+    background: var(--result-bg);
+    border-top: var(--border-thick) solid var(--color-ink);
   }
   .doors__item {
     display: flex;
@@ -397,8 +425,12 @@ const doors = [
   .doors__icon { flex: none; width: 18px; height: 18px; }
   .doors__icon--nav { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
   .doors__item span { font-size: var(--text-xs); color: var(--result-muted); line-height: 1.35; }
-  .doors__item--main { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .doors__item--main span { color: var(--color-on-highlight); }
+  /* Primary door: black with yellow text on light paper; yellow with black text on dark paper (high contrast in both). */
+  .doors__item--main {
+    background: light-dark(var(--color-fixed-dark), var(--color-highlight));
+    color: light-dark(var(--color-highlight), var(--color-on-highlight));
+  }
+  .doors__item--main span { color: inherit; }
   .doors__item:hover,
   .doors__item:focus-visible { background: var(--color-ink); color: var(--color-paper); }
   .doors__item:hover span,
@@ -436,25 +468,27 @@ const doors = [
     .door-all {
       display: grid;
       gap: 4px;
-      margin: 0 0 var(--space-4);
+      margin: 0;
       padding: var(--space-3);
-      border: var(--border-thick) solid var(--color-ink);
-      background: var(--color-highlight);
-      color: var(--color-on-highlight);
-      --mark-accent: var(--color-on-highlight);
+      border-top: var(--border-thick) solid var(--color-ink);
+      background: var(--result-bg);
+      color: var(--result-fg);
+      --mark-accent: var(--result-fg);
       text-decoration: none;
     }
     .door-all b { display: flex; align-items: center; gap: 8px; font-size: var(--text-base); font-weight: 900; }
     .door-all :global(.door-all__go) { margin-left: auto; }
-    .door-all span { font-size: var(--text-xs); line-height: 1.35; }
+    .door-all span { font-size: var(--text-xs); color: var(--result-muted); line-height: 1.35; }
     .door-all:hover,
     .door-all:focus-visible { background: var(--color-ink); color: var(--color-paper); --mark-accent: var(--color-paper); }
+    .door-all:hover span,
+    .door-all:focus-visible span { color: inherit; }
   }
   @media (max-width: 560px) {
-    .result { margin-top: var(--space-3); padding-top: var(--space-3); }
+    .result { margin-top: var(--space-3); }
+    .result__frame { margin-bottom: var(--space-4); }
+    .result__poster { padding: var(--space-3); }
     .result__kicker { font-size: 1.1rem; }
-    .result__meta { margin-bottom: var(--space-3); }
-    .doors { margin-bottom: var(--space-4); }
     .doors__item { min-height: 48px; }
     .doors__item b { font-size: var(--text-sm); }
   }

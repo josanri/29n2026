@@ -40,4 +40,64 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [163, 165, 200, 222],
     },
   ],
+  psoe: [
+    {
+      title: 'Ocho capítulos y 1.784 medidas con foco en modernización y derechos',
+      text:
+        'Los motores de la modernización (451 medidas), Más democracia, más ciudadanía (427) y Fortalecer el sistema de bienestar (193) concentran el grueso de un programa de ocho capítulos. En la taxonomía común lideran Productividad e innovación (228), Pensiones y cohesión social (176), Educación (168) y Lengua, cultura y memoria (146).',
+      measureNumbers: [1, 19, 1784],
+    },
+    {
+      title: 'Dos millones de empleos, SMI hacia 800 euros y deducción de 400 euros',
+      text:
+        'Fija como meta crear dos millones de nuevos empleos y superar el 70 % de tasa de empleo media, elevar el salario mínimo interprofesional hasta los 800 euros y establecer una deducción de 400 euros en la cuota estatal del IRPF.',
+      measureNumbers: [1, 19, 533],
+    },
+    {
+      title: 'Educación infantil 0-3, dependencia, 150.000 viviendas y pensiones',
+      text:
+        'Impulsa la creación de 300.000 plazas de 0 a 3 años, el despliegue de la Ley de Dependencia, la mejora de las pensiones mínimas y un plan con 150.000 viviendas protegidas anuales.',
+      measureNumbers: [167, 325, 780],
+    },
+    {
+      title: 'Igualdad de trato, educación para la ciudadanía y Alianza de Civilizaciones',
+      text:
+        'Propone una ley de igualdad de trato y no discriminación, consolidar Educación para la Ciudadanía, impulsar la reforma de la Justicia y situar la Alianza de Civilizaciones y el objetivo del 0,7 % como ejes exteriores.',
+      measureNumbers: [780, 1634, 1684],
+    },
+  ],
+  pp: [
+    {
+      title: 'Dos grandes bloques y 1.670 propuestas numeradas en «Las ideas claras»',
+      text:
+        'Un nuevo consenso (520 propuestas) y Proteger nuestro modelo social (1.150) articulan el programa de 2008, encabezado en la taxonomía por Democracia (317), Innovación (177) y Empleo (157).',
+      measureNumbers: [1, 37, 50, 81],
+    },
+    {
+      title: 'Derrotar al terrorismo, consenso constitucional y democracia',
+      text:
+        'El primer bloque sitúa en portada la derrota del terrorismo, el consenso sobre la Constitución, las lenguas y las autonomías, la independencia judicial y el refuerzo de la seguridad.',
+      measureNumbers: [2, 38, 39, 49],
+    },
+    {
+      title: 'Pleno empleo, educación, igualdad e integración de inmigrantes',
+      text:
+        'El segundo bloque propone reformas económicas y energéticas, medidas para alcanzar el pleno empleo, mejora del sistema educativo (109 medidas) y políticas de igualdad, familia y vivienda.',
+      measureNumbers: [56, 258, 287, 477],
+    },
+  ],
+  iu: [
+    {
+      title: '«Más Izquierda»: siete bloques y 856 propuestas en 2008',
+      text:
+        'Cambiar nuestro modo de producir y consumir (148 propuestas) y Una política social para hacer reales los derechos (96) vertebran un programa liderado por Democracia (148) e Innovación (112).',
+      measureNumbers: [1, 2, 16, 22],
+    },
+    {
+      title: 'Renta básica, moratoria nuclear, federalismo y República',
+      text:
+        'Propone implantar la renta básica, reforzar la dependencia, aprobar una moratoria nuclear, invertir en ferrocarril convencional y avanzar hacia un Estado federal republicano.',
+      measureNumbers: [4, 17, 23, 34],
+    },
+  ],
 };
