@@ -11,9 +11,13 @@ import {
   renderMunicipalityHtml,
   renderMunicipalityMarkdown,
 } from '../../worker/municipality';
+import { municipalSource } from './municipalities';
 
 type Row = [code: string, name: string, slug: string, population: number, councillors: number];
-const file = JSON.parse(readFileSync('src/data/2027/municipales/municipios.json', 'utf8')) as { municipios: Row[] };
+const file = JSON.parse(readFileSync('src/data/2027/municipales/municipios.json', 'utf8')) as {
+  fuente: { nombre: string; url: string; fecha: string };
+  municipios: Row[];
+};
 const towns = file.municipios;
 
 /** LOREG, art. 179.1: the same rule as `scripts/municipios_ine.py`. */
@@ -25,6 +29,15 @@ const councillors = (population: number) => {
 };
 
 describe('municipios.json', () => {
+  it('uses the official population source dated 1 January 2026', () => {
+    expect(file.fuente).toEqual({
+      nombre: 'INE, Cifras oficiales de población de los municipios españoles (tabla 29005)',
+      url: 'https://www.ine.es/jaxiT3/Tabla.htm?t=29005',
+      fecha: '2026-01-01',
+    });
+    expect(municipalSource).toEqual(file.fuente);
+  });
+
   it('has every municipality once, with a unique slug', () => {
     expect(towns.length).toBeGreaterThan(8000);
     expect(new Set(towns.map((town) => town[0])).size).toBe(towns.length);

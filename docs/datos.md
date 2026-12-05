@@ -47,6 +47,7 @@ python scripts/extract_mas_pais_2019.py public/repeticiones/2019/generales/progr
 - **Mapas municipales**: `npm run mapas:municipios` (`scripts/municipal_maps.py`) genera `public/<elección>/mapas/municipios/<provincia>.json` a partir de límites del IGN (`es-atlas`). Los terrenos mancomunados (`53xxx`) se asignan a la provincia con mayor límite compartido.
 - **Mapas de secciones censales**: `npm run mapas:secciones` (`scripts/section_maps.py`) genera los mapas de secciones censales por municipio a partir del INE.
 - **Población y concejales**: `npm run municipios:ine` (`scripts/municipios_ine.py`) actualiza el padrón y el reparto de concejales de `src/data/2027/municipales/municipios.json` (INE, tabla 29005).
+  Antes de reemplazar el padrón activo, el script conserva una copia histórica con el año de su fuente como `municipios-AAAA.json`.
 
 ## Traducciones al castellano
 
