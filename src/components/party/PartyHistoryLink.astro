@@ -1,10 +1,9 @@
 ---
 /**
- * The general elections of a party: one segment per election it ran in (the year, with the short name of the
- * election above it) and a last square segment, only an icon, to its history (`/partidos/<id>/`). The segment of
- * the page is filled with ink; the others are links. The segments grow with the elections of the site (2019, 2023,
- * 2026…), so the control has no fixed width. It has no arrows. The page that uses it decides where it goes.
- * A party with no history (it ran only in an election outside `HISTORY_ELECTIONS`) shows nothing.
+ * The general elections of a party: a dropdown selector with every general election it ran in (newest first)
+ * and a square button, only an icon, to its history (`/partidos/<id>/`). When a party ran in only one election,
+ * it shows that election as a static label beside the history icon. A party with no history (it ran only in an
+ * election outside `HISTORY_ELECTIONS`) shows nothing.
  */
 import Icon from '@/components/ui/Icon.astro';
 import { findPartyHistory } from '@/lib/party-history';
@@ -18,88 +17,128 @@ interface Props {
 
 const { partyId, electionId } = Astro.props;
 const history = findPartyHistory(partyId);
+const entries = history ? [...history.entries].reverse() : [];
+const currentEntry = entries.find((entry) => entry.ctx.id === electionId) ?? entries[0];
+const currentHref = currentEntry ? currentEntry.ctx.routes.party(currentEntry.program.id) : '';
 ---
 
-{history && (
+{history && currentEntry && (
 <nav class="party-elections" aria-label="Este partido en las elecciones generales">
-  <ul class="party-elections__list">
-    {history.entries.map((entry) => (
-      <li>
-        {entry.ctx.id === electionId ? (
-          <span class="party-elections__item party-elections__item--current" aria-current="page">
-            <span class="party-elections__short">{entry.ctx.election.shortName}</span>
-            <span class="party-elections__year">{entry.ctx.election.year}</span>
-          </span>
-        ) : (
-          <a class="party-elections__item" href={entry.ctx.routes.party(entry.program.id)}>
-            <span class="party-elections__short">{entry.ctx.election.shortName}</span>
-            <span class="party-elections__year">{entry.ctx.election.year}</span>
-          </a>
-        )}
-      </li>
-    ))}
-    <li>
-      <a class="party-elections__history" href={routes.partyHistory(partyId)} title="Historial en las elecciones generales">
-        <Icon name="clock" />
-        <span class="sr-only">Historial de {history.latest.acronym} en las elecciones generales</span>
-      </a>
-    </li>
-  </ul>
+  {entries.length > 1 ? (
+    <label class="party-elections__field">
+      <span class="sr-only">Elecciones generales de {history.latest.acronym}</span>
+      <select
+        class="party-elections__select"
+        data-party-election-select
+        data-current={currentHref}
+        autocomplete="off"
+      >
+        {entries.map((entry) => {
+          const href = entry.ctx.routes.party(entry.program.id);
+          return (
+            <option value={href} selected={entry.ctx.id === electionId}>
+              {entry.ctx.election.shortName} {entry.ctx.election.year}
+            </option>
+          );
+        })}
+      </select>
+    </label>
+  ) : (
+    <span class="party-elections__single" aria-current="page">
+      {currentEntry.ctx.election.shortName} {currentEntry.ctx.election.year}
+    </span>
+  )}
+  <a class="party-elections__history" href={routes.partyHistory(partyId)} title="Historial en las elecciones generales">
+    <Icon name="clock" />
+    <span class="sr-only">Historial de {history.latest.acronym} en las elecciones generales</span>
+  </a>
 </nav>
 )}
 
+<script>
+  const selects = document.querySelectorAll<HTMLSelectElement>('[data-party-election-select]');
+
+  for (const select of selects) {
+    select.addEventListener('change', () => {
+      if (select.value) window.location.assign(select.value);
+    });
+  }
+
+  window.addEventListener('pageshow', () => {
+    for (const select of selects) {
+      if (select.dataset.current) select.value = select.dataset.current;
+    }
+  });
+</script>
+
 <style>
   .party-elections {
-    display: flex;
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    min-width: 0;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
     font-family: var(--font-body);
     letter-spacing: 0;
     text-transform: none;
   }
-  .party-elections__list {
+  .party-elections__field {
     display: flex;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border: var(--border-thick) solid var(--color-ink);
+    min-width: 0;
   }
-  .party-elections__list li { display: flex; }
-  .party-elections__list li + li { border-left: var(--border-thick) solid var(--color-ink); }
-  .party-elections__item {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2px;
-    min-width: 4.25rem;
+  .party-elections__select {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
     min-height: 48px;
-    padding: 4px 10px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-paper);
     color: var(--color-ink);
-    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.375rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
   }
-  .party-elections__short { font-size: 0.75rem; font-weight: 700; line-height: 1.1; }
-  .party-elections__year {
+  .party-elections__select:hover {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+  .party-elections__select:focus-visible { outline-offset: -6px; }
+  .party-elections__single {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 6px 12px;
+    background: var(--color-ink);
+    color: var(--color-paper);
     font-family: var(--font-display);
     font-weight: 900;
     font-size: 1.375rem;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
-  .party-elections__item--current { background: var(--color-ink); color: var(--color-paper); }
-  a.party-elections__item:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
-  a.party-elections__item:focus-visible { outline-offset: -6px; }
   .party-elections__history {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 48px;
+    border-left: var(--border-thick) solid var(--color-ink);
     color: var(--color-ink);
   }
   .party-elections__history :global(svg) { width: 22px; height: 22px; }
   .party-elections__history:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
   .party-elections__history:focus-visible { outline-offset: -6px; }
-  /* On a phone the segments are narrower, so a five-letter acronym and the elections keep one line. */
   @media (max-width: 419px) {
-    .party-elections__item { min-width: 3.5rem; padding-inline: 8px; }
-    .party-elections__year { font-size: 1.25rem; }
+    .party-elections__select,
+    .party-elections__single { padding-inline: 10px; font-size: 1.25rem; }
     .party-elections__history { width: 44px; }
   }
 </style>

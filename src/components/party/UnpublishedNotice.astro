@@ -53,7 +53,7 @@ const list = ctx.relations.jointListMembers(program);
   .notice { padding-block: var(--space-7); }
   .notice h1 { margin: var(--space-3) 0 var(--space-4); font-size: clamp(3.5rem, 12cqi, 7.5rem); }
   .notice__note { max-width: 70ch; padding-left: 12px; border-left: var(--border-thick) solid var(--color-ink); }
-  .notice__elections { margin-left: auto; }
+  .notice__elections { display: flex; max-width: 100%; min-width: 0; margin-left: auto; }
   /* On a narrow screen the tag and the elections share the first line and the name goes under them. */
   @media (max-width: 700px) {
     .notice__name { order: 3; flex-basis: 100%; }

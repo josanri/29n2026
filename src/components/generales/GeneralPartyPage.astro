@@ -555,7 +555,7 @@ for (const figure of program.figures) {
   /* The elections of the party: above the sphere when the sphere is beside the text, and at the right end of the
      name line when the sphere goes under it. Below 1080 px the text takes the whole width, so the sphere always
      goes under it there. Only one of the two copies shows (the other is display: none, out of the accessibility tree). */
-  .hero__elections { display: flex; }
+  .hero__elections { display: flex; max-width: 100%; min-width: 0; }
   .hero__elections--narrow { margin-left: auto; align-self: center; }
   .hero__elections--wide { display: none; justify-content: flex-end; margin-bottom: var(--space-4); }
   @media (min-width: 1080px) {
@@ -564,6 +564,7 @@ for (const figure of program.figures) {
   }
   @media (max-width: 1079px) {
     .hero__main { flex-basis: 100%; }
+    .party-sphere-wrap { margin-inline: auto; }
     /* The acronym and the elections share the first line; the full name goes under them, so a long name never
        pushes the elections to a line of their own. */
     .hero__party { align-items: center; }
