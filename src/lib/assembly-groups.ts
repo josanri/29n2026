@@ -8,7 +8,7 @@ import councils from '@/data/2027/municipales/concejales-2023.json';
 type Row = [acronym: string, seats: number, color: string];
 
 export const assemblyGroups = (ine: string, names: Record<string, [id: string, name: string]>): CongressGroup[] =>
-  ((councils.municipios as Record<string, Row[]>)[ine] ?? []).map(([acronym, seats, color]) => {
+  ((councils.municipios as unknown as Record<string, Row[]>)[ine] ?? []).map(([acronym, seats, color]) => {
     const [id, name] = names[acronym] ?? [acronym.toLowerCase(), acronym];
     return { id, acronym, name, seatsNow: seats, seats2023: seats, color };
   });

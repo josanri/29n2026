@@ -274,7 +274,7 @@ const withKeptCountSteps = <T extends TurnoutFeed | TurnoutTownsFeed>(name: stri
   const filePath = join(outDir, `${name}.json`);
   if (!existsSync(filePath)) return feed;
   try {
-    const old = JSON.parse(readFileSync(filePath, 'utf8')) as Partial<TurnoutFeed & TurnoutTownsFeed>;
+    const old = JSON.parse(readFileSync(filePath, 'utf8')) as { national?: TurnoutArea; provinces?: TurnoutArea[]; communities?: TurnoutArea[]; towns?: TurnoutArea[] };
     const steps = new Map<string, TurnoutArea['updates'][number]>();
     for (const area of [old.national, ...(old.provinces ?? []), ...(old.communities ?? []), ...(old.towns ?? [])]) {
       const step = area?.updates.find((update) => update.order === TURNOUT_COUNT_ORDER);

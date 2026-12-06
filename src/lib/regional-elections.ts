@@ -43,7 +43,7 @@ export const regionalElections2027: RegionalElection2027[] = Object.entries(elec
     const chamber = chamberModules[chamberPath];
     const council = CITY_COUNCIL[slug];
     const room = ((council ? councilRooms : regionalRooms) as unknown as Record<string, RoomPlan>)[council ?? slug] ?? null;
-    const now = (currentCouncils as Record<string, { fecha: string; fuente: { nombre: string; url: string }; grupos: [string, number, string][] }>)[council ?? ''];
+    const now = (currentCouncils as unknown as Record<string, { fecha: string; fuente: { nombre: string; url: string }; grupos: [string, number, string][] }>)[council ?? ''];
     return {
       slug,
       room,

@@ -1,6 +1,6 @@
 /** Client code of the simulator page (src/pages/simulador/index.astro): Congress & Senate groups, votes, pacts and image/video/GIF export. */
 import { ABSOLUTE_MAJORITY, CONGRESS_SEATS } from '@eleccion/congreso';
-import type { CongressGroup } from '@/lib/election-data';
+import type { CongressGroup, SenateGroup } from '@/lib/election-data';
 import {
   SENATE_ABSOLUTE_MAJORITY,
   SENATE_AUTONOMOUS_SEATS,
@@ -8,7 +8,6 @@ import {
   SENATE_SEATS,
   SENATE_THREE_FIFTHS,
   SENATE_TWO_THIRDS,
-  type SenateGroup,
 } from '@eleccion/senado';
 import { election } from '@eleccion/eleccion';
 import { SITE_NAME } from '@/lib/site';
