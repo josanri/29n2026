@@ -54,16 +54,16 @@ describe('general election contexts', () => {
   });
 
   it('an election only has the programs of its own folder', () => {
-    expect(getGeneralElection('1977/generales').programs.map((program) => program.id)).toEqual(['pp', 'psoe']);
+    expect(getGeneralElection('1977/generales').programs.map((program) => program.id)).toEqual(['pp', 'pce', 'psoe']);
     expect(getGeneralElection('1979/generales').programs.map((program) => program.id)).toEqual(['pp', 'psoe']);
     expect(getGeneralElection('1982/generales').programs.map((program) => program.id)).toEqual(['pp', 'psoe']);
     expect(getGeneralElection('1986/generales').programs.map((program) => program.id)).toEqual(['pp', 'iu', 'psoe']);
     expect(getGeneralElection('1989/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
     expect(getGeneralElection('1993/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
     expect(getGeneralElection('1996/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
-    expect(getGeneralElection('2000/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
-    expect(getGeneralElection('2004/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
-    expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe', 'upyd']);
+    expect(getGeneralElection('2000/generales').programs.map((program) => program.id)).toEqual(['bng', 'iu', 'pp', 'psoe']);
+    expect(getGeneralElection('2004/generales').programs.map((program) => program.id)).toEqual(['bng', 'iu', 'pp', 'psoe']);
+    expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['bng', 'iu', 'pp', 'psoe', 'upyd']);
     expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['iu', 'pacma', 'pp', 'psoe', 'upyd']);
   });
 });
