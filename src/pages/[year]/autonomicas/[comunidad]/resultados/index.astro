@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { isAutonomicProgramElection, municipalPrograms } from '@/lib/program-election';
+import { announcedMeasures } from '@/lib/programs';
+import { routesFor } from '@/lib/routes';
 import Tag from '@/components/ui/Tag.astro';
 import { TERRITORY_BY_SLUG } from '@/data/archivo/comunidades';
 import { readableTextColor } from '@/lib/color';
@@ -85,6 +88,22 @@ const restShare = Math.max(0, Math.round((100 - topShare) * 100) / 100);
 const maxVotes = Math.max(1, ...data.parties.map((p) => p.votes));
 const decimal = (value: number) => value.toFixed(2).replace('.', ',');
 const OTHERS_COLOR = '#757575';
+// The programs of this election that the site has analysed (`AUTONOMIC_PROGRAM_ELECTIONS`), with their pages and PDF.
+const programElectionId = `${data.year}/autonomicas/${data.communitySlug}`;
+const programRoutes = routesFor(programElectionId);
+const programs = isAutonomicProgramElection(programElectionId)
+  ? municipalPrograms(programElectionId).map((program) => ({
+      id: program.id,
+      acronym: program.acronym,
+      partyName: program.partyName,
+      programName: program.programName,
+      count: announcedMeasures(program).length,
+      href: programRoutes.party(program.id),
+      measuresHref: programRoutes.measures(program.id),
+      documentUrl: program.documentUrl,
+      color: program.color,
+    }))
+  : [];
 const jsonUrl = `/archivo/autonomicas/${data.communitySlug}/${data.year}/resumen.json`;
 
 // Build exact geometric hemicycle dots for chambers with seat counts.
@@ -444,6 +463,38 @@ const regionViewBox = (() => {
       </table>
     </div>
 
+    {programs.length > 0 && (
+      <>
+        <SectionHeading title="Programas electorales">
+          <p>Los programas de esta convocatoria que están analizados en Electosfera, con su PDF.</p>
+        </SectionHeading>
+        <ul class="res-programs">
+          {programs.map((program) => (
+            <li class="res-program" style={`--program-color:${program.color}`}>
+              <div class="res-program__text">
+                <strong>{program.acronym}</strong>
+                <span>{program.programName} · {program.count} medidas</span>
+              </div>
+              <div class="res-footer__links">
+                <a class="doc-btn doc-btn--primary" href={program.href}>
+                  <Icon name="arrow-right" inline />
+                  <span>Ver el programa</span>
+                </a>
+                <a class="doc-btn" href={program.measuresHref}>
+                  <Icon name="measures" inline />
+                  <span>Explorar las medidas</span>
+                </a>
+                <a class="doc-btn" href={program.documentUrl} download>
+                  <Icon name="download" inline />
+                  <span>Descargar el PDF</span>
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+
     <div class="res-footer">
       <div class="res-footer__links">
         <a class="doc-btn doc-btn--primary" href={data.sourceUrl} target="_blank" rel="noopener">
@@ -751,4 +802,9 @@ const regionViewBox = (() => {
     .bar-col { display: none; }
     .party-td { max-width: 240px; }
   }
+
+  .res-programs { list-style: none; margin: 0 0 var(--space-6, 2rem); padding: 0; display: grid; gap: 1rem; }
+  .res-program { border: 2px solid currentColor; border-left: 10px solid var(--program-color); padding: 1rem 1.25rem; display: grid; gap: 0.75rem; }
+  .res-program__text { display: grid; gap: 0.15rem; }
+  .res-program__text strong { font-size: 1.25rem; }
 </style>

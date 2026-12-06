@@ -106,7 +106,7 @@ original. Ofrécelo al usuario como siguiente paso, pero no lo hagas sin que lo 
 
 - `README.md`: la línea de «Traducciones al castellano» ya describe el proceso; añade el programa a la lista de
   hechos («Hecho para Junts (620 medidas)») con su número de medidas.
-- `src/lib/method-note.ts`: en la nota del programa añade que cada propuesta tiene una traducción automática plegada.
+- `notaMetodo` del JSON del programa: en la nota del programa añade que cada propuesta tiene una traducción automática plegada.
 - `observaciones` del programa: no hace falta nada; el aviso sale de `translations.ts`.
 
 ## 8. Comprobaciones finales

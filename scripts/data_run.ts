@@ -11,7 +11,7 @@
  * If a target is not in the manifest, the runner falls back to `scripts/extract_<target>.py`.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -69,6 +69,19 @@ export function buildCommands(
   return [args];
 }
 
+function readMethodNote(file: string): string | undefined {
+  if (!existsSync(file)) return undefined;
+  return (JSON.parse(readFileSync(file, 'utf8')) as { notaMetodo?: string }).notaMetodo;
+}
+
+/** Old extractors do not write `notaMetodo`: put back the note that the program JSON had. */
+export function keepMethodNote(file: string, note: string | undefined): void {
+  if (!note || !existsSync(file) || readMethodNote(file)) return;
+  const json = readFileSync(file, 'utf8');
+  writeFileSync(file, json.replace('{', () => `{
+ "notaMetodo": ${JSON.stringify(note)},`));
+}
+
 function main() {
   const rawArgs = process.argv.slice(2);
   let dryRun = false;
@@ -123,6 +136,8 @@ function main() {
   }
 
   const commands = buildCommands(election, targetId, target, extra);
+  const outFile = join(ROOT, 'src', 'data', election, 'programas', target.out ?? `${targetId}.json`);
+  const note = dryRun ? undefined : readMethodNote(outFile);
   for (const [cmd, ...args] of commands) {
     if (dryRun) {
       console.log([cmd, ...args].join(' '));
@@ -131,6 +146,7 @@ function main() {
     const result = spawnSync(cmd, args, { cwd: ROOT, stdio: 'inherit' });
     if (result.status !== 0) process.exit(result.status ?? 1);
   }
+  keepMethodNote(outFile, note);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

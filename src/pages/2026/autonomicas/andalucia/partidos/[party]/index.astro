@@ -1,0 +1,10 @@
+---
+import GeneralPartyPage from '@/components/generales/GeneralPartyPage.astro';
+import { municipalPrograms } from '@/lib/program-election';
+
+export function getStaticPaths() {
+  return municipalPrograms('2026/autonomicas/andalucia').map((program) => ({ params: { party: program.id } }));
+}
+---
+
+<GeneralPartyPage electionId="2026/autonomicas/andalucia" partyId={Astro.params.party!} />

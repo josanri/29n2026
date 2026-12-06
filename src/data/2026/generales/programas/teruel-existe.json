@@ -1,4 +1,5 @@
 {
+ "notaMetodo": "El texto se extrae del PDF oficial ({pdf}), que no tiene fecha en sus metadatos: la fecha es la de su publicación en la web del partido. El programa no numera sus propuestas: cada viñeta es aquí una medida, numerada del 1 al {n} en el orden del documento. El título es el comienzo en negrita de la viñeta o, si no lo tiene, su primera frase. Dos medidas del bloque 10 repiten casi literalmente otras dos del bloque 2, y se cuentan las dos veces porque así aparecen. La categoría principal de cada medida es una asignación editorial. Los colectivos, las palancas y los territorios se detectan con palabras clave, por eso son una aproximación. El número de página enlaza con el PDF original.",
  "id": "teruel-existe",
  "partido": "Teruel Existe",
  "siglas": "TE",

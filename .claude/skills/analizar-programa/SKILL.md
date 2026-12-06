@@ -145,8 +145,8 @@ Usa los `id` de `src/data/taxonomia.json`. No inventes ninguno.
    proporciones, ausencias llamativas, derogaciones, cifras. Calcula cada número con un script sobre el JSON
    (medidas por bloque, títulos con «prohibición», menciones de un tema) y comprueba que cada medida citada dice lo
    que el párrafo le atribuye.
-2. **Nota de método**: si el origen es especial (web, resumen, numeración propia, categoría aproximada), añade el
-   caso en `src/lib/method-note.ts`.
+2. **Nota de método**: si el origen es especial (web, resumen, numeración propia, categoría aproximada), escribe la nota en el
+   campo `notaMetodo` del JSON, desde el extractor (marcadores `{pdf}`, `{pages}`, `{n}`, `{sections}`).
 3. **Relaciones**: si va en coalición o en una lista conjunta, revisa `src/data/<e>/relaciones.json`.
 4. **Temas que dividen**: lee el programa buscando los temas de `src/data/temas.ts` y añade las posturas en
    `src/data/<e>/posturas.ts`, al final del grupo de cada tema. Cada postura tiene `side: 'a' | 'b' | 'matiz'`, las
@@ -190,7 +190,7 @@ dato (así faltaron los verbos en 11 de 19 programas). La regla:
 | PDF de este sitio | `public/<e>/programas/…` | **Error** si no existe el archivo |
 | Fecha del PDF | `fechaPdf` (AAAA-MM-DD) | Aviso; la ficha y la nota de método la omiten |
 | Medidas | `titulo` o `texto` de cada medida | **Error** si una medida no tiene ninguno |
-| Nota de método | `method-note.ts` | Texto general; un caso especial se añade ahí |
+| Nota de método | `notaMetodo` del JSON | Texto general; un caso especial se escribe en ese campo |
 
 Al terminar un programa nuevo, `npm run build` no debe dar errores, y los avisos de ese programa deben estar
 resueltos o explicados en el informe al usuario.

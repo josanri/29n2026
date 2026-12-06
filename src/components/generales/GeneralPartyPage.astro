@@ -508,7 +508,7 @@ for (const figure of program.figures) {
                 <p>Los votos de {program.acronym} el {election.shortName} de {election.year}, provincia a provincia y municipio a municipio.</p>
               </SectionHeading>
               <Panel>
-                <p><a href={routes.results()}>Ver los resultados de las municipales de {election.year}</a></p>
+                <p><a href={routes.results()}>Ver los resultados de las {election.kind === 'autonomicas' ? `autonómicas de ${election.place}` : 'municipales'} de {election.year}</a></p>
               </Panel>
             </>
           ) : (

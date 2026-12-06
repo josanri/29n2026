@@ -1,0 +1,14 @@
+{
+  "psoe": {
+    "script": "extract_psoe_a_2026.py",
+    "input": ".cache/2026/autonomicas/andalucia/psoe-programa-2026.pdf"
+  },
+  "pp": {
+    "script": "extract_pp_a_2026.py",
+    "input": ".cache/2026/autonomicas/andalucia/pp-programa-2026.pdf"
+  },
+  "adelante-andalucia": {
+    "script": "extract_adelante_a_2026.py",
+    "input": ".cache/2026/autonomicas/andalucia/adelante-programa-2026.pdf"
+  }
+}

@@ -2,7 +2,7 @@
 import { publishedFirst, type Program } from '@/lib/programs';
 import { routes, routesFor } from '@/lib/routes';
 import { getGeneralElection } from '@/lib/general-election';
-import { isMunicipalProgramElection } from '@/lib/program-election';
+import { isLocalProgramElection } from '@/lib/program-election';
 import { categories } from '@/lib/taxonomy';
 import Wordmark from './Wordmark.astro';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
@@ -463,7 +463,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
           Municipios
         </a>
       )}
-      {isMunicipalProgramElection(election.id) ? (
+      {isLocalProgramElection(election.id) ? (
         <a class="nav__link" href={electionRoutes.results()}>
           <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.national} />
           Resultados

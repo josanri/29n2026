@@ -120,6 +120,8 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       /** The ids of its lists in the results, when they are not its id (20D 2015 cut the acronyms: `x-recortes-ce`). */
       resultados: z.array(z.string()).optional(),
       observaciones: z.array(z.string()).optional(),
+      /** The «Nota de método» of the program; `{pdf}` is the pages and date of the PDF, `{n}` the number of measures. */
+      notaMetodo: z.string().optional(),
       vacio: z.boolean().optional(),
       coalicion: z.boolean().optional(),
       color: z.string(),
@@ -159,6 +161,7 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       region: raw.comunidad,
       resultsIds: raw.resultados ?? [],
       notes: raw.observaciones ?? [],
+      methodNoteTemplate: raw.notaMetodo,
       /** `false` when the party has not published a program yet. */
       hasProgram: !raw.vacio,
       isCoalition: raw.coalicion ?? false,
