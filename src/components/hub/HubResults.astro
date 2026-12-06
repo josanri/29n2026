@@ -3,6 +3,7 @@
  * The result of a general election on the front page, while the count goes on: the headline, the hemicycle of the
  * Congress (one dot for each seat), the seats of each party with the change from 2023, and the Senate.
  */
+import DuoDefs from '@/components/ui/DuoDefs.astro';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
 import Icon from '@/components/ui/Icon.astro';
 import type { ElectionSummary } from '@/lib/elections';
@@ -11,6 +12,7 @@ import { countedText, seatCells, type CongressSnapshot, type SenateSnapshot } fr
 import type { routesFor } from '@/lib/routes';
 import { HEMICYCLE, hemicyclePositions } from '@/lib/simulator';
 import { navIcons } from '@/lib/nav-icons';
+import { duoFill, splitBackground } from '@/lib/party-paint';
 import { tooltip } from '@/lib/tooltip';
 
 interface Props {
@@ -120,6 +122,7 @@ const doors = [
     </nav>
   </div>
 
+  <DuoDefs parties={[...congress.parties, ...(senate?.parties ?? [])]} />
   <div class="chamber-head">
     <h2 class="chamber-head__name">Congreso</h2>
     <p>{congress.totalSeats} escaños. La mayoría absoluta es {majority}.</p>
@@ -135,7 +138,7 @@ const doors = [
         >
           {seatGroups.map(({ party, seats, area }) => (
             <g
-              fill={party.color}
+              fill={duoFill(party)}
               data-party={party.id}
               data-tooltip={tooltip(party.acronym, plural(party.seats, 'escaño', 'escaños'), `${decimal(party.share)} % de los votos`)}
             >
@@ -166,8 +169,8 @@ const doors = [
           const delta = change(party.change);
           return (
             <tr data-party={party.id}>
-              <th scope="row"><i style={`background:${party.color}`} aria-hidden="true"></i>{party.acronym}</th>
-              <td class="seats__bar" aria-hidden="true"><span style={`width:${(party.seats / winner.seats) * 100}%;background:${party.color}`}></span></td>
+              <th scope="row"><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i>{party.acronym}</th>
+              <td class="seats__bar" aria-hidden="true"><span style={`width:${(party.seats / winner.seats) * 100}%;background:${splitBackground(party)}`}></span></td>
               <td class="seats__n">{party.seats}</td>
               <td class:list={['seats__delta', delta.tone && `seats__delta--${delta.tone}`]}>{delta.text}</td>
               <td>{decimal(party.share)} %</td>
@@ -186,14 +189,14 @@ const doors = [
       </div>
       <div class="senate__bar" role="img" aria-label={`Senadores elegidos: ${senate.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}>
         {senate.parties.map((party) => (
-          <span style={`flex:${party.seats};background:${party.color};color:${textOn(party.color)}`} data-tooltip={tooltip(party.acronym, plural(party.seats, 'senador', 'senadores'))}>
+          <span style={`flex:${party.seats};background:${splitBackground(party)};color:${textOn(party.color)}`} data-tooltip={tooltip(party.acronym, plural(party.seats, 'senador', 'senadores'))}>
             <i class="senate__fit" aria-hidden="true"></i><span class="senate__label">{party.acronym} <b>{party.seats}</b></span>
           </span>
         ))}
       </div>
       <ul class="senate__legend">
         {senate.parties.map((party) => (
-          <li><i style={`background:${party.color}`} aria-hidden="true"></i><span>{party.acronym}</span><b>{party.seats}</b></li>
+          <li><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i><span>{party.acronym}</span><b>{party.seats}</b></li>
         ))}
       </ul>
       {senateNote && <p class="senate__note">{senateNote}</p>}

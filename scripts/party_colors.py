@@ -27,6 +27,7 @@ WIKIPEDIA = {
     'pact': '#00929E', 'pcpa': '#DF0101', 'ppso': '#C71585', 'pr': '#2A9489', 'pxc': '#00008B',
     'pyln': '#E30F0F', 'pum-j': '#F6C293', 'ln': '#E20019', 'unio-cat': '#0033A9', 'verdes': '#36a119',
     'por-avila': '#f7d70e', 'equo': '#3e9b39', 'fn': '#2A52BE', 'psm-en': '#FF6600', 'pas': '#70AE01',
+    'prc': '#B7DB57',
     'lcr': '#DF0101', 'cdn': '#9D3E4D', 'cg': '#026CED', 'ort': '#FF0000', 'gil': '#009B31',
     'pte': '#FF0000', 'bnpg': '#2A52BE', 'pst': '#FF0000', 'lv': '#74b32a',
 }

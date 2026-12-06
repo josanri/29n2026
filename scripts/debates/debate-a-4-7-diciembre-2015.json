@@ -1,0 +1,70 @@
+{
+  "slug": "debate-a-4-7-diciembre-2015",
+  "election": "2015/generales",
+  "title": "7D: El Debate Decisivo de Atresmedia del 7 de diciembre de 2015",
+  "date": "2015-12-07",
+  "channel": "Atresmedia",
+  "url": "https://www.ivoox.com/debate-a-4-entre-s-saenz-santamaria-a-rivera-audios-mp3_rf_9629197_1.html",
+  "urlLabel": "Fuente: Atresmedia (audio en iVoox)",
+  "published": true,
+  "speakers": [
+    {
+      "id": "pastor",
+      "name": "Ana Pastor",
+      "role": "Moderadora",
+      "partyId": null
+    },
+    {
+      "id": "valles",
+      "name": "Vicente Vallés",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "saenz-de-santamaria",
+      "name": "Soraya Sáenz de Santamaría",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "sanchez",
+      "name": "Pedro Sánchez",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "iglesias",
+      "name": "Pablo Iglesias",
+      "role": "Podemos",
+      "partyId": "podemos"
+    },
+    {
+      "id": "rivera",
+      "name": "Albert Rivera",
+      "role": "Ciudadanos",
+      "partyId": "cs"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_00": "iglesias",
+    "SPEAKER_01": "saenz-de-santamaria",
+    "SPEAKER_02": "rivera",
+    "SPEAKER_03": "sanchez",
+    "SPEAKER_04": "valles",
+    "SPEAKER_05": "pastor",
+    "SPEAKER_06": "omitir",
+    "SPEAKER_07": "valles",
+    "(sin etiqueta)": "omitir"
+  },
+  "overrides": {
+    "155.855": "omitir",
+    "156.736": "omitir"
+  },
+  "notes": "Fuente: audio del debate en iVoox (episodio 9629197, programa «Al Rojo Vivo (Atresmedia)», el canal de Atresmedia en iVoox, 2 h 04 min; el vídeo original de Atresplayer es de pago), sin previa ni tertulia. Moderan Ana Pastor y Vicente Vallés. Los hablantes salen de agrupar las voces de cada frase (`scripts/debate_voces.py --clusters 8 --refine \"3;1;5;0;4;6;7\"`). Los candidatos se asignaron por el contenido («Rajoy nos ve desde Doñana», «cero escaños», «de la crisis a la recuperación») y por los minutos de la sala del tiempo; Vallés dice «Ana» al empezar, y Pastor es la otra voz de moderación: confírmelo al oír el audio. `SPEAKER_06` es la voz de la sala del tiempo (Esther Vaquero, 2 min), que se omite; sus dos primeras frases («Buenas noches, Ana. Buenas noches a todos.») salían como Pastor y se corrigen con `overrides`."
+}

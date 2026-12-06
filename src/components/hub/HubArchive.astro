@@ -15,6 +15,7 @@ import { AUTONOMOUS_TERRITORIES } from '@/data/archivo/comunidades';
 import { REGIONAL_REFERENDUMS } from '@/data/archivo/referendums-autonomicos';
 import type { ElectionSummary } from '@/lib/elections';
 import { formatLongDate, formatNumber } from '@/lib/format';
+import { splitBackground } from '@/lib/party-paint';
 import type { CongressSnapshot } from '@/lib/hub';
 import type { routesFor } from '@/lib/routes';
 
@@ -77,7 +78,8 @@ const colorForLabel = (label: string): string => {
   if (s.startsWith('PODEMOS') || s.startsWith('UNIDAS') || s.startsWith('UNIDOS')) return '#7a2c85';
   if (s.startsWith('SUMAR')) return '#e51c55';
   if (s === 'IU' || s.startsWith('IU-') || s.startsWith('IZQUIERDA')) return '#a91e22';
-  if (s === 'UCD' || s === 'CDS') return '#1a8b5c';
+  if (s === 'UCD') return '#147d31';
+  if (s === 'CDS') return '#1a8b5c';
   if (s === 'CIU' || s === 'CDC' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return '#1b4f9c';
   if (s.startsWith('ERC') || s === 'ESQUERRA' || s.startsWith('ESQUERRA-') || s.startsWith('AHORA REPUBLICAS')) return '#ffa51f';
   if (s.includes('PNV') || s.includes('CEUS')) return '#2e8b57';
@@ -235,7 +237,7 @@ const hasLedger = tabs.length > 0;
                 {leadSeats.top.map((party) => (
                   <span
                     class="archive-bar__seg"
-                    style={`flex:${party.seats};background:${party.color};color:${textOn(party.color)}`}
+                    style={`flex:${party.seats};background:${splitBackground(party)};color:${textOn(party.color)}`}
                     title={`${party.acronym}: ${party.seats} escaños`}
                   >
                     {party.seats / lead.congress!.totalSeats >= 0.07 ? party.seats : ''}
@@ -258,7 +260,7 @@ const hasLedger = tabs.length > 0;
               </div>
               <ul class="archive-legend">
                 {leadSeats.top.map((party) => (
-                  <li><i style={`background:${party.color}`} aria-hidden="true"></i><b>{party.acronym}</b><span>{party.seats}</span></li>
+                  <li><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i><b>{party.acronym}</b><span>{party.seats}</span></li>
                 ))}
                 {leadSeats.others > 0 && (
                   <li><i style={`background:${OTHERS_COLOR}`} aria-hidden="true"></i><b>Otros</b><span>{leadSeats.others}</span></li>
@@ -396,7 +398,7 @@ const hasLedger = tabs.length > 0;
                           {seats.top.map((party) => (
                             <span
                               class="archive-bar__seg"
-                              style={`flex:${party.seats};background:${party.color};color:${textOn(party.color)}`}
+                              style={`flex:${party.seats};background:${splitBackground(party)};color:${textOn(party.color)}`}
                               title={`${party.acronym}: ${party.seats} escaños`}
                             >
                               {party.seats / congress.totalSeats >= 0.08 ? party.seats : ''}
@@ -420,7 +422,7 @@ const hasLedger = tabs.length > 0;
 
                         <ul class="archive-legend">
                           {seats.top.map((party) => (
-                            <li><i style={`background:${party.color}`} aria-hidden="true"></i><b>{party.acronym}</b><span>{party.seats}</span></li>
+                            <li><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i><b>{party.acronym}</b><span>{party.seats}</span></li>
                           ))}
                           {seats.others > 0 && (
                             <li><i style={`background:${OTHERS_COLOR}`} aria-hidden="true"></i><b>Otros</b><span>{seats.others}</span></li>

@@ -91,6 +91,8 @@ export interface CongressGroup {
   seats2023: number;
   /** The usual color of the party. */
   color: string;
+  /** A second color, for a party that looks like another party of the same election with one color. */
+  color2?: string;
   /** The id of its program on this site, when it has one. */
   programId?: string;
   /**
@@ -180,6 +182,8 @@ export interface ResultsParty {
   name: string;
   /** El color habitual del partido: el mismo de `congreso.ts` y `encuestas.ts`. */
   color: string;
+  /** Segundo color, para el partido que con uno solo se confunde con otro de la misma elección (UCD y PNV). Ver `party-paint.ts`. */
+  color2?: string;
   /** Escaños de la candidatura en la elección anterior (2023). */
   seats2023: number;
   /** Senadores elegidos en la elección anterior (2023), sin los designados por los parlamentos autonómicos. */

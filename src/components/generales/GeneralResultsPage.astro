@@ -18,6 +18,7 @@ import Icon from '@/components/ui/Icon.astro';
 import ShareIcon from '@/components/simulator/ShareIcon.astro';
 import { IMAGE_FORMATS } from '@/lib/simulator-image';
 import { geography } from '@/lib/geography';
+import { DUO_FOOT_BAND, duoGradientId, duoPairs } from '@/lib/party-paint';
 import { DEFAULT_ELECTION_ID, withElectionBase } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
 import { getGeneralElection } from '@/lib/general-election';
@@ -130,6 +131,7 @@ const pageData = {
     acronym: party.acronym,
     name: party.name,
     color: party.color,
+    color2: party.color2,
     seatsPrevious: party.seatsPrevious ?? party.seats2023,
     senateSeatsPrevious: party.senateSeatsPrevious ?? party.senateSeats2023 ?? 0,
     aliases: party.aliases,
@@ -167,6 +169,7 @@ const countDates = countEvent
     ? `, del ${dayMonth(countEvent.date).replace(/ de \S+$/, '')} al ${dayMonth(countEvent.endDate)}`
     : `, desde el ${dayMonth(countEvent.date)}`
   : '';
+const duos = duoPairs(resultsParties);
 ---
 
 <BaseLayout
@@ -177,6 +180,18 @@ const countDates = countEvent
     ? `Resultados del Congreso y del Senado del ${election.shortName}: escaños, senadores, votos y participación por partido, provincia, municipio y distrito.${isComingSoon ? ' Hasta que se publiquen aquí, el recuento está en la web oficial.' : ''}`
     : `Resultados definitivos del Congreso de los Diputados del ${election.shortName} (${election.longDate}): escaños, votos y participación por partido y provincia.`}
 >
+  {duos.length > 0 && (
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        {duos.map((pair) => (
+          <linearGradient id={duoGradientId(pair)} x1="0" y1="1" x2="0" y2="0">
+            <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={pair.color} />
+            <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={pair.color2} />
+          </linearGradient>
+        ))}
+      </defs>
+    </svg>
+  )}
   <section class="page-hero">
     <div class="container">
       <Tag variant="ink">{hasSenate ? `Congreso · ${CONGRESS_SEATS} escaños · Senado · ${senateElectedSeats} senadores` : `Congreso · ${CONGRESS_SEATS} escaños · ${election.shortName}`}</Tag>
@@ -818,6 +833,7 @@ const countDates = countEvent
   } from '@/lib/results';
   import type { MapColor, MapLegendItem, MapRampStop, MapShape, MapText } from '@/lib/map-image';
   import { SITE_NAME } from '@/lib/site';
+  import { DUO_FOOT_BAND } from '@/lib/party-paint';
   import { setupMapExport, type MapImageContent } from '@/scripts/map-export';
   import { attachSvgPanZoom } from '@/lib/svg-pan-zoom';
   import { SECTIONS_FORMAT, type SectionFeed } from '@/lib/results_mesas';
@@ -827,6 +843,7 @@ const countDates = countEvent
     acronym: string;
     name: string;
     color: string;
+    color2?: string;
     seatsPrevious: number;
     senateSeatsPrevious: number;
     aliases: string[];
@@ -894,6 +911,19 @@ const countDates = countEvent
     for (const area of feed.areas) for (const candidate of area.candidates) learnColor(candidate.partyId, candidate.acronym, undefined, candidate.color);
   };
   const colorOf = (id: string) => byId.get(id)?.color ?? learnedColors.get(id) ?? data.otherColor;
+  // A party with two colors (UCD): a square, a seat or a place of a map split in a diagonal. The defs are in the page.
+  const bandShare = DUO_FOOT_BAND;
+  const duoId = (id: string) => {
+    const second = byId.get(id)?.color2;
+    return second ? `duo-${colorOf(id).replace('#', '')}-${second.replace('#', '')}` : null;
+  };
+  const bgOf = (id: string) => {
+    const second = byId.get(id)?.color2;
+    return second ? `linear-gradient(0deg, ${colorOf(id)} ${(1 - bandShare) * 100}%, ${second} ${(1 - bandShare) * 100}%)` : colorOf(id);
+  };
+  const fillOf2 = (id: string) => { const duo = duoId(id); return duo ? `url(#${duo})` : colorOf(id); };
+  const seatFillOf = fillOf2;
+  const mapFillOf = fillOf2;
 
   const $ = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const integer = (value: number) => value.toLocaleString('es-ES');
@@ -1039,7 +1069,8 @@ const countDates = countEvent
         if (item.kind === 'note') return `<li>${escapeHtml(item.text)}</li>`;
         if (item.kind === 'swatch') {
           const paper = item.color === 'paper' ? ' swatch--paper' : '';
-          return `<li><span class="swatch${paper}" style="background:${cssColor(item.color, item.opacity)}" aria-hidden="true"></span>${escapeHtml(item.text)}</li>`;
+          const background = item.color2 ? `linear-gradient(0deg, ${item.color} ${(1 - bandShare) * 100}%, ${item.color2} ${(1 - bandShare) * 100}%)` : cssColor(item.color, item.opacity);
+          return `<li><span class="swatch${paper}" style="background:${background}" aria-hidden="true"></span>${escapeHtml(item.text)}</li>`;
         }
         const stops = item.stops.map((stop) => `${cssColor(stop.color, stop.opacity)} ${Math.round(stop.at * 100)}%`).join(', ');
         return `<li class="map-legend__ramp"><span>${escapeHtml(item.low)}</span><span class="map-legend__bar" style="background:linear-gradient(to right, ${stops})" aria-hidden="true"></span><span>${escapeHtml(item.high)}</span></li>`;
@@ -1075,7 +1106,7 @@ const countDates = countEvent
         item.path.dataset.tooltip = tooltip(item.name, `${acronymIn(party, item.area.code)} no se presenta aquí`);
         return;
       }
-      item.path.style.fill = colorOf(party.id);
+      item.path.style.fill = mapFillOf(party.id);
       item.path.style.fillOpacity = intensity(values[i]).toFixed(3);
       item.path.dataset.tooltip = tooltip(item.name, `${acronymIn(party, item.area.code)}: ${percent(values[i])}`, `Escrutado: ${percent(item.area.counted)}`);
     });
@@ -1318,7 +1349,7 @@ const countDates = countEvent
     const href = partyHref(party);
     const label = escapeHtml(party.acronym);
     const name = href ? `<a href="${href}">${label}</a>` : label;
-    return `<th scope="row"><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span>${name}</th>`;
+    return `<th scope="row"><span class="swatch" style="background:${bgOf(party.id)}" aria-hidden="true"></span>${name}</th>`;
   };
   const diff = (now: number, before: number) => {
     const value = now - before;
@@ -1328,7 +1359,7 @@ const countDates = countEvent
   /** The share bar has its own column, so the percent stays on the line of the other numbers. The party color has
    *  an ink edge: a light color such as CC still reads on paper. */
   const barCell = (value: number, max: number, id: string) =>
-    `<td class="bar-cell" aria-hidden="true"><span class="share-bar"><span style="width:${max ? (100 * value) / max : 0}%;background:${colorOf(id)}"></span></span></td>`;
+    `<td class="bar-cell" aria-hidden="true"><span class="share-bar"><span style="width:${max ? (100 * value) / max : 0}%;background:${bgOf(id)}"></span></span></td>`;
   const pctCell = (value: number, votes: number) => `<td class="num pct">${percent(value)}<span class="pct__votes">${integer(votes)} votos</span></td>`;
   const byVotes = (a: PartyResult, b: PartyResult) => b.votes - a.votes;
 
@@ -1407,7 +1438,7 @@ const countDates = countEvent
       for (let seat = 0; seat < (party.seats ?? 0); seat += 1) {
         const circle = seatCircles[index++];
         if (!circle) break;
-        circle.style.fill = colorOf(party.id);
+        circle.style.fill = seatFillOf(party.id);
         circle.dataset.tooltip = tip;
       }
     }
@@ -1508,7 +1539,7 @@ const countDates = countEvent
       for (let seat = 0; seat < (party.seats ?? 0); seat += 1) {
         const circle = senateCircles[index++];
         if (!circle) break;
-        circle.style.fill = colorOf(party.id);
+        circle.style.fill = seatFillOf(party.id);
         circle.dataset.tooltip = tip;
       }
     }
@@ -1543,7 +1574,7 @@ const countDates = countEvent
 
   /** The Senate of the selected province: one table of candidates for the province, or for each of its islands. */
   const candidateCell = (candidate: CandidateResult) =>
-    `<span class="swatch" style="background:${colorOf(candidate.partyId)}" aria-hidden="true"></span>${escapeHtml(candidate.acronym)}`;
+    `<span class="swatch" style="background:${bgOf(candidate.partyId)}" aria-hidden="true"></span>${escapeHtml(candidate.acronym)}`;
 
   const drawAreaSenate = (activeSenate: SenateFeed | null) => {
     const box = $('#area-senate');
@@ -1601,7 +1632,7 @@ const countDates = countEvent
   const legendItems = (wins: Wins): MapLegendItem[] => {
     const items: MapLegendItem[] = [...wins.values()]
       .sort((a, b) => (order.get(a.party.id) ?? 999) - (order.get(b.party.id) ?? 999))
-      .map(({ party }) => ({ kind: 'swatch', color: colorOf(party.id), text: party.acronym }));
+      .map(({ party }) => ({ kind: 'swatch', color: colorOf(party.id), color2: byId.get(party.id)?.color2, text: party.acronym }));
     return items.length ? items : [{ kind: 'note', text: 'Sin datos todavía' }];
   };
 
@@ -1617,7 +1648,7 @@ const countDates = countEvent
       const hasVotes = winner && winner.votes > 0;
       // A province that has not started its count goes grey; one with no data at all stays paper.
       const pending = !hasVotes && !(area.counted > 0);
-      path.style.fill = hasVotes ? colorOf(winner.id) : pending ? 'var(--color-pending)' : '';
+      path.style.fill = hasVotes ? mapFillOf(winner.id) : pending ? 'var(--color-pending)' : '';
       path.style.fillOpacity = '';
       delete path.dataset.tooltip;
       if (hasVotes) shareItems.push({ path, area, name: area.name });
@@ -1720,7 +1751,7 @@ const countDates = countEvent
       const area = byCode.get(town.codigo);
       const winner = area ? [...area.parties].sort(byVotes)[0] : undefined;
       if (area && winner && winner.votes > 0) {
-        path.style.fill = colorOf(winner.id);
+        path.style.fill = mapFillOf(winner.id);
         addWin(wins, winner);
         path.dataset.tooltip = tooltip(town.nombre, `Más votado: ${winner.acronym} (${percent(share(winner.votes, area))})`, `Escrutado: ${percent(area.counted)}`);
         shareItems.push({ path, area, name: town.nombre });
@@ -1827,7 +1858,7 @@ const countDates = countEvent
 
     const ids = [...new Set(shown.map((item) => item.id))];
     $('#dhondt-legend').innerHTML = ids
-      .map((id) => `<li><span class="swatch" style="background:${colorOf(id)}" aria-hidden="true"></span>${escapeHtml(name(id))}</li>`)
+      .map((id) => `<li><span class="swatch" style="background:${bgOf(id)}" aria-hidden="true"></span>${escapeHtml(name(id))}</li>`)
       .join('');
 
     const lastVotes = area.parties.find((party) => party.id === last.id)?.votes ?? 0;
@@ -1858,7 +1889,7 @@ const countDates = countEvent
             ? `<td class="num is-seat"><b>${value}</b> <span class="dh__seat"><span class="sr-only">escaño </span>${seat}</span></td>`
             : `<td class="num">${value}</td>`;
         }).join('');
-        return `<tr><th scope="row"><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span>${escapeHtml(party.acronym)}</th>${cells}</tr>`;
+        return `<tr><th scope="row"><span class="swatch" style="background:${bgOf(party.id)}" aria-hidden="true"></span>${escapeHtml(party.acronym)}</th>${cells}</tr>`;
       })
       .join('');
   };
@@ -1874,7 +1905,7 @@ const countDates = countEvent
     $('#close-seats').hidden = rows.length === 0;
     const cell = (area: AreaResult, id: string) => {
       const acronym = area.parties.find((party) => party.id === id)?.acronym ?? id;
-      return `<span class="swatch" style="background:${colorOf(id)}" aria-hidden="true"></span>${escapeHtml(acronym)}`;
+      return `<span class="swatch" style="background:${bgOf(id)}" aria-hidden="true"></span>${escapeHtml(acronym)}`;
     };
     $<HTMLTableElement>('#close-seats-table').tBodies[0].innerHTML = rows
       .map(
@@ -1924,7 +1955,7 @@ const countDates = countEvent
         .map((area) => {
           const winner = [...area.parties].sort(byVotes)[0];
           const party = winner && winner.votes > 0
-            ? `<span class="swatch" style="background:${colorOf(winner.id)}" aria-hidden="true"></span>${escapeHtml(winner.acronym)}`
+            ? `<span class="swatch" style="background:${bgOf(winner.id)}" aria-hidden="true"></span>${escapeHtml(winner.acronym)}`
             : 'Sin datos';
           return `<tr><th scope="row"><button type="button" class="row-link" data-province="${area.code}">${escapeHtml(area.name)}</button></th><td>${party}</td><td class="num">${percent(area.counted)}</td></tr>`;
         })
@@ -2032,7 +2063,7 @@ const countDates = countEvent
       const name = area ? districtName(area.name) : 'Distrito';
       path.style.fillOpacity = '';
       if (area && winner && winner.votes > 0) {
-        path.style.fill = colorOf(winner.id);
+        path.style.fill = mapFillOf(winner.id);
         addWin(wins, winner);
         path.dataset.tooltip = tooltip(name, `Más votado: ${winner.acronym} (${percent(share(winner.votes, area))})`, `Escrutado: ${percent(area.counted)}`);
         shareItems.push({ path, area, name });
@@ -2085,7 +2116,7 @@ const countDates = countEvent
     $('#districts-list').innerHTML = districts.areas
       .map((area) => {
         const winner = [...area.parties].sort(byVotes)[0];
-        const swatch = winner && winner.votes > 0 ? `<span class="swatch" style="background:${colorOf(winner.id)}" aria-hidden="true"></span>` : '';
+        const swatch = winner && winner.votes > 0 ? `<span class="swatch" style="background:${bgOf(winner.id)}" aria-hidden="true"></span>` : '';
         return `<li><button type="button" data-district="${area.code}" aria-pressed="${area.code === selectedDistrict}">${swatch}${escapeHtml(districtName(area.name))}</button></li>`;
       })
       .join('');
@@ -2176,7 +2207,7 @@ const countDates = countEvent
       const name = area ? area.name : `Sección ${path.dataset.section!.slice(-3)}`;
       path.style.fillOpacity = '';
       if (area && winner && winner.votes > 0) {
-        path.style.fill = colorOf(winner.id);
+        path.style.fill = mapFillOf(winner.id);
         addWin(wins, winner);
         const mesaText = area.mesas.length === 1 ? '1 mesa' : `${area.mesas.length} mesas`;
         path.dataset.tooltip = tooltip(
@@ -2274,7 +2305,7 @@ const countDates = countEvent
             .slice(0, 6)
             .map((party) => {
               const pct = mesaValid ? percent((100 * party.votes) / mesaValid) : '–';
-              return `<li><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span><b>${escapeHtml(party.acronym)}</b> <span>${integer(party.votes)} (${pct})</span></li>`;
+              return `<li><span class="swatch" style="background:${bgOf(party.id)}" aria-hidden="true"></span><b>${escapeHtml(party.acronym)}</b> <span>${integer(party.votes)} (${pct})</span></li>`;
             })
             .join('');
           return `<article class="mesa-card">
@@ -2344,9 +2375,12 @@ const countDates = countEvent
       const d = path.getAttribute('d');
       if (!d || path.matches(skip)) continue;
       const box = path.getBBox();
+      // A party with two colors paints a gradient (`url(#duo-…)`): the image draws the first color and the band of the second.
+      const stripes = /duo-([0-9a-f]{6})-([0-9a-f]{6})/i.exec(path.style.fill);
       shapes.push({
         d,
-        fill: fillOf(path.style.fill),
+        fill: stripes ? `#${stripes[1]}` : fillOf(path.style.fill),
+        fill2: stripes ? `#${stripes[2]}` : undefined,
         opacity: path.style.fillOpacity ? Number(path.style.fillOpacity) : 1,
         cx: box.x + box.width / 2,
         cy: box.y + box.height / 2,
@@ -2728,7 +2762,7 @@ const countDates = countEvent
     evoLegend.innerHTML = series
       .map((party) => {
         const seats = seatsAt(current, party.id);
-        return `<li><span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span><b>${escapeHtml(party.acronym)}</b> ${seats}</li>`;
+        return `<li><span class="swatch" style="background:${bgOf(party.id)}" aria-hidden="true"></span><b>${escapeHtml(party.acronym)}</b> ${seats}</li>`;
       })
       .join('');
   };
@@ -2855,7 +2889,7 @@ const countDates = countEvent
       const winner = total?.parties.find((party) => (party.seats ?? 0) > 0);
       const link = document.querySelector<SVGAElement>(`#results-map a[data-province="${code}"]`);
       const path = link?.querySelector<SVGPathElement>('path:not(.province-map__hit-area)');
-      if (path) path.style.fill = winner ? colorOf(winner.id) : '';
+      if (path) path.style.fill = winner ? mapFillOf(winner.id) : '';
       if (winner) addWin(wins, winner);
       if (link) {
         link.dataset.tooltip = tooltip(
@@ -2868,7 +2902,7 @@ const countDates = countEvent
       const senators = total
         ? total.parties
             .filter((party) => (party.seats ?? 0) > 0)
-            .map((party) => `<span class="swatch" style="background:${colorOf(party.id)}" aria-hidden="true"></span>${escapeHtml(party.acronym)} ${party.seats}`)
+            .map((party) => `<span class="swatch" style="background:${bgOf(party.id)}" aria-hidden="true"></span>${escapeHtml(party.acronym)} ${party.seats}`)
             .join(' · ') || 'Sin senadores todavía'
         : 'Sin datos';
       rows.push(

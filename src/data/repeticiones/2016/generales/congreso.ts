@@ -11,7 +11,7 @@ export const ABSOLUTE_MAJORITY = 176;
 
 export const congressGroups: CongressGroup[] = [
   { id: 'bildu', acronym: 'EH Bildu', name: 'Euskal Herria Bildu', seatsNow: 2, seats2023: 2, color: '#00c1a2', programId: 'eh-bildu' },
-  { id: 'erc', acronym: 'ERC', name: 'Esquerra Republicana de Catalunya', seatsNow: 9, seats2023: 9, color: '#ffa51f', programId: 'erc' },
+  { id: 'erc', acronym: 'ERC', name: 'Esquerra Republicana de Catalunya', seatsNow: 9, seats2023: 9, color: '#ffa51f', color2: '#f95735', programId: 'erc' },
   { id: 'unidas-podemos', acronym: 'UP', name: 'Unidos Podemos', seatsNow: 71, seats2023: 71, color: '#7a2c85', programId: 'podemos' },
   { id: 'psoe', acronym: 'PSOE', name: 'Partido Socialista Obrero Español', seatsNow: 85, seats2023: 85, color: '#e30613', programId: 'psoe' },
   { id: 'pnv', acronym: 'EAJ-PNV', name: 'Partido Nacionalista Vasco', seatsNow: 5, seats2023: 5, color: '#2e8b57', programId: 'eaj-pnv' },

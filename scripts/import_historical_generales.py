@@ -78,7 +78,7 @@ FAMILIES: dict[str, tuple[str, str, str]] = {
     'pacma': ('PACMA', 'Partido Animalista Contra el Maltrato Animal', '#0BEC52'),
     'upyd': ('UPyD', 'Unión, Progreso y Democracia', '#e91e8c'),
     'cup': ('CUP', 'Candidatura d\'Unitat Popular', '#fff200'),
-    'prc': ('PRC', 'Partido Regionalista de Cantabria', '#7f1d1d'),
+    'prc': ('PRC', 'Partido Regionalista de Cantabria', '#b7db57'),
     'teruel-existe': ('Teruel Existe', 'Teruel Existe', '#6b7280'),
     'recortes-cero': ('Recortes Cero', 'Recortes Cero', '#00843d'),
     'asg': ('ASG', 'Agrupación Socialista Gomera', '#d21a1a'),

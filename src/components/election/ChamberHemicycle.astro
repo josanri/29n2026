@@ -3,7 +3,9 @@
  * Static semicircular hemicycle SVG for a chamber (regional parliament or council) with a centered total
  * and a color-coded legend sorted by seats.
  */
+import DuoDefs from '@/components/ui/DuoDefs.astro';
 import type { CongressGroup } from '@/lib/election-data';
+import { duoFill, splitBackground } from '@/lib/party-paint';
 import { HEMICYCLE, hemicyclePositions } from '@/lib/simulator';
 import type { RoomPlan } from '@/lib/room-plan';
 
@@ -25,10 +27,10 @@ const rows = seats <= 35 ? 4 : seats <= 60 ? 5 : seats <= 105 ? 6 : 7;
 const { positions, seatRadius } = hemicyclePositions(seats, rows);
 
 // Assign seats left-to-right in the visual order of `groups`.
-const seatColors: { color: string; acronym: string; count: number }[] = [];
+const seatColors: { color: string; color2?: string; acronym: string; count: number }[] = [];
 for (const group of groups) {
   for (let i = 0; i < group.seats2023; i += 1) {
-    seatColors.push({ color: group.color, acronym: group.acronym, count: group.seats2023 });
+    seatColors.push({ color: group.color, color2: group.color2, acronym: group.acronym, count: group.seats2023 });
   }
 }
 
@@ -36,6 +38,7 @@ const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
 ---
 
 <div class="chamber-hemi">
+  <DuoDefs parties={groups} />
   <div class="chamber-hemi__svg-wrap">
     {room && (
       <svg class="chamber-hemi__svg chamber-hemi__svg--room" viewBox={`0 0 ${room.ancho} ${room.alto}`} role="img" aria-label={label}>
@@ -46,7 +49,7 @@ const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
               cx={x}
               cy={y}
               r={room.radio}
-              fill={group ? group.color : 'none'}
+              fill={group ? duoFill(group) : 'none'}
               stroke={group ? 'var(--color-ink)' : 'var(--color-ink-subtle)'}
               stroke-width={room.presidencia === index ? 3 : 1}
             >
@@ -69,7 +72,7 @@ const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
             cx={pos.x}
             cy={pos.y}
             r={seatRadius}
-            fill={seat?.color ?? 'var(--color-paper)'}
+            fill={seat ? duoFill(seat) : 'var(--color-paper)'}
             stroke="var(--color-ink)"
             stroke-width="0.9"
           >
@@ -93,7 +96,7 @@ const legend = [...groups].sort((a, b) => b.seats2023 - a.seats2023);
 
   <ul class="chamber-hemi__legend" aria-label={legendLabel}>
     {legend.map((group) => (
-      <li style={`--party-color:${group.color}`}>
+      <li style={`--party-color:${splitBackground(group)}`}>
         <span class="chamber-hemi__swatch" aria-hidden="true"></span>
         <span class="chamber-hemi__name">{group.acronym}</span>
         <span class="chamber-hemi__seats">{group.seats2023}</span>

@@ -119,7 +119,7 @@ const FAMILIES: Record<string, [string, string, string]> = {
   'mas-pais': ['Más País', 'Más País', '#00b7a8'],
   cup: ['CUP', "Candidatura d'Unitat Popular", '#fff200'],
   upn: ['UPN', 'Unión del Pueblo Navarro', '#1b4a8a'],
-  prc: ['PRC', 'Partido Regionalista de Cantabria', '#7f1d1d'],
+  prc: ['PRC', 'Partido Regionalista de Cantabria', '#b7db57'],
   'teruel-existe': ['Teruel Existe', 'Teruel Existe', '#6b7280'],
   fac: ['FAC', 'Foro Asturias', '#1e40af'],
   gbai: ['Geroa Bai', 'Geroa Bai', '#f97316'],

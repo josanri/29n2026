@@ -39,7 +39,7 @@ PARTY_COLORS = {
     'PCA-PCE': '#b91c1c',
     'CS': '#f48f1d',
     "C'S": '#f48f1d',
-    'UCD': '#1a8b5c',
+    'UCD': '#147d31',
     'CDS': '#2ea44f',
     'PA': '#16a34a',
     'PSA': '#16a34a',
@@ -79,13 +79,72 @@ PARTY_COLORS = {
     'PSPV-PSOE': '#e30613',
     'COMPROMÍS': '#f0861e',
     'UP-EUPV': '#7a2c85',
+    # Regional parties. Colour of the box of the party in Spanish Wikipedia (read on 6 December 2026).
+    'PRC': '#b7db57',
+    'PAR': '#ffb812',
+    'CHA': '#ad0017',
+    'UPL': '#c71585',
+    'HB': '#633000',
+    'EA': '#bd2e15',
+    'EE': '#000000',
+    'EH': '#ad0039',
+    'U.AL.': '#2e57a7',
+    'UPCA': '#2e8b57',
+    'PCE-EPK': '#df0101',
+    'EB': '#e34234',
+    'TC': '#660099',
+    'SY': '#1d1d1b',
+    'TERUEL EXISTE': '#037252',
+    'ARAGÓN-TERUEL EXISTE': '#037252',
+    'ARAGÓN EXISTE': '#037252',
+    'PDSC': '#000000',
+    'P.D.S.C.': '#000000',
+    'PSPC': '#000007',
+    'CM': '#488a43',
+    'JM+': '#276b3b',
+    'XAV': '#f7d70e',
+    # The Basque and Navarrese branches of the PSOE keep the colour of the PSOE.
+    'PSE': '#e30613',
+    'PP+CS': '#1d84ce',
 }
+
+# A second colour for the parties that would look like another party of the same election with one colour
+# (UCD and PNV, ERC and Cs) and for the joint lists. The site paints it as a split square, and the maps as stripes.
+# PP+Cs: the colours of the PP and of Cs. ERC: the colour of the site and the one of its box in Spanish Wikipedia.
+# UCD: green and orange, the two halves of its logo (colours read from the logo).
+SECOND_COLORS = {
+    'PP+CS': '#f48f1d',
+    'UCD': '#ff6711',
+    'ERC': '#f95735',
+}
+
+
+def second_color_for(acronym: str) -> str | None:
+    key = acronym.upper().strip()
+    for prefix, color in SECOND_COLORS.items():
+        if key == prefix or key.startswith((prefix + ' ', prefix + '-', prefix + '/')):
+            return color
+    return None
+
+
+def attach_second_colors(node) -> None:
+    """Adds `color2` to every party of the election that has a second colour."""
+    if isinstance(node, dict):
+        if isinstance(node.get('acronym'), str) and isinstance(node.get('color'), str):
+            second = second_color_for(node['acronym'])
+            if second:
+                node['color2'] = second
+        for value in node.values():
+            attach_second_colors(value)
+    elif isinstance(node, list):
+        for value in node:
+            attach_second_colors(value)
 
 
 def color_for(acronym: str) -> str:
     key = acronym.upper().strip()
     for prefix, color in PARTY_COLORS.items():
-        if key == prefix or key.startswith(prefix + ' ') or key.startswith(prefix + '-'):
+        if key == prefix or key.startswith((prefix + ' ', prefix + '-', prefix + '/')):
             return color
     return '#525252'
 
@@ -931,6 +990,7 @@ def main() -> None:
     )
     for el in elections:
         attach_license(el)
+        attach_second_colors(el)
     elections.sort(key=lambda e: (e['date'], e['communitySlug']), reverse=True)
 
     catalog_entries = []

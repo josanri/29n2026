@@ -9,7 +9,7 @@ export const ABSOLUTE_MAJORITY = 176;
 export const congressGroups: CongressGroup[] = [
   { id: 'sumar', acronym: 'SUMAR', name: 'Sumar', seatsNow: 31, seats2023: 31, color: '#e6007e', programId: 'sumar' },
   { id: 'psoe', acronym: 'PSOE', name: 'Partido Socialista Obrero Español', seatsNow: 121, seats2023: 121, color: '#e30613', programId: 'psoe' },
-  { id: 'erc', acronym: 'ERC', name: 'Esquerra Republicana de Catalunya', seatsNow: 7, seats2023: 7, color: '#ffa51f', programId: 'erc' },
+  { id: 'erc', acronym: 'ERC', name: 'Esquerra Republicana de Catalunya', seatsNow: 7, seats2023: 7, color: '#ffa51f', color2: '#f95735', programId: 'erc' },
   { id: 'bildu', acronym: 'EH Bildu', name: 'Euskal Herria Bildu', seatsNow: 6, seats2023: 6, color: '#00c1a2', programId: 'eh-bildu' },
   { id: 'bng', acronym: 'BNG', name: 'Bloque Nacionalista Galego', seatsNow: 1, seats2023: 1, color: '#5bb5e6', programId: 'bng' },
   { id: 'junts', acronym: 'Junts', name: 'Junts per Catalunya', seatsNow: 7, seats2023: 7, color: '#00a99d', programId: 'jxcat' },

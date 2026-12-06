@@ -9,6 +9,7 @@ import { TERRITORY_BY_SLUG } from '@/data/archivo/comunidades';
 import { readableTextColor } from '@/lib/color';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { geography } from '@/lib/geography';
+import { DUO_FOOT_BAND, duoFill, duoGradientId, duoPairs, splitBackground } from '@/lib/party-paint';
 
 interface RegionalPartyResult {
   acronym: string;
@@ -17,6 +18,7 @@ interface RegionalPartyResult {
   share: number;
   seats?: number;
   color: string;
+  color2?: string;
 }
 
 interface RegionalElectionResumen {
@@ -119,20 +121,22 @@ function buildHemicycle(parties: RegionalPartyResult[], total: number): Hemicycl
   }
   coords.sort((a, b) => b.angle - a.angle);
 
-  const flatParties: { color: string; label: string }[] = [];
+  const flatParties: { color: string; color2?: string; label: string }[] = [];
   for (const p of parties) {
     for (let k = 0; k < (p.seats ?? 0); k += 1) {
-      flatParties.push({ color: p.color, label: `${p.acronym} (${p.seats})` });
+      flatParties.push({ color: p.color, color2: p.color2, label: `${p.acronym} (${p.seats})` });
     }
   }
   return coords.slice(0, flatParties.length).map((pt, idx) => ({
     x: Math.round(pt.x * 10) / 10,
     y: Math.round(pt.y * 10) / 10,
     color: flatParties[idx].color,
+    color2: flatParties[idx].color2,
     label: flatParties[idx].label,
   }));
 }
 
+const seatDuos = duoPairs(seatParties);
 const hemicycleDots = hasSeats ? buildHemicycle(seatParties, data.totalSeats) : [];
 const dotRadius = data.totalSeats <= 30 ? 7.5 : data.totalSeats <= 85 ? 5.2 : 4.2;
 
@@ -274,8 +278,16 @@ const regionViewBox = (() => {
               role="img"
               aria-label={`Hemiciclo de ${data.totalSeats} escaños: ${seatParties.map((p) => `${p.acronym} ${p.seats}`).join(', ')}`}
             >
+              <defs>
+                {seatDuos.map((pair) => (
+                  <linearGradient id={duoGradientId(pair)} x1="0" y1="1" x2="0" y2="0">
+                    <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={pair.color} />
+                    <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={pair.color2} />
+                  </linearGradient>
+                ))}
+              </defs>
               {hemicycleDots.map((dot) => (
-                <circle cx={dot.x} cy={dot.y} r={dotRadius} fill={dot.color}>
+                <circle cx={dot.x} cy={dot.y} r={dotRadius} fill={duoFill(dot)}>
                   <title>{dot.label}</title>
                 </circle>
               ))}
@@ -286,7 +298,7 @@ const regionViewBox = (() => {
               {seatParties.map((p) => (
                 <li>
                   <span class="legend-grid__party">
-                    <i style={`background:${p.color}`} aria-hidden="true"></i>
+                    <i style={`background:${splitBackground(p)}`} aria-hidden="true"></i>
                     <strong>{p.acronym}</strong>
                   </span>
                   <span class="legend-grid__nums">
@@ -307,7 +319,7 @@ const regionViewBox = (() => {
               {top.map((p) => (
                 <li>
                   <span class="legend-grid__party">
-                    <i style={`background:${p.color}`} aria-hidden="true"></i>
+                    <i style={`background:${splitBackground(p)}`} aria-hidden="true"></i>
                     <strong>{p.acronym}</strong>
                   </span>
                   <span class="legend-grid__nums">
@@ -334,8 +346,16 @@ const regionViewBox = (() => {
           role="img"
           aria-label={`Mapa de ${data.communityName}`}
         >
+          {winner?.color2 && (
+            <defs>
+              <linearGradient id={duoGradientId({ color: winner.color, color2: winner.color2 })} x1="0" y1="1" x2="0" y2="0">
+                <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={winner.color} />
+                <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={winner.color2} />
+              </linearGradient>
+            </defs>
+          )}
           {activeProvinces.map((province) => (
-            <path class="tmap__prov" d={province.path} style={`fill:${winnerColor}`}>
+            <path class="tmap__prov" d={province.path} style={`fill:${winner?.color2 ? duoFill(winner) : winnerColor}`}>
               <title>{province.name}</title>
             </path>
           ))}
@@ -362,7 +382,7 @@ const regionViewBox = (() => {
         {top.map((party) => (
           <span
             class="bar__seg"
-            style={`flex:${party.share};background:${party.color};color:${readableTextColor(party.color)}`}
+            style={`flex:${party.share};background:${splitBackground(party)};color:${readableTextColor(party.color)}`}
             title={`${party.acronym}: ${decimal(party.share)} % (${formatNumber(party.votes)} votos)`}
           >
             {party.share >= 14 ? `${party.acronym} ${Math.round(party.share)}%` : party.share >= 8 ? `${Math.round(party.share)}%` : ''}
@@ -396,7 +416,7 @@ const regionViewBox = (() => {
               <tr class:list={{ 'is-seated': seats > 0 }}>
                 <td class="party-td">
                   <div class="party-cell">
-                    <span class="party-swatch" style={`background:${party.color}`} aria-hidden="true"></span>
+                    <span class="party-swatch" style={`background:${splitBackground(party)}`} aria-hidden="true"></span>
                     <div class="party-text">
                       <strong class="party-acr">{party.acronym}</strong>
                       {party.name !== party.acronym && (
@@ -407,7 +427,7 @@ const regionViewBox = (() => {
                 </td>
                 <td class="bar-col">
                   <span class="row-track" aria-hidden="true">
-                    <span class="row-fill" style={`width:${Math.max(1.5, (party.votes / maxVotes) * 100)}%;background:${party.color}`}></span>
+                    <span class="row-fill" style={`width:${Math.max(1.5, (party.votes / maxVotes) * 100)}%;background:${splitBackground(party)}`}></span>
                   </span>
                 </td>
                 {hasSeats && (

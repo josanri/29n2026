@@ -19,6 +19,8 @@ export interface CatalogParty {
   id: string;
   acronym: string;
   color: string;
+  /** A second color, for a party that looks like another one of the same election (see `party-paint.ts`). */
+  color2?: string;
   seats2023?: number;
 }
 
@@ -26,6 +28,7 @@ export interface HubParty {
   id: string;
   acronym: string;
   color: string;
+  color2?: string;
   seats: number;
   /** Seats minus the seats of 2023. `null` for a list that is not in the catalog. */
   change: number | null;
@@ -47,7 +50,7 @@ export interface CongressSnapshot {
 
 export interface SenateSnapshot {
   elected: number;
-  parties: Pick<HubParty, 'id' | 'acronym' | 'color' | 'seats'>[];
+  parties: Pick<HubParty, 'id' | 'acronym' | 'color' | 'color2' | 'seats'>[];
 }
 
 export function congressSnapshot(
@@ -67,6 +70,7 @@ export function congressSnapshot(
         id: party.id,
         acronym: ref?.acronym ?? party.acronym,
         color: ref?.color ?? party.color ?? otherColor,
+        color2: ref?.color2,
         seats,
         change: ref ? seats - (ref.seats2023 ?? 0) : null,
         share: share(party.votes, total),
@@ -93,6 +97,7 @@ export function senateSnapshot(feed: SenateFeed | null, catalog: readonly Catalo
       id: party.id,
       acronym: byId.get(party.id)?.acronym ?? party.acronym,
       color: byId.get(party.id)?.color ?? party.color ?? otherColor,
+      color2: byId.get(party.id)?.color2,
       seats: party.seats ?? 0,
     }));
   if (parties.length === 0) return null;

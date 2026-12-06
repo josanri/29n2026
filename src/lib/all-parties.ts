@@ -106,7 +106,7 @@ const CANONICAL_META: Record<string, { acronym: string; name: string; color: str
   compromis: { acronym: 'Compromís', name: 'Compromís', color: '#f0861e' },
   cup: { acronym: 'CUP', name: "Candidatura d'Unitat Popular", color: '#fff200' },
   upyd: { acronym: 'UPyD', name: 'Unión, Progreso y Democracia', color: '#e91e8c' },
-  prc: { acronym: 'PRC', name: 'Partido Regionalista de Cantabria', color: '#7f1d1d' },
+  prc: { acronym: 'PRC', name: 'Partido Regionalista de Cantabria', color: '#b7db57' },
   fac: { acronym: 'FAC', name: 'Foro Asturias', color: '#1e40af' },
   gbai: { acronym: 'Geroa Bai', name: 'Geroa Bai', color: '#f97316' },
   'teruel-existe': { acronym: 'Teruel Existe', name: 'Teruel Existe', color: '#2b9348' },

@@ -87,7 +87,7 @@ export const resultsParties: ResultsParty[] = [
     id: 'erc',
     acronym: 'ERC',
     name: 'Esquerra Republicana de Catalunya',
-    color: '#ffa51f',
+    color: '#ffa51f', color2: '#f95735',
     seats2023: 9,
     seatsPrevious: 9,
     senateSeatsPrevious: 0,

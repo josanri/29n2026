@@ -12,7 +12,7 @@ export const congressGroups: CongressGroup[] = [
   { id: "pnv", acronym: "EAJ-PNV", name: "Partido Nacionalista Vasco", seatsNow: 7, seats2023: 7, color: "#2e8b57" },
   { id: "ciu", acronym: "CiU", name: "Convergència i Unió", seatsNow: 8, seats2023: 8, color: "#1b4f9c" },
   { id: "par", acronym: "PAR", name: "Partido Aragonés", seatsNow: 1, seats2023: 1, color: "#eab308" },
-  { id: "ucd", acronym: "UCD", name: "Unión de Centro Democrático", seatsNow: 168, seats2023: 168, color: "#1a8b5c" },
+  { id: "ucd", acronym: "UCD", name: "Unión de Centro Democrático", seatsNow: 168, seats2023: 168, color: "#147d31", color2: "#ff6711" },
   { id: "upn", acronym: "UPN", name: "Unión del Pueblo Navarro", seatsNow: 1, seats2023: 1, color: "#1b4a8a" },
   { id: "x-un", acronym: "UN", name: "UN", seatsNow: 1, seats2023: 1, color: "#ec008c" },
   { id: "x-erfn", acronym: "ERFN", name: "ERFN", seatsNow: 1, seats2023: 1, color: "#8c8c8c" },

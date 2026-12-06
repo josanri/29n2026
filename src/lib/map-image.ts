@@ -7,6 +7,7 @@
  * appear at the end. Colors: `ink`, `paper` and `pending` follow the theme of the image, not the theme of the page.
  */
 import { BODY, DISPLAY, HIGHLIGHT, IMAGE_FORMATS, ON_HIGHLIGHT, THEMES, type ImageFormat, type ImageTheme } from './simulator-image';
+import { DUO_FOOT_BAND } from './party-paint';
 
 /** A color of the map: a party color, or `ink`, `paper` or `pending` (the grey of «sin escrutar») of the theme. */
 export type MapColor = string;
@@ -23,13 +24,15 @@ export interface MapRampStop {
 export type MapLegendItem =
   | { kind: 'line'; text: string }
   | { kind: 'note'; text: string }
-  | { kind: 'swatch'; color: MapColor; opacity?: number; text: string }
+  | { kind: 'swatch'; color: MapColor; /** A second color: a band of it at the top of the swatch. */ color2?: string; opacity?: number; text: string }
   | { kind: 'ramp'; stops: MapRampStop[]; low: string; high: string };
 
 /** A place of the map: its path (in the units of `viewBox`), its color and the center of its box. */
 export interface MapShape {
   d: string;
   fill: MapColor;
+  /** A second color: a band of it at the top of the place (a party with two colors). */
+  fill2?: string;
   opacity: number;
   cx: number;
   cy: number;
@@ -391,6 +394,11 @@ export const drawMapImage = (canvas: HTMLCanvasElement, input: MapImageInput, ti
       if (item.kind === 'swatch') {
         ctx.fillStyle = mixMapColor(item.color, item.opacity ?? 1, input.theme);
         ctx.fillRect(px, py + (ROW - SWATCH) / 2, SWATCH, SWATCH);
+        if (item.color2) {
+          // The band at the top, as the page paints the swatch.
+          ctx.fillStyle = item.color2;
+          ctx.fillRect(px, py + (ROW - SWATCH) / 2, SWATCH, SWATCH * DUO_FOOT_BAND);
+        }
         ctx.strokeStyle = theme.ink;
         ctx.lineWidth = Math.max(1, 1.5 * u);
         ctx.strokeRect(px, py + (ROW - SWATCH) / 2, SWATCH, SWATCH);
@@ -471,6 +479,15 @@ export const drawMapImage = (canvas: HTMLCanvasElement, input: MapImageInput, ti
     ctx.fillStyle = resolveMapColor(shape.fill, input.theme);
     place(shapeOffset(index));
     ctx.fill(paths[index], shape.evenOdd ? 'evenodd' : 'nonzero');
+    if (shape.fill2 && shape.box) {
+      // The band of the second color at the top of the box, cut to the place.
+      const { x, y, width, height } = shape.box;
+      ctx.save();
+      ctx.clip(paths[index], shape.evenOdd ? 'evenodd' : 'nonzero');
+      ctx.fillStyle = shape.fill2;
+      ctx.fillRect(x, y, width, height * DUO_FOOT_BAND);
+      ctx.restore();
+    }
   });
   ctx.globalAlpha = 1;
   ctx.strokeStyle = theme.ink;

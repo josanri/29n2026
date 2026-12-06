@@ -1,0 +1,27 @@
+---
+/**
+ * The paint of the parties with two colors (`color2`), for the SVG that the page draws: one gradient with a hard edge
+ * for each pair (the second color is a band at the top), with the id that `duoFill` of `src/lib/party-paint.ts` points to. Put it once in a page, or in a
+ * component that draws seats. It draws nothing by itself.
+ */
+import { DUO_FOOT_BAND, duoGradientId, duoPairs, type DuoColors } from '@/lib/party-paint';
+
+interface Props {
+  parties: readonly DuoColors[];
+}
+
+const pairs = duoPairs(Astro.props.parties);
+---
+
+{pairs.length > 0 && (
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      {pairs.map((pair) => (
+        <linearGradient id={duoGradientId(pair)} x1="0" y1="1" x2="0" y2="0">
+          <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={pair.color} />
+          <stop offset={`${(1 - DUO_FOOT_BAND) * 100}%`} stop-color={pair.color2} />
+        </linearGradient>
+      ))}
+    </defs>
+  </svg>
+)}
