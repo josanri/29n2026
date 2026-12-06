@@ -34,6 +34,32 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [72, 73, 76, 77],
     },
   ],
+  pce: [
+    {
+      title: 'Cuatro bloques y 42 propuestas aprobadas en abril de 1977',
+      text:
+        'El folleto aprobado por el Pleno Ampliado del Comité Central (14-15 de abril de 1977) ordena 42 propuestas en cuatro bloques: pacto constitucional (11), saneamiento económico y planificación democrática (8), campo y pesca (11) y derechos laborales, servicios públicos y libertades sociales (12).',
+      measureNumbers: [1, 12, 20, 31],
+    },
+    {
+      title: 'Pacto constitucional con 11 bases para unas Cortes Constituyentes',
+      text:
+        'Propone elaborar una Constitución que garantice el libre juego de todos los partidos sin exclusiones, la supremacía del Parlamento y la independencia judicial, la separación entre Iglesia y Estado, la autonomía de las nacionalidades y regiones, la igualdad de la mujer y el voto a los 18 años.',
+      measureNumbers: [1, 2, 5, 6, 7, 9],
+    },
+    {
+      title: 'Plan económico de cuatro o cinco años y reforma fiscal progresiva',
+      text:
+        'Rechaza las políticas de austeridad basadas en congelar salarios y plantea un plan económico acordado con sindicatos y empresarios en perspectiva del Mercado Común, apoyado en reforma fiscal progresiva, control democrático de la banca, reforma de la Seguridad Social y saneamiento del INI.',
+      measureNumbers: [12, 13, 14, 15, 16, 18],
+    },
+    {
+      title: 'Reforma agraria, Código de Derechos de los Trabajadores y servicios públicos',
+      text:
+        'Plantea diez medidas para el campo —incluida la expropiación con indemnización de latifundios infrautilizados y la equiparación de la Seguridad Social agraria—, un Código de Derechos de los Trabajadores, enseñanza gratuita (EGB, BUP y FP), divorcio civil y un Ministerio de Sanidad.',
+      measureNumbers: [22, 24, 31, 32, 36, 38],
+    },
+  ],
   pp: [
     {
       title: 'Cuatro bloques y 122 medidas en el Manifiesto de Alianza Popular',

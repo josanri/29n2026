@@ -10,7 +10,8 @@ export const election = {
   date: '1986-06-22',
   longDate: '22 de junio de 1986',
   candidacies: {
-    proclamation: { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1986-12408', date: '1986-05-21' },
+    // Las listas están en el suplemento (71 páginas) que acompaña a la entrada BOE-A-1986-12408.
+    proclamation: { url: 'https://www.boe.es/boe/dias/1986/05/21/pdfs/C00001-00071.pdf', date: '1986-05-21' },
     corrections: [
       { url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-1986-13136', date: '1986-05-27' },
     ],

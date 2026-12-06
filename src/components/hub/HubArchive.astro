@@ -9,6 +9,10 @@
 import ElectionMark from '@/components/ui/ElectionMark.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { AUTONOMOUS_TERRITORIES } from '@/data/archivo/comunidades';
+import { REGIONAL_REFERENDUMS } from '@/data/archivo/referendums-autonomicos';
 import type { ElectionSummary } from '@/lib/elections';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import type { CongressSnapshot } from '@/lib/hub';
@@ -122,11 +126,45 @@ const municipales = catalog.filter((e) => e.kind === 'municipales');
 const referendums = catalog.filter((e) => e.kind === 'referendum');
 const cabildos = catalog.filter((e) => e.kind === 'cabildos');
 
+interface RegionalArchiveEntry {
+  id: string;
+  communitySlug: string;
+  communityName: string;
+  parliament: string;
+  year: number;
+  date: string;
+  name: string;
+  shortName: string;
+  valid: number;
+  partyVotes: number;
+  sourceName: string;
+  sourceUrl: string;
+  top: { label: string; name: string; votes: number; share: number; color: string }[];
+  partiesCount: number;
+}
+
+const regionalCatalogPath = join(process.cwd(), 'public', 'archivo', 'autonomicas', 'catalogo.json');
+const autonomicas: RegionalArchiveEntry[] = existsSync(regionalCatalogPath)
+  ? (JSON.parse(readFileSync(regionalCatalogPath, 'utf8')) as { elections?: RegionalArchiveEntry[] }).elections ?? []
+  : [];
+
+const refAutoCountBySlug = new Map<string, number>();
+for (const ref of REGIONAL_REFERENDUMS) {
+  refAutoCountBySlug.set(ref.communitySlug, (refAutoCountBySlug.get(ref.communitySlug) ?? 0) + 1);
+}
+
+const autoCountBySlug = new Map<string, number>();
+for (const el of autonomicas) {
+  autoCountBySlug.set(el.communitySlug, (autoCountBySlug.get(el.communitySlug) ?? 0) + 1);
+}
+
 const tabs = [
   { id: 'generales', label: 'Generales', count: older.length },
+  { id: 'autonomicas', label: 'Autonómicas', count: autonomicas.length },
   { id: 'europeas', label: 'Europeas', count: europeas.length },
   { id: 'municipales', label: 'Municipales', count: municipales.length },
   { id: 'referendum', label: 'Referéndums', count: referendums.length },
+  { id: 'referendum-autonomicos', label: 'Ref. autonómicos', count: REGIONAL_REFERENDUMS.length },
   { id: 'cabildos', label: 'Cabildos', count: cabildos.length },
 ].filter((t) => t.count > 0);
 
@@ -668,6 +706,239 @@ const hasLedger = tabs.length > 0;
             })}
           </div>
         )}
+
+        {/* ---- TAB: AUTONÓMICAS (datos abiertos por comunidad) ---- */}
+        {autonomicas.length > 0 && (
+          <div
+            class="ledger__panel"
+            role="tabpanel"
+            id="archive-panel-autonomicas"
+            aria-labelledby="archive-tab-autonomicas"
+            hidden={defaultTab !== 'autonomicas'}
+            data-archive-panel="autonomicas"
+          >
+            <div class="ledger__filter-bar">
+              <label for="hub-auto-select" class="ledger__filter-label">Comunidad o ciudad autónoma</label>
+              <select id="hub-auto-select" class="ledger__filter-select" data-community-filter="autonomicas">
+                <option value="all">Todas las comunidades con datos ({autonomicas.length})</option>
+                {AUTONOMOUS_TERRITORIES.map((territory) => {
+                  const count = autoCountBySlug.get(territory.slug) ?? 0;
+                  return (
+                    <option value={territory.slug}>
+                      {territory.name} ({count === 0 ? 'pendiente' : count})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div class="ledger__head" aria-hidden="true">
+              <span>Convocatoria</span>
+              <span>Reparto de voto válido</span>
+              <span>Datos</span>
+            </div>
+
+            {autonomicas.map((entry) => {
+              const winner = entry.top[0];
+              const winnerColor = winner?.color ?? 'var(--color-ink)';
+              const topSum = entry.top.reduce((s, p) => s + p.share, 0);
+              const restShare = Math.max(0, Math.round((100 - topSum) * 10) / 10);
+              return (
+                <article
+                  class="ledger__row"
+                  style={`--winner-color:${winnerColor}`}
+                  data-community-row={entry.communitySlug}
+                >
+                  <div class="ledger__id">
+                    <div class="ledger__code-line">
+                      <h3 class="ledger__code ledger__code--plain">{entry.year}</h3>
+                      <span class="ledger__year">{entry.communityName}</span>
+                    </div>
+                    <p class="ledger__kind">{entry.parliament}</p>
+                    <p class="ledger__date">{formatLongDate(entry.date)}</p>
+                  </div>
+
+                  <div class="ledger__viz">
+                    <div class="ledger__summary">
+                      {winner && (
+                        <span class="ledger__winner">
+                          <i style={`background:${winnerColor}`} aria-hidden="true"></i>
+                          <b>{shortLabel(winner.label)}</b> {decimal(winner.share)} %
+                        </span>
+                      )}
+                      <dl class="ledger__metrics">
+                        <div><dt>Candidaturas</dt><dd>{entry.partiesCount}</dd></div>
+                        <div><dt>Votos a listas</dt><dd>{formatNumber(entry.partyVotes)}</dd></div>
+                      </dl>
+                    </div>
+
+                    <div class="ledger__results">
+                      <div
+                        class="archive-bar archive-bar--compact"
+                        role="img"
+                        aria-label={`Porcentajes: ${entry.top.map((p) => `${p.label} ${decimal(p.share)} %`).join(', ')}`}
+                      >
+                        {entry.top.map((p) => (
+                          <span
+                            class="archive-bar__seg"
+                            style={`flex:${p.share};background:${p.color};color:${textOn(p.color)}`}
+                            title={`${p.label}: ${decimal(p.share)} % (${formatNumber(p.votes)} votos)`}
+                          >
+                            {p.share >= 10 ? `${Math.round(p.share)}%` : ''}
+                          </span>
+                        ))}
+                        {restShare > 0.5 && (
+                          <span
+                            class="archive-bar__seg"
+                            style={`flex:${restShare};background:${OTHERS_COLOR};color:${textOn(OTHERS_COLOR)}`}
+                            title={`Resto: ${decimal(restShare)} %`}
+                          >
+                            {restShare >= 12 ? `${Math.round(restShare)}%` : ''}
+                          </span>
+                        )}
+                      </div>
+
+                      <ul class="archive-legend">
+                        {entry.top.map((p) => (
+                          <li>
+                            <i style={`background:${p.color}`} aria-hidden="true"></i>
+                            <b>{shortLabel(p.label)}</b>
+                            <span>{decimal(p.share)} %</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="ledger__actions">
+                    <a class="ledger__primary" href={`/${entry.year}/autonomicas/${entry.communitySlug}/resultados/`}>
+                      <span class="ledger__primary-mark" aria-hidden="true">
+                        <Icon name="count" size={15} />
+                      </span>
+                      <span class="ledger__primary-label">Ver resultados</span>
+                    </a>
+                    <p class="ledger__meta-note">{entry.sourceName}</p>
+                  </div>
+                </article>
+              );
+            })}
+            <p class="ledger__empty" data-community-empty hidden>
+              Todavía no se han incorporado elecciones autonómicas de este territorio.
+            </p>
+          </div>
+        )}
+
+        {/* ---- TAB: REFERÉNDUMS AUTONÓMICOS (1979–2007) ---- */}
+        {REGIONAL_REFERENDUMS.length > 0 && (
+          <div
+            class="ledger__panel"
+            role="tabpanel"
+            id="archive-panel-referendum-autonomicos"
+            aria-labelledby="archive-tab-referendum-autonomicos"
+            hidden={defaultTab !== 'referendum-autonomicos'}
+            data-archive-panel="referendum-autonomicos"
+          >
+            <div class="ledger__filter-bar">
+              <label for="hub-ref-auto-select" class="ledger__filter-label">Comunidad o ciudad autónoma</label>
+              <select id="hub-ref-auto-select" class="ledger__filter-select" data-community-filter="referendum-autonomicos">
+                <option value="all">Todas las comunidades y ciudades ({REGIONAL_REFERENDUMS.length})</option>
+                {AUTONOMOUS_TERRITORIES.map((territory) => {
+                  const count = refAutoCountBySlug.get(territory.slug) ?? 0;
+                  return (
+                    <option value={territory.slug}>
+                      {territory.name} ({count === 0 ? 'sin consultas' : count})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div class="ledger__head" aria-hidden="true">
+              <span>Consulta autonómica</span>
+              <span>Resultado (SÍ frente a NO sobre voto válido)</span>
+              <span>Datos</span>
+            </div>
+
+            {REGIONAL_REFERENDUMS.map((entry) => (
+              <article
+                class="ledger__row"
+                style="--winner-color:var(--color-answer-yes)"
+                data-community-row={entry.communitySlug}
+              >
+                <div class="ledger__id">
+                  <div class="ledger__code-line">
+                    <h3 class="ledger__code ledger__code--plain">{entry.year}</h3>
+                    <span class="ledger__year">{entry.communityName}</span>
+                  </div>
+                  <p class="ledger__kind">{entry.name}</p>
+                  <p class="ledger__date">{formatLongDate(entry.date)}</p>
+                </div>
+
+                <div class="ledger__viz">
+                  <div class="ledger__summary">
+                    <span class="ledger__winner">
+                      <i style="background:var(--color-answer-yes)" aria-hidden="true"></i>
+                      <b>SÍ</b> {decimal(entry.yesShare)} %
+                    </span>
+                    <dl class="ledger__metrics">
+                      <div><dt>Participación</dt><dd>{decimal(entry.turnout)} %</dd></div>
+                      <div><dt>Votantes</dt><dd>{formatNumber(entry.voters)}</dd></div>
+                    </dl>
+                  </div>
+
+                  <div class="ledger__results">
+                    <div
+                      class="archive-bar archive-bar--compact"
+                      role="img"
+                      aria-label={`SÍ ${decimal(entry.yesShare)} %, NO ${decimal(entry.noShare)} %, En blanco ${decimal(entry.blankShare)} %`}
+                    >
+                      <span
+                        class="archive-bar__seg"
+                        style={`flex:${entry.yesShare};background:var(--color-answer-yes);color:var(--color-on-answer)`}
+                        title={`SÍ: ${decimal(entry.yesShare)} % (${formatNumber(entry.yes)} votos)`}
+                      >
+                        {entry.yesShare >= 12 ? `SÍ ${decimal(entry.yesShare)}%` : ''}
+                      </span>
+                      <span
+                        class="archive-bar__seg"
+                        style={`flex:${entry.noShare};background:var(--color-answer-no);color:var(--color-on-answer)`}
+                        title={`NO: ${decimal(entry.noShare)} % (${formatNumber(entry.no)} votos)`}
+                      >
+                        {entry.noShare >= 14 ? `NO ${decimal(entry.noShare)}%` : ''}
+                      </span>
+                      {entry.blankShare > 0.5 && (
+                        <span
+                          class="archive-bar__seg"
+                          style={`flex:${entry.blankShare};background:var(--color-answer-neutral);color:var(--color-fixed-dark)`}
+                          title={`En blanco: ${decimal(entry.blankShare)} %`}
+                        ></span>
+                      )}
+                      <span class="archive-bar__majority" style="left:50%" aria-hidden="true"></span>
+                    </div>
+
+                    <ul class="archive-legend">
+                      <li><i style="background:var(--color-answer-yes)" aria-hidden="true"></i><b>SÍ</b><span>{decimal(entry.yesShare)} % ({formatNumber(entry.yes)})</span></li>
+                      <li><i style="background:var(--color-answer-no)" aria-hidden="true"></i><b>NO</b><span>{decimal(entry.noShare)} % ({formatNumber(entry.no)})</span></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="ledger__actions">
+                  <a class="ledger__primary" href={`/${entry.year}/referendum-autonomico/${entry.communitySlug}/resultados/`}>
+                    <span class="ledger__primary-mark" aria-hidden="true">
+                      <Icon name="vote-valid" size={15} />
+                    </span>
+                    <span class="ledger__primary-label">Pregunta y detalle</span>
+                  </a>
+                  <p class="ledger__meta-note">{formatNumber(entry.valid)} votos válidos</p>
+                </div>
+              </article>
+            ))}
+            <p class="ledger__empty" data-community-empty hidden>
+              Este territorio no ha celebrado referéndums autonómicos oficiales.
+            </p>
+          </div>
+        )}
       </div>
     )}
 
@@ -727,6 +998,22 @@ const hasLedger = tabs.length > 0;
         }
         const label = btn.querySelector<HTMLElement>('[data-toggle-text]');
         if (label) label.textContent = next ? (btn.dataset.lessLabel ?? '') : (btn.dataset.moreLabel ?? '');
+      });
+    }
+
+    for (const select of ledger.querySelectorAll<HTMLSelectElement>('[data-community-filter]')) {
+      select.addEventListener('change', () => {
+        const panel = select.closest<HTMLElement>('[data-archive-panel]');
+        if (!panel) return;
+        const slug = select.value;
+        let visible = 0;
+        for (const row of panel.querySelectorAll<HTMLElement>('[data-community-row]')) {
+          const show = slug === 'all' || row.dataset.communityRow === slug;
+          row.hidden = !show;
+          if (show) visible += 1;
+        }
+        const empty = panel.querySelector<HTMLElement>('[data-community-empty]');
+        if (empty) empty.hidden = visible > 0;
       });
     }
   }
@@ -1321,6 +1608,52 @@ const hasLedger = tabs.length > 0;
     .archive-lead__body { grid-template-columns: 1fr; }
     .archive-lead__sphere { max-width: 180px; justify-self: start; }
     .archive-lead__winner { margin-left: 0; }
+  }
+
+  .ledger__filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--border-fine) solid var(--color-rule-strong);
+    background: var(--color-surface);
+  }
+  .ledger__filter-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-muted);
+    line-height: 1;
+  }
+  .ledger__filter-select {
+    font: inherit;
+    font-size: var(--text-sm);
+    padding: var(--space-1) var(--space-3);
+    border: 1.5px solid var(--color-rule-strong);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    min-width: 240px;
+    height: 2.5rem;
+    line-height: 1.25;
+    margin: 0;
+    vertical-align: middle;
+  }
+  .ledger__filter-link {
+    margin-left: auto;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .ledger__empty {
+    margin: 0;
+    padding: var(--space-5) var(--space-4);
+    color: var(--color-ink-muted);
+    font-size: var(--text-sm);
   }
 
   @media (max-width: 640px) {

@@ -62,4 +62,12 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [4, 7, 8, 11],
     },
   ],
+  bng: [
+    {
+      title: '441 propostas extraídas por viñetas',
+      text:
+        '362 das 441 propostas quedan no bloque de alternativas políticas e 212 están clasificadas en Democracia. A extracción procede do OCR dunha edición escaneada.',
+      measureNumbers: [1, 50, 362, 441],
+    },
+  ],
 };

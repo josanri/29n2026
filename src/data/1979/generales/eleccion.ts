@@ -10,7 +10,7 @@ export const election = {
   date: '1979-03-01',
   longDate: '1 de marzo de 1979',
   candidacies: {
-    proclamation: { url: 'https://www.boe.es/boe/dias/1979/02/03/', date: '1979-02-03' },
+    proclamation: { url: 'https://www.boe.es/boe/dias/1979/02/03/pdfs/A02868-02918.pdf', date: '1979-02-03' },
   },
   sections: ['generales'],
 } as const satisfies ElectionInfo;

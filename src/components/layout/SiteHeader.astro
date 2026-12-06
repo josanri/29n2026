@@ -9,7 +9,7 @@ import ElectionMark from '@/components/ui/ElectionMark.astro';
 import { election as defaultElection } from '@eleccion/eleccion';
 import type { ElectionInfo, ElectionKind } from '@/lib/election-data';
 import { siteTests } from '@/lib/tests';
-import { debates } from '@/lib/debates';
+import { debatesFor } from '@/lib/debates';
 import { isCountActive } from '@/lib/hub';
 import { navIcons } from '@/lib/nav-icons';
 
@@ -141,7 +141,7 @@ const guideCurrent = guideLinks.some((link) => path.startsWith(link.href));
 const debateDay = (date: string) =>
   new Date(`${date}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const siteDebates = features?.hasDebates
-  ? debates.map((debate) => {
+  ? debatesFor(election.id).map((debate) => {
       const names = debate.speakers
         .filter((speaker) => speaker.words > 0 && speaker.partyId)
         .map((speaker) => speaker.name.split(' ').slice(-1)[0]);

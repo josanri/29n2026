@@ -100,4 +100,12 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [4, 17, 23, 34],
     },
   ],
+  bng: [
+    {
+      title: '409 propostas e peso nas políticas estatais',
+      text:
+        '319 das 409 propostas quedan no bloque estatal e 202 están clasificadas en Democracia. O programa tamén concentra propostas de emprego, identidade e fiscalidade.',
+      measureNumbers: [1, 50, 319, 409],
+    },
+  ],
 };

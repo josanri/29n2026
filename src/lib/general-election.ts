@@ -342,7 +342,7 @@ function build2023(): GeneralElectionContext {
     features: {
       hasBanner: false,
       hasPolls: false,
-      hasDebates: false,
+      hasDebates: true,
       hasTests: false,
       hasInfo: false,
       hasFeed: false,
@@ -363,6 +363,9 @@ function build2023(): GeneralElectionContext {
     partyResults: (program) => partyResultsFor(program, id, r2023.resultsParties),
   };
 }
+
+/** The historical elections with debates in `src/data/<election>/debates/`: they get the menu and the pages. */
+const HISTORICAL_WITH_DEBATES: ReadonlySet<string> = new Set(['1993/generales', '2008/generales', '2011/generales', '2015/generales', '2019/generales', 'repeticiones/2016/generales', 'repeticiones/2019/generales']);
 
 /** The modules of one historical election, as the folder `src/data/<election>/generales` exports them. */
 interface HistoricalModules {
@@ -412,8 +415,15 @@ function historicalPrograms(id: HistoricalElectionId): Program[] {
 }
 
 const HISTORICAL_CANDIDACIES_IDS = new Set<HistoricalElectionId>([
+  '1977/generales',
+  '1979/generales',
+  '1982/generales',
+  '1986/generales',
+  '1989/generales',
+  '1993/generales',
   '1996/generales',
   '2000/generales',
+  '2004/generales',
   '2008/generales',
   '2011/generales',
   '2015/generales',
@@ -501,7 +511,7 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
     features: {
       hasBanner: false,
       hasPolls: false,
-      hasDebates: false,
+      hasDebates: HISTORICAL_WITH_DEBATES.has(id),
       hasTests: false,
       hasInfo: false,
       hasFeed: false,

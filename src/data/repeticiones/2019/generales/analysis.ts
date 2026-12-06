@@ -5,6 +5,20 @@ import type { KeyFinding } from '@/lib/election-data';
  * `.cache/2019-11/analisis-10n-pp-psoe-podemos.md`; each measure number was checked in the program file.
  */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  erc: [
+    {
+      title: '496 propuestas para un nuevo inicio independentista',
+      text:
+        'El programa de ERC para el 10N mantiene 496 propuestas: 9 en el compromiso inicial, 11 en «Tornarem més forts» y 476 en «Enfortim-nos per guanyar la República».',
+      measureNumbers: [1, 9, 20, 200, 496],
+    },
+    {
+      title: 'El amnistía sustituye las demandas anteriores',
+      text:
+        'La presentación añade la amnistía ante la sentencia contra el independentismo y mantiene la defensa del referéndum, la desobediencia democrática y la República catalana.',
+      measureNumbers: [1, 11, 28, 57],
+    },
+  ],
   eb: [
     {
       title: 'Un programa de artículo único para dejar escaños vacíos',

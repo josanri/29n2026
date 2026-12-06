@@ -1,0 +1,82 @@
+{
+  "id": "aragon-1987",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 1987,
+  "date": "1987-06-10",
+  "name": "Elecciones a las Cortes de Aragón 1987",
+  "shortName": "Aragón 1987",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 927862,
+  "voters": 646729,
+  "turnout": 69.7,
+  "partyVotes": 619692,
+  "valid": 638926,
+  "parties": [
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 227877,
+      "share": 35.67,
+      "seats": 27,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones Regionalista",
+      "votes": 179732,
+      "share": 28.13,
+      "seats": 19,
+      "color": "#525252"
+    },
+    {
+      "acronym": "AP",
+      "name": "Federacion De Partidos De Alianza Popular",
+      "votes": 99064,
+      "share": 15.5,
+      "seats": 13,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "CDS",
+      "name": "Centro Democratico Y Social",
+      "votes": 65401,
+      "share": 10.24,
+      "seats": 6,
+      "color": "#2ea44f"
+    },
+    {
+      "acronym": "CHA-IU",
+      "name": "Convergencia Alternativa De Aragon - Izquierda Unida",
+      "votes": 31180,
+      "share": 4.88,
+      "seats": 2,
+      "color": "#525252"
+    },
+    {
+      "acronym": "Partido De Los Trabajado",
+      "name": "Partido De Los Trabajadores De España - Unidad Comunista",
+      "votes": 8409,
+      "share": 1.32,
+      "seats": 0,
+      "color": "#525252"
+    },
+    {
+      "acronym": "Partido Democrata Popula",
+      "name": "Partido Democrata Popular",
+      "votes": 8029,
+      "share": 1.26,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

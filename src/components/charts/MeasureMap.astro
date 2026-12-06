@@ -24,24 +24,29 @@ interface Props {
 const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
 const r = routesFor(electionId);
 
-const groups = program.blocks.map((block) => {
-  const sections = program.sections
-    .filter((section) => section.blockId === block.id)
-    .map((section) => ({
-      section,
-      measures: program.measures.filter((measure) => measure.sectionId === section.id),
-    }));
-  const total = sections.reduce((sum, { measures }) => sum + measures.length, 0);
-  return { block, sections, total };
-});
+const groups = program.blocks
+  .map((block) => {
+    const sections = program.sections
+      .filter((section) => section.blockId === block.id)
+      .map((section) => ({
+        section,
+        measures: program.measures.filter((measure) => measure.sectionId === section.id),
+      }))
+      .filter(({ measures }) => measures.length > 0);
+    const blockMeasures = program.measures.filter((measure) => measure.blockId === block.id);
+    const total = blockMeasures.length;
+    return { block, sections, blockMeasures, total };
+  })
+  .filter((group) => group.total > 0);
 // The bar of a block is its share of the biggest block, so the differences are easy to see.
 const maxTotal = Math.max(1, ...groups.map((group) => group.total));
 // The summary of the closed map: the counts of the whole program in one line.
 const pendingCount = program.measures.filter((measure) => measure.isPending).length;
+const visibleSectionCount = groups.reduce((sum, group) => sum + group.sections.length, 0);
 const summaryFacts = [
   `${program.measures.length} ${measureNoun(program, program.measures.length)}`,
-  `${program.blocks.length} ${program.blocks.length === 1 ? 'bloque' : 'bloques'}`,
-  `${program.sections.length} ${program.sections.length === 1 ? 'sección' : 'secciones'}`,
+  `${groups.length} ${groups.length === 1 ? 'bloque' : 'bloques'}`,
+  `${visibleSectionCount} ${visibleSectionCount === 1 ? 'sección' : 'secciones'}`,
   pendingCount > 0 ? `${pendingCount} por anunciar` : null,
 ].filter(Boolean);
 
@@ -63,14 +68,14 @@ const cellTooltipEs = (measure: Measure) => {
   <div class="measure-map__summary">
     <p class="measure-map__facts">{summaryFacts.join(' · ')}</p>
     <ol class="measure-map__mini">
-      {groups.map(({ block, sections, total }) => (
+      {groups.map(({ block, blockMeasures, total }) => (
         <li style={`--block-color:${blockColor(block.id).color};--block-on:${blockColor(block.id).on}`}>
           <a href={r.block(program.id, block.id)}>
             <span class="measure-map__mini-number">{padNumber(block.id)}</span>
             <span class="measure-map__mini-title"><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id, electionId)} /></span>
             <span class="measure-map__mini-count">{total}</span>
             <span class="measure-map__mini-dots" aria-hidden="true">
-              {sections.flatMap(({ measures }) => measures).map((measure) => <i class:list={{ 'is-pending': measure.isPending }} />)}
+              {blockMeasures.map((measure) => <i class:list={{ 'is-pending': measure.isPending }} />)}
             </span>
           </a>
         </li>

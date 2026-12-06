@@ -1,0 +1,241 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { TERRITORY_BY_SLUG } from '@/data/archivo/comunidades';
+import { REGIONAL_REFERENDUMS, type RegionalReferendum } from '@/data/archivo/referendums-autonomicos';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { geography } from '@/lib/geography';
+
+export function getStaticPaths() {
+  return REGIONAL_REFERENDUMS.map((entry) => ({
+    params: { year: String(entry.year), comunidad: entry.communitySlug },
+    props: {
+      entry,
+      siblings: REGIONAL_REFERENDUMS.filter((other) => other.communitySlug === entry.communitySlug)
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .map((other) => ({ year: other.year, href: `/${other.year}/referendum-autonomico/${other.communitySlug}/resultados/` })),
+    },
+  }));
+}
+
+interface Props {
+  entry: RegionalReferendum;
+  siblings: { year: number; href: string }[];
+}
+
+const { entry, siblings } = Astro.props;
+const decimal = (value: number) => value.toFixed(2).replace('.', ',');
+const approved = entry.yes > entry.no;
+
+const rows = [
+  { label: 'SÍ', votes: entry.yes, share: entry.yesShare, color: 'var(--color-answer-yes)', text: 'var(--color-on-answer)' },
+  { label: 'NO', votes: entry.no, share: entry.noShare, color: 'var(--color-answer-no)', text: 'var(--color-on-answer)' },
+  { label: 'En blanco', votes: entry.blank, share: entry.blankShare, color: 'var(--color-answer-neutral)', text: 'var(--color-fixed-dark)' },
+];
+
+// Map focused on the territory of the community.
+const territory = TERRITORY_BY_SLUG.get(entry.communitySlug);
+const codes = new Set(territory?.provinces ?? []);
+const provinces = geography.provinces.filter((p) => codes.has(p.code));
+
+function boundsOf(d: string) {
+  const nums = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    minX = Math.min(minX, nums[i]);
+    maxX = Math.max(maxX, nums[i]);
+    minY = Math.min(minY, nums[i + 1]);
+    maxY = Math.max(maxY, nums[i + 1]);
+  }
+  return { minX, minY, maxX, maxY };
+}
+
+const viewBox = (() => {
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const prov of provinces) {
+    const b = boundsOf(prov.path);
+    minX = Math.min(minX, b.minX);
+    minY = Math.min(minY, b.minY);
+    maxX = Math.max(maxX, b.maxX);
+    maxY = Math.max(maxY, b.maxY);
+  }
+  if (!Number.isFinite(minX)) return `0 0 ${geography.width} ${geography.height}`;
+  const w = Math.max(12, maxX - minX);
+  const h = Math.max(12, maxY - minY);
+  const pad = Math.max(6, Math.max(w, h) * 0.14);
+  return `${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${(w + pad * 2).toFixed(1)} ${(h + pad * 2).toFixed(1)}`;
+})();
+---
+
+<BaseLayout
+  title={`${entry.name} · Resultados`}
+  description={`Resultados oficiales del ${entry.name} (${formatLongDate(entry.date)}): SÍ ${decimal(entry.yesShare)} %, NO ${decimal(entry.noShare)} %, participación ${decimal(entry.turnout)} %.`}
+  canonicalPath={`/${entry.year}/referendum-autonomico/${entry.communitySlug}/resultados/`}
+  hub
+>
+  <section class="arch-hero">
+    <div class="container">
+      <div class="arch-hero__top">
+        <a class="arch-back" href="/#archivo-historico">
+          <Icon name="arrow-left" inline />
+          <span>Archivo histórico</span>
+        </a>
+        <div class="arch-hero__tags">
+          <Tag variant="ink">Referéndum autonómico</Tag>
+          <Tag>{entry.communityName}</Tag>
+        </div>
+      </div>
+
+      <h1 class="headline">{entry.name}</h1>
+      <p class="arch-hero__date">{formatLongDate(entry.date)} · Fuente: {entry.boeRef}</p>
+      <p class="arch-hero__question"><span>Pregunta</span> «{entry.question}»</p>
+
+      <dl class="kpis">
+        <div class="kpi kpi--winner">
+          <dt>Resultado</dt>
+          <dd>{approved ? 'Ganó el SÍ' : 'Ganó el NO'} · {decimal(approved ? entry.yesShare : entry.noShare)} %</dd>
+        </div>
+        <div class="kpi"><dt>Participación</dt><dd>{decimal(entry.turnout)} %</dd></div>
+        <div class="kpi"><dt>Censo</dt><dd>{formatNumber(entry.census)}</dd></div>
+        <div class="kpi"><dt>Votantes</dt><dd>{formatNumber(entry.voters)}</dd></div>
+        <div class="kpi"><dt>Votos válidos</dt><dd>{formatNumber(entry.valid)}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="container arch-body">
+    {siblings.length > 1 && (
+      <nav class="year-strip" aria-label={`Otras consultas de ${entry.communityName}`}>
+        <span class="year-strip__label">Consultas de {entry.communityName}</span>
+        <div class="year-strip__list">
+          {siblings.map((item) => (
+            <a
+              href={item.href}
+              class:list={['year-chip', { 'is-active': item.year === entry.year }]}
+              aria-current={item.year === entry.year ? 'page' : undefined}
+            >
+              {item.year}
+            </a>
+          ))}
+        </div>
+      </nav>
+    )}
+
+    <div class="grid">
+      <section class="card" aria-label="Reparto de votos">
+        <h2 class="card__title">Reparto sobre voto válido</h2>
+        <div
+          class="bar"
+          role="img"
+          aria-label={rows.map((r) => `${r.label} ${decimal(r.share)} %`).join(', ')}
+        >
+          {rows.filter((r) => r.share > 0).map((r) => (
+            <span
+              style={`flex:${r.share};background:${r.color};color:${r.text}`}
+              title={`${r.label}: ${decimal(r.share)} % (${formatNumber(r.votes)} votos)`}
+            >
+              {r.share >= 8 ? `${r.label} ${decimal(r.share)} %` : ''}
+            </span>
+          ))}
+          <i class="bar__majority" aria-hidden="true"></i>
+        </div>
+
+        <table class="votes">
+          <thead>
+            <tr><th>Opción</th><th>Votos</th><th>% válido</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row"><i style={`background:${r.color}`} aria-hidden="true"></i>{r.label}</th>
+                <td>{formatNumber(r.votes)}</td>
+                <td>{decimal(r.share)} %</td>
+              </tr>
+            ))}
+            <tr class="votes__aside">
+              <th scope="row">Votos nulos</th>
+              <td>{formatNumber(entry.nullVotes)}</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        {entry.note && <p class="note">{entry.note}</p>}
+      </section>
+
+      {provinces.length > 0 && (
+        <section class="card card--map" aria-label={`Mapa de ${entry.communityName}`}>
+          <h2 class="card__title">{entry.communityName}</h2>
+          <svg viewBox={viewBox} role="img" aria-label={`Mapa de ${entry.communityName}`}>
+            {provinces.map((province) => (
+              <path d={province.path} style={`fill:${approved ? 'var(--color-answer-yes)' : 'var(--color-answer-no)'}`}>
+                <title>{province.name}</title>
+              </path>
+            ))}
+          </svg>
+        </section>
+      )}
+    </div>
+
+    <p class="res-back">
+      <a href="/#archivo-historico">
+        <Icon name="arrow-left" inline /> Volver al archivo histórico
+      </a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .arch-hero { padding: var(--space-6) 0; border-bottom: 3px solid var(--color-ink); background: var(--color-paper); }
+  .arch-hero__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .arch-hero__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .arch-back { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-sm); font-weight: 700; text-decoration: none; color: var(--color-ink); }
+  .arch-hero__date { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .arch-hero__question { margin: 0 0 var(--space-5); max-width: 60ch; }
+  .arch-hero__question span { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); margin-right: var(--space-2); }
+
+  .kpis { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
+  .kpi { border-top: 3px solid var(--color-ink); background: var(--color-surface); padding: var(--space-3); }
+  .kpi--winner { border-top-color: var(--color-answer-yes); }
+  .kpi dt { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); }
+  .kpi dd { margin: var(--space-1) 0 0; font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+  .arch-body { padding-top: var(--space-6); padding-bottom: var(--space-8); }
+  .year-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-rule); }
+  .year-strip__label { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); margin-right: var(--space-1); }
+  .year-strip__list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .year-chip { font-size: var(--text-sm); font-weight: 700; padding: 4px 10px; border: 1.5px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+  .year-chip.is-active { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .card { border: var(--border-fine) solid var(--color-rule-strong); background: var(--color-surface); padding: var(--space-4); }
+  .card__title { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); }
+  .card--map svg { width: 100%; max-height: 320px; display: block; }
+  .card--map path { stroke: var(--color-paper); stroke-width: 0.6; }
+
+  .bar { position: relative; display: flex; height: 44px; margin-bottom: var(--space-4); overflow: hidden; }
+  .bar span { display: flex; align-items: center; justify-content: center; font-size: var(--text-xs); font-weight: 800; white-space: nowrap; overflow: hidden; }
+  .bar__majority { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--color-ink); }
+
+  .votes { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .votes th, .votes td { padding: var(--space-2) var(--space-2); text-align: right; border-bottom: 1px solid var(--color-rule); }
+  .votes th:first-child { text-align: left; font-weight: 700; }
+  .votes thead th { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); }
+  .votes i { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-2); }
+  .votes__aside th, .votes__aside td { color: var(--color-ink-muted); }
+  .note { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+
+  .res-back { display: flex; gap: var(--space-4); margin-top: var(--space-6); }
+  .res-back a { font-weight: 700; text-decoration: none; }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

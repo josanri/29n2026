@@ -1,0 +1,82 @@
+{
+  "id": "aragon-2015",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 2015,
+  "date": "2015-05-22",
+  "name": "Elecciones a las Cortes de Aragón 2015",
+  "shortName": "Aragón 2015",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 1020106,
+  "voters": 676654,
+  "turnout": 66.33,
+  "partyVotes": 631630,
+  "valid": 667858,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 183654,
+      "share": 27.5,
+      "seats": 21,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 143096,
+      "share": 21.43,
+      "seats": 18,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "Podemos",
+      "name": "Podemos",
+      "votes": 137325,
+      "share": 20.56,
+      "seats": 14,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones",
+      "votes": 45846,
+      "share": 6.86,
+      "seats": 6,
+      "color": "#525252"
+    },
+    {
+      "acronym": "Cs",
+      "name": "Ciudadanos-Partido De La Ciudadania",
+      "votes": 62907,
+      "share": 9.42,
+      "seats": 5,
+      "color": "#f48f1d"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 30618,
+      "share": 4.58,
+      "seats": 2,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida De Aragon",
+      "votes": 28184,
+      "share": 4.22,
+      "seats": 1,
+      "color": "#a91e22"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

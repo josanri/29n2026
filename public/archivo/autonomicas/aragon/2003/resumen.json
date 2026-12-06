@@ -1,0 +1,66 @@
+{
+  "id": "aragon-2003",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 2003,
+  "date": "2003-05-25",
+  "name": "Elecciones a las Cortes de Aragón 2003",
+  "shortName": "Aragón 2003",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 1019798,
+  "voters": 717457,
+  "turnout": 70.35,
+  "partyVotes": 688769,
+  "valid": 712844,
+  "parties": [
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 270468,
+      "share": 37.94,
+      "seats": 27,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 219058,
+      "share": 30.73,
+      "seats": 22,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 97777,
+      "share": 13.72,
+      "seats": 9,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones",
+      "votes": 79670,
+      "share": 11.18,
+      "seats": 8,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Coalicion Izquierda Unida",
+      "votes": 21796,
+      "share": 3.06,
+      "seats": 1,
+      "color": "#a91e22"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

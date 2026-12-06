@@ -28,9 +28,9 @@ os.environ.setdefault("TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD", "1")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from debate_derive import derive  # noqa: E402
+from debate_dirs import debate_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DEBATES_DIR = ROOT / "src" / "data" / "2026" / "generales" / "debates"
 AUDIO_DIR = ROOT / ".cache" / "debate-audio"
 AUDIO_EXTENSIONS = (".m4a", ".mp3", ".ogg", ".opus", ".wav")
 # Interventions this long or longer make the reference voice of each speaker.
@@ -106,7 +106,9 @@ def main() -> None:
     import torch
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    target = DEBATES_DIR / f"{args.slug}.json"
+    target = debate_file(args.slug)
+    if target is None:
+        raise SystemExit(f"No existe el debate «{args.slug}» en src/data/*/generales/debates/.")
     data = json.loads(target.read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as folder:
         audio = Path(folder) / "debate16k.wav"

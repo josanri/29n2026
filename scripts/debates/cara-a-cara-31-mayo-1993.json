@@ -1,0 +1,46 @@
+{
+  "slug": "cara-a-cara-31-mayo-1993",
+  "election": "1993/generales",
+  "title": "Cara a cara del 31 de mayo de 1993",
+  "date": "1993-05-31",
+  "channel": "Telecinco",
+  "url": "https://www.youtube.com/watch?v=2jIBswWjjos",
+  "urlLabel": "Fuente: grabación de la emisión de Telecinco",
+  "published": true,
+  "speakers": [
+    {
+      "id": "marinas",
+      "name": "Luis Mariñas",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "gonzalez",
+      "name": "Felipe González",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "aznar",
+      "name": "José María Aznar",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_04": "marinas",
+    "SPEAKER_01": "gonzalez",
+    "SPEAKER_02": "gonzalez",
+    "SPEAKER_03": "aznar",
+    "SPEAKER_00": "aznar",
+    "SPEAKER_05": "omitir"
+  },
+  "notes": "Fuente: grabación de la emisión de Telecinco (YouTube 2jIBswWjjos, canal J HITS). Modera Luis Mariñas. Audio recortado desde el minuto 21:25 de la grabación (1285 s): los tiempos cuentan desde ahí, sin la previa ni la tertulia. Los hablantes salen de agrupar las voces de cada frase (`scripts/debate_voces.py`); revíselos en el editor.",
+  "overrides": {}
+}

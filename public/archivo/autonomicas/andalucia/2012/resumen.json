@@ -1,0 +1,44 @@
+{
+  "id": "andalucia-2012",
+  "communitySlug": "andalucia",
+  "communityName": "Andalucía",
+  "parliament": "Parlamento de Andalucía",
+  "totalSeats": 109,
+  "year": 2012,
+  "date": "2012-03-25",
+  "name": "Elecciones al Parlamento de Andalucía 2012",
+  "shortName": "Andalucía 2012",
+  "sourceName": "Junta Electoral de Andalucía (BOJA núm. 74, abril 2012)",
+  "sourceUrl": "https://resultadoseleccionesandalucia.es/",
+  "census": 6379803,
+  "voters": 3876780,
+  "turnout": 60.77,
+  "partyVotes": 3537128,
+  "valid": 3854411,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 1570833,
+      "share": 40.66,
+      "seats": 50,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE-A",
+      "name": "Partido Socialista Obrero Español de Andalucía",
+      "votes": 1527923,
+      "share": 39.52,
+      "seats": 47,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "IULV-CA",
+      "name": "Izquierda Unida Los Verdes - Convocatoria por Andalucía",
+      "votes": 438372,
+      "share": 11.34,
+      "seats": 12,
+      "color": "#a91e22"
+    }
+  ]
+}

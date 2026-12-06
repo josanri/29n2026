@@ -1,0 +1,82 @@
+{
+  "id": "pais-vasco-2020",
+  "communitySlug": "pais-vasco",
+  "communityName": "País Vasco",
+  "parliament": "Parlamento Vasco",
+  "totalSeats": 75,
+  "year": 2020,
+  "date": "2020-07-12",
+  "name": "Elecciones al Parlamento Vasco 2020",
+  "shortName": "País Vasco 2020",
+  "sourceName": "Gobierno Vasco · Open Data de procesos electorales (Euskadi)",
+  "sourceUrl": "https://hauteskundeak.euskadi.eus/informacion/descargas-de-ficheros-de-resultados-de-elecciones/webelec00-content/es/",
+  "census": 1794316,
+  "voters": 911089,
+  "turnout": 50.78,
+  "partyVotes": 883838,
+  "valid": 904342,
+  "parties": [
+    {
+      "acronym": "EAJ-PNV",
+      "name": "Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco",
+      "votes": 349960,
+      "share": 38.7,
+      "seats": 31,
+      "color": "#2e8b57"
+    },
+    {
+      "acronym": "EH BILDU",
+      "name": "Euskal Herria Bildu",
+      "votes": 249580,
+      "share": 27.6,
+      "seats": 21,
+      "color": "#00c1a2"
+    },
+    {
+      "acronym": "PSE-EE/PSOE",
+      "name": "Partido Socialista de Euskadi-Euskadiko Ezkerra (PSE-EE/PSOE)",
+      "votes": 122248,
+      "share": 13.52,
+      "seats": 10,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PODEMOS-AHALDUGU/EZKER AN",
+      "name": "PODEMOS-AHALDUGU/EZKER AN",
+      "votes": 72113,
+      "share": 7.97,
+      "seats": 6,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "PP+Cs",
+      "name": "PP+Cs",
+      "votes": 60650,
+      "share": 6.71,
+      "seats": 6,
+      "color": "#525252"
+    },
+    {
+      "acronym": "VOX",
+      "name": "Vox",
+      "votes": 17569,
+      "share": 1.94,
+      "seats": 1,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "EQUO BERDEAK-VERDES",
+      "name": "EQUO BERDEAK-VERDES",
+      "votes": 11718,
+      "share": 1.3,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "Open Data Euskadi (reconocimiento de autoría)",
+    "url": "https://www.euskadi.eus/gobierno-vasco/-/informacion-legal-opendata/",
+    "attribution": "Gobierno Vasco · Open Data Euskadi; se cita la fuente y la fecha de descarga",
+    "downloadedOn": "2026-12-06"
+  }
+}

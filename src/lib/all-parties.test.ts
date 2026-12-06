@@ -91,6 +91,21 @@ describe('allUnifiedParties', () => {
     expect(psoe!.acronym).toBe('PSOE');
   });
 
+  it('separates Falange Auténtica (FA before 2026) from Frente Amplio (FA 2026)', () => {
+    const frenteAmplio = unifiedPartyById('fa');
+    const falangeAutentica = unifiedPartyById('falange-autentica');
+
+    expect(frenteAmplio).toBeDefined();
+    expect(frenteAmplio!.name).toBe('Frente Amplio');
+    expect(frenteAmplio!.years.every((y) => y >= 2026)).toBe(true);
+
+    expect(falangeAutentica).toBeDefined();
+    expect(falangeAutentica!.acronym).toBe('FA');
+    expect(falangeAutentica!.name).toBe('Falange Auténtica');
+    expect(falangeAutentica!.appearances.some((a) => a.kind === 'europeas' && a.year === 2004)).toBe(true);
+    expect(falangeAutentica!.appearances.some((a) => a.kind === 'europeas' && a.year === 2009)).toBe(true);
+  });
+
   it('assigns non-placeholder colors to all seat-winning parties', () => {
     const { parties } = allUnifiedParties();
     const placeholders = new Set(['#525252', '#8c8c8c', '#808080', '#6b7280', '']);

@@ -2,6 +2,20 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 26 de junio de 2016, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  erc: [
+    {
+      title: '175 compromisos concretos en el programa del 26J',
+      text:
+        'ERC combina diez propuestas resumidas bajo el lema «#noupaís» y 165 iniciativas en listas, organizadas en tres grandes bloques sobre el mandato del 27S, la República catalana y los intereses comunes.',
+      measureNumbers: [1, 10, 73, 148, 175],
+    },
+    {
+      title: 'La soberanía y el bienestar forman un mismo programa',
+      text:
+        'Las propuestas enlazan el proceso independentista con pensiones, sanidad, vivienda, trabajo, energía y transparencia administrativa.',
+      measureNumbers: [74, 100, 130, 150, 165],
+    },
+  ],
   eb: [
     {
       title: 'Un programa de artículo único para dejar escaños vacíos',

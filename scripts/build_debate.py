@@ -1,4 +1,4 @@
-"""Genera un debate (src/data/2026/generales/debates/<slug>.json) desde su transcripción (WhisperX con diarización).
+"""Genera un debate (src/data/<año>/generales/debates/<slug>.json, el año de `date`) desde su transcripción (WhisperX con diarización).
 
 Uso: python scripts/build_debate.py <transcripcion.json> <configuracion.json>
 
@@ -24,8 +24,8 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEBATES_DIR = ROOT / "src" / "data" / "2026" / "generales" / "debates"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from debate_dirs import folder_for  # noqa: E402
 from debate_derive import derive  # noqa: E402
 
 
@@ -142,8 +142,9 @@ def main(transcript_path: str, config_path: str) -> None:
             "interventions": interventions,
         }
     )
-    DEBATES_DIR.mkdir(parents=True, exist_ok=True)
-    target = DEBATES_DIR / f"{config['slug']}.json"
+    folder = folder_for(config.get("date"), config.get("election"))
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"{config['slug']}.json"
     target.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(interventions)} intervenciones, {len(data['interruptions'])} interrupciones -> {target}")
 

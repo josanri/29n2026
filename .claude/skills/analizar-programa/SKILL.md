@@ -68,9 +68,15 @@ El extractor sigue siempre este orden:
 4. Construye `bloques` → `secciones` → `medidas`. Cada medida lleva su número (`n`), `bloque`, `seccion`, `pagina`,
    `titulo`, `tituloFrase` (el título en frase corta), `texto` y `oculta` (`true` si el número está reservado y el
    partido aún no ha anunciado la medida).
+   - **Nunca dejes bloques ni secciones con 0 medidas**: ignora las páginas de índice (líneas con `...` o número de
+     página al final) y los capítulos puramente narrativos sin propuestas. Lee encabezados y medidas en orden de
+     lectura dentro de cada página (nunca escanees todos los encabezados de la página antes de extraer sus medidas).
+     Antes de escribir el JSON, poda cualquier bloque o sección que quede con 0 medidas y renumera correlativamente
+     los bloques (`1..N`) y las secciones (`b.1..b.M`) actualizando `bloque` y `seccion` en cada medida.
 5. Comprueba los totales y para con un error si no coinciden: con constantes (`PAGINAS`, `TOTAL_MEDIDAS`) o, mejor,
-   contra el **índice** del propio PDF (los mismos apartados, en el mismo orden). Si el documento salta números (ERC
-   salta de la 167 a la 198), no los inventes: dilo en `observaciones` y en el README.
+   contra el **índice** del propio PDF (los mismos apartados, en el mismo orden). Comprueba también que **ningún
+   bloque ni ninguna sección tiene 0 medidas** (así «Cómo se reparte» nunca aparece partido ni con ceros). Si el
+   documento salta números (ERC salta de la 167 a la 198), no los inventes: dilo en `observaciones` y en el README.
 6. Escribe `src/data/<e>/programas/<id>.json` con `json.dump(..., ensure_ascii=False, indent=1)`.
 7. Añade el script a `package.json`: `"data:<id>": "python scripts/extract_<id>.py public/<e>/programas/<archivo>.pdf src/data/<e>/programas/<id>.json"`.
 8. Añade una opción `--depurar <archivo>` que escriba un volcado legible (número, código, página, categoría, título
@@ -112,7 +118,10 @@ Usa los `id` de `src/data/taxonomia.json`. No inventes ninguno.
   `unidad`, `texto`, `contexto` (cita literal corta, que el script comprueba en el texto) y `medida`. Las `cifras`
   de una medida son solo las frases de esos compromisos: la ficha dice «N tienen una cifra», y un dato de contexto
   («300.000 animales abandonados al año», «el alquiler ha subido un 94 %») no es un compromiso. No uses una regla
-  automática del tipo «toda frase con un número y un %».
+  automática del tipo «toda frase con un número y un %». **Nunca dejes `cifras: []`, `plazos: []` ni `deroga: null`
+  sin revisar el programa completo**: si ambos quedan vacíos, la ficha imprime automáticamente «Ninguna de las N
+  medidas concreta cifras ni plazos», lo cual sería falso si el texto sí contiene compromisos cuantificados o
+  fechas.
   Una revisión posterior de las cifras va a `revisiones.json` (`cifras`: `{ "<n>": ["frase literal"] }`, que
   sustituye las de todas las medidas del programa, y `cifrasPrograma`, que sustituye las de cabecera). La
   compilación para si una frase o un `contexto` no está literal en su medida.

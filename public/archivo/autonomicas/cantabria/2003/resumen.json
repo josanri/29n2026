@@ -1,0 +1,66 @@
+{
+  "id": "cantabria-2003",
+  "communitySlug": "cantabria",
+  "communityName": "Cantabria",
+  "parliament": "Parlamento de Cantabria",
+  "totalSeats": 39,
+  "year": 2003,
+  "date": "2003-05-25",
+  "name": "Elecciones al Parlamento de Cantabria 2003",
+  "shortName": "Cantabria 2003",
+  "sourceName": "ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)",
+  "sourceUrl": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+  "census": 476924,
+  "voters": 348377,
+  "turnout": 73.05,
+  "partyVotes": 335169,
+  "valid": 345518,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 146796,
+      "share": 42.49,
+      "seats": 18,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 103608,
+      "share": 29.99,
+      "seats": 13,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PRC",
+      "name": "Partido Regionalista de Cantabria",
+      "votes": 66480,
+      "share": 19.24,
+      "seats": 8,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 12770,
+      "share": 3.7,
+      "seats": 0,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "Ucn",
+      "name": "Ucn",
+      "votes": 5515,
+      "share": 1.6,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "Reutilización con cita de la fuente",
+    "url": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+    "attribution": "ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta",
+    "downloadedOn": "2026-12-06"
+  }
+}

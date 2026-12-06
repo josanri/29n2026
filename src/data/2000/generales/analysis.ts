@@ -62,4 +62,12 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [13, 21, 35, 44],
     },
   ],
+  bng: [
+    {
+      title: '164 propuestas e unha prioridade estatal na democracia',
+      text:
+        '112 das 164 propostas clasificadas por palabras pertencen a Democracia. Das 164, 135 quedan no bloque de propostas e alternativas do BNG.',
+      measureNumbers: [1, 20, 100, 164],
+    },
+  ],
 };

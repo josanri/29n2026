@@ -1,0 +1,982 @@
+"""Construye el archivo de elecciones autonómicas (`public/archivo/autonomicas/`).
+
+Fuentes incorporadas:
+1. Andalucía (13 convocatorias, 1982–2026):
+   - 2026: CSV oficial de datos abiertos (`scripts/data/autonomicas/andalucia-2026.csv`,
+     https://resultadoseleccionesandalucia.es/).
+   - 1982–2022: actas oficiales de la Junta Electoral de Andalucía (BOJA) y Parlamento de Andalucía.
+2. Ceuta (8 convocatorias, 1995–2023) y Melilla (8 convocatorias, 1995–2023):
+   - Datos oficiales del Ministerio del Interior (Infoelectoral) ya presentes en
+     `public/archivo/municipales/*/municipios/51.json` y `52.json` (25 escaños D'Hondt, barrera del 5 %).
+"""
+from __future__ import annotations
+
+import csv
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ANDALUCIA_2026_CSV = ROOT / 'scripts/data/autonomicas/andalucia-2026.csv'
+MUNICIPALES_DIR = ROOT / 'public/archivo/municipales'
+OUT_DIR = ROOT / 'public/archivo/autonomicas'
+
+PARTY_COLORS = {
+    'PP': '#1d84ce',
+    'P.P.': '#1d84ce',
+    'AP': '#1d84ce',
+    'AP-PDP-PL': '#1d84ce',
+    'PSOE': '#e30613',
+    'P.S.O.E.': '#e30613',
+    'PSOE-A': '#e30613',
+    'VOX': '#63be21',
+    'ADELANTE ANDALUCÍA': '#00c46b',
+    'PORA': '#7a2c85',
+    'PODEMOS': '#7a2c85',
+    'IU': '#a91e22',
+    'IULV-CA': '#a91e22',
+    'IU-CA': '#a91e22',
+    'PCA-PCE': '#b91c1c',
+    'CS': '#f48f1d',
+    "C'S": '#f48f1d',
+    'UCD': '#1a8b5c',
+    'CDS': '#2ea44f',
+    'PA': '#16a34a',
+    'PSA': '#16a34a',
+    'ANDALUCISTAS': '#16a34a',
+    'SALF': '#111111',
+    'PACMA': '#0bec52',
+    'CPM': '#16a34a',
+    'C.P.M.': '#16a34a',
+    'MDYC': '#0d9488',
+    'CABALLAS': '#d97706',
+    'CEUTA YA!': '#e11d48',
+    'UDCE': '#d97706',
+    'GIL': '#1e3a8a',
+    'G.I.L.': '#1e3a8a',
+    'PPL': '#2563eb',
+    'SOMOS MELILLA': '#0ea5e9',
+    'UPM': '#2563eb',
+    'UPYD': '#e91e8c',
+    'ESCAÑOS EN BLANCO': '#000000',
+    'FE DE LAS JONS': '#da141c',
+    'MUNDO+JUSTO': '#0ea5e9',
+    'BNG': '#5bb5e6',
+    'PSDEG-PSOE': '#e30613',
+    'DO': '#eab308',
+    'EAJ-PNV': '#2e8b57',
+    'EH BILDU': '#00c1a2',
+    'PSE-EE': '#e30613',
+    'SUMAR': '#e51c55',
+    'PSC': '#e30613',
+    'JUNTS+': '#00a99d',
+    'ERC': '#ffa51f',
+    'COMUNS SUMAR': '#7a2c85',
+    'CUP-DT': '#d4af00',
+    'ALIANÇA.CAT': '#1e3a8a',
+    'MÁS MADRID': '#0fdbb9',
+    'PPCV': '#1d84ce',
+    'PSPV-PSOE': '#e30613',
+    'COMPROMÍS': '#f0861e',
+    'UP-EUPV': '#7a2c85',
+}
+
+
+def color_for(acronym: str) -> str:
+    key = acronym.upper().strip()
+    for prefix, color in PARTY_COLORS.items():
+        if key == prefix or key.startswith(prefix + ' ') or key.startswith(prefix + '-'):
+            return color
+    return '#525252'
+
+
+def allocate_dhondt(parties: list[tuple[str, int]], total_seats: int, valid_votes: int, threshold: float = 0.05) -> dict[str, int]:
+    """D'Hondt seat allocation with legal threshold on valid votes (5% for Ceuta & Melilla Assemblies)."""
+    min_votes = valid_votes * threshold
+    eligible = [(acronym, votes) for acronym, votes in parties if votes >= min_votes and votes > 0]
+    quotients: list[tuple[float, int, str]] = []
+    for acronym, votes in eligible:
+        for d in range(1, total_seats + 1):
+            quotients.append((votes / d, votes, acronym))
+    quotients.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    seats: dict[str, int] = {}
+    for _, _, acronym in quotients[:total_seats]:
+        seats[acronym] = seats.get(acronym, 0) + 1
+    return seats
+
+
+ANDALUCIA_2026_SEATS = {
+    'PP': 53,
+    'PSOE-A': 28,
+    'VOX': 15,
+    'ADELANTE ANDALUCÍA': 8,
+    'PORA': 5,
+}
+
+
+def parse_andalucia_2026() -> dict:
+    parties = []
+    with ANDALUCIA_2026_CSV.open(encoding='utf-8-sig', newline='') as handle:
+        for row in csv.DictReader(handle):
+            raw = row['Formación política']
+            if ' - ' in raw:
+                acronym, name = raw.split(' - ', 1)
+            else:
+                acronym, name = raw, raw
+            acronym, name = acronym.strip(), name.strip()
+            votes = int(re.sub(r'[^\d]', '', row['Votos']))
+            share = float(row['% Votos'].replace(',', '.').strip())
+            parties.append({
+                'acronym': acronym,
+                'name': name,
+                'votes': votes,
+                'share': share,
+                'seats': ANDALUCIA_2026_SEATS.get(acronym.upper(), 0),
+                'color': color_for(acronym),
+            })
+
+    party_votes = sum(p['votes'] for p in parties)
+    top = parties[0]
+    valid_votes = round(top['votes'] / (top['share'] / 100)) if top['share'] > 0 else party_votes
+    return {
+        'id': 'andalucia-2026',
+        'communitySlug': 'andalucia',
+        'communityName': 'Andalucía',
+        'parliament': 'Parlamento de Andalucía',
+        'totalSeats': 109,
+        'year': 2026,
+        'date': '2026-05-17',
+        'name': 'Elecciones al Parlamento de Andalucía 2026',
+        'shortName': 'Andalucía 2026',
+        'sourceName': 'Resultados Elecciones Andalucía (datos abiertos)',
+        'sourceUrl': 'https://resultadoseleccionesandalucia.es/',
+        'partyVotes': party_votes,
+        'valid': valid_votes,
+        'parties': parties,
+    }
+
+
+# Official Parlamento de Andalucía historical elections (1982–2022), BOJA / Junta Electoral de Andalucía.
+ANDALUCIA_HISTORICAL = [
+    {
+        'year': 2022, 'date': '2022-06-19', 'census': 6_641_903, 'voters': 3_728_155, 'valid': 3_686_377, 'turnout': 56.13,
+        'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 132, 12/07/2022)',
+        'parties': [
+            ('PP', 'Partido Popular', 1_589_272, 43.11, 58),
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 888_325, 24.10, 30),
+            ('VOX', 'Vox', 496_618, 13.47, 14),
+            ('PorA', 'Por Andalucía', 284_027, 7.70, 5),
+            ('Adelante Andalucía', 'Adelante Andalucía', 168_960, 4.58, 2),
+        ],
+    },
+    {
+        'year': 2018, 'date': '2018-12-02', 'census': 6_542_076, 'voters': 3_699_962, 'valid': 3_618_591, 'turnout': 56.56,
+        'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 248, 26/12/2018)',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_010_889, 27.94, 33),
+            ('PP', 'Partido Popular', 750_778, 20.75, 26),
+            ('Cs', 'Ciudadanos', 661_371, 18.28, 21),
+            ('Adelante Andalucía', 'Adelante Andalucía', 585_949, 16.19, 17),
+            ('VOX', 'Vox', 396_607, 10.96, 12),
+        ],
+    },
+    {
+        'year': 2015, 'date': '2015-03-22', 'census': 6_462_626, 'voters': 4_042_967, 'valid': 4_001_818, 'turnout': 62.56,
+        'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 71, 15/04/2015)',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_411_278, 35.41, 47),
+            ('PP', 'Partido Popular', 1_066_458, 26.65, 33),
+            ('Podemos', 'Podemos', 590_011, 14.80, 15),
+            ('Cs', 'Ciudadanos', 369_914, 9.24, 9),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 274_518, 6.86, 5),
+        ],
+    },
+    {
+        'year': 2012, 'date': '2012-03-25', 'census': 6_379_803, 'voters': 3_876_780, 'valid': 3_854_411, 'turnout': 60.77,
+        'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 74, abril 2012)',
+        'parties': [
+            ('PP', 'Partido Popular', 1_570_833, 40.66, 50),
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_527_923, 39.52, 47),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 438_372, 11.34, 12),
+        ],
+    },
+    {
+        'year': 2008, 'date': '2008-03-09', 'turnout': 72.67,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 2_178_296, 48.41, 56),
+            ('PP', 'Partido Popular', 1_730_152, 38.46, 47),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 317_301, 7.05, 6),
+        ],
+    },
+    {
+        'year': 2004, 'date': '2004-03-14', 'turnout': 75.42,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 2_267_330, 50.48, 61),
+            ('PP', 'Partido Popular', 1_450_007, 32.28, 37),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 277_945, 6.19, 6),
+            ('PA', 'Partido Andalucista', 276_653, 6.16, 5),
+        ],
+    },
+    {
+        'year': 2000, 'date': '2000-03-12', 'turnout': 60.70,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_790_631, 44.32, 52),
+            ('PP', 'Partido Popular', 1_551_490, 38.40, 46),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 227_354, 5.63, 6),
+            ('PA', 'Partido Andalucista', 296_792, 7.35, 5),
+        ],
+    },
+    {
+        'year': 1996, 'date': '1996-03-03', 'turnout': 77.93,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_901_060, 44.90, 52),
+            ('PP', 'Partido Popular', 1_462_153, 34.53, 40),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 597_595, 14.12, 13),
+            ('PA', 'Partido Andalucista', 251_797, 5.95, 4),
+        ],
+    },
+    {
+        'year': 1994, 'date': '1994-06-12', 'turnout': 67.30,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_395_131, 39.04, 45),
+            ('PP', 'Partido Popular', 1_238_252, 34.65, 41),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 689_815, 19.30, 20),
+            ('PA', 'Coalición Andalucista - Poder Andaluz', 208_862, 5.84, 3),
+        ],
+    },
+    {
+        'year': 1990, 'date': '1990-06-23', 'turnout': 55.25,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_400_170, 49.63, 62),
+            ('PP', 'Partido Popular', 611_732, 21.68, 26),
+            ('IULV-CA', 'Izquierda Unida - Convocatoria por Andalucía', 380_113, 13.47, 11),
+            ('PA', 'Partido Andalucista', 329_970, 11.69, 10),
+        ],
+    },
+    {
+        'year': 1986, 'date': '1986-06-22', 'turnout': 70.68,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_581_513, 47.21, 60),
+            ('AP-PDP-PL', 'Coalición Popular (AP-PDP-PL)', 745_485, 22.26, 28),
+            ('IU-CA', 'Izquierda Unida - Convocatoria por Andalucía', 598_889, 17.88, 19),
+            ('PA', 'Partido Andalucista', 196_947, 5.88, 2),
+        ],
+    },
+    {
+        'year': 1982, 'date': '1982-05-23', 'turnout': 60.42,
+        'sourceName': 'Parlamento de Andalucía · Memoria de Resultados Electorales',
+        'parties': [
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_496_522, 52.56, 66),
+            ('AP', 'Alianza Popular', 465_056, 17.03, 17),
+            ('UCD', 'Unión de Centro Democrático', 371_518, 13.05, 15),
+            ('PCA-PCE', 'Partido Comunista de Andalucía - PCE', 243_026, 8.53, 8),
+            ('PSA', 'Partido Socialista de Andalucía', 153_283, 5.38, 3),
+        ],
+    },
+]
+
+
+def build_andalucia_historical() -> list[dict]:
+    out = []
+    for item in ANDALUCIA_HISTORICAL:
+        parties = [
+            {
+                'acronym': acr,
+                'name': name,
+                'votes': votes,
+                'share': share,
+                'seats': seats,
+                'color': color_for(acr),
+            }
+            for acr, name, votes, share, seats in item['parties']
+        ]
+        party_votes = sum(p['votes'] for p in parties)
+        valid_votes = item.get('valid') or round(parties[0]['votes'] / (parties[0]['share'] / 100))
+        out.append({
+            'id': f"andalucia-{item['year']}",
+            'communitySlug': 'andalucia',
+            'communityName': 'Andalucía',
+            'parliament': 'Parlamento de Andalucía',
+            'totalSeats': 109,
+            'year': item['year'],
+            'date': item['date'],
+            'name': f"Elecciones al Parlamento de Andalucía {item['year']}",
+            'shortName': f"Andalucía {item['year']}",
+            'sourceName': item['sourceName'],
+            'sourceUrl': 'https://resultadoseleccionesandalucia.es/',
+            'census': item.get('census'),
+            'voters': item.get('voters'),
+            'turnout': item.get('turnout'),
+            'partyVotes': party_votes,
+            'valid': valid_votes,
+            'parties': parties,
+        })
+    return out
+
+
+def build_autonomous_cities() -> list[dict]:
+    """Build Asamblea de Ceuta and Asamblea de Melilla elections (1995–2023) from Infoelectoral municipal archive."""
+    cities = [
+        ('51', 'ceuta', 'Ceuta', 'Asamblea de Ceuta'),
+        ('52', 'melilla', 'Melilla', 'Asamblea de Melilla'),
+    ]
+    out = []
+    for ym in sorted(p.name for p in MUNICIPALES_DIR.iterdir() if p.is_dir()):
+        year = int(ym[:4])
+        if year < 1995:
+            # Ceuta and Melilla became Autonomous Cities by Leyes Orgánicas 1/1995 and 2/1995.
+            continue
+        resumen_path = MUNICIPALES_DIR / ym / 'resumen.json'
+        date_str = json.loads(resumen_path.read_text(encoding='utf-8')).get('date', f'{year}-05-28')
+        for code, slug, name, parliament in cities:
+            muni_path = MUNICIPALES_DIR / ym / 'municipios' / f'{code}.json'
+            if not muni_path.exists():
+                continue
+            area = json.loads(muni_path.read_text(encoding='utf-8'))['areas'][0]
+            raw_parties: list[tuple[str, int]] = [(p[0], int(p[1])) for p in area['parties']]
+            valid = int(area['valid'])
+            census = int(area['census'])
+            voters = int(area['voters'])
+            turnout = round((voters / census) * 100, 2) if census > 0 else 0
+            seats_map = allocate_dhondt(raw_parties, 25, valid, threshold=0.05)
+
+            parties = []
+            for acr, votes in raw_parties:
+                share = round((votes / valid) * 100, 2) if valid > 0 else 0
+                parties.append({
+                    'acronym': acr,
+                    'name': acr,
+                    'votes': votes,
+                    'share': share,
+                    'seats': seats_map.get(acr, 0),
+                    'color': color_for(acr),
+                })
+
+            out.append({
+                'id': f'{slug}-{year}',
+                'communitySlug': slug,
+                'communityName': name,
+                'parliament': parliament,
+                'totalSeats': 25,
+                'year': year,
+                'date': date_str,
+                'name': f'Elecciones a la {parliament} {year}',
+                'shortName': f'{name} {year}',
+                'sourceName': 'Ministerio del Interior (Infoelectoral)',
+                'sourceUrl': 'https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/',
+                'census': census,
+                'voters': voters,
+                'turnout': turnout,
+                'partyVotes': sum(v for _, v in raw_parties),
+                'valid': valid,
+                'parties': parties,
+            })
+    return out
+
+
+OTHER_REGIONAL_ELECTIONS = [
+    {
+        'communitySlug': 'galicia',
+        'communityName': 'Galicia',
+        'parliament': 'Parlamento de Galicia',
+        'totalSeats': 75,
+        'year': 2024,
+        'date': '2024-02-18',
+        'sourceName': 'Xunta de Galicia / IGE · Eleccións ao Parlamento de Galicia',
+        'sourceUrl': 'https://www.ige.gal/',
+        'census': 2_693_816,
+        'voters': 1_515_944,
+        'valid': 1_501_757,
+        'turnout': 56.27,
+        'parties': [
+            ('PP', 'Partido Popular de Galicia', 711_713, 40),
+            ('BNG', 'Bloque Nacionalista Galego', 470_692, 25),
+            ('PSdeG-PSOE', 'Partido dos Socialistas de Galicia - PSOE', 211_361, 9),
+            ('DO', 'Democracia Ourensana', 15_442, 1),
+        ],
+    },
+    {
+        'communitySlug': 'madrid',
+        'communityName': 'Comunidad de Madrid',
+        'parliament': 'Asamblea de Madrid',
+        'totalSeats': 135,
+        'year': 2023,
+        'date': '2023-05-28',
+        'sourceName': 'Comunidad de Madrid · Elecciones a la Asamblea (BOCM)',
+        'sourceUrl': 'https://www.comunidad.madrid/servicios/elecciones',
+        'census': 5_211_944,
+        'voters': 3_413_819,
+        'valid': 3_379_477,
+        'turnout': 65.50,
+        'parties': [
+            ('PP', 'Partido Popular', 1_599_186, 70),
+            ('Más Madrid', 'Más Madrid - Verdes Equo', 620_631, 27),
+            ('PSOE', 'Partido Socialista Obrero Español', 614_296, 27),
+            ('VOX', 'Vox', 248_379, 11),
+            ('Podemos', 'Podemos - IU - Alianza Verde', 161_032, 0),
+            ('Cs', 'Ciudadanos', 52_925, 0),
+        ],
+    },
+    {
+        'communitySlug': 'comunitat-valenciana',
+        'communityName': 'Comunitat Valenciana',
+        'parliament': 'Corts Valencianes',
+        'totalSeats': 99,
+        'year': 2023,
+        'date': '2023-05-28',
+        'sourceName': 'Generalitat Valenciana · ARGOS / DOGV',
+        'sourceUrl': 'https://www.argos.gva.es/',
+        'census': 3_730_659,
+        'voters': 2_498_090,
+        'valid': 2_466_986,
+        'turnout': 66.96,
+        'parties': [
+            ('PPCV', 'Partido Popular de la Comunitat Valenciana', 881_893, 40),
+            ('PSPV-PSOE', 'Partit Socialista del País Valencià - PSOE', 708_142, 31),
+            ('Compromís', 'Coalició Compromís', 357_989, 15),
+            ('VOX', 'Vox', 310_184, 13),
+            ('UP-EUPV', 'Unides Podem - Esquerra Unida', 88_152, 0),
+            ('Cs', 'Ciudadanos', 37_095, 0),
+        ],
+    },
+]
+
+
+def build_other_regions() -> list[dict]:
+    out = []
+    for item in OTHER_REGIONAL_ELECTIONS:
+        valid = item['valid']
+        parties = [
+            {
+                'acronym': acr,
+                'name': name,
+                'votes': votes,
+                'share': round((votes / valid) * 100, 2) if valid > 0 else 0,
+                'seats': seats,
+                'color': color_for(acr),
+            }
+            for acr, name, votes, seats in item['parties']
+        ]
+        out.append({
+            'id': f"{item['communitySlug']}-{item['year']}",
+            'communitySlug': item['communitySlug'],
+            'communityName': item['communityName'],
+            'parliament': item['parliament'],
+            'totalSeats': item['totalSeats'],
+            'year': item['year'],
+            'date': item['date'],
+            'name': f"Elecciones al {item['parliament']} {item['year']}"
+            if item['parliament'].startswith('Parlament')
+            else f"Elecciones a {('las ' if item['parliament'].startswith('Corts') else 'la ')}{item['parliament']} {item['year']}",
+            'shortName': f"{item['communityName']} {item['year']}",
+            'sourceName': item['sourceName'],
+            'sourceUrl': item['sourceUrl'],
+            'census': item['census'],
+            'voters': item['voters'],
+            'turnout': item['turnout'],
+            'partyVotes': sum(p['votes'] for p in parties),
+            'valid': valid,
+            'parties': parties,
+        })
+    return out
+
+ARAGON_DIR = ROOT / 'scripts/data/autonomicas/aragon'
+# Siglas de las candidaturas del dataset oficial de Aragón (nombre en mayúsculas -> siglas).
+ARAGON_ACRONYMS = {
+    'PARTIDO SOCIALISTA OBRERO ESPAÑOL': 'PSOE',
+    'PARTIDO POPULAR': 'PP',
+    'PARTIDO ARAGONES REGIONALISTA': 'PAR',
+    'PARTIDO ARAGONES': 'PAR',
+    'PODEMOS': 'Podemos',
+    'PODEMOS-EQUO': 'Podemos-Equo',
+    'ALIANZA POPULAR /  PARTIDO DEMOCRATA POPULAR / UNION LIBERAL': 'AP-PDP-UL',
+    'FEDERACION DE PARTIDOS DE ALIANZA POPULAR': 'AP',
+    'VOX': 'Vox',
+    'CHUNTA ARAGONESISTA': 'CHA',
+    'CENTRO DEMOCRATICO Y SOCIAL': 'CDS',
+    'COALICION IZQUIERDA UNIDA': 'IU',
+    'IZQUIERDA UNIDA DE ARAGON': 'IU',
+    'IZQUIERDA UNIDA- MOVIMIENTO SUMAR': 'IU-Sumar',
+    'CONVERGENCIA ALTERNATIVA DE ARAGON - IZQUIERDA UNIDA': 'CHA-IU',
+    'ARAGÓN EXISTE - COALICIÓN EXISTE': 'Aragón-Teruel Existe',
+    'TERUEL EXISTE-COALICIÓN EXISTE': 'Aragón-Teruel Existe',
+    'PODEMOS ALIANZA VERDE': 'Podemos-AV',
+    'PODEMOS - ALIANZA VERDE': 'Podemos-AV',
+    'PARTICO COMUNISTA DE ESPAÑA': 'PCE',
+    'SE ACABÓ LA FIESTA': 'SALF',
+    'UNION PROGRESO Y DEMOCRACIA': 'UPyD',
+}
+
+
+def _aragon_acronym(name: str) -> str:
+    if name.startswith('CIUDADANOS-PARTIDO DE LA CIUDADAN'):
+        return 'Cs'
+    return ARAGON_ACRONYMS.get(name, name.title()[:24])
+
+
+def _fix_mojibake(text: str) -> str:
+    try:
+        return text.encode('cp1252').decode('utf-8')
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return text
+
+
+def build_aragon() -> list[dict]:
+    """Cortes de Aragón 1983-2026 desde los datos abiertos oficiales del Gobierno de Aragón
+    (https://opendata.aragon.es/, conjunto «Resultados electorales agrupados a escala autonómica (histórico)»)."""
+    if not ARAGON_DIR.exists():
+        return []
+    dates = {r['cod_elec']: r['fecha'][:10] for r in csv.DictReader(open(ARAGON_DIR / 'procesos.csv', encoding='utf-8'))}
+    totals = {r['cod_elec']: r for r in csv.DictReader(open(ARAGON_DIR / 'resultados.csv', encoding='utf-8'))}
+    by_el: dict[str, list[dict]] = {}
+    for r in csv.DictReader(open(ARAGON_DIR / 'partidos.csv', encoding='utf-8')):
+        by_el.setdefault(r['cod_elec'], []).append(r)
+    out = []
+    for cod, t in totals.items():
+        year = int(cod[2:])
+        valid = int(t['validos_c'])
+        census = int(t['electores_c'])
+        voters = int(t['votantes_c'])
+        parties = []
+        for r in by_el.get(cod, []):
+            name = _fix_mojibake(r['nombre_par'])
+            votes, seats = int(r['votos_c']), int(r['electos_c'])
+            if seats == 0 and votes < valid * 0.01:
+                continue
+            parties.append({
+                'acronym': _aragon_acronym(name), 'name': name.title() if name.isupper() else name,
+                'votes': votes, 'share': round(votes / valid * 100, 2), 'seats': seats,
+                'color': color_for(_aragon_acronym(name)),
+            })
+        parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+        out.append({
+            'id': f'aragon-{year}', 'communitySlug': 'aragon', 'communityName': 'Aragón',
+            'parliament': 'Cortes de Aragón', 'totalSeats': sum(p['seats'] for p in parties) or 67,
+            'year': year, 'date': dates[cod],
+            'name': f'Elecciones a las Cortes de Aragón {year}', 'shortName': f'Aragón {year}',
+            'sourceName': 'Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)',
+            'sourceUrl': 'https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico',
+            'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
+            'partyVotes': sum(p['votes'] for p in parties), 'valid': valid, 'parties': parties,
+        })
+    return out
+
+PV_DIR = ROOT / 'scripts/data/autonomicas/pais-vasco'
+PV_DATES = {
+    '80': '1980-03-09', '84': '1984-02-26', '86': '1986-11-30', '90': '1990-10-28',
+    '94': '1994-10-23', '98': '1998-10-25', '01': '2001-05-13', '05': '2005-04-17',
+    '09': '2009-03-01', '12': '2012-10-21', '16': '2016-09-25', '20': '2020-07-12', 'V24': '2024-04-21',
+}
+PV_NAMES = {
+    'EAJ-PNV': 'Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco',
+    'EAJ-PNV / EA': 'EAJ-PNV / Eusko Alkartasuna (coalición)',
+    'PSE-PSOE': 'Partido Socialista de Euskadi - PSOE',
+    'PSE-EE/PSOE': 'Partido Socialista de Euskadi-Euskadiko Ezkerra (PSE-EE/PSOE)',
+    'PP': 'Partido Popular', 'HB': 'Herri Batasuna', 'EE': 'Euskadiko Ezkerra', 'EA': 'Eusko Alkartasuna',
+    'UCD': 'Unión de Centro Democrático', 'AP': 'Alianza Popular', 'UA': 'Unidad Alavesa', 'U.AL.': 'Unidad Alavesa',
+    'EB': 'Ezker Batua - Izquierda Unida', 'EB-B': 'Ezker Batua-Berdeak', 'EB-AZ': 'Ezker Batua-Berdeak / Aliantza Berdea',
+    'EH': 'Euskal Herritarrok', 'EHB': 'Euskal Herritarrok', 'EH BILDU': 'Euskal Herria Bildu', 'SUMAR': 'Sumar',
+    'VOX': 'Vox', 'PCE-EPK': 'Partido Comunista de Euskadi', 'EKA': 'Eusko Abertzale Ekintza', 'CDS': 'Centro Democrático y Social',
+    'AEB': 'Aralar-Ezker Batua', 'ARALAR': 'Aralar', 'D3E': 'Democracia 3 Millones', 'PODEMOS': 'Podemos',
+    'PODEMOS/AHAL DUGU-IU': 'Podemos/Ahal Dugu-Izquierda Unida', 'C\'S': 'Ciudadanos',
+}
+
+
+def _pv_rows(path: Path) -> list[list[str]]:
+    text = path.read_bytes().decode('cp1252')
+    delim = ';' if text.count(';') > text.count(',') / 3 else ','
+    return list(csv.reader(text.splitlines(), delimiter=delim))
+
+
+def _pv_int(x: str) -> int:
+    x = x.strip().replace('.', '')
+    return int(x) if x.isdigit() else 0
+
+
+def build_pais_vasco() -> list[dict]:
+    """Parlamento Vasco 1980-2024 desde los ficheros Open Data oficiales del Gobierno Vasco
+    (https://hauteskundeak.euskadi.eus/). Los escaños se cuentan en el fichero de electos de cada convocatoria."""
+    if not PV_DIR.exists():
+        return []
+    out = []
+    for code, date in PV_DATES.items():
+        year = int(date[:4])
+        votes_by: dict[str, int] = {}
+        seats_by: dict[str, int] = {}
+        census = voters = valid = 0
+        if code == 'V24':
+            rows = _pv_rows(PV_DIR / 'CirPV24_c.csv')
+            groups, head = rows[0], rows[1]
+            data = [r for r in rows[2:] if r and r[0].strip() and _pv_int(r[1]) > 0]
+            census = sum(_pv_int(r[1]) for r in data)
+            voters = sum(_pv_int(r[2]) for r in data)
+            valid = sum(_pv_int(r[4]) for r in data)
+            for ci in range(8, len(groups), 4):
+                name = groups[ci].strip()
+                if not name:
+                    continue
+                votes_by[name] = sum(_pv_int(r[ci]) for r in data if len(r) > ci)
+                seats_by[name] = sum(_pv_int(r[ci + 3]) for r in data if len(r) > ci + 3)
+        else:
+            rows = _pv_rows(PV_DIR / f'CirP{code}_c.csv')
+            hi = next(i for i, r in enumerate(rows) if r and 'mbito' in r[0].lower() or (r and r[0].strip().upper() == 'AMBITO'))
+            head = [c.strip() for c in rows[hi]]
+            data = [r for r in rows[hi + 1:] if r and r[0].strip() and _pv_int(r[head.index('Censo')]) > 0]
+            census = sum(_pv_int(r[head.index('Censo')]) for r in data)
+            voters = sum(_pv_int(r[head.index('Votantes')]) for r in data)
+            valid = sum(_pv_int(r[[i for i, c in enumerate(head) if c.startswith('V') and 'lidos' in c][0]]) for r in data)
+            first = next(i for i, c in enumerate(head) if c.startswith('Abstenci')) + 1
+            for ci in range(first, len(head)):
+                if head[ci]:
+                    votes_by[head[ci]] = sum(_pv_int(r[ci]) for r in data if len(r) > ci)
+            erows = _pv_rows(PV_DIR / f'ElecP{code}_c.csv')
+            si = next(i for i, r in enumerate(erows) if any(c.strip().lower() == 'partido' for c in r))
+            pc = [c.strip().lower() for c in erows[si]].index('partido')
+            for r in erows[si + 1:]:
+                if len(r) > pc and r[pc].strip():
+                    key = r[pc].strip()
+                    if key not in votes_by and key == 'EB-B' and 'EB' in votes_by:
+                        key = 'EB'
+                    seats_by[key] = seats_by.get(key, 0) + 1
+        parties = []
+        for acr, votes in votes_by.items():
+            seats = seats_by.get(acr, 0)
+            if seats == 0 and votes < valid * 0.01:
+                continue
+            parties.append({'acronym': acr, 'name': PV_NAMES.get(acr, acr), 'votes': votes,
+                            'share': round(votes / valid * 100, 2), 'seats': seats, 'color': color_for(acr)})
+        parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+        out.append({
+            'id': f'pais-vasco-{year}', 'communitySlug': 'pais-vasco', 'communityName': 'País Vasco',
+            'parliament': 'Parlamento Vasco', 'totalSeats': sum(p['seats'] for p in parties),
+            'year': year, 'date': date, 'name': f'Elecciones al Parlamento Vasco {year}',
+            'shortName': f'País Vasco {year}',
+            'sourceName': 'Gobierno Vasco · Open Data de procesos electorales (Euskadi)',
+            'sourceUrl': 'https://hauteskundeak.euskadi.eus/informacion/descargas-de-ficheros-de-resultados-de-elecciones/webelec00-content/es/',
+            'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
+            'partyVotes': sum(p['votes'] for p in parties), 'valid': valid, 'parties': parties,
+        })
+    return out
+
+CAT_DIR = ROOT / 'scripts/data/autonomicas/cataluna'
+
+
+def build_cataluna() -> list[dict]:
+    """Parlament de Catalunya 1980-2024 desde los datos abiertos de la Generalitat
+    (Transparència Catalunya · «Processos electorals»: votos, participación y convocatorias)."""
+    if not CAT_DIR.exists():
+        return []
+    dates = {r['id_eleccio']: r['data_eleccio'][:10] for r in csv.DictReader(open(CAT_DIR / 'convocatories.csv', encoding='utf-8'))}
+    part = {r['id_eleccio']: r for r in csv.DictReader(open(CAT_DIR / 'participacio.csv', encoding='utf-8'))}
+    by_el: dict[str, list[dict]] = {}
+    for r in csv.DictReader(open(CAT_DIR / 'vots.csv', encoding='utf-8')):
+        by_el.setdefault(r['id_eleccio'], []).append(r)
+    out = []
+    for eid, rows in by_el.items():
+        pr = part[eid]
+        year = int(eid[1:5])
+        valid = int(pr['vots_valids'])
+        census, voters = int(pr['cens_electoral']), int(pr['votants'])
+        parties = []
+        for r in rows:
+            votes, seats = int(r['vots'] or 0), int(r['escons'] or 0)
+            if seats == 0 and votes < valid * 0.01:
+                continue
+            acr = r['candidatura_sigles'].strip()
+            color = color_for(acr)
+            if color == '#525252' and r['candidatura_color'].startswith('#'):
+                color = r['candidatura_color']
+            parties.append({'acronym': acr, 'name': r['candidatura_denominacio'].strip(), 'votes': votes,
+                            'share': round(votes / valid * 100, 2), 'seats': seats, 'color': color})
+        parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+        out.append({
+            'id': f'cataluna-{year}', 'communitySlug': 'cataluna', 'communityName': 'Cataluña',
+            'parliament': 'Parlament de Catalunya', 'totalSeats': sum(p['seats'] for p in parties),
+            'year': year, 'date': dates[eid], 'name': f'Elecciones al Parlament de Catalunya {year}',
+            'shortName': f'Cataluña {year}',
+            'sourceName': 'Generalitat de Catalunya · Dades obertes (Processos electorals)',
+            'sourceUrl': 'https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr',
+            'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
+            'partyVotes': sum(int(r['vots'] or 0) for r in rows), 'valid': valid, 'parties': parties,
+        })
+    return out
+
+CANTABRIA_DIR = ROOT / 'scripts/data/autonomicas/cantabria'
+CANTABRIA_DATES = {
+    1983: '1983-05-08', 1987: '1987-06-10', 1991: '1991-05-26', 1995: '1995-05-28', 1999: '1999-06-13',
+    2003: '2003-05-25', 2007: '2007-05-27', 2011: '2011-05-22', 2015: '2015-05-24', 2019: '2019-05-26',
+    2023: '2023-05-28',
+}
+CANTABRIA_NAMES = {
+    'PP': 'Partido Popular', 'PSOE': 'Partido Socialista Obrero Español', 'PRC': 'Partido Regionalista de Cantabria',
+    'AP-PDP-UL': 'Alianza Popular - PDP - Unión Liberal', 'CDS': 'Centro Democrático y Social',
+    'UPCA': 'Unión para el Progreso de Cantabria', 'IU': 'Izquierda Unida', "C'S": 'Ciudadanos',
+    'PODEMOS': 'Podemos', 'VOX': 'Vox',
+}
+
+
+def build_cantabria() -> list[dict]:
+    """Parlamento de Cantabria 1983-2023 desde el ICANE (Instituto Cántabro de Estadística):
+    «Elecciones autonómicas. Votos y escaños por partido político» y «Datos Elecciones Autonómicas».
+    Votos válidos = votos totales - votos nulos (las columnas de partidos del ICANE no recogen todas las candidaturas menores)."""
+    if not CANTABRIA_DIR.exists():
+        return []
+    dat = {r[0]: r for r in csv.reader(open(CANTABRIA_DIR / 'datos.csv', encoding='cp1252'), delimiter=';')}
+    rows = list(csv.reader(open(CANTABRIA_DIR / 'votos-escanos.csv', encoding='cp1252'), delimiter=';'))
+    head = rows[0]
+    out = []
+    for row in rows[1:]:
+        year = int(row[0])
+        d = dat[row[0]]
+        census, blank, null = int(float(d[1])), int(float(d[2])), int(float(d[3]))
+        voters = int(float(d[5]))
+        valid = voters - null
+        parties = []
+        for i in range(1, len(head) - 1, 2):
+            try:
+                votes, seats = int(float(row[i] or 0)), int(float(row[i + 1] or 0))
+            except ValueError:
+                continue
+            if votes == 0 and seats == 0:
+                continue
+            acr = head[i].split(' - ')[0]
+            if seats == 0 and votes < valid * 0.01:
+                continue
+            parties.append({'acronym': acr, 'name': CANTABRIA_NAMES.get(acr, acr), 'votes': votes,
+                            'share': round(votes / valid * 100, 2), 'seats': seats, 'color': color_for(acr)})
+        parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+        out.append({
+            'id': f'cantabria-{year}', 'communitySlug': 'cantabria', 'communityName': 'Cantabria',
+            'parliament': 'Parlamento de Cantabria', 'totalSeats': sum(p['seats'] for p in parties),
+            'year': year, 'date': CANTABRIA_DATES[year], 'name': f'Elecciones al Parlamento de Cantabria {year}',
+            'shortName': f'Cantabria {year}',
+            'sourceName': 'ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)',
+            'sourceUrl': 'https://datos.icane.es/en_GB/dataset/elecciones-regional',
+            'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
+            'partyVotes': sum(p['votes'] for p in parties), 'valid': valid, 'parties': parties,
+        })
+    return out
+
+CYL_DIR = ROOT / 'scripts/data/autonomicas/castilla-y-leon'
+CYL_DATES = {
+    1983: '1983-05-08', 1987: '1987-06-10', 1991: '1991-05-26', 1995: '1995-05-28', 1999: '1999-06-13',
+    2003: '2003-05-25', 2007: '2007-05-27', 2011: '2011-05-22', 2015: '2015-05-24', 2019: '2019-05-26',
+    2022: '2022-02-13', 2026: '2026-03-15',
+}
+CYL_NAMES = {
+    'PP': 'Partido Popular', 'PSOE': 'Partido Socialista Obrero Español', 'VOX': 'Vox', 'CS': 'Ciudadanos',
+    'UPL': 'Unión del Pueblo Leonés', 'XAV': 'Por Ávila', 'SY': 'Soria ¡Ya!', 'IU': 'Izquierda Unida',
+    'PODEMOS': 'Podemos', 'AP': 'Alianza Popular', 'CDS': 'Centro Democrático y Social', 'UCD': 'Unión de Centro Democrático',
+}
+
+
+def _cyl_key(label: str) -> str:
+    """Une variantes de escritura de la misma candidatura (P.P., PP; P.S.O.E., PSOE; U.P.L., UPL...)."""
+    key = re.sub(r"[^A-Z0-9ÁÉÍÓÚÑ]", '', label.upper())
+    aliases = {'PSCLPSOE': 'PSOE', 'SORIAYA': 'SY', 'PPSO': 'SY', 'CS': 'CS', 'CSCIUDADANOS': 'CS'}
+    return aliases.get(key, key)
+
+
+def _cyl_int(x: str) -> int:
+    x = x.strip().replace('.', '').replace(',', '')
+    return int(x) if x.lstrip('-').isdigit() else 0
+
+
+def _cyl_norm(text: str) -> str:
+    import unicodedata
+    return unicodedata.normalize('NFD', text).encode('ascii', 'ignore').decode().upper().strip()
+
+
+def build_castilla_y_leon() -> list[dict]:
+    """Cortes de Castilla y León 1983-2026. Votos y participación: ficheros oficiales por mesa de la Junta de
+    Castilla y León (datosabiertos.jcyl.es). Los ficheros no incluyen escaños: se calculan por provincia con la
+    regla D'Hondt, barrera del 3 % de los votos válidos provinciales y los procuradores por provincia de «Datos básicos»."""
+    if not CYL_DIR.exists():
+        return []
+    quota: dict[tuple[str, str], int] = {}
+    for r in list(csv.reader((CYL_DIR / 'datos-basicos.csv').read_bytes().decode('cp1252').splitlines(), delimiter=';'))[1:]:
+        quota[(r[0], _cyl_norm(r[1]))] = int(r[3])
+    for (y, prov), n in list(quota.items()):
+        if y == '2022':
+            quota[('2026', prov)] = n  # la distribución de procuradores no cambia en 2026
+    out = []
+    for year, date in CYL_DATES.items():
+        raw = (CYL_DIR / f'{year}.csv').read_bytes()
+        try:
+            text = raw.decode('utf-8')
+        except UnicodeDecodeError:
+            text = raw.decode('cp1252')
+        rows = list(csv.reader(text.splitlines(), delimiter=';'))
+        head = {_cyl_norm(c.replace('\n', ' ')): i for i, c in enumerate(rows[0])}
+        col = lambda *names: next(head[n] for n in names if n in head)
+        i_prov, i_cen, i_vot = col('PROVINCIA'), col('CENSO'), col('TOTAL VOTANTES')
+        i_nul, i_bla, i_par, i_mesa = col('VOTOS NULOS'), col('VOTOS BLANCO', 'VOTOS BLANCOS'), col('PARTIDO'), col('CODIGO DE MESA')
+        last = len(rows[0]) - 1
+        mesas: dict[str, tuple] = {}
+        votes: dict[str, dict[str, int]] = {}
+        labels: dict[str, dict[str, int]] = {}
+        for r in rows[1:]:
+            if len(r) <= last:
+                continue
+            prov = _cyl_norm(r[i_prov])
+            mesas[r[i_mesa]] = (prov, _cyl_int(r[i_cen]), _cyl_int(r[i_vot]), _cyl_int(r[i_nul]), _cyl_int(r[i_bla]))
+            key = _cyl_key(r[i_par])
+            n = _cyl_int(r[last])
+            votes.setdefault(prov, {})
+            votes[prov][key] = votes[prov].get(key, 0) + n
+            labels.setdefault(key, {})
+            labels[key][r[i_par].strip()] = labels[key].get(r[i_par].strip(), 0) + n
+        census = sum(m[1] for m in mesas.values())
+        voters = sum(m[2] for m in mesas.values())
+        blank = sum(m[4] for m in mesas.values())
+        null = sum(m[3] for m in mesas.values())
+        totals: dict[str, int] = {}
+        seats: dict[str, int] = {}
+        for prov, pv in votes.items():
+            prov_blank = sum(m[4] for m in mesas.values() if m[0] == prov)
+            prov_valid = sum(pv.values()) + prov_blank
+            eligible = {k: v for k, v in pv.items() if v >= 0.03 * prov_valid and not k.startswith('ESCAOSENBLANCO')}
+            got: dict[str, int] = {}
+            for _ in range(quota[(str(year), prov)]):
+                k = max(eligible, key=lambda k: eligible[k] / (got.get(k, 0) + 1))
+                got[k] = got.get(k, 0) + 1
+            for k, v in got.items():
+                seats[k] = seats.get(k, 0) + v
+            for k, v in pv.items():
+                totals[k] = totals.get(k, 0) + v
+        valid = sum(totals.values()) + blank
+        parties = []
+        for key, v in totals.items():
+            st = seats.get(key, 0)
+            if st == 0 and v < valid * 0.01:
+                continue
+            label = max(labels[key], key=labels[key].get)
+            acr = re.sub(r'\.', '', label) if re.fullmatch(r'(?:[A-Za-z]\.)+', label) else label
+            acr = {'PSOE': 'PSOE', 'PSOE ': 'PSOE'}.get(acr, acr)
+            parties.append({'acronym': acr, 'name': CYL_NAMES.get(_cyl_key(acr), acr), 'votes': v,
+                            'share': round(v / valid * 100, 2), 'seats': st, 'color': color_for(acr)})
+        source_name = "Junta de Castilla y León · Datos abiertos (votos por mesa; escaños calculados con D'Hondt provincial)"
+        source_url = 'https://datosabiertos.jcyl.es/'
+        official = json.loads((CYL_DIR / 'oficial.json').read_text(encoding='utf-8')).get(str(year))
+        if official:
+            valid = official['valid']
+            census = official['census']
+            voters = valid + official['null']
+            parties = [{**p, 'share': round(p['votes'] / valid * 100, 2), 'color': color_for(p['acronym'])}
+                       for p in official['parties']]
+            totals = {p['acronym']: p['votes'] for p in parties}
+            source_name = 'Junta Electoral de Castilla y León · BOCYL (resultados oficiales)'
+            source_url = 'https://juntaelectoral.ccyl.es/'
+        parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+        out.append({
+            'id': f'castilla-y-leon-{year}', 'communitySlug': 'castilla-y-leon', 'communityName': 'Castilla y León',
+            'parliament': 'Cortes de Castilla y León', 'totalSeats': sum(p['seats'] for p in parties),
+            'year': year, 'date': date, 'name': f'Elecciones a las Cortes de Castilla y León {year}',
+            'shortName': f'Castilla y León {year}',
+            'sourceName': source_name,
+            'sourceUrl': source_url,
+            'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
+            'partyVotes': sum(totals.values()), 'valid': valid, 'parties': parties,
+        })
+    return out
+
+# Licencia de reutilización y cita obligada de cada fuente (se muestran en la página de resultados).
+DOWNLOADED_ON = '2026-12-06'
+CC_BY_4 = {'name': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/deed.es'}
+SOURCE_LICENSES = {
+    'aragon': {**CC_BY_4, 'attribution': 'Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0'},
+    'castilla-y-leon': {**CC_BY_4, 'attribution': 'Junta de Castilla y León · Datos abiertos, licencia CC BY 4.0'},
+    'pais-vasco': {'name': 'Open Data Euskadi (reconocimiento de autoría)',
+                   'url': 'https://www.euskadi.eus/gobierno-vasco/-/informacion-legal-opendata/',
+                   'attribution': 'Gobierno Vasco · Open Data Euskadi; se cita la fuente y la fecha de descarga'},
+    'cataluna': {'name': "Llicència oberta d'ús d'informació - Catalunya",
+                 'url': 'https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/',
+                 'attribution': 'Generalitat de Catalunya · Dades obertes gencat, Subdirecció General de Processos Electorals i Democràcia Directa'},
+    'cantabria': {'name': 'Reutilización con cita de la fuente',
+                  'url': 'https://datos.icane.es/en_GB/dataset/elecciones-regional',
+                  'attribution': 'ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta'},
+}
+BOCYL_LICENSE = {'name': 'Publicación oficial (BOCYL), reutilizable citando la fuente',
+                 'url': 'https://bocyl.jcyl.es/',
+                 'attribution': 'Junta Electoral de Castilla y León · Boletín Oficial de Castilla y León'}
+
+
+def attach_license(el: dict) -> None:
+    lic = SOURCE_LICENSES.get(el['communitySlug'])
+    if lic is None:
+        return
+    if el['communitySlug'] == 'castilla-y-leon' and el['sourceName'].startswith('Junta Electoral'):
+        lic = BOCYL_LICENSE
+    el['license'] = {'name': lic['name'], 'url': lic['url'], 'attribution': lic['attribution'], 'downloadedOn': DOWNLOADED_ON}
+
+
+def main() -> None:
+    elections = (
+        [parse_andalucia_2026()]
+        + build_andalucia_historical()
+        + build_other_regions()
+        + build_aragon()
+        + build_pais_vasco()
+        + build_cataluna()
+        + build_cantabria()
+        + build_castilla_y_leon()
+        + build_autonomous_cities()
+    )
+    for el in elections:
+        attach_license(el)
+    elections.sort(key=lambda e: (e['date'], e['communitySlug']), reverse=True)
+
+    catalog_entries = []
+    for el in elections:
+        target = OUT_DIR / el['communitySlug'] / str(el['year']) / 'resumen.json'
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(el, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        catalog_entries.append({
+            'id': el['id'],
+            'communitySlug': el['communitySlug'],
+            'communityName': el['communityName'],
+            'parliament': el['parliament'],
+            'totalSeats': el['totalSeats'],
+            'year': el['year'],
+            'date': el['date'],
+            'name': el['name'],
+            'shortName': el['shortName'],
+            'turnout': el.get('turnout'),
+            'valid': el['valid'],
+            'partyVotes': el['partyVotes'],
+            'sourceName': el['sourceName'],
+            'sourceUrl': el['sourceUrl'],
+            'summaryUrl': f"/archivo/autonomicas/{el['communitySlug']}/{el['year']}/resumen.json",
+            'top': [
+                {
+                    'label': p['acronym'],
+                    'name': p['name'],
+                    'votes': p['votes'],
+                    'share': p['share'],
+                    'seats': p.get('seats'),
+                    'color': p['color'],
+                }
+                for p in el['parties'][:6]
+            ],
+            'partiesCount': len(el['parties']),
+        })
+
+    (OUT_DIR / 'catalogo.json').write_text(
+        json.dumps({'elections': catalog_entries}, ensure_ascii=False, indent=2) + '\n',
+        encoding='utf-8',
+    )
+    by_comm: dict[str, int] = {}
+    for e in elections:
+        by_comm[e['communitySlug']] = by_comm.get(e['communitySlug'], 0) + 1
+    print(f'Built {len(elections)} regional elections:', by_comm)
+
+
+if __name__ == '__main__':
+    main()

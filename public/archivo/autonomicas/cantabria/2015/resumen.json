@@ -1,0 +1,74 @@
+{
+  "id": "cantabria-2015",
+  "communitySlug": "cantabria",
+  "communityName": "Cantabria",
+  "parliament": "Parlamento de Cantabria",
+  "totalSeats": 35,
+  "year": 2015,
+  "date": "2015-05-24",
+  "name": "Elecciones al Parlamento de Cantabria 2015",
+  "shortName": "Cantabria 2015",
+  "sourceName": "ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)",
+  "sourceUrl": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+  "census": 499684,
+  "voters": 325889,
+  "turnout": 65.22,
+  "partyVotes": 296034,
+  "valid": 320242,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 101458,
+      "share": 31.68,
+      "seats": 13,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PRC",
+      "name": "Partido Regionalista de Cantabria",
+      "votes": 93149,
+      "share": 29.09,
+      "seats": 12,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 44014,
+      "share": 13.74,
+      "seats": 5,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PODEMOS",
+      "name": "Podemos",
+      "votes": 27752,
+      "share": 8.67,
+      "seats": 3,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "C'S",
+      "name": "Ciudadanos",
+      "votes": 21724,
+      "share": 6.78,
+      "seats": 2,
+      "color": "#f48f1d"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 7937,
+      "share": 2.48,
+      "seats": 0,
+      "color": "#a91e22"
+    }
+  ],
+  "license": {
+    "name": "Reutilización con cita de la fuente",
+    "url": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+    "attribution": "ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta",
+    "downloadedOn": "2026-12-06"
+  }
+}

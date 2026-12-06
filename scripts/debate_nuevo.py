@@ -8,7 +8,7 @@ Pasos:
    que se dicen justo antes de que hable (la moderación suele dar la palabra por el nombre). Con eso, escriba en
    la configuración qué hablante es cada etiqueta (`diarization`).
 2. Si falta alguna etiqueta en `diarization`, se detiene. Con `--force`, las que faltan van a «Sin asignar».
-3. Genera `src/data/2026/generales/debates/<slug>.json` con `build_debate.py`. Si ya existe, se detiene para no
+3. Genera `src/data/<año>/generales/debates/<slug>.json` (el año de `date`) con `build_debate.py`. Si ya existe, se detiene para no
    borrar ediciones; `--force` lo sobrescribe (queda una copia en `.cache/debate-backups/`).
 4. Con `--audio`, deja la grabación en `.cache/debate-audio/<slug>.<ext>` (la que usa el editor) y calcula las
    zonas de voces a la vez con `debate_audio.py`, que mejoran la detección de interrupciones.
@@ -32,7 +32,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
-DEBATES_DIR = ROOT / "src" / "data" / "2026" / "generales" / "debates"
 AUDIO_DIR = ROOT / ".cache" / "debate-audio"
 BACKUP_DIR = ROOT / ".cache" / "debate-backups"
 # Seconds before a turn where a name counts as «se lo dicen justo antes».
@@ -41,6 +40,7 @@ SAMPLES = 3
 
 sys.path.insert(0, str(SCRIPTS))
 from debate_derive import fold  # noqa: E402
+from debate_dirs import debate_file, folder_for  # noqa: E402
 
 
 def label_summary(segments: list[dict], speakers: list[dict]) -> dict[str, dict]:
@@ -128,7 +128,7 @@ def main() -> None:
         )
 
     slug = config["slug"]
-    target = DEBATES_DIR / f"{slug}.json"
+    target = debate_file(slug) or folder_for(config.get("date"), config.get("election")) / f"{slug}.json"
     if target.exists():
         if not args.force:
             sys.exit(f"{target} ya existe. Para no borrar ediciones, no lo sobrescribo. Use --force para generarlo de nuevo.")

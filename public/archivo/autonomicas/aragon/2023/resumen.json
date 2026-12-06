@@ -1,0 +1,98 @@
+{
+  "id": "aragon-2023",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 2023,
+  "date": "2023-05-28",
+  "name": "Elecciones a las Cortes de Aragón 2023",
+  "shortName": "Aragón 2023",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 1019050,
+  "voters": 678112,
+  "turnout": 66.54,
+  "partyVotes": 648903,
+  "valid": 669775,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 237817,
+      "share": 35.51,
+      "seats": 28,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 197919,
+      "share": 29.55,
+      "seats": 23,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "Vox",
+      "name": "Vox",
+      "votes": 75349,
+      "share": 11.25,
+      "seats": 7,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 34163,
+      "share": 5.1,
+      "seats": 3,
+      "color": "#525252"
+    },
+    {
+      "acronym": "Aragón-Teruel Existe",
+      "name": "Aragón Existe - Coalición Existe",
+      "votes": 33190,
+      "share": 4.96,
+      "seats": 3,
+      "color": "#525252"
+    },
+    {
+      "acronym": "Podemos-AV",
+      "name": "Podemos Alianza Verde",
+      "votes": 26923,
+      "share": 4.02,
+      "seats": 1,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida De Aragon",
+      "votes": 20959,
+      "share": 3.13,
+      "seats": 1,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones",
+      "votes": 13988,
+      "share": 2.09,
+      "seats": 1,
+      "color": "#525252"
+    },
+    {
+      "acronym": "Ciudadanos-Tú Aragón",
+      "name": "Ciudadanos-Tú Aragón",
+      "votes": 8595,
+      "share": 1.28,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

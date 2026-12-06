@@ -247,7 +247,8 @@ const renderCandidacy = (candidacy: RawCandidacy, provinceCode: string) => {
     content.push(empty);
   }
 
-  if (activeChamber === 'Congreso' && candidacy.suplentes.length) {
+  // La lista de suplentes de la lista: en el Congreso siempre, y en el Senado cuando el BOE no los reparte por titular.
+  if (candidacy.suplentes.length) {
     content.push(
       createDisclosure('candidacy__substitutes', `Suplentes (${candidacy.suplentes.length})`, [
         createPeopleList(candidacy.suplentes),

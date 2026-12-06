@@ -1,0 +1,58 @@
+{
+  "slug": "cara-a-cara-24-mayo-1993",
+  "title": "Cara a cara del 24 de mayo de 1993",
+  "date": "1993-05-24",
+  "channel": "Antena 3",
+  "url": "https://www.youtube.com/watch?v=pOSNR95Fd7o",
+  "urlLabel": "Fuente: grabación de la emisión de Antena 3",
+  "published": true,
+  "speakers": [
+    {
+      "id": "campo-vidal",
+      "name": "Manuel Campo Vidal",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "gonzalez",
+      "name": "Felipe González",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "aznar",
+      "name": "José María Aznar",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_01": "campo-vidal",
+    "SPEAKER_02": "gonzalez",
+    "SPEAKER_03": "aznar",
+    "SPEAKER_00": "omitir",
+    "(sin etiqueta)": "omitir"
+  },
+  "election": "1993/generales",
+  "overrides": {
+    "45.745": "omitir",
+    "120.765": "gonzalez"
+  },
+  "textFixes": [
+    [
+      "\\bFelipe Gonzalez\\b",
+      "Felipe González"
+    ],
+    [
+      "\\b(Andal|Andar|Andrade|Azna)\\b",
+      "Aznar"
+    ]
+  ],
+  "notes": "Fuente: grabación de la emisión de Antena 3 (YouTube, canal J HITS). Modera Manuel Campo Vidal. Primer cara a cara televisado de la historia de España."
+}

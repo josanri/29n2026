@@ -1,0 +1,66 @@
+{
+  "id": "aragon-1995",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 1995,
+  "date": "1995-05-28",
+  "name": "Elecciones a las Cortes de Aragón 1995",
+  "shortName": "Aragón 1995",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 983925,
+  "voters": 704155,
+  "turnout": 71.57,
+  "partyVotes": 683912,
+  "valid": 699959,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 262899,
+      "share": 37.56,
+      "seats": 27,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 179331,
+      "share": 25.62,
+      "seats": 19,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones",
+      "votes": 143272,
+      "share": 20.47,
+      "seats": 14,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Coalicion Izquierda Unida",
+      "votes": 64367,
+      "share": 9.2,
+      "seats": 5,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 34043,
+      "share": 4.86,
+      "seats": 2,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

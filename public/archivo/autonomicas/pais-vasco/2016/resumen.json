@@ -1,0 +1,74 @@
+{
+  "id": "pais-vasco-2016",
+  "communitySlug": "pais-vasco",
+  "communityName": "País Vasco",
+  "parliament": "Parlamento Vasco",
+  "totalSeats": 75,
+  "year": 2016,
+  "date": "2016-09-25",
+  "name": "Elecciones al Parlamento Vasco 2016",
+  "shortName": "País Vasco 2016",
+  "sourceName": "Gobierno Vasco · Open Data de procesos electorales (Euskadi)",
+  "sourceUrl": "https://hauteskundeak.euskadi.eus/informacion/descargas-de-ficheros-de-resultados-de-elecciones/webelec00-content/es/",
+  "census": 1783419,
+  "voters": 1070357,
+  "turnout": 60.02,
+  "partyVotes": 1036342,
+  "valid": 1065685,
+  "parties": [
+    {
+      "acronym": "EAJ-PNV",
+      "name": "Euzko Alderdi Jeltzalea - Partido Nacionalista Vasco",
+      "votes": 398168,
+      "share": 37.36,
+      "seats": 28,
+      "color": "#2e8b57"
+    },
+    {
+      "acronym": "EH BILDU",
+      "name": "Euskal Herria Bildu",
+      "votes": 225172,
+      "share": 21.13,
+      "seats": 18,
+      "color": "#00c1a2"
+    },
+    {
+      "acronym": "PODEMOS/AHAL DUGU-IU",
+      "name": "Podemos/Ahal Dugu-Izquierda Unida",
+      "votes": 157334,
+      "share": 14.76,
+      "seats": 11,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PSE-EE/PSOE",
+      "name": "Partido Socialista de Euskadi-Euskadiko Ezkerra (PSE-EE/PSOE)",
+      "votes": 126420,
+      "share": 11.86,
+      "seats": 9,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 107771,
+      "share": 10.11,
+      "seats": 9,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "C´S",
+      "name": "C´S",
+      "votes": 21477,
+      "share": 2.02,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "Open Data Euskadi (reconocimiento de autoría)",
+    "url": "https://www.euskadi.eus/gobierno-vasco/-/informacion-legal-opendata/",
+    "attribution": "Gobierno Vasco · Open Data Euskadi; se cita la fuente y la fecha de descarga",
+    "downloadedOn": "2026-12-06"
+  }
+}

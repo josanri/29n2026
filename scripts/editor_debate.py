@@ -1,4 +1,4 @@
-"""Editor interno de los debates (src/data/2026/generales/debates/<slug>.json).
+"""Editor interno de los debates (src/data/<año>/generales/debates/<slug>.json).
 
 Uso (desde la raíz del proyecto):  python scripts/editor_debate.py [--port 8765]
 Después abra http://127.0.0.1:8765/ y elija el debate en la lista.
@@ -24,9 +24,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from debate_derive import derive, validate  # noqa: E402
+from debate_dirs import debate_file, debate_folders  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DEBATES_DIR = ROOT / "src" / "data" / "2026" / "generales" / "debates"
 EDITOR_DIR = Path(__file__).resolve().parent / "editor_debate"
 # Files of the editor page, served at these paths. Anything else is 404.
 STATIC_FILES = {
@@ -52,8 +52,7 @@ def debate_path(slug: str) -> Path | None:
     """The file of a debate, or None when the slug is not valid or the debate does not exist."""
     if not SLUG_PATTERN.match(slug):
         return None
-    path = DEBATES_DIR / f"{slug}.json"
-    return path if path.exists() else None
+    return debate_file(slug)
 
 
 def audio_path(slug: str) -> Path | None:
@@ -113,7 +112,7 @@ def editor_version() -> str:
 
 def list_debates() -> list[dict]:
     debates = []
-    for path in sorted(DEBATES_DIR.glob("*.json")):
+    for path in sorted(path for folder in debate_folders() for path in folder.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         debates.append(
             {
@@ -267,7 +266,7 @@ def serve(port: int) -> None:
     """Runs the server in this process, until it is stopped."""
     server = ThreadingHTTPServer(("127.0.0.1", port), EditorHandler)
     print(f"Editor de debates: http://127.0.0.1:{port}/  (Ctrl+C para cerrar)")
-    print(f"Carpeta: {DEBATES_DIR}")
+    print("Carpetas: " + ", ".join(str(folder) for folder in debate_folders()))
     try:
         server.serve_forever()
     except KeyboardInterrupt:

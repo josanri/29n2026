@@ -1,0 +1,74 @@
+{
+  "id": "aragon-1991",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 1991,
+  "date": "1991-05-26",
+  "name": "Elecciones a las Cortes de Aragón 1991",
+  "shortName": "Aragón 1991",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 955074,
+  "voters": 616545,
+  "turnout": 64.55,
+  "partyVotes": 598847,
+  "valid": 612223,
+  "parties": [
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 246617,
+      "share": 40.28,
+      "seats": 30,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones",
+      "votes": 151377,
+      "share": 24.73,
+      "seats": 17,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 126840,
+      "share": 20.72,
+      "seats": 17,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "CHA-IU",
+      "name": "Convergencia Alternativa De Aragon - Izquierda Unida",
+      "votes": 41081,
+      "share": 6.71,
+      "seats": 3,
+      "color": "#525252"
+    },
+    {
+      "acronym": "CDS",
+      "name": "Centro Democratico Y Social",
+      "votes": 18924,
+      "share": 3.09,
+      "seats": 0,
+      "color": "#2ea44f"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 14008,
+      "share": 2.29,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

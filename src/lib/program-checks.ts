@@ -71,6 +71,18 @@ export function checkPrograms(): void {
       if (value && !ISO_DATE.test(value)) errors.push(`${id}: «${field}» no es una fecha AAAA-MM-DD: ${value}`);
     }
 
+    // Every block and section should contain measures; empty entries split «Cómo se reparte» with 0s.
+    const usedBlocks = new Set(program.measures.map((measure) => measure.blockId));
+    const emptyBlocks = program.blocks.filter((block) => !usedBlocks.has(block.id)).map((block) => block.id);
+    if (emptyBlocks.length) {
+      warnings.push(`${id}: bloques con 0 medidas (${emptyBlocks.join(', ')}); revisa el extractor para podar bloques vacíos.`);
+    }
+    const usedSections = new Set(program.measures.map((measure) => measure.sectionId));
+    const emptySections = program.sections.filter((section) => !usedSections.has(section.id)).map((section) => section.id);
+    if (emptySections.length) {
+      warnings.push(`${id}: ${emptySections.length} secciones con 0 medidas (${emptySections.slice(0, 8).join(', ')}); revisa el extractor.`);
+    }
+
     // «Las claves»: without the editorial reading, the page builds them from the categories.
     // Colectivos y palancas se calculan por palabras clave: un programa grande con cero es un fallo del extractor.
     if (program.measures.length >= 10) {

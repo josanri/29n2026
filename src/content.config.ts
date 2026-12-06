@@ -23,4 +23,14 @@ const debates = defineCollection({
   schema: debateSchema,
 });
 
-export const collections = { programs, programs2023, debates };
+/** The debates of every general election but 2026, each in `src/data/<election>/debates/`. Same schema.
+ *  Read them with `debatesFor(electionId)` from `@/lib/debates`. */
+const debatesArchive = defineCollection({
+  loader: glob({
+    pattern: ['*/generales/debates/*.json', 'repeticiones/*/generales/debates/*.json', '!2026/**'],
+    base: './src/data',
+  }),
+  schema: debateSchema,
+});
+
+export const collections = { programs, programs2023, debates, debatesArchive };

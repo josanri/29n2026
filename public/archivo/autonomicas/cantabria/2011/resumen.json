@@ -1,0 +1,66 @@
+{
+  "id": "cantabria-2011",
+  "communitySlug": "cantabria",
+  "communityName": "Cantabria",
+  "parliament": "Parlamento de Cantabria",
+  "totalSeats": 39,
+  "year": 2011,
+  "date": "2011-05-22",
+  "name": "Elecciones al Parlamento de Cantabria 2011",
+  "shortName": "Cantabria 2011",
+  "sourceName": "ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)",
+  "sourceUrl": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+  "census": 494955,
+  "voters": 345439,
+  "turnout": 69.79,
+  "partyVotes": 328039,
+  "valid": 339552,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 156499,
+      "share": 46.09,
+      "seats": 20,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PRC",
+      "name": "Partido Regionalista de Cantabria",
+      "votes": 98887,
+      "share": 29.12,
+      "seats": 12,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 55541,
+      "share": 16.36,
+      "seats": 7,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "IU-IA",
+      "name": "IU-IA",
+      "votes": 11277,
+      "share": 3.32,
+      "seats": 0,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "UPD",
+      "name": "UPD",
+      "votes": 5835,
+      "share": 1.72,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "Reutilización con cita de la fuente",
+    "url": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+    "attribution": "ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta",
+    "downloadedOn": "2026-12-06"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "aragon-2026",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 2026,
+  "date": "2026-02-08",
+  "name": "Elecciones a las Cortes de Aragón 2026",
+  "shortName": "Aragón 2026",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 1036331,
+  "voters": 674570,
+  "turnout": 65.09,
+  "partyVotes": 645745,
+  "valid": 668299,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 228388,
+      "share": 34.17,
+      "seats": 26,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 162925,
+      "share": 24.38,
+      "seats": 18,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "Vox",
+      "name": "Vox",
+      "votes": 119281,
+      "share": 17.85,
+      "seats": 14,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 65118,
+      "share": 9.74,
+      "seats": 6,
+      "color": "#525252"
+    },
+    {
+      "acronym": "Aragón-Teruel Existe",
+      "name": "Teruel Existe-Coalición Existe",
+      "votes": 23616,
+      "share": 3.53,
+      "seats": 2,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU-Sumar",
+      "name": "Izquierda Unida- Movimiento Sumar",
+      "votes": 19832,
+      "share": 2.97,
+      "seats": 1,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "SALF",
+      "name": "Se Acabó La Fiesta",
+      "votes": 18256,
+      "share": 2.73,
+      "seats": 0,
+      "color": "#111111"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones Regionalista",
+      "votes": 8329,
+      "share": 1.25,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

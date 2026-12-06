@@ -1,0 +1,67 @@
+{
+  "slug": "rtve-19-julio-2023",
+  "title": "Debate decisivo de RTVE del 19 de julio de 2023",
+  "date": "2023-07-19",
+  "channel": "RTVE",
+  "url": "https://www.rtve.es/play/videos/especiales-informativos/23j-debate-final-debate-elecciones-generales-espana-2023/6938109/",
+  "urlLabel": "Fuente: RTVE",
+  "published": true,
+  "speakers": [
+    {
+      "id": "fortes",
+      "name": "Xabier Fortes",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "sanchez",
+      "name": "Pedro Sánchez",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "diaz",
+      "name": "Yolanda Díaz",
+      "role": "Sumar",
+      "partyId": "sumar"
+    },
+    {
+      "id": "abascal",
+      "name": "Santiago Abascal",
+      "role": "Vox",
+      "partyId": "vox"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_03": "fortes",
+    "SPEAKER_05": "sanchez",
+    "SPEAKER_00": "diaz",
+    "SPEAKER_02": "abascal",
+    "SPEAKER_01": "diaz"
+  },
+  "textFixes": [
+    [
+      "\\bFeijoa Ausente\\b",
+      "Feijóo ausente"
+    ],
+    [
+      "\\b(Fijo|Fijó|Feijo|Feijó|Fejo|Fijoy|Fijero|Feijóz|Fijón|Fijoes)\\b",
+      "Feijóo"
+    ],
+    [
+      "\\b([Ss])eñora (A?[Bb]ascal)\\b",
+      "\\1eñor Abascal"
+    ],
+    [
+      "\\bBascal\\b",
+      "Abascal"
+    ]
+  ],
+  "notes": "Fuente: RTVE (modera Xabier Fortes). Feijóo no asistió. «señora Abascal» de la transcripción se corrige a «señor Abascal»."
+}

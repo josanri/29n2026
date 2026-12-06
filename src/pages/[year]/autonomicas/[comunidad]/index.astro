@@ -1,0 +1,18 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+export function getStaticPaths() {
+  const catalogPath = join(process.cwd(), 'public', 'archivo', 'autonomicas', 'catalogo.json');
+  if (!existsSync(catalogPath)) return [];
+  const entries = (JSON.parse(readFileSync(catalogPath, 'utf8')) as { elections?: { year: number; communitySlug: string }[] }).elections ?? [];
+  return entries
+    .filter((entry) => entry.year !== 2027)
+    .map((entry) => ({
+      params: { year: String(entry.year), comunidad: entry.communitySlug },
+    }));
+}
+
+const { year, comunidad } = Astro.params;
+return Astro.redirect(`/${year}/autonomicas/${comunidad}/resultados/`);
+---

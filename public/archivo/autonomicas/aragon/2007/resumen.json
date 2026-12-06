@@ -1,0 +1,66 @@
+{
+  "id": "aragon-2007",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 2007,
+  "date": "2007-05-27",
+  "name": "Elecciones a las Cortes de Aragón 2007",
+  "shortName": "Aragón 2007",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 1017085,
+  "voters": 676491,
+  "turnout": 66.51,
+  "partyVotes": 648384,
+  "valid": 671836,
+  "parties": [
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 276415,
+      "share": 41.14,
+      "seats": 30,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 208642,
+      "share": 31.06,
+      "seats": 23,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones",
+      "votes": 81135,
+      "share": 12.08,
+      "seats": 9,
+      "color": "#525252"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 54752,
+      "share": 8.15,
+      "seats": 4,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Coalicion Izquierda Unida",
+      "votes": 27440,
+      "share": 4.08,
+      "seats": 1,
+      "color": "#a91e22"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

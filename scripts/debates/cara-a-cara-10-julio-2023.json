@@ -1,0 +1,73 @@
+{
+  "slug": "cara-a-cara-10-julio-2023",
+  "title": "Cara a cara del 10 de julio de 2023",
+  "date": "2023-07-10",
+  "channel": "Atresmedia",
+  "url": "https://www.atresplayer.com/noticias/cara-a-cara-el-debate/temporada-1/cara-a-cara-el-debate_64a5442188e3b0e4796cb4fa/",
+  "urlLabel": "Fuente: Atresplayer",
+  "published": true,
+  "speakers": [
+    {
+      "id": "pastor",
+      "name": "Ana Pastor",
+      "role": "Moderadora",
+      "partyId": null
+    },
+    {
+      "id": "valles",
+      "name": "Vicente Vallés",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "sanchez",
+      "name": "Pedro Sánchez",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "feijoo",
+      "name": "Alberto Núñez Feijóo",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_00": "sanchez",
+    "SPEAKER_01": "feijoo",
+    "SPEAKER_02": "pastor",
+    "SPEAKER_03": "valles",
+    "SPEAKER_04": "omitir"
+  },
+  "skip": [
+    [
+      3162.0,
+      3368.0
+    ],
+    [
+      6160.0,
+      6301.0
+    ]
+  ],
+  "textFixes": [
+    [
+      "\\bFeijoa Ausente\\b",
+      "Feijóo ausente"
+    ],
+    [
+      "\\b(Fijo|Fijó|Feijo|Feijó|Fejo|Fijoy|Fijero|Feijóz|Fijón|Fijoes|Cejó|Reyjo|Frijoles)\\b",
+      "Feijóo"
+    ],
+    [
+      "\\bValles\\b",
+      "Vallés"
+    ]
+  ],
+  "notes": "Fuente: Atresplayer (moderan Ana Pastor y Vicente Vallés). Audio de la emisión completa. `skip`: las dos pausas publicitarias. La diarización de WhisperX juntaba a los dos candidatos en una etiqueta: los hablantes salen de agrupar las voces de cada frase (embeddings de pyannote) y hay que revisarlos en el editor."
+}

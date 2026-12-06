@@ -1,0 +1,25 @@
+{
+  "slug": "cara-a-cara-25-febrero-2008",
+  "election": "2008/generales",
+  "title": "Primer cara a cara del 25 de febrero de 2008",
+  "date": "2008-02-25",
+  "channel": "Academia de la Televisión",
+  "url": "https://www.youtube.com/watch?v=MOqsIKtg2EA",
+  "urlLabel": "Fuente: Academia de la Televisión",
+  "published": true,
+  "speakers": [
+    { "id": "campo-vidal", "name": "Manuel Campo Vidal", "role": "Moderador", "partyId": null },
+    { "id": "zapatero", "name": "José Luis Rodríguez Zapatero", "role": "PSOE", "partyId": "psoe" },
+    { "id": "rajoy", "name": "Mariano Rajoy", "role": "PP", "partyId": "pp" },
+    { "id": "sin-asignar", "name": "Sin asignar", "role": "", "partyId": null }
+  ],
+  "diarization": {
+    "SPEAKER_00": "campo-vidal",
+    "SPEAKER_01": "zapatero",
+    "SPEAKER_03": "zapatero",
+    "SPEAKER_02": "rajoy",
+    "SPEAKER_04": "rajoy",
+    "SPEAKER_05": "omitir"
+  },
+  "notes": "Fuente: emisión de la Academia de la Televisión (YouTube MOqsIKtg2EA). Modera Manuel Campo Vidal. Audio recortado desde el minuto 9:45 de la grabación (585 s), sin la presentación ni el «cómo se hizo»: los tiempos cuentan desde ahí. Los hablantes salen de agrupar las voces de cada frase (`scripts/debate_voces.py`); revíselos en el editor."
+}

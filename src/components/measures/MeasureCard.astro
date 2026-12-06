@@ -30,10 +30,23 @@ const { measure, program, electionId = DEFAULT_ELECTION_ID, open = false, showPa
 const r = routesFor(electionId);
 const category = categoryById[measure.categoryId];
 // A translation is a separate layer, closed by default and marked as automatic.
-// The header cuts a long title with «…». Only when the short title is the start of the full one (not a rewrite or a change of case).
+// The header cuts a long title with «…». Show the full title in the body only when it adds text
+// (i.e. it is actually longer than `phraseTitle` and is not already repeated at the start of `text`).
+const cleanPrefix = (value: string) => value.trim().replace(/(?:…|\.\.\.|\.)+$/, '').trim().toLowerCase();
+const titlePrefix = cleanPrefix(measure.title);
+const textStartsWithTitle =
+  titlePrefix.length > 0 && measure.text.trimStart().toLowerCase().startsWith(titlePrefix);
 const titleIsCut =
-  !measure.isPending && measure.phraseTitle.endsWith('…') && measure.title.startsWith(measure.phraseTitle.slice(0, -1).trimEnd());
+  !measure.isPending &&
+  measure.phraseTitle.endsWith('…') &&
+  measure.title !== measure.phraseTitle &&
+  !measure.title.endsWith('…') &&
+  measure.title.startsWith(measure.phraseTitle.slice(0, -1).trimEnd()) &&
+  !textStartsWithTitle;
 const translation = measure.isPending ? null : translationOf(program.id, measure.number, electionId);
+const showTranslationTitle =
+  Boolean(translation?.title) &&
+  !translation!.text.trimStart().toLowerCase().startsWith(cleanPrefix(translation!.title));
 const block = program.blocks.find((candidate) => candidate.id === measure.blockId)!;
 // On a page with measures of several parties, each card carries the color scale of its party.
 const stripeStyle = `--stripe-color: ${blockColor(measure.blockId).color}${showParty ? `;${partyScaleStyle(program.color, program.lightColor)}` : ''}`;
@@ -104,7 +117,7 @@ const documentLabel = measure.page
           <details class="measure-card__translation">
             <summary>Ver la traducción al castellano <span class="measure-card__translation-tag">automática</span></summary>
             <p class="measure-card__translation-notice">{translation.notice}</p>
-            <p lang="es"><strong>{translation.title}</strong></p>
+            {showTranslationTitle && <p lang="es"><strong>{translation.title}</strong></p>}
             {splitParagraphs(translation.text).map((paragraph) => <p lang="es">{paragraph}</p>)}
           </details>
         )

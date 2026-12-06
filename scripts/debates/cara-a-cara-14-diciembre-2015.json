@@ -1,0 +1,44 @@
+{
+  "slug": "cara-a-cara-14-diciembre-2015",
+  "election": "2015/generales",
+  "title": "Cara a cara del 14 de diciembre de 2015",
+  "date": "2015-12-14",
+  "channel": "Academia de la Televisión",
+  "url": "https://www.youtube.com/watch?v=zgH5AJO4mpU",
+  "urlLabel": "Fuente: Academia de la Televisión",
+  "published": true,
+  "speakers": [
+    {
+      "id": "campo-vidal",
+      "name": "Manuel Campo Vidal",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "sanchez",
+      "name": "Pedro Sánchez",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "rajoy",
+      "name": "Mariano Rajoy",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_02": "campo-vidal",
+    "SPEAKER_00": "sanchez",
+    "SPEAKER_01": "rajoy",
+    "SPEAKER_03": "omitir",
+    "(sin etiqueta)": "omitir"
+  },
+  "notes": "Fuente: emisión de la Academia de la Televisión (YouTube zgH5AJO4mpU). Modera Manuel Campo Vidal. WhisperX juntó a los dos candidatos en una etiqueta: los hablantes salen de agrupar las voces de cada frase (`scripts/debate_voces.py --refine`); revíselos en el editor."
+}

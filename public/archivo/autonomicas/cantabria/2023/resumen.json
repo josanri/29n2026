@@ -1,0 +1,82 @@
+{
+  "id": "cantabria-2023",
+  "communitySlug": "cantabria",
+  "communityName": "Cantabria",
+  "parliament": "Parlamento de Cantabria",
+  "totalSeats": 35,
+  "year": 2023,
+  "date": "2023-05-28",
+  "name": "Elecciones al Parlamento de Cantabria 2023",
+  "shortName": "Cantabria 2023",
+  "sourceName": "ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)",
+  "sourceUrl": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+  "census": 507438,
+  "voters": 331413,
+  "turnout": 65.31,
+  "partyVotes": 313064,
+  "valid": 324728,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 116198,
+      "share": 35.78,
+      "seats": 15,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PRC",
+      "name": "Partido Regionalista de Cantabria",
+      "votes": 67523,
+      "share": 20.79,
+      "seats": 8,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 66917,
+      "share": 20.61,
+      "seats": 8,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "VOX",
+      "name": "Vox",
+      "votes": 35982,
+      "share": 11.08,
+      "seats": 4,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "PODEMOS",
+      "name": "Podemos",
+      "votes": 13395,
+      "share": 4.12,
+      "seats": 0,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "C'S",
+      "name": "Ciudadanos",
+      "votes": 7527,
+      "share": 2.32,
+      "seats": 0,
+      "color": "#f48f1d"
+    },
+    {
+      "acronym": "CANTABRISTAS",
+      "name": "CANTABRISTAS",
+      "votes": 5522,
+      "share": 1.7,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "Reutilización con cita de la fuente",
+    "url": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+    "attribution": "ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta",
+    "downloadedOn": "2026-12-06"
+  }
+}

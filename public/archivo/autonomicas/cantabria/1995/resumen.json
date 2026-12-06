@@ -1,0 +1,66 @@
+{
+  "id": "cantabria-1995",
+  "communitySlug": "cantabria",
+  "communityName": "Cantabria",
+  "parliament": "Parlamento de Cantabria",
+  "totalSeats": 39,
+  "year": 1995,
+  "date": "1995-05-28",
+  "name": "Elecciones al Parlamento de Cantabria 1995",
+  "shortName": "Cantabria 1995",
+  "sourceName": "ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)",
+  "sourceUrl": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+  "census": 435752,
+  "voters": 322654,
+  "turnout": 74.05,
+  "partyVotes": 307813,
+  "valid": 320032,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 104008,
+      "share": 32.5,
+      "seats": 13,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 80464,
+      "share": 25.14,
+      "seats": 10,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "UPCA",
+      "name": "Unión para el Progreso de Cantabria",
+      "votes": 53191,
+      "share": 16.62,
+      "seats": 7,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PRC",
+      "name": "Partido Regionalista de Cantabria",
+      "votes": 46587,
+      "share": 14.56,
+      "seats": 6,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 23563,
+      "share": 7.36,
+      "seats": 3,
+      "color": "#a91e22"
+    }
+  ],
+  "license": {
+    "name": "Reutilización con cita de la fuente",
+    "url": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+    "attribution": "ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta",
+    "downloadedOn": "2026-12-06"
+  }
+}

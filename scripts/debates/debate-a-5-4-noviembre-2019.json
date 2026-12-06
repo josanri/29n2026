@@ -1,0 +1,65 @@
+{
+  "slug": "debate-a-5-4-noviembre-2019",
+  "election": "repeticiones/2019/generales",
+  "title": "Debate a cinco del 4 de noviembre de 2019",
+  "date": "2019-11-04",
+  "channel": "Academia de la Televisión",
+  "url": "https://www.youtube.com/watch?v=pyNa73HeyOQ",
+  "urlLabel": "Fuente: Academia de la Televisión (emisión de elDiario.es)",
+  "published": true,
+  "speakers": [
+    {
+      "id": "moderacion",
+      "name": "Ana Blanco y Vicente Vallés",
+      "role": "Moderación",
+      "partyId": null
+    },
+    {
+      "id": "sanchez",
+      "name": "Pedro Sánchez",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "casado",
+      "name": "Pablo Casado",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "rivera",
+      "name": "Albert Rivera",
+      "role": "Ciudadanos",
+      "partyId": "cs"
+    },
+    {
+      "id": "iglesias",
+      "name": "Pablo Iglesias",
+      "role": "Unidas Podemos",
+      "partyId": "podemos"
+    },
+    {
+      "id": "abascal",
+      "name": "Santiago Abascal",
+      "role": "Vox",
+      "partyId": "vox"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_05": "moderacion",
+    "SPEAKER_02": "sanchez",
+    "SPEAKER_03": "casado",
+    "SPEAKER_01": "rivera",
+    "SPEAKER_04": "iglesias",
+    "SPEAKER_00": "abascal",
+    "SPEAKER_06": "omitir",
+    "(sin etiqueta)": "omitir"
+  },
+  "notes": "Fuente: emisión de la Academia de la Televisión vista en el directo de elDiario.es (YouTube pyNa73HeyOQ, 3 h 37 min con la previa y la tertulia). Moderan Ana Blanco y Vicente Vallés, juntos en un solo hablante (`moderacion`): sepárelos en el editor si hace falta. Audio recortado desde el segundo 136. WhisperX juntó a los candidatos en una etiqueta; los hablantes salen de agrupar las voces de cada frase (`scripts/debate_voces.py --refine`) y se asignaron por los minutos de oro y las alusiones: confírmelos al oír el audio."
+}

@@ -1,0 +1,66 @@
+{
+  "id": "cantabria-1999",
+  "communitySlug": "cantabria",
+  "communityName": "Cantabria",
+  "parliament": "Parlamento de Cantabria",
+  "totalSeats": 39,
+  "year": 1999,
+  "date": "1999-06-13",
+  "name": "Elecciones al Parlamento de Cantabria 1999",
+  "shortName": "Cantabria 1999",
+  "sourceName": "ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)",
+  "sourceUrl": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+  "census": 465168,
+  "voters": 319947,
+  "turnout": 68.78,
+  "partyVotes": 304274,
+  "valid": 317433,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 134924,
+      "share": 42.5,
+      "seats": 19,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 105004,
+      "share": 33.08,
+      "seats": 14,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PRC",
+      "name": "Partido Regionalista de Cantabria",
+      "votes": 42896,
+      "share": 13.51,
+      "seats": 6,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 11707,
+      "share": 3.69,
+      "seats": 0,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "UPCA",
+      "name": "Unión para el Progreso de Cantabria",
+      "votes": 9743,
+      "share": 3.07,
+      "seats": 0,
+      "color": "#525252"
+    }
+  ],
+  "license": {
+    "name": "Reutilización con cita de la fuente",
+    "url": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+    "attribution": "ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta",
+    "downloadedOn": "2026-12-06"
+  }
+}

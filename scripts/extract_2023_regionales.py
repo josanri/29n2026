@@ -46,6 +46,33 @@ def get_page_lines(page):
     return lines
 
 
+def attach_bullet_glyphs(lines):
+    """Join each lone bullet glyph to the first text line on its row.
+
+    In some PDFs the glyph (a different font) sits 1-3 points lower than its
+    text. The sort by y then puts the first text line before its own bullet,
+    and that line joins the previous measure.
+    """
+    glyphs = [l for l in lines if re.fullmatch(r'[-●•−–]', l['text'])]
+    taken = set()
+    for g in glyphs:
+        row = [
+            l for l in lines
+            if l is not g and id(l) not in taken
+            and 0 < l['x'] - g['x'] <= 40
+            and abs(l['y'] - g['y']) <= 4
+            and not re.fullmatch(r'[-●•−–]', l['text'])
+        ]
+        if not row:
+            continue
+        target = min(row, key=lambda l: abs(l['y'] - g['y']))
+        taken.add(id(target))
+        g['text'] = g['text'] + ' ' + target['text']
+        g['spans'] = g['spans'] + target['spans']
+        lines.remove(target)
+    return lines
+
+
 def load_existing_meta(party_id, fallback=None):
     p = os.path.join(OUT_DIR, f'{party_id}.json')
     if os.path.exists(p):
@@ -1021,7 +1048,7 @@ def extract_adelante():
             sec_counters[bid] = 0
 
     for pno in range(6, len(doc) + 1):
-        lines = get_page_lines(doc[pno - 1])
+        lines = attach_bullet_glyphs(get_page_lines(doc[pno - 1]))
         for l in lines:
             txt = l['text']
             sz = l['size']
@@ -1067,7 +1094,7 @@ def extract_adelante():
                     continue
 
             # Subapartado: "2.1.1. Financiación" (WorkSans-Italic 13pt)
-            if re.match(r'^\d+\.\d+\.\d+\.?\s+', txt) and sz >= 12.5:
+            if re.match(r'^\d+\.\d+\.\d+\.?\s+', txt) and (sz >= 12.5 or ('Bold' in l['font'] and 'Italic' in l['font'])):
                 if cur_sec is not None:
                     cur_sec['subapartados'].append({'titulo': clean_text(re.sub(r'^\d+\.\d+\.\d+\.?\s*', '', txt)), 'intro': ''})
                 cur_m = None
@@ -1108,6 +1135,8 @@ def extract_adelante():
     medidas = []
     for rm in raw_measures:
         body = join_lines(rm['parts'])
+        # Editorial marker of the PDF (a change of the third edition), not program text.
+        body = re.sub(r'\s*Ampliaci[oó]n de la propuesta en azul\.?', '', body).strip()
         if len(body) < 20:
             continue
         medidas.append(extract_measure_fields(

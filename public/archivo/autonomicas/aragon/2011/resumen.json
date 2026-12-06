@@ -1,0 +1,74 @@
+{
+  "id": "aragon-2011",
+  "communitySlug": "aragon",
+  "communityName": "Aragón",
+  "parliament": "Cortes de Aragón",
+  "totalSeats": 67,
+  "year": 2011,
+  "date": "2011-05-22",
+  "name": "Elecciones a las Cortes de Aragón 2011",
+  "shortName": "Aragón 2011",
+  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
+  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
+  "census": 1016021,
+  "voters": 689904,
+  "turnout": 67.9,
+  "partyVotes": 642584,
+  "valid": 679529,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 269729,
+      "share": 39.69,
+      "seats": 30,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 197189,
+      "share": 29.02,
+      "seats": 22,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PAR",
+      "name": "Partido Aragones",
+      "votes": 62193,
+      "share": 9.15,
+      "seats": 7,
+      "color": "#525252"
+    },
+    {
+      "acronym": "CHA",
+      "name": "Chunta Aragonesista",
+      "votes": 55932,
+      "share": 8.23,
+      "seats": 4,
+      "color": "#525252"
+    },
+    {
+      "acronym": "IU",
+      "name": "Coalicion Izquierda Unida",
+      "votes": 41874,
+      "share": 6.16,
+      "seats": 4,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "UPyD",
+      "name": "Union Progreso Y Democracia",
+      "votes": 15667,
+      "share": 2.31,
+      "seats": 0,
+      "color": "#e91e8c"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-06"
+  }
+}

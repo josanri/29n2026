@@ -2,6 +2,32 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 28 de abril de 2019, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  erc: [
+    {
+      title: 'Una gran mayoría de propuestas construye la República',
+      text:
+        'El bloque «República és llibertat» reúne 463 de las 490 propuestas. Los apartados más amplios son prosperidad y trabajo, con 168 propuestas, y cultura, lengua y diversidad, con 68.',
+      measureNumbers: [28, 203, 371, 423, 463],
+    },
+    {
+      title: 'El trabajo digno ocupa el núcleo económico',
+      text:
+        'La sección «Construïm una República emprenedora i amb treball digne» contiene 168 propuestas, desde empresas y fiscalidad hasta salarios, relaciones laborales y formación universitaria.',
+      measureNumbers: [203, 210, 250, 300, 370],
+    },
+    {
+      title: 'La propuesta combina democracia y soberanía',
+      text:
+        'Las propuestas sobre República catalana, derechos, represión, autodeterminación y reforma institucional aparecen desde las primeras medidas y ocupan tanto el bloque estratégico como el parlamentario.',
+      measureNumbers: [1, 11, 28, 57, 117],
+    },
+    {
+      title: 'La desigualdad y la sostenibilidad tienen apartados propios',
+      text:
+        'ERC dedica 50 propuestas a bienestar y pensiones, 52 a sostenibilidad y territorio y 36 a feminismo y emancipación. También reserva 60 propuestas a derechos y libertades.',
+      measureNumbers: [153, 371, 423, 117, 57],
+    },
+  ],
   eb: [
     {
       title: 'Un programa de artículo único para dejar escaños vacíos',

@@ -1,0 +1,73 @@
+{
+  "slug": "debate-a-4-13-junio-2016",
+  "election": "repeticiones/2016/generales",
+  "title": "Debate a cuatro del 13 de junio de 2016",
+  "date": "2016-06-13",
+  "channel": "Academia de la Televisión",
+  "url": "https://www.youtube.com/watch?v=67rqA7Yl_Ho",
+  "urlLabel": "Fuente: Academia de la Televisión",
+  "published": true,
+  "speakers": [
+    {
+      "id": "blanco",
+      "name": "Ana Blanco",
+      "role": "Moderadora",
+      "partyId": null
+    },
+    {
+      "id": "piqueras",
+      "name": "Pedro Piqueras",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "valles",
+      "name": "Vicente Vallés",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "rajoy",
+      "name": "Mariano Rajoy",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "sanchez",
+      "name": "Pedro Sánchez",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "rivera",
+      "name": "Albert Rivera",
+      "role": "Ciudadanos",
+      "partyId": "cs"
+    },
+    {
+      "id": "iglesias",
+      "name": "Pablo Iglesias",
+      "role": "Unidos Podemos",
+      "partyId": "podemos"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_00": "rajoy",
+    "SPEAKER_01": "rivera",
+    "SPEAKER_02": "sanchez",
+    "SPEAKER_03": "iglesias",
+    "SPEAKER_05": "blanco",
+    "SPEAKER_04": "piqueras",
+    "SPEAKER_07": "valles",
+    "SPEAKER_06": "omitir",
+    "SPEAKER_08": "omitir",
+    "(sin etiqueta)": "omitir"
+  },
+  "notes": "Fuente: emisión de la Academia de la Televisión (YouTube 67rqA7Yl_Ho, canal oficial). Moderan Ana Blanco, Pedro Piqueras y Vicente Vallés. Audio recortado desde el segundo 22 de la grabación. Los hablantes salen de agrupar las voces de cada frase (`scripts/debate_voces.py`)."
+}

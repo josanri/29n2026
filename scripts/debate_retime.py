@@ -34,9 +34,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from debate_derive import derive  # noqa: E402
+from debate_dirs import debate_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-DEBATES_DIR = ROOT / "src" / "data" / "2026" / "generales" / "debates"
 BACKUP_DIR = ROOT / ".cache" / "debate-backups"
 # A paragraph is searched in the words of this many seconds around its current time.
 SEARCH_MARGIN = 25.0
@@ -183,7 +183,9 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Muestra el resultado sin guardar.")
     args = parser.parse_args()
 
-    target = DEBATES_DIR / f"{args.slug}.json"
+    target = debate_file(args.slug)
+    if target is None:
+        raise SystemExit(f"No existe el debate «{args.slug}» en src/data/*/generales/debates/.")
     data = json.loads(target.read_text(encoding="utf-8"))
     retimed, stats = retime(data, load_words(args.transcript))
     derived = derive(retimed)

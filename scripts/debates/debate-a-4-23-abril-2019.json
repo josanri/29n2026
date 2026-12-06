@@ -1,0 +1,65 @@
+{
+  "slug": "debate-a-4-23-abril-2019",
+  "election": "2019/generales",
+  "title": "El Debate Decisivo de Atresmedia del 23 de abril de 2019",
+  "date": "2019-04-23",
+  "channel": "Atresmedia",
+  "url": "https://www.atresplayer.com/noticias/el-debate-de-atresmedia/2019/23a-el-debate-decisivo_5cbf7c277ed1a8b0f55ba826/",
+  "urlLabel": "Fuente: Atresplayer",
+  "published": true,
+  "speakers": [
+    {
+      "id": "pastor",
+      "name": "Ana Pastor",
+      "role": "Moderadora",
+      "partyId": null
+    },
+    {
+      "id": "valles",
+      "name": "Vicente Vallés",
+      "role": "Moderador",
+      "partyId": null
+    },
+    {
+      "id": "sanchez",
+      "name": "Pedro Sánchez",
+      "role": "PSOE",
+      "partyId": "psoe"
+    },
+    {
+      "id": "casado",
+      "name": "Pablo Casado",
+      "role": "PP",
+      "partyId": "pp"
+    },
+    {
+      "id": "rivera",
+      "name": "Albert Rivera",
+      "role": "Ciudadanos",
+      "partyId": "cs"
+    },
+    {
+      "id": "iglesias",
+      "name": "Pablo Iglesias",
+      "role": "Unidas Podemos",
+      "partyId": "podemos"
+    },
+    {
+      "id": "sin-asignar",
+      "name": "Sin asignar",
+      "role": "",
+      "partyId": null
+    }
+  ],
+  "diarization": {
+    "SPEAKER_00": "sanchez",
+    "SPEAKER_01": "casado",
+    "SPEAKER_02": "rivera",
+    "SPEAKER_03": "iglesias",
+    "SPEAKER_04": "pastor",
+    "SPEAKER_05": "valles",
+    "SPEAKER_06": "omitir",
+    "(sin etiqueta)": "omitir"
+  },
+  "notes": "Fuente: «El Debate Completo» de Atresplayer (episodio 5cbf7c277ed1a8b0f55ba826, sin DRM). Moderan Ana Pastor y Vicente Vallés. El audio dura 2 h 05 min y se recortó al segundo 8. Los hablantes salen de agrupar las voces de cada frase (`scripts/debate_voces.py --refine`) y se asignaron por los minutos de oro finales; la voz de Pastor y la de Vallés se distinguen por quién saluda a quién («Buenas noches, Ana»): confírmelo al oír el audio."
+}

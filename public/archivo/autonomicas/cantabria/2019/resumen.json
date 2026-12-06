@@ -1,0 +1,82 @@
+{
+  "id": "cantabria-2019",
+  "communitySlug": "cantabria",
+  "communityName": "Cantabria",
+  "parliament": "Parlamento de Cantabria",
+  "totalSeats": 35,
+  "year": 2019,
+  "date": "2019-05-26",
+  "name": "Elecciones al Parlamento de Cantabria 2019",
+  "shortName": "Cantabria 2019",
+  "sourceName": "ICANE · Instituto Cántabro de Estadística (elecciones autonómicas)",
+  "sourceUrl": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+  "census": 500925,
+  "voters": 329137,
+  "turnout": 65.71,
+  "partyVotes": 317205,
+  "valid": 325903,
+  "parties": [
+    {
+      "acronym": "PRC",
+      "name": "Partido Regionalista de Cantabria",
+      "votes": 122679,
+      "share": 37.64,
+      "seats": 14,
+      "color": "#525252"
+    },
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 78347,
+      "share": 24.04,
+      "seats": 9,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 57383,
+      "share": 17.61,
+      "seats": 7,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "C'S",
+      "name": "Ciudadanos",
+      "votes": 25872,
+      "share": 7.94,
+      "seats": 3,
+      "color": "#f48f1d"
+    },
+    {
+      "acronym": "VOX",
+      "name": "Vox",
+      "votes": 16496,
+      "share": 5.06,
+      "seats": 2,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "PODEMOS",
+      "name": "Podemos",
+      "votes": 10224,
+      "share": 3.14,
+      "seats": 0,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "IU-EQUO",
+      "name": "IU-EQUO",
+      "votes": 6204,
+      "share": 1.9,
+      "seats": 0,
+      "color": "#a91e22"
+    }
+  ],
+  "license": {
+    "name": "Reutilización con cita de la fuente",
+    "url": "https://datos.icane.es/en_GB/dataset/elecciones-regional",
+    "attribution": "ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta",
+    "downloadedOn": "2026-12-06"
+  }
+}

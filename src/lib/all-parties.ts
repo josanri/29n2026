@@ -167,6 +167,7 @@ const CANONICAL_META: Record<string, { acronym: string; name: string; color: str
   'pte-uc': { acronym: 'PTE-UC', name: 'Partido de los Trabajadores de España - Unidad Comunista', color: '#b91c1c' },
   pcoe: { acronym: 'PCOE', name: 'Partido Comunista Obrero Español', color: '#b91c1c' },
   fe: { acronym: 'FE', name: 'La Falange', color: '#1f2937' },
+  'falange-autentica': { acronym: 'FA', name: 'Falange Auténtica', color: '#1f2937' },
   'fe-jons': { acronym: 'FE de las JONS', name: 'Falange Española de las JONS', color: '#DA141C' },
   dn: { acronym: 'DN', name: 'Democracia Nacional', color: '#1e293b' },
   'mundo-mas-justo': { acronym: 'PUM+J', name: 'Por un Mundo Más Justo', color: '#0ea5e9' },
@@ -415,13 +416,17 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
         const rawLabel = pt.acronym ?? pt.label ?? pt.id ?? '';
         if (!rawLabel) continue;
         // 28M 2023: the official results call «AM» ERC - Acord Municipal and «CM» Junts - Compromís Municipal.
+        // Before 2026, «FA» was Falange Auténtica, not Frente Amplio (founded in 2026).
         const isAcordMunicipal = kind === 'municipales' && ym === '202305' && rawLabel === 'AM';
         const isCompromisMunicipal = kind === 'municipales' && ym === '202305' && rawLabel === 'CM';
+        const isFalangeAutentica = year < 2026 && norm(rawLabel) === 'FA';
         const id = isAcordMunicipal
           ? 'erc'
           : isCompromisMunicipal
             ? 'junts'
-            : canonicalId(pt.id && !pt.id.startsWith('x-') ? pt.id : rawLabel);
+            : isFalangeAutentica
+              ? 'falange-autentica'
+              : canonicalId(pt.id && !pt.id.startsWith('x-') ? pt.id : rawLabel);
         const key = `${kind}:${ym}`;
         if (skipExisting && map.get(id)?.appearances.has(key)) continue;
 
