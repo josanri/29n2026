@@ -34,7 +34,8 @@ SITE_URL=https://electosfera.es npm run build
 
 ## Documentación
 
-- [Arquitectura](docs/arquitectura.md) — Organización por elección, estructura del código, rutas principales, Cloudflare Worker y sistema de diseño.
+- [Arquitectura](docs/arquitectura.md) — Organización por elección, estructura del código, rutas principales y Cloudflare Worker.
+- [Sistema de diseño](docs/sistema-de-diseno.md) — Tokens, componentes reutilizables, mapa de archivos y reglas técnicas de interfaz.
 - [Datos y extracción](docs/datos.md) — Regeneración de programas (`npm run data`), candidaturas, mapas, traducciones, imágenes Open Graph y guía para añadir un programa.
 - [Resultados electorales](docs/resultados.md) — Formatos JSON, estados de la página, captura desde la API oficial, importador genérico y simulacros locales.
 - [Soporte para agentes](docs/agentes.md) — Versiones `index.md` y herramientas WebMCP de solo lectura.

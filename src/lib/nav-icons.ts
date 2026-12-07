@@ -6,10 +6,11 @@ export const navIcons = {
   // A page with lines: a program.
   programs: '<path d="M3 1.5h7l3 3v10H3z"/><path d="M10 1.5v3h3M5.5 8h5M5.5 11h5"/>',
   // A building with columns, like the Congress: the parties of the whole country.
-  national: '<path d="M2 6 8 2.5 14 6z"/><path d="M4.5 8.5v4.5M8 8.5v4.5M11.5 8.5v4.5M2 13.5h12"/>',
+  national: '<path d="M1.2 6.8 8 1.8 14.8 6.8z" fill="currentColor" stroke="none"/><path d="M4 7.8v5M8 7.8v5M12 7.8v5"/><path d="M2.2 13.8h11.6"/>',
   // A map pin: the parties of one territory.
   regional: '<path d="M8 14.5s4.8-4.2 4.8-8a4.8 4.8 0 0 0-9.6 0c0 3.8 4.8 8 4.8 8z"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor" stroke="none"/>',
-  categories: '<rect x="2" y="2" width="12" height="12"/><path d="M8 2v12M2 8h12"/>',
+  // Three modular blocks (one solid, two stroked): matches `blocks` in Icon.astro.
+  categories: '<rect x="1.2" y="1.2" width="5.6" height="5.6" fill="currentColor" stroke="none"/><path d="M10.2 2.2h3.6v3.6h-3.6z"/><path d="M2.2 10.2h11.6v3.6H2.2z"/>',
   // A ballot box with a ballot that goes in, with a check mark on it: the count of the votes.
   results: '<path d="M4.5 8V2h7v6"/><path d="m6.3 5 1.4 1.4L10 4"/><path d="M1.5 8h13v6.5h-13z"/><path d="M6 11h4"/>',
   // A circle with an «i»: the guide.
