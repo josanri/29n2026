@@ -1,7 +1,8 @@
 ---
 /**
- * The design system, documented with live components.
+ * Public visual and accessibility guide of Electosfera (`/design-system/`).
  * Colors and contrast ratios come from `src/styles/tokens.css` at build time.
+ * Internal file paths and component APIs live in `docs/sistema-de-diseno.md`.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE_NAME } from '@/lib/site';
@@ -9,6 +10,7 @@ import BarList from '@/components/charts/BarList.astro';
 import Wordmark from '@/components/layout/Wordmark.astro';
 import BlockChip from '@/components/ui/BlockChip.astro';
 import Button from '@/components/ui/Button.astro';
+import ElectionMark from '@/components/ui/ElectionMark.astro';
 import Panel from '@/components/ui/Panel.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Tag from '@/components/ui/Tag.astro';
@@ -16,6 +18,7 @@ import Icon from '@/components/ui/Icon.astro';
 import CategoryBars from '@/components/charts/CategoryBars.astro';
 import { colorToken, contrastBetween } from '@/lib/design-tokens';
 import { tooltip } from '@/lib/tooltip';
+import { congressGroups } from '@/data/2026/generales/congreso';
 
 const swatchGroups = [
   { title: 'Blanco y negro (el tema oscuro los invierte)', names: ['paper', 'ink', 'ink-muted'] },
@@ -23,7 +26,11 @@ const swatchGroups = [
   { title: 'Acento (amarillo; una página de partido lo cambia por el color del partido)', names: ['accent', 'on-accent'] },
   { title: 'Marca (botón principal, esfera de la portada)', names: ['brand', 'on-brand'] },
   { title: 'Fijos (iguales en los dos temas)', names: ['fixed-light', 'fixed-dark'] },
-  { title: 'Respuestas del juego «Sin siglas»', names: ['answer-yes', 'answer-no', 'on-answer'] },
+  { title: 'Escala de calor (cinco pasos, del amarillo a la tinta)', names: ['heat-1', 'heat-2', 'heat-3', 'heat-4', 'heat-5'] },
+  { title: 'Escala de participación (ocre, cinco pasos)', names: ['turnout-1', 'turnout-2', 'turnout-3', 'turnout-4', 'turnout-5'] },
+  { title: 'Sin escrutinio iniciado (único gris plano, siempre con borde de tinta)', names: ['pending'] },
+  { title: 'Respuestas del juego «Sin siglas»', names: ['answer-yes', 'answer-yes-soft', 'answer-no', 'answer-no-soft', 'answer-neutral', 'on-answer'] },
+  { title: 'Posturas de «Temas que dividen»', names: ['side-a', 'on-side-a', 'side-a-soft', 'side-b', 'on-side-b', 'side-b-soft'] },
 ].map((group) => ({ ...group, tokens: group.names.map(colorToken) }));
 
 // Text and background pairs the site uses. `needs` is the WCAG minimum for that use.
@@ -31,12 +38,18 @@ const pairs = [
   { use: 'Texto principal', fg: 'ink', bg: 'paper', needs: 4.5 },
   { use: 'Texto secundario (se usa poco)', fg: 'ink-muted', bg: 'paper', needs: 4.5 },
   { use: 'Texto invertido (etiqueta de categoría, botón principal)', fg: 'paper', bg: 'ink', needs: 4.5 },
-  { use: 'Texto del tooltip (fijo en los dos temas)', fg: 'fixed-light', bg: 'fixed-dark', needs: 4.5 },
+  { use: 'Texto del globo de ayuda (fijo en los dos temas)', fg: 'fixed-light', bg: 'fixed-dark', needs: 4.5 },
   { use: 'Texto sobre amarillo (banda, provincia elegida, hover)', fg: 'on-highlight', bg: 'highlight', needs: 4.5 },
   { use: 'Texto sobre el acento por defecto', fg: 'on-accent', bg: 'accent', needs: 4.5 },
   { use: 'Texto sobre la marca', fg: 'on-brand', bg: 'brand', needs: 4.5 },
   { use: 'Respuesta «Sí» del juego', fg: 'on-answer', bg: 'answer-yes', needs: 4.5 },
+  { use: 'Respuesta «Sí con matices»', fg: 'on-answer', bg: 'answer-yes-soft', needs: 4.5 },
   { use: 'Respuesta «No» del juego', fg: 'on-answer', bg: 'answer-no', needs: 4.5 },
+  { use: 'Respuesta «No con matices»', fg: 'on-answer', bg: 'answer-no-soft', needs: 4.5 },
+  { use: 'Postura A («Temas que dividen»)', fg: 'on-side-a', bg: 'side-a', needs: 4.5 },
+  { use: 'Postura A con matices', fg: 'fixed-dark', bg: 'side-a-soft', needs: 4.5 },
+  { use: 'Postura B («Temas que dividen»)', fg: 'on-side-b', bg: 'side-b', needs: 4.5 },
+  { use: 'Postura B con matices', fg: 'fixed-dark', bg: 'side-b-soft', needs: 4.5 },
 ].map((pair) => ({ ...pair, ratio: contrastBetween(pair.fg, pair.bg) }));
 
 const typeScale = [
@@ -49,7 +62,6 @@ const typeScale = [
 ];
 
 const spaceScale = ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5', '--space-6', '--space-7', '--space-8'];
-const layers = ['--z-raised', '--z-sticky', '--z-header', '--z-dropdown', '--z-tooltip', '--z-skip-link'];
 
 const sampleBars = [
   { id: 'a', label: 'Vivienda', count: 24, code: 'VIV' },
@@ -62,66 +74,72 @@ const sampleCategories = [
   { href: '#components', code: 'VIV', name: 'Vivienda', count: 156, percent: '5,4' },
   { href: '#components', code: 'DEF', name: 'Defensa', count: 38, percent: '1,3' },
 ];
-const iconNames = ['measures', 'blocks', 'download', 'external', 'summary', 'search'] as const;
-const iconLabels: Record<(typeof iconNames)[number], string> = {
-  measures: 'Explorar las medidas',
-  blocks: 'Leer por bloques',
-  download: 'Descargar',
-  external: 'Fuente oficial',
-  summary: 'Resumen',
-  search: 'Buscar',
-};
+const iconNames = [
+  'measures', 'blocks', 'download', 'external', 'summary', 'search',
+  'vote-valid', 'vote-blank', 'vote-null', 'ballots', 'congress', 'senate-list',
+  'pencil', 'mesa', 'info', 'mail', 'globe', 'count',
+  'hemicycle', 'clock', 'access', 'calendar', 'voter', 'envelope',
+  'arrow-right', 'arrow-left', 'arrow-down',
+] as const;
+const electionKinds = [
+  { kind: 'generales' as const, label: 'Generales' },
+  { kind: 'autonomicas' as const, label: 'Autonómicas' },
+  { kind: 'municipales' as const, label: 'Municipales' },
+];
+const sampleParties = congressGroups
+  .filter((group) => group.id !== 'otros')
+  .map((group) => ({
+    acronym: group.next ? group.next.acronym : group.acronym,
+    color: group.next ? group.next.color : group.color,
+  }))
+  .sort((a, b) => a.acronym.localeCompare(b.acronym, 'es'));
 ---
 
 <BaseLayout
   noindex
   title="Sistema de diseño"
-  description={`Tokens, componentes y reglas de uso del diseño de ${SITE_NAME}, con ejemplos en vivo en los temas claro y oscuro.`}
+  description={`Colores, tipografía, contrastes y componentes visuales de ${SITE_NAME}, con ejemplos en vivo en los temas claro y oscuro.`}
 >
   <section class="hero">
     <div class="container">
       <h1 class="headline">Trama: blanco, negro y un punto por medida</h1>
       <p class="hero__lede">
-        Un sistema de tokens CSS y pocos componentes. Todo se lee en los dos temas: el botón de la cabecera cambia entre claro
-        y oscuro para comprobarlo.
+        Guía visual y de accesibilidad de {SITE_NAME}. Todo se lee en los dos temas: el botón de la cabecera cambia entre
+        claro y oscuro para comprobarlo.
       </p>
       <ol class="toc">
         <li><a href="#principles">Principios</a></li>
-        <li><a href="#lessons">Lo aprendido</a></li>
+        <li><a href="#lessons">Criterios gráficos</a></li>
         <li><a href="#brand">Marca</a></li>
         <li><a href="#color">Color</a></li>
         <li><a href="#trama">Trama</a></li>
         <li><a href="#contrast">Contraste</a></li>
         <li><a href="#type">Tipografía</a></li>
-        <li><a href="#space">Espacio, bordes y capas</a></li>
+        <li><a href="#space">Espacio y bordes</a></li>
         <li><a href="#components">Componentes</a></li>
-        <li><a href="#files">Dónde está cada cosa</a></li>
       </ol>
     </div>
   </section>
 
-  <div class="container">
+  <div class="container ds-body">
     <SectionHeading title="Cómo se decide" headingId="principles" />
     <ul class="principles">
-      <li class="box"><h3>Tokens, no valores</h3><p>Los componentes leen <code>var(--color-*)</code>, <code>--space-*</code> y similares. Un valor escrito a mano es un error de diseño.</p></li>
-      <li class="box"><h3>Dos temas, un valor</h3><p>Cada token de color usa <code>light-dark()</code>. El tema oscuro invierte el blanco y el negro.</p></li>
+      <li class="box"><h3>Reglas compartidas</h3><p>Todo el sitio comparte la misma paleta, escala tipográfica, rejilla de espacio y grosores de borde.</p></li>
+      <li class="box"><h3>Dos temas, un criterio</h3><p>El tema oscuro invierte el blanco y el negro y mantiene el contraste en cada superficie.</p></li>
       <li class="box"><h3>Nada de grises planos</h3><p>Un tono intermedio se imprime con puntos: la trama. Nunca se pone texto encima de una trama.</p></li>
       <li class="box"><h3>Un acento y el color del partido</h3><p>El amarillo es la marca. El color de un partido aparece en su esfera, su banda y sus puntos. Sin sombras y sin esquinas redondas.</p></li>
     </ul>
 
-    <SectionHeading title="Lo aprendido" headingId="lessons">
-      <p>Reglas que salen de errores reales de la web. Cada una dice qué hacer y por qué.</p>
+    <SectionHeading title="Criterios gráficos" headingId="lessons">
+      <p>Decisiones de legibilidad tomadas a partir de casos reales de la web.</p>
     </SectionHeading>
     <ul class="principles">
-      <li class="box"><h3>Quesitos sin texto girado</h3><p>Una tarta con códigos de tres letras girados dentro de las porciones cuesta leerla. Los «quesitos» (<code>CategoryDonut</code>) llevan cada etiqueta fuera del anillo, en horizontal, con código, nombre completo y porcentaje, unida a su porción por una línea fina. Porción, línea y etiqueta son un solo enlace. En un móvil no caben: el anillo va solo y debajo una lista de barras (<code>CategoryBars</code>) o botones.</p></li>
-      <li class="box"><h3>Un partido que cambia de nombre cambia de color</h3><p>Sumar es magenta hasta el 16 de octubre de 2026; desde ese día es Frente Amplio, en bermellón. Las encuestas usan el nombre de su fecha y el simulador usa Sumar en el Congreso actual y en 2023, y Frente Amplio en «Todo a cero».</p></li>
-      <li class="box"><h3>El color del partido subraya, no escribe</h3><p>Las siglas llevan un subrayado fino del color del partido (<code>text-decoration-color</code>). El texto sigue en tinta: un color claro no da contraste como texto.</p></li>
-      <li class="box"><h3>Líneas con contorno de tinta</h3><p>En una gráfica, cada línea de color lleva debajo otra de tinta más ancha y cada punto un aro de tinta. Así VOX (verde claro) se lee sobre blanco y Podemos (morado) sobre negro, aunque el color solo no llegue a 3:1.</p></li>
-      <li class="box"><h3>La incertidumbre es un halo</h3><p>El margen de error o la horquilla de escaños se dibuja como un área suave del color de la serie (opacidad 0,16), bajo la línea. Las líneas se suavizan sin pasarse de los datos (curva monótona).</p></li>
-      <li class="box"><h3>Las cifras de una frase, en placa</h3><p>En la banda amarilla, los números van en Big Shoulders sobre una placa negra con texto amarillo (14,5:1 en los dos temas). Añade los espacios con <code>{'{\' \'}'}</code>: Astro quita el espacio al principio de una línea.</p></li>
-      <li class="box"><h3>Partes proporcionales sin relleno</h3><p>En una barra de partes con <code>flex-grow</code>, las partes no llevan <code>padding</code> y una parte vacía se oculta. Si no, el relleno ocupa sitio y la barra deja un hueco al final.</p></li>
-      <li class="box"><h3>Una esfera que viaja</h3><p>La esfera de la portada y la de un partido son enlaces. En la página de destino, un elemento con el mismo <code>view-transition-name</code> recibe la esfera. Solo con <code>prefers-reduced-motion: no-preference</code>.</p></li>
-      <li class="box"><h3>Desplegables que se notan</h3><p>Lo que se abre es un botón con borde, icono y flecha que gira. Un texto suelto («Filtros avanzados») no parece que se pueda pulsar.</p></li>
+      <li class="box"><h3>Gráficos circulares sin texto girado</h3><p>Cada etiqueta va fuera del anillo, en horizontal, con código, nombre completo y porcentaje, unida a su porción por una línea fina. En móvil, el anillo se acompaña de una lista de barras.</p></li>
+      <li class="box"><h3>El color del partido subraya, no escribe</h3><p>Las siglas llevan un subrayado del color del partido, pero el texto sigue en tinta: un color claro no da contraste suficiente como texto.</p></li>
+      <li class="box"><h3>Líneas con contorno de tinta</h3><p>En una gráfica, cada línea de color lleva debajo otra de tinta más ancha y cada punto un aro de tinta. Así los colores claros se leen sobre blanco y los oscuros sobre negro.</p></li>
+      <li class="box"><h3>La incertidumbre es un halo</h3><p>El margen de error o la horquilla de escaños se dibuja como un área suave del color de la serie bajo la línea, sin exagerar los datos.</p></li>
+      <li class="box"><h3>Las cifras de una frase, en placa</h3><p>En la banda amarilla, los números destacados van en una placa negra con texto amarillo para asegurar el contraste en los dos temas.</p></li>
+      <li class="box"><h3>Controles reconocibles</h3><p>Lo que se abre o se filtra es siempre un botón con borde grueso y estado visible. Las flechas se dibujan como iconos con el mismo trazo que el resto de la interfaz.</p></li>
     </ul>
 
     <SectionHeading title="Marca" headingId="brand">
@@ -133,7 +151,7 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
     </div>
 
     <SectionHeading title="Color" headingId="color">
-      <p>Cada muestra usa el token real: cambia con el tema. Debajo, el valor en claro y en oscuro.</p>
+      <p>Cada muestra cambia con el tema activo. Debajo figura su valor hexadecimal en claro y en oscuro.</p>
     </SectionHeading>
     {swatchGroups.map((group) => (
       <section class="swatch-group">
@@ -152,13 +170,13 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
       </section>
     ))}
     <p class="note">
-      Los colores de partido no son tokens: llegan con los datos.
+      Los colores de cada partido llegan con sus datos y no forman parte de la paleta base.
     </p>
 
     <SectionHeading title="Trama" headingId="trama">
       <p>
-        Puntos de la tinta en una celda de 7 px, en tres densidades. Se usan como fondo de barras, de casillas y de bloques. Los
-        tokens son <code>--trama-light</code>, <code>--trama-medium</code>, <code>--trama-dense</code> y <code>--trama-size</code>.
+        Puntos de la tinta en una celda de 7 px, en tres densidades. Se usan como fondo de barras, casillas y bloques
+        decorativos, nunca directamente detrás de un texto.
       </p>
     </SectionHeading>
     <div class="trama-row">
@@ -168,7 +186,7 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
     </div>
 
     <SectionHeading title="Contraste" headingId="contrast">
-      <p>Razón de contraste WCAG calculada con los tokens. Mínimo 4,5:1 en texto pequeño y 3:1 en texto grande en negrita.</p>
+      <p>Razón de contraste WCAG calculada sobre la paleta real. Mínimo 4,5:1 en texto pequeño y 3:1 en texto grande en negrita.</p>
     </SectionHeading>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de contraste por tema">
       <table class="contrast-table">
@@ -188,20 +206,19 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
       </table>
     </div>
     <p class="note">
-      Cada superficie de partido calcula su color de texto (negro o blanco) con <code>readableTextColor()</code> en
-      <code>src/lib/color.ts</code>, y el mapa de presencia oscurece o aclara el color hasta 3:1 con
-      <code>shiftForContrast()</code>.
+      Cada superficie con color de partido elige automáticamente tinta negra o blanca según el contraste, y los mapas de
+      presencia ajustan los tonos claros u oscuros hasta alcanzar al menos 3:1.
     </p>
 
     <SectionHeading title="Tipografía" headingId="type" />
     <div class="grid grid--2">
-      <Panel title="Display" lead="--font-display, Big Shoulders Display 900">
+      <Panel title="Display" lead="Big Shoulders Display 900">
         <p class="sample sample--display">Punto por punto</p>
         <p>Titulares, siglas y cifras grandes. En mayúsculas, interlineado entre 0,88 y 0,9.</p>
       </Panel>
-      <Panel title="Texto" lead="--font-body, Archivo 400, 600 y 700">
+      <Panel title="Texto" lead="Archivo 400, 600 y 700">
         <p class="sample sample--body">Cada programa, descompuesto en sus medidas.</p>
-        <p>Cuerpo de texto, etiquetas y botones. Sin etiquetas pequeñas en mayúsculas.</p>
+        <p>Cuerpo de texto, etiquetas y botones. Ningún tamaño baja de 14 px.</p>
       </Panel>
     </div>
     <ul class="type-scale">
@@ -214,7 +231,7 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
       ))}
     </ul>
 
-    <SectionHeading title="Espacio, bordes y capas" headingId="space" />
+    <SectionHeading title="Espacio y bordes" headingId="space" />
     <div class="grid grid--2">
       <Panel title="Espacio" lead="Rejilla de 4 px.">
         <ul class="space-scale">
@@ -226,42 +243,43 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
           ))}
         </ul>
       </Panel>
-      <Panel title="Bordes" lead="Continuos y de esquinas cuadradas. Sin sombras.">
+      <Panel title="Bordes y movimiento" lead="Continuos y de esquinas cuadradas. Sin sombras.">
         <div class="borders">
           <div class="borders__item" style="border: var(--border-thick) solid var(--color-ink)"><code>--border-thick</code> 3 px: cajas y controles</div>
           <div class="borders__item" style="border: var(--border-fine) solid var(--color-ink)"><code>--border-fine</code> 1,5 px: filas de listas y etiquetas de palanca</div>
         </div>
-        <p class="note">Capas: {layers.map((layer, index) => <><code>{layer}</code>{index < layers.length - 1 ? ', ' : ''}</>)}.</p>
-        <p class="note">Movimiento: <code>--duration-fast</code>, <code>--duration-base</code>, <code>--duration-slow</code> y <code>--easing-out</code>. Se desactiva con <code>prefers-reduced-motion</code>.</p>
+        <p class="note">Las animaciones son breves y se desactivan cuando el sistema pide movimiento reducido.</p>
       </Panel>
     </div>
 
-    <SectionHeading title="Componentes" headingId="components" />
+    <SectionHeading title="Componentes" headingId="components">
+      <p>Muestras interactivas de las piezas que componen la interfaz.</p>
+    </SectionHeading>
 
-    <Panel title="Button" lead="src/components/ui/Button.astro, variant: default | ink, size: md | sm">
+    <Panel title="Botones" lead="Principal, secundario y tamaño compacto">
       <div class="demo-row">
-        <Button>Por defecto</Button>
+        <Button>Secundario</Button>
         <Button variant="ink">Principal</Button>
-        <Button size="sm">Pequeño</Button>
+        <Button size="sm">Compacto</Button>
         <Button href="#components">Enlace</Button>
       </div>
-      <p class="note">El principal es de tinta con texto de papel. El secundario tiene un borde de 3 px. Con <code>href</code> es un enlace; sin él, un <code>&lt;button&gt;</code>. Con <code>as="span"</code> se dibuja igual dentro de otro enlace.</p>
+      <p class="note">El botón principal es de tinta con texto de papel. El secundario tiene un borde de 3 px y se ilumina en amarillo al pasar el cursor.</p>
     </Panel>
 
     <div class="stack">
-      <Panel title="Tag" lead="src/components/ui/Tag.astro, variant: default | ink | bold | highlight | party, size: sm | md | lg">
+      <Panel title="Etiquetas" lead="Categorías, plazos, palancas, avisos y siglas">
         <div class="demo-row">
           <Tag variant="ink">Administración y gasto</Tag>
           <Tag variant="bold">Plazo: 100 días</Tag>
           <Tag>Gasto e inversión</Tag>
           <Tag variant="highlight">Oficial</Tag>
           <Tag size="sm" href="#components">Enlace pequeño</Tag>
-          <span class="demo-party"><Tag variant="party" size="lg">PP</Tag></span>
+          <span class="demo-party"><Tag variant="party" size="lg">SIGLAS</Tag></span>
         </div>
         <p class="note">La categoría va en tinta, el plazo con borde grueso y negrita, y las palancas y los colectivos con borde fino.</p>
       </Panel>
 
-      <Panel title="BlockChip" lead="src/components/ui/BlockChip.astro, muestra de trama y texto, siempre juntos">
+      <Panel title="Bloques de programa" lead="Muestra de trama y título siempre juntos">
         <div class="demo-row">
           <BlockChip blockId={1}>01</BlockChip>
           <BlockChip blockId={2}>02 Economía</BlockChip>
@@ -271,83 +289,79 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
         </div>
       </Panel>
 
-      <Panel title="Panel y SectionHeading" lead="src/components/ui/Panel.astro y src/components/ui/SectionHeading.astro">
-        <p>Este recuadro es un <code>Panel</code> con título y línea de apoyo. Los títulos de sección de esta página son <code>SectionHeading</code>.</p>
-      </Panel>
-
-      <Panel title="BarList" lead="src/components/charts/BarList.astro, una serie en trama; pasa el ratón por una barra">
+      <Panel title="Barras de trama" lead="Series comparativas con patrón de puntos; pasa el ratón por una barra">
         <BarList items={sampleBars} total={50} unit="medidas" singularUnit="medida" />
       </Panel>
 
-      <Panel title="Icon" lead="src/components/ui/Icon.astro, rejilla de 20 × 20, trazo de 2,2 y puntas cuadradas">
+      <Panel title="Iconos" lead="Rejilla de 20 × 20, trazo de 2,2 y puntas cuadradas">
+        <ul class="icon-grid">
+          {iconNames.map((name) => (
+            <li class="icon-cell">
+              <Icon name={name} size={22} />
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="note">Cada icono toma el color del texto y sigue el hover de su botón o enlace <Icon name="arrow-right" inline />.</p>
+      </Panel>
+
+      <Panel title="Emblemas de elección" lead="Símbolos geométricos por tipo de convocatoria">
         <div class="demo-row">
-          {iconNames.map((name) => <Button size="sm"><Icon name={name} />{iconLabels[name]}</Button>)}
+          {electionKinds.map(({ kind, label }) => (
+            <span class="box demo-mark">
+              <ElectionMark kind={kind} size={24} />
+              <span>{label}</span>
+            </span>
+          ))}
         </div>
-        <p class="note">El icono toma el color del texto, así que sigue el hover del botón. Los puntos y bloques macizos usan la clase <code>icon__dot</code>. Un icono va siempre con su texto.</p>
       </Panel>
 
-      <Panel title="CategoryBars" lead="src/components/charts/CategoryBars.astro, las categorías en una lista de barras">
+      <Panel title="Barras de categorías" lead="Distribución enlazada con área táctil mínima de 44 px">
         <CategoryBars items={sampleCategories} unit="medidas" label="Ejemplo de categorías" />
-        <p class="note">La barra es la parte de la categoría más grande; el número es la parte real del total. Cada fila es un enlace de 44 px o más.</p>
+        <p class="note">La longitud de la barra compara contra la categoría más grande; el porcentaje indica la parte real del total.</p>
       </Panel>
 
-      <Panel title="Botones de opción" lead="Grupos de botones con aria-pressed: orden, cámara, encuestadora, porcentaje o escaños">
+      <Panel title="Botones de opción" lead="Selectores agrupados de orden, cámara, encuestadora o unidad">
         <div class="demo-segmented" role="group" aria-label="Ejemplo">
           <button type="button" aria-pressed="true">Oficial</button>
           <button type="button" aria-pressed="false">A–Z</button>
           <button type="button" aria-pressed="false">Z–A</button>
         </div>
-        <p class="note">Botones pegados, con un solo borde entre ellos. El activo va en tinta con texto de papel; el hover, en amarillo.</p>
+        <p class="note">Botones pegados con un solo borde compartido. El activo va en tinta con texto de papel; el hover, en amarillo.</p>
       </Panel>
 
-      <Panel title="Siglas con el color del partido" lead="Menús, tarjetas de la portada y posturas de «Temas que dividen»">
+      <Panel title="Siglas con el color del partido" lead="Menús, tarjetas y comparativas">
         <div class="demo-row">
-          <b class="demo-acronym" style="--party-color:#135898">PP</b>
-          <b class="demo-acronym" style="--party-color:#7cbd2a">VOX</b>
-          <b class="demo-acronym" style="--party-color:#f5b400">ERC</b>
-          <b class="demo-acronym" style="--party-color:#1476a8">BNG</b>
+          {sampleParties.map((party) => (
+            <b class="demo-acronym" style={`--party-color:${party.color}`}>{party.acronym}</b>
+          ))}
         </div>
+        <p class="note">Todos los partidos con representación parlamentaria en el Congreso, en orden alfabético.</p>
       </Panel>
 
-      <Panel title="Tooltip" lead="src/components/ui/Tooltip.astro, cualquier elemento con data-tooltip">
+      <Panel title="Globos de ayuda" lead="Información ampliada al pasar el cursor o enfocar con el teclado">
         <p>
           <a
             href="#components"
-            data-tooltip={tooltip('Nº 144', 'El texto del tooltip se escapa siempre.')}
+            data-tooltip={tooltip('Nº 144', 'El texto del globo mantiene el contraste en los dos temas.')}
           >Pasa el ratón o enfoca este enlace</a>
         </p>
-        <p class="note">Se construye con <code>tooltip(titulo, ...lineas)</code> de <code>src/lib/tooltip.ts</code>. El globo usa colores fijos (<code>--color-fixed-light</code> sobre <code>--color-fixed-dark</code>), iguales en los dos temas, y el título es negro sobre amarillo. Si un texto se corta con puntos suspensivos, el tooltip muestra el texto completo sin <code>data-tooltip</code>.</p>
+        <p class="note">El globo usa colores fijos en ambos temas y un titular negro sobre amarillo. También muestra el texto completo cuando un título se recorta con puntos suspensivos.</p>
       </Panel>
 
-      <Panel title="Superficies de objeto" lead="src/styles/objects.css, .box, .box--interactive, .trama, .grid, .container, .headline">
+      <Panel title="Superficies" lead="Caja estática, caja interactiva y fondo de trama">
         <div class="demo-row">
-          <div class="box demo-box">.box</div>
-          <a class="box box--interactive demo-box" href="#components">.box--interactive</a>
-          <div class="trama demo-box demo-box--trama"></div>
+          <div class="box demo-box">Caja</div>
+          <a class="box box--interactive demo-box" href="#components">Caja interactiva</a>
+          <div class="trama demo-box demo-box--trama" aria-label="Muestra de trama"></div>
         </div>
       </Panel>
     </div>
-
-    <SectionHeading title="Dónde está cada cosa" headingId="files" />
-    <ul class="files">
-      <li><code>src/styles/tokens.css</code> <span>Todos los tokens. Único sitio con valores.</span></li>
-      <li><code>src/styles/base.css</code> <span>Reinicio y elementos HTML.</span></li>
-      <li><code>src/styles/objects.css</code> <span>Contenedor, caja, rejillas, trama.</span></li>
-      <li><code>src/components/ui/</code> <span>Piezas reutilizables sin datos: Button, Tag, Panel, SectionHeading, BlockChip, Tooltip.</span></li>
-      <li><code>src/components/home/</code> <span>La portada: titular, buscador y esfera de puntos.</span></li>
-      <li><code>src/components/charts/</code> <span>Gráficos de un programa.</span></li>
-      <li><code>src/components/candidacies/</code> <span>Mapas de provincias y candidaturas.</span></li>
-      <li><code>src/components/simulator/</code> <span>Piezas del simulador de escaños: hemiciclo e iconos.</span></li>
-      <li><code>src/components/layout/</code> <span>Cabecera, pie y logotipo.</span></li>
-      <li><code>src/lib/</code> <span>Datos, rutas, formato y color. Sin marcado.</span></li>
-      <li><code>src/lib/tests.ts</code> <span>La lista de tests del menú «Tests» y de <code>/tests/</code>.</span></li>
-      <li><code>src/data/temas.ts</code> <span>Los temas que dividen, comunes a todas las elecciones; las posturas, en <code>src/data/&lt;año&gt;/&lt;tipo&gt;/posturas.ts</code>.</span></li>
-      <li><code>src/data/&lt;año&gt;/&lt;tipo&gt;/encuestas.ts</code> <span>Encuestas: porcentaje, muestra, escaños y enlace a la fuente.</span></li>
-    </ul>
   </div>
 </BaseLayout>
 
 <style>
+  .ds-body { padding-bottom: var(--space-8); }
   .hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: clamp(40px, 8vw, 80px) 0 var(--space-6); }
   .hero h1 { font-size: clamp(3rem, 9cqi, 7rem); line-height: 0.9; margin: 0 0 var(--space-5); }
   .hero__lede { font-size: clamp(1.125rem, 2.2vw, 1.375rem); font-weight: 600; max-width: 56ch; }
@@ -462,7 +476,29 @@ const iconLabels: Record<(typeof iconNames)[number], string> = {
   .demo-box { padding: var(--space-4) var(--space-5); font: 700 1rem var(--font-body); }
   .demo-box--trama { min-width: 120px; min-height: 64px; border: var(--border-thick) solid var(--color-ink); }
 
-  .files { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-  .files li { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: var(--space-3); align-items: baseline; border-top: var(--border-fine) solid var(--color-ink); padding-top: var(--space-3); }
-  @media (max-width: 640px) { .files li { grid-template-columns: 1fr; gap: 2px; } }
+  .icon-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: var(--space-2);
+  }
+  .icon-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-fine) solid var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .demo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    font-weight: 700;
+    --mark-accent: var(--color-highlight);
+  }
 </style>
