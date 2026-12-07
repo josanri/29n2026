@@ -54,7 +54,7 @@ const STATIC_SQUARE_OG: Record<string, string> = {
 };
 const MEASURE_MD = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)\/index\.md$/;
 const MEASURE_PAGE = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)(\/?)$/;
-const LEGACY_PARTY = /^(\/2026\/generales)\/([a-z0-9-]+)(\/.*)?$/;
+const LEGACY_PARTY = /^(\/2026\/generales)?\/([a-z0-9-]+)(\/.*)?$/;
 
 const notFound = () => new Response('No existe esa tarjeta.', { status: 404, headers: { 'Cache-Control': 'public, max-age=300' } });
 
@@ -210,80 +210,101 @@ async function cachedResponse(
   return response;
 }
 
+/**
+ * A page that does not exist gets the 404 page of the site (`src/pages/404.astro`), with links to the elections and
+ * the parties, and the status 404. Without it, Cloudflare gives an empty 404.
+ * `assets.not_found_handling: "404-page"` in wrangler.jsonc would do the same, but then a browser that opens a page
+ * that is not a file does not run this Worker (compatibility date after 2025-04-01): the pages of the measures and
+ * of the municipalities, and the redirects, stop.
+ */
+async function withNotFoundPage(request: Request, env: Env, response: Response): Promise<Response> {
+  if (response.status !== 404 || !(request.headers.get('Accept') ?? '').includes('text/html')) return response;
+  const page = await env.ASSETS.fetch(new URL('/404.html', request.url).href);
+  if (!page.ok) return response;
+  return new Response(request.method === 'HEAD' ? null : page.body, {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env, context: Context): Promise<Response> {
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
-    const url = new URL(request.url);
-
-    const squareAsset = STATIC_SQUARE_OG[url.pathname];
-    if (squareAsset) {
-      const square = url.searchParams.get('formato') === 'cuadrada' || /WhatsApp/i.test(request.headers.get('User-Agent') ?? '');
-      const target = square ? new URL(squareAsset, url.origin).href : request;
-      const asset = await env.ASSETS.fetch(target);
-      const response = new Response(asset.body, asset);
-      response.headers.set('Vary', 'User-Agent');
-      return response;
-    }
-
-    const cardMatch = CARD.exec(url.pathname);
-    if (cardMatch) {
-      const [, base, party, number] = cardMatch;
-      const square = url.searchParams.get('formato') === 'cuadrada' || /WhatsApp/i.test(request.headers.get('User-Agent') ?? '');
-
-      // One cache entry per card, version and shape; any other query is ignored.
-      const version = (url.searchParams.get('v') ?? '').replace(/[^a-z0-9]/g, '').slice(0, 16);
-      const query = [version && `v=${version}`, square && 'formato=cuadrada'].filter(Boolean).join('&');
-      const key = new Request(`${url.origin}${url.pathname}${query ? `?${query}` : ''}`);
-      const cached = await cachedResponse(key, context, () => drawCard(request, env, base, party, number, square));
-      // The same address gives another image to WhatsApp: a cache between the two must keep them apart.
-      const response = new Response(cached.body, cached);
-      response.headers.set('Vary', 'User-Agent');
-      return response;
-    }
-
-    const mdMatch = MEASURE_MD.exec(url.pathname);
-    if (mdMatch) {
-      const [, base, party, number] = mdMatch;
-      const key = new Request(`${url.origin}${url.pathname}`);
-      return cachedResponse(key, context, () => serveMeasureMarkdown(request, env, base, party, number));
-    }
-
-    const pageMatch = MEASURE_PAGE.exec(url.pathname);
-    if (pageMatch) {
-      const [, base, party, number, slash] = pageMatch;
-      if (!slash) {
-        return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
-      }
-      const key = new Request(`${url.origin}${url.pathname}`);
-      return cachedResponse(key, context, () => serveMeasureHtml(request, env, base, party, number));
-    }
-
-    const townMdMatch = MUNICIPALITY_MD.exec(url.pathname);
-    if (townMdMatch) {
-      const [, base, slug] = townMdMatch;
-      const key = new Request(`${url.origin}${url.pathname}`);
-      return cachedResponse(key, context, () => serveMunicipalityMarkdown(request, env, base, slug));
-    }
-
-    // Last: a static file (a page of the site) has the same form, and the Worker runs only when no file matches.
-    const townMatch = MUNICIPALITY_PAGE.exec(url.pathname);
-    if (townMatch) {
-      const [, base, slug, slash] = townMatch;
-      if (!slash) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
-      const key = new Request(`${url.origin}${url.pathname}`);
-      return cachedResponse(key, context, () => serveMunicipality(request, env, base, slug));
-    }
-
-    // Legacy party URLs (`/2026/generales/<party>/...` → `/2026/generales/partidos/<party>/...`, 301).
-    const legacyMatch = LEGACY_PARTY.exec(url.pathname);
-    if (legacyMatch && legacyMatch[2] !== 'partidos') {
-      const [, base, party, rest = '/'] = legacyMatch;
-      const probe = await env.ASSETS.fetch(new URL(`${base}/partidos/${party}/`, request.url).href);
-      if (probe.ok) {
-        return Response.redirect(`${url.origin}${base}/partidos/${party}${rest}${url.search}`, 301);
-      }
-    }
-
-    return env.ASSETS.fetch(request);
+    return withNotFoundPage(request, env, await route(request, env, context));
   },
 };
+
+async function route(request: Request, env: Env, context: Context): Promise<Response> {
+  const url = new URL(request.url);
+
+  const squareAsset = STATIC_SQUARE_OG[url.pathname];
+  if (squareAsset) {
+    const square = url.searchParams.get('formato') === 'cuadrada' || /WhatsApp/i.test(request.headers.get('User-Agent') ?? '');
+    const target = square ? new URL(squareAsset, url.origin).href : request;
+    const asset = await env.ASSETS.fetch(target);
+    const response = new Response(asset.body, asset);
+    response.headers.set('Vary', 'User-Agent');
+    return response;
+  }
+
+  const cardMatch = CARD.exec(url.pathname);
+  if (cardMatch) {
+    const [, base, party, number] = cardMatch;
+    const square = url.searchParams.get('formato') === 'cuadrada' || /WhatsApp/i.test(request.headers.get('User-Agent') ?? '');
+
+    // One cache entry per card, version and shape; any other query is ignored.
+    const version = (url.searchParams.get('v') ?? '').replace(/[^a-z0-9]/g, '').slice(0, 16);
+    const query = [version && `v=${version}`, square && 'formato=cuadrada'].filter(Boolean).join('&');
+    const key = new Request(`${url.origin}${url.pathname}${query ? `?${query}` : ''}`);
+    const cached = await cachedResponse(key, context, () => drawCard(request, env, base, party, number, square));
+    // The same address gives another image to WhatsApp: a cache between the two must keep them apart.
+    const response = new Response(cached.body, cached);
+    response.headers.set('Vary', 'User-Agent');
+    return response;
+  }
+
+  const mdMatch = MEASURE_MD.exec(url.pathname);
+  if (mdMatch) {
+    const [, base, party, number] = mdMatch;
+    const key = new Request(`${url.origin}${url.pathname}`);
+    return cachedResponse(key, context, () => serveMeasureMarkdown(request, env, base, party, number));
+  }
+
+  const pageMatch = MEASURE_PAGE.exec(url.pathname);
+  if (pageMatch) {
+    const [, base, party, number, slash] = pageMatch;
+    if (!slash) {
+      return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
+    }
+    const key = new Request(`${url.origin}${url.pathname}`);
+    return cachedResponse(key, context, () => serveMeasureHtml(request, env, base, party, number));
+  }
+
+  const townMdMatch = MUNICIPALITY_MD.exec(url.pathname);
+  if (townMdMatch) {
+    const [, base, slug] = townMdMatch;
+    const key = new Request(`${url.origin}${url.pathname}`);
+    return cachedResponse(key, context, () => serveMunicipalityMarkdown(request, env, base, slug));
+  }
+
+  // Last: a static file (a page of the site) has the same form, and the Worker runs only when no file matches.
+  const townMatch = MUNICIPALITY_PAGE.exec(url.pathname);
+  if (townMatch) {
+    const [, base, slug, slash] = townMatch;
+    if (!slash) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
+    const key = new Request(`${url.origin}${url.pathname}`);
+    return cachedResponse(key, context, () => serveMunicipality(request, env, base, slug));
+  }
+
+  // Legacy party URLs (`/<party>/...` and `/2026/generales/<party>/...` → `/2026/generales/partidos/<party>/...`, 301).
+  const legacyMatch = LEGACY_PARTY.exec(url.pathname);
+  if (legacyMatch && legacyMatch[2] !== 'partidos') {
+    const [, base = '/2026/generales', party, rest = '/'] = legacyMatch;
+    const probe = await env.ASSETS.fetch(new URL(`${base}/partidos/${party}/`, request.url).href);
+    if (probe.ok) {
+      return Response.redirect(`${url.origin}${base}/partidos/${party}${rest}${url.search}`, 301);
+    }
+  }
+
+  return env.ASSETS.fetch(request);
+}

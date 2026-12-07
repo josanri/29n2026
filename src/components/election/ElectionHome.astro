@@ -12,6 +12,7 @@ import type { Municipality } from '@/lib/municipalities';
 import type { RoomPlan } from '@/lib/room-plan';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { routesFor } from '@/lib/routes';
+import { fitTitle } from '@/lib/seo';
 
 interface Props {
   election: ElectionInfo;
@@ -74,7 +75,7 @@ const steps = dates.map((event) => {
 const hasOtherYear = dates.some((event) => !event.date.startsWith(year) || !(event.endDate ?? event.date).startsWith(year));
 ---
 
-<BaseLayout title={electionLabel} description={`${election.name} del ${election.longDate} (${election.place}): fechas, calendario y datos.`} election={election}>
+<BaseLayout title={fitTitle([electionLabel, `${election.name} · ${election.year}`])} description={`${election.name} del ${election.longDate} (${election.place}): fechas, calendario y datos.`} election={election}>
   <section class="page-hero">
     <div class="container">
       <Tag variant="ink">{election.place}</Tag>

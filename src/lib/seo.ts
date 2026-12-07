@@ -9,9 +9,10 @@ import { election as defaultElection } from '@eleccion/eleccion';
 import type { ElectionInfo } from './election-data';
 import type { MeasureCard, PartyCard } from '../../worker/og/card.ts';
 import { CARD_VERSION } from '../../worker/og/version.ts';
+import { DEFAULT_ELECTION_ID } from './routes';
 import { allOf } from './format';
 import { announcedMeasures, type Block, type Measure, type Program } from './programs';
-import type { ShareImage } from './site';
+import { TITLE_MAX, type ShareImage } from './site';
 
 /** «Partido Popular (PP)», or just «VOX» when the acronym is the name. */
 export const partyLabel = (program: Program) =>
@@ -22,31 +23,107 @@ export const partyLabel = (program: Program) =>
 /** «elecciones generales del 29 de noviembre de 2026». */
 const electionText = (info: ElectionInfo = defaultElection) => `${info.name.toLowerCase()} del ${info.longDate}`;
 
+/**
+ * The first title of the list that fits in `max` characters with `suffix`. The list goes from the most complete
+ * title to the shortest. When no title fits, the last one is cut at a word, with «…».
+ */
+export const fitTitle = (candidates: readonly string[], suffix = '', max = TITLE_MAX): string => {
+  const fits = candidates.find((candidate) => candidate.length + suffix.length <= max);
+  if (fits !== undefined) return `${fits}${suffix}`;
+  const last = candidates[candidates.length - 1] ?? '';
+  const room = max - suffix.length - 1;
+  const cut = last.slice(0, room + 1);
+  const word = cut.lastIndexOf(' ');
+  return `${(word > room / 2 ? cut.slice(0, word) : cut.slice(0, room)).replace(/[\s,.:;·–-]+$/, '')}…${suffix}`;
+};
+
+/**
+ * The longest description that a search engine shows whole (about 160 characters). `fitDescription` takes the first
+ * description of the list that fits, as `fitTitle` does with the titles.
+ */
+export const DESCRIPTION_MAX = 160;
+
+export const fitDescription = (candidates: readonly string[]) => fitTitle(candidates, '', DESCRIPTION_MAX);
+
+/** A title in capital letters (some programs write the titles of the blocks so): only the first letter stays. */
+export const sentenceCase = (text: string) =>
+  text.length > 12 && text === text.toLocaleUpperCase('es') ? text.charAt(0) + text.slice(1).toLocaleLowerCase('es') : text;
+
+/** The years with two general elections (April and November 2019): the title of their pages names the month. */
+const TWO_ELECTION_YEARS: ReadonlySet<string> = new Set(['2019']);
+
+/** «2015», or «abril 2019» when the year had two general elections. */
+const electionYearText = (election: { longDate: string }) => {
+  const match = /de (\S+) de (\d{4})$/.exec(election.longDate);
+  if (!match) return election.longDate;
+  const [, month, year] = match;
+  return TWO_ELECTION_YEARS.has(year) ? `${month} ${year}` : year;
+};
+
+/**
+ * The title of a page that every general election has: an old election adds its year («· 2015»). `title` is one
+ * title, or a list from the most complete to the shortest (see `fitTitle`).
+ */
+export const electionPageTitle = (title: string | readonly string[], election: { id: string; longDate: string }): string => {
+  const suffix = election.id === DEFAULT_ELECTION_ID || !election.id.endsWith('generales') ? '' : ` · ${electionYearText(election)}`;
+  return fitTitle(typeof title === 'string' ? [title] : title, suffix);
+};
+
+/** «Partido Popular (PP)», then «Partido Popular», then «PP»: the names of a party for a title, from the longest. */
+export const partyTitleNames = (program: Program) => [...new Set([partyLabel(program), program.partyName, program.acronym])];
+
 /** «Partido Popular (PP): Programa electoral 2026»; «Frente Amplio (FA): programa pendiente» without one. */
-export const partyPageTitle = (program: Program) =>
-  `${partyLabel(program)}: ${program.hasProgram ? program.programName || 'programa electoral' : 'programa pendiente'}`;
+export const partyPageTitle = (program: Program): string[] => {
+  const what = program.hasProgram ? program.programName || 'programa electoral' : 'programa pendiente';
+  const names = partyTitleNames(program);
+  return [...new Set([...names.map((name) => `${name}: ${what}`), ...(program.hasProgram ? names.map((name) => `${name}: programa electoral`) : [])])];
+};
 
 export const partyPageDescription = (program: Program, info: ElectionInfo = defaultElection) => {
+  const names = partyTitleNames(program);
   if (!program.hasProgram) {
-    return `${partyLabel(program)}: aún no hemos analizado su programa para las ${electionText(info)} (puede existir en otra fuente). Aquí, dónde presenta candidatura al Congreso y al Senado.`;
+    return fitDescription([
+      `${partyLabel(program)}: aún no hemos analizado su programa para las ${electionText(info)} (puede existir en otra fuente). Aquí, dónde presenta candidatura al Congreso y al Senado.`,
+      ...names.map((name) => `${name}: aún no hemos analizado su programa para las ${electionText(info)}. Aquí, dónde presenta candidatura al Congreso y al Senado.`),
+      ...names.map((name) => `${name}: aún no hemos analizado su programa para el ${info.shortName}. Aquí, dónde presenta candidatura.`),
+    ]);
   }
-  const count = announcedMeasures(program).length;
-  return `${partyLabel(program)}, ${electionText(info)}: ${allOf(program, count)} de su programa, por categoría, con sus cifras, sus plazos y el texto original.`;
+  const what = allOf(program, announcedMeasures(program).length);
+  return fitDescription([
+    ...names.map((name) => `${name}, ${electionText(info)}: ${what} de su programa, por categoría, con sus cifras, sus plazos y el texto original.`),
+    ...names.map((name) => `${name}, ${electionText(info)}: ${what} de su programa, por categoría y con el texto original.`),
+    ...names.map((name) => `${name}, ${info.shortName}: ${what} de su programa, por categoría y con el texto original.`),
+  ]);
 };
 
 export const measuresPageDescription = (program: Program, info: ElectionInfo = defaultElection) => {
   // Its own text, not the one of the party page: two pages with the same description compete in the search results.
   if (!program.hasProgram) {
-    return `Las medidas de ${partyLabel(program)} para el ${info.shortName} aparecerán aquí cuando incorporemos y analicemos su programa. Mientras, su ficha dice dónde presenta candidatura.`;
+    return fitDescription(
+      partyTitleNames(program).flatMap((name) => [
+        `Las medidas de ${name} para el ${info.shortName} aparecerán aquí cuando incorporemos y analicemos su programa. Mientras, su ficha dice dónde presenta candidatura.`,
+        `Las medidas de ${name} para el ${info.shortName} aparecerán aquí cuando analicemos su programa. Su ficha dice dónde presenta candidatura.`,
+      ]),
+    );
   }
-  const count = announcedMeasures(program).length;
-  return `${partyLabel(program)}: ${allOf(program, count)} de su programa para el ${info.shortName}, con el texto original y filtros por categoría, colectivo y palanca.`;
+  const what = allOf(program, announcedMeasures(program).length);
+  return fitDescription(
+    partyTitleNames(program).flatMap((name) => [
+      `${name}: ${what} de su programa para el ${info.shortName}, con el texto original y filtros por categoría, colectivo y palanca.`,
+      `${name}: ${what} de su programa para el ${info.shortName}, con el texto original y filtros.`,
+    ]),
+  );
 };
 
 export const blockPageDescription = (program: Program, block: Block, info: ElectionInfo = defaultElection) => {
   const count = announcedMeasures(program).filter((measure) => measure.blockId === block.id).length;
   const noun = count === 1 ? program.measureUnit : program.measureUnitPlural;
-  return `${partyLabel(program)}, bloque ${block.id} de su programa para el ${info.shortName}: ${block.title}. ${count} ${noun} con su texto original, su categoría y su página en el PDF.`;
+  const title = sentenceCase(block.title);
+  return fitDescription([
+    `${partyLabel(program)}, bloque ${block.id} de su programa para el ${info.shortName}: ${title}. ${count} ${noun} con su texto original, su categoría y su página en el PDF.`,
+    ...partyTitleNames(program).map((name) => `${name}, bloque ${block.id} de su programa para el ${info.shortName}: ${title}. ${count} ${noun} con su texto original.`),
+    `${program.acronym}, bloque ${block.id} (${info.shortName}): ${title}. ${count} ${noun} con su texto original.`,
+  ]);
 };
 
 /**

@@ -1,0 +1,485 @@
+---
+/**
+ * The page of an address that does not exist (`/404.html`). The Worker gives it with the status 404 when no file
+ * matches (`withNotFoundPage` in `worker/index.ts`). It sends the reader to the elections, the parties and the search.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ElectionMark from '@/components/ui/ElectionMark.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { elections } from '@/lib/elections';
+import { SEARCH_PARAMS, routes } from '@/lib/routes';
+
+const generalElections = elections.filter((election) => election.kind === 'generales').reverse();
+const otherElections = elections.filter((election) => election.kind !== 'generales' && election.hasPartyPages).reverse();
+const latestGeneral = generalElections[0];
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="Esta dirección no existe en Electosfera. Desde aquí puedes ir a las elecciones generales, a los partidos o al buscador."
+  hub
+  noindex
+  markdown={false}
+>
+  <section class="nf-hero" aria-labelledby="nf-title">
+    <div class="container nf-hero__grid">
+      <div class="nf-hero__main">
+        <h1 id="nf-title" class="headline nf-hero__title">No existe esta página</h1>
+        <p class="nf-hero__lede">
+          La dirección puede tener un error o haber cambiado de sitio. Busca un partido o una medida, o entra desde las
+          secciones principales.
+        </p>
+        <p class="nf-path" data-nf-path hidden>
+          <span class="nf-path__label">Dirección solicitada</span>
+          <code class="nf-path__value" data-nf-path-value></code>
+        </p>
+
+        <form class="nf-search" action={routes.search()} method="get" role="search">
+          <label class="sr-only" for="nf-q">Busca un partido o una medida</label>
+          <input
+            id="nf-q"
+            name={SEARCH_PARAMS.query}
+            type="search"
+            placeholder="Busca un partido o una reforma: PP, Vivienda, IRPF…"
+            autocomplete="off"
+          />
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+
+      <div class="nf-plate trama trama--light" aria-hidden="true">
+        <div class="nf-ballot">
+          <div class="nf-ballot__head">
+            <Icon name="vote-null" size={22} />
+            <span>Error 404</span>
+          </div>
+          <div class="nf-ballot__body">
+            <span class="nf-ballot__code">404</span>
+            <ul class="nf-ballot__checks">
+              <li><span class="nf-ballot__sq"></span><span class="nf-ballot__line"></span></li>
+              <li class="is-crossed"><span class="nf-ballot__sq nf-ballot__sq--x"></span><span class="nf-ballot__line"></span></li>
+              <li><span class="nf-ballot__sq"></span><span class="nf-ballot__line nf-ballot__line--short"></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nf-section" aria-labelledby="nf-destinations">
+    <div class="container">
+      <h2 id="nf-destinations" class="sr-only">Secciones principales</h2>
+      <ul class="nf-cards">
+        <li>
+          <a class="box box--interactive nf-card" href={routes.allElections()}>
+            <span class="nf-card__icon" aria-hidden="true"><Icon name="hemicycle" size={22} /></span>
+            <span class="nf-card__body">
+              <strong class="nf-card__title">Todas las elecciones</strong>
+              <span class="nf-card__desc">Portada de Electosfera y archivo histórico desde 1976.</span>
+            </span>
+            <span class="nf-card__arrow" aria-hidden="true"><Icon name="arrow-right" inline /></span>
+          </a>
+        </li>
+        <li>
+          <a class="box box--interactive nf-card" href={routes.allParties()}>
+            <span class="nf-card__icon" aria-hidden="true"><Icon name="ballots" size={22} /></span>
+            <span class="nf-card__body">
+              <strong class="nf-card__title">Todos los partidos</strong>
+              <span class="nf-card__desc">Programas, medidas e historial de cada candidatura.</span>
+            </span>
+            <span class="nf-card__arrow" aria-hidden="true"><Icon name="arrow-right" inline /></span>
+          </a>
+        </li>
+        {latestGeneral && (
+          <li>
+            <a class="box box--interactive nf-card" href={latestGeneral.href}>
+              <span class="nf-card__icon" aria-hidden="true"><ElectionMark kind={latestGeneral.kind} size={22} /></span>
+              <span class="nf-card__body">
+                <strong class="nf-card__title">Especial {latestGeneral.shortName}</strong>
+                <span class="nf-card__desc">Elecciones generales del {latestGeneral.longDate}.</span>
+              </span>
+              <span class="nf-card__arrow" aria-hidden="true"><Icon name="arrow-right" inline /></span>
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+  </section>
+
+  <section class="nf-section nf-section--last" aria-labelledby="nf-generales">
+    <div class="container">
+      <SectionHeading title="Elecciones generales" headingId="nf-generales">
+        <p>Todas las convocatorias a Cortes Generales desde 1977.</p>
+      </SectionHeading>
+
+      <ul class="nf-elections">
+        {generalElections.map((election) => (
+          <li>
+            <a class="box box--interactive nf-election" href={election.href}>
+              <span class="nf-election__top">
+                <strong class="nf-election__code">{election.shortName}</strong>
+                <span class="nf-election__year">{election.year}</span>
+              </span>
+              <span class="nf-election__date">{election.longDate}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {otherElections.length > 0 && (
+        <div class="nf-other">
+          <SectionHeading title="Otras elecciones con programas" headingId="nf-other" />
+          <ul class="nf-elections">
+            {otherElections.map((election) => (
+              <li>
+                <a class="box box--interactive nf-election" href={election.href}>
+                  <span class="nf-election__top">
+                    <strong class="nf-election__code">{election.shortName}</strong>
+                    <span class="nf-election__year">{election.year}</span>
+                  </span>
+                  <span class="nf-election__name">{election.name}</span>
+                  <span class="nf-election__date">{election.longDate}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const pathBox = document.querySelector<HTMLElement>('[data-nf-path]');
+  const pathValue = document.querySelector<HTMLElement>('[data-nf-path-value]');
+  const currentPath = window.location.pathname;
+  if (pathBox && pathValue && currentPath && currentPath !== '/404' && currentPath !== '/404.html') {
+    pathValue.textContent = currentPath;
+    pathBox.hidden = false;
+  }
+</script>
+
+<style>
+  .nf-hero {
+    padding: clamp(28px, 4.5vw, 56px) 0 var(--space-6);
+    border-bottom: var(--border-thick) solid var(--color-ink);
+  }
+  .nf-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+    gap: var(--space-6) clamp(24px, 4vw, 56px);
+    align-items: center;
+  }
+  .nf-hero__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .nf-hero__title {
+    font-size: clamp(3.25rem, 9.5cqi, 7.25rem);
+    line-height: 0.88;
+  }
+  .nf-hero__lede {
+    margin: 0;
+    max-width: 54ch;
+    font-size: var(--text-lg);
+    font-weight: 500;
+  }
+
+  .nf-path {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-3);
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    align-self: flex-start;
+    max-width: 100%;
+  }
+  .nf-path[hidden] { display: none; }
+  .nf-path__label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+  .nf-path__value {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  .nf-search {
+    display: flex;
+    align-items: stretch;
+    max-width: 580px;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    margin-top: var(--space-1);
+  }
+  .nf-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 54px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0 16px;
+    color: var(--color-ink);
+    font: 400 var(--text-lg) var(--font-body);
+    text-overflow: ellipsis;
+  }
+  .nf-search input::placeholder { color: var(--color-ink-muted); opacity: 1; }
+  .nf-search button {
+    flex: 0 0 auto;
+    min-width: 44px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+    font: 700 var(--text-lg) var(--font-body);
+    cursor: pointer;
+  }
+  .nf-search button:hover {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+  .nf-search input:focus-visible { outline: 3px solid var(--color-ink); outline-offset: -8px; }
+  .nf-search button:focus-visible { outline-color: var(--color-paper); outline-offset: -6px; }
+
+  /* Ballot plate: a halftone mat framing a solid paper ballot card (no text directly on the trama). */
+  .nf-plate {
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 3vw, 32px);
+    border: var(--border-thick) solid var(--color-ink);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .nf-ballot {
+    width: 100%;
+    max-width: 280px;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .nf-ballot__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-thick) solid var(--color-ink);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    font-weight: 800;
+    font-size: var(--text-sm);
+  }
+  .nf-ballot__body {
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .nf-ballot__code {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(5rem, 9vw, 7.5rem);
+    line-height: 0.82;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+  .nf-ballot__checks {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-3) 0 0;
+    border-top: var(--border-fine) solid var(--color-ink);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .nf-ballot__checks li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .nf-ballot__sq {
+    position: relative;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .nf-ballot__sq--x {
+    background: var(--color-highlight);
+  }
+  .nf-ballot__sq--x::before,
+  .nf-ballot__sq--x::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: var(--color-on-highlight);
+    clip-path: polygon(12% 0, 100% 88%, 88% 100%, 0 12%);
+  }
+  .nf-ballot__sq--x::after {
+    clip-path: polygon(88% 0, 100% 12%, 12% 100%, 0 88%);
+  }
+  .nf-ballot__line {
+    flex: 1 1 auto;
+    height: 4px;
+    background: var(--color-ink);
+  }
+  .nf-ballot__line--short {
+    max-width: 62%;
+  }
+
+  .nf-section {
+    padding-top: var(--space-6);
+  }
+  .nf-section--last {
+    padding-bottom: var(--space-8);
+  }
+  .nf-section :global(.section-heading) {
+    margin-top: var(--space-4);
+  }
+
+  .nf-cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-4);
+  }
+  .nf-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-5);
+  }
+  .nf-card__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: var(--border-thick) solid currentColor;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .nf-card:hover .nf-card__icon {
+    background: var(--color-on-highlight);
+    color: var(--color-highlight);
+    border-color: var(--color-on-highlight);
+  }
+  .nf-card__body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .nf-card__title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.875rem;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .nf-card__desc {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.4;
+  }
+  .nf-card__arrow {
+    flex: none;
+    align-self: center;
+    font-size: 1.25rem;
+  }
+
+  .nf-elections {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+    gap: var(--space-3);
+  }
+  .nf-election {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-4);
+  }
+  .nf-election__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+  .nf-election__code {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 2.25rem;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .nf-election__year {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+  .nf-election__name {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .nf-election__date {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    line-height: 1.35;
+  }
+
+  .nf-other {
+    margin-top: var(--space-6);
+  }
+
+  @media (max-width: 820px) {
+    .nf-hero__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .nf-plate {
+      padding: var(--space-4);
+    }
+    .nf-ballot {
+      max-width: 100%;
+    }
+    .nf-ballot__body {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4);
+    }
+    .nf-ballot__checks {
+      flex: 1 1 auto;
+      border-top: 0;
+      border-left: var(--border-fine) solid var(--color-ink);
+      padding: 0 0 0 var(--space-4);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .nf-search { flex-wrap: wrap; }
+    .nf-search input { flex-basis: 100%; height: 50px; font-size: var(--text-base); padding-inline: 14px; }
+    .nf-search button { flex: 1 1 100%; min-height: 48px; }
+  }
+</style>

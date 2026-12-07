@@ -16,6 +16,7 @@ import { SECTION_SHARE_IMAGES } from '@/lib/site';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { breadcrumbStructuredData } from '@/lib/structured-data';
 import { pollParties } from '@eleccion/encuestas';
+import { fitDescription, fitTitle } from '@/lib/seo';
 
 interface Props {
   debate: Debate;
@@ -90,7 +91,12 @@ const dateTail = !debateDate
     : debate.title.includes(dayMonth)
       ? ''
       : ` (${debateDate})`;
-const metaDescription = `Transcripción completa del ${debate.title.charAt(0).toLowerCase()}${debate.title.slice(1)}${dateTail} con ${lineup}: tiempo de palabra, quién interrumpe a quién y cada corte marcado.`;
+const debateName = `${debate.title.charAt(0).toLowerCase()}${debate.title.slice(1)}${dateTail}`;
+const metaDescription = fitDescription([
+  `Transcripción completa del ${debateName} con ${lineup}: tiempo de palabra, quién interrumpe a quién y cada corte marcado.`,
+  `Transcripción del ${debateName} con ${lineup}: tiempo de palabra e interrupciones.`,
+  `Transcripción del ${debateName}: tiempo de palabra de cada candidato y quién interrumpe a quién.`,
+]);
 const plural = (count: number, one: string, many: string) => `${number(count)} ${count === 1 ? one : many}`;
 const cut = (text: string, size: number) => (text.length <= size ? text : `${text.slice(0, size).replace(/\s+\S*$/, '')}…`);
 
@@ -193,7 +199,7 @@ const ASIDE_WORDS = 15;
 
 <BaseLayout
   election={election}
-  title={`${debate.title}: transcripción e interrupciones`}
+  title={fitTitle([`${debate.title}: transcripción e interrupciones`, `${debate.title}: transcripción`, debate.title])}
   description={metaDescription}
   noindex={debate.published === false}
   image={SECTION_SHARE_IMAGES.debates}

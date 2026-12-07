@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { allUnifiedParties, unifiedPartyById } from './all-parties';
 
 describe('allUnifiedParties', () => {
+  it('merges PDeCAT-E-CiU (2023 results) with its program `pdecat-espai-ciu`', () => {
+    const pdecat = unifiedPartyById('pdecat-espai-ciu');
+    expect(pdecat).toBeDefined();
+    expect(allUnifiedParties().parties.filter((p) => p.acronym.toUpperCase().startsWith('PDECAT'))).toHaveLength(1);
+  });
+
   it('merges SALF (2026 general) and AGRUPACIÓN DE ELECTORES "SE ACABÓ LA FIESTA" (2024 European)', () => {
     const { parties } = allUnifiedParties();
     const salf = unifiedPartyById('salf');

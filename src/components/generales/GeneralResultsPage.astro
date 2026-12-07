@@ -22,6 +22,8 @@ import { DUO_FOOT_BAND, duoGradientId, duoPairs } from '@/lib/party-paint';
 import { DEFAULT_ELECTION_ID, withElectionBase } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
 import { getGeneralElection } from '@/lib/general-election';
+import { generalResultsAnswer } from '@/lib/results-answer';
+import { resultsDatasetStructuredData } from '@/lib/structured-data';
 
 interface Props {
   electionId?: string;
@@ -161,6 +163,28 @@ const senateSeats = senateElectedSeats + SENATE_AUTONOMOUS_SEATS;
 const senateMajority = Math.floor(senateSeats / 2) + 1;
 // A past election (not the one of the site now) is an archive: its texts speak in the past, with no «tonight».
 const isArchive = ctx.id !== DEFAULT_ELECTION_ID;
+// The answer sentence (who won, with how many seats, on what date): the HTML of the page has no other result.
+const summary = isComingSoon ? null : generalResultsAnswer(ctx.id, election.longDate, CONGRESS_SEATS);
+const answer = summary?.answer ?? '';
+const updatedText = summary?.updatedAt
+  ? new Date(summary.updatedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })
+  : '';
+const pageDescription = hasSenate
+  ? `Resultados del Congreso y del Senado del ${election.shortName}: escaños, senadores, votos y participación por partido, provincia, municipio y distrito.${isComingSoon ? ' Hasta que se publiquen aquí, el recuento está en la web oficial.' : ''}`
+  : `Resultados definitivos del Congreso de los Diputados del ${election.shortName} (${election.longDate}): escaños, votos y participación por partido y provincia.`;
+// The data of the page for Google Dataset Search and the AI assistants: source, license and date.
+const datasetData = summary
+  ? resultsDatasetStructuredData(Astro.site!, {
+      name: `Resultados de las elecciones generales del ${election.longDate}`,
+      description: answer ? `${answer} ${pageDescription}` : pageDescription,
+      path: routes.results(),
+      date: election.date,
+      place: 'España',
+      source: resultsConfig.source,
+      updatedAt: summary.updatedAt,
+      files: [{ path: withBase(resultsConfig.feedUrl), format: 'application/json' }],
+    })
+  : undefined;
 // The dates of the official count, from the calendar of the election: «, del 4 al 7 de diciembre».
 const countEvent = ctx.calendar.events.find((event) => event.id === 'escrutinio-general');
 const dayMonth = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
@@ -176,9 +200,8 @@ const duos = duoPairs(resultsParties);
   title={`Resultados de las elecciones generales (${election.shortName})`}
   election={election}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.results : undefined}
-  description={hasSenate
-    ? `Resultados del Congreso y del Senado del ${election.shortName}: escaños, senadores, votos y participación por partido, provincia, municipio y distrito.${isComingSoon ? ' Hasta que se publiquen aquí, el recuento está en la web oficial.' : ''}`
-    : `Resultados definitivos del Congreso de los Diputados del ${election.shortName} (${election.longDate}): escaños, votos y participación por partido y provincia.`}
+  description={pageDescription}
+  structuredData={datasetData}
 >
   {duos.length > 0 && (
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -196,6 +219,7 @@ const duos = duoPairs(resultsParties);
     <div class="container">
       <Tag variant="ink">{hasSenate ? `Congreso · ${CONGRESS_SEATS} escaños · Senado · ${senateElectedSeats} senadores` : `Congreso · ${CONGRESS_SEATS} escaños · ${election.shortName}`}</Tag>
       <h1 class="headline">Resultados</h1>
+      {answer && <p class="page-hero__answer">{answer}</p>}
       <p class="page-hero__lede">
         {hasSenate
           ? isArchive
@@ -205,6 +229,8 @@ const duos = duoPairs(resultsParties);
       </p>
       <p class="status">
         {isArchive ? 'Datos' : 'Estado actual'}: <b id="live-label">{isComingSoon ? 'Próximamente' : resultsConfig.status === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'}</b>
+        {' · '}Fuente: <a href={resultsConfig.source.url} rel="noopener">{resultsConfig.source.name}</a>
+        {updatedText && <>{' · '}Actualizado el <time datetime={summary!.updatedAt}>{updatedText}</time></>}
       </p>
     </div>
   </section>
@@ -3575,6 +3601,7 @@ const duos = duoPairs(resultsParties);
   .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 32px 0; }
   .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
   .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
+  .page-hero__answer { font-size: 1.375rem; font-weight: 700; max-width: 60ch; margin: 0 0 var(--space-3); }
 
   .status { margin: var(--space-4) 0 0; font-weight: 600; }
 

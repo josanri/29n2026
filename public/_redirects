@@ -1,15 +1,52 @@
+# Cloudflare applies these redirects before the Worker, so they cost nothing.
+# Static rules first, rules with «*» last. Cloudflare counts each rule after the first «*» as dynamic,
+# and it ignores the dynamic rules after number 100.
+
+# ---- Static rules ----
+
+# Years with no page of their own.
 /2026 /2026/generales/ 302
 /2026/ /2026/generales/ 302
 /2027 / 302
 /2027/ / 302
 
-# Old addresses. The Worker answered them before (with a 404 or a 301), and each request counted against its quota.
-# Cloudflare applies these redirects before the Worker, so they cost nothing.
+# Before the site had more than one election, the 2026 pages lived at the root.
+# LEGACY_PARTY in worker/index.ts redirects the parties.
+/buscar /2026/generales/buscar/ 301
+/buscar/ /2026/generales/buscar/ 301
+/calendario /2026/generales/calendario/ 301
+/calendario.ics /2026/generales/calendario.ics 301
+/calendario/ /2026/generales/calendario/ 301
+/categorias /2026/generales/categorias/ 301
+/categorias/ /2026/generales/categorias/ 301
+/debate /2026/generales/debates/ 301
+/debate/ /2026/generales/debates/ 301
+/debates /2026/generales/debates/ 301
+/debates/ /2026/generales/debates/ 301
+/encuestas /2026/generales/encuestas/ 301
+/encuestas/ /2026/generales/encuestas/ 301
+/info /2026/generales/info/ 301
+/info/ /2026/generales/info/ 301
+/novedades.xml /2026/generales/novedades.xml 301
+/resultados /2026/generales/resultados/ 301
+/resultados/ /2026/generales/resultados/ 301
+/simulador /2026/generales/simulador/ 301
+/simulador/ /2026/generales/simulador/ 301
+/sin-siglas /2026/generales/tests/sin-siglas/ 301
+/sin-siglas/ /2026/generales/tests/sin-siglas/ 301
+/tests /2026/generales/tests/ 301
+/tests/ /2026/generales/tests/ 301
+/tests/sin-siglas /2026/generales/tests/sin-siglas/ 301
+/tests/sin-siglas/ /2026/generales/tests/sin-siglas/ 301
+/tests/temas /2026/generales/tests/temas/ 301
+/tests/temas/ /2026/generales/tests/temas/ 301
+
 # Before the site served every election from the root, the shared icons lived under /2026/generales/.
 /2026/generales/favicon-192.png /favicon-192.png 301
 /2026/generales/favicon.ico /favicon.ico 301
 /2026/generales/favicon.svg /favicon.svg 301
 /2026/generales/apple-touch-icon.png /apple-touch-icon.png 301
+
 # The party pages moved from /2026/generales/<party>/ to /2026/generales/partidos/<party>/.
 # LEGACY_PARTY in worker/index.ts still redirects a party that is not on this list.
 /2026/generales/acord-progres-mallorca /2026/generales/partidos/acord-progres-mallorca/ 301
@@ -79,8 +116,14 @@
 /2026/generales/upn /2026/generales/partidos/upn/ 301
 /2026/generales/vlc /2026/generales/partidos/vlc/ 301
 /2026/generales/vox /2026/generales/partidos/vox/ 301
-# Keep the rules with «*» at the end. Cloudflare counts each rule after the first of them as dynamic,
-# and it ignores the dynamic rules after number 100.
+
+# ---- Rules with «*» ----
+
+# Old addresses at the root.
+/categorias/* /2026/generales/categorias/:splat 301
+/debates/* /2026/generales/debates/:splat 301
+
+# Party pages.
 /2026/generales/acord-progres-mallorca/* /2026/generales/partidos/acord-progres-mallorca/:splat 301
 /2026/generales/adelante/* /2026/generales/partidos/adelante/:splat 301
 /2026/generales/agenda-valenciana/* /2026/generales/partidos/agenda-valenciana/:splat 301
@@ -102,8 +145,8 @@
 /2026/generales/drago-canarias/* /2026/generales/partidos/drago-canarias/:splat 301
 /2026/generales/eaj-pnv/* /2026/generales/partidos/eaj-pnv/:splat 301
 /2026/generales/eguzkilore/* /2026/generales/partidos/eguzkilore/:splat 301
-/2026/generales/eh-bildu/* /2026/generales/partidos/eh-bildu/:splat 301
 /2026/generales/eh-bildu-erc/* /2026/generales/partidos/eh-bildu-erc/:splat 301
+/2026/generales/eh-bildu/* /2026/generales/partidos/eh-bildu/:splat 301
 /2026/generales/eivissa-al-senat/* /2026/generales/partidos/eivissa-al-senat/:splat 301
 /2026/generales/elak-pcte/* /2026/generales/partidos/elak-pcte/:splat 301
 /2026/generales/erc/* /2026/generales/partidos/erc/:splat 301
@@ -148,3 +191,7 @@
 /2026/generales/upn/* /2026/generales/partidos/upn/:splat 301
 /2026/generales/vlc/* /2026/generales/partidos/vlc/:splat 301
 /2026/generales/vox/* /2026/generales/partidos/vox/:splat 301
+
+# PDeCAT-E-CiU: the results of 2023 and its program are one party (canonicalId in src/lib/all-parties.ts).
+/partidos/pdecat-e-ciu/* /partidos/pdecat-espai-ciu/:splat 301
+/partidos/pdecat-e-ciu /partidos/pdecat-espai-ciu/ 301

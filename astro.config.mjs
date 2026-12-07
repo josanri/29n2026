@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -40,12 +40,28 @@ const electionModules = {
 
 const MEASURE_MD_ROUTE = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)\/index\.md$/;
 const MEASURE_PAGE_ROUTE = /^(.*)\/partidos\/([a-z0-9-]+)\/medidas\/(\d+)(\/?)$/;
-const LEGACY_PARTY_ROUTE = /^(\/2026\/generales)\/([a-z0-9-]+)(\/.*)?$/;
+const LEGACY_PARTY_ROUTE = /^(\/2026\/generales)?\/([a-z0-9-]+)(\/.*)?$/;
 const LEGACY_PARTY_IDS = new Set(
   readdirSync(join(ELECTION_MODULES_DIR, 'programas'))
     .filter((name) => name.endsWith('.json'))
     .map((name) => name.slice(0, -'.json'.length)),
 );
+/**
+ * A built page that the sitemap leaves out, because a search engine must not index it:
+ * - it only redirects (`Astro.redirect`): Google reports it as «Página con redirección»;
+ * - it says `noindex` (for example, a page with no content yet);
+ * - its canonical address is another page (an old id of a party): Google reports it as «Página alternativa».
+ */
+const isNotIndexablePage = (/** @type {string} */ url) => {
+  const pathname = new URL(url).pathname;
+  const path = decodeURIComponent(pathname).slice(BASE_PATH.replace(/\/$/, '').length);
+  const file = join(fileURLToPath(new URL('./dist/', import.meta.url)), path, 'index.html');
+  if (!existsSync(file)) return false;
+  const html = readFileSync(file, 'utf8');
+  if (html.includes('http-equiv="refresh"') || /<meta name="robots" content="noindex/.test(html)) return true;
+  const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+  return canonical !== undefined && new URL(canonical, url).pathname !== pathname;
+};
 const STATIC_MUNICIPAL_SLUGS = new Set(['municipio', 'municipios', 'calendario', 'datos']);
 
 /**
@@ -67,7 +83,7 @@ const workerRoutesDev = {
           // Redirect legacy party URLs (`/2026/generales/<party>/...` → `/2026/generales/partidos/<party>/...`).
           const legacyPartyMatch = LEGACY_PARTY_ROUTE.exec(url.pathname);
           if (legacyPartyMatch && LEGACY_PARTY_IDS.has(legacyPartyMatch[2])) {
-            const [, base, party, rest = '/'] = legacyPartyMatch;
+            const [, base = '/2026/generales', party, rest = '/'] = legacyPartyMatch;
             res.statusCode = 301;
             res.setHeader('Location', `${base}/partidos/${party}${rest}${url.search}`);
             res.end();
@@ -180,6 +196,7 @@ export default defineConfig({
       // la búsqueda es una herramienta y el sistema de diseño es una página oculta: no se indexan
       // «/sin-siglas/» es la dirección antigua del test: solo redirige a «/tests/sin-siglas/»
       filter: (page) =>
+        !isNotIndexablePage(page) &&
         !page.endsWith('/buscar/') &&
         !page.endsWith('/municipio/') &&
         !page.includes('/design-system') &&

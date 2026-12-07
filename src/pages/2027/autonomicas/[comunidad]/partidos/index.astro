@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { regionalElections2027, type RegionalElection2027 } from '@/lib/regional-elections';
+import { fitTitle } from '@/lib/seo';
 
 export const getStaticPaths = () =>
   regionalElections2027.map((item) => ({ params: { comunidad: item.slug }, props: { item } }));
@@ -14,7 +15,7 @@ const currentGroups = [...congressGroups].sort((a, b) => b.seats2023 - a.seats20
 ---
 
 <BaseLayout
-  title={`Partidos · ${election.name}`}
+  title={fitTitle([`Partidos · ${election.name}`, `Partidos · ${election.place} ${election.year}`])}
   description={`Partidos políticos, candidaturas y programas de las ${election.name.toLowerCase()} del ${election.longDate}.`}
   election={election}
 >

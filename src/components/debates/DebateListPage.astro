@@ -1,4 +1,5 @@
 ---
+import { electionPageTitle } from '@/lib/seo';
 /**
  * Lista de los debates del sitio. Cada uno tiene su página con la transcripción, las gráficas y el filtro.
  * Un debate nuevo aparece aquí solo con añadir su archivo a `src/data/<año>/generales/debates/`.
@@ -30,7 +31,7 @@ const clock = (seconds: number) => {
 };
 ---
 
-<BaseLayout election={election} title="Debates" description="Transcripciones de los debates electorales, con cada interrupción marcada y el tiempo de palabra de cada candidato." image={SECTION_SHARE_IMAGES.debates}>
+<BaseLayout election={election} title={electionPageTitle('Debates', election)} description={`Transcripciones de los debates de las ${election.name.toLowerCase()} del ${election.longDate}, con cada interrupción marcada y el tiempo de palabra de cada candidato.`} image={SECTION_SHARE_IMAGES.debates}>
   <section class="page-hero">
     <div class="container">
       <Tag variant="ink">Transcripciones</Tag>

@@ -14,7 +14,7 @@ import SiteHeader from '@/components/layout/SiteHeader.astro';
 import SiteFooter from '@/components/layout/SiteFooter.astro';
 import Tooltip from '@/components/ui/Tooltip.astro';
 import { partyHighlightStyle, partyScaleStyle, readableTextColor, sphereStyle } from '@/lib/color';
-import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE, FEED_TITLE, SITE_NAME, THEME_STORAGE_KEY, X_HANDLE, type ShareImage } from '@/lib/site';
+import { DEFAULT_DESCRIPTION, DEFAULT_SHARE_IMAGE, FEED_TITLE, SITE_NAME, THEME_STORAGE_KEY, TITLE_MAX, X_HANDLE, type ShareImage } from '@/lib/site';
 import { routes, routesFor } from '@/lib/routes';
 import { jsonLdText } from '@/lib/structured-data';
 import { election as defaultElection } from '@eleccion/eleccion';
@@ -70,7 +70,9 @@ const activeImage = image ?? (hasElectionShareImage ? DEFAULT_SHARE_IMAGE : (day
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
 // The Markdown version is the file `index.md` next to the page (see `src/lib/markdown/shared.ts`).
 const markdownHref = `${Astro.url.pathname.replace(/\/$/, '')}/index.md`;
-const fullTitle = title.startsWith(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+// The name of the site goes after the title only when the search results show it whole (see `TITLE_MAX`).
+const fullTitle =
+  title.startsWith(SITE_NAME) || title.length + ` | ${SITE_NAME}`.length > TITLE_MAX ? title : `${title} | ${SITE_NAME}`;
 // A link preview needs the full URL of its picture.
 const imagePath = image ? electionRoutes.asset(image.path) : hasElectionShareImage ? electionRoutes.asset(activeImage.path) : routes.rootAsset(activeImage.path);
 const imageUrl = new URL(imagePath, Astro.site).href;

@@ -6,6 +6,8 @@ import { TERRITORY_BY_SLUG } from '@/data/archivo/comunidades';
 import { REGIONAL_REFERENDUMS, type RegionalReferendum } from '@/data/archivo/referendums-autonomicos';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { geography } from '@/lib/geography';
+import { fitDescription, fitTitle } from '@/lib/seo';
+import { resultsDatasetStructuredData } from '@/lib/structured-data';
 
 export function getStaticPaths() {
   return REGIONAL_REFERENDUMS.map((entry) => ({
@@ -27,6 +29,8 @@ interface Props {
 const { entry, siblings } = Astro.props;
 const decimal = (value: number) => value.toFixed(2).replace('.', ',');
 const approved = entry.yes > entry.no;
+// The answer sentence at the top (see `src/lib/results-answer.ts`).
+const answer = `Ganó el ${approved ? 'sí' : 'no'} en el ${entry.name.charAt(0).toLowerCase()}${entry.name.slice(1)} del ${formatLongDate(entry.date)}, con el ${decimal(approved ? entry.yesShare : entry.noShare)} % de los votos válidos. Votó el ${decimal(entry.turnout)} % del censo.`;
 
 const rows = [
   { label: 'SÍ', votes: entry.yes, share: entry.yesShare, color: 'var(--color-answer-yes)', text: 'var(--color-on-answer)' },
@@ -75,8 +79,19 @@ const viewBox = (() => {
 ---
 
 <BaseLayout
-  title={`${entry.name} · Resultados`}
-  description={`Resultados oficiales del ${entry.name} (${formatLongDate(entry.date)}): SÍ ${decimal(entry.yesShare)} %, NO ${decimal(entry.noShare)} %, participación ${decimal(entry.turnout)} %.`}
+  title={fitTitle([entry.name, `Referéndum en ${entry.communityName} (${entry.year})`], ' · Resultados')}
+  description={fitDescription([
+    `Resultados oficiales del ${entry.name} (${formatLongDate(entry.date)}): SÍ ${decimal(entry.yesShare)} %, NO ${decimal(entry.noShare)} %, participación ${decimal(entry.turnout)} %.`,
+    `Resultados del referéndum en ${entry.communityName} del ${formatLongDate(entry.date)}: SÍ ${decimal(entry.yesShare)} %, NO ${decimal(entry.noShare)} %, participación ${decimal(entry.turnout)} %.`,
+  ])}
+  structuredData={resultsDatasetStructuredData(Astro.site!, {
+    name: `Resultados: ${entry.name} (${formatLongDate(entry.date)})`,
+    description: answer,
+    path: Astro.url.pathname,
+    date: entry.date,
+    place: entry.communityName,
+    source: { name: entry.boeRef.replace(/^JEC\b/,'Junta Electoral Central') },
+  })}
   canonicalPath={`/${entry.year}/referendum-autonomico/${entry.communitySlug}/resultados/`}
   hub
 >
@@ -95,6 +110,7 @@ const viewBox = (() => {
 
       <h1 class="headline">{entry.name}</h1>
       <p class="arch-hero__date">{formatLongDate(entry.date)} · Fuente: {entry.boeRef}</p>
+      <p class="arch-hero__answer">{answer}</p>
       <p class="arch-hero__question"><span>Pregunta</span> «{entry.question}»</p>
 
       <dl class="kpis">
@@ -198,6 +214,7 @@ const viewBox = (() => {
   .arch-hero__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .arch-back { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-sm); font-weight: 700; text-decoration: none; color: var(--color-ink); }
   .arch-hero__date { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .arch-hero__answer { max-width: 60ch; margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: 700; }
   .arch-hero__question { margin: 0 0 var(--space-5); max-width: 60ch; }
   .arch-hero__question span { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); margin-right: var(--space-2); }
 

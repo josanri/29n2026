@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { electionPageTitle } from '@/lib/seo';
 import MeasureCard from '@/components/measures/MeasureCard.astro';
 import BarList from '@/components/charts/BarList.astro';
 import Button from '@/components/ui/Button.astro';
@@ -42,7 +43,9 @@ const nextCategory = categories[(categories.findIndex((item) => item.id === cate
 ---
 
 <BaseLayout
-  title={category.name}
+  title={electionPageTitle(category.name, election)}
+  // A category with no measure in this election (some of 1977) is an empty page: it is not indexed.
+  noindex={publishedMeasures.length === 0}
   description={`Medidas sobre ${category.name.toLowerCase()} en los programas electorales del ${election.shortName}.`}
   election={election}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.categories : undefined}
