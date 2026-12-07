@@ -6,17 +6,22 @@ Datos descargados el 6 de diciembre de 2026. `scripts/build_autonomicas_archive.
 | --- | --- | --- |
 | Aragón | [Open Data Aragón](https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico) | CC BY 4.0 |
 | Castilla y León (1983, votos por mesa) | [Datos abiertos Junta de Castilla y León](https://datos.gob.es/es/catalogo/a07002862-datos-basicos-de-elecciones-a-las-cortes) | CC BY 4.0 |
-| Castilla y León (1987–2026, resultados oficiales) | [Junta Electoral de CyL](https://juntaelectoral.ccyl.es/resultadoselectorales.html) · BOCYL | Publicación oficial; se cita la fuente |
+| Castilla y León (1987–2026, resultados oficiales) | [Junta Electoral de CyL](https://juntaelectoral.ccyl.es/resultadoselectorales.html) · BOCYL | Acto oficial: sin propiedad intelectual (art. 13 LPI); se cita la fuente |
 | País Vasco | [Open Data Euskadi · Procesos electorales](https://hauteskundeak.euskadi.eus/informacion/descargas-de-ficheros-de-resultados-de-elecciones/webelec00-content/es/) | Reconocimiento de autoría ([aviso legal](https://www.euskadi.eus/gobierno-vasco/-/informacion-legal-opendata/)) |
 | Cataluña | [Dades obertes gencat · Processos electorals](https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr) | [Llicència oberta d'ús d'informació - Catalunya](https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/) |
 | Cantabria | [ICANE](https://datos.icane.es/en_GB/dataset/elecciones-regional) | No declarada en el conjunto; se cita la fuente |
 | Ceuta y Melilla | [Infoelectoral](https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/) (Ministerio del Interior) | CC BY 4.0 (aviso legal de Infoelectoral) |
-| Andalucía 2026 | [Resultados Elecciones Andalucía](https://resultadoseleccionesandalucia.es/) (CSV de datos abiertos) | [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/) ([aviso legal](https://resultadoseleccionesandalucia.es/aviso-legal.html); habla de los «textos» del portal) |
-| Andalucía 1982–2022 | Memorias del Parlamento de Andalucía y BOJA | No declarada; se cita la fuente |
-| Galicia, Comunidad de Madrid, Comunitat Valenciana | IGE, BOCM, ARGOS / DOGV | No comprobada: las páginas de la fuente no se pudieron leer o no declaran licencia. Los portales de datos abiertos de Galicia (CC BY-SA 4.0) y de Madrid (CC BY 4.0) no son la fuente de estos datos |
+| Andalucía 2026 | [Resultados Elecciones Andalucía](https://resultadoseleccionesandalucia.es/) (CSV de datos abiertos) | [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/) ([aviso legal](https://resultadoseleccionesandalucia.es/aviso-legal.html)). La página muestra la fórmula que pide: «Información obtenida del Portal de la Junta de Andalucía» |
+| Andalucía 2012–2022 | Junta Electoral de Andalucía (BOJA) | Acto oficial: sin propiedad intelectual ([art. 13 LPI](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)); se cita la junta y el boletín |
+| Andalucía 1982–2008 | Memorias de resultados del Parlamento de Andalucía | Pendiente: las [normas de uso](https://www.parlamentodeandalucia.es/web/guest/normas-de-uso) del Parlamento reservan todos los derechos de su portal. Las cifras no coinciden con las del SIEL de la Junta (`resultadoseleccionesandalucia.es`, CC BY 3.0 ES), que tiene todas las elecciones desde 1982: hay que decidir de qué fuente se toman |
+| Galicia 2024 | [Xunta Electoral de Galicia, DOG núm. 47, 06/03/2024](https://www.xunta.gal/dog/Publicados/2024/20240306/AnuncioG2453-050324-1_es.html) | Acto oficial (art. 13 LPI). El IGE y el portal de la Xunta permiten además reutilizar citando la fuente ([aviso legal](https://www.xunta.gal/aviso-legal-do-portal-da-xunta)) |
+| Comunidad de Madrid 2023 | [Junta Electoral Provincial de Madrid, BOCM núm. 136, 09/06/2023](https://www.bocm.es/bocm-20230609-72) | Acto oficial (art. 13 LPI) |
+| Comunitat Valenciana 2023 | [Junta Electoral de la Comunitat Valenciana, DOGV núm. 9618, 15/06/2023](https://dogv.gva.es/datos/2023/06/15/pdf/2023_6826.pdf) | Acto oficial (art. 13 LPI) |
 
 Notas de método:
 
 - Castilla y León 2011, 2015 y 2019 se tomaron de las resoluciones de la Junta Electoral del BOCYL (`oficial.json`). 1987–2007 se leyeron de PDF escaneados con OCR y revisión visual; 2022 y 2026 se leyeron de los anexos del BOCYL. 1983 (sin voto CERA, que se creó en 1985) se calcula con D'Hondt provincial a partir de los votos por mesa de la Junta.
 - En `oficial.json` constan los partidos con escaño y los de más del 1 % de los votos válidos que se pudieron leer.
 - Cantabria: votos válidos = votos totales - votos nulos, porque las columnas de partidos del ICANE no recogen todas las candidaturas menores.
+
+- Comprobación de las cifras tecleadas a mano (07-12-2026): Madrid 2023 coincide con el BOCM salvo el censo, corregido a 5.211.710; Galicia 2024 coincide con el DOG salvo los votos válidos, corregidos a 1.501.857; la Comunitat Valenciana 2023 coincide con el DOGV (el censo es la suma de las tres provincias).
