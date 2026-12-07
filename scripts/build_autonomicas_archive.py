@@ -962,6 +962,15 @@ SOURCE_LICENSES = {
                   'url': 'https://datos.icane.es/en_GB/dataset/elecciones-regional',
                   'attribution': 'ICANE · Instituto Cántabro de Estadística (datos.icane.es); el conjunto no declara una licencia concreta'},
 }
+# Ceuta y Melilla: datos de Infoelectoral (Ministerio del Interior), CC BY 4.0 según su aviso legal.
+INFOELECTORAL_LICENSE = {'name': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/deed.es',
+                         'attribution': 'Ministerio del Interior · Infoelectoral, licencia CC BY 4.0'}
+SOURCE_LICENSES['ceuta'] = INFOELECTORAL_LICENSE
+SOURCE_LICENSES['melilla'] = INFOELECTORAL_LICENSE
+# Andalucía 2026: CSV de resultadoseleccionesandalucia.es; su aviso legal da los contenidos con CC BY 3.0 ES.
+# Los años anteriores salen de las memorias del Parlamento y del BOJA, que no declaran licencia: no llevan ninguna.
+ANDALUCIA_OPEN_DATA_LICENSE = {'name': 'CC BY 3.0 ES', 'url': 'https://creativecommons.org/licenses/by/3.0/es/',
+                               'attribution': 'Junta de Andalucía · Resultados Elecciones Andalucía, licencia CC BY 3.0 ES'}
 BOCYL_LICENSE = {'name': 'Publicación oficial (BOCYL), reutilizable citando la fuente',
                  'url': 'https://bocyl.jcyl.es/',
                  'attribution': 'Junta Electoral de Castilla y León · Boletín Oficial de Castilla y León'}
@@ -969,6 +978,8 @@ BOCYL_LICENSE = {'name': 'Publicación oficial (BOCYL), reutilizable citando la 
 
 def attach_license(el: dict) -> None:
     lic = SOURCE_LICENSES.get(el['communitySlug'])
+    if el['communitySlug'] == 'andalucia' and el['sourceName'].startswith('Resultados Elecciones Andalucía'):
+        lic = ANDALUCIA_OPEN_DATA_LICENSE
     if lic is None:
         return
     if el['communitySlug'] == 'castilla-y-leon' and el['sourceName'].startswith('Junta Electoral'):
