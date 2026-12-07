@@ -23,7 +23,7 @@ import { DEFAULT_ELECTION_ID, withElectionBase } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
 import { getGeneralElection } from '@/lib/general-election';
 import { generalResultsAnswer } from '@/lib/results-answer';
-import { resultsDatasetStructuredData } from '@/lib/structured-data';
+import { INFOELECTORAL_LICENSE, resultsDatasetStructuredData } from '@/lib/structured-data';
 
 interface Props {
   electionId?: string;
@@ -181,6 +181,7 @@ const datasetData = summary
       date: election.date,
       place: 'España',
       source: resultsConfig.source,
+      license: INFOELECTORAL_LICENSE,
       updatedAt: summary.updatedAt,
       files: [{ path: withBase(resultsConfig.feedUrl), format: 'application/json' }],
     })
