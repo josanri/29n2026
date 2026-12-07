@@ -8,50 +8,50 @@
   "date": "1991-05-26",
   "name": "Elecciones a las Cortes de Aragón 1991",
   "shortName": "Aragón 1991",
-  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
-  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
-  "census": 955074,
-  "voters": 616545,
-  "turnout": 64.55,
-  "partyVotes": 598847,
-  "valid": 612223,
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 80, 01/07/1991)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=489831992424",
+  "census": 959596,
+  "voters": 617848,
+  "turnout": 64.39,
+  "partyVotes": 600209,
+  "valid": 613545,
   "parties": [
     {
       "acronym": "PSOE",
       "name": "Partido Socialista Obrero Español",
-      "votes": 246617,
-      "share": 40.28,
+      "votes": 247485,
+      "share": 40.34,
       "seats": 30,
       "color": "#e30613"
     },
     {
       "acronym": "PAR",
       "name": "Partido Aragones",
-      "votes": 151377,
-      "share": 24.73,
+      "votes": 151420,
+      "share": 24.68,
       "seats": 17,
       "color": "#ffb812"
     },
     {
       "acronym": "PP",
       "name": "Partido Popular",
-      "votes": 126840,
-      "share": 20.72,
+      "votes": 126892,
+      "share": 20.68,
       "seats": 17,
       "color": "#1d84ce"
     },
     {
       "acronym": "CHA-IU",
       "name": "Convergencia Alternativa De Aragon - Izquierda Unida",
-      "votes": 41081,
-      "share": 6.71,
+      "votes": 41367,
+      "share": 6.74,
       "seats": 3,
       "color": "#ad0017"
     },
     {
       "acronym": "CDS",
       "name": "Centro Democratico Y Social",
-      "votes": 18924,
+      "votes": 18929,
       "share": 3.09,
       "seats": 0,
       "color": "#2ea44f"
@@ -59,16 +59,16 @@
     {
       "acronym": "CHA",
       "name": "Chunta Aragonesista",
-      "votes": 14008,
-      "share": 2.29,
+      "votes": 14116,
+      "share": 2.3,
       "seats": 0,
       "color": "#ad0017"
     }
   ],
   "license": {
-    "name": "CC BY 4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Aragón · Boletín Oficial de Aragón (BOA)",
     "downloadedOn": "2026-12-06"
   }
 }

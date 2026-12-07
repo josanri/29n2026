@@ -1,0 +1,176 @@
+{
+ "_fuente": "Acuerdos y resoluciones de la Junta Electoral de Aragón publicados en el BOA (resumen de resultados, cuadros I y II). Cada año lleva su boletín en sourceName y el PDF en sourceUrl. Los años con 'parties' sustituyen a los datos abiertos de Open Data Aragón, que en 1991-2003 no coinciden con el BOA; los demás años coinciden y solo citan el boletín. Constan los partidos con escaño y los de más del 1 % de los votos válidos. 1983 y 1987 no están aquí: el BOA publicó solo las actas provinciales y no dan todos los totales (ver LICENCIAS.md).",
+ "2026": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 38, 25/02/2026)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1437358090606"
+ },
+ "2023": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 115, 19/06/2023)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1282779080505"
+ },
+ "2019": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 112, 12/06/2019)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1076905222828"
+ },
+ "2015": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 108, 09/06/2015)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=859084765555"
+ },
+ "2011": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 109, 06/06/2011)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=601897850404"
+ },
+ "2007": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 72, 18/06/2007)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=204935031212"
+ },
+ "2003": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 74, 20/06/2003)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=381173755453",
+  "census": 1019644,
+  "voters": 717457,
+  "valid": 712844,
+  "blank": 14874,
+  "null": 4613,
+  "parties": [
+   {
+    "name": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+    "votes": 270468,
+    "seats": 27
+   },
+   {
+    "name": "PARTIDO POPULAR",
+    "votes": 219058,
+    "seats": 22
+   },
+   {
+    "name": "CHUNTA ARAGONESISTA",
+    "votes": 97763,
+    "seats": 9
+   },
+   {
+    "name": "PARTIDO ARAGONES",
+    "votes": 79670,
+    "seats": 8
+   },
+   {
+    "name": "COALICION IZQUIERDA UNIDA",
+    "votes": 21795,
+    "seats": 1
+   }
+  ]
+ },
+ "1999": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 83, 02/07/1999)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=3222941715",
+  "census": 1017735,
+  "voters": 657464,
+  "valid": 652810,
+  "blank": 13599,
+  "null": 4654,
+  "parties": [
+   {
+    "name": "PARTIDO POPULAR",
+    "votes": 249458,
+    "seats": 28
+   },
+   {
+    "name": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+    "votes": 201117,
+    "seats": 23
+   },
+   {
+    "name": "PARTIDO ARAGONES",
+    "votes": 86519,
+    "seats": 10
+   },
+   {
+    "name": "CHUNTA ARAGONESISTA",
+    "votes": 72101,
+    "seats": 5
+   },
+   {
+    "name": "COALICION IZQUIERDA UNIDA",
+    "votes": 25040,
+    "seats": 1
+   }
+  ]
+ },
+ "1995": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 74, 21/06/1995)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=454569373625",
+  "census": 993975,
+  "voters": 706954,
+  "valid": 702744,
+  "blank": 11098,
+  "null": 4210,
+  "parties": [
+   {
+    "name": "PARTIDO POPULAR",
+    "votes": 263524,
+    "seats": 27
+   },
+   {
+    "name": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+    "votes": 180728,
+    "seats": 19
+   },
+   {
+    "name": "PARTIDO ARAGONES",
+    "votes": 143573,
+    "seats": 14
+   },
+   {
+    "name": "COALICION IZQUIERDA UNIDA",
+    "votes": 64685,
+    "seats": 5
+   },
+   {
+    "name": "CHUNTA ARAGONESISTA",
+    "votes": 34077,
+    "seats": 2
+   }
+  ]
+ },
+ "1991": {
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 80, 01/07/1991)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=489831992424",
+  "census": 959596,
+  "voters": 617848,
+  "valid": 613545,
+  "blank": 7981,
+  "null": 4303,
+  "parties": [
+   {
+    "name": "PARTIDO SOCIALISTA OBRERO ESPAÑOL",
+    "votes": 247485,
+    "seats": 30
+   },
+   {
+    "name": "PARTIDO ARAGONES",
+    "votes": 151420,
+    "seats": 17
+   },
+   {
+    "name": "PARTIDO POPULAR",
+    "votes": 126892,
+    "seats": 17
+   },
+   {
+    "name": "CONVERGENCIA ALTERNATIVA DE ARAGON - IZQUIERDA UNIDA",
+    "votes": 41367,
+    "seats": 3
+   },
+   {
+    "name": "CENTRO DEMOCRATICO Y SOCIAL",
+    "votes": 18929,
+    "seats": 0
+   },
+   {
+    "name": "CHUNTA ARAGONESISTA",
+    "votes": 14116,
+    "seats": 0
+   }
+  ]
+ }
+}
