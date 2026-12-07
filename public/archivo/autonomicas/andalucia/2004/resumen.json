@@ -8,45 +8,51 @@
   "date": "2004-03-14",
   "name": "Elecciones al Parlamento de Andalucía 2004",
   "shortName": "Andalucía 2004",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
-  "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
-  "turnout": 75.42,
-  "partyVotes": 4271935,
-  "valid": 4491541,
+  "sourceName": "Junta Electoral de Andalucía (BOJA núm. 62, 30/03/2004)",
+  "sourceUrl": "https://www.juntadeandalucia.es/boja/2004/62/d1.pdf",
+  "census": 6052012,
+  "voters": 4518545,
+  "turnout": 74.66,
+  "partyVotes": 4301023,
+  "valid": 4489172,
   "parties": [
     {
       "acronym": "PSOE-A",
       "name": "Partido Socialista Obrero Español de Andalucía",
-      "votes": 2267330,
-      "share": 50.48,
+      "votes": 2260545,
+      "share": 50.36,
       "seats": 61,
       "color": "#e30613"
     },
     {
       "acronym": "PP",
       "name": "Partido Popular",
-      "votes": 1450007,
-      "share": 32.28,
+      "votes": 1426774,
+      "share": 31.78,
       "seats": 37,
       "color": "#1d84ce"
     },
     {
       "acronym": "IULV-CA",
       "name": "Izquierda Unida Los Verdes - Convocatoria por Andalucía",
-      "votes": 277945,
-      "share": 6.19,
+      "votes": 337030,
+      "share": 7.51,
       "seats": 6,
       "color": "#a91e22"
     },
     {
       "acronym": "PA",
       "name": "Partido Andalucista",
-      "votes": 276653,
+      "votes": 276674,
       "share": 6.16,
       "seats": 5,
       "color": "#16a34a"
     }
-  ]
+  ],
+  "license": {
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)",
+    "downloadedOn": "2026-12-06"
+  }
 }

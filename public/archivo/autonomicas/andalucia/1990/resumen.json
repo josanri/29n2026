@@ -8,45 +8,51 @@
   "date": "1990-06-23",
   "name": "Elecciones al Parlamento de Andalucía 1990",
   "shortName": "Andalucía 1990",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
+  "sourceName": "Resultados Elecciones Andalucía (datos abiertos)",
   "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
-  "turnout": 55.25,
-  "partyVotes": 2721985,
-  "valid": 2821217,
+  "census": 5007675,
+  "voters": 2771384,
+  "turnout": 55.34,
+  "partyVotes": 2626751,
+  "valid": 2759065,
   "parties": [
     {
       "acronym": "PSOE-A",
       "name": "Partido Socialista Obrero Español de Andalucía",
-      "votes": 1400170,
-      "share": 49.63,
+      "votes": 1368576,
+      "share": 49.6,
       "seats": 62,
       "color": "#e30613"
     },
     {
       "acronym": "PP",
       "name": "Partido Popular",
-      "votes": 611732,
-      "share": 21.68,
+      "votes": 611903,
+      "share": 22.18,
       "seats": 26,
       "color": "#1d84ce"
     },
     {
       "acronym": "IULV-CA",
       "name": "Izquierda Unida - Convocatoria por Andalucía",
-      "votes": 380113,
-      "share": 13.47,
+      "votes": 349659,
+      "share": 12.67,
       "seats": 11,
       "color": "#a91e22"
     },
     {
       "acronym": "PA",
       "name": "Partido Andalucista",
-      "votes": 329970,
-      "share": 11.69,
+      "votes": 296613,
+      "share": 10.75,
       "seats": 10,
       "color": "#16a34a"
     }
-  ]
+  ],
+  "license": {
+    "name": "CC BY 3.0 ES",
+    "url": "https://creativecommons.org/licenses/by/3.0/es/",
+    "attribution": "Información obtenida del Portal de la Junta de Andalucía (Resultados Elecciones Andalucía)",
+    "downloadedOn": "2026-12-06"
+  }
 }

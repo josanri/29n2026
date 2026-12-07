@@ -8,19 +8,19 @@
   "date": "1994-06-12",
   "name": "Elecciones al Parlamento de Andalucía 1994",
   "shortName": "Andalucía 1994",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
-  "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
-  "turnout": 67.3,
+  "sourceName": "Junta Electoral de Andalucía (BOJA núm. 104, 09/07/1994)",
+  "sourceUrl": "https://www.juntadeandalucia.es/boja/1994/104/d1.pdf",
+  "census": 5389552,
+  "voters": 3626082,
+  "turnout": 67.28,
   "partyVotes": 3532060,
-  "valid": 3573594,
+  "valid": 3604191,
   "parties": [
     {
       "acronym": "PSOE-A",
       "name": "Partido Socialista Obrero Español de Andalucía",
       "votes": 1395131,
-      "share": 39.04,
+      "share": 38.71,
       "seats": 45,
       "color": "#e30613"
     },
@@ -28,7 +28,7 @@
       "acronym": "PP",
       "name": "Partido Popular",
       "votes": 1238252,
-      "share": 34.65,
+      "share": 34.36,
       "seats": 41,
       "color": "#1d84ce"
     },
@@ -36,7 +36,7 @@
       "acronym": "IULV-CA",
       "name": "Izquierda Unida Los Verdes - Convocatoria por Andalucía",
       "votes": 689815,
-      "share": 19.3,
+      "share": 19.14,
       "seats": 20,
       "color": "#a91e22"
     },
@@ -44,9 +44,15 @@
       "acronym": "PA",
       "name": "Coalición Andalucista - Poder Andaluz",
       "votes": 208862,
-      "share": 5.84,
+      "share": 5.79,
       "seats": 3,
       "color": "#16a34a"
     }
-  ]
+  ],
+  "license": {
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)",
+    "downloadedOn": "2026-12-06"
+  }
 }

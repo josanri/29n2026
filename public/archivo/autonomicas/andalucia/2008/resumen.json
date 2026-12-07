@@ -8,13 +8,13 @@
   "date": "2008-03-09",
   "name": "Elecciones al Parlamento de Andalucía 2008",
   "shortName": "Andalucía 2008",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
-  "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
+  "sourceName": "Junta Electoral de Andalucía (BOJA núm. 63, 01/04/2008)",
+  "sourceUrl": "https://www.juntadeandalucia.es/boja/2008/63/d1.pdf",
+  "census": 6231087,
+  "voters": 4528271,
   "turnout": 72.67,
-  "partyVotes": 4225749,
-  "valid": 4499682,
+  "partyVotes": 4226012,
+  "valid": 4499613,
   "parties": [
     {
       "acronym": "PSOE-A",
@@ -27,18 +27,24 @@
     {
       "acronym": "PP",
       "name": "Partido Popular",
-      "votes": 1730152,
-      "share": 38.46,
+      "votes": 1730154,
+      "share": 38.45,
       "seats": 47,
       "color": "#1d84ce"
     },
     {
       "acronym": "IULV-CA",
       "name": "Izquierda Unida Los Verdes - Convocatoria por Andalucía",
-      "votes": 317301,
-      "share": 7.05,
+      "votes": 317562,
+      "share": 7.06,
       "seats": 6,
       "color": "#a91e22"
     }
-  ]
+  ],
+  "license": {
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)",
+    "downloadedOn": "2026-12-06"
+  }
 }

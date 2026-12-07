@@ -8,45 +8,51 @@
   "date": "1996-03-03",
   "name": "Elecciones al Parlamento de Andalucía 1996",
   "shortName": "Andalucía 1996",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
-  "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
-  "turnout": 77.93,
-  "partyVotes": 4212605,
-  "valid": 4233987,
+  "sourceName": "Junta Electoral de Andalucía (BOJA núm. 38, 26/03/1996)",
+  "sourceUrl": "https://www.juntadeandalucia.es/boja/1996/38/d1.pdf",
+  "census": 5577567,
+  "voters": 4347193,
+  "turnout": 77.94,
+  "partyVotes": 4261399,
+  "valid": 4319972,
   "parties": [
     {
       "acronym": "PSOE-A",
       "name": "Partido Socialista Obrero Español de Andalucía",
-      "votes": 1901060,
-      "share": 44.9,
+      "votes": 1903160,
+      "share": 44.05,
       "seats": 52,
       "color": "#e30613"
     },
     {
       "acronym": "PP",
       "name": "Partido Popular",
-      "votes": 1462153,
-      "share": 34.53,
+      "votes": 1466980,
+      "share": 33.96,
       "seats": 40,
       "color": "#1d84ce"
     },
     {
       "acronym": "IULV-CA",
       "name": "Izquierda Unida Los Verdes - Convocatoria por Andalucía",
-      "votes": 597595,
-      "share": 14.12,
+      "votes": 603495,
+      "share": 13.97,
       "seats": 13,
       "color": "#a91e22"
     },
     {
       "acronym": "PA",
       "name": "Partido Andalucista",
-      "votes": 251797,
-      "share": 5.95,
+      "votes": 287764,
+      "share": 6.66,
       "seats": 4,
       "color": "#16a34a"
     }
-  ]
+  ],
+  "license": {
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)",
+    "downloadedOn": "2026-12-06"
+  }
 }
