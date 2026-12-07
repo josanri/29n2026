@@ -350,7 +350,7 @@ def refine_category(category, title, section_title='', full=''):
     if re.search(r'bienestar animal', section_title, re.I):
         return animal_category(full)
     """A housing measure inside the youth employment section is a housing measure."""
-    if category == 'empleo' and re.search(r'vivienda|VPO', title, re.I):
+    if category == 'empleo' and re.search(r'\bvivienda|\bVPO\b', title, re.I):
         return 'vivienda'
     return category
 

@@ -90,9 +90,9 @@ MEASURE_CATEGORY = [
 
 
 TERRITORIES = {
-    'Aragón': r'Arag[oó]n|aragon(?:és|esa|eses|esas)|Zaragoza|Huesca|Teruel|Pirineo|Canfranc|Comarcas?',
-    'España': r'Espa[ñn]a|Estado|Gobierno de Espa',
-    'Unión Europea': r'Uni[oó]n Europea|UE|Europa|europeos?',
+    'Aragón': r'\bArag[oó]n\b|\baragon(?:és|esa|eses|esas)\b|\bZaragoza\b|\bHuesca\b|\bTeruel\b|\bPirineo|\bCanfranc\b|\bComarcas?\b',
+    'España': r'\bEspa[ñn]a\b|\bEstado\b|\bGobierno de Espa',
+    'Unión Europea': r'\bUni[oó]n Europea\b|\bUE\b|\bEuropa\b|\beuropeos?\b',
 }
 
 # Quantified commitments (value, unit, what it is, literal quote). The script stops if a quote is not in the text.

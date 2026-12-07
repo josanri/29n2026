@@ -1,0 +1,26 @@
+{
+  "pnv": {
+    "script": "extract_pnv_pv_2024.py",
+    "input": ".cache/2024/autonomicas/pais-vasco/eaj-pnv-programa-2024.pdf"
+  },
+  "psoe": {
+    "script": "extract_pse_pv_2024.py",
+    "input": ".cache/2024/autonomicas/pais-vasco/pse-ee-programa-2024.pdf"
+  },
+  "podemos": {
+    "script": "extract_podemos_pv_2024.py",
+    "input": ".cache/2024/autonomicas/pais-vasco/elkarrekin-podemos-programa-2024.pdf"
+  },
+  "eh-bildu": {
+    "script": "extract_bildu_pv_2024.py",
+    "input": ".cache/2024/autonomicas/pais-vasco/eh-bildu-programa-2024.pdf"
+  },
+  "sumar": {
+    "script": "extract_sumar_pv_2024.py",
+    "input": ".cache/2024/autonomicas/pais-vasco/sumar-programa-2024.pdf"
+  },
+  "pp": {
+    "script": "extract_pp_pv_2024.py",
+    "input": ".cache/2024/autonomicas/pais-vasco/pp-programa-2024.pdf"
+  }
+}

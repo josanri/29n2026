@@ -9,6 +9,12 @@ import { createProgramSchema } from './program-schema';
 import type { Program } from './programs';
 import { routesFor } from './routes';
 import { keyFindingsByParty as findings2023 } from '@/data/2023/municipales/analysis';
+import { keyFindingsByParty as findingsAragon2023 } from '@/data/2023/autonomicas/aragon/analysis';
+import { keyFindingsByParty as findingsCastillaYLeon2026 } from '@/data/2026/autonomicas/castilla-y-leon/analysis';
+import { keyFindingsByParty as findingsExtremadura2025 } from '@/data/2025/autonomicas/extremadura/analysis';
+import { keyFindingsByParty as findingsCataluna2024 } from '@/data/2024/autonomicas/cataluna/analysis';
+import { keyFindingsByParty as findingsGalicia2024 } from '@/data/2024/autonomicas/galicia/analysis';
+import { keyFindingsByParty as findingsPaisVasco2024 } from '@/data/2024/autonomicas/pais-vasco/analysis';
 import { keyFindingsByParty as findingsAragon2026 } from '@/data/2026/autonomicas/aragon/analysis';
 import { keyFindingsByParty as findingsAndalucia2026 } from '@/data/2026/autonomicas/andalucia/analysis';
 
@@ -44,6 +50,127 @@ export const isMunicipalProgramElection = (id: string): id is MunicipalProgramEl
  * in the archive (`/2026/autonomicas/<place>/resultados/`).
  */
 export const AUTONOMIC_PROGRAM_ELECTIONS = {
+  '2024/autonomicas/pais-vasco': {
+    election: {
+      id: '2024/autonomicas/pais-vasco',
+      year: 2024,
+      kind: 'autonomicas',
+      place: 'País Vasco',
+      shortName: '21A',
+      name: 'Elecciones al Parlamento Vasco',
+      date: '2024-04-21',
+      longDate: '21 de abril de 2024',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsPaisVasco2024,
+    downloadFileNames: {
+      pnv: 'programa-eaj-pnv-euskadi-2024.pdf',
+      psoe: 'programa-pse-ee-euskadi-2024.pdf',
+      podemos: 'programa-elkarrekin-podemos-euskadi-2024.pdf',
+      'eh-bildu': 'programa-eh-bildu-euskadi-2024.pdf',
+      sumar: 'programa-sumar-euskadi-2024.pdf',
+      pp: 'programa-pp-euskadi-2024.pdf',
+    } as Record<string, string>,
+  },
+  '2024/autonomicas/galicia': {
+    election: {
+      id: '2024/autonomicas/galicia',
+      year: 2024,
+      kind: 'autonomicas',
+      place: 'Galicia',
+      shortName: '18F',
+      name: 'Elecciones al Parlamento de Galicia',
+      date: '2024-02-18',
+      longDate: '18 de febrero de 2024',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsGalicia2024,
+    downloadFileNames: {
+      psoe: 'programa-psdeg-galicia-2024.pdf',
+      bng: 'programa-bng-galicia-2024.pdf',
+    } as Record<string, string>,
+  },
+  '2024/autonomicas/cataluna': {
+    election: {
+      id: '2024/autonomicas/cataluna',
+      year: 2024,
+      kind: 'autonomicas',
+      place: 'Cataluña',
+      shortName: '12M',
+      name: 'Elecciones al Parlamento de Cataluña',
+      date: '2024-05-12',
+      longDate: '12 de mayo de 2024',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCataluna2024,
+    downloadFileNames: {
+      erc: 'programa-erc-cataluna-2024.pdf',
+      psc: 'programa-psc-cataluna-2024.pdf',
+      junts: 'programa-junts-cataluna-2024.pdf',
+      comuns: 'programa-comuns-cataluna-2024.pdf',
+      vox: 'programa-vox-cataluna-2024.pdf',
+      cs: 'programa-cs-cataluna-2024.pdf',
+      cup: 'programa-cup-cataluna-2024.pdf',
+      alianca: 'programa-alianca-cataluna-2024.pdf',
+    } as Record<string, string>,
+  },
+  '2025/autonomicas/extremadura': {
+    election: {
+      id: '2025/autonomicas/extremadura',
+      year: 2025,
+      kind: 'autonomicas',
+      place: 'Extremadura',
+      shortName: '21D',
+      name: 'Elecciones a la Asamblea de Extremadura',
+      date: '2025-12-21',
+      longDate: '21 de diciembre de 2025',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsExtremadura2025,
+    downloadFileNames: {
+      psoe: 'programa-psoe-extremadura-2025.pdf',
+      'unidas-por-extremadura': 'programa-unidas-por-extremadura-2025.pdf',
+      pp: 'programa-pp-extremadura-2025.pdf',
+      vox: 'programa-vox-extremadura-2025.pdf',
+    } as Record<string, string>,
+  },
+  '2026/autonomicas/castilla-y-leon': {
+    election: {
+      id: '2026/autonomicas/castilla-y-leon',
+      year: 2026,
+      kind: 'autonomicas',
+      place: 'Castilla y León',
+      shortName: '15M',
+      name: 'Elecciones a las Cortes de Castilla y León',
+      date: '2026-03-15',
+      longDate: '15 de marzo de 2026',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCastillaYLeon2026,
+    downloadFileNames: {
+      pp: 'programa-pp-castilla-y-leon-2026.pdf',
+      psoe: 'programa-psoe-castilla-y-leon-2026.pdf',
+      'mundo-mas-justo': 'programa-mundo-mas-justo-castilla-y-leon-2026.pdf',
+      vox: 'programa-vox-castilla-y-leon-2026.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/aragon': {
+    election: {
+      id: '2023/autonomicas/aragon',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Aragón',
+      shortName: '28M',
+      name: 'Elecciones a las Cortes de Aragón',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsAragon2023,
+    downloadFileNames: {
+      pp: 'programa-pp-aragon-por-encima-de-todo-2023.pdf',
+    } as Record<string, string>,
+  },
   '2026/autonomicas/aragon': {
     election: {
       id: '2026/autonomicas/aragon',
@@ -60,6 +187,9 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
     downloadFileNames: {
       cha: 'programa-cha-a-favor-de-aragon-2026.pdf',
       'iu-sumar': 'programa-iu-sumar-el-valor-de-la-gente-2026.pdf',
+      'teruel-existe': 'programa-teruel-existe-aragon-2026.pdf',
+      par: 'programa-par-aragon-2026.pdf',
+      psoe: 'programa-psoe-aragon-2026.pdf',
     } as Record<string, string>,
   },
   '2026/autonomicas/andalucia': {
@@ -79,6 +209,8 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
       psoe: 'programa-psoe-a-plan-montero-2026.pdf',
       pp: 'programa-pp-a-con-la-fuerza-de-andalucia-2026.pdf',
       'adelante-andalucia': 'programa-adelante-andalucia-programa-de-gobierno-2026.pdf',
+      vox: 'programa-vox-andalucia-2026.pdf',
+      'por-andalucia': 'programa-por-andalucia-2026.pdf',
     } as Record<string, string>,
   },
 };

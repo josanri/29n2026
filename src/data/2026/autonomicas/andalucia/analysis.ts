@@ -83,4 +83,48 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [1655, 1654, 1439, 1087, 1481, 759, 758],
     },
   ],
+  vox: [
+    {
+      title: 'Campo, caza y tradiciones: el capítulo más largo',
+      text: 'El capítulo «Defensa del modo de vida en el campo, del patrimonio natural y de las tradiciones» reúne 116 de las 703 medidas (16 %). Defiende los festejos taurinos y la caza, y propone una licencia única de caza y pesca.',
+      measureNumbers: [238, 278, 280, 291],
+    },
+    {
+      title: '«Prioridad Nacional» en ayudas, vivienda y servicios',
+      text: 'La expresión aparece en 9 medidas. La aplica al acceso a servicios públicos, a las ayudas a las familias y a las ayudas para jóvenes. Propone además cerrar los centros de inmigrantes ilegales y prohibir el arrendamiento a quienes estén en situación irregular.',
+      measureNumbers: [32, 39, 165, 411, 538],
+    },
+    {
+      title: 'Ocho derogaciones: memoria, clima y vivienda',
+      text: 'Pide derogar la Ley estatal de vivienda, las leyes y estructuras autonómicas de memoria histórica, el Pacto Verde Europeo y la Ley 7/2021 de cambio climático. Varias no son competencia de la Junta: el programa dice que las «promoverá».',
+      measureNumbers: [138, 309, 617, 620],
+    },
+    {
+      title: 'Impuestos: Actos Jurídicos al 0,5 % y Donaciones bonificadas',
+      text: 'Anuncia «la mayor rebaja fiscal de la historia»: bajar Actos Jurídicos Documentados del 1,2 % al 0,5 %, bonificar el 100 % de Donaciones entre padres e hijos y, en una reforma nacional del IRPF, un mínimo exento de 22.000 euros.',
+      measureNumbers: [370, 377, 413],
+    },
+  ],
+  'por-andalucia': [
+    {
+      title: 'Servicios públicos y derechos sociales, el bloque central',
+      text: 'El bloque «Mejores servicios públicos para una mejor democracia» reúne la parte más amplia del programa, de la sanidad a la educación, la vivienda y la dependencia. Reserva al menos el 25 % del presupuesto sanitario a Atención Primaria y quiere llegar al 10 % en salud mental.',
+      measureNumbers: [125, 159, 169, 190],
+    },
+    {
+      title: 'Cuatro derogaciones: universidad, comercio y medio ambiente',
+      text: 'Propone derogar la Ley Universitaria para Andalucía (LUPA), la Ley de Gestión Ambiental, los decretos-leyes de «simplificación» y las normas que ampliaron los días de apertura comercial.',
+      measureNumbers: [58, 59, 243, 542],
+    },
+    {
+      title: 'Moratorias a biogás, regadíos y proyectos extractivos',
+      text: 'Plantea moratorias a nuevas plantas de biogás, a nuevos regadíos y a la apertura o reapertura de proyectos mineros, y declarar Andalucía territorio libre de fractura hidráulica.',
+      measureNumbers: [76, 602, 609, 644],
+    },
+    {
+      title: 'Empleo y transporte para la juventud con cifra',
+      text: 'Un programa de empleo joven de 250 millones de euros, que quiere reducir a la mitad el paro juvenil en un año, y un abono de transporte de tarifa plana de 20 euros para menores de 30 años.',
+      measureNumbers: [526, 531],
+    },
+  ],
 };

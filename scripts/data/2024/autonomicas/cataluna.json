@@ -1,0 +1,34 @@
+{
+  "erc": {
+    "script": "extract_erc_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/erc-programa-2024.pdf"
+  },
+  "psc": {
+    "script": "extract_psc_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/psc-programa-2024.pdf"
+  },
+  "junts": {
+    "script": "extract_junts_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/junts-programa-2024.pdf"
+  },
+  "comuns": {
+    "script": "extract_comuns_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/comuns-programa-2024.pdf"
+  },
+  "vox": {
+    "script": "extract_vox_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/vox-programa-2024.pdf"
+  },
+  "cs": {
+    "script": "extract_cs_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/cs-programa-2024.pdf"
+  },
+  "cup": {
+    "script": "extract_cup_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/cup-programa-2024.pdf"
+  },
+  "alianca": {
+    "script": "extract_alianca_cat_2024.py",
+    "input": ".cache/2024/autonomicas/cataluna/alianca-programa-2024.pdf"
+  }
+}

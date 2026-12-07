@@ -10,5 +10,13 @@
   "adelante-andalucia": {
     "script": "extract_adelante_a_2026.py",
     "input": ".cache/2026/autonomicas/andalucia/adelante-programa-2026.pdf"
+  },
+  "vox": {
+    "script": "extract_vox_a_2026.py",
+    "input": ".cache/2026/autonomicas/andalucia/vox-programa-2026.pdf"
+  },
+  "por-andalucia": {
+    "script": "extract_por_andalucia_2026.py",
+    "input": ".cache/2026/autonomicas/andalucia/por-andalucia-programa-2026.pdf"
   }
 }

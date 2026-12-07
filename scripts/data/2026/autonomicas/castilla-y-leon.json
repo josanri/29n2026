@@ -1,0 +1,18 @@
+{
+  "pp": {
+    "script": "extract_pp_cyl_2026.py",
+    "input": ".cache/2026/autonomicas/castilla-y-leon/pp-programa-2026.pdf"
+  },
+  "psoe": {
+    "script": "extract_psoe_cyl_2026.py",
+    "input": ".cache/2026/autonomicas/castilla-y-leon/psoe-programa-2026.pdf"
+  },
+  "mundo-mas-justo": {
+    "script": "extract_mundo_mas_justo_cyl_2026.py",
+    "input": ".cache/2026/autonomicas/castilla-y-leon/mundo-mas-justo-programa-2026.pdf"
+  },
+  "vox": {
+    "script": "extract_vox_cyl_2026.py",
+    "input": ".cache/2026/autonomicas/castilla-y-leon/vox-programa-2026.pdf"
+  }
+}

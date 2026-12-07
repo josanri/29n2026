@@ -47,9 +47,9 @@ DEADLINE_RE = re.compile(
 
 # The taxonomy has no category of animal protection: each measure goes to the nearest one (the same criterion as PACMA).
 ANIMAL_RULES = [
-    (r'tauromaqui|toros?|corrida|festejo|espect[aá]culo|circo|zool[oó]gic|delfinari|acuario|romer[ií]a|rehala', 'identidad'),
-    (r'caza|cineg[eé]tic|monter[ií]a|ganader|granja|pesca|fauna|biodiversidad|silvestre|matadero|trashumancia|apicultur', 'rural'),
-    (r'iva|deducci[oó]n|bonificaci[oó]n fiscal', 'fiscalidad'),
+    (r'tauromaqui|\btoros?\b|corrida|festejo|espect[aá]culo|circo|zool[oó]gic|delfinari|acuario|romer[ií]a|rehala', 'identidad'),
+    (r'\bcaza\b|cineg[eé]tic|monter[ií]a|ganader|granja|pesca|fauna|biodiversidad|silvestre|matadero|trashumancia|apicultur', 'rural'),
+    (r'\biva\b|deducci[oó]n|bonificaci[oó]n fiscal', 'fiscalidad'),
     (r'zoonosis|rabia|veterinari|sanitari', 'sanidad'),
     (r'educaci[oó]n|escuel|curr[ií]cul|formaci[oó]n', 'educacion'),
     (r'emergencia|incendio|cat[aá]strofe', 'emergencias'),

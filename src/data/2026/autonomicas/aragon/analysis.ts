@@ -66,4 +66,54 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [551, 388],
     },
   ],
+  'teruel-existe': [
+    {
+      title: 'Energía: derogar la ley aragonesa y moratoria a las renovables',
+      text: 'Propone derogar la ley de energía vigente, aprobar una moratoria a nuevos proyectos y delimitar zonas aptas y excluidas. Pide un retorno al territorio por la energía que produce.',
+      measureNumbers: [135, 145, 154, 189, 191],
+    },
+    {
+      title: 'Más dinero para la provincia',
+      text: 'Quiere aumentar en 40 millones anuales el Fondo de Inversiones de Teruel, subir al menos un 50 % el fondo de los pequeños municipios y rechaza una financiación autonómica que no atienda al coste de la despoblación.',
+      measureNumbers: [80, 114, 121],
+    },
+    {
+      title: 'Vivienda rural',
+      text: 'Propone un parque público de alquiler, topes al alquiler en los municipios turísticos y construir 4 viviendas en cada núcleo de población.',
+      measureNumbers: [370, 375, 376],
+    },
+    {
+      title: 'Universidad en el territorio',
+      text: 'Pide reforzar el campus de Teruel, crear la especialidad de educación rural y evitar que universidades privadas dupliquen su oferta.',
+      measureNumbers: [62, 70, 73],
+    },
+  ],
+  par: [
+    {
+      title: 'Hacienda Foral y financiación bilateral',
+      text: 'Reclama un acuerdo bilateral de financiación entre Aragón y el Estado, previsto en el Estatuto, y completar las transferencias pendientes.',
+      measureNumbers: [3, 4, 5],
+    },
+    {
+      title: 'Agua: no al trasvase y más regadío',
+      text: 'Mantiene la negativa al trasvase del Ebro, defiende la reserva hídrica del Estatuto y quiere incrementar la superficie de riego.',
+      measureNumbers: [36, 39, 40],
+    },
+    {
+      title: 'Despoblación',
+      text: 'Pide una financiación especial contra la despoblación y revisar la clasificación europea de regiones (NUTS) para que Aragón se beneficie.',
+      measureNumbers: [14, 22],
+    },
+    {
+      title: 'Una cifra: I+D+i al 3 % del PIB',
+      text: 'Es el principal compromiso cuantificado: que el gasto conjunto, público y privado, en I+D+i alcance el 3 % del PIB de Aragón.',
+      measureNumbers: [120],
+    },
+  ],
+  psoe: [
+    { title: 'Plazos garantizados en sanidad y dependencia', text: 'Promete cita médica en menos de 3 días, listas de espera con límites y un máximo de 3 meses para tramitar la dependencia.', measureNumbers: [11, 68] },
+    { title: 'Porcentajes de gasto', text: 'Fija el 25 % del presupuesto sanitario para la atención primaria, el 5 % del PIB regional para la educación y hasta el 2 % del presupuesto para la cultura.', measureNumbers: [21, 26, 146] },
+    { title: 'Empleo y oportunidades, la parte más larga', text: '«Un Aragón que crea empleo y construye oportunidades» reúne 96 de las 270 medidas, con economía, cultura, industria, campo, turismo y medio ambiente.', measureNumbers: [146, 150] },
+    { title: 'Sin derogaciones', text: 'El programa no plantea derogar ninguna norma: formula leyes nuevas, planes y refuerzos de servicios.', measureNumbers: [65, 68] },
+  ],
 };
