@@ -686,6 +686,7 @@ def build_pais_vasco() -> list[dict]:
     (https://hauteskundeak.euskadi.eus/). Los escaños se cuentan en el fichero de electos de cada convocatoria."""
     if not PV_DIR.exists():
         return []
+    official_all = json.loads((PV_DIR / 'oficial.json').read_text(encoding='utf-8'))
     out = []
     for code, date in PV_DATES.items():
         year = int(date[:4])
@@ -726,6 +727,13 @@ def build_pais_vasco() -> list[dict]:
                     if key not in votes_by and key == 'EB-B' and 'EB' in votes_by:
                         key = 'EB'
                     seats_by[key] = seats_by.get(key, 0) + 1
+        source_name = 'Gobierno Vasco · Open Data de procesos electorales (Euskadi)'
+        source_url = 'https://hauteskundeak.euskadi.eus/informacion/descargas-de-ficheros-de-resultados-de-elecciones/webelec00-content/es/'
+        official = official_all.get(str(year))
+        if official:
+            source_name, source_url = official['sourceName'], official['sourceUrl']
+            census = official.get('census', census)
+            votes_by.update(official.get('votes', {}))
         parties = []
         for acr, votes in votes_by.items():
             seats = seats_by.get(acr, 0)
@@ -739,8 +747,7 @@ def build_pais_vasco() -> list[dict]:
             'parliament': 'Parlamento Vasco', 'totalSeats': sum(p['seats'] for p in parties),
             'year': year, 'date': date, 'name': f'Elecciones al Parlamento Vasco {year}',
             'shortName': f'País Vasco {year}',
-            'sourceName': 'Gobierno Vasco · Open Data de procesos electorales (Euskadi)',
-            'sourceUrl': 'https://hauteskundeak.euskadi.eus/informacion/descargas-de-ficheros-de-resultados-de-elecciones/webelec00-content/es/',
+            'sourceName': source_name, 'sourceUrl': source_url,
             'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
             'partyVotes': sum(p['votes'] for p in parties), 'valid': valid, 'parties': parties,
         })
@@ -1001,7 +1008,7 @@ SOURCE_LICENSES['melilla'] = INFOELECTORAL_LICENSE
 ANDALUCIA_OPEN_DATA_LICENSE = {'name': 'CC BY 3.0 ES', 'url': 'https://creativecommons.org/licenses/by/3.0/es/',
                                # El aviso legal pide esta fórmula, visible: «Información obtenida del Portal de la Junta de Andalucía».
                                'attribution': 'Información obtenida del Portal de la Junta de Andalucía (Resultados Elecciones Andalucía)'}
-# Los resultados proclamados por una junta electoral y publicados en un boletín oficial (BOJA, BOCM, DOGV, DOG, DOGC,
+# Los resultados proclamados por una junta electoral y publicados en un boletín oficial (BOJA, BOCM, DOGV, DOG, DOGC, BOPV,
 # BOCYL) son actos de un organismo público: no son objeto de propiedad intelectual (art. 13 de la Ley de Propiedad
 # Intelectual). Se reutilizan libremente; se cita la junta y el boletín.
 LPI_ART_13_URL = 'https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13'
@@ -1018,6 +1025,7 @@ SOURCE_LICENSES['madrid'] = official_act_license('Junta Electoral Provincial de 
 SOURCE_LICENSES['comunitat-valenciana'] = official_act_license('Junta Electoral de la Comunitat Valenciana · Diari Oficial de la Generalitat Valenciana (DOGV)')
 BOA_LICENSE = official_act_license('Junta Electoral de Aragón · Boletín Oficial de Aragón (BOA)')
 DOGC_LICENSE = official_act_license('Junta Electoral Central y juntas electorales provinciales · Diari Oficial de la Generalitat de Catalunya (DOGC)')
+BOPV_LICENSE = official_act_license('Junta Electoral de la Comunidad Autónoma del País Vasco · Boletín Oficial del País Vasco (BOPV)')
 BOJA_LICENSE = official_act_license('Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)')
 
 
@@ -1035,6 +1043,8 @@ def attach_license(el: dict) -> None:
         lic = BOA_LICENSE
     if el['communitySlug'] == 'cataluna' and el['sourceName'].startswith(('Junta Electoral Central', 'Juntes electorals')):
         lic = DOGC_LICENSE
+    if el['communitySlug'] == 'pais-vasco' and el['sourceName'].startswith('Junta Electoral de la Comunidad Autónoma del País Vasco'):
+        lic = BOPV_LICENSE
     el['license'] = {'name': lic['name'], 'url': lic['url'], 'attribution': lic['attribution'], 'downloadedOn': DOWNLOADED_ON}
 
 
