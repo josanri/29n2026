@@ -1,5 +1,5 @@
 {
- "_fuente": "Resoluciones de la Junta Electoral de Castilla y León publicadas en el BOCYL (https://juntaelectoral.ccyl.es/resultadoselectorales.html y https://bocyl.jcyl.es/). Incluyen el voto CERA. Constan los partidos con escaño y los de más del 1 % de los votos válidos que se han podido leer en las tablas de totales. 1987–2007 se han leído de PDF escaneados con OCR y revisión visual.",
+ "_fuente": "Resoluciones de la Junta Electoral de Castilla y León publicadas en el BOCYL; cada año lleva su boletín en sourceName y el PDF en sourceUrl (https://juntaelectoral.ccyl.es/resultadoselectorales.html). Incluyen el voto CERA. Constan los partidos con escaño y los de más del 1 % de los votos válidos. 1987–2007 se leyeron de PDF escaneados con revisión visual. En 1991–2003 el cuadro II da los votos de un partido solo en las provincias donde obtuvo escaño; los votos de las demás provincias están en el cuadro III y se suman aquí.",
  "2011": {
   "census": 2166385,
   "valid": 1438264,
@@ -30,7 +30,9 @@
     "votes": 69872,
     "seats": 1
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 153, 09/08/2011)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/VIII%20Legislatura.pdf"
  },
  "2015": {
   "census": 2145628,
@@ -80,7 +82,9 @@
     "votes": 19597,
     "seats": 0
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 128, 06/07/2015)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/IX%20Legislatura.pdf"
  },
  "2019": {
   "census": 2114811,
@@ -130,7 +134,9 @@
     "votes": 9455,
     "seats": 1
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 117, 20/06/2019)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/X%20Legislatura.pdf"
  },
  "1987": {
   "census": 1997693,
@@ -174,7 +180,9 @@
     "votes": 54676,
     "seats": 0
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 129, 12/08/1987)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/II%20Legislatura.pdf"
  },
  "1991": {
   "census": 2069469,
@@ -197,16 +205,18 @@
    {
     "acronym": "CDS",
     "name": "Centro Democrático y Social",
-    "votes": 69212,
+    "votes": 112821,
     "seats": 5
    },
    {
     "acronym": "IU",
     "name": "Izquierda Unida",
-    "votes": 20506,
+    "votes": 74197,
     "seats": 1
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 126, 03/07/1991)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/III%20Legislatura.pdf"
  },
  "1995": {
   "census": 2119498,
@@ -229,7 +239,7 @@
    {
     "acronym": "IU-CyL",
     "name": "Izquierda Unida",
-    "votes": 106274,
+    "votes": 147777,
     "seats": 5
    },
    {
@@ -238,7 +248,9 @@
     "votes": 39425,
     "seats": 2
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 133, 12/07/1995)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/IV%20Legislatura.pdf"
  },
  "1999": {
   "census": 2185507,
@@ -267,16 +279,18 @@
    {
     "acronym": "IU-CyL",
     "name": "Izquierda Unida",
-    "votes": 21371,
+    "votes": 79390,
     "seats": 1
    },
    {
     "acronym": "TC-PNC",
     "name": "Tierra Comunera-Partido Nacionalista Castellano",
-    "votes": 14779,
+    "votes": 20274,
     "seats": 1
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 151, 06/08/1999)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/V%20Legislatura.pdf"
  },
  "2003": {
   "census": 2177222,
@@ -299,7 +313,7 @@
    {
     "acronym": "UPL",
     "name": "Unión del Pueblo Leonés",
-    "votes": 56389,
+    "votes": 60331,
     "seats": 2
    },
    {
@@ -314,7 +328,9 @@
     "votes": 18595,
     "seats": 0
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 131, 09/07/2003)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/VI%20Legislatura.pdf"
  },
  "2007": {
   "census": 2171192,
@@ -358,7 +374,9 @@
     "votes": 16069,
     "seats": 0
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 147, 30/07/2007)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/VII%20Legislatura.pdf"
  },
  "2022": {
   "census": 2094623,
@@ -414,7 +432,9 @@
     "votes": 13875,
     "seats": 1
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 47, 09/03/2022)",
+  "sourceUrl": "https://juntaelectoral.ccyl.es/pdf/2023/RE_BOCYL20220309.pdf"
  },
  "2026": {
   "census": 2097803,
@@ -470,6 +490,8 @@
     "votes": 17554,
     "seats": 0
    }
-  ]
+  ],
+  "sourceName": "Junta Electoral de Castilla y León (BOCYL núm. 80, 29/04/2026)",
+  "sourceUrl": "https://bocyl.jcyl.es/boletines/2026/04/29/pdf/BOCYL-D-29042026-80-13.pdf"
  }
 }

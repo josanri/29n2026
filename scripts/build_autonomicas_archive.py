@@ -941,8 +941,8 @@ def build_castilla_y_leon() -> list[dict]:
             parties = [{**p, 'share': round(p['votes'] / valid * 100, 2), 'color': color_for(p['acronym'])}
                        for p in official['parties']]
             totals = {p['acronym']: p['votes'] for p in parties}
-            source_name = 'Junta Electoral de Castilla y León · BOCYL (resultados oficiales)'
-            source_url = 'https://juntaelectoral.ccyl.es/'
+            source_name = official['sourceName']
+            source_url = official['sourceUrl']
         parties.sort(key=lambda p: (-p['seats'], -p['votes']))
         out.append({
             'id': f'castilla-y-leon-{year}', 'communitySlug': 'castilla-y-leon', 'communityName': 'Castilla y León',
