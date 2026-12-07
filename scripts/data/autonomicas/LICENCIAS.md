@@ -10,6 +10,10 @@ Datos descargados el 6 de diciembre de 2026. `scripts/build_autonomicas_archive.
 | País Vasco | [Open Data Euskadi · Procesos electorales](https://hauteskundeak.euskadi.eus/informacion/descargas-de-ficheros-de-resultados-de-elecciones/webelec00-content/es/) | Reconocimiento de autoría ([aviso legal](https://www.euskadi.eus/gobierno-vasco/-/informacion-legal-opendata/)) |
 | Cataluña | [Dades obertes gencat · Processos electorals](https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr) | [Llicència oberta d'ús d'informació - Catalunya](https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/) |
 | Cantabria | [ICANE](https://datos.icane.es/en_GB/dataset/elecciones-regional) | No declarada en el conjunto; se cita la fuente |
+| Ceuta y Melilla | [Infoelectoral](https://infoelectoral.interior.gob.es/es/elecciones-celebradas/resultados-electorales/) (Ministerio del Interior) | CC BY 4.0 (aviso legal de Infoelectoral) |
+| Andalucía 2026 | [Resultados Elecciones Andalucía](https://resultadoseleccionesandalucia.es/) (CSV de datos abiertos) | [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/) ([aviso legal](https://resultadoseleccionesandalucia.es/aviso-legal.html); habla de los «textos» del portal) |
+| Andalucía 1982–2022 | Memorias del Parlamento de Andalucía y BOJA | No declarada; se cita la fuente |
+| Galicia, Comunidad de Madrid, Comunitat Valenciana | IGE, BOCM, ARGOS / DOGV | No comprobada: las páginas de la fuente no se pudieron leer o no declaran licencia. Los portales de datos abiertos de Galicia (CC BY-SA 4.0) y de Madrid (CC BY 4.0) no son la fuente de estos datos |
 
 Notas de método:
 
