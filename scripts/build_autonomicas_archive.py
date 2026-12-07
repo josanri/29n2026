@@ -448,11 +448,11 @@ OTHER_REGIONAL_ELECTIONS = [
         'totalSeats': 75,
         'year': 2024,
         'date': '2024-02-18',
-        'sourceName': 'Xunta de Galicia / IGE · Eleccións ao Parlamento de Galicia',
-        'sourceUrl': 'https://www.ige.gal/',
+        'sourceName': 'Xunta Electoral de Galicia (DOG núm. 47, 06/03/2024)',
+        'sourceUrl': 'https://www.xunta.gal/dog/Publicados/2024/20240306/AnuncioG2453-050324-1_es.html',
         'census': 2_693_816,
         'voters': 1_515_944,
-        'valid': 1_501_757,
+        'valid': 1_501_857,
         'turnout': 56.27,
         'parties': [
             ('PP', 'Partido Popular de Galicia', 711_713, 40),
@@ -468,9 +468,9 @@ OTHER_REGIONAL_ELECTIONS = [
         'totalSeats': 135,
         'year': 2023,
         'date': '2023-05-28',
-        'sourceName': 'Comunidad de Madrid · Elecciones a la Asamblea (BOCM)',
-        'sourceUrl': 'https://www.comunidad.madrid/servicios/elecciones',
-        'census': 5_211_944,
+        'sourceName': 'Junta Electoral Provincial de Madrid (BOCM núm. 136, 09/06/2023)',
+        'sourceUrl': 'https://www.bocm.es/bocm-20230609-72',
+        'census': 5_211_710,
         'voters': 3_413_819,
         'valid': 3_379_477,
         'turnout': 65.50,
@@ -490,8 +490,8 @@ OTHER_REGIONAL_ELECTIONS = [
         'totalSeats': 99,
         'year': 2023,
         'date': '2023-05-28',
-        'sourceName': 'Generalitat Valenciana · ARGOS / DOGV',
-        'sourceUrl': 'https://www.argos.gva.es/',
+        'sourceName': 'Junta Electoral de la Comunitat Valenciana (DOGV núm. 9618, 15/06/2023)',
+        'sourceUrl': 'https://dogv.gva.es/datos/2023/06/15/pdf/2023_6826.pdf',
         'census': 3_730_659,
         'voters': 2_498_090,
         'valid': 2_466_986,
@@ -968,18 +968,35 @@ INFOELECTORAL_LICENSE = {'name': 'CC BY 4.0', 'url': 'https://creativecommons.or
 SOURCE_LICENSES['ceuta'] = INFOELECTORAL_LICENSE
 SOURCE_LICENSES['melilla'] = INFOELECTORAL_LICENSE
 # Andalucía 2026: CSV de resultadoseleccionesandalucia.es; su aviso legal da los contenidos con CC BY 3.0 ES.
-# Los años anteriores salen de las memorias del Parlamento y del BOJA, que no declaran licencia: no llevan ninguna.
+# 2012-2022 salen del BOJA (acto oficial, ver abajo). 1982-2008 salen de las memorias del Parlamento, que no declaran
+# licencia: no llevan ninguna y la página cita la fuente.
 ANDALUCIA_OPEN_DATA_LICENSE = {'name': 'CC BY 3.0 ES', 'url': 'https://creativecommons.org/licenses/by/3.0/es/',
-                               'attribution': 'Junta de Andalucía · Resultados Elecciones Andalucía, licencia CC BY 3.0 ES'}
-BOCYL_LICENSE = {'name': 'Publicación oficial (BOCYL), reutilizable citando la fuente',
-                 'url': 'https://bocyl.jcyl.es/',
-                 'attribution': 'Junta Electoral de Castilla y León · Boletín Oficial de Castilla y León'}
+                               # El aviso legal pide esta fórmula, visible: «Información obtenida del Portal de la Junta de Andalucía».
+                               'attribution': 'Información obtenida del Portal de la Junta de Andalucía (Resultados Elecciones Andalucía)'}
+# Los resultados proclamados por una junta electoral y publicados en un boletín oficial (BOJA, BOCM, DOGV, DOG,
+# BOCYL) son actos de un organismo público: no son objeto de propiedad intelectual (art. 13 de la Ley de Propiedad
+# Intelectual). Se reutilizan libremente; se cita la junta y el boletín.
+LPI_ART_13_URL = 'https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13'
+
+
+def official_act_license(attribution: str) -> dict:
+    return {'name': 'Acto oficial, sin propiedad intelectual (art. 13 LPI)', 'url': LPI_ART_13_URL, 'attribution': attribution}
+
+
+BOCYL_LICENSE = official_act_license('Junta Electoral de Castilla y León · Boletín Oficial de Castilla y León')
+# Galicia, Madrid y la Comunitat Valenciana: proclamaciones publicadas en el DOG, el BOCM y el DOGV.
+SOURCE_LICENSES['galicia'] = official_act_license('Xunta Electoral de Galicia · Diario Oficial de Galicia (DOG)')
+SOURCE_LICENSES['madrid'] = official_act_license('Junta Electoral Provincial de Madrid · Boletín Oficial de la Comunidad de Madrid (BOCM)')
+SOURCE_LICENSES['comunitat-valenciana'] = official_act_license('Junta Electoral de la Comunitat Valenciana · Diari Oficial de la Generalitat Valenciana (DOGV)')
+BOJA_LICENSE = official_act_license('Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)')
 
 
 def attach_license(el: dict) -> None:
     lic = SOURCE_LICENSES.get(el['communitySlug'])
     if el['communitySlug'] == 'andalucia' and el['sourceName'].startswith('Resultados Elecciones Andalucía'):
         lic = ANDALUCIA_OPEN_DATA_LICENSE
+    if el['communitySlug'] == 'andalucia' and el['sourceName'].startswith('Junta Electoral de Andalucía'):
+        lic = BOJA_LICENSE
     if lic is None:
         return
     if el['communitySlug'] == 'castilla-y-leon' and el['sourceName'].startswith('Junta Electoral'):
