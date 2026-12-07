@@ -30,6 +30,16 @@ WIKIPEDIA = {
     'prc': '#B7DB57',
     'lcr': '#DF0101', 'cdn': '#9D3E4D', 'cg': '#026CED', 'ort': '#FF0000', 'gil': '#009B31',
     'pte': '#FF0000', 'bnpg': '#2A52BE', 'pst': '#FF0000', 'lv': '#74b32a',
+    'pnc': '#059085', 'mes': '#C026D3', 'aralar': '#B91C1C', 'prd': '#DF7401', 'pade': '#0E1B57',
+    'uc': '#05C673', 'uce': '#FF0000', 'ir': '#FF0000', 'muc': '#FF0000', 'tc-pnc': '#660099',
+    'posi': '#F34723', 'fdi': '#7F517C', 'pcarl': '#DC143C', 'pcc': '#E34234', 'pce-m-l': '#FF0000',
+    'espana-2000': '#DF0101', 'msr': '#000000', 'front-republica': '#313535', 'fpg': '#2A52BE',
+    'erpv': '#F95735', 'pirata-cat': '#660087', 'p-s-d': '#FF0002', 'por': '#B22222',
+    'oce-br': '#FF0000', 'fut': '#FF0000', 'an18': '#00008B', 'f-a': '#294897',
+    'pb': '#2A52BE', 'pap': '#11DD00', 'pspa': '#FF0000', 'izquierda-ezkerra': '#B7274D',
+    'nabai': '#E95D0F', 'pdp': '#50A750', 'gxf': '#E6057F', 'sml': '#75AADB',
+    'icu': '#E34234', 'upc-ac': '#FFD700', 'pctv-ehak': '#B91C1C', 'unai': '#B91C1C',
+    'udf': '#2A52BE', 'uim-im': '#2A52BE', 'aipf': '#2A52BE',
 }
 
 # The colour of the list of all the parties of the site (`src/lib/all-parties.ts`).
@@ -53,8 +63,17 @@ ALIASES = {
     'psm-en': ['psm-ene'],
     'lv': ['verdes-lv', 'lv-e', 'lv-lv'],
     'erc': ['esquerra'],
-    'cc': ['cc-nc-pnc'],
+    'cc': ['cc-nc-pnc', 'cca'],
     'eb': ['escanos-en-blanco'],
+    'dn': ['d-n'],
+    'p-lib': ['plib'],
+    'uc': ['uc-cds'],
+    'tc-pnc': ['tc'],
+    'posi': ['p-o-s-i'],
+    'espana-2000': ['es2000', 'e-2000'],
+    'pcarl': ['eka'],
+    'ort': ['aet'],
+    'verdes': ['ev-av', 'ev-ae', 'av-mec', 'av', 'evib'],
 }
 
 

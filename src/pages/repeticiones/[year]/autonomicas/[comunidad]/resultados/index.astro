@@ -1,0 +1,12 @@
+---
+import RegionalResultPage from '@/components/election/RegionalResultPage.astro';
+import { getRegionalResultPaths } from '@/lib/regional-archive';
+
+export function getStaticPaths() {
+  return getRegionalResultPaths(true);
+}
+
+const { data, siblingYears } = Astro.props;
+---
+
+<RegionalResultPage data={data} siblingYears={siblingYears} />

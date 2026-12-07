@@ -1,0 +1,76 @@
+{
+  "id": "madrid-2015",
+  "communitySlug": "madrid",
+  "communityName": "Comunidad de Madrid",
+  "parliament": "Asamblea de Madrid",
+  "totalSeats": 129,
+  "year": 2015,
+  "date": "2015-05-24",
+  "name": "Elecciones a la Asamblea de Madrid 2015",
+  "shortName": "Comunidad de Madrid 2015",
+  "sourceName": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística)",
+  "sourceUrl": "https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea",
+  "census": 4880495,
+  "voters": 3205931,
+  "turnout": 65.69,
+  "partyVotes": 3032024,
+  "valid": 3174714,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 1050256,
+      "share": 33.08,
+      "seats": 48,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 807385,
+      "share": 25.43,
+      "seats": 37,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "Podemos",
+      "name": "Podemos",
+      "votes": 591697,
+      "share": 18.64,
+      "seats": 27,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "Cs",
+      "name": "Ciudadanos",
+      "votes": 385836,
+      "share": 12.15,
+      "seats": 17,
+      "color": "#f48f1d"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 132207,
+      "share": 4.16,
+      "seats": 0,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "UPyD",
+      "name": "Unión Progreso y Democracia",
+      "votes": 64643,
+      "share": 2.04,
+      "seats": 0,
+      "color": "#e91e8c"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística), licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2015/autonomicas/madrid/resultados/",
+  "summaryUrl": "/archivo/autonomicas/madrid/2015/resumen.json"
+}

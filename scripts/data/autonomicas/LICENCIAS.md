@@ -18,9 +18,20 @@ Datos descargados el 6 de diciembre de 2026. `scripts/build_autonomicas_archive.
 | Andalucía 2012–2022 | Junta Electoral de Andalucía: BOJA núm. 74/2012, 71/2015, 248/2018 y 132/2022 | Acto oficial: sin propiedad intelectual ([art. 13 LPI](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)); se cita la junta y el boletín |
 | Andalucía 1986 y 1994–2008 | Junta Electoral de Andalucía: BOJA núm. 78/1986, 104/1994, 38/1996, 38/2000, 62/2004 y 63/2008 | Acto oficial (art. 13 LPI); se cita la junta y el boletín |
 | Andalucía 1982 y 1990 | [Resultados Elecciones Andalucía](https://resultadoseleccionesandalucia.es/) (SIEL de la Junta) | CC BY 3.0 ES, con la fórmula «Información obtenida del Portal de la Junta de Andalucía» |
-| Galicia 2024 | [Xunta Electoral de Galicia, DOG núm. 47, 06/03/2024](https://www.xunta.gal/dog/Publicados/2024/20240306/AnuncioG2453-050324-1_es.html) | Acto oficial (art. 13 LPI). El IGE y el portal de la Xunta permiten además reutilizar citando la fuente ([aviso legal](https://www.xunta.gal/aviso-legal-do-portal-da-xunta)) |
-| Comunidad de Madrid 2023 | [Junta Electoral Provincial de Madrid, BOCM núm. 136, 09/06/2023](https://www.bocm.es/bocm-20230609-72) | Acto oficial (art. 13 LPI) |
-| Comunitat Valenciana 2023 | [Junta Electoral de la Comunitat Valenciana, DOGV núm. 9618, 15/06/2023](https://dogv.gva.es/datos/2023/06/15/pdf/2023_6826.pdf) | Acto oficial (art. 13 LPI) |
+| Galicia (1981–2024) | Xunta Electoral de Galicia · Diario Oficial de Galicia (DOG; cada año cita su boletín cuando consta) | Acto oficial (art. 13 LPI). El IGE permite además reutilizar citando la fuente ([aviso legal](https://www.xunta.gal/aviso-legal-do-portal-da-xunta)) |
+| Comunidad de Madrid (1991–2023) | [Portal de datos abiertos de la Comunidad de Madrid](https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea) (Instituto de Estadística); 2023 con censo del [BOCM núm. 136, 09/06/2023](https://www.bocm.es/bocm-20230609-72) | CC BY 4.0 (datos abiertos) y acto oficial (art. 13 LPI) |
+| Comunidad de Madrid (1983, 1987 y mayo de 2003) | Junta Electoral Provincial de Madrid · Boletín Oficial de la Comunidad de Madrid (BOCM) | Acto oficial (art. 13 LPI) |
+| Comunitat Valenciana (1987–2023) | [Dades Obertes de la Generalitat Valenciana](https://dadesobertes.gva.es/) (Resultados de elecciones a Les Corts); 2023 citado en el [DOGV núm. 9618, 15/06/2023](https://dogv.gva.es/datos/2023/06/15/pdf/2023_6826.pdf) | CC BY 4.0 (datos abiertos) y acto oficial (art. 13 LPI) |
+| Comunitat Valenciana (1983) | Junta Electoral de la Comunitat Valenciana · Diari Oficial de la Generalitat Valenciana (DOGV) | Acto oficial (art. 13 LPI) |
+| Comunidad Foral de Navarra (1983–2023) | [Open Data Navarra](https://datosabiertos.navarra.es/dataset/resultados-de-las-elecciones-al-parlamento-de-navarra-agrupados-por-municipios) (Gobierno de Navarra) | CC BY 4.0 |
+| Comunidad Foral de Navarra (1979) | Junta Electoral Provincial de Navarra · [Parlamento Foral de Navarra](https://www.parlamentodenavarra.es/es/composicion-organos/parlamento-foral-1979-1983) | Acto oficial (art. 13 LPI) |
+| Extremadura (1983–2025) | Junta Electoral de Extremadura · Diario Oficial de Extremadura (DOE; cada año cita su boletín y su PDF) | Acto oficial (art. 13 LPI) |
+| Principado de Asturias (1983–2023) | Junta Electoral del Principado de Asturias · Boletín Oficial del Principado de Asturias (BOPA) | Acto oficial (art. 13 LPI) |
+| Illes Balears (1983–2023) | Junta Electoral de les Illes Balears · Butlletí Oficial de les Illes Balears (BOIB) | Acto oficial (art. 13 LPI) |
+| Canarias (1983–2023) | Junta Electoral de Canarias · Boletín Oficial de Canarias (BOC) | Acto oficial (art. 13 LPI) |
+| Castilla-La Mancha (1983–2023) | Junta Electoral de Castilla-La Mancha · Diario Oficial de Castilla-La Mancha (DOCM) | Acto oficial (art. 13 LPI) |
+| Región de Murcia (1983–2023) | Junta Electoral de la Región de Murcia · Boletín Oficial de la Región de Murcia (BORM) | Acto oficial (art. 13 LPI) |
+| La Rioja (1983–2023) | Junta Electoral de la Comunidad Autónoma de La Rioja · Boletín Oficial de La Rioja (BOR) | Acto oficial (art. 13 LPI) |
 
 Notas de método:
 

@@ -1,0 +1,84 @@
+{
+  "id": "navarra-2019",
+  "communitySlug": "navarra",
+  "communityName": "Comunidad Foral de Navarra",
+  "parliament": "Parlamento de Navarra",
+  "totalSeats": 50,
+  "year": 2019,
+  "date": "2019-05-26",
+  "name": "Elecciones al Parlamento de Navarra 2019",
+  "shortName": "Navarra 2019",
+  "sourceName": "Gobierno de Navarra · Open Data Navarra (Elecciones al Parlamento de Navarra)",
+  "sourceUrl": "https://datosabiertos.navarra.es/dataset/resultados-de-las-elecciones-al-parlamento-de-navarra-agrupados-por-municipios",
+  "census": 485405,
+  "voters": 350370,
+  "turnout": 72.18,
+  "partyVotes": 341674,
+  "valid": 348193,
+  "parties": [
+    {
+      "acronym": "NA+",
+      "name": "Navarra Suma",
+      "votes": 127346,
+      "share": 36.57,
+      "seats": 20,
+      "color": "#00529b"
+    },
+    {
+      "acronym": "PSN-PSOE",
+      "name": "Partido Socialista de Navarra - PSOE",
+      "votes": 71838,
+      "share": 20.63,
+      "seats": 11,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "Geroa Bai",
+      "name": "Geroa Bai",
+      "votes": 60323,
+      "share": 17.32,
+      "seats": 9,
+      "color": "#e95d0f"
+    },
+    {
+      "acronym": "EH Bildu",
+      "name": "Euskal Herria Bildu",
+      "votes": 50631,
+      "share": 14.54,
+      "seats": 7,
+      "color": "#00c1a2"
+    },
+    {
+      "acronym": "Podemos",
+      "name": "Podemos",
+      "votes": 16518,
+      "share": 4.74,
+      "seats": 2,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "Izquierda-Ezkerra",
+      "name": "Izquierda-Ezkerra",
+      "votes": 10472,
+      "share": 3.01,
+      "seats": 1,
+      "color": "#b7274d"
+    },
+    {
+      "acronym": "Vox",
+      "name": "Vox",
+      "votes": 4546,
+      "share": 1.31,
+      "seats": 0,
+      "color": "#63be21"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Navarra · Open Data Navarra, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2019/autonomicas/navarra/resultados/",
+  "summaryUrl": "/archivo/autonomicas/navarra/2019/resumen.json"
+}

@@ -9,16 +9,16 @@
   "name": "Elecciones al Parlamento de Galicia 2024",
   "shortName": "Galicia 2024",
   "sourceName": "Xunta Electoral de Galicia (DOG núm. 47, 06/03/2024)",
-  "sourceUrl": "https://www.xunta.gal/dog/Publicados/2024/20240306/AnuncioG2453-050324-1_es.html",
+  "sourceUrl": "https://www.xunta.gal/dog/Publicados/2024/20240306/AnuncioG2453-050324-1_es.pdf",
   "census": 2693816,
   "voters": 1515944,
   "turnout": 56.27,
-  "partyVotes": 1409208,
-  "valid": 1501857,
+  "partyVotes": 1472262,
+  "valid": 1501757,
   "parties": [
     {
       "acronym": "PP",
-      "name": "Partido Popular de Galicia",
+      "name": "Partido Popular",
       "votes": 711713,
       "share": 47.39,
       "seats": 40,
@@ -47,12 +47,30 @@
       "share": 1.03,
       "seats": 1,
       "color": "#eab308"
+    },
+    {
+      "acronym": "Vox",
+      "name": "Vox",
+      "votes": 34045,
+      "share": 2.27,
+      "seats": 0,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "Sumar Galicia",
+      "name": "Sumar Galicia",
+      "votes": 29009,
+      "share": 1.93,
+      "seats": 0,
+      "color": "#e51c55"
     }
   ],
   "license": {
     "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
     "attribution": "Xunta Electoral de Galicia · Diario Oficial de Galicia (DOG)",
-    "downloadedOn": "2026-12-06"
-  }
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2024/autonomicas/galicia/resultados/",
+  "summaryUrl": "/archivo/autonomicas/galicia/2024/resumen.json"
 }

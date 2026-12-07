@@ -1,0 +1,60 @@
+{
+  "id": "madrid-2011",
+  "communitySlug": "madrid",
+  "communityName": "Comunidad de Madrid",
+  "parliament": "Asamblea de Madrid",
+  "totalSeats": 129,
+  "year": 2011,
+  "date": "2011-05-22",
+  "name": "Elecciones a la Asamblea de Madrid 2011",
+  "shortName": "Comunidad de Madrid 2011",
+  "sourceName": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística)",
+  "sourceUrl": "https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea",
+  "census": 4622750,
+  "voters": 3044349,
+  "turnout": 65.86,
+  "partyVotes": 2811365,
+  "valid": 2993235,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 1548306,
+      "share": 51.73,
+      "seats": 72,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 786297,
+      "share": 26.27,
+      "seats": 36,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 287707,
+      "share": 9.61,
+      "seats": 13,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "UPyD",
+      "name": "Unión Progreso y Democracia",
+      "votes": 189055,
+      "share": 6.32,
+      "seats": 8,
+      "color": "#e91e8c"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística), licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2011/autonomicas/madrid/resultados/",
+  "summaryUrl": "/archivo/autonomicas/madrid/2011/resumen.json"
+}

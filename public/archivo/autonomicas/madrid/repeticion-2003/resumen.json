@@ -1,0 +1,54 @@
+{
+  "id": "madrid-2003-repeticion",
+  "communitySlug": "madrid",
+  "communityName": "Comunidad de Madrid",
+  "parliament": "Asamblea de Madrid",
+  "totalSeats": 111,
+  "year": 2003,
+  "date": "2003-10-26",
+  "name": "Elecciones a la Asamblea de Madrid 2003 (octubre)",
+  "shortName": "Comunidad de Madrid 2003 (octubre)",
+  "sourceName": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística)",
+  "sourceUrl": "https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea",
+  "census": 4460349,
+  "voters": 2788495,
+  "turnout": 62.52,
+  "partyVotes": 2665806,
+  "valid": 2777622,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 1346588,
+      "share": 48.48,
+      "seats": 57,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 1083205,
+      "share": 39.0,
+      "seats": 45,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 236013,
+      "share": 8.5,
+      "seats": 9,
+      "color": "#a91e22"
+    }
+  ],
+  "repetition": true,
+  "yearLabel": "2003 (rep.)",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística), licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/repeticiones/2003/autonomicas/madrid/resultados/",
+  "summaryUrl": "/archivo/autonomicas/madrid/repeticion-2003/resumen.json"
+}

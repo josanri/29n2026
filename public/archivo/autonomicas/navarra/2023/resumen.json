@@ -1,0 +1,84 @@
+{
+  "id": "navarra-2023",
+  "communitySlug": "navarra",
+  "communityName": "Comunidad Foral de Navarra",
+  "parliament": "Parlamento de Navarra",
+  "totalSeats": 50,
+  "year": 2023,
+  "date": "2023-05-28",
+  "name": "Elecciones al Parlamento de Navarra 2023",
+  "shortName": "Navarra 2023",
+  "sourceName": "Gobierno de Navarra · Open Data Navarra (Elecciones al Parlamento de Navarra)",
+  "sourceUrl": "https://datosabiertos.navarra.es/dataset/resultados-de-las-elecciones-al-parlamento-de-navarra-agrupados-por-municipios",
+  "census": 518998,
+  "voters": 334493,
+  "turnout": 64.45,
+  "partyVotes": 319145,
+  "valid": 329861,
+  "parties": [
+    {
+      "acronym": "UPN",
+      "name": "Unión del Pueblo Navarro",
+      "votes": 92392,
+      "share": 28.01,
+      "seats": 15,
+      "color": "#00529b"
+    },
+    {
+      "acronym": "PSN-PSOE",
+      "name": "Partido Socialista de Navarra - PSOE",
+      "votes": 68247,
+      "share": 20.69,
+      "seats": 11,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "EH Bildu",
+      "name": "Euskal Herria Bildu",
+      "votes": 56535,
+      "share": 17.14,
+      "seats": 9,
+      "color": "#00c1a2"
+    },
+    {
+      "acronym": "Geroa Bai",
+      "name": "Geroa Bai",
+      "votes": 43660,
+      "share": 13.24,
+      "seats": 7,
+      "color": "#e95d0f"
+    },
+    {
+      "acronym": "PP",
+      "name": "Partido Popular de Navarra",
+      "votes": 24019,
+      "share": 7.28,
+      "seats": 3,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "Contigo-Zurekin",
+      "name": "Contigo Navarra - Zurekin Nafarroa",
+      "votes": 20095,
+      "share": 6.09,
+      "seats": 3,
+      "color": "#a91e22"
+    },
+    {
+      "acronym": "Vox",
+      "name": "Vox",
+      "votes": 14197,
+      "share": 4.3,
+      "seats": 2,
+      "color": "#63be21"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Gobierno de Navarra · Open Data Navarra, licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2023/autonomicas/navarra/resultados/",
+  "summaryUrl": "/archivo/autonomicas/navarra/2023/resumen.json"
+}

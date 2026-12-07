@@ -1,0 +1,76 @@
+{
+  "id": "madrid-2019",
+  "communitySlug": "madrid",
+  "communityName": "Comunidad de Madrid",
+  "parliament": "Asamblea de Madrid",
+  "totalSeats": 132,
+  "year": 2019,
+  "date": "2019-05-26",
+  "name": "Elecciones a la Asamblea de Madrid 2019",
+  "shortName": "Comunidad de Madrid 2019",
+  "sourceName": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística)",
+  "sourceUrl": "https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea",
+  "census": 5059252,
+  "voters": 3251386,
+  "turnout": 64.27,
+  "partyVotes": 3178580,
+  "valid": 3237859,
+  "parties": [
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 884218,
+      "share": 27.31,
+      "seats": 37,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 719852,
+      "share": 22.23,
+      "seats": 30,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "Cs",
+      "name": "Ciudadanos",
+      "votes": 629940,
+      "share": 19.46,
+      "seats": 26,
+      "color": "#f48f1d"
+    },
+    {
+      "acronym": "Más Madrid",
+      "name": "Más Madrid",
+      "votes": 475672,
+      "share": 14.69,
+      "seats": 20,
+      "color": "#0fdbb9"
+    },
+    {
+      "acronym": "Vox",
+      "name": "Vox",
+      "votes": 287667,
+      "share": 8.88,
+      "seats": 12,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "Podemos",
+      "name": "Podemos",
+      "votes": 181231,
+      "share": 5.6,
+      "seats": 7,
+      "color": "#7a2c85"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística), licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2019/autonomicas/madrid/resultados/",
+  "summaryUrl": "/archivo/autonomicas/madrid/2019/resumen.json"
+}

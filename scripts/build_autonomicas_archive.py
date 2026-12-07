@@ -105,7 +105,95 @@ PARTY_COLORS = {
     'XAV': '#f7d70e',
     # The Basque and Navarrese branches of the PSOE keep the colour of the PSOE.
     'PSE': '#e30613',
+    'PSN': '#e30613',
+    'PSIB': '#e30613',
     'PP+CS': '#1d84ce',
+    'PPN': '#1d84ce',
+    'FAP': '#1d84ce',
+    'PCE': '#b91c1c',
+    'EUIB': '#a91e22',
+    'EUPV': '#a91e22',
+    'IUC': '#a91e22',
+    'IUCLM': '#a91e22',
+    'IUCM': '#a91e22',
+    'IURM': '#a91e22',
+    'IUN': '#a91e22',
+    'IZQ': '#a91e22',
+    'I-E': '#a91e22',
+    'CONTIGO': '#a91e22',
+    'UNIDAS': '#7a2c85',
+    'ENTESA': '#a91e22',
+    'UPN': '#00529b',
+    'NA+': '#00529b',
+    'GEROA': '#e95d0f',
+    'GBAI': '#e95d0f',
+    'NA-BAI': '#e95d0f',
+    'CDN': '#1d4ed8',
+    'BILDU': '#00c1a2',
+    'EH_BILDU': '#00c1a2',
+    'ARALAR': '#b91c1c',
+    'PNV': '#2e8b57',
+    'CC': '#facc15',
+    'CCA': '#facc15',
+    'AIC': '#facc15',
+    'NC': '#65a30d',
+    'NCA': '#65a30d',
+    'ASG': '#dc2626',
+    'AHI': '#0284c7',
+    'FNC': '#16a34a',
+    'PCN': '#16a34a',
+    'ICAN': '#16a34a',
+    'MÉS': '#c026d3',
+    'MPM': '#c026d3',
+    'MXME': '#c026d3',
+    'PSM': '#c026d3',
+    'UM': '#0284c7',
+    'EL PI': '#0284c7',
+    'CXI': '#0284c7',
+    'SA UNIÓ': '#1d84ce',
+    'FAC': '#0284c7',
+    'FORO': '#0284c7',
+    'PAS': '#2563eb',
+    'URAS': '#2563eb',
+    'UV': '#2563eb',
+    'UPV': '#f0861e',
+    'CG': '#16a34a',
+    'AGE': '#0284c7',
+    'EN MAREA': '#0284c7',
+    'EG': '#b91c1c',
+    'PSG-EG': '#b91c1c',
+    'BNPG-PSG': '#5bb5e6',
+    'PR': '#16a34a',
+    'PR+': '#16a34a',
+    'PRP': '#16a34a',
+    'JUEX': '#16a34a',
+    'CEX': '#16a34a',
+    'PREX': '#16a34a',
+    'EU-EV': '#a91e22',
+    'COALICIÓ COMPROMÍS': '#f0861e',
+    'AC-INC': '#b91c1c',
+    'AIPF': '#2a52be',
+    'EKA': '#dc143c',
+    'EVIB': '#36a119',
+    'GXF': '#e6057f',
+    'ICU': '#e34234',
+    'IU+LV-RM': '#a91e22',
+    'IZQUIERDA-EZKERRA': '#b7274d',
+    'NABAI': '#e95d0f',
+    'NV': '#2e8b57',
+    'PCC-PCE': '#b91c1c',
+    'PCTV-EHAK': '#b91c1c',
+    'PDP': '#50a750',
+    'PACTE+COP': '#e30613',
+    'SI': '#eab308',
+    'SML': '#75aadb',
+    'U.P.M.': '#2563eb',
+    'UDF': '#2a52be',
+    'UIM-IM': '#2a52be',
+    'UNAI': '#b91c1c',
+    'UNIDES PODEM': '#7a2c85',
+    'UPC-AC': '#ffd700',
+    'UPD': '#2e8b57',
 }
 
 # A second colour for the parties that would look like another party of the same election with one colour
@@ -450,110 +538,457 @@ def build_autonomous_cities() -> list[dict]:
     return out
 
 
-OTHER_REGIONAL_ELECTIONS = [
-    {
-        'communitySlug': 'galicia',
-        'communityName': 'Galicia',
-        'parliament': 'Parlamento de Galicia',
-        'totalSeats': 75,
-        'year': 2024,
-        'date': '2024-02-18',
-        'sourceName': 'Xunta Electoral de Galicia (DOG núm. 47, 06/03/2024)',
-        'sourceUrl': 'https://www.xunta.gal/dog/Publicados/2024/20240306/AnuncioG2453-050324-1_es.html',
-        'census': 2_693_816,
-        'voters': 1_515_944,
-        'valid': 1_501_857,
-        'turnout': 56.27,
-        'parties': [
-            ('PP', 'Partido Popular de Galicia', 711_713, 40),
-            ('BNG', 'Bloque Nacionalista Galego', 470_692, 25),
-            ('PSdeG-PSOE', 'Partido dos Socialistas de Galicia - PSOE', 211_361, 9),
-            ('DO', 'Democracia Ourensana', 15_442, 1),
-        ],
-    },
-    {
-        'communitySlug': 'madrid',
-        'communityName': 'Comunidad de Madrid',
-        'parliament': 'Asamblea de Madrid',
-        'totalSeats': 135,
-        'year': 2023,
-        'date': '2023-05-28',
-        'sourceName': 'Junta Electoral Provincial de Madrid (BOCM núm. 136, 09/06/2023)',
-        'sourceUrl': 'https://www.bocm.es/bocm-20230609-72',
-        'census': 5_211_710,
-        'voters': 3_413_819,
-        'valid': 3_379_477,
-        'turnout': 65.50,
-        'parties': [
-            ('PP', 'Partido Popular', 1_599_186, 70),
-            ('Más Madrid', 'Más Madrid - Verdes Equo', 620_631, 27),
-            ('PSOE', 'Partido Socialista Obrero Español', 614_296, 27),
-            ('VOX', 'Vox', 248_379, 11),
-            ('Podemos', 'Podemos - IU - Alianza Verde', 161_032, 0),
-            ('Cs', 'Ciudadanos', 52_925, 0),
-        ],
-    },
-    {
-        'communitySlug': 'comunitat-valenciana',
-        'communityName': 'Comunitat Valenciana',
-        'parliament': 'Corts Valencianes',
-        'totalSeats': 99,
-        'year': 2023,
-        'date': '2023-05-28',
-        'sourceName': 'Junta Electoral de la Comunitat Valenciana (DOGV núm. 9618, 15/06/2023)',
-        'sourceUrl': 'https://dogv.gva.es/datos/2023/06/15/pdf/2023_6826.pdf',
-        'census': 3_730_659,
-        'voters': 2_498_090,
-        'valid': 2_466_986,
-        'turnout': 66.96,
-        'parties': [
-            ('PPCV', 'Partido Popular de la Comunitat Valenciana', 881_893, 40),
-            ('PSPV-PSOE', 'Partit Socialista del País Valencià - PSOE', 708_142, 31),
-            ('Compromís', 'Coalició Compromís', 357_989, 15),
-            ('VOX', 'Vox', 310_184, 13),
-            ('UP-EUPV', 'Unides Podem - Esquerra Unida', 88_152, 0),
-            ('Cs', 'Ciudadanos', 37_095, 0),
-        ],
-    },
+MADRID_DIR = ROOT / 'scripts/data/autonomicas/madrid'
+MADRID_DATES = {
+    1991: '1991-05-26', 1995: '1995-05-28', 1999: '1999-06-13', 2003: '2003-10-26',
+    2007: '2007-05-27', 2011: '2011-05-22', 2015: '2015-05-24', 2019: '2019-05-26',
+    2021: '2021-05-04', 2023: '2023-05-28',
+}
+MADRID_NAMES = {
+    'PP': 'Partido Popular',
+    'PSOE': 'Partido Socialista Obrero Español',
+    'IU': 'Izquierda Unida',
+    'UPyD': 'Unión Progreso y Democracia',
+    'Podemos': 'Podemos',
+    'CS': 'Ciudadanos',
+    'Vox': 'Vox',
+    'Más Madrid': 'Más Madrid',
+}
+MADRID_DIP_MAP = [
+    ('Partido Popular (PP)', 'PP'),
+    ('Partido Socialista Obrero Español (PSOE)', 'PSOE'),
+    ('Izquierda Unida (IU)', 'IU'),
+    ('Unión Progreso y Democrácia (UPyD)', 'UPyD'),
+    ('Unión Progreso y Democracia (UPyD)', 'UPyD'),
+    ('Podemos', 'Podemos'),
+    ('Ciudadanos (CS)', 'CS'),
+    ('Vox', 'Vox'),
+    ('Más Madrid', 'Más Madrid'),
 ]
 
 
-def build_other_regions() -> list[dict]:
+def _make_election_title(parliament: str, year: int, suffix: str = '') -> str:
+    extra = f' ({suffix})' if suffix else ''
+    if parliament.startswith('Parlament'):
+        return f'Elecciones al {parliament} {year}{extra}'
+    if parliament.startswith(('Corts', 'Cortes')):
+        return f'Elecciones a las {parliament} {year}{extra}'
+    return f'Elecciones a la {parliament} {year}{extra}'
+
+
+def _build_oficial_entry(
+    slug: str,
+    community_name: str,
+    parliament: str,
+    item: dict,
+    year_label: str | None = None,
+    title_suffix: str = '',
+    repetition: bool = False,
+) -> dict:
+    valid = item['valid']
+    census = item.get('census')
+    voters = item.get('voters')
+    turnout = round(voters / census * 100, 2) if census and voters else None
+    parties = []
+    for p in item['parties']:
+        acr = p['acronym']
+        col = '#16a34a' if (slug == 'extremadura' and acr == 'EU') else color_for(acr)
+        parties.append({
+            'acronym': acr,
+            'name': p['name'],
+            'votes': p['votes'],
+            'share': round(p['votes'] / valid * 100, 2) if valid > 0 else 0,
+            'seats': p['seats'],
+            'color': col,
+        })
+    parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+    eid = f"{slug}-{item['year']}-repeticion" if repetition else f"{slug}-{item['year']}"
+    entry = {
+        'id': eid,
+        'communitySlug': slug,
+        'communityName': community_name,
+        'parliament': parliament,
+        'totalSeats': item.get('totalSeats') or sum(p['seats'] for p in parties),
+        'year': item['year'],
+        'date': item['date'],
+        'name': _make_election_title(parliament, item['year'], title_suffix),
+        'shortName': f"{community_name} {item['year']}" + (f' ({title_suffix})' if title_suffix else ''),
+        'sourceName': item['sourceName'],
+        'sourceUrl': item['sourceUrl'],
+        'census': census,
+        'voters': voters,
+        'turnout': turnout,
+        'partyVotes': sum(p['votes'] for p in parties),
+        'valid': valid,
+        'parties': parties,
+    }
+    if repetition:
+        entry['repetition'] = True
+    if year_label:
+        entry['yearLabel'] = year_label
+    return entry
+
+
+def build_madrid() -> list[dict]:
+    """Asamblea de Madrid 1983-2023: 1991-2023 desde datos.comunidad.madrid (CC BY 4.0; 2023 con censo del BOCM),
+    y 1983, 1987 y mayo de 2003 desde las proclamaciones de la Junta Electoral Provincial en el BOCM."""
+    if not MADRID_DIR.exists():
+        return []
     out = []
-    for item in OTHER_REGIONAL_ELECTIONS:
-        valid = item['valid']
-        parties = [
-            {
-                'acronym': acr,
+    # 1983, 1987, May 2003 from oficial.json
+    oficial_path = MADRID_DIR / 'oficial.json'
+    if oficial_path.exists():
+        oficial = json.loads(oficial_path.read_text(encoding='utf-8'))
+        for key, item in oficial.items():
+            if key == '2003-05':
+                out.append(_build_oficial_entry(
+                    'madrid', 'Comunidad de Madrid', 'Asamblea de Madrid', item,
+                    year_label='2003 (may.)', title_suffix='mayo',
+                ))
+            else:
+                out.append(_build_oficial_entry('madrid', 'Comunidad de Madrid', 'Asamblea de Madrid', item))
+
+    # 1991-2023 (including October 2003) from datos.comunidad.madrid
+    def read_semi(path: Path) -> list[dict]:
+        raw = path.read_bytes()
+        text = raw.decode('utf-8-sig') if raw.startswith(b'\xef\xbb\xbf') else raw.decode('utf-8', errors='replace')
+        return list(csv.DictReader(text.splitlines(), delimiter=';'))
+
+    muni: dict[int, dict[str, int]] = {}
+    for r in read_semi(MADRID_DIR / 'municipios.csv'):
+        if r['Tipo territorio'] != 'Comunidad de Madrid':
+            continue
+        val = r['Valor'].strip().replace('.', '')
+        if val.isdigit():
+            muni.setdefault(int(r['Año']), {})[r['Medida']] = int(val)
+
+    votos_by: dict[int, list[tuple[str, int]]] = {}
+    for r in read_semi(MADRID_DIR / 'votos.csv'):
+        if r['Tipo territorio'] != 'Comunidad de Madrid':
+            continue
+        if r['Candidatura'] == 'Resto de partidos':
+            continue
+        val = r['Valor'].strip().replace('.', '')
+        if val.isdigit() and int(val) > 0:
+            votos_by.setdefault(int(r['Año']), []).append((r['Candidatura'].strip(), int(val)))
+
+    seats_by: dict[int, dict[str, int]] = {}
+    total_seats_by: dict[int, int] = {}
+    for r in read_semi(MADRID_DIR / 'diputados.csv'):
+        c = r['Concepto'].strip()
+        val = r['Valor'].strip().replace('.', '')
+        if not val.isdigit() or c.startswith(('Mujeres', 'Hombres')):
+            continue
+        y = int(r['Año'])
+        if c.startswith('Diputados a elegir'):
+            total_seats_by[y] = int(val)
+            continue
+        for needle, acr in MADRID_DIP_MAP:
+            if needle in c:
+                seats_by.setdefault(y, {})[acr] = int(val)
+                break
+
+    for year, date in MADRID_DATES.items():
+        m = muni.get(year, {})
+        census = m.get('Electores', 0)
+        voters = m.get('Votantes', 0)
+        valid = m.get('Votos válidos', 0)
+        source_name = 'Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística)'
+        source_url = 'https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea'
+        if year == 2023:
+            census = 5_211_710
+            source_name = 'Junta Electoral Provincial de Madrid (BOCM núm. 136, 09/06/2023)'
+            source_url = 'https://www.bocm.es/bocm-20230609-72'
+        parties = []
+        for acr, votes in votos_by.get(year, []):
+            s = seats_by.get(year, {}).get(acr, 0)
+            if s == 0 and votes < valid * 0.01:
+                continue
+            disp_acr = 'Cs' if acr == 'CS' else acr
+            name = MADRID_NAMES.get(acr, acr)
+            if year == 2023 and acr == 'Podemos':
+                name = 'Podemos - IU - Alianza Verde'
+            elif year == 2023 and acr == 'Más Madrid':
+                name = 'Más Madrid - Verdes Equo'
+            parties.append({
+                'acronym': disp_acr,
                 'name': name,
                 'votes': votes,
-                'share': round((votes / valid) * 100, 2) if valid > 0 else 0,
-                'seats': seats,
+                'share': round(votes / valid * 100, 2) if valid > 0 else 0,
+                'seats': s,
+                'color': color_for(disp_acr),
+            })
+        parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+        suffix = 'octubre' if year == 2003 else ''
+        is_rep = year == 2003
+        entry = {
+            'id': f'madrid-{year}-repeticion' if is_rep else f'madrid-{year}',
+            'communitySlug': 'madrid',
+            'communityName': 'Comunidad de Madrid',
+            'parliament': 'Asamblea de Madrid',
+            'totalSeats': total_seats_by.get(year) or sum(p['seats'] for p in parties),
+            'year': year,
+            'date': date,
+            'name': _make_election_title('Asamblea de Madrid', year, suffix),
+            'shortName': f'Comunidad de Madrid {year}' + (f' ({suffix})' if suffix else ''),
+            'sourceName': source_name,
+            'sourceUrl': source_url,
+            'census': census,
+            'voters': voters,
+            'turnout': round(voters / census * 100, 2) if census > 0 else 0,
+            'partyVotes': sum(p['votes'] for p in parties),
+            'valid': valid,
+            'parties': parties,
+        }
+        if is_rep:
+            entry['repetition'] = True
+            entry['yearLabel'] = '2003 (rep.)'
+        out.append(entry)
+    return out
+
+
+VALENCIA_DIR = ROOT / 'scripts/data/autonomicas/comunitat-valenciana'
+VALENCIA_DATES = {
+    1987: '1987-06-10', 1991: '1991-05-26', 1995: '1995-05-28', 1999: '1999-06-13',
+    2003: '2003-05-25', 2007: '2007-05-27', 2011: '2011-05-22', 2015: '2015-05-24',
+    2019: '2019-04-28', 2023: '2023-05-28',
+}
+
+
+def build_comunitat_valenciana() -> list[dict]:
+    """Corts Valencianes 1983-2023: 1987-2023 desde Dades Obertes de la Generalitat Valenciana (CC BY 4.0)
+    y 1983 desde la proclamación oficial en el DOGV."""
+    if not VALENCIA_DIR.exists():
+        return []
+    out = []
+    oficial_path = VALENCIA_DIR / 'oficial.json'
+    if oficial_path.exists():
+        for item in json.loads(oficial_path.read_text(encoding='utf-8')).values():
+            out.append(_build_oficial_entry('comunitat-valenciana', 'Comunitat Valenciana', 'Corts Valencianes', item))
+    gva_path = VALENCIA_DIR / 'gva-datos-abiertos.json'
+    if gva_path.exists():
+        gva = json.loads(gva_path.read_text(encoding='utf-8'))
+        for y_str, item in gva.items():
+            year = int(y_str)
+            valid = item['valid']
+            census = item['census']
+            voters = item['voters']
+            source_name = 'Generalitat Valenciana · Dades Obertes (Resultados de elecciones a Les Corts)'
+            source_url = f'https://dadesobertes.gva.es/dataset/pre-result-elec-autonom-{year}'
+            if year == 2023:
+                source_name = 'Junta Electoral de la Comunitat Valenciana (DOGV núm. 9618, 15/06/2023)'
+                source_url = 'https://dogv.gva.es/datos/2023/06/15/pdf/2023_6826.pdf'
+            parties = [
+                {
+                    'acronym': p['acronym'],
+                    'name': p['name'],
+                    'votes': p['votes'],
+                    'share': round(p['votes'] / valid * 100, 2) if valid > 0 else 0,
+                    'seats': p['seats'],
+                    'color': color_for(p['acronym']),
+                }
+                for p in item['parties']
+            ]
+            parties.sort(key=lambda p: (-p['seats'], -p['votes']))
+            out.append({
+                'id': f'comunitat-valenciana-{year}',
+                'communitySlug': 'comunitat-valenciana',
+                'communityName': 'Comunitat Valenciana',
+                'parliament': 'Corts Valencianes',
+                'totalSeats': item['totalSeats'],
+                'year': year,
+                'date': VALENCIA_DATES[year],
+                'name': _make_election_title('Corts Valencianes', year),
+                'shortName': f'Comunitat Valenciana {year}',
+                'sourceName': source_name,
+                'sourceUrl': source_url,
+                'census': census,
+                'voters': voters,
+                'turnout': round(voters / census * 100, 2) if census > 0 else 0,
+                'partyVotes': sum(p['votes'] for p in parties),
+                'valid': valid,
+                'parties': parties,
+            })
+    return out
+
+
+NAVARRA_DIR = ROOT / 'scripts/data/autonomicas/navarra'
+NAVARRA_DATES = {
+    1983: '1983-05-08', 1987: '1987-06-10', 1991: '1991-05-26', 1995: '1995-05-28',
+    1999: '1999-06-13', 2003: '2003-05-25', 2007: '2007-05-27', 2011: '2011-05-22',
+    2015: '2015-05-24', 2019: '2019-05-26', 2023: '2023-05-28',
+}
+NAVARRA_NON_PARTY = {
+    'CODCIR', 'CODMUN', 'C MUNICIPIO', 'CODIGO', 'MUNICIPIO', 'CENSO', 'CERTIF_ALTA', 'CERTIF. ALTA',
+    'CENSO_TOTAL', 'CENSO TOTAL', 'VOTOS_TOTALES', 'VOTOS TOTALES', 'VOTOS_NULOS', 'VOTOS NULOS',
+    'VOTOS_BLANCOS', 'VOTOS BLANCOS', 'ABSTENCIÓN', 'ABSTENCION', 'ABSTENCIONES',
+    'VOTOS_VALIDOS', 'VOTOS VÁLIDOS', 'VOTOS_VÁLIDOS', 'VÁLIDOS', 'VALIDOS',
+    'VOTOS_CANDIDATURAS', 'VOTOS CANDIDATURAS', 'PARTICIPACIÓN', 'BLANCO', 'BLANCOS',
+    'NULOS', 'VOTOS', 'A_CANDID', 'CANDIDATURAS', '',
+}
+NAVARRA_ACRONYMS = {
+    'EH_BILDU': 'EH Bildu',
+    'GEROA_BAI': 'Geroa Bai',
+    'GBAI': 'Geroa Bai',
+    'CONTIGO_ZUREKIN': 'Contigo-Zurekin',
+    'EA_EAJ-PNV': 'EA / EAJ-PNV',
+    'IUN_NEB': 'IUN-NEB',
+    'NA-BAI2011': 'NaBai 2011',
+    'NA-BAI': 'NaBai',
+    'I-E (n)': 'Izquierda-Ezkerra',
+    'I-E': 'Izquierda-Ezkerra',
+    'IZQ-EZK': 'Izquierda-Ezkerra',
+    'PPN': 'PP',
+    'PSN': 'PSN-PSOE',
+    'PODEMOS': 'Podemos',
+    'VOX': 'Vox',
+    'BILDU': 'Bildu',
+}
+NAVARRA_NAMES = {
+    'UPN': 'Unión del Pueblo Navarro',
+    'PSN-PSOE': 'Partido Socialista de Navarra - PSOE',
+    'PSOE': 'Partido Socialista Obrero Español',
+    'EH Bildu': 'Euskal Herria Bildu',
+    'Bildu': 'Bildu',
+    'Geroa Bai': 'Geroa Bai',
+    'PP': 'Partido Popular de Navarra',
+    'Contigo-Zurekin': 'Contigo Navarra - Zurekin Nafarroa',
+    'Vox': 'Vox',
+    'NA+': 'Navarra Suma',
+    'Podemos': 'Podemos',
+    'Izquierda-Ezkerra': 'Izquierda-Ezkerra',
+    'NaBai': 'Nafarroa Bai',
+    'NaBai 2011': 'Nafarroa Bai 2011',
+    'CDN': 'Convergencia de Demócratas de Navarra',
+    'IUN-NEB': 'Izquierda Unida de Navarra - Nafarroako Ezker Batua',
+    'IU-EB': 'Izquierda Unida - Ezker Batua',
+    'IU': 'Izquierda Unida',
+    'HB': 'Herri Batasuna',
+    'EH': 'Euskal Herritarrok',
+    'EA': 'Eusko Alkartasuna',
+    'EA / EAJ-PNV': 'Eusko Alkartasuna / EAJ-PNV',
+    'PNV': 'EAJ-PNV',
+    'ARALAR': 'Aralar',
+    'AP-PDP-UL': 'Coalición Popular (AP-PDP-UL)',
+    'FAP': 'Federación de Partidos de Alianza Popular',
+    'CDS': 'Centro Democrático y Social',
+    'UDF': 'Unión Demócrata Foral',
+    'EE': 'Euskadiko Ezkerra',
+    'AUZOLAN': 'Auzolan',
+}
+
+
+def build_navarra() -> list[dict]:
+    """Parlamento de Navarra 1979-2023: 1979 (Parlamento Foral, 70 escaños) desde oficial.json y 1983-2023 desde
+    Open Data Navarra (CC BY 4.0, 50 escaños D'Hondt, barrera del 5 % en 1983 y del 3 % desde 1987)."""
+    if not NAVARRA_DIR.exists():
+        return []
+    out = []
+    oficial_path = NAVARRA_DIR / 'oficial.json'
+    if oficial_path.exists():
+        for item in json.loads(oficial_path.read_text(encoding='utf-8')).values():
+            out.append(_build_oficial_entry('navarra', 'Comunidad Foral de Navarra', 'Parlamento de Navarra', item))
+    for year, date in NAVARRA_DATES.items():
+        path = NAVARRA_DIR / f'{year}.csv'
+        if not path.exists():
+            continue
+        raw = path.read_bytes()
+        try:
+            text = raw.decode('utf-8-sig')
+        except UnicodeDecodeError:
+            text = raw.decode('cp1252', errors='replace')
+        lines = [l for l in text.splitlines() if l.strip()]
+        delim = ';' if lines[0].count(';') > lines[0].count(',') else ','
+        rows = list(csv.reader(lines, delimiter=delim))
+        head = [c.strip() for c in rows[0]]
+        uhead = [c.upper() for c in head]
+
+        def find_col(*names: str) -> int:
+            return next(uhead.index(n) for n in names if n in uhead)
+
+        i_cen = find_col('CENSO_TOTAL', 'CENSO TOTAL', 'CENSO')
+        i_vot = find_col('VOTOS_TOTALES', 'VOTOS TOTALES', 'PARTICIPACIÓN', 'VOTOS')
+        i_val = find_col('VOTOS_VALIDOS', 'VOTOS VÁLIDOS', 'VOTOS_VÁLIDOS', 'VÁLIDOS', 'VALIDOS')
+        party_cols = [(i, head[i]) for i, u in enumerate(uhead) if u not in NAVARRA_NON_PARTY]
+
+        def pint(s: str) -> int:
+            s = (s or '').strip().replace('.', '').replace(',', '')
+            return int(s) if s.isdigit() else 0
+
+        census = voters = valid = 0
+        pv: dict[str, int] = {a: 0 for _, a in party_cols}
+        for r in rows[1:]:
+            if len(r) < 5:
+                continue
+            if (r[1] if len(r) > 1 else '').strip().upper().startswith('TOTAL') or (r[0] or '').strip().upper().startswith('TOTAL'):
+                continue
+            census += pint(r[i_cen])
+            voters += pint(r[i_vot])
+            valid += pint(r[i_val])
+            for i, a in party_cols:
+                if i < len(r):
+                    pv[a] += pint(r[i])
+
+        threshold = 0.05 if year == 1983 else 0.03
+        seats_map = allocate_dhondt(list(pv.items()), 50, valid, threshold=threshold)
+        parties = []
+        for raw_acr, votes in pv.items():
+            s = seats_map.get(raw_acr, 0)
+            if s == 0 and votes < valid * 0.01:
+                continue
+            acr = NAVARRA_ACRONYMS.get(raw_acr, raw_acr)
+            parties.append({
+                'acronym': acr,
+                'name': NAVARRA_NAMES.get(acr, acr),
+                'votes': votes,
+                'share': round(votes / valid * 100, 2) if valid > 0 else 0,
+                'seats': s,
                 'color': color_for(acr),
-            }
-            for acr, name, votes, seats in item['parties']
-        ]
+            })
+        parties.sort(key=lambda p: (-p['seats'], -p['votes']))
         out.append({
-            'id': f"{item['communitySlug']}-{item['year']}",
-            'communitySlug': item['communitySlug'],
-            'communityName': item['communityName'],
-            'parliament': item['parliament'],
-            'totalSeats': item['totalSeats'],
-            'year': item['year'],
-            'date': item['date'],
-            'name': f"Elecciones al {item['parliament']} {item['year']}"
-            if item['parliament'].startswith('Parlament')
-            else f"Elecciones a {('las ' if item['parliament'].startswith('Corts') else 'la ')}{item['parliament']} {item['year']}",
-            'shortName': f"{item['communityName']} {item['year']}",
-            'sourceName': item['sourceName'],
-            'sourceUrl': item['sourceUrl'],
-            'census': item['census'],
-            'voters': item['voters'],
-            'turnout': item['turnout'],
+            'id': f'navarra-{year}',
+            'communitySlug': 'navarra',
+            'communityName': 'Comunidad Foral de Navarra',
+            'parliament': 'Parlamento de Navarra',
+            'totalSeats': 50,
+            'year': year,
+            'date': date,
+            'name': _make_election_title('Parlamento de Navarra', year),
+            'shortName': f'Navarra {year}',
+            'sourceName': 'Gobierno de Navarra · Open Data Navarra (Elecciones al Parlamento de Navarra)',
+            'sourceUrl': 'https://datosabiertos.navarra.es/dataset/resultados-de-las-elecciones-al-parlamento-de-navarra-agrupados-por-municipios',
+            'census': census,
+            'voters': voters,
+            'turnout': round(voters / census * 100, 2) if census > 0 else 0,
             'partyVotes': sum(p['votes'] for p in parties),
             'valid': valid,
             'parties': parties,
         })
+    return out
+
+
+OFICIAL_COMMUNITIES = [
+    ('galicia', 'Galicia', 'Parlamento de Galicia'),
+    ('extremadura', 'Extremadura', 'Asamblea de Extremadura'),
+    ('asturias', 'Principado de Asturias', 'Junta General del Principado de Asturias'),
+    ('baleares', 'Illes Balears', 'Parlament de les Illes Balears'),
+    ('canarias', 'Canarias', 'Parlamento de Canarias'),
+    ('castilla-la-mancha', 'Castilla-La Mancha', 'Cortes de Castilla-La Mancha'),
+    ('murcia', 'Región de Murcia', 'Asamblea Regional de Murcia'),
+    ('la-rioja', 'La Rioja', 'Parlamento de La Rioja'),
+]
+
+
+def build_from_oficial() -> list[dict]:
+    out = []
+    for slug, community_name, parliament in OFICIAL_COMMUNITIES:
+        path = ROOT / 'scripts/data/autonomicas' / slug / 'oficial.json'
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding='utf-8'))
+        for item in data.values():
+            out.append(_build_oficial_entry(slug, community_name, parliament, item))
     return out
 
 ARAGON_DIR = ROOT / 'scripts/data/autonomicas/aragon'
@@ -982,11 +1417,12 @@ def build_castilla_y_leon() -> list[dict]:
     return out
 
 # Licencia de reutilización y cita obligada de cada fuente (se muestran en la página de resultados).
-DOWNLOADED_ON = '2026-12-06'
+DOWNLOADED_ON = '2026-12-07'
 CC_BY_4 = {'name': 'CC BY 4.0', 'url': 'https://creativecommons.org/licenses/by/4.0/deed.es'}
 SOURCE_LICENSES = {
     'aragon': {**CC_BY_4, 'attribution': 'Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0'},
     'castilla-y-leon': {**CC_BY_4, 'attribution': 'Junta de Castilla y León · Datos abiertos, licencia CC BY 4.0'},
+    'navarra': {**CC_BY_4, 'attribution': 'Gobierno de Navarra · Open Data Navarra, licencia CC BY 4.0'},
     'pais-vasco': {'name': 'Open Data Euskadi (reconocimiento de autoría)',
                    'url': 'https://www.euskadi.eus/gobierno-vasco/-/informacion-legal-opendata/',
                    'attribution': 'Gobierno Vasco · Open Data Euskadi; se cita la fuente y la fecha de descarga'},
@@ -1019,10 +1455,19 @@ def official_act_license(attribution: str) -> dict:
 
 
 BOCYL_LICENSE = official_act_license('Junta Electoral de Castilla y León · Boletín Oficial de Castilla y León')
-# Galicia, Madrid y la Comunitat Valenciana: proclamaciones publicadas en el DOG, el BOCM y el DOGV.
+MADRID_OPEN_DATA_LICENSE = {**CC_BY_4, 'attribution': 'Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística), licencia CC BY 4.0'}
+GVA_OPEN_DATA_LICENSE = {**CC_BY_4, 'attribution': 'Generalitat Valenciana · Dades Obertes, licencia CC BY 4.0'}
+# Proclamaciones publicadas en los boletines oficiales autonómicos (art. 13 LPI).
 SOURCE_LICENSES['galicia'] = official_act_license('Xunta Electoral de Galicia · Diario Oficial de Galicia (DOG)')
 SOURCE_LICENSES['madrid'] = official_act_license('Junta Electoral Provincial de Madrid · Boletín Oficial de la Comunidad de Madrid (BOCM)')
 SOURCE_LICENSES['comunitat-valenciana'] = official_act_license('Junta Electoral de la Comunitat Valenciana · Diari Oficial de la Generalitat Valenciana (DOGV)')
+SOURCE_LICENSES['extremadura'] = official_act_license('Junta Electoral de Extremadura · Diario Oficial de Extremadura (DOE)')
+SOURCE_LICENSES['asturias'] = official_act_license('Junta Electoral del Principado de Asturias · Boletín Oficial del Principado de Asturias (BOPA)')
+SOURCE_LICENSES['baleares'] = official_act_license('Junta Electoral de les Illes Balears · Butlletí Oficial de les Illes Balears (BOIB)')
+SOURCE_LICENSES['canarias'] = official_act_license('Junta Electoral de Canarias · Boletín Oficial de Canarias (BOC)')
+SOURCE_LICENSES['castilla-la-mancha'] = official_act_license('Junta Electoral de Castilla-La Mancha · Diario Oficial de Castilla-La Mancha (DOCM)')
+SOURCE_LICENSES['murcia'] = official_act_license('Junta Electoral de la Región de Murcia · Boletín Oficial de la Región de Murcia (BORM)')
+SOURCE_LICENSES['la-rioja'] = official_act_license('Junta Electoral de la Comunidad Autónoma de La Rioja · Boletín Oficial de La Rioja (BOR)')
 BOA_LICENSE = official_act_license('Junta Electoral de Aragón · Boletín Oficial de Aragón (BOA)')
 DOGC_LICENSE = official_act_license('Junta Electoral Central y juntas electorales provinciales · Diari Oficial de la Generalitat de Catalunya (DOGC)')
 BOPV_LICENSE = official_act_license('Junta Electoral de la Comunidad Autónoma del País Vasco · Boletín Oficial del País Vasco (BOPV)')
@@ -1035,6 +1480,12 @@ def attach_license(el: dict) -> None:
         lic = ANDALUCIA_OPEN_DATA_LICENSE
     if el['communitySlug'] == 'andalucia' and el['sourceName'].startswith('Junta Electoral de Andalucía'):
         lic = BOJA_LICENSE
+    if el['communitySlug'] == 'madrid' and el['sourceName'].startswith('Comunidad de Madrid'):
+        lic = MADRID_OPEN_DATA_LICENSE
+    if el['communitySlug'] == 'comunitat-valenciana' and el['sourceName'].startswith('Generalitat Valenciana'):
+        lic = GVA_OPEN_DATA_LICENSE
+    if el['communitySlug'] == 'navarra' and el['sourceName'].startswith('Junta Electoral'):
+        lic = official_act_license('Junta Electoral Provincial de Navarra · Parlamento Foral de Navarra')
     if lic is None:
         return
     if el['communitySlug'] == 'castilla-y-leon' and el['sourceName'].startswith('Junta Electoral'):
@@ -1052,7 +1503,10 @@ def main() -> None:
     elections = (
         [parse_andalucia_2026()]
         + build_andalucia_historical()
-        + build_other_regions()
+        + build_madrid()
+        + build_comunitat_valenciana()
+        + build_navarra()
+        + build_from_oficial()
         + build_aragon()
         + build_pais_vasco()
         + build_cataluna()
@@ -1067,10 +1521,20 @@ def main() -> None:
 
     catalog_entries = []
     for el in elections:
-        target = OUT_DIR / el['communitySlug'] / str(el['year']) / 'resumen.json'
+        is_rep = bool(el.get('repetition'))
+        dir_seg = f"repeticion-{el['year']}" if is_rep else str(el['year'])
+        href = (
+            f"/repeticiones/{el['year']}/autonomicas/{el['communitySlug']}/resultados/"
+            if is_rep
+            else f"/{el['year']}/autonomicas/{el['communitySlug']}/resultados/"
+        )
+        summary_url = f"/archivo/autonomicas/{el['communitySlug']}/{dir_seg}/resumen.json"
+        el['href'] = href
+        el['summaryUrl'] = summary_url
+        target = OUT_DIR / el['communitySlug'] / dir_seg / 'resumen.json'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(el, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        catalog_entries.append({
+        entry = {
             'id': el['id'],
             'communitySlug': el['communitySlug'],
             'communityName': el['communityName'],
@@ -1085,7 +1549,8 @@ def main() -> None:
             'partyVotes': el['partyVotes'],
             'sourceName': el['sourceName'],
             'sourceUrl': el['sourceUrl'],
-            'summaryUrl': f"/archivo/autonomicas/{el['communitySlug']}/{el['year']}/resumen.json",
+            'href': href,
+            'summaryUrl': summary_url,
             'top': [
                 {
                     'label': p['acronym'],
@@ -1098,7 +1563,12 @@ def main() -> None:
                 for p in el['parties'][:6]
             ],
             'partiesCount': len(el['parties']),
-        })
+        }
+        if is_rep:
+            entry['repetition'] = True
+        if el.get('yearLabel'):
+            entry['yearLabel'] = el['yearLabel']
+        catalog_entries.append(entry)
 
     (OUT_DIR / 'catalogo.json').write_text(
         json.dumps({'elections': catalog_entries}, ensure_ascii=False, indent=2) + '\n',

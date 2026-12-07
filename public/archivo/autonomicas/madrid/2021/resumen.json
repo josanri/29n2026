@@ -1,0 +1,76 @@
+{
+  "id": "madrid-2021",
+  "communitySlug": "madrid",
+  "communityName": "Comunidad de Madrid",
+  "parliament": "Asamblea de Madrid",
+  "totalSeats": 136,
+  "year": 2021,
+  "date": "2021-05-04",
+  "name": "Elecciones a la Asamblea de Madrid 2021",
+  "shortName": "Comunidad de Madrid 2021",
+  "sourceName": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística)",
+  "sourceUrl": "https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea",
+  "census": 5112813,
+  "voters": 3667806,
+  "turnout": 71.74,
+  "partyVotes": 3590956,
+  "valid": 3645559,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 1631608,
+      "share": 44.76,
+      "seats": 65,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "Más Madrid",
+      "name": "Más Madrid",
+      "votes": 619215,
+      "share": 16.99,
+      "seats": 24,
+      "color": "#0fdbb9"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 612622,
+      "share": 16.8,
+      "seats": 24,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "Vox",
+      "name": "Vox",
+      "votes": 333403,
+      "share": 9.15,
+      "seats": 13,
+      "color": "#63be21"
+    },
+    {
+      "acronym": "Podemos",
+      "name": "Podemos",
+      "votes": 263871,
+      "share": 7.24,
+      "seats": 10,
+      "color": "#7a2c85"
+    },
+    {
+      "acronym": "Cs",
+      "name": "Ciudadanos",
+      "votes": 130237,
+      "share": 3.57,
+      "seats": 0,
+      "color": "#f48f1d"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística), licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2021/autonomicas/madrid/resultados/",
+  "summaryUrl": "/archivo/autonomicas/madrid/2021/resumen.json"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "madrid-2007",
+  "communitySlug": "madrid",
+  "communityName": "Comunidad de Madrid",
+  "parliament": "Asamblea de Madrid",
+  "totalSeats": 120,
+  "year": 2007,
+  "date": "2007-05-27",
+  "name": "Elecciones a la Asamblea de Madrid 2007",
+  "shortName": "Comunidad de Madrid 2007",
+  "sourceName": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística)",
+  "sourceUrl": "https://datos.comunidad.madrid/catalogo/dataset/elecciones_asamblea",
+  "census": 4458989,
+  "voters": 3001200,
+  "turnout": 67.31,
+  "partyVotes": 2859806,
+  "valid": 2987746,
+  "parties": [
+    {
+      "acronym": "PP",
+      "name": "Partido Popular",
+      "votes": 1592162,
+      "share": 53.29,
+      "seats": 67,
+      "color": "#1d84ce"
+    },
+    {
+      "acronym": "PSOE",
+      "name": "Partido Socialista Obrero Español",
+      "votes": 1002862,
+      "share": 33.57,
+      "seats": 42,
+      "color": "#e30613"
+    },
+    {
+      "acronym": "IU",
+      "name": "Izquierda Unida",
+      "votes": 264782,
+      "share": 8.86,
+      "seats": 11,
+      "color": "#a91e22"
+    }
+  ],
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
+    "attribution": "Comunidad de Madrid · Portal de datos abiertos (Instituto de Estadística), licencia CC BY 4.0",
+    "downloadedOn": "2026-12-07"
+  },
+  "href": "/2007/autonomicas/madrid/resultados/",
+  "summaryUrl": "/archivo/autonomicas/madrid/2007/resumen.json"
+}

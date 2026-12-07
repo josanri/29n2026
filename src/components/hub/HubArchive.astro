@@ -134,6 +134,9 @@ interface RegionalArchiveEntry {
   communityName: string;
   parliament: string;
   year: number;
+  repetition?: boolean;
+  yearLabel?: string;
+  href?: string;
   date: string;
   name: string;
   shortName: string;
@@ -813,7 +816,7 @@ const hasLedger = tabs.length > 0;
                   </div>
 
                   <div class="ledger__actions">
-                    <a class="ledger__primary" href={`/${entry.year}/autonomicas/${entry.communitySlug}/resultados/`}>
+                    <a class="ledger__primary" href={entry.href ?? `/${entry.year}/autonomicas/${entry.communitySlug}/resultados/`}>
                       <span class="ledger__primary-mark" aria-hidden="true">
                         <Icon name="count" size={15} />
                       </span>
