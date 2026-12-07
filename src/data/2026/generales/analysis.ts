@@ -408,6 +408,44 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [29, 81, 82, 83, 86, 87],
     },
   ],
+  'elak-pcte': [
+    {
+      title: 'Un programa de lucha, no de gobierno',
+      text:
+        'ELAK-PCTE publica en euskera el «Programa de lucha» del PCTE y avisa de que «Hau ez da hauteskunde-programa bat» (esto no es un programa electoral). Las 95 medidas son reivindicaciones para una oposición obrera, y el último bloque pide más derechos sindicales: representantes también en las empresas de menos de seis trabajadores, 10 horas de asamblea retribuidas al año y consultas vinculantes antes de firmar convenios o ERE.',
+      measureNumbers: [89, 90, 94],
+    },
+    {
+      title: 'Menos tiempo de trabajo',
+      text:
+        'El primer bloque reduce la jornada a 35 horas semanales «orain bertan» (ya), como paso hacia las 30, con un tope de 1.540 horas al año; da cinco semanas de vacaciones y adelanta la jubilación ordinaria a los 60 años (a los 55 en los trabajos penosos o peligrosos). Si una máquina produce lo mismo en menos tiempo, el resultado debe ser una jornada más corta y no menos empleo.',
+      measureNumbers: [2, 3, 4, 16],
+    },
+    {
+      title: 'Ningún desahucio y alquileres a la mitad',
+      text:
+        'Las 12 medidas del bloque de vivienda prohíben los desahucios de la clase trabajadora «edozein dela arrazoia» (sea cual sea la causa), bajan los alquileres un 50 % de inmediato y expropian sin indemnización las viviendas de uso especulativo de bancos y fondos buitre. El parque público de alquiler debe llegar al menos al 10 % de las viviendas y la vivienda turística no puede pasar del 0,5 %.',
+      measureNumbers: [17, 21, 23, 24, 25],
+    },
+    {
+      title: 'Propiedad estatal bajo control obrero',
+      text:
+        'El programa pasa a propiedad estatal, bajo mecanismos de control obrero, los sectores estratégicos (energía, transporte y telecomunicaciones) y las empresas viables y necesarias que sus dueños quieran cerrar. Recupera con gestión pública directa los servicios privatizados y quiere un sistema educativo exclusivamente público, que integre los centros concertados en una red única.',
+      measureNumbers: [13, 14, 30, 34],
+    },
+    {
+      title: 'Fuera de la OTAN y de la UE',
+      text:
+        'El bloque de paz pide salir de la OTAN y de la Unión Europea, reducir el gasto militar y anular los Programas Especiales de Modernización; el bloque de cultura y ciencia lleva los fondos de I+D militar a educación, salud, alimentación y medio ambiente. También pide un embargo militar total a Israel y el reconocimiento de la República Árabe Saharaui Democrática.',
+      measureNumbers: [72, 73, 75, 79, 80],
+    },
+    {
+      title: 'Cuatro derogaciones',
+      text:
+        'El programa deroga la Ley 15/1997, que abre la sanidad a la gestión privada, la Ley de Seguridad Ciudadana («Mozal Legea»), la ley de convivencia universitaria y los delitos de opinión que protegen al poder. Pide además ilegalizar las empresas de desocupación y las organizaciones fascistas y franquistas.',
+      measureNumbers: [29, 81, 82, 83, 86, 87],
+    },
+  ],
   pctg: [
     {
       title: 'Un programa de lucha, no de gobierno',

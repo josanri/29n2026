@@ -1,27 +1,2265 @@
 {
+ "notaMetodo": "El texto se extrae del PDF en euskera de la web de la oposición obrera del PCTE ({pdf}), que es la versión en euskera del «Programa de lucha» del PCTE: las mismas once secciones y las mismas 95 fichas, en el mismo orden. Cada sección tiene una introducción y unas fichas, los «borroka-ardatzak», sin numerar: cada ficha es aquí una medida, con su título, numerada del 1 al {n} en el orden del documento. El texto se mantiene en euskera. El programa se presenta como un programa de lucha y no como un programa para aplicar desde las instituciones. La categoría principal de cada medida es una asignación editorial. Los colectivos, las palancas y los territorios se detectan con palabras clave, por eso son una aproximación. El número de página enlaza con el PDF.",
  "id": "elak-pcte",
  "partido": "ELAK / PCTE",
  "siglas": "ELAK/PCTE",
  "color": "#fc0000",
  "colorClaro": "#feb2b2",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "programa": "Borroka programa",
+ "subtitulo": "95 borroka-ardatz 11 ataletan, langile oposizio bat eraikitzeko",
  "elecciones": "Elecciones generales · 29 de noviembre de 2026",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
+ "observaciones": [
+  "Programa en euskera. Los textos se mantienen en euskera: no están traducidos.",
+  "Es la versión en euskera del «Programa de lucha» del PCTE, publicada en oposicionobrera.pcte.es: mismas 11 secciones y mismas 95 fichas, con el mismo orden. El texto lo firma Euskadiko Langileen Alderdi Komunista (ELAK-PCTE). El PDF no tiene fecha.",
+  "El texto dice «Hau ez da hauteskunde-programa bat»: se presenta como programa de lucha y no como programa electoral.",
+  "Cada ficha de «Borroka-ardatzak» es una medida, con su título. Las fichas no están numeradas en el original: el número sigue el orden del PDF."
+ ],
+ "pdf": "/programas/elak-borroka-programa-2026.pdf",
+ "fuentePdf": "https://oposicionobrera.pcte.es/assets/docs/EUSK-Borroka-Programa-ELAK.pdf",
+ "paginas": 28,
  "unidadMedida": "medida",
  "unidadMedidas": "medidas",
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Presentación",
+  "texto": "Langileon erosketa ahalmena %4,6 txikiagoa da gaur egun 2008an baino. Etxebizitzari bideratutako gastuek gure soldaten zati handiagoa xurgatzen dute urtetik urtera. Bizitzeko ezinbesteko salgaiek ez diote garestitzeari uzten. Lanaldiek fisikoki eta psikologikoki suntsituta uzten gaituzte. Zerbitzu publikoak pribatizatzen ari dira. Gutxi balitz, oinarrizko beharretarako baliabideak falta diren bitartean, gastu militarrak gora egiten du. Izan ere, aberatsak gero eta aberatsago diren honetan, Estatu burgesa bide errepresiboak prestatzen ari da errealitate horren aurka protesta egingo bagenu ere, langileok are estuago kontrolatzeko.\n\nSistema kapitalista mundu osoan zehar dago gure miseriaren gain egituraturik. Milioika pertsonak haien etxeak utzi, beren herrialdeetatik ihes egin eta bizia jokatu behar baitute bizirik irauteko. Miseriatik, gerretatik, ingurumenaren suntsiketatik eta, oro har, kapitalismoaren basakeriatik egiten dute ihes milioika anai-arreba langilek.\n\nEta zer egiten dute alderdi politikoek eta gobernuek? Hitzez gure interesak defendatzen dituztela dioten alderdi erreformistek ere, eginez, lege burgesaren eta monopolioen interes ekonomikoen baitako politika baino bultzatzen ez dutenek. Sozialdemokrata eta erreformistak ez dira sekula ere enpresa handiek eta bankuek ezarritako marra gorrietatik haratago joango.\n\nGaren bezala, langileok gizartearen gehiengoa izanik, zergatik konformatu beharko ginateke papur hauekin? Zergatik onartu etsipenez errealitate politiko hau, den-dena guk geuk ekoizten badugu? Zoritxarrez, aspaldi galdu genuen gure klasearen indar propioengan genuen konfiantza. Aspaldi laga genuen ere gure ekintza politikoa klase sozial arrotzen esku. Bide honetatik langileriaren posizio politikoaren ahultze izugarria eman da, burgesiaren esplotazio eta zapalkuntzari aurre egiteko gaitasunak birrinduz.\n\nLangileon norabide independentearen berreskurapena ezinbestekoa da. Enpresa, lantoki eta industrialde bakoitzetik; auzo eta herri bakoitzetik, unibertsitate eta institutu bakoitzetik. Gure klase interes propioak erdigunean ipiniz eta ez gure bizkar aberasten direnenak.\n\nHau ez da hauteskunde-programa bat. Hau ez da erakundeetan aplikatzeko prestatutako neurri sorta erreformista bat. Hau Euskadiko Langileen Alderdi Komunistak (ELAK-PCTE) langile klaseari eta herri-sektoreei proposatzen dien borroka programa da: gure interesen arabera zehaztutako aldarrikapen bide-orria. Aldarrikapen hauen aldeko antolakuntza eta borrokak gure bizi baldintzak hobetzearekin batera, boteretsuak ahultzeko eta gure klasearen konkista ahalmena indartzeko apustu argia suposatzen du.\n\nKapitalisten eta haien gobernuen aurrean langile oposizio bat eraikitzeko gidari izango den borroka programa da, hain zuzen. Izan ere, eskubideen zabalpena antolakuntzaren bidez soilik konkistatzen eta defendatzen da, ez lau urtero alderdi instituzionalei botoa emanez."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "35",
+   "unidad": "horas semanales",
+   "texto": "Jornada máxima ya, sin reducción salarial, como paso hacia las 30",
+   "contexto": "Asteko 35 orduko lanaldia orain bertan",
+   "medida": 2
+  },
+  {
+   "valor": "1.540",
+   "unidad": "horas al año",
+   "texto": "Tope de trabajo efectivo anual",
+   "contexto": "Urtean, gehienez, 1540 ordu erreal lan egin",
+   "medida": 2
+  },
+  {
+   "valor": "25",
+   "unidad": "días laborables de vacaciones",
+   "texto": "Cinco semanas de vacaciones retribuidas",
+   "contexto": "Bost asteko (25 lanegun) opor ordainduak",
+   "medida": 3
+  },
+  {
+   "valor": "60",
+   "unidad": "años",
+   "texto": "Jubilación ordinaria, sin penalización; a los 55 en trabajos penosos",
+   "contexto": "Erretiro arrunta 60 urterekin",
+   "medida": 4
+  },
+  {
+   "valor": "50 %",
+   "unidad": "menos de alquiler",
+   "texto": "Bajada inmediata de los alquileres, a costa de los propietarios",
+   "contexto": "Alokairuen berehalako %50eko jaitsiera",
+   "medida": 21
+  },
+  {
+   "valor": "15 %",
+   "unidad": "de los ingresos",
+   "texto": "Alquiler social obligatorio en viviendas de bancos, fondos y grandes propietarios",
+   "contexto": "diru-sarreren % 15 baino gehiagokoa izango ez dena",
+   "medida": 19
+  },
+  {
+   "valor": "10 %",
+   "unidad": "de las viviendas",
+   "texto": "Parque público permanente de vivienda en alquiler",
+   "contexto": "etxebizitza guztien %10 gutxienez",
+   "medida": 24
+  },
+  {
+   "valor": "0,5 %",
+   "unidad": "de viviendas turísticas",
+   "texto": "Límite de la vivienda turística en el parque inmobiliario",
+   "contexto": "higiezin parkearen %0,5era mugatzea",
+   "medida": 23
+  },
+  {
+   "valor": "25 %",
+   "unidad": "del gasto sanitario",
+   "texto": "Para la atención primaria",
+   "contexto": "%25 lehen mailako arretarako",
+   "medida": 32
+  },
+  {
+   "valor": "52",
+   "unidad": "semanas de permiso",
+   "texto": "Permiso por nacimiento igual, intransferible y retribuido al 100 %",
+   "contexto": "Jaiotzagatiko 52 asteko baimena",
+   "medida": 62
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "De inmediato",
+   "texto": "Jornada de 35 horas semanales sin reducción salarial",
+   "medida": 2
+  },
+  {
+   "plazo": "De inmediato",
+   "texto": "Bajar un 50 % los alquileres",
+   "medida": 21
+  }
+ ],
+ "ordenPlazos": [
+  "De inmediato"
+ ],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Lanaren, soldataren eta aisiaren aldeko borroka",
+   "tituloMayus": "LANAREN, SOLDATAREN ETA AISIAREN ALDEKO BORROKA",
+   "lema": "",
+   "cita": "",
+   "intro": "Langile klasearen gehiengoarentzat soldata da gure diru iturri bakarra. Eta, gaur egun, jada ez zaigu ezertarako iristen: erosketa-saskiaren prezioak gora doaz, etxebizitzaren eta argindarraren kostua gora doan bezalaxe. Gero eta jende gehiagorentzat, lan-kontratu bat sinatzea ez da bizitzeko gutxienekoa bermatua izatearen sinonimo.\n\nHainbeste sustatu den lan-merkatuaren «malgutasuna» adar jotze hutsa izan da. Malgutasunaren diskurtsoarekin mozorratuta prekarietate gordina, azpikontratazioa eta kaleratzeko erraztasunak sartu dizkigute. Era berean, aurrerapen teknologikoak ez dira gure lan-denboraren murrizketa bultzatzeko erabiltzen, gure bizitzen gaineko kontrol handiagoa ahalbidetzen duten tresnatzat baizik. Bada garaia langile klasea irmoki zutitu dadin. Bada garaia gure enpresetako batzorde, sekzio sindikal eta asanbladen bitartez berriro ere klasearen indarra berreraikitzeko.",
+   "pagina": 7
+  },
+  {
+   "id": 2,
+   "titulo": "Langile-kontrolerako mekanismo gehiago ekoizpenean",
+   "tituloMayus": "LANGILE-KONTROLERAKO MEKANISMO GEHIAGO EKOIZPENEAN",
+   "lema": "",
+   "cita": "",
+   "intro": "Langileak gara enpresen benetako funtzionamenduaren ezagutza dugunak, baina oinarrizko erabakiak gu kontuan hartu gabe hartzen dira. Ugazabek erabakitzen dituzte inbertsioak, itxierak, deslokalizazioak edo automatizazioak, nahiz eta horien ondorioak plantila eta lurralde osoen gain erori. Gure konkistak eta eskubideak defendatzeak patronala kontrolatzeko mekanismo egonkorrak ezartzea ezinbesteko egiten du.\n\nGainera, gaur egun asko hitz egiten da berrindustrializatzeaz, «autonomia estrategikoaz» eta plangintzaz. Baina Bruselatik eta Madrildik bultzatzen den industria-politikak gerra-ekonomiaren eta mozkin pribatuaren interesei erantzuten die, ez gure beharrei. Enpresa baten jabetza publikoa izatea ez da nahikoa: Estatuko enpresa batek beste edozeinek bezala kaleratu, externalizatu eta prekarizatu dezake. Zertarako ekoizten duen eta nork kontrolatzen duen ekoizten dena: hori da erabakigarria.\n\nHorrexegatik, atal honetako proposamen guztiek norabide bera dute: informazioa erauzi eta kontrol bihurtzea; kontrol hori langile-klasearen antolakuntza unitario, sindikal eta oinarrizkoak gauzatuko du, bere onurarako. Horrek, halaber, eskatzen du energia, garraioa edo telekomunikazioak bezalako funtsezko sektoreak talde pribatu handien interesen menpe egoteari uztea.",
+   "pagina": 9
+  },
+  {
+   "id": 3,
+   "titulo": "Etxebizitza ez da negozioa",
+   "tituloMayus": "ETXEBIZITZA EZ DA NEGOZIOA",
+   "lema": "",
+   "cita": "",
+   "intro": "Etxebizitza oinarrizko beharra da, baina errenten eta espekulazioaren iturri ere bai. Soldataren gero eta zati handiagoa alokairuetan eta hipoteka-kuotetan amaitzen da, bankuek, funtsek eta jabe handiek etxebizitzak metatzen dituzten bitartean. Etxebizitzaren arazoa ez da aparteko arazo bat: lantokitik kanpo kentzen diguten soldataren zati bat da.\n\nOndorioz, enplegua duten pertsonak ezin dira emantzipatu, eta diru-sarrerak galtzeak etxea galtzea ere ekar dezake. Horregatik, etxebizitzaren aldeko borroka elkarrekin joan behar duten bi frontetan egiten da: auzoetan, bizilagunok antolatuz, eta lantokietan. Etxebizitzaren aldeko borroka azkeneraino eraman behar da, eta eragotzi egin behar da bizileku bat izatea bezain oinarrizkoa den behar batekin negozioa egitea.",
+   "pagina": 11
+  },
+  {
+   "id": 4,
+   "titulo": "Zerbitzu publikoak eta gizarte babesa defendatu",
+   "tituloMayus": "ZERBITZU PUBLIKOAK ETA GIZARTE BABESA DEFENDATU",
+   "lema": "",
+   "cita": "",
+   "intro": "Soldata ez da gure lanaren truke jasotzen dugun nominan amaitzen. Bizitzeko gutxieneko duinak merkatuan erosi gabe eduki ahal izatea, hots, osasungintza, hezkuntza eta gizarte-babesa langileon soldatarengatiko borrokaren parte da.\n\nZerbitzu publiko bat okertzen denean, dirua duenak alternatiba pribatu bat bilatzen du, eta ez duenak itxaronaldiak, plaza falta eta zerbitzu urriak jasatea edo zordunketa ditu alternatibatzat. Pribatizazioak oinarrizko beharrak negozio-aukera bihurtzen ditu, gure bizitzen kontura.\n\nPublikoa dena defendatzea ezin da izan hura desegiten ari direnen kudeaketa defendatzea. Zerbitzuen defentsak bertan lan egiten dutenen eta erabiltzen dituztenen batasun antolatua eskatzen du.",
+   "pagina": 13
+  },
+  {
+   "id": 5,
+   "titulo": "Langileen erosketa-saskia eta nekazarien eskubideak",
+   "tituloMayus": "LANGILEEN EROSKETA-SASKIA ETA NEKAZARIEN ESKUBIDEAK",
+   "lema": "",
+   "cita": "",
+   "intro": "Landa munduan bizi eta lan egiten duten artean klase diferentzia ugari dago. Jornalariek ez dute haien lanetik bizi diren baserritarren errealitate berdina. Eta bi talde hauek ez dute zer ikusirik agroindustria multinazionalaren errealitatearekin.\n\nEkoizle txikiak beren kostuak estaltzen ez dituzten prezioetan saltzera behartuta daude, eta langileek produktu horiek berak askoz garestiago erosten dituzte. Bien artean, banaketa handiak eta agroindustriak beren baldintzak ezartzen dituzte. Erreakzioak hondamen hori baliatzen du eta bandera bihurtzen du jornalarien eskubideen aurka, migratzaileen aurka eta edozein ingurumen eta lan arauketaren kontra.\n\nGuk proposatzen dugun aliantza kontrakoa da: lurra hura lantzen dutenentzat izan behar du, ez lurjabe handientzat. Lurra bereganatzen dutenen eta ekoizten dugunarekin espekulatzen dutenen aurka, landa eremuko soldatapekoen eskubideak erdigunean jarriz.",
+   "pagina": 15
+  },
+  {
+   "id": 6,
+   "titulo": "Gazte langileen defentsan",
+   "tituloMayus": "GAZTE LANGILEEN DEFENTSAN",
+   "lema": "",
+   "cita": "",
+   "intro": "Gazteak praktiken, behin-behinekotasunaren eta soldata baxuen bidez sartzen dira lan-mundura, eta etxebizitza eskuratzeko zailtasun izugarriekin. Prekarietate hori bizitzaren etapa natural gisa aurkeztu nahi badigute ere, gezurra da, hau ez da etapa natural bat: adin guztietako langileentzat orokortu nahi den modeloaren aurrerapen bat baizik. Gazteriak jasaten du lehenik gero gainerako adinetako langile guztiei ezartzen joaten zaiena.\n\nEzin da inolaz ere langile belaunaldien arteko borroka zekenaz hitz egin, burgesiaren kontrako klase borrokaz baino. Gazteriaren bizi eta lan baldintzak defendatzea langile-klase osoaren erantzukizuna da; belaunaldi batzuen eskubideak ez dira besteen eskubideen bizkar mantendu behar, burgesiari konkistatutako irabazien bitartez baizik. Klase bakarra gara eta halaxe borrokatu behar dugu gure interes kolektiboen alde.",
+   "pagina": 17
+  },
+  {
+   "id": 7,
+   "titulo": "Benetako berdintasuna emakume langileentzat",
+   "tituloMayus": "BENETAKO BERDINTASUNA EMAKUME LANGILEENTZAT",
+   "lema": "",
+   "cita": "",
+   "intro": "Lege berdintasunak ez ditu desberdintasun errealak ezabatu. Emakume langileak ordainketa txarreneko enpleguetan, lanaldi partzialetan eta zaintza-lanetan pilatuta daude oraindik, etxe barruan zein kanpoan. Amatasunak zigortzen jarraitzen du, eta diru-sarrerarik edo etxebizitzarik ezak mendekotasun egoerak eta indarkeria matxistako egoerekin apurtzea eragozten du sarri.\n\nDesberdintasun horiek ez dira iraganeko hondar hutsak; izan ere, langile klase osoaren lan-indarra merkatzeko balio dute kapitalistek emakumetasunari lotutako rolak. Horrexegatik, benetako berdintasunaren aldeko borroka gainerako borroka guztien leku berberetan egiten da: lan feminizatuak gutxiesten dituzten hitzarmenetan, zaintzak sozializatu beharko lituzketen zerbitzu publikoetan eta etxebizitzan, hura gabe ez baitago independentziarik.",
+   "pagina": 19
+  },
+  {
+   "id": 8,
+   "titulo": "Kultura, aisialdi eta zientzia eskuragarriaren alde",
+   "tituloMayus": "KULTURA, AISIALDI ETA ZIENTZIA ESKURAGARRIAREN ALDE",
+   "lema": "",
+   "cita": "",
+   "intro": "Garapena ezin da neurtu gizarte batek zenbat ekoizten duen bakarrik kontuan hartuta; pertsonek irakurtzeko, ikasteko, sortzeko, kirola egiteko eta komunitatean bizitzeko zenbat kalitatezko denbora duten ere hartu behar baita kontuan. Lanaldia murrizteak ez du zentzurik, irabazitako denbora ondo bizi ezin badugu.\n\nGaur egun, kultura eta kirola eskuratzea errentaren eta auzoaren araberakoa da, eta kulturan eta zientzian lan egiten dutenek prekarietate kronikoa jasaten dute. Aldi berean, ikerketa publikoa gero eta gehiago bideratzen da enpresen eta bloke inperialisten arteko lehiaren lehentasunetara, industria militarra errealitate honen adibide argia delarik. Gehiengoaren beharren zerbitzura dagoen kultura eta zientzia defendatzen ditugu, ez errentagarritasunaren edo gerraren zerbitzura dagoena.",
+   "pagina": 20
+  },
+  {
+   "id": 9,
+   "titulo": "Bakearen eta internazionalismoaren alde",
+   "tituloMayus": "BAKEAREN ETA INTERNAZIONALISMOAREN ALDE",
+   "lema": "",
+   "cita": "",
+   "intro": "Potentzia handien eta bloke inperialisten arteko lehiak berrarmatzera bultzatzen du mundua, gerrate berrien arriskua areagotuz. Ekonomiaren militarizazioa jada ez da mehatxu bat, ezker eta eskuin normal bilakatu den gaurkotasun bat baizik. Hau langileok ordaintzen dugu, austeritatearekin, errepresio eta zaintza handiagoarekin eta, gerraren kasuan, gure bizitzekin.\n\nGure klaseak ez du inolaz ere lehian dauden potentzia kapitalisten artean aukeratu behar. Gaur gastu militarrera bideratzen den dirua da etxebizitzan, osasungintzan edo hezkuntzan falta dena, eta industria militarreko plantilek ez dute zertan aukeratu beren enpleguaren eta bakearen artean: gizarteak behar duena ekoiz dezakete. Gure klaseak bere nazioarteko agenda propioa ezarri behar du. Gerra eta etsaitasun inperialistatik baino, herri guztien elkartasunetik igarotzen den bidea, hots, internazionalismo proletarioaren bidea.",
+   "pagina": 21
+  },
+  {
+   "id": 10,
+   "titulo": "Erreakzioaren eta autoritarismoaren aurrean, defendatu ditzagun gure askatasunak",
+   "tituloMayus": "ERREAKZIOAREN ETA AUTORITARISMOAREN AURREAN, DEFENDATU DITZAGUN GURE ASKATASUNAK",
+   "lema": "",
+   "cita": "",
+   "intro": "Gure bizi baldintzak zenbat eta gehiago narriatu, orduan eta gehiago behar du kapitalak langile klasearen baitan arrakalak eta batasun eza sortzea. Elkar indartzen duten bi bidetatik egiten du hau. Estatutik, protesta zigortzen duten legeekin, piketea falta larri bihurtzen duten zigorrekin, asanblada eta sindikatuetan infiltratutako poliziekin eta gero eta zaintza handiagoarekin. Eta erreakzio politiko-ideologikoaren bidetik: pobretzen ari direnen ezinegona baliatzen da migratzailea, emakumea, LGTB komunitatea edo borrokan ari den ikaslea seinalatzeko. Hau guztia gure miseriarekin aberasten direnengan inolako erantzukizunik ezarri gabe.\n\nLege errepresiboek bere horretan jarraitzen dute, edonork gobernatzen duela ere. Familia langileak basakeriaz kanporatzen dituzten politikari eta epaileek jabe berberentzat egiten dute lan, izan progresista edo atzerakoi. Horrexegatik, ez diogu gaurko alternantzia posibleko gobernu bati ere gure askatasunen defentsa konfiatzen. Erreakzioaren aurrean, erantzuna langile klasearen antolakuntza eta batasuna da, lantoki, auzo eta ikastegi bakoitzean; ez Estatu burgesaren kudeatzaile batzuen edo besteetan.",
+   "pagina": 23
+  },
+  {
+   "id": 11,
+   "titulo": "Gure eskubide politikoak eta sindikalak zabaldu",
+   "tituloMayus": "GURE ESKUBIDE POLITIKOAK ETA SINDIKALAK ZABALDU",
+   "lema": "",
+   "cita": "",
+   "intro": "Aurreko gai guztiek ondorio berera garamatzate: antolakuntza ezinbestekoa dugu etorkizunari ekiteko. Askatasunak politikoak, ordea, oztopo ugari aurkitzen ditu gaur egun ere, bereziki lantokien barruan. Estatuaren eta patronalaren botere antolatuaren aurrean, langile isolatu bat ahula da, baina antolakuntza kolektiboak harreman hori aldatzen du; benetako boterea guk daukagula erakutsiz eta irakatsiz.",
+   "pagina": 25
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1",
+   "bloque": 1,
+   "titulo": "Lanaren, soldataren eta aisiaren aldeko borroka",
+   "tituloFrase": "Lanaren, soldataren eta aisiaren aldeko borroka",
+   "intro": "",
+   "pagina": 7,
+   "subapartados": []
+  },
+  {
+   "id": "2",
+   "bloque": 2,
+   "titulo": "Langile-kontrolerako mekanismo gehiago ekoizpenean",
+   "tituloFrase": "Langile-kontrolerako mekanismo gehiago ekoizpenean",
+   "intro": "",
+   "pagina": 9,
+   "subapartados": []
+  },
+  {
+   "id": "3",
+   "bloque": 3,
+   "titulo": "Etxebizitza ez da negozioa",
+   "tituloFrase": "Etxebizitza ez da negozioa",
+   "intro": "",
+   "pagina": 11,
+   "subapartados": []
+  },
+  {
+   "id": "4",
+   "bloque": 4,
+   "titulo": "Zerbitzu publikoak eta gizarte babesa defendatu",
+   "tituloFrase": "Zerbitzu publikoak eta gizarte babesa defendatu",
+   "intro": "",
+   "pagina": 13,
+   "subapartados": []
+  },
+  {
+   "id": "5",
+   "bloque": 5,
+   "titulo": "Langileen erosketa-saskia eta nekazarien eskubideak",
+   "tituloFrase": "Langileen erosketa-saskia eta nekazarien eskubideak",
+   "intro": "",
+   "pagina": 15,
+   "subapartados": []
+  },
+  {
+   "id": "6",
+   "bloque": 6,
+   "titulo": "Gazte langileen defentsan",
+   "tituloFrase": "Gazte langileen defentsan",
+   "intro": "",
+   "pagina": 17,
+   "subapartados": []
+  },
+  {
+   "id": "7",
+   "bloque": 7,
+   "titulo": "Benetako berdintasuna emakume langileentzat",
+   "tituloFrase": "Benetako berdintasuna emakume langileentzat",
+   "intro": "",
+   "pagina": 19,
+   "subapartados": []
+  },
+  {
+   "id": "8",
+   "bloque": 8,
+   "titulo": "Kultura, aisialdi eta zientzia eskuragarriaren alde",
+   "tituloFrase": "Kultura, aisialdi eta zientzia eskuragarriaren alde",
+   "intro": "",
+   "pagina": 20,
+   "subapartados": []
+  },
+  {
+   "id": "9",
+   "bloque": 9,
+   "titulo": "Bakearen eta internazionalismoaren alde",
+   "tituloFrase": "Bakearen eta internazionalismoaren alde",
+   "intro": "",
+   "pagina": 21,
+   "subapartados": []
+  },
+  {
+   "id": "10",
+   "bloque": 10,
+   "titulo": "Erreakzioaren eta autoritarismoaren aurrean, defendatu ditzagun gure askatasunak",
+   "tituloFrase": "Erreakzioaren eta autoritarismoaren aurrean, defendatu ditzagun gure askatasunak",
+   "intro": "",
+   "pagina": 23,
+   "subapartados": []
+  },
+  {
+   "id": "11",
+   "bloque": 11,
+   "titulo": "Gure eskubide politikoak eta sindikalak zabaldu",
+   "tituloFrase": "Gure eskubide politikoak eta sindikalak zabaldu",
+   "intro": "",
+   "pagina": 25,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Soldatak",
+   "tituloFrase": "Soldatak",
+   "texto": "Soldatak prezioen gainetik. Kontsumo Prezioen Indize errealaren araberako soldata-berrikuspen automatikoa ezartzen duen klausula; mugarik gabe eta urtarrilaren 1etik aurrerako eraginarekin. 2021etik galdutako erosketa-ahalmena berreskuratzea. Igoera linealak, kategoria guztientzat euro kopuru berarekin, gehien eta gutxien kobratzen dutenen arteko aldea ez handitzeko.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Lanaldia",
+   "tituloFrase": "Lanaldia",
+   "texto": "Asteko 35 orduko lanaldia orain bertan, soldata murriztu gabe, 30 orduko lanaldirantz lehen urratsa. Urtean, gehienez, 1540 ordu erreal lan egin. Langileen ordezkaritzen kontrolpeko ordu-erregistroa. Ordu-poltsak eta lanaldiaren banaketa irregularra debekatzea. Murrizketa ezin izango da konpentsatu plantila murriztuz, erritmo biziak ezarriz, aparteko orduekin edo langileen behin-behinekotasunarekin.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Asteko 35 orduko lanaldia orain bertan, soldata murriztu gabe, 30 orduko lanaldirantz lehen urratsa.",
+    "Urtean, gehienez, 1540 ordu erreal lan egin."
+   ],
+   "plazo": "De inmediato",
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Oporrak",
+   "tituloFrase": "Oporrak",
+   "texto": "Bost asteko (25 lanegun) opor ordainduak. Gaur egungo produktibitatearen igoerak bizitzeko eta aisialdirako denbora gehiago ekartzeko baliatu behar da.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Bost asteko (25 lanegun) opor ordainduak."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Erretiroa",
+   "tituloFrase": "Erretiroa",
+   "texto": "Erretiro arrunta 60 urterekin, pentsio nahikoarekin eta penalizaziorik gabe. Lan bereziki neketsu, arriskutsu, toxiko edo osasungaitzetan, erretiroa 55 urterekin.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Erretiro arrunta 60 urterekin, pentsio nahikoarekin eta penalizaziorik gabe.",
+    "Lan bereziki neketsu, arriskutsu, toxiko edo osasungaitzetan, erretiroa 55 urterekin."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Kontratu finkoa",
+   "tituloFrase": "Kontratu finkoa",
+   "texto": "Behar iraunkor orori, enplegu iraunkorra: kontratu finkoa, 12 hilabeteko epean 6 hilabetez kontratuak kateatu ondoren, enpresa edo talde berean, lanpostua edozein dela ere. Autonomo faltsuekin eta lanpostuak betetzen dituzten lan-harremanik gabeko praktikekin amaitzea. Aldi baterako laneko enpresen (ETT) debekua.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos",
+    "empresas"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Behar iraunkor orori, enplegu iraunkorra: kontratu finkoa, 12 hilabeteko epean 6 hilabetez kontratuak kateatu ondoren, enpresa edo talde berean, lanpostua edozein dela ere."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Azpikontratazioa",
+   "tituloFrase": "Azpikontratazioa",
+   "texto": "Lan berbera, soldata berbera eta eskubide berberak. Azpikontratazioa ezin da erabili soldatak eta baldintzak jaisteko. Egiturazko jarduerak plantila nagusian txertatuko dira; bitartean, plantila nagusiko baldintza berberak.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Berronartzea",
+   "tituloFrase": "Berronartzea",
+   "texto": "Bidegabeko kaleratzeen aurrean, nahitaezko berronartzea, langileak hala aukeratzen badu.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Kaleratze kolektiboak",
+   "tituloFrase": "Kaleratze kolektiboak",
+   "texto": "Kaleratze kolektiboak debekatzea irabaziak dituzten edo dibidenduak banatzen dituzten enpresetan. Edozein kaleratze kolektibotarako, aldez aurreko baimen administratiboa, langileen ordezkaritzaren txosten loteslearekin eta taldearen kontuak erabat irekita. Kaleratzeko gaur egungo intzentiboak desagerraraziko dituzten kalte-ordain derrigortuak.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 1,
+   "seccion": "1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Lan osasuna",
+   "tituloFrase": "Lan osasuna",
+   "texto": "Bizitza irabazien gainetik. Plantilek aukera izan behar dute arrisku larrien aurrean lanak benetan geldiarazteko eta bizia arriskuan jartzen duten aginduak betetzeari uko egiteko.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 2,
+   "seccion": "2",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Kontu irekiak",
+   "tituloFrase": "Kontu irekiak",
+   "texto": "Kontuak langileoi irekitzea. Langileen ordezkariek benetako sarbidea izan behar dute honako hauetara: irabaziak, dibidenduak, inbertsioak, zorrak, laguntza publikoak eta enpresa-taldeen barruko eragiketak.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 2,
+   "seccion": "2",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Informazioa eta betoa",
+   "tituloFrase": "Informazioa eta betoa",
+   "texto": "Langileen ordezkaritzak enpresa erabakiei betoak ezartzeko eta aurretik informazio oro jasotzeko eskumena, honako auzi hauen aurrean: azpi-kontratazioak eta externalizazioak. Ordutegi, txanda eta erritmo aldaketa proposamenak eta lana antolatzeko sistema algoritmikoak.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 2,
+   "seccion": "2",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Itxierak eta deslokalizazioak",
+   "tituloFrase": "Itxierak eta deslokalizazioak",
+   "texto": "Itxierek eta deslokalizazioek ez dute jabeen borondatearen esku egon behar. Enpleguaren aurkako mehatxuen aurrean, kontuak erabat irekitzea, alternatibak nahitaez aztertzea eta laguntza publikoak itzultzea, konpromisoak betetzen ez badira.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 2,
+   "seccion": "2",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Enpresetan esku hartzea",
+   "tituloFrase": "Enpresetan esku hartzea",
+   "texto": "Enpresa bideragarri eta sozialki beharrezko bat jabeen erabakiz desagertzear dagoenean, enpresa horretan esku hartzea eta, langile-kontrolerako mekanismoen pean, Estatuaren jabetzara igarotzea.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 2,
+   "seccion": "2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Sektore estrategikoak",
+   "tituloFrase": "Sektore estrategikoak",
+   "texto": "Sektore estrategikoak Estatuaren jabetzara, langile-kontrolerako mekanismoen pean; bereziki, energia, garraioa, telekomunikazioak eta funtsezko industria-gaitasunak.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 2,
+   "seccion": "2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Industria-politika",
+   "tituloFrase": "Industria-politika",
+   "texto": "Gizarte-beharretara bideratutako industria-politika planifikatua garatzea, honako hauekin: Estatu-jabetzako enpresak, inbertsio egonkorra, lanbide-heziketa, gaitasun zientifiko eta teknologiko propioa. Langileon kontrol demokratikorako eta erabakitzeko mekanismoen ezarpena.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 2,
+   "seccion": "2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Teknologia berriak",
+   "tituloFrase": "Teknologia berriak",
+   "texto": "Teknologia berrien ezarpena langileekin adostu behar da. Makina batek gauza bera denbora gutxiagoan ekoizteko aukera ematen badu, emaitzak lanaldi laburragoa izan behar du, ez enplegu suntsiketa eta prekarietatea.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Etxegabetzeak",
+   "tituloFrase": "Etxegabetzeak",
+   "texto": "Langile klaseko pertsonen etxegabetzeak benetan debekatzea, edozein dela arrazoia, jabea —baita Administrazioa ere— eta bertan bizi denaren egoera: kontratuarekin edo gabe, azpierrentamenduan edo paperik gabe.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Etxebizitza alternatiba",
+   "tituloFrase": "Etxebizitza alternatiba",
+   "texto": "Jabeak etxebizitza bertan bizitzeko behar badu, Administrazioak beti bermatuko du, irten aurretik, alternatiba duin eta egonkor bat auzo berean.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Alokairu soziala",
+   "tituloFrase": "Alokairu soziala",
+   "texto": "Alokairua ordaindu ezin duena ezin da etxerik gabe geratu: etxebizitza banku, funts edo jabe handi batena bada, nahitaezko alokairu soziala, diru-sarreren % 15 baino gehiagokoa izango ez dena eta kontratu mugagabearekin; gainerako kasuetan, Administrazioak etxe hori parke publikoan berriz kokatzen du, auzo berean eta baldintza berberetan.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Alokairua ordaindu ezin duena ezin da etxerik gabe geratu: etxebizitza banku, funts edo jabe handi batena bada, nahitaezko alokairu soziala, diru-sarreren % 15 baino gehiagokoa izango ez dena eta kontratu mugagabearekin; gainerako kasuetan, Administrazioak etxe hori parke publikoan berriz kokatzen du, auzo berean eta baldintza berberetan."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Oinarrizko hornidurak",
+   "tituloFrase": "Oinarrizko hornidurak",
+   "texto": "Langile-etxeei ur, argindar eta gas-horniduren etetea erabat debekatzea.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Alokairuen jaitsiera",
+   "tituloFrase": "Alokairuen jaitsiera",
+   "texto": "Alokairuen berehalako %50eko jaitsiera derrigortua, jabeen irabazien kontura, eta ez haien poltsikoan amaitzen diren eta prezioak gora bultzatzen dituzten diru-laguntza publikoen bidez. Hortik aurrera, alokairu-prezioetan topeen ezarpena; eremuko batez besteko soldatei lotuta. Kontratuen izaera mugagabearen derrigortasuna.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Alokairuen berehalako %50eko jaitsiera derrigortua, jabeen irabazien kontura, eta ez haien poltsikoan amaitzen diren eta prezioak gora bultzatzen dituzten diru-laguntza publikoen bidez."
+   ],
+   "plazo": "De inmediato",
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Ohiko etxebizitzaren alokairua",
+   "tituloFrase": "Ohiko etxebizitzaren alokairua",
+   "texto": "Ohiko etxebizitza den alokairu eskaintza oro —denboraldikoa eta logelakoa barne— babes, iraupen eta prezio arau berberen arabera arautzen da.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Etxebizitza turistikoa",
+   "tituloFrase": "Etxebizitza turistikoa",
+   "texto": "Erabilera turistikodun etxebizitzak higiezin parkearen %0,5era mugatzea.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Erabilera turistikodun etxebizitzak higiezin parkearen %0,5era mugatzea."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Parke publikoa",
+   "tituloFrase": "Parke publikoa",
+   "texto": "Alokairuko etxebizitza-parke publiko iraunkor handiaren eraikuntza, epe laburrean etxebizitza guztien %10 gutxienez izan arte, betiko babestuta, honako bide hauen bidez: sustapen zuzena, kooperatibismo sozialaren eta autoeraikuntzaren sustapena, birgaitzea, higiezinak eskuratzea eta lurzoru publikoa erabiltzea.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Alokairuko etxebizitza-parke publiko iraunkor handiaren eraikuntza, epe laburrean etxebizitza guztien %10 gutxienez izan arte, betiko babestuta, honako bide hauen bidez: sustapen zuzena, kooperatibismo sozialaren eta autoeraikuntzaren sustapena, birgaitzea, higiezinak eskuratzea eta lurzoru publikoa erabiltzea."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Desjabetzea",
+   "tituloFrase": "Desjabetzea",
+   "texto": "Banku eta funts putreen erabilera espekulatiboko etxebizitzak kalte-ordainik gabe desjabetzea, parke publikora gehitzeko.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Alokairu publikoaren prezioa",
+   "tituloFrase": "Alokairu publikoaren prezioa",
+   "texto": "Alokairu publikoen prezioa bizilagunen diru-sarreren arabera ezartzea.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Babes ofizialeko etxebizitza",
+   "tituloFrase": "Babes ofizialeko etxebizitza",
+   "texto": "Etxebizitza publiko eta babestuen salerosketaren debekua.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 3,
+   "seccion": "3",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Hipotekak",
+   "tituloFrase": "Hipotekak",
+   "texto": "Langile-etxeen ohiko etxebizitzaren exekuzio hipotekarioen debekua. Zorren berregituratzea bankaren kontura edo ordainean ematea, bizilagunek hala aukeratzen duenean. Bigarren kasuan, etxebizitzan alokairu sozialean jarraitzeko eskubidearekin. Dagoeneko etxea galdu dutenen zorrak berehala kitatzea.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Pribatizazioak",
+   "tituloFrase": "Pribatizazioak",
+   "texto": "Pribatizazio bat gehiago ere ez: 15/1997 Legea indargabetzea, eta osasungintzan, hezkuntzan eta gizarte zerbitzuetan itun, kontzesio eta externalizazio berriak debekatzea.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "Ley 15/1997, de nuevas formas de gestión del Sistema Nacional de Salud"
+  },
+  {
+   "n": 30,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Kudeaketa publikoa",
+   "tituloFrase": "Kudeaketa publikoa",
+   "texto": "Jada pribatizatutako zerbitzuen berreskurapena, kudeaketa publiko zuzenaren bidez eta langile-kontrolerako mekanismo demokratikoen pean.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Enplegu publikoa",
+   "tituloFrase": "Enplegu publikoa",
+   "texto": "Plantila publiko nahikoak eta egonkorrak. Zerbitzu publikoetan ere: behar iraunkorra, enplegu iraunkorra.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [
+    "funcionarios"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Osasungintza publikoa",
+   "tituloFrase": "Osasungintza publikoa",
+   "texto": "Osasungintza publikoa indartzea, bereziki lehen mailako arreta, arreta espezializatua, osasun mentala, aho-hortzetako osasuna, prebentzioa eta ikerketa. Osasun-gastuaren %25 lehen mailako arretarako.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Osasun-gastuaren %25 lehen mailako arretarako."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Botikak",
+   "tituloFrase": "Botikak",
+   "texto": "Gaitasun publikoen garapena botiketan, osasun-industrian eta ikerketa farmazeutikoan.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Hezkuntza publikoa",
+   "tituloFrase": "Hezkuntza publikoa",
+   "texto": "Hezkuntza sistema guztiz publikoa, doakoa, laikoa eta inklusiboa, etapa guztietan, ikastetxe eta plantila aproposekin. Itunpeko ikastetxeak sare publiko bakarrean integratzea. Ratioak jaistea.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Hezkuntza doakoa",
+   "tituloFrase": "Hezkuntza doakoa",
+   "texto": "Doakotasuna ere material, garraio, jantoki eta ikasle-egoitzetan. Ikastea eragotz dezaketen kostuak ere gizarteak bere gain hartu behar ditu; ume, nerabe edo gazte bakar bat ere atzean utzi gabe.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes",
+    "infancia"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Zaintza sarea",
+   "tituloFrase": "Zaintza sarea",
+   "texto": "Zaintza sare publiko unibertsalaren eraikuntza: etxez-etxeko laguntza, eguneko zentroak eta egoitzak. Mendekotasunak eta desgaitasunak dituzten pertsonekin interbentzio sozial komunitario zabal eta inklusiboa.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "familias",
+    "discapacidad"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Zaintza publikoak",
+   "tituloFrase": "Zaintza publikoak",
+   "texto": "Oinarrizko zaintzen jabetza eta kudeaketa publiko zuzena, enplegu egonkorrarekin, soldata duinekin eta plantila aproposekin.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Pentsioak",
+   "tituloFrase": "Pentsioak",
+   "texto": "Pentsio bat ere ez gutxieneko soldataren azpitik. KPI errealaren araberako errebalorizazio automatikoa, eta galdutakoa berreskuratzea inflazioak errebalorizazioa gainditzen duenean.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Pentsio bat ere ez gutxieneko soldataren azpitik."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 39,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Pentsio planak",
+   "tituloFrase": "Pentsio planak",
+   "texto": "Pentsioen pribatizatze tendentziaren aurka: plan pribatuei eta enpleguko pentsio-funtsei emandako zerga-pizgarriekin amaitzea.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Langabezia eta aldi baterako ezintasuna",
+   "tituloFrase": "Langabezia eta aldi baterako ezintasuna",
+   "texto": "Langabezia-prestazioa langabeziak irauten duen bitartean, inoiz ez gutxieneko soldata baino txikiagoa. Aldi baterako ezintasuna soldataren %100ean ordainduta, lehen egunetik.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Aldi baterako ezintasuna soldataren %100ean ordainduta, lehen egunetik.",
+    "Langabezia-prestazioa langabeziak irauten duen bitartean, inoiz ez gutxieneko soldata baino txikiagoa."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 41,
+   "bloque": 4,
+   "seccion": "4",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Garraioa",
+   "tituloFrase": "Garraioa",
+   "texto": "Azpikontraten debekua garraio eta errepide azpiegiturak diseinatzeko, mantentzeko eta lukratiboki kudeatzeko.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 42,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Lan eskubideak",
+   "tituloFrase": "Lan eskubideak",
+   "texto": "Lan-eskubide eta eskubide sindikal osoak nekazaritzako, abeltzaintzako, arrantzako eta elikagaien transformazio industriako proletarioentzat.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 43,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Langile migratzaileak",
+   "tituloFrase": "Langile migratzaileak",
+   "texto": "Eskubide berberak langile migratzaileentzat eta bertakoentzat. Egoera administratibo bat ere ezin da erabili gutxiago ordaintzeko.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 44,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Jatorriko prezioak",
+   "tituloFrase": "Jatorriko prezioak",
+   "texto": "Ekoizpen-kostuaren azpitik erosteko debekuaren benetako betearaztea, ekoizle txikien eta jornalarien erakundeek parte hartu beharko duten erakunde-fiskalizaziotik, ugazabei ezarritako balizko edozein zigorren argitalpen eta plazaratzea.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "empresas",
+    "rural"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 45,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Gardentasuna",
+   "tituloFrase": "Gardentasuna",
+   "texto": "Ekoizpen kostu errealak erakusteko gardentasuna, kontratuei eta merkataritza-marjinei dagokienez.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 46,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Oinarrizko saskia",
+   "tituloFrase": "Oinarrizko saskia",
+   "texto": "Erosketa-saskian prezio topeak, distribuidora handien irabaziak txikituz. Jatorrian ekoizleei ordaindutako prezioa eta merkatuak jasotako irabazia salmenta-prezioaren etiketatuan ikusgai.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 47,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Gaitasun publikoak",
+   "tituloFrase": "Gaitasun publikoak",
+   "texto": "Elikagai industria eta banaketa publikoa. Oinarrizko produktuak biltegiratzeko, eraldatzeko, garraiatzeko, banatzeko eta erosteko gaitasun publikoak garatzea, langileen kontrol demokratikoko mekanismoen pean.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 48,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Lurrak",
+   "tituloFrase": "Lurrak",
+   "texto": "Landako lur-banku publikoen sorrera, baita lur abandonatuak berriro ere ekoizle bilakatzeko neurri aktiboak.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 49,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Baliabideetarako sarbidea",
+   "tituloFrase": "Baliabideetarako sarbidea",
+   "texto": "Industria eta nekazarien aliantza justua. Landan beharrezkoa den makineriarako, teknologiarako, ikerketarako, albaitaritza-zerbitzuetarako eta finantzaketarako sarbide kolektiboa eta finantzatua.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 50,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Hornidura",
+   "tituloFrase": "Hornidura",
+   "texto": "Herri osoari elikagai-hornidura nahikoa eta prezio eskuragarrietan bermatzeko behar diren ekoizpenak eta gaitasunak mantentzea.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 51,
+   "bloque": 5,
+   "seccion": "5",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Landa eremua",
+   "tituloFrase": "Landa eremua",
+   "texto": "Landa eremuan hirietako eskubide berberekin bizitzeko aukera ematen duten zerbitzu publikoak, garraioa, etxebizitza, konektibitatea, aisia eta ekoizpen-jarduera.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 52,
+   "bloque": 6,
+   "seccion": "6",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Lehen eguneko eskubideak",
+   "tituloFrase": "Lehen eguneko eskubideak",
+   "texto": "Doako praktiken kontra. Lan egiten baduzu, ekoizten ari zara; lan egiten baduzu, kobratu egin behar duzu eta eskubideak dituzu: enpresako jarduera orok, praktikek ere, kotizatu behar dute eta lan-eskubideak izan behar ditu lehen egunetik.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 53,
+   "bloque": 6,
+   "seccion": "6",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Praktikak",
+   "tituloFrase": "Praktikak",
+   "texto": "Curriculumetako praktikak ondo mugatzea. Ekoizpeneko funtsezko lanak betetzen ez badituzte, tutorearekin, ordu-mugarekin eta plantila bakoitzeko gehieneko bekadun kopuruarekin. Orduen proportzioan, gutxieneko soldata baino txikiagoa ez den konpentsazioarekin izan beharko da kasu guztietan. Curriculumaz kanpoko praktiken debekua eta iruzurren jazarpen irmoa.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Orduen proportzioan, gutxieneko soldata baino txikiagoa ez den konpentsazioarekin izan beharko da kasu guztietan."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 54,
+   "bloque": 6,
+   "seccion": "6",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Adinaren araberako soldatak",
+   "tituloFrase": "Adinaren araberako soldatak",
+   "texto": "Soldata-eskala bikoitzekin eta adinarekin justifikatutako edozein baldintza okerragorekin amaitzea: formakuntza-kontraturik ez hitzarmeneko soldataren azpitik. Lan berbera, soldata berbera, edozein dela zure adina.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 55,
+   "bloque": 6,
+   "seccion": "6",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Gazte etxebizitza",
+   "tituloFrase": "Gazte etxebizitza",
+   "texto": "Alokairuko parke publikoaren herena langile gazteentzat gordetzea, diru-sarreren araberako alokairuarekin, etxejabeen eskuetan amaitzen diren laguntzak eman beharrean.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Alokairuko parke publikoaren herena langile gazteentzat gordetzea, diru-sarreren araberako alokairuarekin, etxejabeen eskuetan amaitzen diren laguntzak eman beharrean."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 56,
+   "bloque": 6,
+   "seccion": "6",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Bekak",
+   "tituloFrase": "Bekak",
+   "texto": "Langile familietako ikasleentzat, gutxieneko soldataren pareko beka-soldata, eta egoitza publikoan plaza bat beren herritik kanpo ikasten dutenentzat.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Langile familietako ikasleentzat, gutxieneko soldataren pareko beka-soldata, eta egoitza publikoan plaza bat beren herritik kanpo ikasten dutenentzat."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 57,
+   "bloque": 6,
+   "seccion": "6",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Gazte guneak",
+   "tituloFrase": "Gazte guneak",
+   "texto": "Eskoletako patioak, kiroldegiak eta liburutegiak arratsaldeetan eta asteburuetan irekitzea, eta gazte-zentro publiko bat auzo bakoitzean.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 58,
+   "bloque": 6,
+   "seccion": "6",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Apustuak eta jokoa",
+   "tituloFrase": "Apustuak eta jokoa",
+   "texto": "Apustu etxeak eta ludopatiara bultzatzen duen publizitatea debekatzea.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 59,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Soldata berdintasuna",
+   "tituloFrase": "Soldata berdintasuna",
+   "texto": "Soldata berdina lan berberagatik eta balio bereko lanengatik.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 60,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Lanaldi osoa",
+   "tituloFrase": "Lanaldi osoa",
+   "texto": "Lanaldi osora igarotzeko eskubidea, hala eskatzen duen lanaldi partzialeko emakume langile orori. Soldatak eta plantilak hobetzea zaintzan, garbiketan, merkataritzan, osasungintzan, hezkuntzan eta gizarte-zerbitzuetan.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "mujeres",
+    "familias"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 61,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Kaleratzea eta amatasuna",
+   "tituloFrase": "Kaleratzea eta amatasuna",
+   "texto": "0-3 urteko haurren amen despidoen debekua.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "mujeres",
+    "infancia"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [
+    "0-3 urteko haurren amen despidoen debekua."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 62,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Jaiotza baimena",
+   "tituloFrase": "Jaiotza baimena",
+   "texto": "Jaiotzagatiko 52 asteko baimena, berdina, besterenezina eta %100ean ordaindua, 0-3 urteko plaza publikoarekin lotuko dena.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "familias",
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Jaiotzagatiko 52 asteko baimena, berdina, besterenezina eta %100ean ordaindua, 0-3 urteko plaza publikoarekin lotuko dena."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 63,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Zaintzak",
+   "tituloFrase": "Zaintzak",
+   "texto": "Zaintzak sozializatuko dituzten zerbitzu publikoak: 0-3 urteko plaza publikoa eta mendekotasunaren itxaron-zerrendarekin amaitzea.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "familias",
+    "infancia",
+    "discapacidad"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 64,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Indarkeria matxista",
+   "tituloFrase": "Indarkeria matxista",
+   "texto": "Indarkeria matxista jasaten duten emakumeei etxebizitza, diru-sarrerak, enplegua, osasun arreta, arreta psikologikoa eta arreta juridiko aproposak bermatzea, mendekotasun ekonomikoa hautsi ahal izan dezaten.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 65,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Ugalketa eskubideak",
+   "tituloFrase": "Ugalketa eskubideak",
+   "texto": "Eskubide sexualak eta ugalketa eskubideak, osasungintza publikoaren barruan bermatuta: haurdunaldiaren eten oro ospitale publikoetan.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "mujeres",
+    "pacientes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 66,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Prostituzioa",
+   "tituloFrase": "Prostituzioa",
+   "texto": "Prostituzioa eta proxenetismoa debekatzea, prostituitutako pertsonentzat alternatiba materialak emanez.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 67,
+   "bloque": 7,
+   "seccion": "7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Haurdunaldi subrogatua",
+   "tituloFrase": "Haurdunaldi subrogatua",
+   "texto": "Haurdunaldi subrogatua baztertzea. Espainiatik atzerrira bitartekaritza egiten duten ume salerosketa agentziak irmoki jazartzea.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres",
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 68,
+   "bloque": 8,
+   "seccion": "8",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Liburutegiak eta kultur etxeak",
+   "tituloFrase": "Liburutegiak eta kultur etxeak",
+   "texto": "Kultur etxe publiko bat auzo eta herri bakoitzean, arratsaldeetan eta asteburuetan irekita. Arte eskolak eta kirol-instalazioak langile auzoetara, herrietara eta landa eremura zabaltzea.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 69,
+   "bloque": 8,
+   "seccion": "8",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Kultura doakoa",
+   "tituloFrase": "Kultura doakoa",
+   "texto": "Museoen eta ekipamendu publiko kulturalen doakotasuna, adingabeek eta langabeek kirol-instalazio publikoak doan erabiltzea, eta prezio topeak diruz lagundutako kultura-jarduera orotan.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 70,
+   "bloque": 8,
+   "seccion": "8",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Kultur lana",
+   "tituloFrase": "Kultur lana",
+   "texto": "Hitzarmena eta kotizazioa administrazioek kontratatutako kultura-lan orotan, azpikontratatua barne, autonomo faltsurik gabe.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 71,
+   "bloque": 8,
+   "seccion": "8",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Ikerketa",
+   "tituloFrase": "Ikerketa",
+   "texto": "Proiektuka kateatutako kontratuekin amaitzea: ikertzaileentzako plaza egonkorrak.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 72,
+   "bloque": 8,
+   "seccion": "8",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "I+G militarra",
+   "tituloFrase": "I+G militarra",
+   "texto": "Ikerketa publikoko euro bat ere ez helburu militarretarako: I+G militarrera bideratutako funts handiak hezkuntza sistema publikora, osasun arlora, elikadura bermea sortzera eta ingurumenaren kudeaketara igorri.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 73,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Berrarmatzea",
+   "tituloFrase": "Berrarmatzea",
+   "texto": "Berrarmatzeari eta militarizazioari ez: benetako gastu militarra murriztea eta Modernizazio Programa Bereziak baliogabetzea. Baliabide horiek etxebizitzarako, zerbitzuetarako, enplegurako eta industria zibilerako.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 74,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Industria militarra",
+   "tituloFrase": "Industria militarra",
+   "texto": "Industria militarra gizarterako beharrezkoak diren ekoizpenetara birmoldatzea, bertako plantilen enplegua bermatuta.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 75,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "NATO eta EB",
+   "tituloFrase": "NATO eta EB",
+   "texto": "Espainiar Estatua NATOtik eta Europar Batasunetik ateratzea.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 76,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Atzerriko tropak",
+   "tituloFrase": "Atzerriko tropak",
+   "texto": "Operazio inperialistetan nazioartean dabiltzan espainiar tropa eta baliabide militarren berehalako itzulera.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 77,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Base militarrak",
+   "tituloFrase": "Base militarrak",
+   "texto": "Atzerriko indar militarrei espainiar Estatuko lurraldea erabiltzeko aukera ematen dieten akordioak haustea, eta base militar guztien gaineko subiranotasun osoa berreskuratzea.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 78,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Nazioarteko elkartasuna",
+   "tituloFrase": "Nazioarteko elkartasuna",
+   "texto": "Okupazioaren, kolonialismoaren eta eraso inperialistaren aurka borrokatzen diren herriekiko elkartasun politiko, diplomatiko eta materiala.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 79,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Israel",
+   "tituloFrase": "Israel",
+   "texto": "Israelgo Estatuari embargo militar osoa, salbuespenik gabe, eta haren eta Espainiar Estatuaren arteko harreman diplomatiko, militar eta komertzialak haustea.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Palestina"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 80,
+   "bloque": 9,
+   "seccion": "9",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Sahara Mendebaldea",
+   "tituloFrase": "Sahara Mendebaldea",
+   "texto": "Saharar Errepublika Arabiar Demokratikoa aitortzea, eta herri sahararrarentzat autodeterminazio erreferendum aske eta loteslea. Espainiar Estatuak, potentzia administratzaile ohi gisa, Marokoren autonomia-planari ematen dion babesa kendu behar dio, eta uko egin behar dio Marokorekin herri sahararraren eta haren baliabideen kontura egindako edozein akordiori.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 81,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Mozal Legea",
+   "tituloFrase": "Mozal Legea",
+   "texto": "Herritarren Segurtasunerako Legea (Mozal Legea) indargabetzea. Grebetan eta protestetan parte hartzeagatik haren bidez ezarritako zigorrak baliogabetzea.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "Ley de Seguridad Ciudadana («Ley Mordaza»)"
+  },
+  {
+   "n": 82,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Unibertsitate legea",
+   "tituloFrase": "Unibertsitate legea",
+   "texto": "Unibertsitateko Bizikidetzari buruzko Legea indargabetzea. Zigor akademikorik ez ikastetxeetan grebak, piketeak edo protestak antolatzeagatik.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "Ley de Convivencia Universitaria"
+  },
+  {
+   "n": 83,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Desokupazio ilegala",
+   "tituloFrase": "Desokupazio ilegala",
+   "texto": "Desokupazio-enpresak legez kanpo uztea, horiek kontratatzea debekatzea, eta egiten dituzten hertsapenak eta legez kanpoko kanporatzeak zigor-bidetik jazartzea.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 84,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Polizia-inpunitatea",
+   "tituloFrase": "Polizia-inpunitatea",
+   "texto": "Poliziaren inpunitateari amaiera: gomazko pilotak debekatzea eta gasak debekatzea; ibilgailu blindatuak («tanketak») eta material militarra greben, piketeen eta manifestazioen kontrolean erabiltzea debekatzea; eta poliziaren interbentzioak modu independentean ikertzea.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 85,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "CIE eta erregularizazioa",
+   "tituloFrase": "CIE eta erregularizazioa",
+   "texto": "Atzerritarrak Ingresatzeko Zentroak (CIE) ixtea, eta profil etnikoaren araberako identifikazioekin eta berehalako itzulketekin amaitzea. Paperik gabeko langile guztientzako erregularizazio-mekanismo iraunkorra.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 86,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Faxismoa eta frankismoa",
+   "tituloFrase": "Faxismoa eta frankismoa",
+   "texto": "Erakunde faxista eta frankista oro legez kanpo uztea, eta diktadura goresten duten fundazioak desegitea: ez espaziorik ez euro publikorik haientzat. Faxismoa eta komunismoa parekatzen dituen edozein lege baztertzea.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 87,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Iritzi-delituak",
+   "tituloFrase": "Iritzi-delituak",
+   "texto": "Boterea babesten duten iritzi-delituak indargabetzea: Koroari, erakundeei edo ikur erlijiosoei egindako irainak adierazpen askatasunaren barruan kokatu.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "Delitos de injurias a la Corona y a las instituciones y de ultrajes a símbolos"
+  },
+  {
+   "n": 88,
+   "bloque": 10,
+   "seccion": "10",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "LGTB pertsonak",
+   "tituloFrase": "LGTB pertsonak",
+   "texto": "LGTB pertsonak babestea kaleratzearen, lan-jazarpenaren, etxebizitza eskuratzeko diskriminazioaren eta erasoen aurrean. Era guztietako enpresetan, baita 50 langile baino gutxiagokoetan ere. Edozein erasoren aurrean, erantzun antolatua auzoetan eta lantokietan.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 89,
+   "bloque": 11,
+   "seccion": "11",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Ordezkaritza",
+   "tituloFrase": "Ordezkaritza",
+   "texto": "Ordezkaritza legala aukeratzeko eskubidea, sei langile baino gutxiagoko enpresetan ere, plantilek hautatutako lurraldeko edo sektoreko ordezkarien bidez.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 90,
+   "bloque": 11,
+   "seccion": "11",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Batzarrerako eskubidea",
+   "tituloFrase": "Batzarrerako eskubidea",
+   "texto": "Lanorduetan batzarra egiteko eskubidea: urtean gutxienez 10 ordu ordainduta.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Lanorduetan batzarra egiteko eskubidea: urtean gutxienez 10 ordu ordainduta."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 91,
+   "bloque": 11,
+   "seccion": "11",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Kaleratze sindikala",
+   "tituloFrase": "Kaleratze sindikala",
+   "texto": "Jarduera sindikalagatiko kaleratze edo zigor oro kentzea, eta nahitaezko berronartzea. Kaleratzearen aurkako babesa batzarrak, hautagaitzak edo sekzio sindikalak sustatzen dituztenentzat, lehen unetik.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 92,
+   "bloque": 11,
+   "seccion": "11",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Gutxieneko zerbitzuak",
+   "tituloFrase": "Gutxieneko zerbitzuak",
+   "texto": "Grebetan gutxieneko zerbitzuak langile ordezkaritzek ezartzea eta soilik funtsezko zerbitzuetan.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 93,
+   "bloque": 11,
+   "seccion": "11",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Langile batasuna",
+   "tituloFrase": "Langile batasuna",
+   "texto": "Langile guztion batasuna, jatorriaren, sexuaren, orientazio sexualaren edo identitatearen, adinaren, kontratu motaren edo enpresaren arabera banatzeko edozein saiakera erreakzionarioren aurrean. Arrazakeriarii eta xenofobiari aurre egitea, eskubide-berdintasunetik eta interes komunen defentsatik.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 94,
+   "bloque": 11,
+   "seccion": "11",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Kontsulta lotesleak",
+   "tituloFrase": "Kontsulta lotesleak",
+   "texto": "Plantilen osoko asanblada eta kontsulta lotesleak, hitzarmenak, EEEak edo haien baldintzei eragiten dien edozein akordio sinatu aurretik.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 95,
+   "bloque": 11,
+   "seccion": "11",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Kontuak ematea",
+   "tituloFrase": "Kontuak ematea",
+   "texto": "Ordezkariek aldian-aldiko kontu emate demokratikoa lantokiko plantilaren osoko asanbladaren aurrean.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ],
  "comunidad": "País Vasco"
 }

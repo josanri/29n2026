@@ -49,6 +49,7 @@ export const programPublishedOn: Record<string, string> = {
   pctc: '2026-11-18',
   'cha-fa': '2026-11-19',
   pctg: '2026-11-19',
+  'elak-pcte': '2026-12-07',
   upn: '2026-11-19',
   'drago-canarias': '2026-11-20',
   arames: '2026-11-23',
