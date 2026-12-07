@@ -14,7 +14,7 @@ import Tag from '@/components/ui/Tag.astro';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { geography } from '@/lib/geography';
 import { routes, routesFor } from '@/lib/routes';
-import { breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
+import { INFOELECTORAL_LICENSE, breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
 import { fitDescription, fitTitle } from '@/lib/seo';
 
 interface ReferendumPreamble {
@@ -493,6 +493,7 @@ const municipalRoutes = routesFor('2027/municipales');
       date: meta.date,
       place: kind === 'cabildos' ? 'Canarias' : 'España',
       source: { name: 'Ministerio del Interior (Infoelectoral)', url: 'https://infoelectoral.interior.gob.es/' },
+      license: INFOELECTORAL_LICENSE,
       files: [{ path: `/archivo/${kind}/${ym}/resumen.json`, format: 'application/json' }],
     }),
   )}

@@ -74,6 +74,9 @@ export function jsonLdText(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
+/** The license of the data of the Ministerio del Interior (Infoelectoral), as its legal notice says. */
+export const INFOELECTORAL_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
+
 export interface ResultsDatasetInput {
   /** «Resultados de las elecciones generales del 23 de julio de 2023». */
   name: string;
@@ -86,9 +89,8 @@ export interface ResultsDatasetInput {
   place: string;
   source: { name: string; url?: string };
   /**
-   * The license of the data, only when the source states one. Without it the page gives no license: the reuse of
-   * the data of the State (Infoelectoral, JEC) follows the general conditions of Real Decreto 1495/2011, art. 7
-   * (cite the source and the date of the data), but no page of Infoelectoral that says so could be checked.
+   * The license of the data, only when the source states one (`INFOELECTORAL_LICENSE` for the data of the
+   * Ministerio del Interior). Without it the page gives no license.
    */
   license?: string;
   /** The last change of the data (ISO). */
