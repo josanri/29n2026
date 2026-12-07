@@ -220,6 +220,7 @@ ANDALUCIA_HISTORICAL = [
     {
         'year': 2022, 'date': '2022-06-19', 'census': 6_641_903, 'voters': 3_728_155, 'valid': 3_686_377, 'turnout': 56.13,
         'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 132, 12/07/2022)',
+        'sourceUrl': 'https://www.juntadeandalucia.es/boja/2022/132/BOJA22-132-00008-11436-01_00264695.pdf',
         'parties': [
             ('PP', 'Partido Popular', 1_589_272, 43.11, 58),
             ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 888_325, 24.10, 30),
@@ -231,6 +232,7 @@ ANDALUCIA_HISTORICAL = [
     {
         'year': 2018, 'date': '2018-12-02', 'census': 6_542_076, 'voters': 3_699_962, 'valid': 3_618_591, 'turnout': 56.56,
         'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 248, 26/12/2018)',
+        'sourceUrl': 'https://www.juntadeandalucia.es/boja/2018/248/BOJA18-248-00008-20949-01_00148173.pdf',
         'parties': [
             ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_010_889, 27.94, 33),
             ('PP', 'Partido Popular', 750_778, 20.75, 26),
@@ -242,21 +244,23 @@ ANDALUCIA_HISTORICAL = [
     {
         'year': 2015, 'date': '2015-03-22', 'census': 6_462_626, 'voters': 4_042_967, 'valid': 4_001_818, 'turnout': 62.56,
         'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 71, 15/04/2015)',
+        'sourceUrl': 'https://www.juntadeandalucia.es/boja/2015/71/BOJA15-071-00005-6698-01_00067871.pdf',
         'parties': [
-            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_411_278, 35.41, 47),
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_411_755, 35.28, 47),
             ('PP', 'Partido Popular', 1_066_458, 26.65, 33),
-            ('Podemos', 'Podemos', 590_011, 14.80, 15),
+            ('Podemos', 'Podemos', 592_371, 14.80, 15),
             ('Cs', 'Ciudadanos', 369_914, 9.24, 9),
             ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 274_518, 6.86, 5),
         ],
     },
     {
-        'year': 2012, 'date': '2012-03-25', 'census': 6_379_803, 'voters': 3_876_780, 'valid': 3_854_411, 'turnout': 60.77,
-        'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 74, abril 2012)',
+        'year': 2012, 'date': '2012-03-25', 'census': 6_392_620, 'voters': 3_885_137, 'valid': 3_862_747, 'turnout': 60.78,
+        'sourceName': 'Junta Electoral de Andalucía (BOJA núm. 74, 17/04/2012)',
+        'sourceUrl': 'https://www.juntadeandalucia.es/boja/2012/74/d1.pdf',
         'parties': [
-            ('PP', 'Partido Popular', 1_570_833, 40.66, 50),
-            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_527_923, 39.52, 47),
-            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 438_372, 11.34, 12),
+            ('PP', 'Partido Popular', 1_570_833, 40.67, 50),
+            ('PSOE-A', 'Partido Socialista Obrero Español de Andalucía', 1_527_923, 39.56, 47),
+            ('IULV-CA', 'Izquierda Unida Los Verdes - Convocatoria por Andalucía', 438_372, 11.35, 12),
         ],
     },
     {
