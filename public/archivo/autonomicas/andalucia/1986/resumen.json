@@ -8,19 +8,19 @@
   "date": "1986-06-22",
   "name": "Elecciones al Parlamento de Andalucía 1986",
   "shortName": "Andalucía 1986",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
-  "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
-  "turnout": 70.68,
+  "sourceName": "Junta Electoral de Andalucía (BOJA núm. 78, 09/08/1986)",
+  "sourceUrl": "https://www.juntadeandalucia.es/boja/1986/78/d1.pdf",
+  "census": 4819132,
+  "voters": 3405690,
+  "turnout": 70.67,
   "partyVotes": 3122834,
-  "valid": 3349953,
+  "valid": 3348999,
   "parties": [
     {
       "acronym": "PSOE-A",
       "name": "Partido Socialista Obrero Español de Andalucía",
       "votes": 1581513,
-      "share": 47.21,
+      "share": 47.22,
       "seats": 60,
       "color": "#e30613"
     },
@@ -48,5 +48,11 @@
       "seats": 2,
       "color": "#16a34a"
     }
-  ]
+  ],
+  "license": {
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)",
+    "downloadedOn": "2026-12-06"
+  }
 }

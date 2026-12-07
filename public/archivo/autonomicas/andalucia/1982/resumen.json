@@ -8,26 +8,26 @@
   "date": "1982-05-23",
   "name": "Elecciones al Parlamento de Andalucía 1982",
   "shortName": "Andalucía 1982",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
+  "sourceName": "Resultados Elecciones Andalucía (datos abiertos)",
   "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
-  "turnout": 60.42,
-  "partyVotes": 2729405,
-  "valid": 2847264,
+  "census": 4322168,
+  "voters": 2866500,
+  "turnout": 66.32,
+  "partyVotes": 2744410,
+  "valid": 2841561,
   "parties": [
     {
       "acronym": "PSOE-A",
       "name": "Partido Socialista Obrero Español de Andalucía",
-      "votes": 1496522,
-      "share": 52.56,
+      "votes": 1492830,
+      "share": 52.54,
       "seats": 66,
       "color": "#e30613"
     },
     {
       "acronym": "AP",
       "name": "Alianza Popular",
-      "votes": 465056,
+      "votes": 483896,
       "share": 17.03,
       "seats": 17,
       "color": "#1d84ce"
@@ -35,7 +35,7 @@
     {
       "acronym": "UCD",
       "name": "Unión de Centro Democrático",
-      "votes": 371518,
+      "votes": 370848,
       "share": 13.05,
       "seats": 15,
       "color": "#147d31",
@@ -44,18 +44,24 @@
     {
       "acronym": "PCA-PCE",
       "name": "Partido Comunista de Andalucía - PCE",
-      "votes": 243026,
-      "share": 8.53,
+      "votes": 243724,
+      "share": 8.58,
       "seats": 8,
       "color": "#b91c1c"
     },
     {
       "acronym": "PSA",
       "name": "Partido Socialista de Andalucía",
-      "votes": 153283,
-      "share": 5.38,
+      "votes": 153112,
+      "share": 5.39,
       "seats": 3,
       "color": "#16a34a"
     }
-  ]
+  ],
+  "license": {
+    "name": "CC BY 3.0 ES",
+    "url": "https://creativecommons.org/licenses/by/3.0/es/",
+    "attribution": "Información obtenida del Portal de la Junta de Andalucía (Resultados Elecciones Andalucía)",
+    "downloadedOn": "2026-12-06"
+  }
 }

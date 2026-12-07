@@ -8,18 +8,18 @@
   "date": "2000-03-12",
   "name": "Elecciones al Parlamento de Andalucía 2000",
   "shortName": "Andalucía 2000",
-  "sourceName": "Parlamento de Andalucía · Memoria de Resultados Electorales",
-  "sourceUrl": "https://resultadoseleccionesandalucia.es/",
-  "census": null,
-  "voters": null,
-  "turnout": 60.7,
-  "partyVotes": 3866267,
-  "valid": 4040232,
+  "sourceName": "Junta Electoral de Andalucía (BOJA núm. 38, 30/03/2000)",
+  "sourceUrl": "https://www.juntadeandalucia.es/boja/2000/38/d1.pdf",
+  "census": 5918722,
+  "voters": 4066830,
+  "turnout": 68.71,
+  "partyVotes": 3954431,
+  "valid": 4039832,
   "parties": [
     {
       "acronym": "PSOE-A",
       "name": "Partido Socialista Obrero Español de Andalucía",
-      "votes": 1790631,
+      "votes": 1790653,
       "share": 44.32,
       "seats": 52,
       "color": "#e30613"
@@ -27,26 +27,32 @@
     {
       "acronym": "PP",
       "name": "Partido Popular",
-      "votes": 1551490,
-      "share": 38.4,
+      "votes": 1535987,
+      "share": 38.02,
       "seats": 46,
       "color": "#1d84ce"
     },
     {
       "acronym": "IULV-CA",
       "name": "Izquierda Unida Los Verdes - Convocatoria por Andalucía",
-      "votes": 227354,
-      "share": 5.63,
+      "votes": 327435,
+      "share": 8.11,
       "seats": 6,
       "color": "#a91e22"
     },
     {
       "acronym": "PA",
       "name": "Partido Andalucista",
-      "votes": 296792,
-      "share": 7.35,
+      "votes": 300356,
+      "share": 7.43,
       "seats": 5,
       "color": "#16a34a"
     }
-  ]
+  ],
+  "license": {
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)",
+    "downloadedOn": "2026-12-06"
+  }
 }
