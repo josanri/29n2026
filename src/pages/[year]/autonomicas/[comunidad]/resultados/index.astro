@@ -13,6 +13,8 @@ import { readableTextColor } from '@/lib/color';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { geography } from '@/lib/geography';
 import { DUO_FOOT_BAND, duoFill, duoGradientId, duoPairs, splitBackground } from '@/lib/party-paint';
+import { fitDescription, fitTitle } from '@/lib/seo';
+import { resultsDatasetStructuredData } from '@/lib/structured-data';
 
 interface RegionalPartyResult {
   acronym: string;
@@ -82,6 +84,19 @@ const hasSeats = data.parties.some((p) => typeof p.seats === 'number');
 const seatParties = data.parties.filter((p) => (p.seats ?? 0) > 0);
 const majority = Math.floor(data.totalSeats / 2) + 1;
 const winner = data.parties[0];
+// The answer sentence at the top (see `src/lib/results-answer.ts`): who won, with how many seats, on what date.
+const answer = (() => {
+  if (!winner) return '';
+  const second = data.parties[1];
+  const where = `las elecciones autonómicas de ${data.communityName} del ${formatLongDate(data.date)}`;
+  const share = (value: number) => `${value.toFixed(1).replace('.', ',')} %`;
+  if (typeof winner.seats !== 'number') {
+    return `${winner.acronym} fue la candidatura más votada en ${where}, con el ${share(winner.share)} de los votos.`;
+  }
+  const absolute = winner.seats >= majority ? ', con mayoría absoluta' : '';
+  const runnerUp = second?.seats ? ` ${second.acronym} quedó en segundo lugar, con ${second.seats} ${second.seats === 1 ? 'escaño' : 'escaños'}.` : '';
+  return `${winner.acronym} ganó ${where}${absolute}: ${winner.seats} de los ${data.totalSeats} escaños y el ${share(winner.share)} de los votos.${runnerUp}`;
+})();
 const top = data.parties.slice(0, 6);
 const topShare = top.reduce((sum, p) => sum + p.share, 0);
 const restShare = Math.max(0, Math.round((100 - topShare) * 100) / 100);
@@ -205,10 +220,23 @@ const regionViewBox = (() => {
 ---
 
 <BaseLayout
-  title={`${data.name} · Resultados`}
-  description={`Resultados oficiales de las ${data.name} (${data.parliament}, ${formatLongDate(data.date)}): votos, porcentajes y reparto de ${data.totalSeats} escaños.`}
+  title={fitTitle([data.name], ' · Resultados')}
+  description={fitDescription([
+    `Resultados oficiales de las ${data.name} (${data.parliament}, ${formatLongDate(data.date)}): votos, porcentajes y reparto de ${data.totalSeats} escaños.`,
+    `Resultados oficiales de las ${data.name} (${formatLongDate(data.date)}): votos, porcentajes y reparto de ${data.totalSeats} escaños.`,
+  ])}
   canonicalPath={`/${data.year}/autonomicas/${data.communitySlug}/resultados/`}
   hub
+  structuredData={resultsDatasetStructuredData(Astro.site!, {
+    name: `Resultados: ${data.name} (${formatLongDate(data.date)})`,
+    description: answer || `Resultados oficiales de las ${data.name}.`,
+    path: `/${data.year}/autonomicas/${data.communitySlug}/resultados/`,
+    date: data.date,
+    place: data.communityName,
+    source: { name: data.sourceName, url: data.sourceUrl },
+    license: data.license?.url,
+    files: [{ path: jsonUrl, format: 'application/json' }],
+  })}
 >
   <section class="arch-hero">
     <div class="container">
@@ -227,6 +255,7 @@ const regionViewBox = (() => {
       <p class="arch-hero__date">
         {formatLongDate(data.date)} · {data.parliament} · Fuente: {data.sourceName}
       </p>
+      {answer && <p class="arch-hero__answer">{answer}</p>}
 
       <dl class="kpis">
         {winner && (
@@ -551,6 +580,12 @@ const regionViewBox = (() => {
     margin: var(--space-2) 0 var(--space-5);
     font-size: var(--text-sm);
     color: var(--color-ink-muted);
+  }
+  .arch-hero__answer {
+    max-width: 60ch;
+    margin: calc(-1 * var(--space-3)) 0 var(--space-5);
+    font-size: var(--text-lg);
+    font-weight: 700;
   }
 
   .kpis {

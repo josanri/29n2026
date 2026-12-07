@@ -3,6 +3,11 @@ import { election } from '@eleccion/eleccion';
 
 /** The brand. It does not carry the election, so the site can host other elections. */
 export const SITE_NAME = 'Electosfera';
+/**
+ * The longest title that a search engine shows whole. Google cuts a longer title, and sometimes writes its own.
+ * The layout adds « | Electosfera» only when the title has space for it (`fitTitle` in `seo.ts` makes it fit).
+ */
+export const TITLE_MAX = 65;
 
 /** Other names of the brand, for the structured data (`src/lib/structured-data.ts`). */
 export const SITE_ALTERNATE_NAMES = ['electosfera.es'];

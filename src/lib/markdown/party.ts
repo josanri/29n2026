@@ -7,7 +7,7 @@ import { partyResults } from '../party-results';
 import { absolute, electionLine, frontMatter, markdownLink, measureLines, oneLine, sourceNote } from './shared';
 
 export function partyMarkdown(program: Program, site: URL | undefined): string {
-  const front = frontMatter(partyPageTitle(program), absolute(routes.party(program.id), site), partyPageDescription(program));
+  const front = frontMatter(partyPageTitle(program)[0], absolute(routes.party(program.id), site), partyPageDescription(program));
   const head = [`# ${program.partyName} (${program.acronym})`, ''];
   const results = resultsLines(program, site);
   if (!program.hasProgram) return [...front, ...head, partyPageDescription(program), '', ...results].join('\n');

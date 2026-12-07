@@ -14,7 +14,8 @@ import Tag from '@/components/ui/Tag.astro';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { geography } from '@/lib/geography';
 import { routes, routesFor } from '@/lib/routes';
-import { breadcrumbStructuredData } from '@/lib/structured-data';
+import { breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
+import { fitDescription, fitTitle } from '@/lib/seo';
 
 interface ReferendumPreamble {
   label: string;
@@ -342,6 +343,21 @@ const parties: (SummaryParty & { share: number; color: string })[] = (() => {
 })();
 
 const mepWinners = mepInfo ? parties.filter((p) => (p.seats ?? 0) > 0) : [];
+// The answer sentence at the top (see `src/lib/results-answer.ts`): who won, with what share, on what date.
+const answer = (() => {
+  const date = formatLongDate(meta.date);
+  if (kind === 'referendum') {
+    if (summary.yesShare === undefined || summary.noShare === undefined) return '';
+    const yesWins = summary.yesShare >= summary.noShare;
+    return `Ganó el ${yesWins ? 'sí' : 'no'} en el referéndum del ${date}, con el ${decimal(yesWins ? summary.yesShare : summary.noShare)} % de los votos válidos, frente al ${decimal(yesWins ? summary.noShare : summary.yesShare)} % del ${yesWins ? 'no' : 'sí'}. Votó el ${decimal(summary.turnout)} % del censo.`;
+  }
+  const [first, second] = parties;
+  if (!first) return '';
+  const election = kind === 'europeas' ? 'elecciones europeas' : kind === 'cabildos' ? 'elecciones a los cabildos insulares' : 'elecciones municipales';
+  const seats = mepInfo && first.seats ? `: ${first.seats} de los ${mepInfo.spain} escaños de España y el ${decimal(first.share)} % de los votos` : `, con el ${decimal(first.share)} % de los votos`;
+  const runnerUp = second ? ` ${second.label} quedó en segundo lugar, con el ${decimal(second.share)} %.` : '';
+  return `${first.label} fue la candidatura más votada en las ${election} del ${date}${seats}.${runnerUp}`;
+})();
 const topBarParties = parties.slice(0, 6);
 const restShare = Math.max(0, Math.round((100 - topBarParties.reduce((s, p) => s + p.share, 0)) * 10) / 10);
 
@@ -458,14 +474,28 @@ const municipalRoutes = routesFor('2027/municipales');
 ---
 
 <BaseLayout
-  title={`${title} · Resultados`}
-  description={`Resultados oficiales de ${title} (${formatLongDate(meta.date)}): participación, mapas provinciales y datos del Ministerio del Interior.`}
+  title={fitTitle([title], ' · Resultados')}
+  description={fitDescription([
+    `Resultados oficiales de ${title} (${formatLongDate(meta.date)}): participación, mapas provinciales y datos del Ministerio del Interior.`,
+    `Resultados oficiales de ${title} (${formatLongDate(meta.date)}): participación y mapas provinciales.`,
+  ])}
   canonicalPath={`/${year}/${kind}/resultados/`}
   hub
-  structuredData={breadcrumbStructuredData(Astro.site!, [
-    { name: 'Inicio', path: routes.allElections() },
-    { name: title },
-  ])}
+  structuredData={structuredDataGraph(
+    breadcrumbStructuredData(Astro.site!, [
+      { name: 'Inicio', path: routes.allElections() },
+      { name: title },
+    ]),
+    resultsDatasetStructuredData(Astro.site!, {
+      name: `Resultados: ${title} (${formatLongDate(meta.date)})`,
+      description: answer || `Resultados oficiales de ${title} (${formatLongDate(meta.date)}).`,
+      path: Astro.url.pathname,
+      date: meta.date,
+      place: kind === 'cabildos' ? 'Canarias' : 'España',
+      source: { name: 'Ministerio del Interior (Infoelectoral)', url: 'https://infoelectoral.interior.gob.es/' },
+      files: [{ path: `/archivo/${kind}/${ym}/resumen.json`, format: 'application/json' }],
+    }),
+  )}
 >
   <section class="arch-hero">
     <div class="container">
@@ -478,6 +508,7 @@ const municipalRoutes = routesFor('2027/municipales');
       </div>
       <h1 class="headline">{title}</h1>
       <p class="arch-hero__date">{formatLongDate(meta.date)} · Fuente: Ministerio del Interior (Infoelectoral)</p>
+      {answer && <p class="arch-hero__answer">{answer}</p>}
 
       {refInfo && (
         <div class="ref-question">
@@ -1304,6 +1335,7 @@ const municipalRoutes = routesFor('2027/municipales');
   .arch-back:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); text-decoration: none; }
   .arch-hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 0.9; margin: 0 0 var(--space-2); }
   .arch-hero__date { margin: 0; font-size: var(--text-md); font-weight: 700; color: var(--color-ink-muted); }
+  .arch-hero__answer { margin: var(--space-3) 0 0; max-width: 60ch; font-size: var(--text-lg); font-weight: 700; }
 
   .ref-question {
     margin-top: var(--space-5);

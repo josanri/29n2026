@@ -5,7 +5,7 @@
  */
 import type { Measure, Program } from '@/lib/programs';
 import { categoryById, leverById, targetGroupById } from '@/lib/taxonomy';
-import { normalizeForSearch, splitParagraphs } from '@/lib/format';
+import { splitParagraphs } from '@/lib/format';
 import { blockColor } from '@/lib/blocks';
 import { partyScaleStyle, readableTextColor } from '@/lib/color';
 import { isLocalProgramElection } from '@/lib/program-election';
@@ -50,7 +50,6 @@ const showTranslationTitle =
 const block = program.blocks.find((candidate) => candidate.id === measure.blockId)!;
 // On a page with measures of several parties, each card carries the color scale of its party.
 const stripeStyle = `--stripe-color: ${blockColor(measure.blockId).color}${showParty ? `;${partyScaleStyle(program.color, program.lightColor)}` : ''}`;
-const searchText = normalizeForSearch(`${measure.number} ${measure.title} ${measure.text}`);
 const documentLink = measure.page ? `${program.documentUrl}#page=${measure.page}` : program.documentUrl;
 const documentLabel = measure.page
   ? `${program.documentType === 'web' ? 'Web oficial' : 'PDF'}, pág. ${measure.page}`
@@ -72,7 +71,6 @@ const documentLabel = measure.page
   data-has-figures={measure.figures.length ? '1' : '0'}
   data-has-deadline={measure.deadline ? '1' : '0'}
   data-pending={measure.isPending ? '1' : '0'}
-  data-search={searchText}
 >
   <details open={open}>
     <summary>

@@ -27,10 +27,11 @@ import Bilingual from '@/components/ui/Bilingual.astro';
 import LanguageToggle from '@/components/party/LanguageToggle.astro';
 import { translatedPhraseTitle, translatedQuote, translationInfo } from '@/lib/translations';
 import { programVerbs } from '@/lib/verbs';
-import { partyLabel, partyPageDescription, partyPageTitle, partyShareImage } from '@/lib/seo';
+import { electionPageTitle, partyLabel, partyPageDescription, partyPageTitle, partyShareImage } from '@/lib/seo';
 import { breadcrumbStructuredData } from '@/lib/structured-data';
 import type { KeyFinding } from '@/lib/election-data';
 import { getProgramElection } from '@/lib/program-election';
+import { unifiedPartyById } from '@/lib/all-parties';
 
 interface Props {
   partyId: string;
@@ -169,7 +170,7 @@ for (const figure of program.figures) {
 ---
 
 <BaseLayout
-  title={partyPageTitle(program)}
+  title={electionPageTitle(partyPageTitle(program), election)}
   description={partyPageDescription(program, election)}
   election={election}
   accent={program.color}
@@ -229,7 +230,7 @@ for (const figure of program.figures) {
                     download={isWebProgram ? undefined : downloadFileNames[program.id]}
                   ><Icon name={isLocalDocument ? 'download' : 'external'} />{documentLabel}</Button>
                 )}
-                {ctx.isMunicipal && (
+                {ctx.isMunicipal && unifiedPartyById(program.id) && (
                   <Button href={routes.partyHistory(program.id)}><Icon name="clock" />Historial del partido</Button>
                 )}
                 {program.summaryUrl && (

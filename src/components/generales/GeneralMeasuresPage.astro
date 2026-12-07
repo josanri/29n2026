@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { electionPageTitle } from '@/lib/seo';
 import MeasureCard from '@/components/measures/MeasureCard.astro';
 import UnpublishedNotice from '@/components/party/UnpublishedNotice.astro';
 import TranslationNotice from '@/components/party/TranslationNotice.astro';
@@ -9,7 +10,7 @@ import { categoryById, leverById, targetGroupById } from '@/lib/taxonomy';
 import { countBy } from '@/lib/collections';
 import { allOf, capitalize, padNumber, percentOf } from '@/lib/format';
 import { blockColor } from '@/lib/blocks';
-import { measuresPageDescription, partyLabel, partyShareImage } from '@/lib/seo';
+import { measuresPageDescription, partyLabel, partyShareImage, partyTitleNames } from '@/lib/seo';
 import { DEFAULT_ELECTION_ID, MEASURE_FILTER_PARAMS as PARAMS } from '@/lib/routes';
 import { breadcrumbStructuredData } from '@/lib/structured-data';
 import { getProgramElection } from '@/lib/program-election';
@@ -46,7 +47,9 @@ const categoryPetals = categoryCounts.map(([id, count]) => ({
 ---
 
 <BaseLayout
-  title={`${partyLabel(program)}: ${plural}`}
+  title={electionPageTitle(partyTitleNames(program).map((name) => `${name}: ${plural}`), election)}
+  // Without a program the list is empty: the page is not indexed (the party page says where the party runs).
+  noindex={!program.hasProgram}
   description={measuresPageDescription(program, election)}
   election={election}
   accent={program.color}
@@ -207,9 +210,23 @@ const categoryPetals = categoryCounts.map(([id, count]) => ({
 
     const hasToken = (list: string | undefined, token: string) => (list ?? '').split(' ').includes(token);
 
+    // The text that the search box looks in: the number, the title and the text of the card. It is read from the card
+    // the first time, not written in a `data-search` attribute: that copy of every text made the page twice as heavy.
+    const searchTexts = new WeakMap<HTMLElement, string>();
+    const searchText = (card: HTMLElement) => {
+      let text = searchTexts.get(card);
+      if (text === undefined) {
+        const parts = [card.dataset.number, card.querySelector('.measure-card__title')?.textContent];
+        for (const paragraph of card.querySelectorAll('.measure-card__text > p:not(.measure-card__lang)')) parts.push(paragraph.textContent);
+        text = normalizeForSearch(parts.join(' '));
+        searchTexts.set(card, text);
+      }
+      return text;
+    };
+
     // One test per filter. A card shows when it passes the test of every filter with a value.
     const tests: Record<MeasureFilter, (card: HTMLElement, value: string) => boolean> = {
-      search: (card, value) => card.dataset.search!.includes(normalizeForSearch(value)),
+      search: (card, value) => searchText(card).includes(normalizeForSearch(value)),
       block: (card, value) => card.dataset.block === value,
       category: (card, value) => card.dataset.category === value,
       targetGroup: (card, value) => hasToken(card.dataset.targetGroups, value),

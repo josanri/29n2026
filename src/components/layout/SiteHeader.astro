@@ -21,6 +21,9 @@ interface Props {
 }
 const { hub = false, election = defaultElection as ElectionInfo } = Astro.props;
 const electionRoutes = routesFor(election.id);
+// An election with only the pages of its programs (`sections: []`) has no home page: its address redirects to
+// the results (`src/pages/[year]/[kind]/index.astro`). The header links to the results, not to a redirect.
+const electionHome = election.sections.length > 0 ? electionRoutes.home() : electionRoutes.results();
 // The election whose count goes on carries a status in the menu: «● Escrutinio».
 const generalCounting = isCountActive('2026/generales', new Date().toISOString().slice(0, 10));
 const hubLinks: { href: string; tag: string; label: string; kind: ElectionKind; active: boolean; status?: string }[] = hub
@@ -124,7 +127,7 @@ const guideLinks = [
     href: r.allElections(),
     label: 'Todas las elecciones',
     text: '2023, 2026, 2027 y próximas citas',
-    icon: '<path d="M2 6 8 2.5 14 6z"/><path d="M4.5 8.5v4.5M8 8.5v4.5M11.5 8.5v4.5M2 13.5h12"/>',
+    icon: navIcons.national,
   },
   {
     href: r.archive(),
@@ -166,7 +169,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
 <header class="site-header">
   <!-- data-nosnippet: the menu (party names, «Sin programa») is never the text of a search result. -->
   <div class="container site-header__row" data-nosnippet>
-    <a class:list={['logo', { 'logo--edition': !hub }]} href={hub ? routes.allElections() : electionRoutes.home()}>
+    <a class:list={['logo', { 'logo--edition': !hub }]} href={hub ? routes.allElections() : electionHome}>
       <Wordmark />
       {!hub && (
         <span class="logo__edition" aria-hidden="true">
@@ -395,7 +398,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
                   ))}
                 </div>
               </section>
-              <section>
+              {features?.hasTests && (<section>
                 <a class="nav-row mix__title" href={r.tests()} aria-current={path === r.tests() ? 'page' : undefined}>
                   <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.tests} />
                   <span class="nav-row__label">Tests</span>
@@ -410,7 +413,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
                     </a>
                   ))}
                 </div>
-              </section>
+              </section>)}
             </div>
           </div>
         </details>
@@ -447,7 +450,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
         </>
       ) : (
         <>
-      <a class="nav__link" href={electionRoutes.home()} aria-current={path === electionRoutes.home() ? 'page' : undefined}>
+      <a class="nav__link" href={electionHome} aria-current={path === electionHome ? 'page' : undefined}>
         <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.guide} />
         {election.shortName}
       </a>

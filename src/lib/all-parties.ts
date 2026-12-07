@@ -213,6 +213,8 @@ function canonicalId(rawIdOrLabel: string): string {
   if (s === 'IU' || s.startsWith('IU-') || s.startsWith('IZQUIERDA UNIDA')) return 'iu';
   if (s === 'CIU') return 'ciu';
   if (s === 'CDC' || s === 'DL') return 'cdc';
+  // The results of 2023 write «PDeCAT-E-CiU»; its program is `pdecat-espai-ciu`: one party, one page.
+  if (s === 'PDECAT-E-CIU' || s === 'PDECAT-ESPAI-CIU' || s.startsWith('PDECAT')) return 'pdecat-espai-ciu';
   if (s === 'JUNTS' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return 'junts';
   if (s === 'ERC' || s.startsWith('ERC-') || s.startsWith('ERC ') || s === 'ESQUERRA' || s.startsWith('ESQUERRA-') || s === 'ERFN') return 'erc';
   if (s === 'PNV' || s === 'EAJ-PNV' || s.startsWith('EAJ-PNV')) return 'eaj-pnv';
@@ -430,7 +432,7 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
         const key = `${kind}:${ym}`;
         if (skipExisting && map.get(id)?.appearances.has(key)) continue;
 
-        const href = kind === 'generales' ? `/${year}/generales/resultados/` : `/${year}/${folder}/`;
+        const href = kind === 'generales' ? `/${year}/generales/resultados/` : `/${year}/${folder}/resultados/`;
         const shortLabel =
           kind === 'generales'
             ? `${data.shortName ?? year} ${year}`

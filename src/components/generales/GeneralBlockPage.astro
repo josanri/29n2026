@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { electionPageTitle, sentenceCase } from '@/lib/seo';
 import MeasureCard from '@/components/measures/MeasureCard.astro';
 import BarList from '@/components/charts/BarList.astro';
 import Button from '@/components/ui/Button.astro';
@@ -48,7 +49,7 @@ const byCategory = countBy(blockMeasures, (measure) => measure.categoryId).map((
 ---
 
 <BaseLayout
-  title={`Bloque ${blockId}: ${block.title} (${program.acronym})`}
+  title={electionPageTitle([`Bloque ${blockId}: ${sentenceCase(block.title)} (${program.acronym})`, `${sentenceCase(block.title)} (${program.acronym})`], election)}
   description={blockPageDescription(program, block, election)}
   election={election}
   accent={program.color}

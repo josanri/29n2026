@@ -73,3 +73,62 @@ export function breadcrumbStructuredData(site: URL, items: readonly BreadcrumbIt
 export function jsonLdText(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+export interface ResultsDatasetInput {
+  /** «Resultados de las elecciones generales del 23 de julio de 2023». */
+  name: string;
+  description: string;
+  /** The path of the page. */
+  path: string;
+  /** Day of the vote, ISO format. */
+  date: string;
+  /** The territory: «España», «Andalucía». */
+  place: string;
+  source: { name: string; url?: string };
+  /**
+   * The license of the data, only when the source states one. Without it the page gives no license: the reuse of
+   * the data of the State (Infoelectoral, JEC) follows the general conditions of Real Decreto 1495/2011, art. 7
+   * (cite the source and the date of the data), but no page of Infoelectoral that says so could be checked.
+   */
+  license?: string;
+  /** The last change of the data (ISO). */
+  updatedAt?: string;
+  /** The files with the data, from the site. */
+  files?: readonly { path: string; format: string }[];
+}
+
+/**
+ * A `Dataset` for a results page: Google Dataset Search and the AI assistants read in it the source, the license and
+ * the date of the data. https://developers.google.com/search/docs/appearance/structured-data/dataset
+ */
+export function resultsDatasetStructuredData(site: URL, input: ResultsDatasetInput): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: input.name,
+    description: input.description,
+    url: new URL(input.path, site).href,
+    inLanguage: 'es-ES',
+    isAccessibleForFree: true,
+    ...(input.license ? { license: input.license } : {}),
+    temporalCoverage: input.date,
+    spatialCoverage: { '@type': 'Place', name: input.place },
+    creator: { '@type': 'Organization', name: input.source.name, ...(input.source.url ? { url: input.source.url } : {}) },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: new URL('/', site).href },
+    ...(input.updatedAt ? { dateModified: input.updatedAt } : {}),
+    ...(input.files?.length
+      ? {
+          distribution: input.files.map((file) => ({
+            '@type': 'DataDownload',
+            encodingFormat: file.format,
+            contentUrl: new URL(file.path, site).href,
+          })),
+        }
+      : {}),
+  };
+}
+
+/** Several JSON-LD objects in one script: a `@graph`. */
+export function structuredDataGraph(...items: readonly Record<string, unknown>[]): Record<string, unknown> {
+  return { '@context': 'https://schema.org', '@graph': items.map(({ '@context': _context, ...item }) => item) };
+}

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { electionPageTitle } from '@/lib/seo';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { announcedMeasures, publishedFirst } from '@/lib/programs';
@@ -23,7 +24,7 @@ const regions = regionalRegions.map((name) => ({
 ---
 
 <BaseLayout
-  title={`Partidos · ${election.name}`}
+  title={electionPageTitle(`Partidos · ${election.name}`, election)}
   description={`Todas las candidaturas y programas analizados para las ${election.name.toLowerCase()} del ${election.longDate}.`}
   election={election}
 >

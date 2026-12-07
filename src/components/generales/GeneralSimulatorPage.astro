@@ -11,6 +11,7 @@ import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
 import { IMAGE_FORMATS } from '@/lib/simulator-image';
 import { getGeneralElection } from '@/lib/general-election';
+import { electionPageTitle } from '@/lib/seo';
 
 interface Props {
   electionId?: string;
@@ -73,9 +74,9 @@ const chamberData = {
 ---
 
 <BaseLayout
-  title={hasSenate ? 'Simulador de Congreso, Senado y pactos' : `Simulador del Congreso y pactos (${election.shortName})`}
+  title={hasSenate ? electionPageTitle('Simulador de Congreso, Senado y pactos', election) : `Simulador del Congreso y pactos (${election.shortName})`}
   description={hasSenate
-    ? 'Reparte los 350 escaños del Congreso o los 266 del Senado, crea tus propios partidos, prueba pactos y mayorías y comparte el resultado.'
+    ? `Reparte los 350 escaños del Congreso o los 266 del Senado del ${election.shortName}, crea tus propios partidos, prueba pactos y mayorías y comparte el resultado.`
     : `Reparte los ${CONGRESS_SEATS} escaños del Congreso del ${election.shortName}, crea tus propios partidos, prueba pactos y mayorías y comparte el resultado.`}
   election={election}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.simulator : undefined}

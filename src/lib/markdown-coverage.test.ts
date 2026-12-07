@@ -13,6 +13,8 @@ const ALLOWED_MARKDOWN_PROP = new Set([
   'src/pages/2027/municipales/municipio/index.astro',
   'src/pages/[year]/municipales/municipio/index.astro',
   'src/pages/2026/generales/datos/medidas/[party].astro',
+  // The page of an address that does not exist (`/404.html`): it is not a URL of the site, so it has no `index.md`.
+  'src/pages/404.astro',
 ]);
 
 const astroFilesIn = (dir: string): string[] =>
