@@ -756,6 +756,7 @@ def build_cataluna() -> list[dict]:
         return []
     dates = {r['id_eleccio']: r['data_eleccio'][:10] for r in csv.DictReader(open(CAT_DIR / 'convocatories.csv', encoding='utf-8'))}
     part = {r['id_eleccio']: r for r in csv.DictReader(open(CAT_DIR / 'participacio.csv', encoding='utf-8'))}
+    official_all = json.loads((CAT_DIR / 'oficial.json').read_text(encoding='utf-8'))
     by_el: dict[str, list[dict]] = {}
     for r in csv.DictReader(open(CAT_DIR / 'vots.csv', encoding='utf-8')):
         by_el.setdefault(r['id_eleccio'], []).append(r)
@@ -765,6 +766,12 @@ def build_cataluna() -> list[dict]:
         year = int(eid[1:5])
         valid = int(pr['vots_valids'])
         census, voters = int(pr['cens_electoral']), int(pr['votants'])
+        source_name = 'Generalitat de Catalunya · Dades obertes (Processos electorals)'
+        source_url = 'https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr'
+        official = official_all.get(str(year))
+        if official:
+            source_name, source_url = official['sourceName'], official['sourceUrl']
+            census = official.get('census', census)
         parties = []
         for r in rows:
             votes, seats = int(r['vots'] or 0), int(r['escons'] or 0)
@@ -782,8 +789,7 @@ def build_cataluna() -> list[dict]:
             'parliament': 'Parlament de Catalunya', 'totalSeats': sum(p['seats'] for p in parties),
             'year': year, 'date': dates[eid], 'name': f'Elecciones al Parlament de Catalunya {year}',
             'shortName': f'Cataluña {year}',
-            'sourceName': 'Generalitat de Catalunya · Dades obertes (Processos electorals)',
-            'sourceUrl': 'https://analisi.transparenciacatalunya.cat/d/ntc4-rnwr',
+            'sourceName': source_name, 'sourceUrl': source_url,
             'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
             'partyVotes': sum(int(r['vots'] or 0) for r in rows), 'valid': valid, 'parties': parties,
         })
@@ -995,7 +1001,7 @@ SOURCE_LICENSES['melilla'] = INFOELECTORAL_LICENSE
 ANDALUCIA_OPEN_DATA_LICENSE = {'name': 'CC BY 3.0 ES', 'url': 'https://creativecommons.org/licenses/by/3.0/es/',
                                # El aviso legal pide esta fórmula, visible: «Información obtenida del Portal de la Junta de Andalucía».
                                'attribution': 'Información obtenida del Portal de la Junta de Andalucía (Resultados Elecciones Andalucía)'}
-# Los resultados proclamados por una junta electoral y publicados en un boletín oficial (BOJA, BOCM, DOGV, DOG,
+# Los resultados proclamados por una junta electoral y publicados en un boletín oficial (BOJA, BOCM, DOGV, DOG, DOGC,
 # BOCYL) son actos de un organismo público: no son objeto de propiedad intelectual (art. 13 de la Ley de Propiedad
 # Intelectual). Se reutilizan libremente; se cita la junta y el boletín.
 LPI_ART_13_URL = 'https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13'
@@ -1011,6 +1017,7 @@ SOURCE_LICENSES['galicia'] = official_act_license('Xunta Electoral de Galicia ·
 SOURCE_LICENSES['madrid'] = official_act_license('Junta Electoral Provincial de Madrid · Boletín Oficial de la Comunidad de Madrid (BOCM)')
 SOURCE_LICENSES['comunitat-valenciana'] = official_act_license('Junta Electoral de la Comunitat Valenciana · Diari Oficial de la Generalitat Valenciana (DOGV)')
 BOA_LICENSE = official_act_license('Junta Electoral de Aragón · Boletín Oficial de Aragón (BOA)')
+DOGC_LICENSE = official_act_license('Junta Electoral Central y juntas electorales provinciales · Diari Oficial de la Generalitat de Catalunya (DOGC)')
 BOJA_LICENSE = official_act_license('Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)')
 
 
@@ -1026,6 +1033,8 @@ def attach_license(el: dict) -> None:
         lic = BOCYL_LICENSE
     if el['communitySlug'] == 'aragon' and el['sourceName'].startswith('Junta Electoral de Aragón'):
         lic = BOA_LICENSE
+    if el['communitySlug'] == 'cataluna' and el['sourceName'].startswith(('Junta Electoral Central', 'Juntes electorals')):
+        lic = DOGC_LICENSE
     el['license'] = {'name': lic['name'], 'url': lic['url'], 'attribution': lic['attribution'], 'downloadedOn': DOWNLOADED_ON}
 
 
