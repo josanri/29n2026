@@ -8,59 +8,59 @@
   "date": "1999-06-13",
   "name": "Elecciones a las Cortes de Aragón 1999",
   "shortName": "Aragón 1999",
-  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
-  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
-  "census": 999828,
-  "voters": 654944,
-  "turnout": 65.51,
-  "partyVotes": 631581,
-  "valid": 650276,
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 83, 02/07/1999)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=3222941715",
+  "census": 1017735,
+  "voters": 657464,
+  "turnout": 64.6,
+  "partyVotes": 634235,
+  "valid": 652810,
   "parties": [
     {
       "acronym": "PP",
       "name": "Partido Popular",
-      "votes": 248781,
-      "share": 38.26,
+      "votes": 249458,
+      "share": 38.21,
       "seats": 28,
       "color": "#1d84ce"
     },
     {
       "acronym": "PSOE",
       "name": "Partido Socialista Obrero Español",
-      "votes": 199620,
-      "share": 30.7,
+      "votes": 201117,
+      "share": 30.81,
       "seats": 23,
       "color": "#e30613"
     },
     {
       "acronym": "PAR",
       "name": "Partido Aragones",
-      "votes": 86246,
-      "share": 13.26,
+      "votes": 86519,
+      "share": 13.25,
       "seats": 10,
       "color": "#ffb812"
     },
     {
       "acronym": "CHA",
       "name": "Chunta Aragonesista",
-      "votes": 72129,
-      "share": 11.09,
+      "votes": 72101,
+      "share": 11.04,
       "seats": 5,
       "color": "#ad0017"
     },
     {
       "acronym": "IU",
       "name": "Coalicion Izquierda Unida",
-      "votes": 24805,
-      "share": 3.81,
+      "votes": 25040,
+      "share": 3.84,
       "seats": 1,
       "color": "#a91e22"
     }
   ],
   "license": {
-    "name": "CC BY 4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Aragón · Boletín Oficial de Aragón (BOA)",
     "downloadedOn": "2026-12-06"
   }
 }

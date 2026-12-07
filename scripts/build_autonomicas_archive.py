@@ -604,19 +604,31 @@ def build_aragon() -> list[dict]:
         return []
     dates = {r['cod_elec']: r['fecha'][:10] for r in csv.DictReader(open(ARAGON_DIR / 'procesos.csv', encoding='utf-8'))}
     totals = {r['cod_elec']: r for r in csv.DictReader(open(ARAGON_DIR / 'resultados.csv', encoding='utf-8'))}
+    # El conjunto da el 2015 como 22 de mayo; el BOA núm. 108 dice «celebradas el día 24 de mayo».
+    dates['CA2015'] = '2015-05-24'
     by_el: dict[str, list[dict]] = {}
     for r in csv.DictReader(open(ARAGON_DIR / 'partidos.csv', encoding='utf-8')):
         by_el.setdefault(r['cod_elec'], []).append(r)
+    # Resumen de resultados de la Junta Electoral de Aragón en el BOA: fuente de cada año y, donde los datos
+    # abiertos no coinciden con el boletín (1991-2003), las cifras del boletín.
+    official_all = json.loads((ARAGON_DIR / 'oficial.json').read_text(encoding='utf-8'))
     out = []
     for cod, t in totals.items():
         year = int(cod[2:])
         valid = int(t['validos_c'])
         census = int(t['electores_c'])
         voters = int(t['votantes_c'])
+        rows = [(_fix_mojibake(r['nombre_par']), int(r['votos_c']), int(r['electos_c'])) for r in by_el.get(cod, [])]
+        source_name = 'Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)'
+        source_url = 'https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico'
+        official = official_all.get(str(year))
+        if official:
+            source_name, source_url = official['sourceName'], official['sourceUrl']
+            if 'parties' in official:
+                valid, census, voters = official['valid'], official['census'], official['voters']
+                rows = [(p['name'], p['votes'], p['seats']) for p in official['parties']]
         parties = []
-        for r in by_el.get(cod, []):
-            name = _fix_mojibake(r['nombre_par'])
-            votes, seats = int(r['votos_c']), int(r['electos_c'])
+        for name, votes, seats in rows:
             if seats == 0 and votes < valid * 0.01:
                 continue
             parties.append({
@@ -630,8 +642,8 @@ def build_aragon() -> list[dict]:
             'parliament': 'Cortes de Aragón', 'totalSeats': sum(p['seats'] for p in parties) or 67,
             'year': year, 'date': dates[cod],
             'name': f'Elecciones a las Cortes de Aragón {year}', 'shortName': f'Aragón {year}',
-            'sourceName': 'Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)',
-            'sourceUrl': 'https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico',
+            'sourceName': source_name,
+            'sourceUrl': source_url,
             'census': census, 'voters': voters, 'turnout': round(voters / census * 100, 2),
             'partyVotes': sum(p['votes'] for p in parties), 'valid': valid, 'parties': parties,
         })
@@ -998,6 +1010,7 @@ BOCYL_LICENSE = official_act_license('Junta Electoral de Castilla y León · Bol
 SOURCE_LICENSES['galicia'] = official_act_license('Xunta Electoral de Galicia · Diario Oficial de Galicia (DOG)')
 SOURCE_LICENSES['madrid'] = official_act_license('Junta Electoral Provincial de Madrid · Boletín Oficial de la Comunidad de Madrid (BOCM)')
 SOURCE_LICENSES['comunitat-valenciana'] = official_act_license('Junta Electoral de la Comunitat Valenciana · Diari Oficial de la Generalitat Valenciana (DOGV)')
+BOA_LICENSE = official_act_license('Junta Electoral de Aragón · Boletín Oficial de Aragón (BOA)')
 BOJA_LICENSE = official_act_license('Junta Electoral de Andalucía · Boletín Oficial de la Junta de Andalucía (BOJA)')
 
 
@@ -1011,6 +1024,8 @@ def attach_license(el: dict) -> None:
         return
     if el['communitySlug'] == 'castilla-y-leon' and el['sourceName'].startswith('Junta Electoral'):
         lic = BOCYL_LICENSE
+    if el['communitySlug'] == 'aragon' and el['sourceName'].startswith('Junta Electoral de Aragón'):
+        lic = BOA_LICENSE
     el['license'] = {'name': lic['name'], 'url': lic['url'], 'attribution': lic['attribution'], 'downloadedOn': DOWNLOADED_ON}
 
 

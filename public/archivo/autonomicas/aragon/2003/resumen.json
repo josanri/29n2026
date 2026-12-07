@@ -8,12 +8,12 @@
   "date": "2003-05-25",
   "name": "Elecciones a las Cortes de Aragón 2003",
   "shortName": "Aragón 2003",
-  "sourceName": "Gobierno de Aragón · Open Data Aragón (resultados electorales, histórico)",
-  "sourceUrl": "https://opendata.aragon.es/ckan/dataset/resultados-electorales-agrupados-a-escala-autonomica-historico",
-  "census": 1019798,
+  "sourceName": "Junta Electoral de Aragón (BOA núm. 74, 20/06/2003)",
+  "sourceUrl": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=381173755453",
+  "census": 1019644,
   "voters": 717457,
-  "turnout": 70.35,
-  "partyVotes": 688769,
+  "turnout": 70.36,
+  "partyVotes": 688754,
   "valid": 712844,
   "parties": [
     {
@@ -35,8 +35,8 @@
     {
       "acronym": "CHA",
       "name": "Chunta Aragonesista",
-      "votes": 97777,
-      "share": 13.72,
+      "votes": 97763,
+      "share": 13.71,
       "seats": 9,
       "color": "#ad0017"
     },
@@ -51,16 +51,16 @@
     {
       "acronym": "IU",
       "name": "Coalicion Izquierda Unida",
-      "votes": 21796,
+      "votes": 21795,
       "share": 3.06,
       "seats": 1,
       "color": "#a91e22"
     }
   ],
   "license": {
-    "name": "CC BY 4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/deed.es",
-    "attribution": "Gobierno de Aragón · Open Data Aragón, licencia CC BY 4.0",
+    "name": "Acto oficial, sin propiedad intelectual (art. 13 LPI)",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+    "attribution": "Junta Electoral de Aragón · Boletín Oficial de Aragón (BOA)",
     "downloadedOn": "2026-12-06"
   }
 }
