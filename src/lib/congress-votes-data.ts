@@ -3,11 +3,16 @@
  * `scripts/congreso/votaciones.ts`), and the parties of the site that have votes.
  * The vote of each deputy (`diputados.json`) is not read here: it is the data for a seat-by-seat view of the Congress.
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { LEGISLATURES, type LegislatureConfig } from '@/lib/congress-legislatures';
 import type { CongressBloc, CongressVote, CongressVotesFile } from '@/lib/congress-votes';
 
-const files = import.meta.glob<CongressVotesFile>('../data/congreso/*/votaciones.json', { eager: true, import: 'default' });
-const fileById = new Map(Object.values(files).map((file) => [file.legislatura, file]));
+function loadVotesFile(id: string): CongressVotesFile | undefined {
+  const file = join(process.cwd(), 'src', 'data', 'congreso', id, 'votaciones.json');
+  if (!existsSync(file)) return undefined;
+  return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) as CongressVotesFile;
+}
 
 export interface LegislatureVotes {
   config: LegislatureConfig;
@@ -19,7 +24,7 @@ export interface LegislatureVotes {
 
 /** The legislatures with votes, the newest first. */
 export const legislatureVotes: LegislatureVotes[] = LEGISLATURES.flatMap((config) => {
-  const file = fileById.get(config.id);
+  const file = loadVotesFile(config.id);
   if (!file || file.votaciones.length === 0) return [];
   const blocs = config.blocs.filter((bloc) => {
     const index = file.bloques.indexOf(bloc.id);

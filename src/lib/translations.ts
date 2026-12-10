@@ -6,6 +6,8 @@
  * Build steps: `scripts/traducir.py preparar` cuts the measures in chunks, one model translates, a second model
  * reviews, `scripts/traducir.py unir` joins the result and checks it (same measures, same figures).
  */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { z } from 'astro/zod';
 import { DEFAULT_ELECTION_ID } from './routes';
 
@@ -27,23 +29,26 @@ const translationSchema = z.object({
 
 export type Translation = z.infer<typeof translationSchema>;
 
-const files = import.meta.glob('/src/data/**/traducciones/*.json', { eager: true, import: 'default' });
 const translationsByElection = new Map<string, Map<string, Translation>>();
-for (const [path, raw] of Object.entries(files)) {
-  const match = /^\/src\/data\/(.+)\/traducciones\/[^/]+\.json$/.exec(path);
-  if (!match) continue;
-  const electionId = match[1];
-  const translation = translationSchema.parse(raw);
-  let map = translationsByElection.get(electionId);
-  if (!map) {
-    map = new Map();
-    translationsByElection.set(electionId, map);
+
+function loadElectionTranslations(electionId: string): Map<string, Translation> {
+  const cached = translationsByElection.get(electionId);
+  if (cached) return cached;
+  const map = new Map<string, Translation>();
+  const dir = join(process.cwd(), 'src', 'data', ...electionId.split('/'), 'traducciones');
+  if (existsSync(dir)) {
+    for (const name of readdirSync(dir)) {
+      if (!name.endsWith('.json')) continue;
+      const translation = translationSchema.parse(JSON.parse(readFileSync(join(dir, name), 'utf8').replace(/^\uFEFF/, '')));
+      map.set(translation.id, translation);
+    }
   }
-  map.set(translation.id, translation);
+  translationsByElection.set(electionId, map);
+  return map;
 }
 
 const getTranslation = (programId: string, electionId: string = DEFAULT_ELECTION_ID) =>
-  translationsByElection.get(electionId)?.get(programId);
+  loadElectionTranslations(electionId).get(programId);
 
 export const hasTranslation = (programId: string, electionId: string = DEFAULT_ELECTION_ID) =>
   Boolean(getTranslation(programId, electionId));

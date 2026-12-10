@@ -3,6 +3,8 @@
  * European election that has the program of a party but no site of its own (its home, its results and its calendar are in the archive).
  * The three pages of a program (the party, its measures and its blocks) take their data from here.
  */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { KeyFinding, ElectionInfo } from './election-data';
 import { getGeneralElection, type GeneralElectionContext } from './general-election';
 import { createProgramSchema } from './program-schema';
@@ -257,17 +259,24 @@ export const isLocalProgramElection = (id: string) =>
 
 type LocalProgramElectionId = MunicipalProgramElectionId | AutonomicProgramElectionId | EuropeanProgramElectionId;
 
-const PROGRAM_FILES = {
-  ...import.meta.glob<unknown>('/src/data/*/municipales/programas/*.json', { eager: true, import: 'default' }),
-  ...import.meta.glob<unknown>('/src/data/*/autonomicas/*/programas/*.json', { eager: true, import: 'default' }),
-  ...import.meta.glob<unknown>('/src/data/*/europeas/programas/*.json', { eager: true, import: 'default' }),
-};
+const programsCache = new Map<LocalProgramElectionId, Program[]>();
+const electionCache = new Map<string, ProgramElection>();
 
 export function municipalPrograms(id: LocalProgramElectionId): Program[] {
+  const cached = programsCache.get(id);
+  if (cached) return cached;
+  const dir = join(process.cwd(), 'src', 'data', ...id.split('/'), 'programas');
+  if (!existsSync(dir)) {
+    programsCache.set(id, []);
+    return [];
+  }
   const schema = createProgramSchema(id);
-  return Object.entries(PROGRAM_FILES)
-    .filter(([path]) => path.startsWith(`/src/data/${id}/programas/`))
-    .map(([, raw]) => schema.parse(raw));
+  const parsed = readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .sort()
+    .map((name) => schema.parse(JSON.parse(readFileSync(join(dir, name), 'utf8').replace(/^\uFEFF/, ''))));
+  programsCache.set(id, parsed);
+  return parsed;
 }
 
 type PageFields = 'election' | 'routes' | 'getProgram' | 'keyFindingsByParty' | 'downloadFileNames' | 'summaryDownloadFileName' | 'features';
@@ -275,14 +284,20 @@ type PageFields = 'election' | 'routes' | 'getProgram' | 'keyFindingsByParty' | 
 export type ProgramElection = Pick<GeneralElectionContext, PageFields> & { id: string; isMunicipal: boolean };
 
 export function getProgramElection(id: string): ProgramElection {
-  if (!isLocalProgramElection(id)) return { ...getGeneralElection(id), isMunicipal: false };
+  const cached = electionCache.get(id);
+  if (cached) return cached;
+  if (!isLocalProgramElection(id)) {
+    const built = { ...getGeneralElection(id), isMunicipal: false };
+    electionCache.set(id, built);
+    return built;
+  }
   const { election, keyFindingsByParty, downloadFileNames } = isMunicipalProgramElection(id)
     ? MUNICIPAL_PROGRAM_ELECTIONS[id]
     : isEuropeanProgramElection(id)
       ? EUROPEAN_PROGRAM_ELECTIONS[id]
       : AUTONOMIC_PROGRAM_ELECTIONS[id as AutonomicProgramElectionId];
   const programs = municipalPrograms(id as LocalProgramElectionId);
-  return {
+  const built: ProgramElection = {
     id,
     isMunicipal: true,
     election,
@@ -307,4 +322,6 @@ export function getProgramElection(id: string): ProgramElection {
       hasShareCards: false,
     },
   };
+  electionCache.set(id, built);
+  return built;
 }

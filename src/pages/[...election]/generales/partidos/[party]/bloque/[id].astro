@@ -1,0 +1,20 @@
+---
+import GeneralBlockPage from '@/components/generales/GeneralBlockPage.astro';
+import { getGeneralElection, HISTORICAL_ELECTION_IDS } from '@/lib/general-election';
+
+export function getStaticPaths() {
+  return HISTORICAL_ELECTION_IDS.flatMap((electionId) => {
+    const election = electionId.replace(/\/generales$/, '');
+    return getGeneralElection(electionId).programs.flatMap((program) =>
+      program.blocks.map((block) => ({
+        params: { election, party: program.id, id: String(block.id) },
+        props: { electionId },
+      })),
+    );
+  });
+}
+
+const { electionId } = Astro.props;
+---
+
+<GeneralBlockPage electionId={electionId} partyId={Astro.params.party!} blockId={Number(Astro.params.id)} />

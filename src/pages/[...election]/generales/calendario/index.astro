@@ -1,0 +1,19 @@
+---
+import CalendarPage from '@/components/calendar/CalendarPage.astro';
+import { getGeneralElection, HISTORICAL_ELECTION_IDS } from '@/lib/general-election';
+
+export function getStaticPaths() {
+  return HISTORICAL_ELECTION_IDS.map((electionId) => ({
+    params: { election: electionId.replace(/\/generales$/, '') },
+    props: { electionId },
+  }));
+}
+
+const ctx = getGeneralElection(Astro.props.electionId);
+---
+
+<CalendarPage
+  election={ctx.election}
+  calendarEvents={ctx.calendar.events}
+  electionDate={ctx.calendar.electionDate}
+/>

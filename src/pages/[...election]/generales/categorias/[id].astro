@@ -1,0 +1,19 @@
+---
+import GeneralCategoryPage from '@/components/generales/GeneralCategoryPage.astro';
+import { HISTORICAL_ELECTION_IDS } from '@/lib/general-election';
+import { categories } from '@/lib/taxonomy';
+
+export function getStaticPaths() {
+  return HISTORICAL_ELECTION_IDS.flatMap((electionId) => {
+    const election = electionId.replace(/\/generales$/, '');
+    return categories.map((category) => ({
+      params: { election, id: category.id },
+      props: { electionId },
+    }));
+  });
+}
+
+const { electionId } = Astro.props;
+---
+
+<GeneralCategoryPage electionId={electionId} categoryId={Astro.params.id!} />

@@ -3,6 +3,8 @@
  * Every shared component and page template reads election data, routes, presence, sphere,
  * congress/senate groups, results config, and available tools from here instead of hardcoding `@eleccion/*`.
  */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type {
   CalendarEvent,
   CongressGroup,
@@ -385,7 +387,6 @@ const HISTORICAL_CONGRESS_FILES = import.meta.glob<HistoricalModules['congress']
 const HISTORICAL_SENATE_FILES = import.meta.glob<HistoricalModules['senate']>('/src/data/**/generales/senado.ts', { eager: true });
 const HISTORICAL_RESULTS_FILES = import.meta.glob<Record<string, unknown>>('/src/data/**/generales/resultados.ts', { eager: true });
 const HISTORICAL_CALENDAR_FILES = import.meta.glob<HistoricalModules['calendar']>('/src/data/**/generales/calendario.ts', { eager: true });
-const HISTORICAL_PRESENCE_FILES = import.meta.glob<unknown>('/src/data/**/generales/presencia.json', { eager: true, import: 'default' });
 
 function historicalModules(id: HistoricalElectionId): HistoricalModules {
   const prefix = `/src/data/${id}`;
@@ -394,7 +395,10 @@ function historicalModules(id: HistoricalElectionId): HistoricalModules {
   const senate = HISTORICAL_SENATE_FILES[`${prefix}/senado.ts`];
   const results = HISTORICAL_RESULTS_FILES[`${prefix}/resultados.ts`];
   const calendar = HISTORICAL_CALENDAR_FILES[`${prefix}/calendario.ts`];
-  const presence = HISTORICAL_PRESENCE_FILES[`${prefix}/presencia.json`];
+  const presenceFile = join(process.cwd(), 'src', 'data', ...id.split('/'), 'presencia.json');
+  const presence = existsSync(presenceFile)
+    ? (JSON.parse(readFileSync(presenceFile, 'utf8').replace(/^\uFEFF/, '')) as unknown)
+    : undefined;
   if (!election || !congress || !senate || !results || !calendar || !presence) {
     throw new Error(`Missing data modules for historical election: ${id}`);
   }
@@ -404,16 +408,15 @@ function historicalModules(id: HistoricalElectionId): HistoricalModules {
 /** The editorial key findings of a historical election, when it has them: src/data/<election>/analysis.ts. */
 const ANALYSIS_FILES = import.meta.glob<{ keyFindingsByParty: Record<string, KeyFinding[]> }>('/src/data/**/generales/analysis.ts', { eager: true });
 
-/** The program files of every election, read at build time: src/data/<election>/programas/*.json. */
-const PROGRAM_FILES = import.meta.glob<unknown>('/src/data/**/programas/*.json', { eager: true, import: 'default' });
-
-/** The programs of a historical election, checked with the same schema as the other elections. */
+/** The programs of a historical election, read from disk at build time and checked with the same schema. */
 function historicalPrograms(id: HistoricalElectionId): Program[] {
-  const prefix = `/src/data/${id}/programas/`;
+  const dir = join(process.cwd(), 'src', 'data', ...id.split('/'), 'programas');
+  if (!existsSync(dir)) return [];
   const schema = createProgramSchema(id);
-  return Object.entries(PROGRAM_FILES)
-    .filter(([path]) => path.startsWith(prefix))
-    .map(([, raw]) => schema.parse(raw))
+  return readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .sort()
+    .map((name) => schema.parse(JSON.parse(readFileSync(join(dir, name), 'utf8').replace(/^\uFEFF/, ''))))
     .sort((a, b) => a.acronym.localeCompare(b.acronym));
 }
 

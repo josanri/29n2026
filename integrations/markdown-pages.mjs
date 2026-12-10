@@ -9,9 +9,11 @@
  * adds it, unless the page sets `markdown={false}`). So a new page is covered with no other change, and a page that
  * says it has a Markdown version always has the file: the build stops if it does not.
  */
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Worker } from 'node:worker_threads';
 import TurndownService from 'turndown';
 import { gfm } from 'turndown-plugin-gfm';
 
@@ -181,32 +183,64 @@ export default function markdownPages() {
           }
         });
       },
-      'astro:build:done': ({ dir }) => {
-        const converter = makeConverter(site);
+      'astro:build:done': async ({ dir }) => {
         const folder = fileURLToPath(dir);
         const allPages = [...pagesIn(folder)];
+        const pending = allPages.filter((page) => !existsSync(join(page, '..', 'index.md')));
+        /** @type {string[]} */
         const written = [];
+        /** @type {string[]} */
         const failed = [];
         /** @type {{ page: string; target: string }[]} */
         const redirects = [];
 
-        for (const page of allPages) {
-          const target = join(page, '..', 'index.md');
-          if (existsSync(target)) continue;
-          const html = readFileSync(page, 'utf8');
-          const md = htmlToMarkdown(html, converter);
-          if (!md) {
-            const redirectTarget = extractMetaRefreshTarget(html);
-            if (redirectTarget) redirects.push({ page, target: redirectTarget });
-            continue;
+        const workerCount = Math.min(Math.max(1, availableParallelism()), pending.length);
+        if (workerCount <= 1) {
+          const converter = makeConverter(site);
+          for (const page of pending) {
+            const target = join(page, '..', 'index.md');
+            const html = readFileSync(page, 'utf8');
+            const md = htmlToMarkdown(html, converter);
+            if (!md) {
+              const redirectTarget = extractMetaRefreshTarget(html);
+              if (redirectTarget) redirects.push({ page, target: redirectTarget });
+              continue;
+            }
+            if (md === 'missing-main') {
+              failed.push(page);
+              continue;
+            }
+            // UTF-8 without BOM: the host adds the charset in its headers (`public/comun/_headers`).
+            writeFileSync(target, md, 'utf8');
+            written.push(page);
           }
-          if (md === 'missing-main') {
-            failed.push(page);
-            continue;
+        } else {
+          // Sort largest files first and assign round-robin so no single worker stalls on multi-MB pages.
+          const sized = pending.map((page) => ({ page, size: statSync(page).size })).sort((a, b) => b.size - a.size);
+          /** @type {string[][]} */
+          const buckets = Array.from({ length: workerCount }, () => []);
+          for (let i = 0; i < sized.length; i++) {
+            buckets[i % workerCount].push(sized[i].page);
           }
-          // UTF-8 without BOM: the host adds the charset in its headers (`public/comun/_headers`).
-          writeFileSync(target, md, 'utf8');
-          written.push(page);
+          const workerUrl = new URL('./markdown-pages-worker.mjs', import.meta.url);
+          const results = await Promise.all(
+            buckets.map(
+              (pages) =>
+                new Promise((resolve, reject) => {
+                  const worker = new Worker(workerUrl, { workerData: { pages, siteHref: site.href } });
+                  worker.once('message', resolve);
+                  worker.once('error', reject);
+                  worker.once('exit', (code) => {
+                    if (code !== 0) reject(new Error(`markdown-pages worker exited with code ${code}`));
+                  });
+                }),
+            ),
+          );
+          for (const result of /** @type {{ written: string[]; failed: string[]; redirects: { page: string; target: string }[] }[]} */ (results)) {
+            written.push(...result.written);
+            failed.push(...result.failed);
+            redirects.push(...result.redirects);
+          }
         }
 
         // Redirect pages (`Astro.redirect`, `astro.config.mjs` redirects, meta-refresh aliases) copy their target's Markdown.

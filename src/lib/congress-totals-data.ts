@@ -2,11 +2,16 @@
  * The votes of the legislatures before the open data (I to IX, 1979–2011): only the totals of each vote, read from the
  * «Diario de Sesiones» (`src/data/congreso/<id>/totales.json`, made by `scripts/congreso/diarios.ts`).
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { TOTALS_LEGISLATURES, type TotalsLegislatureConfig } from '@/lib/congress-legislatures';
 import type { CongressTotalsFile, TotalsVote } from '@/lib/congress-session-text';
 
-const files = import.meta.glob<CongressTotalsFile>('../data/congreso/*/totales.json', { eager: true, import: 'default' });
-const fileById = new Map(Object.values(files).map((file) => [file.legislatura, file]));
+function loadTotalsFile(id: string): CongressTotalsFile | undefined {
+  const file = join(process.cwd(), 'src', 'data', 'congreso', id, 'totales.json');
+  if (!existsSync(file)) return undefined;
+  return JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')) as CongressTotalsFile;
+}
 
 export interface LegislatureTotals {
   config: TotalsLegislatureConfig;
@@ -16,7 +21,7 @@ export interface LegislatureTotals {
 
 /** The legislatures with totals, the newest first. */
 export const legislatureTotals: LegislatureTotals[] = TOTALS_LEGISLATURES.flatMap((config) => {
-  const file = fileById.get(config.id);
+  const file = loadTotalsFile(config.id);
   if (!file || file.votaciones.length === 0) return [];
   const years = [...new Set(file.votaciones.map((vote) => vote.fecha.slice(0, 4)))].sort();
   return [{ config, file, years }];

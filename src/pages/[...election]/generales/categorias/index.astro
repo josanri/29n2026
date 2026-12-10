@@ -1,0 +1,15 @@
+---
+import GeneralCategoriesPage from '@/components/generales/GeneralCategoriesPage.astro';
+import { HISTORICAL_ELECTION_IDS } from '@/lib/general-election';
+
+export function getStaticPaths() {
+  return HISTORICAL_ELECTION_IDS.map((electionId) => ({
+    params: { election: electionId.replace(/\/generales$/, '') },
+    props: { electionId },
+  }));
+}
+
+const { electionId } = Astro.props;
+---
+
+<GeneralCategoriesPage electionId={electionId} />

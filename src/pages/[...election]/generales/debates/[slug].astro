@@ -1,0 +1,21 @@
+---
+import DebatePage from '@/components/debates/DebatePage.astro';
+import { debatesFor } from '@/lib/debates';
+import { getGeneralElection, HISTORICAL_ELECTION_IDS } from '@/lib/general-election';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+
+export const getStaticPaths = (() =>
+  HISTORICAL_ELECTION_IDS.filter((electionId) => getGeneralElection(electionId).features.hasDebates).flatMap(
+    (electionId) => {
+      const election = electionId.replace(/\/generales$/, '');
+      return debatesFor(electionId).map((debate) => ({
+        params: { election, slug: debate.slug },
+        props: { electionId, debate },
+      }));
+    },
+  )) satisfies GetStaticPaths;
+
+const { electionId, debate } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
+---
+
+<DebatePage debate={debate} electionId={electionId} />

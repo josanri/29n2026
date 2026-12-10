@@ -1,0 +1,18 @@
+---
+import DebateListPage from '@/components/debates/DebateListPage.astro';
+import { debatesFor } from '@/lib/debates';
+import { getGeneralElection, HISTORICAL_ELECTION_IDS } from '@/lib/general-election';
+
+export function getStaticPaths() {
+  return HISTORICAL_ELECTION_IDS.filter((electionId) => getGeneralElection(electionId).features.hasDebates).map(
+    (electionId) => ({
+      params: { election: electionId.replace(/\/generales$/, '') },
+      props: { electionId },
+    }),
+  );
+}
+
+const { electionId } = Astro.props;
+---
+
+<DebateListPage debates={debatesFor(electionId)} electionId={electionId} />

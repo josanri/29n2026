@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
@@ -46,6 +46,26 @@ const LEGACY_PARTY_IDS = new Set(
     .filter((name) => name.endsWith('.json'))
     .map((name) => name.slice(0, -'.json'.length)),
 );
+const HEAD_BUFFER = Buffer.allocUnsafe(8192);
+const DIST_DIR = fileURLToPath(new URL('./dist/', import.meta.url));
+const BASE_PREFIX_LENGTH = BASE_PATH.replace(/\/$/, '').length;
+
+/** Read only `<head>` of a built HTML file (falling back to full read if `<head>` exceeds 8 KB). */
+const readHtmlHead = (/** @type {string} */ file) => {
+  const fd = openSync(file, 'r');
+  try {
+    const bytes = readSync(fd, HEAD_BUFFER, 0, HEAD_BUFFER.length, 0);
+    const chunk = HEAD_BUFFER.toString('utf8', 0, bytes);
+    const headEnd = chunk.indexOf('</head>');
+    if (headEnd !== -1 || bytes < HEAD_BUFFER.length) {
+      return headEnd !== -1 ? chunk.slice(0, headEnd + 7) : chunk;
+    }
+  } finally {
+    closeSync(fd);
+  }
+  return readFileSync(file, 'utf8');
+};
+
 /**
  * A built page that the sitemap leaves out, because a search engine must not index it:
  * - it only redirects (`Astro.redirect`): Google reports it as «Página con redirección»;
@@ -54,10 +74,10 @@ const LEGACY_PARTY_IDS = new Set(
  */
 const isNotIndexablePage = (/** @type {string} */ url) => {
   const pathname = new URL(url).pathname;
-  const path = decodeURIComponent(pathname).slice(BASE_PATH.replace(/\/$/, '').length);
-  const file = join(fileURLToPath(new URL('./dist/', import.meta.url)), path, 'index.html');
+  const path = decodeURIComponent(pathname).slice(BASE_PREFIX_LENGTH);
+  const file = join(DIST_DIR, path, 'index.html');
   if (!existsSync(file)) return false;
-  const html = readFileSync(file, 'utf8');
+  const html = readHtmlHead(file);
   if (html.includes('http-equiv="refresh"') || /<meta name="robots" content="noindex/.test(html)) return true;
   const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
   return canonical !== undefined && new URL(canonical, url).pathname !== pathname;
@@ -196,7 +216,6 @@ export default defineConfig({
       // la búsqueda es una herramienta y el sistema de diseño es una página oculta: no se indexan
       // «/sin-siglas/» es la dirección antigua del test: solo redirige a «/tests/sin-siglas/»
       filter: (page) =>
-        !isNotIndexablePage(page) &&
         !page.endsWith('/buscar/') &&
         !page.endsWith('/votacion/') &&
         !page.endsWith('/municipio/') &&
@@ -204,7 +223,8 @@ export default defineConfig({
         !page.includes('/datos/medidas/') &&
         // la página de una medida existe para compartirla: duplica el texto de /medidas/ y no se indexa
         !/\/medidas\/\d+\/$/.test(page) &&
-        !(page.endsWith('/sin-siglas/') && !page.endsWith('/tests/sin-siglas/')),
+        !(page.endsWith('/sin-siglas/') && !page.endsWith('/tests/sin-siglas/')) &&
+        !isNotIndexablePage(page),
       changefreq: 'weekly',
       // No `lastmod`: the build date changes on every build, and search engines ignore a date that is always new.
       serialize(item) {
