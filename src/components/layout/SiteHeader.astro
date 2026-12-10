@@ -194,7 +194,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
 
 <header class="site-header">
   <!-- data-nosnippet: the menu (party names, «Sin programa») is never the text of a search result. -->
-  <div class="container site-header__row" data-nosnippet>
+  <div class:list={['container', 'site-header__row', { 'site-header__row--hub': hub }]} data-nosnippet>
     <a class:list={['logo', { 'logo--edition': !hub }]} href={hub ? routes.allElections() : electionHome}>
       <Wordmark />
       {!hub && (
@@ -1133,7 +1133,30 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
 
   @media (min-width: 1260px) and (max-width: 1439px) {
     .logo :global(.wordmark) { font-size: 2.125rem; }
+    .theme-toggle { margin-left: 10px; }
     .nav { column-gap: 4px; }
+    .nav__link,
+    .nav-dropdown > summary { padding: 0 6px; font-size: 0.96875rem; }
+  }
+  @media (min-width: 1260px) and (max-width: 1559px) {
+    .site-header__row--hub .logo :global(.wordmark) { font-size: 2.125rem; }
+    .site-header__row--hub .theme-toggle { margin-left: 10px; }
+    .nav--hub { column-gap: 2px; }
+    .nav--hub .nav__link { padding: 0 6px; font-size: 0.96875rem; }
+    .nav--hub .nav__link--election { gap: 6px; padding: 0 7px; }
+    .nav--hub .nav__badge { font-size: 1.0625rem; }
+    .nav--hub .nav__badge--active { padding: 3px 6px; }
+    .nav--hub .nav__status { gap: 5px; padding: 3px 6px; }
+    .nav--hub .nav__sep { margin: 0 4px; }
+  }
+  @media (min-width: 1260px) and (max-width: 1379px) {
+    .site-header__row--hub .logo { padding-right: 4px; }
+    .site-header__row--hub .logo :global(.wordmark) { font-size: 1.875rem; }
+    .site-header__row--hub .theme-toggle { margin-left: 6px; }
+    .nav--hub .nav__link { padding: 0 5px; font-size: 0.90625rem; }
+    .nav--hub .nav__link--election { gap: 4px; padding: 0 5px; }
+    .nav--hub .nav__icon { margin-right: 4px; }
+    .nav--hub .nav__sep { margin: 0 2px; }
   }
 
   /* ---- Compact header: below 1260px the nav is a sheet over the page, under the header ----
