@@ -61,6 +61,10 @@ export function checkPrograms(): void {
         if (!existsSync(file)) errors.push(`${id}: no existe el PDF ${file}.`);
         if (!downloadFileNames[id]) errors.push(`${id}: falta su nombre de descarga en download-names.ts.`);
       }
+      if (program.originalScanUrl) {
+        const original = join(ROOT, ELECTION_PUBLIC_DIR, program.originalScanUrl.slice(BASE.length));
+        if (!existsSync(original)) errors.push(`${id}: no existe el escaneo original ${original}.`);
+      }
       for (const doc of program.documents ?? []) {
         const docFile = join(ROOT, ELECTION_PUBLIC_DIR, doc.file);
         if (!existsSync(docFile)) errors.push(`${id}: no existe el PDF ${docFile} del documento «${doc.title}».`);

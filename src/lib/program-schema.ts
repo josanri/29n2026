@@ -138,6 +138,10 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       origenMedidas: z.enum(['pdf', 'web']).optional(),
       /** `true` when the document comes from a third party: the party page does not call it official. */
       fuenteNoOficial: z.boolean().optional(),
+      /** The scan exactly as the archive or library gave it, next to the optimized PDF of `pdf`. */
+      pdfOriginal: z.string().optional(),
+      /** The thanks to the archive or library that gave the document: the party page shows it in its own box. */
+      agradecimiento: z.string().optional(),
       unidadMedida: z.string().optional(),
       unidadMedidas: z.string().optional(),
       pdfResumen: z.string().optional(),
@@ -173,6 +177,8 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       documentUrl: resolveAsset(raw.pdf),
       sourceUrl: raw.fuentePdf,
       unofficialSource: raw.fuenteNoOficial ?? false,
+      originalScanUrl: raw.pdfOriginal ? resolveAsset(raw.pdfOriginal) : undefined,
+      acknowledgement: raw.agradecimiento,
       pageCount: raw.paginas,
       documentDate: raw.fechaPdf,
       sourceDate: raw.fechaFuente,

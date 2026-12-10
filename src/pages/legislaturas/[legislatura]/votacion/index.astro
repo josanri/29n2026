@@ -1,0 +1,1751 @@
+---
+/**
+ * Detail page of a single plenary vote of the Congress (`/legislaturas/<id>/votacion/?id=<voteId>`).
+ * Shows the full text, the vote scoreboard, an interactive 350-seat Congress hemicycle (with outer
+ * party arcs in party mode and a 176 majority line in vote mode), a dissent callout when deputies
+ * break party discipline, a party-by-party breakdown, and a searchable deputy table.
+ *
+ * One static shell is built per legislature; the script reads `?id=` (defaulting to the latest vote
+ * of the legislature) and fetches only that year's votes JSON and deputies JSON.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { unifiedPartyById } from '@/lib/all-parties';
+import { POSITION_LABEL } from '@/lib/congress-votes';
+import { legislatureVotes, type LegislatureVotes } from '@/lib/congress-votes-data';
+import { routes } from '@/lib/routes';
+import { fitDescription, fitTitle } from '@/lib/seo';
+import { breadcrumbStructuredData } from '@/lib/structured-data';
+
+export function getStaticPaths() {
+  return legislatureVotes.map((legislature) => ({ params: { legislatura: legislature.config.id }, props: { legislature } }));
+}
+
+const { legislature } = Astro.props as { legislature: LegislatureVotes };
+const { config, file, blocs, years } = legislature;
+const latestVote = file.votaciones.at(-1)!;
+
+const blocMeta = blocs.map((bloc) => {
+  const party = bloc.partyId ? unifiedPartyById(bloc.partyId) : undefined;
+  return {
+    id: bloc.id,
+    acronym: bloc.acronym,
+    color: party?.color ?? '#666666',
+    partyHref: party ? routes.partyHistory(party.id) : undefined,
+  };
+});
+
+const yearUrls = Object.fromEntries(
+  years.map((year) => [
+    year,
+    {
+      votes: routes.legislatureVotesData(config.id, year),
+      deputies: routes.legislatureDeputiesData(config.id, year),
+    },
+  ]),
+);
+
+const pageConfig = {
+  legislatureId: config.id,
+  roman: config.roman,
+  years,
+  latestVoteId: latestVote.id,
+  blocs: blocMeta,
+  yearUrls,
+  votePageBase: routes.legislatureVote(config.id),
+  legislatureHref: routes.legislature(config.id),
+  labels: POSITION_LABEL,
+};
+
+const title = fitTitle([
+  `Votación del Congreso: ${config.roman} legislatura (${config.years})`,
+  `Votación: ${config.roman} legislatura`,
+]);
+const description = fitDescription([
+  `Detalle de una votación del Pleno del Congreso en la ${config.roman} legislatura (${config.years}): hemiciclo escaño a escaño, voto por partido y diputados.`,
+]);
+---
+
+<BaseLayout
+  title={title}
+  hub
+  noindex
+  description={description}
+  structuredData={breadcrumbStructuredData(Astro.site!, [
+    { name: 'Inicio', path: routes.allElections() },
+    { name: 'Legislaturas', path: routes.legislatures() },
+    { name: `${config.roman} legislatura`, path: routes.legislature(config.id) },
+    { name: 'Votación' },
+  ])}
+>
+  <div class="container">
+    <nav class="crumbs" aria-label="Estás en">
+      <ol>
+        <li><a href={routes.allElections()}>Inicio</a></li>
+        <li><a href={routes.legislatures()}>Legislaturas</a></li>
+        <li><a href={routes.legislature(config.id)}>{config.roman} legislatura</a></li>
+        <li aria-current="page">Votación</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="vote-detail" data-vote-detail data-config={JSON.stringify(pageConfig)}>
+    <script is:inline define:vars={{ yearUrls, latestVoteId: latestVote.id }}>
+      (() => {
+        try {
+          const id = (new URLSearchParams(location.search).get('id') || '').trim() || latestVoteId;
+          const year = id.slice(0, 4);
+          const urls = yearUrls[year];
+          if (!urls) return;
+          window.__vdPrefetch = {
+            year,
+            promise: Promise.all([fetch(urls.votes), fetch(urls.deputies)]),
+          };
+        } catch {
+          // Ignore prefetch errors; the main script handles loading and error states.
+        }
+      })();
+    </script>
+    <section class="vd-hero">
+      <div class="container">
+        <div class="vd-hero__top">
+          <div class="vd-hero__tags">
+            <Tag variant="ink">{config.roman} legislatura</Tag>
+            <span class="vd-meta" data-vd-meta>Cargando votación…</span>
+          </div>
+          <nav class="vd-pager" aria-label="Otras votaciones del mismo año">
+            <a class="vd-pager__btn" data-vd-prev hidden>
+              <Icon name="arrow-left" inline />
+              <span>Anterior</span>
+            </a>
+            <a class="vd-pager__btn" data-vd-next hidden>
+              <span>Siguiente</span>
+              <Icon name="arrow-right" inline />
+            </a>
+            <a class="vd-pager__btn vd-pager__btn--all" href={`${routes.legislature(config.id)}#todas-titulo`}>
+              Todas las votaciones
+            </a>
+          </nav>
+        </div>
+
+        <p class="vd-kind" data-vd-kind></p>
+        <h1 class="vd-title" data-vd-title>Cargando detalle de la votación…</h1>
+        <p class="vd-part" data-vd-part hidden></p>
+
+        <div class="vd-actions">
+          <a class="vd-source" data-vd-source target="_blank" rel="noopener" hidden>
+            <span>Ver en datos abiertos del Congreso</span>
+            <Icon name="external" inline />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container vd-body">
+      <p class="vd-status" data-vd-status role="status" aria-live="polite" hidden></p>
+
+      <section class="vd-score" aria-label="Resultado de la votación" data-vd-section hidden>
+        <div class="vd-score__grid">
+          <div class="vd-stat vd-stat--si" data-stat-card="si">
+            <span class="vd-stat__label">Sí</span>
+            <strong class="vd-stat__num" data-stat="si">0</strong>
+            <span class="vd-stat__pct" data-pct="si">0 %</span>
+          </div>
+          <div class="vd-stat vd-stat--no" data-stat-card="no">
+            <span class="vd-stat__label">No</span>
+            <strong class="vd-stat__num" data-stat="no">0</strong>
+            <span class="vd-stat__pct" data-pct="no">0 %</span>
+          </div>
+          <div class="vd-stat vd-stat--abstencion" data-stat-card="abstencion">
+            <span class="vd-stat__label">Abstención</span>
+            <strong class="vd-stat__num" data-stat="abstencion">0</strong>
+            <span class="vd-stat__pct" data-pct="abstencion">0 %</span>
+          </div>
+          <div class="vd-stat vd-stat--ausente" data-stat-card="ausente">
+            <span class="vd-stat__label">No votan</span>
+            <strong class="vd-stat__num" data-stat="ausente">0</strong>
+            <span class="vd-stat__pct" data-pct="ausente">0 %</span>
+          </div>
+        </div>
+
+        <div class="vd-bar-block">
+          <div class="vd-bar-wrap">
+            <div class="vd-bar" data-vd-bar role="img" aria-label="Reparto de votos">
+              <span class="vd-bar__seg vd-bar__seg--si" data-bar="si"></span>
+              <span class="vd-bar__seg vd-bar__seg--abstencion" data-bar="abstencion"></span>
+              <span class="vd-bar__seg vd-bar__seg--no" data-bar="no"></span>
+              <span class="vd-bar__seg vd-bar__seg--ausente" data-bar="ausente"></span>
+            </div>
+            <div class="vd-bar-tick" style="left: 50.2857%" aria-hidden="true"></div>
+          </div>
+          <div class="vd-bar-caption">
+            <span data-vd-balance></span>
+            <span>Marca central: 176 escaños (mayoría absoluta)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vd-chamber-section" data-vd-section hidden>
+        <SectionHeading title="El Congreso en esta votación" headingId="hemiciclo-titulo">
+          <p data-vd-chamber-desc>
+            Cada círculo es un escaño del Salón de Plenos en su sitio real (sectores, banco azul y Mesa del Congreso). Cambia de vista para agrupar por partido o por sentido del voto.
+          </p>
+        </SectionHeading>
+
+        <div class="vd-dissent-banner" data-vd-dissent-banner hidden>
+          <p data-vd-dissent-text></p>
+          <button type="button" class="vd-dissent-btn" data-vd-dissent-toggle aria-pressed="false">
+            Destacar votos distintos
+          </button>
+        </div>
+
+        <div class="vd-chamber-controls">
+          <div class="vd-toggle-group" role="group" aria-label="Orden del hemiciclo">
+            <button type="button" class="pill" data-hemi-mode="chamber" aria-pressed="true">Escaño real</button>
+            <button type="button" class="pill" data-hemi-mode="party" aria-pressed="false">Por partido</button>
+            <button type="button" class="pill" data-hemi-mode="vote" aria-pressed="false">Por sentido del voto</button>
+          </div>
+          <div class="vd-filter-group" role="group" aria-label="Destacar votos">
+            <button type="button" class="vd-chip" data-hemi-filter="" aria-pressed="true">Todos</button>
+            <button type="button" class="vd-chip vd-chip--si" data-hemi-filter="si" aria-pressed="false">
+              <span class="vd-dot vd-dot--si" aria-hidden="true"></span>
+              <span>Sí</span>
+            </button>
+            <button type="button" class="vd-chip vd-chip--no" data-hemi-filter="no" aria-pressed="false">
+              <span class="vd-dot vd-dot--no" aria-hidden="true"></span>
+              <span>No</span>
+            </button>
+            <button type="button" class="vd-chip vd-chip--abstencion" data-hemi-filter="abstencion" aria-pressed="false">
+              <span class="vd-dot vd-dot--abstencion" aria-hidden="true"></span>
+              <span>Abstención</span>
+            </button>
+            <button type="button" class="vd-chip vd-chip--ausente" data-hemi-filter="ausente" aria-pressed="false">
+              <span class="vd-dot vd-dot--ausente" aria-hidden="true"></span>
+              <span>No votó</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vd-chamber-grid">
+          <div class="vd-hemicycle-card">
+            <div class="vd-hemicycle-wrap">
+              <svg class="vd-hemicycle" data-vd-svg viewBox="-84 -36 568 272" role="img" aria-labelledby="hemiciclo-titulo"></svg>
+            </div>
+            <div class="vd-remote" data-vd-remote hidden>
+              <span class="vd-remote__label" data-vd-remote-label>Voto telemático</span>
+              <div class="vd-remote__dots" data-vd-remote-dots></div>
+            </div>
+            <div class="vd-inspector" data-vd-inspector aria-live="polite">
+              <p class="vd-inspector__empty">Pasa el cursor o pulsa un escaño para ver qué votó cada diputado.</p>
+            </div>
+          </div>
+
+          <aside class="vd-parties-aside" aria-label="Resumen por partido">
+            <div class="vd-parties-aside__head">
+              <h3>Por partido</h3>
+              <button type="button" class="vd-clear-party" data-clear-party hidden>Ver todos</button>
+            </div>
+            <p class="vd-parties-aside__hint">Pulsa un partido para destacarlo en el hemiciclo y en la tabla.</p>
+            <ul class="vd-party-list" data-vd-party-list></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="vd-table-section" data-vd-section hidden>
+        <SectionHeading title="Desglose por partido" headingId="partidos-titulo">
+          <p>Escaños que votaron sí, no, abstención o no votaron en cada partido.</p>
+        </SectionHeading>
+        <div class="table-wrap">
+          <table class="vd-table">
+            <thead>
+              <tr>
+                <th scope="col">Partido</th>
+                <th scope="col">Posición</th>
+                <th scope="col" class="bar-col">Reparto</th>
+                <th scope="col" class="num">Sí</th>
+                <th scope="col" class="num">No</th>
+                <th scope="col" class="num">Abst.</th>
+                <th scope="col" class="num">No votó</th>
+                <th scope="col" class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody data-vd-party-table></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="vd-deputies-section" data-vd-deputies-section hidden>
+        <SectionHeading title="Diputado a diputado" headingId="diputados-titulo">
+          <p>Busca por nombre o circunscripción, o filtra por partido y sentido del voto.</p>
+        </SectionHeading>
+
+        <div class="vd-dep-controls">
+          <label class="vd-field vd-field--search">
+            <span>Buscar diputado o provincia</span>
+            <input type="search" data-dep-search placeholder="Nombre, apellido o provincia…" autocomplete="off" />
+          </label>
+          <label class="vd-field vd-field--party">
+            <span>Partido</span>
+            <select data-dep-party>
+              <option value="">Todos los partidos</option>
+            </select>
+          </label>
+          <label class="vd-field vd-field--vote">
+            <span>Voto</span>
+            <select data-dep-vote>
+              <option value="">Todos</option>
+              <option value="si">Sí</option>
+              <option value="no">No</option>
+              <option value="abstencion">Abstención</option>
+              <option value="ausente">No votó</option>
+              <option value="dissent">Voto distinto a su partido</option>
+            </select>
+          </label>
+          <button type="button" class="vd-dep-reset" data-dep-reset hidden>Limpiar filtros</button>
+        </div>
+
+        <p class="vd-dep-count" data-dep-count aria-live="polite"></p>
+
+        <div class="table-wrap">
+          <table class="vd-table vd-table--deputies">
+            <thead>
+              <tr>
+                <th scope="col">Diputado</th>
+                <th scope="col">Partido</th>
+                <th scope="col">Circunscripción</th>
+                <th scope="col">Escaño</th>
+                <th scope="col">Voto</th>
+              </tr>
+            </thead>
+            <tbody data-vd-deputies-body></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p class="vd-secret-note" data-vd-secret hidden>
+        Esta votación fue secreta (por ejemplo, un suplicatorio): el Congreso publica los totales, pero no el voto individual de cada diputado.
+      </p>
+
+      <noscript>
+        <p class="vd-status">El detalle interactivo de la votación y el hemiciclo necesitan JavaScript.</p>
+      </noscript>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { blocPosition, type CongressVote, type Position } from '@/lib/congress-votes';
+  import {
+    buildHemicycleSeats,
+    congressSeatPosition,
+    describeSeat,
+    formatDeputyName,
+    partyArcSegments,
+    resolveDeputyVotes,
+    type DeputyVote,
+    type HemicycleMode,
+    type YearDeputiesData,
+  } from '@/lib/congress-vote-detail';
+  import { HEMICYCLE, hemicyclePositions } from '@/lib/simulator';
+  import { tooltip } from '@/lib/tooltip';
+
+  interface BlocMeta {
+    id: string;
+    acronym: string;
+    color: string;
+    partyHref?: string;
+  }
+
+  interface PageConfig {
+    legislatureId: string;
+    roman: string;
+    years: string[];
+    latestVoteId: string;
+    blocs: BlocMeta[];
+    yearUrls: Record<string, { votes: string; deputies: string }>;
+    votePageBase: string;
+    legislatureHref: string;
+    labels: Record<Position, string>;
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const longDate = (iso: string) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const sourceUrl = (roman: string, iso: string) =>
+    `https://www.congreso.es/es/opendata/votaciones?p_p_id=votaciones&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&targetLegislatura=${roman}&targetDate=${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const svgEl = <K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    return node;
+  };
+
+  const compactSplitText = (yes: number, no: number, abst: number, abs: number) => {
+    const parts: string[] = [];
+    if (yes > 0) parts.push(`${yes} sí`);
+    if (no > 0) parts.push(`${no} no`);
+    if (abst > 0) parts.push(`${abst} abst.`);
+    if (abs > 0) parts.push(`${abs} aus.`);
+    return parts.join(' · ');
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-vote-detail]');
+  if (root) {
+    const config: PageConfig = JSON.parse(root.dataset.config!);
+    const blocById = new Map(config.blocs.map((b) => [b.id, b]));
+
+    const metaEl = root.querySelector<HTMLElement>('[data-vd-meta]')!;
+    const kindEl = root.querySelector<HTMLElement>('[data-vd-kind]')!;
+    const titleEl = root.querySelector<HTMLElement>('[data-vd-title]')!;
+    const partEl = root.querySelector<HTMLElement>('[data-vd-part]')!;
+    const sourceEl = root.querySelector<HTMLAnchorElement>('[data-vd-source]')!;
+    const prevEl = root.querySelector<HTMLAnchorElement>('[data-vd-prev]')!;
+    const nextEl = root.querySelector<HTMLAnchorElement>('[data-vd-next]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-vd-status]')!;
+    const balanceEl = root.querySelector<HTMLElement>('[data-vd-balance]')!;
+    const sections = [...root.querySelectorAll<HTMLElement>('[data-vd-section]')];
+    const deputiesSection = root.querySelector<HTMLElement>('[data-vd-deputies-section]')!;
+    const secretNote = root.querySelector<HTMLElement>('[data-vd-secret]')!;
+    const dissentBanner = root.querySelector<HTMLElement>('[data-vd-dissent-banner]')!;
+    const dissentText = root.querySelector<HTMLElement>('[data-vd-dissent-text]')!;
+    const dissentToggle = root.querySelector<HTMLButtonElement>('[data-vd-dissent-toggle]')!;
+    const svg = root.querySelector<SVGSVGElement>('[data-vd-svg]')!;
+    const remoteBox = root.querySelector<HTMLElement>('[data-vd-remote]')!;
+    const remoteLabel = root.querySelector<HTMLElement>('[data-vd-remote-label]')!;
+    const remoteDots = root.querySelector<HTMLElement>('[data-vd-remote-dots]')!;
+    const inspector = root.querySelector<HTMLElement>('[data-vd-inspector]')!;
+    const partyListEl = root.querySelector<HTMLUListElement>('[data-vd-party-list]')!;
+    const clearPartyBtn = root.querySelector<HTMLButtonElement>('[data-clear-party]')!;
+    const partyTableBody = root.querySelector<HTMLTableSectionElement>('[data-vd-party-table]')!;
+    const depSearch = root.querySelector<HTMLInputElement>('[data-dep-search]')!;
+    const depParty = root.querySelector<HTMLSelectElement>('[data-dep-party]')!;
+    const depVote = root.querySelector<HTMLSelectElement>('[data-dep-vote]')!;
+    const depReset = root.querySelector<HTMLButtonElement>('[data-dep-reset]')!;
+    const depCount = root.querySelector<HTMLElement>('[data-dep-count]')!;
+    const depBody = root.querySelector<HTMLTableSectionElement>('[data-vd-deputies-body]')!;
+    const modeButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-hemi-mode]')];
+    const filterButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-hemi-filter]')];
+
+    const esCollator = new Intl.Collator('es');
+    const yearCache = new Map<
+      string,
+      Promise<{ votesData: { bloques: string[]; votaciones: CongressVote[] }; deputiesData: YearDeputiesData | null }>
+    >();
+
+    interface SeatBinding {
+      node: Element;
+      deputy?: DeputyVote;
+      position: Position;
+      blocId: string;
+      baseR?: number;
+      pinScale?: number;
+      isRemote?: boolean;
+    }
+    interface ArcBinding {
+      path: SVGPathElement;
+      label?: SVGTextElement;
+      blocId: string;
+    }
+    interface DeputyRow {
+      deputy: DeputyVote;
+      tr: HTMLTableRowElement;
+      searchKey: string;
+    }
+
+    let currentVote: CongressVote | null = null;
+    let currentBloques: string[] = [];
+    let currentDeputies: DeputyVote[] = [];
+    let deputyRows: DeputyRow[] = [];
+    let emptyDeputyRow: HTMLTableRowElement | null = null;
+    let deputiesTableBuilt = false;
+    let deputiesBuildToken = 0;
+    let seatBindings: SeatBinding[] = [];
+    let arcBindings: ArcBinding[] = [];
+    let hemiSubEl: SVGTextElement | null = null;
+    let hemiTotalSeats = 1;
+    let hemiMode: HemicycleMode = 'chamber';
+    let activePositionFilter: Position | '' = '';
+    let activePartyFilter = '';
+    let dissentOnly = false;
+    let pinnedDeputy: DeputyVote | null = null;
+    let shownDeputy: DeputyVote | null | undefined = undefined;
+    let shownPinned = false;
+    let currentPrevId: string | undefined;
+    let currentNextId: string | undefined;
+
+    // Build the inspector card DOM once and update it in place on seat hover (zero DOM allocations per move).
+    const inspectorEmptyEl = el('p', 'vd-inspector__empty', 'Pasa el cursor o pulsa un escaño para ver qué votó cada diputado.');
+    const inspectorCardEl = el('div', 'vd-inspector__card');
+    inspectorCardEl.hidden = true;
+    const inspectorTopEl = el('div', 'vd-inspector__top');
+    const inspectorNameEl = el('strong', 'vd-inspector__name');
+    const inspectorRightEl = el('div', 'vd-inspector__right');
+    const inspectorBadgeEl = el('span', 'vd-badge');
+    const inspectorUnpinBtn = el('button', 'vd-unpin vd-unpin--idle', 'Quitar');
+    inspectorUnpinBtn.type = 'button';
+    inspectorUnpinBtn.tabIndex = -1;
+    inspectorUnpinBtn.setAttribute('aria-hidden', 'true');
+    inspectorUnpinBtn.addEventListener('click', () => {
+      pinnedDeputy = null;
+      showInspector(null);
+      updateHemicycleHighlights();
+    });
+    inspectorRightEl.append(inspectorBadgeEl, inspectorUnpinBtn);
+    inspectorTopEl.append(inspectorNameEl, inspectorRightEl);
+
+    const inspectorMetaEl = el('div', 'vd-inspector__meta');
+    const inspectorPartyTagEl = el('span', 'vd-party-tag');
+    const inspectorDotEl = el('span', 'vd-party-dot');
+    const inspectorPartyNameNode = document.createTextNode('');
+    inspectorPartyTagEl.append(inspectorDotEl, inspectorPartyNameNode);
+    const inspectorPlaceEl = el('span', 'vd-inspector__place');
+    const inspectorSeatEl = el('span', 'vd-inspector__seat');
+    const inspectorDissentEl = el('span', 'vd-dissent-tag', 'Voto distinto a su partido');
+    inspectorMetaEl.append(inspectorPartyTagEl, inspectorPlaceEl, inspectorSeatEl, inspectorDissentEl);
+    inspectorCardEl.append(inspectorTopEl, inspectorMetaEl);
+    inspector.replaceChildren(inspectorEmptyEl, inspectorCardEl);
+
+    const showInspector = (deputy: DeputyVote | null) => {
+      const isPinned = deputy !== null && pinnedDeputy === deputy;
+      if (shownDeputy === deputy && shownPinned === isPinned) return;
+      shownDeputy = deputy;
+      shownPinned = isPinned;
+
+      if (!deputy) {
+        inspectorEmptyEl.textContent =
+          currentDeputies.length > 0
+            ? 'Pasa el cursor o pulsa un escaño para ver qué votó cada diputado.'
+            : 'Votación secreta: los escaños muestran solo el reparto total.';
+        inspectorEmptyEl.hidden = false;
+        inspectorCardEl.hidden = true;
+        return;
+      }
+
+      const bloc = blocById.get(deputy.blocId);
+      inspectorCardEl.style.borderLeftColor = bloc?.color ?? 'var(--color-ink)';
+      inspectorNameEl.textContent = formatDeputyName(deputy.name);
+      inspectorBadgeEl.className = `vd-badge vd-badge--${deputy.position}`;
+      inspectorBadgeEl.textContent = config.labels[deputy.position];
+
+      inspectorUnpinBtn.className = isPinned ? 'vd-unpin' : 'vd-unpin vd-unpin--idle';
+      inspectorUnpinBtn.tabIndex = isPinned ? 0 : -1;
+      inspectorUnpinBtn.setAttribute('aria-hidden', isPinned ? 'false' : 'true');
+
+      inspectorDotEl.style.background = bloc?.color ?? '#666666';
+      inspectorPartyNameNode.nodeValue = bloc?.acronym ?? deputy.blocId;
+
+      inspectorPlaceEl.textContent = deputy.constituency;
+      inspectorPlaceEl.hidden = !deputy.constituency;
+
+      const seatDesc = describeSeat(deputy.seat);
+      inspectorSeatEl.textContent = seatDesc;
+      inspectorSeatEl.hidden = !seatDesc;
+
+      inspectorDissentEl.hidden = !deputy.dissent;
+      inspectorEmptyEl.hidden = true;
+      inspectorCardEl.hidden = false;
+    };
+
+    const isSeatDimmed = (position: Position, blocId: string, deputy?: DeputyVote) => {
+      const matchesPos = !activePositionFilter || position === activePositionFilter;
+      const matchesParty = !activePartyFilter || blocId === activePartyFilter;
+      const matchesDissent = !dissentOnly || Boolean(deputy?.dissent);
+      return !(matchesPos && matchesParty && matchesDissent);
+    };
+
+    /** Updates seat dimming, pinned state, party arcs, and subtitle in place without rebuilding the SVG. */
+    const updateHemicycleHighlights = () => {
+      for (const item of seatBindings) {
+        const dimmed = isSeatDimmed(item.position, item.blocId, item.deputy);
+        const isPinned = pinnedDeputy !== null && item.deputy === pinnedDeputy;
+        if (item.isRemote) {
+          item.node.classList.toggle('vd-remote-dot--dim', dimmed);
+          item.node.classList.toggle('vd-remote-dot--pinned', isPinned);
+        } else {
+          item.node.classList.toggle('vd-seat--dim', dimmed);
+          item.node.classList.toggle('vd-seat--pinned', isPinned);
+          if (item.baseR !== undefined) {
+            item.node.setAttribute('r', isPinned ? (item.baseR * (item.pinScale ?? 1.35)).toFixed(2) : String(item.baseR));
+          }
+        }
+      }
+      for (const arc of arcBindings) {
+        const isSelected = activePartyFilter === arc.blocId;
+        const isDimmed = Boolean(activePartyFilter) && !isSelected;
+        arc.path.setAttribute('stroke-width', isSelected ? '7' : '5');
+        arc.path.classList.toggle('vd-arc--dim', isDimmed);
+        if (arc.label) {
+          arc.label.classList.toggle('vd-arc--dim', isDimmed);
+          arc.label.classList.toggle('vd-arc-label--active', isSelected);
+        }
+      }
+      if (hemiSubEl) {
+        hemiSubEl.textContent = dissentOnly
+          ? 'Votos distintos'
+          : activePartyFilter
+            ? blocById.get(activePartyFilter)?.acronym ?? activePartyFilter
+            : activePositionFilter
+              ? config.labels[activePositionFilter]
+              : `sí – no · ${hemiTotalSeats} escaños`;
+      }
+    };
+
+    const syncPartySelection = (blocId: string) => {
+      activePartyFilter = activePartyFilter === blocId ? '' : blocId;
+      clearPartyBtn.hidden = !activePartyFilter;
+      for (const btn of partyListEl.querySelectorAll<HTMLButtonElement>('[data-party-pick]')) {
+        btn.setAttribute('aria-pressed', btn.dataset.partyPick === activePartyFilter ? 'true' : 'false');
+      }
+      if (depParty.value !== activePartyFilter) {
+        depParty.value = activePartyFilter;
+        filterDeputiesTable();
+      }
+      updateHemicycleHighlights();
+    };
+
+    const deputyFromTarget = (target: EventTarget | null): DeputyVote | null => {
+      const node = target instanceof Element ? target.closest('[data-dep-idx]') : null;
+      if (!node) return null;
+      const idx = Number(node.getAttribute('data-dep-idx'));
+      return Number.isInteger(idx) ? (currentDeputies[idx] ?? null) : null;
+    };
+
+    const togglePinDeputy = (deputy: DeputyVote) => {
+      pinnedDeputy = pinnedDeputy === deputy ? null : deputy;
+      showInspector(pinnedDeputy);
+      updateHemicycleHighlights();
+    };
+
+    const bindDelegatedContainer = (container: Element) => {
+      container.addEventListener('pointerover', (event) => {
+        const deputy = deputyFromTarget(event.target);
+        if (deputy) showInspector(deputy);
+      });
+      container.addEventListener('pointerout', (event) => {
+        const pe = event as PointerEvent;
+        if (!deputyFromTarget(pe.target)) return;
+        if (!deputyFromTarget(pe.relatedTarget)) showInspector(pinnedDeputy);
+      });
+      container.addEventListener('focusin', (event) => {
+        const deputy = deputyFromTarget(event.target);
+        if (deputy) showInspector(deputy);
+      });
+      container.addEventListener('focusout', (event) => {
+        const fe = event as FocusEvent;
+        if (!deputyFromTarget(fe.target)) return;
+        if (!deputyFromTarget(fe.relatedTarget)) showInspector(pinnedDeputy);
+      });
+      container.addEventListener('click', (event) => {
+        const target = event.target instanceof Element ? event.target : null;
+        const arcNode = target?.closest('[data-arc-bloc]');
+        if (arcNode) {
+          syncPartySelection(arcNode.getAttribute('data-arc-bloc')!);
+          return;
+        }
+        const deputy = deputyFromTarget(target);
+        if (deputy) togglePinDeputy(deputy);
+      });
+      container.addEventListener('keydown', (event) => {
+        const ke = event as KeyboardEvent;
+        if (ke.key !== 'Enter' && ke.key !== ' ') return;
+        const deputy = deputyFromTarget(ke.target);
+        if (!deputy) return;
+        ke.preventDefault();
+        togglePinDeputy(deputy);
+      });
+    };
+
+    bindDelegatedContainer(svg);
+    bindDelegatedContainer(remoteDots);
+
+    const renderHemicycle = () => {
+      if (!currentVote) return;
+      const isSecret = currentDeputies.length === 0;
+      const effectiveMode: HemicycleMode = isSecret ? 'vote' : hemiMode;
+      svg.replaceChildren();
+      remoteDots.replaceChildren();
+      remoteBox.hidden = true;
+      seatBindings = [];
+      arcBindings = [];
+
+      const deputyIndex = new Map(currentDeputies.map((d, i) => [d, i]));
+      hemiTotalSeats = Math.max(
+        isSecret ? currentVote.totales.reduce((a, b) => a + b, 0) : currentDeputies.length,
+        1,
+      );
+
+      const labelSeat = (node: Element, deputy: DeputyVote) => {
+        const idx = deputyIndex.get(deputy);
+        if (idx !== undefined) node.setAttribute('data-dep-idx', String(idx));
+        const bloc = blocById.get(deputy.blocId);
+        const seatInfo = describeSeat(deputy.seat);
+        const displayName = formatDeputyName(deputy.name);
+        const label = `${displayName} (${bloc?.acronym ?? deputy.blocId}${seatInfo ? ` · ${seatInfo}` : ''}): ${config.labels[deputy.position]}`;
+        node.setAttribute('aria-label', label);
+        const tipLines = [
+          `${bloc?.acronym ?? deputy.blocId} · ${config.labels[deputy.position]}`,
+          [deputy.constituency, seatInfo].filter(Boolean).join(' · '),
+        ].filter(Boolean);
+        node.setAttribute('data-tooltip', tooltip(displayName, ...tipLines));
+      };
+
+      if (effectiveMode === 'chamber' && !isSecret) {
+        svg.setAttribute('viewBox', '-16 -14 432 252');
+        const group = svgEl('g', { class: 'vd-seats' });
+        const remoteDeputies: DeputyVote[] = [];
+        let hasMesa = false;
+
+        for (const deputy of currentDeputies) {
+          const pt = congressSeatPosition(deputy.seat, HEMICYCLE.centerX, HEMICYCLE.centerY);
+          if (!pt) {
+            remoteDeputies.push(deputy);
+            continue;
+          }
+          if (pt.kind === 'mesa') hasMesa = true;
+          const baseR = pt.isPresidency ? 4.6 : 3.6;
+
+          const circle = svgEl('circle', {
+            cx: pt.x,
+            cy: pt.y,
+            r: baseR,
+            class: [
+              'vd-seat',
+              `vd-seat--${deputy.position}`,
+              deputy.dissent ? 'vd-seat--dissent' : '',
+              pt.isPresidency ? 'vd-seat--presidency' : '',
+            ]
+              .filter(Boolean)
+              .join(' '),
+            tabindex: 0,
+            role: 'button',
+          });
+          labelSeat(circle, deputy);
+          seatBindings.push({ node: circle, deputy, position: deputy.position, blocId: deputy.blocId, baseR, pinScale: 1.4 });
+          group.append(circle);
+        }
+        svg.append(group);
+
+        if (hasMesa) {
+          const mesaLabel = svgEl('text', {
+            x: HEMICYCLE.centerX,
+            y: HEMICYCLE.centerY + 29,
+            'text-anchor': 'middle',
+            class: 'vd-mesa-label',
+          });
+          mesaLabel.textContent = 'Mesa del Congreso';
+          svg.append(mesaLabel);
+        }
+
+        if (remoteDeputies.length > 0) {
+          remoteBox.hidden = false;
+          remoteLabel.textContent = `Voto telemático (${remoteDeputies.length})`;
+          const blocRank = new Map(currentBloques.map((id, i) => [id, i]));
+          const sortedRemote = [...remoteDeputies].sort(
+            (a, b) => (blocRank.get(a.blocId) ?? 99) - (blocRank.get(b.blocId) ?? 99) || esCollator.compare(a.name, b.name),
+          );
+          const remoteFrag = document.createDocumentFragment();
+          for (const deputy of sortedRemote) {
+            const dot = el('button', `vd-remote-dot vd-remote-dot--${deputy.position}`);
+            dot.type = 'button';
+            labelSeat(dot, deputy);
+            seatBindings.push({ node: dot, deputy, position: deputy.position, blocId: deputy.blocId, isRemote: true });
+            remoteFrag.append(dot);
+          }
+          remoteDots.append(remoteFrag);
+        }
+      } else {
+        svg.setAttribute('viewBox', '-84 -36 568 248');
+        const seats = buildHemicycleSeats(currentDeputies, currentBloques, currentVote.totales, effectiveMode);
+        const { positions, seatRadius } = hemicyclePositions(Math.max(seats.length, 1), HEMICYCLE.rows);
+
+        // In party mode, draw outer party-colored arcs and readable labels for major parties.
+        if (effectiveMode === 'party' && !isSecret) {
+          const arcs = partyArcSegments(seats, positions, HEMICYCLE.centerX, HEMICYCLE.centerY, 202, 212);
+          const arcGroup = svgEl('g', { class: 'vd-arcs' });
+          for (const arc of arcs) {
+            const bloc = blocById.get(arc.blocId);
+
+            const path = svgEl('path', {
+              d: arc.path,
+              stroke: bloc?.color ?? '#666666',
+              'stroke-width': 5,
+              fill: 'none',
+              class: 'vd-arc',
+              'data-arc-bloc': arc.blocId,
+              'data-tooltip': tooltip(bloc?.acronym ?? arc.blocId, `${arc.count} escaños`),
+            });
+            arcGroup.append(path);
+
+            let label: SVGTextElement | undefined;
+            if (arc.span >= 0.16 && bloc) {
+              const anchor = arc.midAngle > Math.PI * 0.62 ? 'end' : arc.midAngle < Math.PI * 0.38 ? 'start' : 'middle';
+              const shortName = bloc.acronym.length > 13 ? `${bloc.acronym.slice(0, 12)}…` : bloc.acronym;
+              label = svgEl('text', {
+                x: arc.labelX,
+                y: arc.labelY,
+                'text-anchor': anchor,
+                'dominant-baseline': 'middle',
+                class: 'vd-arc-label',
+                'data-arc-bloc': arc.blocId,
+              });
+              label.textContent = shortName;
+              arcGroup.append(label);
+            }
+            arcBindings.push({ path, label, blocId: arc.blocId });
+          }
+          svg.append(arcGroup);
+        }
+
+        // In vote mode, draw a crisp 176-seat majority radial line at the top center.
+        if (effectiveMode === 'vote' && hemiTotalSeats >= 176) {
+          const halfAngle = Math.PI / 2;
+          const innerR = HEMICYCLE.innerRadius - 8;
+          const outerR = HEMICYCLE.outerRadius + 10;
+          const x1 = HEMICYCLE.centerX + innerR * Math.cos(halfAngle);
+          const y1 = HEMICYCLE.centerY - innerR * Math.sin(halfAngle);
+          const x2 = HEMICYCLE.centerX + outerR * Math.cos(halfAngle);
+          const y2 = HEMICYCLE.centerY - outerR * Math.sin(halfAngle);
+          const guide = svgEl('line', {
+            x1: x1.toFixed(2),
+            y1: y1.toFixed(2),
+            x2: x2.toFixed(2),
+            y2: y2.toFixed(2),
+            class: 'vd-majority-line',
+          });
+          const guideLabel = svgEl('text', {
+            x: HEMICYCLE.centerX,
+            y: (y2 - 7).toFixed(2),
+            'text-anchor': 'middle',
+            class: 'vd-majority-label',
+          });
+          guideLabel.textContent = '176 (mayoría absoluta)';
+          svg.append(guide, guideLabel);
+        }
+
+        const group = svgEl('g', { class: 'vd-seats' });
+        seats.forEach((seat, index) => {
+          const pos = positions[index];
+          if (!pos) return;
+
+          const circle = svgEl('circle', {
+            cx: pos.x,
+            cy: pos.y,
+            r: seatRadius,
+            class: [
+              'vd-seat',
+              `vd-seat--${seat.position}`,
+              seat.deputy?.dissent ? 'vd-seat--dissent' : '',
+            ]
+              .filter(Boolean)
+              .join(' '),
+            tabindex: seat.deputy ? 0 : -1,
+            role: seat.deputy ? 'button' : 'presentation',
+          });
+
+          if (seat.deputy) labelSeat(circle, seat.deputy);
+          seatBindings.push({
+            node: circle,
+            deputy: seat.deputy,
+            position: seat.position,
+            blocId: seat.blocId,
+            baseR: seatRadius,
+            pinScale: 1.35,
+          });
+          group.append(circle);
+        });
+        svg.append(group);
+      }
+
+      const [yes, no] = currentVote.totales;
+      const bigText = svgEl('text', {
+        x: HEMICYCLE.centerX,
+        y: HEMICYCLE.centerY - 22,
+        'text-anchor': 'middle',
+        class: 'vd-hemi-main',
+      });
+      const yesSpan = svgEl('tspan', { class: 'vd-hemi-yes' });
+      yesSpan.textContent = String(yes);
+      const sepSpan = svgEl('tspan', { class: 'vd-hemi-sep' });
+      sepSpan.textContent = ' – ';
+      const noSpan = svgEl('tspan', { class: 'vd-hemi-no' });
+      noSpan.textContent = String(no);
+      bigText.append(yesSpan, sepSpan, noSpan);
+      svg.append(bigText);
+
+      hemiSubEl = svgEl('text', {
+        x: HEMICYCLE.centerX,
+        y: HEMICYCLE.centerY - 6,
+        'text-anchor': 'middle',
+        class: 'vd-hemi-sub',
+      });
+      svg.append(hemiSubEl);
+      updateHemicycleHighlights();
+    };
+
+    /** Builds the 350 deputy rows once per vote; filtering only toggles `tr.hidden`. */
+    const buildDeputiesTable = () => {
+      deputiesTableBuilt = true;
+      depBody.replaceChildren();
+      deputyRows = [];
+      emptyDeputyRow = null;
+      if (currentDeputies.length === 0) return;
+
+      const sorted = [...currentDeputies].sort((a, b) => esCollator.compare(a.name, b.name));
+      const frag = document.createDocumentFragment();
+      for (const d of sorted) {
+        const bloc = blocById.get(d.blocId);
+        const displayName = formatDeputyName(d.name);
+        const tr = el('tr');
+        const tdName = el('td', 'vd-dep-name');
+        tdName.textContent = displayName;
+        if (d.dissent) {
+          tdName.append(' ', el('span', 'vd-dissent-tag', 'Voto distinto'));
+        }
+
+        const tdParty = el('td');
+        const partyWrap = el('span', 'vd-party-tag');
+        const dot = el('span', 'vd-party-dot');
+        dot.style.background = bloc?.color ?? '#666666';
+        partyWrap.append(dot, document.createTextNode(bloc?.acronym ?? d.blocId));
+        tdParty.append(partyWrap);
+
+        const tdPlace = el('td', '', d.constituency || '–');
+        const tdSeat = el('td', 'vd-seat-cell', describeSeat(d.seat) || '–');
+        const tdVote = el('td');
+        tdVote.append(el('span', `vd-badge vd-badge--${d.position}`, config.labels[d.position]));
+
+        tr.append(tdName, tdParty, tdPlace, tdSeat, tdVote);
+        frag.append(tr);
+        deputyRows.push({
+          deputy: d,
+          tr,
+          searchKey: fold(`${d.name} ${displayName} ${d.constituency} ${bloc?.acronym ?? ''}`),
+        });
+      }
+
+      emptyDeputyRow = el('tr');
+      const tdEmpty = el('td', 'vd-empty-row', 'Ningún diputado coincide con los filtros actuales.');
+      tdEmpty.colSpan = 5;
+      emptyDeputyRow.append(tdEmpty);
+      emptyDeputyRow.hidden = true;
+      frag.append(emptyDeputyRow);
+
+      depBody.append(frag);
+    };
+
+    const ensureDeputiesTable = () => {
+      if (!deputiesTableBuilt) buildDeputiesTable();
+    };
+
+    const filterDeputiesTable = () => {
+      ensureDeputiesTable();
+      if (deputyRows.length === 0) return;
+      const query = fold(depSearch.value.trim());
+      const wantedParty = depParty.value;
+      const wantedVote = depVote.value;
+
+      let shown = 0;
+      for (const row of deputyRows) {
+        const d = row.deputy;
+        let match = true;
+        if (wantedParty && d.blocId !== wantedParty) match = false;
+        else if (wantedVote === 'dissent') {
+          if (!d.dissent) match = false;
+        } else if (wantedVote && d.position !== wantedVote) {
+          match = false;
+        }
+        if (match && query && !row.searchKey.includes(query)) match = false;
+        row.tr.hidden = !match;
+        if (match) shown++;
+      }
+
+      depReset.hidden = !(query || wantedParty || wantedVote);
+      depCount.textContent =
+        shown === deputyRows.length
+          ? `${shown} diputados en esta votación.`
+          : `${shown} de ${deputyRows.length} diputados.`;
+      if (emptyDeputyRow) emptyDeputyRow.hidden = shown > 0;
+    };
+
+    const renderVote = (vote: CongressVote, bloques: string[], deputies: DeputyVote[], prevId?: string, nextId?: string) => {
+      currentVote = vote;
+      currentBloques = bloques;
+      currentDeputies = deputies;
+      currentPrevId = prevId;
+      currentNextId = nextId;
+      pinnedDeputy = null;
+      activePartyFilter = '';
+      activePositionFilter = '';
+      dissentOnly = false;
+      clearPartyBtn.hidden = true;
+      depSearch.value = '';
+      depVote.value = '';
+      dissentToggle.setAttribute('aria-pressed', 'false');
+      for (const other of filterButtons) other.setAttribute('aria-pressed', other.dataset.hemiFilter === '' ? 'true' : 'false');
+      statusEl.hidden = true;
+
+      document.title = `${vote.titulo.replace(/\.$/, '')} (${longDate(vote.fecha)}) | Electosfera`;
+      metaEl.textContent = `${longDate(vote.fecha)} · Sesión ${vote.sesion}, votación ${vote.numero}`;
+      kindEl.textContent = vote.titulo.replace(/\.$/, '');
+      titleEl.textContent = vote.texto;
+      const part = [vote.subtitulo, vote.punto].filter(Boolean).join(' · ');
+      partEl.textContent = part;
+      partEl.hidden = !part;
+
+      sourceEl.href = sourceUrl(config.roman, vote.fecha);
+      sourceEl.hidden = false;
+
+      if (prevId) {
+        prevEl.href = `${config.votePageBase}?id=${encodeURIComponent(prevId)}`;
+        prevEl.hidden = false;
+      } else {
+        prevEl.hidden = true;
+      }
+      if (nextId) {
+        nextEl.href = `${config.votePageBase}?id=${encodeURIComponent(nextId)}`;
+        nextEl.hidden = false;
+      } else {
+        nextEl.hidden = true;
+      }
+
+      // Scoreboard
+      const [yes, no, abstention, absent] = vote.totales;
+      const total = Math.max(yes + no + abstention + absent, 1);
+      const emitted = Math.max(yes + no + abstention, 1);
+      const mapCounts: Record<Position, number> = { si: yes, no, abstencion: abstention, ausente: absent };
+
+      const diff = yes - no;
+      balanceEl.textContent =
+        diff > 0
+          ? `Diferencia: +${diff} a favor del sí`
+          : diff < 0
+            ? `Diferencia: +${Math.abs(diff)} a favor del no`
+            : 'Empate entre sí y no';
+
+      for (const pos of ['si', 'no', 'abstencion', 'ausente'] as Position[]) {
+        const count = mapCounts[pos];
+        root.querySelector<HTMLElement>(`[data-stat="${pos}"]`)!.textContent = String(count);
+        const pctBase = pos === 'ausente' ? total : emitted;
+        const pctVal = Math.round((count / pctBase) * 100);
+        root.querySelector<HTMLElement>(`[data-pct="${pos}"]`)!.textContent =
+          pos === 'ausente' ? `${pctVal} % del pleno` : `${pctVal} % emitidos`;
+        root.querySelector<HTMLElement>(`[data-bar="${pos}"]`)!.style.width = `${(count / total) * 100}%`;
+        const chipLabel = root.querySelector<HTMLElement>(`[data-hemi-filter="${pos}"] span:last-child`);
+        if (chipLabel) chipLabel.textContent = `${config.labels[pos]} (${count})`;
+      }
+
+      // Dissent callout
+      const dissenters = deputies.filter((d) => d.dissent);
+      if (dissenters.length > 0) {
+        dissentText.textContent =
+          dissenters.length === 1
+            ? '1 diputado votó distinto a la mayoría de su partido.'
+            : `${dissenters.length} diputados votaron distinto a la mayoría de su partido.`;
+        dissentBanner.hidden = false;
+      } else {
+        dissentBanner.hidden = true;
+      }
+
+      // Party summary & table
+      partyListEl.replaceChildren();
+      partyTableBody.replaceChildren();
+      depParty.replaceChildren(el('option', '', 'Todos los partidos'));
+      (depParty.firstElementChild as HTMLOptionElement).value = '';
+
+      const isSecret = deputies.length === 0;
+      for (const btn of modeButtons) {
+        btn.disabled = isSecret;
+        if (isSecret) btn.setAttribute('aria-pressed', btn.dataset.hemiMode === 'vote' ? 'true' : 'false');
+      }
+
+      if (!isSecret) {
+        bloques.forEach((blocId, idx) => {
+          const counts = vote.b[idx];
+          if (!counts) return;
+          const bloc = blocById.get(blocId) ?? { id: blocId, acronym: blocId, color: '#666666' };
+          const [bYes, bNo, bAbst, bAbs] = counts;
+          const bTotal = bYes + bNo + bAbst + bAbs;
+          if (bTotal === 0) return;
+          const { position, divided } = blocPosition(counts);
+          const isSplit = divided && blocId !== 'otros';
+
+          // Aside quick-pick item
+          const li = el('li');
+          const btn = el('button', 'vd-party-pick');
+          btn.type = 'button';
+          btn.dataset.partyPick = blocId;
+          btn.setAttribute('aria-pressed', 'false');
+          btn.style.borderLeftColor = bloc.color;
+
+          const topRow = el('span', 'vd-party-pick__row');
+          const nameWrap = el('span', 'vd-party-pick__name-wrap');
+          nameWrap.append(el('span', 'vd-party-pick__name', bloc.acronym));
+          if (isSplit) nameWrap.append(el('span', 'vd-split-pill', 'div.'));
+          topRow.append(nameWrap, el('span', `vd-badge vd-badge--${position}`, config.labels[position]));
+
+          const subRow = el('span', 'vd-party-pick__sub', compactSplitText(bYes, bNo, bAbst, bAbs));
+          btn.append(topRow, subRow);
+          btn.addEventListener('click', () => syncPartySelection(blocId));
+          li.append(btn);
+          partyListEl.append(li);
+
+          // Party breakdown table row
+          const tr = el('tr');
+          const th = el('th');
+          th.scope = 'row';
+          const tableNameWrap = el('span', 'vd-party-tag');
+          const tDot = el('span', 'vd-party-dot');
+          tDot.style.background = bloc.color;
+          tableNameWrap.append(tDot);
+          if (bloc.partyHref) {
+            const a = el('a', '', bloc.acronym);
+            a.href = `${bloc.partyHref}#votaciones`;
+            tableNameWrap.append(a);
+          } else {
+            tableNameWrap.append(document.createTextNode(bloc.acronym));
+          }
+          th.append(tableNameWrap);
+
+          const tdPos = el('td');
+          tdPos.append(el('span', `vd-badge vd-badge--${position}`, config.labels[position]));
+          if (isSplit) tdPos.append(' ', el('span', 'vd-split-pill', 'Dividido'));
+
+          const tdBar = el('td', 'bar-col');
+          const stack = el('span', 'vd-mini-stack');
+          stack.setAttribute('aria-hidden', 'true');
+          (
+            [
+              ['si', bYes],
+              ['abstencion', bAbst],
+              ['no', bNo],
+              ['ausente', bAbs],
+            ] as [Position, number][]
+          ).forEach(([k, val]) => {
+            if (val <= 0) return;
+            const seg = el('span', `vd-bar__seg vd-bar__seg--${k}`);
+            seg.style.width = `${(val / bTotal) * 100}%`;
+            stack.append(seg);
+          });
+          tdBar.append(stack);
+
+          tr.append(
+            th,
+            tdPos,
+            tdBar,
+            el('td', 'num', String(bYes)),
+            el('td', 'num', String(bNo)),
+            el('td', 'num', String(bAbst)),
+            el('td', 'num', String(bAbs)),
+            el('td', 'num vd-total-cell', String(bTotal)),
+          );
+          partyTableBody.append(tr);
+
+          const opt = el('option', '', `${bloc.acronym} (${bTotal})`);
+          opt.value = blocId;
+          depParty.append(opt);
+        });
+      }
+
+      for (const s of sections) s.hidden = false;
+      root.querySelector<HTMLElement>('.vd-table-section')!.hidden = isSecret;
+      root.querySelector<HTMLElement>('.vd-parties-aside')!.hidden = isSecret;
+      deputiesSection.hidden = isSecret;
+      secretNote.hidden = !isSecret;
+
+      shownDeputy = undefined;
+      showInspector(null);
+      renderHemicycle();
+
+      // Defer building the 350-row below-the-fold deputies table until after the hemicycle paints.
+      deputiesTableBuilt = false;
+      const buildToken = ++deputiesBuildToken;
+      if (isSecret) {
+        depBody.replaceChildren();
+        deputyRows = [];
+        emptyDeputyRow = null;
+      } else {
+        depCount.textContent = `${deputies.length} diputados en esta votación.`;
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            if (buildToken === deputiesBuildToken && !deputiesTableBuilt) {
+              buildDeputiesTable();
+              filterDeputiesTable();
+            }
+          }, 0);
+        });
+      }
+    };
+
+    for (const btn of modeButtons) {
+      btn.addEventListener('click', () => {
+        hemiMode = btn.dataset.hemiMode as HemicycleMode;
+        for (const other of modeButtons) other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+        renderHemicycle();
+      });
+    }
+
+    for (const btn of filterButtons) {
+      btn.addEventListener('click', () => {
+        activePositionFilter = (btn.dataset.hemiFilter ?? '') as Position | '';
+        dissentOnly = false;
+        dissentToggle.setAttribute('aria-pressed', 'false');
+        for (const other of filterButtons) other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+        updateHemicycleHighlights();
+      });
+    }
+
+    dissentToggle.addEventListener('click', () => {
+      dissentOnly = !dissentOnly;
+      dissentToggle.setAttribute('aria-pressed', dissentOnly ? 'true' : 'false');
+      if (dissentOnly) {
+        activePositionFilter = '';
+        for (const other of filterButtons) other.setAttribute('aria-pressed', other.dataset.hemiFilter === '' ? 'true' : 'false');
+        depVote.value = 'dissent';
+      } else if (depVote.value === 'dissent') {
+        depVote.value = '';
+      }
+      updateHemicycleHighlights();
+      filterDeputiesTable();
+    });
+
+    clearPartyBtn.addEventListener('click', () => {
+      if (activePartyFilter) syncPartySelection(activePartyFilter);
+    });
+
+    depSearch.addEventListener('input', filterDeputiesTable);
+    depParty.addEventListener('change', () => {
+      activePartyFilter = depParty.value;
+      clearPartyBtn.hidden = !activePartyFilter;
+      for (const btn of partyListEl.querySelectorAll<HTMLButtonElement>('[data-party-pick]')) {
+        btn.setAttribute('aria-pressed', btn.dataset.partyPick === activePartyFilter ? 'true' : 'false');
+      }
+      updateHemicycleHighlights();
+      filterDeputiesTable();
+    });
+    depVote.addEventListener('change', () => {
+      dissentOnly = depVote.value === 'dissent';
+      dissentToggle.setAttribute('aria-pressed', dissentOnly ? 'true' : 'false');
+      updateHemicycleHighlights();
+      filterDeputiesTable();
+    });
+    depReset.addEventListener('click', () => {
+      depSearch.value = '';
+      depParty.value = '';
+      depVote.value = '';
+      activePartyFilter = '';
+      dissentOnly = false;
+      clearPartyBtn.hidden = true;
+      dissentToggle.setAttribute('aria-pressed', 'false');
+      for (const btn of partyListEl.querySelectorAll<HTMLButtonElement>('[data-party-pick]')) {
+        btn.setAttribute('aria-pressed', 'false');
+      }
+      updateHemicycleHighlights();
+      filterDeputiesTable();
+    });
+
+    const fetchYearData = (year: string, urls: { votes: string; deputies: string }) => {
+      let pending = yearCache.get(year);
+      if (!pending) {
+        const win = window as Window & { __vdPrefetch?: { year: string; promise: Promise<[Response, Response]> } };
+        const responsePair =
+          win.__vdPrefetch && win.__vdPrefetch.year === year
+            ? win.__vdPrefetch.promise
+            : Promise.all([fetch(urls.votes), fetch(urls.deputies)]);
+        if (win.__vdPrefetch?.year === year) delete win.__vdPrefetch;
+        pending = responsePair.then(async ([votesRes, deputiesRes]) => {
+          if (!votesRes.ok) throw new Error('votes');
+          const votesData = (await votesRes.json()) as { bloques: string[]; votaciones: CongressVote[] };
+          const deputiesData = deputiesRes.ok ? ((await deputiesRes.json()) as YearDeputiesData) : null;
+          return { votesData, deputiesData };
+        });
+        yearCache.set(year, pending);
+      }
+      return pending;
+    };
+
+    const loadVote = async (requestedId: string, pushHistory = false) => {
+      const year = requestedId.slice(0, 4);
+      const urls = config.yearUrls[year];
+
+      if (!urls) {
+        statusEl.textContent = `No se ha encontrado la votación «${requestedId}» en la ${config.roman} legislatura.`;
+        statusEl.hidden = false;
+        titleEl.textContent = 'Votación no encontrada';
+        return;
+      }
+
+      try {
+        const { votesData, deputiesData } = await fetchYearData(year, urls);
+
+        const index = votesData.votaciones.findIndex((v) => v.id === requestedId);
+        if (index === -1) {
+          statusEl.textContent = `No se ha encontrado la votación «${requestedId}».`;
+          statusEl.hidden = false;
+          titleEl.textContent = 'Votación no encontrada';
+          return;
+        }
+        const vote = votesData.votaciones[index];
+        const prevId = votesData.votaciones[index - 1]?.id;
+        const nextId = votesData.votaciones[index + 1]?.id;
+        const deputies = resolveDeputyVotes(vote, votesData.bloques, deputiesData);
+        if (pushHistory) {
+          history.pushState({ id: requestedId }, '', `${config.votePageBase}?id=${encodeURIComponent(requestedId)}`);
+        }
+        renderVote(vote, votesData.bloques, deputies, prevId, nextId);
+      } catch {
+        yearCache.delete(year);
+        statusEl.textContent = 'No se han podido cargar los datos de esta votación.';
+        statusEl.hidden = false;
+        titleEl.textContent = 'Error al cargar la votación';
+      }
+    };
+
+    const interceptPager = (link: HTMLAnchorElement, getTargetId: () => string | undefined) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const targetId = getTargetId();
+        if (!targetId) return;
+        event.preventDefault();
+        loadVote(targetId, true);
+      });
+    };
+    interceptPager(prevEl, () => currentPrevId);
+    interceptPager(nextEl, () => currentNextId);
+
+    window.addEventListener('popstate', () => {
+      const id = new URLSearchParams(window.location.search).get('id')?.trim() || config.latestVoteId;
+      loadVote(id, false);
+    });
+
+    const initialId = new URLSearchParams(window.location.search).get('id')?.trim() || config.latestVoteId;
+    loadVote(initialId, false);
+  }
+</script>
+
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-4) 0 0; padding: 0; list-style: none; font-size: var(--text-xs); font-weight: 700; }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--color-ink-muted); }
+  .crumbs a { color: var(--color-ink); }
+
+  .vd-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: var(--space-5) 0 var(--space-6); }
+  .vd-hero__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .vd-hero__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+  .vd-meta { font-size: var(--text-xs); font-weight: 800; color: var(--color-ink-muted); }
+  .vd-pager { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .vd-pager__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .vd-pager__btn[hidden] { display: none; }
+  .vd-pager__btn:hover,
+  .vd-pager__btn:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .vd-pager__btn--all { background: var(--color-ink); color: var(--color-paper); }
+
+  .vd-kind { margin: 0 0 var(--space-2); font-size: var(--text-xs); font-weight: 800; color: var(--color-ink-muted); }
+  .vd-title {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: clamp(1.375rem, 2.8vw, 2.125rem);
+    font-weight: 800;
+    line-height: 1.24;
+    max-width: 64ch;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .vd-part { margin: var(--space-2) 0 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-muted); max-width: 68ch; overflow-wrap: anywhere; }
+  .vd-actions { margin-top: var(--space-4); }
+  .vd-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+  .vd-source[hidden] { display: none; }
+  .vd-source:hover,
+  .vd-source:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  .vd-body { padding-top: var(--space-6); padding-bottom: var(--space-8); }
+  .vd-status { padding: var(--space-4); border: var(--border-fine) solid var(--color-ink); font-weight: 700; }
+
+  /* Scoreboard */
+  .vd-score { margin-bottom: var(--space-6); }
+  .vd-score__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-bottom: var(--space-4); }
+  .vd-stat {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-fine) solid var(--color-ink);
+    border-top-width: 6px;
+    background: var(--color-paper);
+  }
+  .vd-stat--si { border-top-color: var(--color-answer-yes); }
+  .vd-stat--no { border-top-color: var(--color-answer-no); }
+  .vd-stat--abstencion { border-top-color: var(--color-answer-neutral); }
+  .vd-stat--ausente { border-top-style: dashed; border-top-color: var(--color-ink-muted); }
+  .vd-stat__label { font-size: var(--text-xs); font-weight: 800; color: var(--color-ink-muted); }
+  .vd-stat__num {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+  .vd-stat__pct { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); }
+
+  .vd-bar-block { display: grid; gap: 6px; }
+  .vd-bar-wrap { position: relative; }
+  .vd-bar { display: flex; height: 22px; border: var(--border-fine) solid var(--color-ink); background: var(--color-paper); overflow: hidden; }
+  .vote-detail :global(.vd-bar__seg) { display: block; height: 100%; }
+  .vote-detail :global(.vd-bar__seg--si) { background: var(--color-answer-yes); }
+  .vote-detail :global(.vd-bar__seg--no) { background: var(--color-answer-no); }
+  .vote-detail :global(.vd-bar__seg--abstencion) { background: var(--color-answer-neutral); }
+  .vote-detail :global(.vd-bar__seg--ausente) { background: var(--color-paper); }
+  .vd-bar-tick {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    border-left: 2.5px solid var(--color-ink);
+    pointer-events: none;
+  }
+  .vd-bar-caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px var(--space-4);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+
+  /* Dissent banner */
+  .vd-dissent-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-fine) solid var(--color-ink);
+    border-left: 6px solid var(--color-highlight);
+    background: var(--color-paper);
+  }
+  .vd-dissent-banner[hidden] { display: none; }
+  .vd-dissent-banner p { margin: 0; font-size: var(--text-sm); font-weight: 700; }
+  .vd-dissent-btn {
+    min-height: 36px;
+    padding: 4px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .vd-dissent-btn:hover,
+  .vd-dissent-btn:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .vd-dissent-btn[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+
+  /* Hemicycle & Controls */
+  .vd-chamber-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+  .vd-toggle-group,
+  .vd-filter-group { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 100%; }
+  .pill,
+  .vd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pill:hover,
+  .pill:focus-visible,
+  .vd-chip:hover,
+  .vd-chip:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .pill[aria-pressed='true'],
+  .vd-chip[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+  .pill:disabled { opacity: 0.45; cursor: not-allowed; }
+  .vd-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--color-ink); flex: none; }
+  .vd-dot--si { background: var(--color-answer-yes); }
+  .vd-dot--no { background: var(--color-answer-no); }
+  .vd-dot--abstencion { background: var(--color-answer-neutral); }
+  .vd-dot--ausente { background: var(--color-paper); }
+
+  .vd-chamber-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: var(--space-4); align-items: stretch; }
+  .vd-hemicycle-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    padding: var(--space-4);
+    contain: layout style;
+  }
+  .vd-hemicycle-wrap { width: 100%; max-width: 44rem; margin: auto; overflow: hidden; }
+  .vd-hemicycle { display: block; width: 100%; height: auto; overflow: hidden; }
+  .vd-hemicycle :global(.vd-arc) { cursor: pointer; transition: opacity var(--duration-fast) linear; }
+  .vd-hemicycle :global(.vd-arc--dim) { opacity: 0.2; }
+  .vd-hemicycle :global(.vd-arc-label) {
+    fill: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .vd-hemicycle :global(.vd-arc-label--active) { font-weight: 900; text-decoration: underline; }
+  .vd-hemicycle :global(.vd-majority-line) { stroke: var(--color-ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .vd-hemicycle :global(.vd-majority-label) { fill: var(--color-ink-muted); font-family: var(--font-body); font-size: 10px; font-weight: 800; }
+  .vd-hemicycle :global(.vd-seat) { stroke: var(--color-ink); stroke-width: 0.9; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity var(--duration-fast) linear; }
+  .vd-hemicycle :global(.vd-seat--si) { fill: var(--color-answer-yes); }
+  .vd-hemicycle :global(.vd-seat--no) { fill: var(--color-answer-no); }
+  .vd-hemicycle :global(.vd-seat--abstencion) { fill: var(--color-answer-neutral); }
+  .vd-hemicycle :global(.vd-seat--ausente) { fill: var(--color-paper); stroke: var(--color-ink-muted); stroke-dasharray: 2 1.5; }
+  .vd-hemicycle :global(.vd-seat--dim) { opacity: 0.14; }
+  .vd-hemicycle :global(.vd-seat--dissent) { stroke-width: 2.1; }
+  .vd-hemicycle :global(.vd-seat--presidency) { stroke-width: 2.2; }
+  .vd-hemicycle :global(.vd-seat--pinned),
+  .vd-hemicycle :global(.vd-seat:focus-visible) { stroke: var(--color-ink); stroke-width: 2.4; outline: none; }
+  .vd-hemicycle :global(.vd-mesa-label) { fill: var(--color-ink-muted); font-family: var(--font-body); font-size: 9.5px; font-weight: 800; }
+  .vd-hemicycle :global(.vd-hemi-main) { fill: var(--color-ink); font-family: var(--font-display); font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .vd-hemicycle :global(.vd-hemi-sep) { fill: var(--color-ink-muted); }
+  .vd-hemicycle :global(.vd-hemi-sub) { fill: var(--color-ink-muted); font-family: var(--font-body); font-size: 10.5px; font-weight: 700; }
+
+  .vd-remote {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px dashed color-mix(in srgb, var(--color-ink) 35%, var(--color-paper));
+  }
+  .vd-remote[hidden] { display: none; }
+  .vd-remote__label { font-size: var(--text-xs); font-weight: 800; color: var(--color-ink-muted); }
+  .vd-remote__dots { display: flex; flex-wrap: wrap; gap: 5px; }
+  .vd-remote__dots :global(.vd-remote-dot) {
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-ink);
+    cursor: pointer;
+    transition: opacity var(--duration-fast) linear;
+  }
+  .vd-remote__dots :global(.vd-remote-dot--si) { background: var(--color-answer-yes); }
+  .vd-remote__dots :global(.vd-remote-dot--no) { background: var(--color-answer-no); }
+  .vd-remote__dots :global(.vd-remote-dot--abstencion) { background: var(--color-answer-neutral); }
+  .vd-remote__dots :global(.vd-remote-dot--ausente) { background: var(--color-paper); border-style: dashed; border-color: var(--color-ink-muted); }
+  .vd-remote__dots :global(.vd-remote-dot--dim) { opacity: 0.16; }
+  .vd-remote__dots :global(.vd-remote-dot--pinned) { transform: scale(1.3); border-width: 2.2px; }
+
+  .vd-inspector { margin-top: var(--space-4); padding-top: var(--space-3); border-top: var(--border-fine) solid var(--color-ink); min-height: 5.25rem; }
+  .vd-inspector :global(.vd-inspector__empty) { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .vd-inspector :global(.vd-inspector__card) { padding-left: var(--space-3); border-left: 5px solid var(--color-ink); }
+  .vd-inspector :global(.vd-inspector__top) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: 6px; }
+  .vd-inspector :global(.vd-inspector__right) { display: inline-flex; flex: none; align-items: center; gap: 6px; }
+  .vd-inspector :global(.vd-inspector__name) { font-size: var(--text-md); font-weight: 800; overflow-wrap: anywhere; }
+  .vd-inspector :global(.vd-inspector__meta) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: var(--text-xs); color: var(--color-ink-muted); }
+  .vd-inspector :global(.vd-unpin) {
+    padding: 2px 8px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .vd-inspector :global(.vd-unpin--idle) { visibility: hidden; pointer-events: none; }
+  .vd-inspector :global(.vd-unpin:hover) { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  .vd-parties-aside {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    padding: var(--space-4);
+  }
+  .vd-parties-aside__head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-bottom: 4px; }
+  .vd-parties-aside__head h3 { margin: 0; font-size: var(--text-lg); }
+  .vd-clear-party {
+    padding: 3px 8px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .vd-parties-aside__hint { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-ink-muted); }
+  .vd-party-list { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .vd-party-list :global(.vd-party-pick) {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    display: grid;
+    align-content: space-between;
+    gap: 4px;
+    padding: 7px 9px;
+    border: var(--border-fine) solid var(--color-ink);
+    border-left-width: 5px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+  }
+  .vd-party-list :global(.vd-party-pick:hover),
+  .vd-party-list :global(.vd-party-pick:focus-visible) { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .vd-party-list :global(.vd-party-pick[aria-pressed='true']) { background: var(--color-ink); color: var(--color-paper); }
+  .vd-party-list :global(.vd-party-pick__row) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; min-width: 0; }
+  .vd-party-list :global(.vd-party-pick__name-wrap) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .vd-party-list :global(.vd-party-pick__name) { font-weight: 800; overflow-wrap: anywhere; }
+  .vd-party-list :global(.vd-party-pick__sub) { font-size: var(--text-xs); font-variant-numeric: tabular-nums; opacity: 0.8; }
+
+  /* Shared badges & party tags */
+  .vote-detail :global(.vd-party-tag) { display: inline-flex; align-items: center; gap: 7px; font-weight: 800; }
+  .vote-detail :global(.vd-party-dot) { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--color-ink); flex: none; }
+  .vote-detail :global(.vd-badge) {
+    display: inline-block;
+    padding: 2px 8px;
+    border: var(--border-fine) solid var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .vote-detail :global(.vd-badge--si) { background: var(--color-answer-yes); color: var(--color-on-answer); }
+  .vote-detail :global(.vd-badge--no) { background: var(--color-answer-no); color: var(--color-on-answer); }
+  .vote-detail :global(.vd-badge--abstencion) { background: var(--color-answer-neutral); color: var(--color-on-answer); }
+  .vote-detail :global(.vd-badge--ausente) { background: var(--color-paper); color: var(--color-ink-muted); border-style: dashed; }
+  .vote-detail :global(.vd-split-pill),
+  .vote-detail :global(.vd-dissent-tag) {
+    display: inline-block;
+    padding: 1px 6px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+
+  /* Tables */
+  .vd-table-section,
+  .vd-deputies-section { min-width: 0; contain: layout style; }
+  .vd-inspector { contain: layout style; }
+  .vd-inspector :global([hidden]) { display: none; }
+  .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin-bottom: var(--space-4); -webkit-overflow-scrolling: touch; }
+  .vd-table { width: 100%; border-collapse: collapse; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+  .vd-table :global(th),
+  .vd-table :global(td) { padding: 10px 12px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 25%, var(--color-paper)); text-align: left; vertical-align: middle; }
+  .vd-table thead th { border-bottom: var(--border-fine) solid var(--color-ink); font-weight: 800; white-space: nowrap; }
+  .vd-table :global(tbody th) { font-weight: 900; white-space: nowrap; }
+  .vd-table :global(a) { color: var(--color-ink); font-weight: 800; }
+  .vd-table :global(a:hover),
+  .vd-table :global(a:focus-visible) { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .vd-table :global(.num) { text-align: right; white-space: nowrap; }
+  .vd-table :global(.bar-col) { width: 24%; min-width: 130px; }
+  .vd-table :global(.vd-mini-stack) { display: flex; height: 14px; border: var(--border-fine) solid var(--color-ink); background: var(--color-paper); overflow: hidden; }
+  .vd-table :global(.vd-total-cell) { font-weight: 900; }
+  .vd-table :global(.vd-dep-name) { font-weight: 700; }
+  .vd-table :global(.vd-empty-row) { color: var(--color-ink-muted); font-weight: 700; padding: var(--space-4) 12px; }
+  .vd-table--deputies :global(tbody tr) { content-visibility: auto; contain-intrinsic-size: auto 44px; }
+  .vd-table--deputies :global(tbody tr[hidden]) { display: none; }
+
+  /* Deputy filters */
+  .vd-dep-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .vd-field { min-width: 0; max-width: 100%; display: flex; flex-direction: column; gap: 5px; font-size: var(--text-xs); font-weight: 800; }
+  .vd-field--search { flex: 2 1 16rem; max-width: 24rem; }
+  .vd-field--party { flex: 1 1 12rem; max-width: 17rem; }
+  .vd-field--vote { flex: 1 1 11rem; max-width: 15rem; }
+  .vd-field input,
+  .vd-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 10px;
+    border: var(--border-fine) solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .vd-field select { align-items: center; }
+  .vd-field input:focus-visible,
+  .vd-field select:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  .vd-dep-reset {
+    min-height: 40px;
+    padding: 7px 14px;
+    border: var(--border-fine) solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .vd-dep-reset[hidden] { display: none; }
+  .vd-dep-reset:hover,
+  .vd-dep-reset:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .vd-table :global(.vd-seat-cell) { color: var(--color-ink-muted); font-weight: 600; white-space: nowrap; }
+  .vd-dep-count { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .vd-secret-note { margin-top: var(--space-5); padding: var(--space-4); border: var(--border-fine) solid var(--color-ink); border-left-width: var(--border-thick); font-size: var(--text-sm); font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .vd-chamber-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .vd-score__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vd-hemicycle-card { padding: var(--space-3); }
+    .vd-parties-aside { padding: var(--space-3); }
+    .vd-party-list { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

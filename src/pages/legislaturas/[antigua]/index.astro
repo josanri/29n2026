@@ -1,0 +1,227 @@
+---
+/**
+ * «Qué votó el Congreso» in a legislature before the open data (`/legislaturas/ix/`, I to IX, 1979–2011).
+ * The Congress did not publish the vote of each deputy before 2011: the «Diario de Sesiones» of each session gives only
+ * the totals of each vote. This page has no table by party: it has the totals, the result that the President said, and
+ * a link to the Diario of each vote.
+ * The legislatures with the vote of each deputy (X to XV) are in `../[legislatura]/index.astro`; the data and how they
+ * are read: `src/lib/congress-session-text.ts` and `scripts/congreso/diarios.ts`.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import TotalsList from '@/components/congress/TotalsList.astro';
+import { legislatureTotals, totalsSummary, type LegislatureTotals } from '@/lib/congress-totals-data';
+import { legislatureVotes } from '@/lib/congress-votes-data';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { routes } from '@/lib/routes';
+import { fitDescription, fitTitle } from '@/lib/seo';
+import { breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
+
+export function getStaticPaths() {
+  return legislatureTotals.map((legislature) => ({ params: { antigua: legislature.config.id }, props: { legislature } }));
+}
+
+const { legislature } = Astro.props as { legislature: LegislatureTotals };
+const { config, file, years } = legislature;
+const votes = file.votaciones;
+const summary = totalsSummary(file);
+const first = votes[0].fecha;
+const last = votes.at(-1)!.fecha;
+
+// Votes by year, for the bars: how many, and how many the President declared approved and rejected.
+const byYear = years.map((year) => {
+  const ofYear = votes.filter((vote) => vote.fecha.startsWith(year));
+  return {
+    year,
+    votes: ofYear.length,
+    aprobada: ofYear.filter((vote) => vote.resultado === 'aprobada').length,
+    rechazada: ofYear.filter((vote) => vote.resultado === 'rechazada').length,
+  };
+});
+const maxYear = Math.max(...byYear.map((row) => row.votes), 1);
+
+const sources = years.map((year) => ({ label: year, url: routes.legislatureVotesData(config.id, year), diario: file.diario }));
+const others = [
+  ...legislatureVotes.map(({ config: other }) => other),
+  ...legislatureTotals.map(({ config: other }) => other).filter((other) => other.id !== config.id),
+];
+const title = fitTitle([
+  `Qué votó el Congreso: ${config.roman} legislatura (${config.years})`,
+  `Votaciones del Congreso: ${config.roman} legislatura`,
+]);
+const description = fitDescription([
+  `Las ${formatNumber(votes.length)} votaciones del Pleno del Congreso en la ${config.roman} legislatura (${config.years}), con los totales del Diario de Sesiones.`,
+  `${formatNumber(votes.length)} votaciones del Congreso en la ${config.roman} legislatura (${config.years}), con totales del Diario de Sesiones.`,
+]);
+const structuredData = structuredDataGraph(
+  breadcrumbStructuredData(Astro.site!, [
+    { name: 'Inicio', path: routes.allElections() },
+    { name: 'Legislaturas', path: routes.legislatures() },
+    { name: `${config.roman} legislatura` },
+  ]),
+  resultsDatasetStructuredData(Astro.site!, {
+    name: `Totales de votaciones del Congreso de los Diputados (${config.roman} legislatura, ${config.years})`,
+    description,
+    path: routes.legislature(config.id),
+    date: `${first}/${last}`,
+    place: 'España',
+    source: { name: 'Congreso de los Diputados (Diario de Sesiones)', url: 'https://www.congreso.es/es/diario-de-sesiones' },
+    updatedAt: file.descargado,
+    files: years.map((year) => ({ path: routes.legislatureVotesData(config.id, year), format: 'application/json' })),
+  }),
+);
+---
+
+<BaseLayout
+  title={title}
+  hub
+  description={description}
+  structuredData={structuredData}
+>
+  <nav class="container crumbs" aria-label="Estás en">
+    <ol>
+      <li><a href={routes.allElections()}>Inicio</a></li>
+      <li><a href={routes.legislatures()}>Legislaturas</a></li>
+      <li aria-current="page">{config.roman}</li>
+    </ol>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">{config.roman} legislatura · {config.years}</Tag>
+      <h1 class="headline">Qué votó el Congreso</h1>
+      <p class="page-hero__lede">
+        Las {formatNumber(votes.length)} votaciones del Pleno entre el {formatLongDate(first)} y el {formatLongDate(last)}: el Congreso
+        que salió de {config.electionLabel}. Solo hay totales: el Congreso no publicó el voto de cada diputado hasta 2011, así que
+        no se sabe qué votó cada partido.
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <SectionHeading title="En cifras" headingId="cifras">
+      <p>
+        Lo que dijo la Presidencia después de cada votación («Queda aprobada», «Queda rechazada»), contado desde el Diario de
+        Sesiones de cada pleno.
+      </p>
+    </SectionHeading>
+
+    <dl class="stats">
+      <div><dt>Votaciones</dt><dd>{formatNumber(summary.votes)}</dd></div>
+      <div><dt>Plenos con votaciones</dt><dd>{formatNumber(summary.sessions)}</dd></div>
+      <div><dt>Aprobadas</dt><dd>{formatNumber(summary.aprobada)}</dd></div>
+      <div><dt>Rechazadas</dt><dd>{formatNumber(summary.rechazada)}</dd></div>
+    </dl>
+    <p class="stats__note">
+      En {formatNumber(summary.votes - summary.aprobada - summary.rechazada)} votaciones el texto no dice el resultado justo
+      después, o no se ha podido leer.
+    </p>
+
+    <ul class="legend" aria-label="Leyenda de las barras">
+      <li><span class="swatch swatch--aprobada"></span>Aprobadas</li>
+      <li><span class="swatch swatch--rechazada"></span>Rechazadas</li>
+      <li><span class="swatch swatch--otra"></span>Sin resultado leído</li>
+    </ul>
+    <table class="years">
+      <caption class="sr-only">Votaciones del Pleno por año en la {config.roman} legislatura</caption>
+      <thead>
+        <tr><th scope="col">Año</th><th scope="col" class="num">Votaciones</th><th scope="col" class="bar-col">Reparto</th></tr>
+      </thead>
+      <tbody>
+        {byYear.map((row) => (
+          <tr>
+            <th scope="row">{row.year}</th>
+            <td class="num">{formatNumber(row.votes)}</td>
+            <td class="bar-col">
+              <span class="stack" style={`width:${(row.votes / maxYear) * 100}%`} aria-hidden="true">
+                <span class="stack__part stack__part--aprobada" style={`flex-grow:${row.aprobada}`}></span>
+                <span class="stack__part stack__part--rechazada" style={`flex-grow:${row.rechazada}`}></span>
+                <span class="stack__part stack__part--otra" style={`flex-grow:${row.votes - row.aprobada - row.rechazada}`}></span>
+              </span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <SectionHeading title="Todas las votaciones" headingId="todas-titulo">
+      <p>Un año cada vez, de la más reciente a la más antigua. Cada votación enlaza con el Diario de Sesiones de su pleno.</p>
+    </SectionHeading>
+    <TotalsList sources={sources} labelledBy="todas-titulo" />
+
+    <nav class="others" aria-labelledby="otras-titulo">
+      <h2 id="otras-titulo">Otras legislaturas</h2>
+      <ul>
+        {others.map((other) => (
+          <li><a href={routes.legislature(other.id)}>{other.roman} · {other.years}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <p class="note">
+      Fuente: el <a href="https://www.congreso.es/es/indice-de-publicaciones" target="_blank" rel="noopener">Diario de Sesiones</a> del
+      Pleno del Congreso de los Diputados ({formatNumber(config.sessions)} diarios), descargado el {formatLongDate(file.descargado)}.
+      Electosfera lee de cada diario el resultado de cada votación («votos emitidos, 333; a favor, 154; en contra, 170;
+      abstenciones, nueve»), el título del punto, la frase de la Presidencia antes de votar y lo que dijo después. Los diarios
+      de los años ochenta son escaneos con errores de lectura: en {formatNumber(summary.revisar)} votaciones las cifras no suman
+      los votos emitidos, y lo dice la votación. Faltan las votaciones que el diario no recoge con esa frase, como las elecciones
+      de la Mesa. Ante cualquier duda, vale el PDF del diario.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-4) 0 0; padding: 0; list-style: none; font-size: var(--text-xs); font-weight: 700; }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--color-ink-muted); }
+  .crumbs a { color: var(--color-ink); }
+
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 32px 0 44px; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12vw, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; margin: 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); margin: 0 0 var(--space-2); }
+  .stats div { border: var(--border-fine) solid var(--color-ink); padding: var(--space-3); }
+  .stats dt { font-size: var(--text-xs); font-weight: 800; color: var(--color-ink-muted); }
+  .stats dd { margin: 4px 0 0; font-family: var(--font-display); font-size: 2rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stats__note { margin: 0 0 var(--space-5); font-size: var(--text-xs); color: var(--color-ink-muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-3); padding: 0; list-style: none; font-size: var(--text-xs); font-weight: 700; }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { display: inline-block; width: 18px; height: 14px; border: var(--border-fine) solid var(--color-ink); }
+  .swatch--aprobada,
+  .stack__part--aprobada { background: var(--color-answer-yes); }
+  .swatch--rechazada,
+  .stack__part--rechazada { background: var(--color-answer-no); }
+  .swatch--otra,
+  .stack__part--otra { background: var(--color-paper); }
+
+  .years { width: 100%; border-collapse: collapse; margin-bottom: var(--space-4); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+  .years th,
+  .years td { padding: 6px 10px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 25%, var(--color-paper)); text-align: left; }
+  .years thead th { border-bottom: var(--border-fine) solid var(--color-ink); font-weight: 800; }
+  .years tbody th { font-weight: 900; width: 4rem; }
+  .num { text-align: right !important; white-space: nowrap; width: 6rem; }
+  .stack { display: flex; height: 16px; border: var(--border-fine) solid var(--color-ink); }
+  .stack__part { display: block; height: 100%; flex-basis: 0; }
+
+  .others { margin-top: var(--space-7); }
+  .others h2 { font-size: 1.75rem; margin: 0 0 var(--space-3); }
+  .others ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .others a {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 6px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .others a:hover,
+  .others a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  .note { margin: var(--space-7) 0 var(--space-8); max-width: 72ch; padding-left: 12px; border-left: var(--border-thick) solid var(--color-ink); font-size: var(--text-sm); }
+  .note a { color: var(--color-ink); font-weight: 700; }
+</style>

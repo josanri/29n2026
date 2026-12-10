@@ -1,0 +1,824 @@
+---
+/**
+ * The legislatures of the Congress (`/legislaturas/`), I to XV (1979–2026):
+ * - Chronological vote-volume chart across all 15 legislatures (I–XV).
+ * - Featured editorial lead block for the latest legislature (XV) with its parties and latest hemicycle link.
+ * - Structured ledger for party-by-party legislatures (XIV–X, 2011–2023).
+ * - Structured ledger for pre-2011 legislatures (IX–I, 1979–2011, plenary totals from Diario de Sesiones).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import { unifiedPartyById } from '@/lib/all-parties';
+import { legislatureTotals, totalsSummary } from '@/lib/congress-totals-data';
+import { legislatureVotes } from '@/lib/congress-votes-data';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { routes } from '@/lib/routes';
+import { fitDescription, fitTitle } from '@/lib/seo';
+import { breadcrumbStructuredData, structuredDataGraph } from '@/lib/structured-data';
+import { tooltip } from '@/lib/tooltip';
+
+const total = legislatureVotes.reduce((sum, legislature) => sum + legislature.file.votaciones.length, 0);
+const totalOld = legislatureTotals.reduce((sum, legislature) => sum + legislature.file.votaciones.length, 0);
+const totalAll = total + totalOld;
+const oldest = legislatureVotes.at(-1);
+const oldestOld = legislatureTotals.at(-1);
+const allLegislatures = [...legislatureVotes, ...legislatureTotals];
+
+const [lead, ...restVotes] = legislatureVotes;
+const leadBlocs = lead
+  ? lead.blocs
+      .filter((bloc) => bloc.id !== 'otros')
+      .map((bloc) => ({
+        id: bloc.id,
+        acronym: bloc.acronym,
+        color: (bloc.partyId ? unifiedPartyById(bloc.partyId)?.color : undefined) ?? 'var(--color-ink-muted)',
+      }))
+  : [];
+const leadLatestVote = lead?.file.votaciones.at(-1);
+
+// Chronological timeline (I -> XV) for the overview chart.
+const timeline = [
+  ...[...legislatureTotals].reverse().map(({ config, file }) => ({
+    id: config.id,
+    roman: config.roman,
+    years: config.years,
+    votes: file.votaciones.length,
+    full: false,
+    isLead: false,
+  })),
+  ...[...legislatureVotes].reverse().map(({ config, file }) => ({
+    id: config.id,
+    roman: config.roman,
+    years: config.years,
+    votes: file.votaciones.length,
+    full: true,
+    isLead: lead?.config.id === config.id,
+  })),
+];
+const maxVotes = Math.max(...timeline.map((item) => item.votes), 1);
+const maxPartyVotes = Math.max(...legislatureVotes.map((item) => item.file.votaciones.length), 1);
+
+const oldRows = legislatureTotals.map(({ config, file }) => {
+  const summary = totalsSummary(file);
+  const approvedPct = summary.votes > 0 ? (summary.aprobada / summary.votes) * 100 : 0;
+  const rejectedPct = summary.votes > 0 ? (summary.rechazada / summary.votes) * 100 : 0;
+  return { config, file, summary, approvedPct, rejectedPct };
+});
+
+const pageTitle = fitTitle([
+  'Legislaturas del Congreso: qué votó cada partido',
+  'Votaciones del Congreso por legislatura',
+]);
+const pageDescription = fitDescription([
+  `Las ${formatNumber(totalAll)} votaciones del Pleno del Congreso (${oldestOld?.config.years.slice(0, 4) ?? '1979'}–2026): partido a partido desde ${oldest?.config.years.slice(0, 4) ?? '2011'} y totales anteriores.`,
+  'Votaciones del Pleno del Congreso legislatura a legislatura: qué votó cada partido y con quién coincidió.',
+]);
+const structuredData = structuredDataGraph(
+  breadcrumbStructuredData(Astro.site!, [{ name: 'Inicio', path: routes.allElections() }, { name: 'Legislaturas' }]),
+  {
+    '@type': 'ItemList',
+    name: 'Legislaturas del Congreso de los Diputados con datos de votaciones',
+    numberOfItems: allLegislatures.length,
+    itemListElement: allLegislatures.map(({ config }, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: `${config.roman} legislatura (${config.years})`,
+      url: new URL(routes.legislature(config.id), Astro.site!).href,
+    })),
+  },
+);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  hub
+  structuredData={structuredData}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">Congreso de los Diputados · {oldestOld?.config.years.slice(0, 4) ?? '1979'}–2026</Tag>
+      <h1 class="headline">Legislaturas</h1>
+      <p class="page-hero__lede">
+        Todas las votaciones del Pleno del Congreso desde 1979: partido a partido y diputado a diputado desde la {oldest?.config.roman} legislatura (2011), y los totales del Diario de Sesiones en las nueve anteriores.
+      </p>
+
+      <dl class="hero-kpis">
+        <div>
+          <dt>Votaciones registradas</dt>
+          <dd>{formatNumber(totalAll)}</dd>
+        </div>
+        <div>
+          <dt>Legislaturas</dt>
+          <dd>{allLegislatures.length}</dd>
+        </div>
+        <div>
+          <dt>Partido a partido (X–XV)</dt>
+          <dd>{formatNumber(total)}</dd>
+        </div>
+        <div>
+          <dt>Solo totales (I–IX)</dt>
+          <dd>{formatNumber(totalOld)}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="container main-col">
+    {/* Moment 1: Chronological vote-volume chart across all 15 legislatures (I–XV). */}
+    <section class="chart-section" aria-labelledby="volumen-titulo">
+      <div class="chart-head">
+        <div>
+          <h2 id="volumen-titulo" class="chart-head__title">Votaciones por legislatura (1979–2026)</h2>
+          <p class="chart-head__sub">Cada barra abre esa legislatura. Las legislaturas cortas (XI y XIII) acabaron en repetición electoral.</p>
+        </div>
+        <ul class="chart-key" aria-label="Tipo de datos">
+          <li><i class="chart-key__swatch chart-key__swatch--full" aria-hidden="true"></i>Partido a partido (X–XV)</li>
+          <li><i class="chart-key__swatch chart-key__swatch--old" aria-hidden="true"></i>Solo totales (I–IX)</li>
+        </ul>
+      </div>
+
+      <ol class="timeline" aria-label="Número de votaciones del Pleno de la I a la XV legislatura">
+        {timeline.map((item) => {
+          const heightPct = Math.max(3, Math.round((item.votes / maxVotes) * 100));
+          return (
+            <li class="timeline__item">
+              <a
+                class:list={['timeline__link', { 'timeline__link--old': !item.full, 'timeline__link--lead': item.isLead }]}
+                href={routes.legislature(item.id)}
+                data-tooltip={tooltip(
+                  `${item.roman} legislatura (${item.years})`,
+                  `${formatNumber(item.votes)} votaciones`,
+                  item.full ? 'Partido a partido y diputado a diputado' : 'Solo totales del Diario de Sesiones',
+                )}
+              >
+                <span class="timeline__count">{formatNumber(item.votes)}</span>
+                <span class="timeline__track" aria-hidden="true">
+                  <span class="timeline__bar" style={`height:${heightPct}%`}></span>
+                </span>
+                <strong class="timeline__roman">{item.roman}</strong>
+                <span class="timeline__year">{item.years.slice(0, 4)}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+
+    {/* Moment 2: Featured latest legislature (XV). */}
+    {lead && (
+      <section class="lead-section" aria-labelledby="reciente-titulo">
+        <article class="lead-card">
+          <div class="lead-card__bar">
+            <span class="lead-card__tag">Más reciente · {lead.config.years}</span>
+            <span class="lead-card__span">
+              {formatLongDate(lead.file.votaciones[0].fecha)} – {formatLongDate(lead.file.votaciones.at(-1)!.fecha)}
+            </span>
+          </div>
+
+          <div class="lead-card__body">
+            <div class="lead-card__main">
+              <h2 id="reciente-titulo" class="lead-card__title">{lead.config.roman} legislatura</h2>
+              <p class="lead-card__desc">
+                El Congreso que salió de {lead.config.electionLabel}. Voto de cada partido, coincidencias y hemiciclo escaño a escaño.
+              </p>
+
+              <ul class="party-chips" aria-label={`Partidos con voto en la ${lead.config.roman} legislatura`}>
+                {leadBlocs.map((bloc) => (
+                  <li>
+                    <i style={`background:${bloc.color}`} aria-hidden="true"></i>
+                    <span>{bloc.acronym}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <dl class="lead-card__stats">
+              <div>
+                <dt>Votaciones</dt>
+                <dd>{formatNumber(lead.file.votaciones.length)}</dd>
+              </div>
+              <div>
+                <dt>Partidos</dt>
+                <dd>{leadBlocs.length}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="lead-card__foot">
+            <a class="cta cta--primary" href={routes.legislature(lead.config.id)}>
+              <span>Qué votó cada partido</span>
+              <Icon name="arrow-right" inline />
+            </a>
+            {leadLatestVote && (
+              <a class="cta cta--secondary" href={routes.legislatureVote(lead.config.id, leadLatestVote.id)}>
+                <span>Última votación en el hemiciclo</span>
+              </a>
+            )}
+          </div>
+        </article>
+      </section>
+    )}
+
+    {/* Party-by-party ledger: XIV to X (2011–2023). */}
+    {restVotes.length > 0 && (
+      <section class="ledger-section" aria-labelledby="partidos-titulo">
+        <SectionHeading title="Voto partido a partido (X–XIV)" headingId="partidos-titulo">
+          <p>
+            Datos abiertos del Congreso con el voto nominal de cada diputado, la tabla de coincidencias entre partidos y el hemiciclo de cada votación.
+          </p>
+        </SectionHeading>
+
+        <div class="ledger" role="list">
+          <div class="ledger__head" aria-hidden="true">
+            <span>Legislatura</span>
+            <span>Convocatoria y fechas</span>
+            <span>Votaciones</span>
+            <span>Partidos</span>
+            <span></span>
+          </div>
+
+          {restVotes.map(({ config, file, blocs }) => {
+            const count = file.votaciones.length;
+            const parties = blocs.filter((bloc) => bloc.id !== 'otros').length;
+            const barPct = Math.max(2, Math.round((count / maxPartyVotes) * 100));
+            return (
+              <a class="ledger__row" href={routes.legislature(config.id)} role="listitem">
+                <div class="ledger__id">
+                  <strong class="ledger__roman">{config.roman}</strong>
+                  <span class="ledger__years">{config.years}</span>
+                </div>
+                <div class="ledger__info">
+                  <span class="ledger__election">Congreso de {config.electionLabel}</span>
+                  <span class="ledger__dates">
+                    {formatLongDate(file.votaciones[0].fecha)} – {formatLongDate(file.votaciones.at(-1)!.fecha)}
+                  </span>
+                </div>
+                <div class="ledger__vol">
+                  <span class="ledger__num">{formatNumber(count)}</span>
+                  <span class="ledger__bar-track" aria-hidden="true">
+                    <span class="ledger__bar-fill" style={`width:${barPct}%`}></span>
+                  </span>
+                </div>
+                <div class="ledger__parties">{parties} partidos</div>
+                <div class="ledger__go">
+                  <span>Ver votaciones</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {/* Pre-2011 ledger: IX to I (1979–2011, totals only). */}
+    {oldRows.length > 0 && (
+      <section class="ledger-section" aria-labelledby="antes-titulo">
+        <SectionHeading title="Antes de 2011: solo totales (I–IX)" headingId="antes-titulo">
+          <p>
+            El Congreso no publicó el voto nominal de cada diputado hasta la X legislatura. Estas {formatNumber(totalOld)} votaciones proceden del Diario de Sesiones de cada pleno: muestran el resultado y los totales, sin desglose por partido.
+          </p>
+        </SectionHeading>
+
+        <ul class="old-key" aria-label="Leyenda del resultado">
+          <li><i class="old-key__swatch old-key__swatch--yes" aria-hidden="true"></i>Aprobadas</li>
+          <li><i class="old-key__swatch old-key__swatch--no" aria-hidden="true"></i>Rechazadas</li>
+          <li><i class="old-key__swatch old-key__swatch--other" aria-hidden="true"></i>Sin resultado explícito</li>
+        </ul>
+
+        <div class="ledger ledger--old" role="list">
+          <div class="ledger__head ledger__head--old" aria-hidden="true">
+            <span>Legislatura</span>
+            <span>Convocatoria y plenos</span>
+            <span>Votaciones</span>
+            <span>Aprobadas / Rechazadas</span>
+            <span></span>
+          </div>
+
+          {oldRows.map(({ config, summary, approvedPct, rejectedPct }) => (
+            <a class="ledger__row ledger__row--old" href={routes.legislature(config.id)} role="listitem">
+              <div class="ledger__id">
+                <strong class="ledger__roman">{config.roman}</strong>
+                <span class="ledger__years">{config.years}</span>
+              </div>
+              <div class="ledger__info">
+                <span class="ledger__election">Congreso de {config.electionLabel}</span>
+                <span class="ledger__dates">{formatNumber(summary.sessions)} plenos con votaciones</span>
+              </div>
+              <div class="ledger__num-only">{formatNumber(summary.votes)}</div>
+              <div class="ledger__split">
+                <span class="split-bar" aria-hidden="true">
+                  <span class="split-bar__yes" style={`width:${approvedPct}%`}></span>
+                  <span class="split-bar__no" style={`width:${rejectedPct}%`}></span>
+                </span>
+                <span class="ledger__split-nums">
+                  {formatNumber(summary.aprobada)} sí · {formatNumber(summary.rechazada)} no
+                </span>
+              </div>
+              <div class="ledger__go">
+                <span>Ver totales</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <p class="note">
+      Fuente: <a href="https://www.congreso.es/es/opendata/votaciones" target="_blank" rel="noopener">datos abiertos de votaciones</a> del
+      Congreso de los Diputados y, antes de 2011, el
+      <a href="https://www.congreso.es/es/indice-de-publicaciones" target="_blank" rel="noopener">Diario de Sesiones</a> del Pleno.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    border-bottom: var(--border-thick) solid var(--color-ink);
+    padding: 40px 0 36px;
+  }
+  .page-hero h1 {
+    font-size: clamp(3.25rem, 11vw, 7.5rem);
+    margin: 16px 0 12px;
+  }
+  .page-hero__lede {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 64ch;
+    margin: 0;
+  }
+
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 28px 0 0;
+    border-top: var(--border-thick) solid var(--color-ink);
+    border-left: var(--border-fine) solid var(--color-ink);
+  }
+  .hero-kpis > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    padding: 12px 16px;
+    border-right: var(--border-fine) solid var(--color-ink);
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .hero-kpis dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+  .hero-kpis dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .main-col { padding-top: 32px; }
+
+  /* Moment 1: Chronological vote-volume chart */
+  .chart-section {
+    padding: 20px 24px 24px;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+  }
+  .chart-head__title {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.05;
+  }
+  .chart-head__sub {
+    margin: 4px 0 0;
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+  .chart-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .chart-key li { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-key__swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: var(--border-fine) solid var(--color-ink);
+  }
+  .chart-key__swatch--full { background: var(--color-ink); }
+  .chart-key__swatch--old {
+    background: repeating-linear-gradient(135deg, var(--color-ink) 0 2px, var(--color-paper) 2px 5px);
+  }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .timeline__item { min-width: 0; }
+  .timeline__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 2px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .timeline__count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .timeline__track {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    height: 120px;
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .timeline__bar {
+    display: block;
+    width: 100%;
+    background: var(--color-ink);
+    border: 1px solid var(--color-ink);
+  }
+  .timeline__link--old .timeline__bar {
+    background: repeating-linear-gradient(135deg, var(--color-ink) 0 2px, var(--color-paper) 2px 5px);
+  }
+  .timeline__link--lead .timeline__bar {
+    background: var(--color-highlight);
+    border-color: var(--color-ink);
+    border-width: 2px;
+  }
+  .timeline__roman {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1;
+    margin-top: 2px;
+  }
+  .timeline__year {
+    font-size: 0.7rem;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline__link:hover,
+  .timeline__link:focus-visible {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    outline: none;
+  }
+  .timeline__link:hover .timeline__count,
+  .timeline__link:hover .timeline__year,
+  .timeline__link:focus-visible .timeline__count,
+  .timeline__link:focus-visible .timeline__year {
+    color: var(--color-on-highlight);
+  }
+
+  /* Moment 2: Featured lead card (XV) */
+  .lead-section { margin-top: 32px; }
+  .lead-card {
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .lead-card__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 20px;
+    border-bottom: var(--border-thick) solid var(--color-ink);
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+  .lead-card__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px 32px;
+    align-items: center;
+    padding: 24px 20px;
+  }
+  .lead-card__title {
+    margin: 0;
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: 0.95;
+  }
+  .lead-card__desc {
+    margin: 8px 0 16px;
+    max-width: 58ch;
+    font-size: var(--text-sm);
+  }
+  .party-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .party-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 35%, var(--color-paper));
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .party-chips i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-ink);
+    flex: none;
+  }
+  .lead-card__stats {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding-left: 24px;
+    border-left: var(--border-fine) solid var(--color-ink);
+  }
+  .lead-card__stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+  .lead-card__stats dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+  .lead-card__stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .lead-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    border-top: var(--border-fine) solid var(--color-ink);
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: var(--border-thick) solid var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .cta--primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .cta--secondary {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .cta:hover,
+  .cta:focus-visible {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    outline: none;
+  }
+
+  /* Ledgers (XIV–X and IX–I) */
+  .ledger-section { margin-top: 48px; }
+  .ledger {
+    border-top: var(--border-thick) solid var(--color-ink);
+    border-bottom: var(--border-thick) solid var(--color-ink);
+  }
+  .ledger__head,
+  .ledger__row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1.3fr) minmax(140px, 0.9fr) 110px auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 12px;
+  }
+  .ledger__head--old,
+  .ledger__row--old {
+    grid-template-columns: 140px minmax(0, 1.2fr) 92px minmax(160px, 1fr) auto;
+  }
+  .ledger__head {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-bottom: var(--border-fine) solid var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-ink-muted);
+  }
+  .ledger__row {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 25%, var(--color-paper));
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .ledger__row:last-child { border-bottom: 0; }
+  .ledger__row:hover,
+  .ledger__row:focus-visible {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    outline: none;
+  }
+  .ledger__row:hover .ledger__years,
+  .ledger__row:hover .ledger__dates,
+  .ledger__row:hover .ledger__split-nums,
+  .ledger__row:focus-visible .ledger__years,
+  .ledger__row:focus-visible .ledger__dates,
+  .ledger__row:focus-visible .ledger__split-nums {
+    color: var(--color-on-highlight);
+  }
+
+  .ledger__id {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .ledger__roman {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 0.95;
+    min-width: 2.2ch;
+  }
+  .ledger__years {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ledger__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .ledger__election {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .ledger__dates {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+  .ledger__vol {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ledger__num,
+  .ledger__num-only {
+    font-size: var(--text-sm);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    min-width: 5.5ch;
+    text-align: right;
+  }
+  .ledger__bar-track {
+    flex: 1;
+    height: 12px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .ledger__bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--color-ink);
+  }
+  .ledger__parties {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .ledger__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .old-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .old-key li { display: inline-flex; align-items: center; gap: 6px; }
+  .old-key__swatch {
+    display: inline-block;
+    width: 14px;
+    height: 12px;
+    border: 1px solid var(--color-ink);
+  }
+  .old-key__swatch--yes { background: var(--color-answer-yes); }
+  .old-key__swatch--no { background: var(--color-answer-no); }
+  .old-key__swatch--other { background: var(--color-paper); }
+
+  .ledger__split {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .split-bar {
+    display: flex;
+    height: 12px;
+    border: 1px solid var(--color-ink);
+    background: var(--color-paper);
+    overflow: hidden;
+  }
+  .split-bar__yes { display: block; height: 100%; background: var(--color-answer-yes); }
+  .split-bar__no { display: block; height: 100%; background: var(--color-answer-no); }
+  .ledger__split-nums {
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    margin: 40px 0 48px;
+    max-width: 72ch;
+    padding-left: 12px;
+    border-left: var(--border-thick) solid var(--color-ink);
+    font-size: var(--text-sm);
+  }
+  .note a { color: var(--color-ink); font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .hero-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lead-card__body { grid-template-columns: minmax(0, 1fr); }
+    .lead-card__stats {
+      padding-left: 0;
+      padding-top: 16px;
+      border-left: 0;
+      border-top: var(--border-fine) solid var(--color-ink);
+    }
+    .timeline {
+      grid-template-columns: repeat(15, minmax(40px, 1fr));
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .ledger__head { display: none; }
+    .ledger__row,
+    .ledger__row--old {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 16px;
+      padding: 16px 8px;
+    }
+    .ledger__info,
+    .ledger__vol,
+    .ledger__split { grid-column: 1 / -1; }
+    .ledger__num { text-align: left; min-width: 0; }
+    .ledger__num-only { text-align: right; }
+  }
+
+  @media (max-width: 560px) {
+    .chart-section { padding: 16px; }
+    .lead-card__bar,
+    .lead-card__body,
+    .lead-card__foot { padding-inline: 16px; }
+  }
+</style>

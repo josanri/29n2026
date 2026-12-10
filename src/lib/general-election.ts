@@ -22,6 +22,7 @@ import { runningPartyCount } from './running-parties';
 import { buildSphereData, type SphereData } from './sphere';
 import { DEFAULT_ELECTION_ID, routesFor } from './routes';
 import { partyResultsFor, type PartyResults } from './party-results';
+import { legislatureByElectionId } from './congress-legislatures';
 
 // 2026/generales modules
 import * as election2026 from '@/data/2026/generales/eleccion';
@@ -256,6 +257,7 @@ function build2026(): GeneralElectionContext {
       { name: 'Sin siglas', href: r.partyQuiz(), text: 'Lee las medidas sin el nombre del partido y di si estás a favor o en contra.' },
       { name: 'Temas', href: r.topicQuiz(), text: 'Elige tu postura en los debates que más dividen y mira qué partidos la defienden.' },
       { name: 'Encuestas', href: r.polls(), text: 'La estimación de voto del CIS, 40dB., Sigma Dos, SocioMétrica y GAD3, y su evolución.' },
+      { name: 'Votaciones', href: r.legislature('xv'), text: 'Qué votó cada partido en la XV legislatura (2023–2026) y con quién coincidió.' },
       { name: 'Calendario', href: r.calendar(), text: 'Las fechas de la campaña y del voto, para añadirlas a tu agenda.' },
       { name: 'Info', href: r.info(), text: 'Cómo votar: documentos, voto por correo, permiso laboral, accesibilidad y fechas.' },
     ],
@@ -358,6 +360,7 @@ function build2023(): GeneralElectionContext {
         href: r.simulator(),
         text: `Reparte los ${congress2023.CONGRESS_SEATS} escaños del Congreso (mayoría en ${congress2023.ABSOLUTE_MAJORITY}) o los ${senate2023.SENATE_SEATS} del Senado (${senate2023.SENATE_ABSOLUTE_MAJORITY}) y prueba pactos del 23J.`,
       },
+      { name: 'Votaciones', href: r.legislature('xv'), text: 'Qué votó cada partido en la XV legislatura (2023–2026) surgida del 23J.' },
       { name: 'Calendario', href: r.calendar(), text: 'Fechas clave de la convocatoria, campaña y constitución de las Cortes del 23J.' },
     ],
     partyResults: (program) => partyResultsFor(program, id, r2023.resultsParties),
@@ -454,6 +457,7 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
   const programs = historicalPrograms(id);
   const published = programs.filter((program) => program.hasProgram);
   const measures = programs.flatMap(announcedMeasures);
+  const leg = legislatureByElectionId(id);
   return {
     id,
     election: m.election.election as unknown as ElectionInfo,
@@ -529,6 +533,17 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
         href: r.simulator(),
         text: `Reparte los ${m.congress.CONGRESS_SEATS} escaños del Congreso (mayoría en ${m.congress.ABSOLUTE_MAJORITY}) y prueba los pactos posibles tras el ${shortName}.`,
       },
+      ...(leg
+        ? [
+            {
+              name: 'Votaciones',
+              href: r.legislature(leg.id),
+              text: leg.hasPartyVotes
+                ? `Qué votó cada partido en la ${leg.roman} legislatura (${leg.years}) surgida del ${shortName}.`
+                : `Totales del Pleno en la ${leg.roman} legislatura (${leg.years}) surgida del ${shortName}.`,
+            },
+          ]
+        : []),
       { name: 'Calendario', href: r.calendar(), text: `Fechas clave de la convocatoria, la campaña, la constitución de las Cortes y la investidura del ${shortName}.` },
     ],
     partyResults: (program) => partyResultsFor(program, id, res.resultsParties),

@@ -9,7 +9,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { compareText } from './format';
 import { partyHistories, type PartyElectionEntry } from './party-history';
-import { MUNICIPAL_PROGRAM_ELECTIONS, municipalPrograms, type MunicipalProgramElectionId } from './program-election';
+import {
+  EUROPEAN_PROGRAM_ELECTIONS,
+  MUNICIPAL_PROGRAM_ELECTIONS,
+  municipalPrograms,
+  type EuropeanProgramElectionId,
+  type MunicipalProgramElectionId,
+} from './program-election';
 import { announcedMeasures } from './programs';
 import { routesFor } from './routes';
 
@@ -480,13 +486,16 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
   readKind('municipales', 'municipales');
   readKind('cabildos', 'cabildos');
 
-  // The programs of municipal elections go to the stop of that election in the history of the party.
-  for (const electionId of Object.keys(MUNICIPAL_PROGRAM_ELECTIONS) as MunicipalProgramElectionId[]) {
-    const { election } = MUNICIPAL_PROGRAM_ELECTIONS[electionId];
-    const key = `municipales:${election.date.slice(0, 4)}${election.date.slice(5, 7)}`;
+  // The programs of municipal and European elections go to the stop of that election in the history of the party.
+  const localElections = [
+    ...(Object.keys(MUNICIPAL_PROGRAM_ELECTIONS) as MunicipalProgramElectionId[]).map((id) => ({ id, election: MUNICIPAL_PROGRAM_ELECTIONS[id].election })),
+    ...(Object.keys(EUROPEAN_PROGRAM_ELECTIONS) as EuropeanProgramElectionId[]).map((id) => ({ id, election: EUROPEAN_PROGRAM_ELECTIONS[id].election })),
+  ];
+  for (const { id: electionId, election } of localElections) {
+    const key = `${election.kind}:${election.date.slice(0, 4)}${election.date.slice(5, 7)}`;
     for (const program of municipalPrograms(electionId)) {
       const appearance = map.get(canonicalId(program.id))?.appearances.get(key);
-      if (!appearance) throw new Error(`No results for the municipal program ${electionId}/${program.id}`);
+      if (!appearance) throw new Error(`No results for the ${election.kind} program ${electionId}/${program.id}`);
       const routes = routesFor(electionId);
       appearance.hasProgram = true;
       appearance.measureCount = announcedMeasures(program).length;

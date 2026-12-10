@@ -29,6 +29,8 @@
     "og:atlas": "python scripts/og_atlas.py",
     "og:secciones": "node scripts/og_sections.ts",
     "og:preview": "node scripts/og_card_bench.ts --all --out .cache/og-tarjetas",
+    "congreso:votaciones": "node scripts/congreso/votaciones.ts",
+    "congreso:diarios": "node scripts/congreso/diarios.ts",
     "data": "node scripts/data_run.ts"
   },
   "dependencies": {

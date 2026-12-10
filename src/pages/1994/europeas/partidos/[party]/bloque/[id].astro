@@ -1,0 +1,12 @@
+---
+import GeneralBlockPage from '@/components/generales/GeneralBlockPage.astro';
+import { municipalPrograms } from '@/lib/program-election';
+
+export function getStaticPaths() {
+  return municipalPrograms('1994/europeas').flatMap((program) =>
+    program.blocks.map((block) => ({ params: { party: program.id, id: String(block.id) } })),
+  );
+}
+---
+
+<GeneralBlockPage electionId="1994/europeas" partyId={Astro.params.party!} blockId={Number(Astro.params.id)} />

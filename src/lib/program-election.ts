@@ -1,6 +1,6 @@
 /**
- * The election of a page of a program: a general election (`getGeneralElection`) or a municipal election that has
- * the program of a party but no site of its own (its home, its results and its calendar are in the archive).
+ * The election of a page of a program: a general election (`getGeneralElection`) or a municipal, autonomic or
+ * European election that has the program of a party but no site of its own (its home, its results and its calendar are in the archive).
  * The three pages of a program (the party, its measures and its blocks) take their data from here.
  */
 import type { KeyFinding, ElectionInfo } from './election-data';
@@ -17,6 +17,7 @@ import { keyFindingsByParty as findingsGalicia2024 } from '@/data/2024/autonomic
 import { keyFindingsByParty as findingsPaisVasco2024 } from '@/data/2024/autonomicas/pais-vasco/analysis';
 import { keyFindingsByParty as findingsAragon2026 } from '@/data/2026/autonomicas/aragon/analysis';
 import { keyFindingsByParty as findingsAndalucia2026 } from '@/data/2026/autonomicas/andalucia/analysis';
+import { keyFindingsByParty as findingsEuropeas1994 } from '@/data/1994/europeas/analysis';
 
 export const MUNICIPAL_PROGRAM_ELECTIONS = {
   '2023/municipales': {
@@ -220,15 +221,49 @@ export type AutonomicProgramElectionId = keyof typeof AUTONOMIC_PROGRAM_ELECTION
 export const isAutonomicProgramElection = (id: string): id is AutonomicProgramElectionId =>
   Object.hasOwn(AUTONOMIC_PROGRAM_ELECTIONS, id);
 
-/** An election with programs but no site of its own: a municipal election of 2023 or an autonomic election of 2026. */
-export const isLocalProgramElection = (id: string) => isMunicipalProgramElection(id) || isAutonomicProgramElection(id);
+/**
+ * The elections to the European Parliament whose programs the site has analysed. Like the autonomic ones they have no
+ * site of their own: the page of the party, its measures and its blocks live under `/<id>/partidos/`, and the results
+ * are in the archive (`/<year>/europeas/resultados/`, which lists these programs).
+ */
+export const EUROPEAN_PROGRAM_ELECTIONS = {
+  '1994/europeas': {
+    election: {
+      id: '1994/europeas',
+      year: 1994,
+      kind: 'europeas',
+      place: 'España',
+      shortName: '12J',
+      name: 'Elecciones al Parlamento Europeo',
+      date: '1994-06-12',
+      longDate: '12 de junio de 1994',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsEuropeas1994,
+    downloadFileNames: {
+      'ruiz-mateos': 'programa-agrupacion-ruiz-mateos-europeas-1994.pdf',
+    } as Record<string, string>,
+  },
+};
+
+export type EuropeanProgramElectionId = keyof typeof EUROPEAN_PROGRAM_ELECTIONS;
+
+export const isEuropeanProgramElection = (id: string): id is EuropeanProgramElectionId =>
+  Object.hasOwn(EUROPEAN_PROGRAM_ELECTIONS, id);
+
+/** An election with programs but no site of its own: a municipal, an autonomic or a European election. */
+export const isLocalProgramElection = (id: string) =>
+  isMunicipalProgramElection(id) || isAutonomicProgramElection(id) || isEuropeanProgramElection(id);
+
+type LocalProgramElectionId = MunicipalProgramElectionId | AutonomicProgramElectionId | EuropeanProgramElectionId;
 
 const PROGRAM_FILES = {
   ...import.meta.glob<unknown>('/src/data/*/municipales/programas/*.json', { eager: true, import: 'default' }),
   ...import.meta.glob<unknown>('/src/data/*/autonomicas/*/programas/*.json', { eager: true, import: 'default' }),
+  ...import.meta.glob<unknown>('/src/data/*/europeas/programas/*.json', { eager: true, import: 'default' }),
 };
 
-export function municipalPrograms(id: MunicipalProgramElectionId | AutonomicProgramElectionId): Program[] {
+export function municipalPrograms(id: LocalProgramElectionId): Program[] {
   const schema = createProgramSchema(id);
   return Object.entries(PROGRAM_FILES)
     .filter(([path]) => path.startsWith(`/src/data/${id}/programas/`))
@@ -243,8 +278,10 @@ export function getProgramElection(id: string): ProgramElection {
   if (!isLocalProgramElection(id)) return { ...getGeneralElection(id), isMunicipal: false };
   const { election, keyFindingsByParty, downloadFileNames } = isMunicipalProgramElection(id)
     ? MUNICIPAL_PROGRAM_ELECTIONS[id]
-    : AUTONOMIC_PROGRAM_ELECTIONS[id as AutonomicProgramElectionId];
-  const programs = municipalPrograms(id as MunicipalProgramElectionId | AutonomicProgramElectionId);
+    : isEuropeanProgramElection(id)
+      ? EUROPEAN_PROGRAM_ELECTIONS[id]
+      : AUTONOMIC_PROGRAM_ELECTIONS[id as AutonomicProgramElectionId];
+  const programs = municipalPrograms(id as LocalProgramElectionId);
   return {
     id,
     isMunicipal: true,

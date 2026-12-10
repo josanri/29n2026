@@ -42,6 +42,7 @@ const showFeed = hub || (isGeneralElection(election.id) && getGeneralElection(el
     <ul class="site-footer__meta">
       {!hub && <li><a href={routes.allElections()}>Todas las elecciones</a></li>}
       <li><a href={routes.allParties()}>Partidos en las generales</a></li>
+      <li><a href={routes.legislatures()}>Legislaturas del Congreso</a></li>
       <li><a href={routes.accessibility()}>Accesibilidad</a></li>
       <li><a href={routes.legal()}>Aviso legal</a></li>
       {showFeed && <li><a href={routes.feed()} type="application/rss+xml">RSS<span class="sr-only">: programas, encuestas y debates</span></a></li>}

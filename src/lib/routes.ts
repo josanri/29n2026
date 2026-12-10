@@ -126,6 +126,20 @@ export function routesFor(electionId: string) {
     simulator: (chamber?: 'congreso' | 'senado') => scoped(chamber === 'senado' ? '/simulador/?camara=senado' : '/simulador/'),
     /** The results of the Congress (provisional and general count). Until they are published, a countdown and a link to the official site. */
     results: (provinceCode?: string) => scoped(provinceCode ? `/resultados/?provincia=${provinceCode}` : '/resultados/'),
+    /** Every legislature of the Congress with open data of its votes. */
+    legislatures: () => withSiteBase('/legislaturas/'),
+    /** What each party voted in the plenary of one legislature (`xv`) (`src/lib/congress-votes.ts`). */
+    legislature: (legislatureId: string) => withSiteBase(`/legislaturas/${legislatureId}/`),
+    /** The detail page of one plenary vote of a legislature, with the Congress hemicycle and every deputy. */
+    legislatureVote: (legislatureId: string, voteId?: string) =>
+      withSiteBase(
+        voteId ? `/legislaturas/${legislatureId}/votacion/?id=${encodeURIComponent(voteId)}` : `/legislaturas/${legislatureId}/votacion/`,
+      ),
+    /** JSON file with the votes of one year of one legislature. The vote lists load one year when the reader opens it. */
+    legislatureVotesData: (legislatureId: string, year: string) => withSiteBase(`/legislaturas/${legislatureId}/datos/${year}.json`),
+    /** JSON file with the deputy-by-deputy votes of one year of one legislature, for the hemicycle detail view. */
+    legislatureDeputiesData: (legislatureId: string, year: string) =>
+      withSiteBase(`/legislaturas/${legislatureId}/datos/${year}-diputados.json`),
     /** The page that lists the tests. */
     tests: () => scoped('/tests/'),
     /** «Temas que dividen»: the reader takes a side on each polarizing topic and compares the parties. */

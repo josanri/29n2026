@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import { elections } from '@/lib/elections';
+import { legislatureVotes } from '@/lib/congress-votes-data';
+import { legislatureTotals } from '@/lib/congress-totals-data';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { regionalElections2027 } from '@/lib/regional-elections';
 import { SITE_NAME } from '@/lib/site';
@@ -84,6 +86,18 @@ export const GET: APIRoute = ({ site }) => {
     ...regionalElections2027.map(
       ({ election, congressSeats }) =>
         `- [${election.place}: ${election.name}](${abs(`/${election.id}/`)}) (${congressSeats} escaños)`,
+    ),
+    '',
+    '## Votaciones del Congreso de los Diputados',
+    '',
+    `- [Todas las legislaturas (I–XV)](${abs('/legislaturas/index.md')})`,
+    ...legislatureVotes.map(
+      ({ config, file }) =>
+        `- [${config.roman} legislatura (${config.years})](${abs(`/legislaturas/${config.id}/index.md`)}): ${formatNumber(file.votaciones.length)} votaciones (partido a partido)`,
+    ),
+    ...legislatureTotals.map(
+      ({ config, file }) =>
+        `- [${config.roman} legislatura (${config.years})](${abs(`/legislaturas/${config.id}/index.md`)}): ${formatNumber(file.votaciones.length)} votaciones (totales)`,
     ),
     '',
   ];

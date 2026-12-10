@@ -20,7 +20,7 @@ export function partyMarkdown(program: Program, site: URL | undefined): string {
     '',
     `- Elección: ${electionLine}.`,
     `- Programa en PDF: ${absolute(program.documentUrl, site)}`,
-    ...(program.sourceUrl ? [`- ${program.unofficialSource ? 'Fuente de la copia (no oficial)' : 'Fuente oficial'}: ${program.sourceUrl}`] : []),
+    ...(program.sourceUrl ? [`- ${program.unofficialSource ? 'Procedencia del documento' : 'Fuente oficial'}: ${program.sourceUrl}`] : []),
     `- Todas las medidas, con filtros: ${absolute(routes.measures(program.id), site)}`,
     '',
     sourceNote,

@@ -1,0 +1,656 @@
+---
+/**
+ * The list of the votes of the plenary of the Congress, one year of one legislature at a time.
+ * The page has no vote at first: the script loads the JSON file of a year (`routes.legislatureVotesData`) when the
+ * reader chooses it, and shows the votes 40 at a time, the newest first.
+ * - With `focus` (the page of one party): the position of that party first, and a filter by its position.
+ * - Without `focus`: the parties of each vote, grouped by their position with color-accented chips and seat counts.
+ * Each vote links to its detail page (with the Congress hemicycle and every deputy) and to the open data of the Congress.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { POSITION_LABEL } from '@/lib/congress-votes';
+
+export interface VoteSource {
+  /** The label of the button: «2024», or «XIV · 2021» on the page of a party. */
+  label: string;
+  url: string;
+  /** The base URL of the vote detail page (`/legislaturas/<id>/votacion/`). */
+  votePageBase: string;
+  /** The roman number of the legislature, for the link to the open data. */
+  roman: string;
+  /** The parties of the legislature: the file gives their ids, the list writes their acronyms and party colors. */
+  blocs: { id: string; acronym: string; color?: string }[];
+  /** On the page of a party: its id in this legislature. */
+  focus?: string;
+}
+
+interface Props {
+  sources: VoteSource[];
+  /** On the page of a party: its acronym, for the filter by its vote. */
+  focusLabel?: string;
+  /** The id of the heading of the list. */
+  labelledBy: string;
+}
+
+const { sources, focusLabel, labelledBy } = Astro.props;
+const config = { sources, labels: POSITION_LABEL };
+const latest = sources.length - 1;
+---
+
+<div class="votes" data-vote-list data-config={JSON.stringify(config)}>
+  <template data-icon-hemicycle><Icon name="hemicycle" inline /></template>
+  <template data-icon-arrow><Icon name="arrow-right" inline /></template>
+  <template data-icon-external><Icon name="external" inline /></template>
+
+  <div class="votes__controls">
+    <div class="votes__years" role="group" aria-label="Año">
+      {sources.map((source, index) => (
+        <button type="button" class="pill" data-source={index} aria-pressed={index === latest ? 'true' : 'false'}>{source.label}</button>
+      ))}
+    </div>
+    <label class="votes__field">
+      <span>Buscar en el texto</span>
+      <input type="search" data-search placeholder="vivienda, amnistía, presupuestos…" autocomplete="off" />
+    </label>
+    {focusLabel ? (
+      <label class="votes__field">
+        <span>Voto de {focusLabel}</span>
+        <select data-position>
+          <option value="">Todos</option>
+          <option value="si">Sí</option>
+          <option value="no">No</option>
+          <option value="abstencion">Abstención</option>
+          <option value="ausente">No votó</option>
+          <option value="dividido">Dividido</option>
+        </select>
+      </label>
+    ) : (
+      <label class="votes__field">
+        <span>Resultado</span>
+        <select data-margin>
+          <option value="">Todas</option>
+          <option value="contested">Con votos en contra</option>
+          <option value="close">Ajustadas (diferencia menor de 20)</option>
+          <option value="rejected">Más noes que síes</option>
+        </select>
+      </label>
+    )}
+  </div>
+
+  <div class="votes__status-bar">
+    <p class="votes__status" data-status aria-live="polite">Cargando las votaciones de {sources[latest].label}…</p>
+    <button type="button" class="votes__reset" data-reset hidden>Limpiar filtros</button>
+  </div>
+
+  <ol class="votes__list" data-list aria-labelledby={labelledBy}></ol>
+  <div class="votes__empty" data-empty hidden>
+    <p>Ninguna votación coincide con los filtros actuales.</p>
+    <button type="button" class="votes__reset" data-reset-empty>Limpiar filtros</button>
+  </div>
+  <button type="button" class="votes__more" data-more hidden>Ver 40 más</button>
+  <noscript><p class="votes__status">La lista de votaciones necesita JavaScript.</p></noscript>
+</div>
+
+<script>
+  import { blocPosition as positionOf, type Position, type VoteCounts as Counts } from '@/lib/congress-votes';
+
+  interface Vote {
+    id: string;
+    fecha: string;
+    sesion: number;
+    numero: number;
+    titulo: string;
+    texto: string;
+    subtitulo: string;
+    punto: string;
+    totales: Counts;
+    b: (Counts | null)[];
+  }
+  interface BlocItem {
+    id: string;
+    acronym: string;
+    color?: string;
+  }
+  interface Source {
+    label: string;
+    url: string;
+    votePageBase: string;
+    roman: string;
+    blocs: BlocItem[];
+    focus?: string;
+  }
+  interface Config {
+    sources: Source[];
+    labels: Record<Position, string>;
+  }
+
+  const PAGE = 40;
+  const ORDER: Position[] = ['si', 'no', 'abstencion', 'ausente'];
+  const POS_INDEX: Record<Position, number> = { si: 0, no: 1, abstencion: 2, ausente: 3 };
+
+  const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const longDate = (iso: string) =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const sourceUrl = (roman: string, iso: string) =>
+    `https://www.congreso.es/es/opendata/votaciones?p_p_id=votaciones&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&targetLegislatura=${roman}&targetDate=${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}`;
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-vote-list]')) {
+    const config: Config = JSON.parse(root.dataset.config!);
+    const list = root.querySelector<HTMLOListElement>('[data-list]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const emptyBox = root.querySelector<HTMLElement>('[data-empty]')!;
+    const resetEmptyBtn = root.querySelector<HTMLButtonElement>('[data-reset-empty]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const positionFilter = root.querySelector<HTMLSelectElement>('[data-position]');
+    const marginFilter = root.querySelector<HTMLSelectElement>('[data-margin]');
+    const sourceButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-source]')];
+    const iconHemicycle = root.querySelector<HTMLTemplateElement>('[data-icon-hemicycle]')!;
+    const iconArrow = root.querySelector<HTMLTemplateElement>('[data-icon-arrow]')!;
+    const iconExternal = root.querySelector<HTMLTemplateElement>('[data-icon-external]')!;
+
+    const cloneIcon = (tpl: HTMLTemplateElement) => tpl.content.cloneNode(true);
+
+    const cache = new Map<number, Promise<{ bloques: string[]; votaciones: Vote[] }>>();
+    let current = Number(sourceButtons.find((button) => button.getAttribute('aria-pressed') === 'true')!.dataset.source);
+    let source = config.sources[current];
+    let shown: Vote[] = [];
+    let blocOrder: string[] = [];
+    let count = 0;
+
+    const load = (index: number) => {
+      if (!cache.has(index)) {
+        cache.set(
+          index,
+          fetch(config.sources[index].url).then((res) => {
+            if (!res.ok) throw new Error(String(res.status));
+            return res.json();
+          }),
+        );
+      }
+      return cache.get(index)!;
+    };
+
+    const focusCounts = (vote: Vote) => {
+      const index = blocOrder.indexOf(source.focus!);
+      return index === -1 ? null : vote.b[index];
+    };
+
+    const hasActiveFilters = () =>
+      Boolean(search.value.trim() || (positionFilter && positionFilter.value) || (marginFilter && marginFilter.value));
+
+    const clearFilters = () => {
+      search.value = '';
+      if (positionFilter) positionFilter.value = '';
+      if (marginFilter) marginFilter.value = '';
+      render();
+    };
+
+    const renderVote = (vote: Vote) => {
+      const item = el('li', 'vote');
+      const [yes, no, abstention, absent] = vote.totales;
+      const total = Math.max(yes + no + abstention + absent, 1);
+      const detailHref = `${source.votePageBase}?id=${encodeURIComponent(vote.id)}`;
+
+      // Top proportional bar across the card.
+      const bar = el('div', 'vote__bar');
+      bar.setAttribute('aria-hidden', 'true');
+      (
+        [
+          ['si', yes],
+          ['abstencion', abstention],
+          ['no', no],
+          ['ausente', absent],
+        ] as [Position, number][]
+      ).forEach(([key, val]) => {
+        if (val <= 0) return;
+        const seg = el('span', `vote__bar-seg vote__bar-seg--${key}`);
+        seg.style.width = `${(val / total) * 100}%`;
+        bar.append(seg);
+      });
+      item.append(bar);
+
+      const body = el('div', 'vote__body');
+
+      // Header: optional party focus badge + date/session/kind on left, unified segmented tally on right.
+      const top = el('div', 'vote__top');
+      const head = el('div', 'vote__head');
+
+      if (source.focus) {
+        const counts = focusCounts(vote);
+        if (counts) {
+          const { position, divided } = positionOf(counts);
+          const acronym = source.blocs.find((bloc) => bloc.id === source.focus)?.acronym ?? '';
+          const mark = el('span', `vote__focus vote__focus--${position}`);
+          mark.append(el('span', 'vote__focus-label', `${acronym}: ${config.labels[position]}`));
+          if (divided) mark.append(el('span', 'vote__split', `dividido (${counts[0]} sí, ${counts[1]} no, ${counts[2]} abst.)`));
+          head.append(mark);
+        }
+      }
+
+      const time = el('time', 'vote__date', longDate(vote.fecha));
+      time.dateTime = vote.fecha;
+      head.append(time);
+      if (vote.sesion && vote.numero) {
+        head.append(el('span', 'vote__session', `Sesión ${vote.sesion} · v.${vote.numero}`));
+      }
+      head.append(el('span', 'vote__kind', vote.titulo.replace(/\.$/, '')));
+
+      const tally = el('div', 'vote__tally');
+      tally.setAttribute('aria-label', `Total: ${yes} sí, ${no} no, ${abstention} abstenciones, ${absent} no votan`);
+
+      const yesLeads = yes > no;
+      const noLeads = no > yes;
+      const tallyItems: [Position, number, string, boolean][] = [
+        ['si', yes, 'Sí', yesLeads],
+        ['no', no, 'No', noLeads],
+        ['abstencion', abstention, 'Abst.', false],
+        ['ausente', absent, 'Aus.', false],
+      ];
+      for (const [pos, val, short, leads] of tallyItems) {
+        if ((pos === 'abstencion' || pos === 'ausente') && val === 0) continue;
+        const badge = el('span', `vote__count vote__count--${pos}${leads ? ' vote__count--lead' : ''}`);
+        badge.append(el('strong', 'vote__count-num', String(val)), el('span', 'vote__count-label', short));
+        tally.append(badge);
+      }
+      top.append(head, tally);
+      body.append(top);
+
+      const text = el('p', 'vote__text');
+      const textLink = el('a', 'vote__title-link', vote.texto);
+      textLink.href = detailHref;
+      text.append(textLink);
+      body.append(text);
+
+      const part = [vote.subtitulo, vote.punto].filter(Boolean).join(' · ');
+      if (part) body.append(el('p', 'vote__part', part));
+
+      // Party chips grouped by position.
+      interface ChipEntry {
+        bloc: BlocItem;
+        votes: number;
+        split: boolean;
+      }
+      const groups = new Map<Position, ChipEntry[]>();
+      vote.b.forEach((counts, index) => {
+        if (!counts) return;
+        const bloc = source.blocs.find((b) => b.id === blocOrder[index]);
+        if (!bloc) return;
+        const { position, divided } = positionOf(counts);
+        // «Otros» is not a party: its deputies do not split it.
+        const split = divided && bloc.id !== 'otros';
+        const votes = counts[POS_INDEX[position]];
+        groups.set(position, [...(groups.get(position) ?? []), { bloc, votes, split }]);
+      });
+
+      const parties = el('dl', 'vote__parties');
+      for (const position of ORDER) {
+        const entries = groups.get(position);
+        if (!entries) continue;
+        const row = el('div', `vote__row vote__row--${position}`);
+        const dt = el('dt');
+        dt.append(el('span', `vote__pos-badge vote__pos-badge--${position}`, config.labels[position]));
+        const dd = el('dd', 'vote__chips');
+        for (const entry of entries) {
+          const chip = el('span', `vote__chip${entry.split ? ' vote__chip--split' : ''}`);
+          chip.style.borderLeftColor = entry.bloc.color ?? '#666666';
+          chip.append(el('span', 'vote__chip-name', entry.bloc.acronym));
+          if (entry.votes > 0) chip.append(el('span', 'vote__chip-num', String(entry.votes)));
+          if (entry.split) chip.append(el('span', 'vote__chip-split', 'div.'));
+          dd.append(chip);
+        }
+        row.append(dt, dd);
+        parties.append(row);
+      }
+
+      // A secret vote (a «suplicatorio») has the totals and no vote of any deputy.
+      if (groups.size === 0) body.append(el('p', 'vote__part', 'Votación secreta: no hay voto de cada diputado.'));
+      else body.append(parties);
+
+      // Footer with primary CTA to hemicycle detail page + external source link.
+      const foot = el('div', 'vote__foot');
+      const detailLink = el('a', 'vote__detail-link');
+      detailLink.href = detailHref;
+      detailLink.append(cloneIcon(iconHemicycle), el('span', '', 'Ver hemiciclo y diputados'), cloneIcon(iconArrow));
+
+      const extLink = el('a', 'vote__source-link');
+      extLink.href = sourceUrl(source.roman, vote.fecha);
+      extLink.rel = 'noopener';
+      extLink.target = '_blank';
+      extLink.append(el('span', '', 'Fuente: Congreso'), cloneIcon(iconExternal));
+
+      foot.append(detailLink, extLink);
+      body.append(foot);
+      item.append(body);
+      return item;
+    };
+
+    const applyFilters = (votes: Vote[]) => {
+      const query = fold(search.value.trim());
+      const wanted = positionFilter?.value ?? '';
+      const margin = marginFilter?.value ?? '';
+      return votes.filter((vote) => {
+        if (query && !fold(`${vote.titulo} ${vote.texto} ${vote.punto}`).includes(query)) return false;
+        if (margin) {
+          const [yes, no] = vote.totales;
+          if (margin === 'contested' && no === 0) return false;
+          if (margin === 'close' && (no === 0 || Math.abs(yes - no) >= 20)) return false;
+          if (margin === 'rejected' && no <= yes) return false;
+        }
+        if (!wanted) return true;
+        const counts = focusCounts(vote);
+        if (!counts) return false;
+        const { position, divided } = positionOf(counts);
+        return wanted === 'dividido' ? divided : position === wanted;
+      });
+    };
+
+    const showMore = () => {
+      const next = shown.slice(count, count + PAGE);
+      list.append(...next.map(renderVote));
+      count += next.length;
+      more.hidden = count >= shown.length;
+      more.textContent = `Ver ${Math.min(PAGE, shown.length - count)} más`;
+    };
+
+    const render = async () => {
+      const wanted = current;
+      const wantedLabel = source.label;
+      resetBtn.hidden = !hasActiveFilters();
+      status.textContent = `Cargando las votaciones de ${wantedLabel}…`;
+      try {
+        const data = await load(wanted);
+        if (wanted !== current) return;
+        blocOrder = data.bloques;
+        const all = [...data.votaciones].reverse();
+        shown = applyFilters(all);
+        list.replaceChildren();
+        count = 0;
+        status.textContent =
+          shown.length === all.length
+            ? `${all.length} votaciones en ${wantedLabel}, de la más reciente a la más antigua.`
+            : `${shown.length} de ${all.length} votaciones de ${wantedLabel}.`;
+        emptyBox.hidden = shown.length > 0;
+        showMore();
+      } catch {
+        emptyBox.hidden = true;
+        status.textContent = `No se han podido cargar las votaciones de ${wantedLabel}.`;
+      }
+    };
+
+    for (const button of sourceButtons) {
+      button.addEventListener('click', () => {
+        current = Number(button.dataset.source);
+        source = config.sources[current];
+        for (const other of sourceButtons) other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+        render();
+      });
+    }
+    let timer: number | undefined;
+    search.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(render, 200);
+    });
+    positionFilter?.addEventListener('change', render);
+    marginFilter?.addEventListener('change', render);
+    resetBtn.addEventListener('click', clearFilters);
+    resetEmptyBtn.addEventListener('click', clearFilters);
+    more.addEventListener('click', showMore);
+    render();
+  }
+</script>
+
+<style>
+  .votes { min-width: 0; max-width: 100%; }
+  .votes__controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-3); }
+  .votes__years { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 100%; }
+  .pill {
+    min-height: 38px;
+    padding: 6px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pill:hover,
+  .pill:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .pill[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+  .votes__field { flex: 1 1 13rem; min-width: 0; max-width: 22rem; display: flex; flex-direction: column; gap: 4px; font-size: var(--text-xs); font-weight: 800; }
+  .votes__field input,
+  .votes__field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: var(--border-fine) solid var(--color-ink);
+    border-radius: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .votes__field select { align-items: center; }
+
+  .votes__status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .votes__status { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .votes__reset {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .votes__reset[hidden] { display: none; }
+  .votes__reset:hover,
+  .votes__reset:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+
+  .votes__empty {
+    padding: var(--space-5);
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .votes__empty[hidden] { display: none; }
+  .votes__empty p { margin: 0; font-size: var(--text-sm); font-weight: 700; }
+
+  .votes__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+
+  .votes__list :global(.vote) {
+    min-width: 0;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .votes__list :global(.vote__bar) {
+    display: flex;
+    height: 8px;
+    border-bottom: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    overflow: hidden;
+  }
+  .votes__list :global(.vote__bar-seg) { display: block; height: 100%; }
+  .votes__list :global(.vote__bar-seg--si) { background: var(--color-answer-yes); }
+  .votes__list :global(.vote__bar-seg--no) { background: var(--color-answer-no); }
+  .votes__list :global(.vote__bar-seg--abstencion) { background: var(--color-answer-neutral); }
+  .votes__list :global(.vote__bar-seg--ausente) { background: var(--color-paper); }
+
+  .votes__list :global(.vote__body) { min-width: 0; padding: var(--space-3) var(--space-4) var(--space-4); }
+
+  .votes__list :global(.vote__top) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+  .votes__list :global(.vote__head) {
+    flex: 1 1 18rem;
+    min-width: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 10px;
+    margin: 0;
+    font-size: var(--text-xs);
+  }
+  .votes__list :global(.vote__date) { font-weight: 800; }
+  .votes__list :global(.vote__session) { color: var(--color-ink-muted); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .votes__list :global(.vote__kind) { color: var(--color-ink-muted); font-weight: 700; overflow-wrap: anywhere; }
+
+  .votes__list :global(.vote__tally) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    border: var(--border-fine) solid var(--color-ink);
+  }
+  .votes__list :global(.vote__count) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 3px 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .votes__list :global(.vote__count + .vote__count) { border-left: 1px solid var(--color-ink); }
+  .votes__list :global(.vote__count--si) { background: var(--color-answer-yes-soft); color: var(--color-on-answer); }
+  .votes__list :global(.vote__count--si.vote__count--lead) { background: var(--color-answer-yes); color: var(--color-on-answer); }
+  .votes__list :global(.vote__count--no) { background: var(--color-answer-no-soft); color: var(--color-on-answer); }
+  .votes__list :global(.vote__count--no.vote__count--lead) { background: var(--color-answer-no); color: var(--color-on-answer); }
+  .votes__list :global(.vote__count--abstencion) { background: var(--color-answer-neutral); color: var(--color-on-answer); }
+  .votes__list :global(.vote__count--ausente) { background: var(--color-paper); color: var(--color-ink-muted); }
+  .votes__list :global(.vote__count-num) { font-family: var(--font-display); font-size: 1.1875rem; font-weight: 900; line-height: 1; }
+  .votes__list :global(.vote__count-label) { font-size: var(--text-xs); font-weight: 800; }
+
+  .votes__list :global(.vote__focus) { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .votes__list :global(.vote__focus-label) {
+    padding: 2px 8px;
+    border: var(--border-fine) solid var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .votes__list :global(.vote__focus--si .vote__focus-label) { background: var(--color-answer-yes); color: var(--color-on-answer); }
+  .votes__list :global(.vote__focus--no .vote__focus-label) { background: var(--color-answer-no); color: var(--color-on-answer); }
+  .votes__list :global(.vote__focus--abstencion .vote__focus-label) { background: var(--color-answer-neutral); color: var(--color-on-answer); }
+  .votes__list :global(.vote__focus--ausente .vote__focus-label) { border-style: dashed; color: var(--color-ink-muted); }
+  .votes__list :global(.vote__split) { font-size: var(--text-xs); font-weight: 700; }
+
+  .votes__list :global(.vote__text) { margin: 0; font-size: var(--text-md); font-weight: 700; line-height: 1.38; max-width: 78ch; overflow-wrap: anywhere; }
+  .votes__list :global(.vote__title-link) { color: var(--color-ink); text-decoration: none; }
+  .votes__list :global(.vote__title-link:hover),
+  .votes__list :global(.vote__title-link:focus-visible) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .votes__list :global(.vote__part) { margin: 6px 0 0; font-size: var(--text-xs); color: var(--color-ink-muted); overflow-wrap: anywhere; }
+
+  .votes__list :global(.vote__parties) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper)); }
+  .votes__list :global(.vote__row) { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: start; gap: var(--space-2); min-width: 0; }
+  .votes__list :global(.vote__row dt) { margin: 0; }
+  .votes__list :global(.vote__pos-badge) {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 2px 8px;
+    border: var(--border-fine) solid var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .votes__list :global(.vote__pos-badge--si) { background: var(--color-answer-yes); color: var(--color-on-answer); }
+  .votes__list :global(.vote__pos-badge--no) { background: var(--color-answer-no); color: var(--color-on-answer); }
+  .votes__list :global(.vote__pos-badge--abstencion) { background: var(--color-answer-neutral); color: var(--color-on-answer); }
+  .votes__list :global(.vote__pos-badge--ausente) { background: var(--color-paper); color: var(--color-ink-muted); border-style: dashed; }
+
+  .votes__list :global(.vote__chips) { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; min-width: 0; }
+  .votes__list :global(.vote__chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 2px 7px;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 45%, var(--color-paper));
+    border-left-width: 4px;
+    background: var(--color-paper);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .votes__list :global(.vote__chip--split) { border-style: dashed; border-left-style: solid; border-color: var(--color-ink); }
+  .votes__list :global(.vote__chip-name) { overflow-wrap: anywhere; }
+  .votes__list :global(.vote__chip-num) { font-variant-numeric: tabular-nums; color: var(--color-ink-muted); font-weight: 800; flex: none; }
+  .votes__list :global(.vote__chip-split) { font-weight: 900; color: var(--color-ink); flex: none; }
+
+  .votes__list :global(.vote__foot) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
+  }
+  .votes__list :global(.vote__detail-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 5px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .votes__list :global(.vote__detail-link:hover),
+  .votes__list :global(.vote__detail-link:focus-visible) { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .votes__list :global(.vote__source-link) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .votes__list :global(.vote__source-link:hover),
+  .votes__list :global(.vote__source-link:focus-visible) { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  .votes__more {
+    margin-top: var(--space-4);
+    min-height: 40px;
+    padding: 6px 16px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font: inherit;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .votes__more:hover,
+  .votes__more:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  @media (max-width: 640px) {
+    .votes__list :global(.vote__body) { padding: var(--space-3); }
+    .votes__list :global(.vote__row) { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .votes__list :global(.vote__pos-badge) { width: auto; }
+  }
+</style>

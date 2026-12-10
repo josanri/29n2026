@@ -1,0 +1,409 @@
+---
+/**
+ * «Qué votó cada partido» in one legislature of the Congress (`/legislaturas/xv/`): the votes of the plenary,
+ * party by party. Each party links to the program that it took to the election that made this Congress, and to its
+ * own page, where the list of its votes is.
+ * - «Partido a partido»: how often each party voted yes, no or abstention.
+ * - «Con quién vota cada uno»: how often two parties voted the same, in the whole legislature or in one year.
+ * - «Todas las votaciones»: the list, one year at a time (`VoteList`).
+ * The data and how they are counted: `src/lib/congress-votes.ts`, `src/lib/congress-legislatures.ts` and
+ * `scripts/congreso/votaciones.ts`.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Tag from '@/components/ui/Tag.astro';
+import VoteList from '@/components/congress/VoteList.astro';
+import { legislatureVotes, type LegislatureVotes } from '@/lib/congress-votes-data';
+import { legislatureTotals } from '@/lib/congress-totals-data';
+import { agreement, blocSummary } from '@/lib/congress-votes';
+import { unifiedPartyById } from '@/lib/all-parties';
+import { getGeneralElection } from '@/lib/general-election';
+import { formatLongDate, formatNumber } from '@/lib/format';
+import { routes, routesFor } from '@/lib/routes';
+import { fitDescription, fitTitle } from '@/lib/seo';
+import { breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
+
+export function getStaticPaths() {
+  return legislatureVotes.map((legislature) => ({ params: { legislatura: legislature.config.id }, props: { legislature } }));
+}
+
+const { legislature } = Astro.props as { legislature: LegislatureVotes };
+const { config, file, blocs, years } = legislature;
+const votes = file.votaciones;
+const first = votes[0].fecha;
+const last = votes.at(-1)!.fecha;
+const electionPrograms = new Set(getGeneralElection(config.electionId).programs.map((program) => program.id));
+const electionRoutes = routesFor(config.electionId);
+const percent = (part: number, total: number) => (total === 0 ? 0 : (part / total) * 100);
+const pct = (value: number) => `${value.toLocaleString('es-ES', { maximumFractionDigits: 0 })} %`;
+const listText = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} y ${items.at(-1)}` : items.join(''));
+
+// «Otros» is not a party: its deputies are in the note, not in the table.
+const rows = blocs.filter((bloc) => bloc.id !== 'otros').map((bloc) => {
+  const summary = blocSummary(file, bloc.id);
+  const party = bloc.partyId ? unifiedPartyById(bloc.partyId) : undefined;
+  return {
+    bloc,
+    summary,
+    color: party?.color ?? 'var(--color-ink-muted)',
+    partyHref: party ? routes.partyHistory(party.id) : undefined,
+    programHref: bloc.program && electionPrograms.has(bloc.program) ? electionRoutes.party(bloc.program) : undefined,
+    shares: {
+      si: percent(summary.si, summary.votes),
+      no: percent(summary.no, summary.votes),
+      abstencion: percent(summary.abstencion, summary.votes),
+      ausente: percent(summary.ausente, summary.votes),
+    },
+  };
+});
+
+// The steps of the matrix. Two light steps with ink text and two dark steps with paper text: no step is a middle grey,
+// where neither text color has enough contrast, in the light or in the dark theme.
+const STEPS = [
+  { min: 0, mix: 4, label: 'Menos del 20 %' },
+  { min: 20, mix: 14, label: '20–40 %' },
+  { min: 40, mix: 30, label: '40–60 %' },
+  { min: 60, mix: 70, label: '60–80 %', dark: true },
+  { min: 80, mix: 88, label: '80 % o más', dark: true },
+];
+const stepOf = (value: number) => [...STEPS].reverse().find((step) => value >= step.min)!;
+const matrixBlocs = blocs.filter((bloc) => bloc.id !== 'otros');
+const periods = [
+  { id: 'todo', label: 'Toda la legislatura', year: undefined as string | undefined },
+  ...(years.length > 1 ? years.map((year) => ({ id: year, label: year, year })) : []),
+];
+const matrices = periods.map((period) => ({
+  ...period,
+  cells: matrixBlocs.map((a) =>
+    matrixBlocs.map((b) => {
+      if (a.id === b.id) return null;
+      const result = agreement(file, a.id, b.id, period.year);
+      return result ? { value: percent(result.same, result.both), ...result } : null;
+    }),
+  ),
+}));
+
+const sources = years.map((year) => ({
+  label: year,
+  url: routes.legislatureVotesData(config.id, year),
+  votePageBase: routes.legislatureVote(config.id),
+  roman: config.roman,
+  blocs: blocs.map((bloc) => {
+    const party = bloc.partyId ? unifiedPartyById(bloc.partyId) : undefined;
+    return { id: bloc.id, acronym: bloc.acronym, color: party?.color };
+  }),
+}));
+const splitNames = (file.separados ?? []).flatMap((id) => {
+  const bloc = blocs.find((b) => b.id === id);
+  return bloc && bloc.id !== 'otros' ? [bloc.acronym] : [];
+});
+// The legislatures before 2011 have only the totals of each vote (`../[antigua]/index.astro`).
+const otherLegislatures = [...legislatureVotes, ...legislatureTotals].filter((other) => other.config.id !== config.id);
+const title = fitTitle([
+  `Qué votó cada partido: ${config.roman} legislatura (${config.years})`,
+  `Votaciones del Congreso: ${config.roman} legislatura (${config.years})`,
+  `Congreso ${config.roman} legislatura (${config.years})`,
+]);
+const description = fitDescription([
+  `Las ${formatNumber(votes.length)} votaciones del Pleno del Congreso en la ${config.roman} legislatura (${config.years}): qué votó cada partido elegido en ${config.electionLabel} y con quién coincidió.`,
+  `${formatNumber(votes.length)} votaciones del Congreso en la ${config.roman} legislatura (${config.years}), partido a partido y diputado a diputado.`,
+]);
+const structuredData = structuredDataGraph(
+  breadcrumbStructuredData(Astro.site!, [
+    { name: 'Inicio', path: routes.allElections() },
+    { name: 'Legislaturas', path: routes.legislatures() },
+    { name: `${config.roman} legislatura` },
+  ]),
+  resultsDatasetStructuredData(Astro.site!, {
+    name: `Votaciones del Pleno del Congreso de los Diputados (${config.roman} legislatura, ${config.years})`,
+    description,
+    path: routes.legislature(config.id),
+    date: `${first}/${last}`,
+    place: 'España',
+    source: { name: 'Congreso de los Diputados', url: 'https://www.congreso.es/es/opendata/votaciones' },
+    updatedAt: file.descargado,
+    files: years.map((year) => ({ path: routes.legislatureVotesData(config.id, year), format: 'application/json' })),
+  }),
+);
+---
+
+<BaseLayout
+  title={title}
+  hub
+  description={description}
+  structuredData={structuredData}
+>
+  <nav class="container crumbs" aria-label="Estás en">
+    <ol>
+      <li><a href={routes.allElections()}>Inicio</a></li>
+      <li><a href={routes.legislatures()}>Legislaturas</a></li>
+      <li aria-current="page">{config.roman}</li>
+    </ol>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <Tag variant="ink">{config.roman} legislatura · {config.years}</Tag>
+      <h1 class="headline">Qué votó cada partido</h1>
+      <p class="page-hero__lede">
+        Las {formatNumber(votes.length)} votaciones del Pleno del Congreso entre el {formatLongDate(first)} y el {formatLongDate(last)}:
+        el Congreso que salió de {config.electionLabel}. Cada partido enlaza con su programa de entonces, si está analizado, y con su
+        ficha, donde están todas sus votaciones.
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <SectionHeading title="Partido a partido" headingId="partido-a-partido">
+      <p>
+        El voto de cada partido es el que eligió la mayoría de sus diputados. «No votó»: ningún diputado del partido votó.
+        «Dividido»: una parte del partido votó otra cosa (al menos dos diputados y una décima parte de los que votaron).
+      </p>
+    </SectionHeading>
+
+    <ul class="legend" aria-label="Leyenda de las barras">
+      <li><span class="swatch swatch--si"></span>Sí</li>
+      <li><span class="swatch swatch--no"></span>No</li>
+      <li><span class="swatch swatch--abstencion"></span>Abstención</li>
+      <li><span class="swatch swatch--ausente"></span>No votó</li>
+    </ul>
+
+    <div class="table-wrap">
+      <table class="blocs">
+        <caption class="sr-only">Cómo votó cada partido en las votaciones del Pleno de la {config.roman} legislatura</caption>
+        <thead>
+          <tr>
+            <th scope="col">Partido</th>
+            <th scope="col" class="num">Votaciones</th>
+            <th scope="col" class="bar-col">Reparto</th>
+            <th scope="col" class="num">Sí</th>
+            <th scope="col" class="num">No</th>
+            <th scope="col" class="num">Abst.</th>
+            <th scope="col" class="num">No votó</th>
+            <th scope="col" class="num">Dividido</th>
+            <th scope="col">Programa</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row">
+                <span class="dot" style={`--dot:${row.color}`} aria-hidden="true"></span>
+                {row.partyHref ? <a href={`${row.partyHref}#votaciones`}>{row.bloc.acronym}</a> : row.bloc.acronym}
+              </th>
+              <td class="num">{formatNumber(row.summary.votes)}</td>
+              <td class="bar-col">
+                <span class="stack" aria-hidden="true">
+                  {(['si', 'no', 'abstencion', 'ausente'] as const).map((key) => (
+                    <span class={`stack__part stack__part--${key}`} style={`width:${row.shares[key]}%`}></span>
+                  ))}
+                </span>
+              </td>
+              <td class="num">{pct(row.shares.si)}</td>
+              <td class="num">{pct(row.shares.no)}</td>
+              <td class="num">{pct(row.shares.abstencion)}</td>
+              <td class="num">{pct(row.shares.ausente)}</td>
+              <td class="num">{formatNumber(row.summary.divided)}</td>
+              <td>
+                {row.programHref && <a href={row.programHref}>{row.bloc.inList ? `En la lista de ${row.bloc.inList}` : 'Ver programa'}</a>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <SectionHeading title="Con quién vota cada uno" headingId="coincidencias">
+      <p>
+        Cada casilla es el porcentaje de votaciones en las que los dos partidos votaron lo mismo, entre las votaciones en las que
+        votaron los dos. Se lee por filas: el partido de la fila con el de la columna.
+      </p>
+    </SectionHeading>
+
+    {periods.length > 1 && (
+      <div class="periods" role="group" aria-label="Periodo de la tabla de coincidencias">
+        {periods.map((period, index) => (
+          <button type="button" class="pill" data-period={period.id} aria-pressed={index === 0 ? 'true' : 'false'}>{period.label}</button>
+        ))}
+      </div>
+    )}
+    <ul class="legend" aria-label="Leyenda de la tabla">
+      {STEPS.map((step) => (
+        <li><span class="swatch swatch--step" style={`--mix:${step.mix}%`}></span>{step.label}</li>
+      ))}
+    </ul>
+
+    {matrices.map((matrix, index) => (
+      <div class="table-wrap" data-matrix={matrix.id} hidden={index !== 0}>
+        <table class="matrix">
+          <caption class="sr-only">Porcentaje de votaciones en las que dos partidos votaron lo mismo: {matrix.label}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              {matrixBlocs.map((bloc) => <th scope="col"><span>{bloc.acronym}</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {matrixBlocs.map((bloc, row) => (
+              <tr>
+                <th scope="row">{bloc.acronym}</th>
+                {matrix.cells[row].map((cell, col) =>
+                  cell ? (
+                    <td
+                      class:list={['cell', { 'cell--dark': stepOf(cell.value).dark }]}
+                      style={`--mix:${stepOf(cell.value).mix}%`}
+                      title={`${bloc.acronym} y ${matrixBlocs[col].acronym}: lo mismo en ${formatNumber(cell.same)} de ${formatNumber(cell.both)} votaciones`}
+                    >
+                      {Math.round(cell.value)}
+                    </td>
+                  ) : (
+                    <td class="cell cell--empty">–</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+
+    <SectionHeading title="Todas las votaciones" headingId="todas-titulo">
+      <p>Un año cada vez, de la más reciente a la más antigua. Abre cualquier votación para ver el hemiciclo del Congreso y el voto de cada diputado.</p>
+    </SectionHeading>
+    <VoteList sources={sources} labelledBy="todas-titulo" />
+
+    {otherLegislatures.length > 0 && (
+      <nav class="others" aria-labelledby="otras-titulo">
+        <h2 id="otras-titulo">Otras legislaturas</h2>
+        <ul>
+          {otherLegislatures.map((other) => (
+            <li><a href={routes.legislature(other.config.id)}>{other.config.roman} · {other.config.years}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <p class="note">
+      Fuente: <a href="https://www.congreso.es/es/opendata/votaciones" target="_blank" rel="noopener">datos abiertos de votaciones</a> y{' '}
+      <a href="https://www.congreso.es/es/opendata/diputados" target="_blank" rel="noopener">de diputados</a> del Congreso de los Diputados,
+      descargados el {formatLongDate(file.descargado)}. El partido de cada diputado es su grupo parlamentario en cada votación.
+      {splitNames.length > 0 && ` En el Grupo Mixto${config.split.includes('GPlu') ? ' y en el Grupo Plural' : ''}, cada diputado cuenta con el partido de su lista: ${listText(splitNames)}.`}
+      {' '}Un diputado que deja el grupo de su partido cuenta en «Otros»
+      {file.otros && file.otros.length > 0 ? `: ${listText(file.otros.map((deputy) => (deputy.lista ? `${deputy.nombre} (${deputy.lista})` : deputy.nombre)))}.` : '.'}
+      {config.note && ` ${config.note}`}
+      {' '}Solo están las votaciones con el voto de cada diputado en los datos abiertos.
+      {file.soloImagen && file.soloImagen.length > 0 && ` No están las votaciones por llamamiento, como las investiduras, que el Congreso publica solo como imagen (${listText(file.soloImagen.map(formatLongDate))}).`}
+      {' '}No se indica si cada votación salió adelante: algunas necesitan mayoría absoluta y los datos no lo dicen; están los totales.
+      {' '}Datos en JSON por año:{' '}
+      {years.map((year, index) => (
+        <>
+          {index > 0 && ', '}
+          <a href={routes.legislatureVotesData(config.id, year)}>{year}</a>
+        </>
+      ))}.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-period]')];
+  const matrices = [...document.querySelectorAll<HTMLElement>('[data-matrix]')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+      for (const matrix of matrices) matrix.hidden = matrix.dataset.matrix !== button.dataset.period;
+    });
+  }
+</script>
+
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-4) 0 0; padding: 0; list-style: none; font-size: var(--text-xs); font-weight: 700; }
+  .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--color-ink-muted); }
+  .crumbs a { color: var(--color-ink); }
+
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 32px 0 44px; }
+  .page-hero h1 { font-size: clamp(3.25rem, 12vw, 8.5rem); margin: var(--space-4) 0; }
+  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; margin: 0; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0 0 var(--space-3); padding: 0; list-style: none; font-size: var(--text-xs); font-weight: 700; }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { display: inline-block; width: 18px; height: 14px; border: var(--border-fine) solid var(--color-ink); }
+  .swatch--si,
+  .stack__part--si { background: var(--color-ink); }
+  .swatch--no,
+  .stack__part--no { background: repeating-linear-gradient(135deg, var(--color-ink) 0 2px, var(--color-paper) 2px 5px); }
+  .swatch--abstencion,
+  .stack__part--abstencion { background: color-mix(in srgb, var(--color-ink) 22%, var(--color-paper)); }
+  .swatch--ausente,
+  .stack__part--ausente { background: var(--color-paper); }
+  .swatch--step { background: color-mix(in srgb, var(--color-ink) var(--mix), var(--color-paper)); }
+
+  .table-wrap { overflow-x: auto; margin-bottom: var(--space-4); }
+  .table-wrap[hidden] { display: none; }
+  table { border-collapse: collapse; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+  .blocs { width: 100%; min-width: 760px; }
+  .blocs th,
+  .blocs td { padding: 8px 10px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 25%, var(--color-paper)); text-align: left; }
+  .blocs thead th { border-bottom: var(--border-fine) solid var(--color-ink); font-weight: 800; }
+  .blocs tbody th { font-weight: 900; white-space: nowrap; }
+  .blocs a { color: var(--color-ink); font-weight: 800; }
+  .blocs a:hover,
+  .blocs a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .num { text-align: right !important; white-space: nowrap; }
+  .dot { display: inline-block; width: 12px; height: 12px; margin-right: 8px; border-radius: 50%; background: var(--dot); vertical-align: -1px; }
+  .bar-col { width: 30%; min-width: 180px; }
+  .stack { display: flex; height: 18px; border: var(--border-fine) solid var(--color-ink); }
+  .stack__part { display: block; height: 100%; }
+
+  .periods { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .pill {
+    min-height: 38px;
+    padding: 6px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pill:hover,
+  .pill:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .pill[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+
+  .matrix th,
+  .matrix td { padding: 0; text-align: center; }
+  .matrix thead th { height: 9rem; vertical-align: bottom; padding-bottom: 6px; }
+  .matrix thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 800; white-space: nowrap; }
+  .matrix tbody th { padding-right: 10px; text-align: right; font-weight: 800; white-space: nowrap; }
+  .cell {
+    width: 2.75rem;
+    height: 2.4rem;
+    border: 1px solid var(--color-paper);
+    background: color-mix(in srgb, var(--color-ink) var(--mix), var(--color-paper));
+    color: var(--color-ink);
+    font-weight: 800;
+  }
+  .cell--dark { color: var(--color-paper); }
+  .cell--empty { background: var(--color-paper); color: var(--color-ink-muted); }
+
+  .others { margin-top: var(--space-7); }
+  .others h2 { font-size: 1.75rem; margin: 0 0 var(--space-3); }
+  .others ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .others a {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 6px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .others a:hover,
+  .others a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+
+  .note { margin: var(--space-7) 0 var(--space-8); max-width: 72ch; padding-left: 12px; border-left: var(--border-thick) solid var(--color-ink); font-size: var(--text-sm); }
+  .note a { color: var(--color-ink); font-weight: 700; }
+</style>

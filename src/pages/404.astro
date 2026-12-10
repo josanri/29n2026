@@ -91,6 +91,16 @@ const latestGeneral = generalElections[0];
             <span class="nf-card__arrow" aria-hidden="true"><Icon name="arrow-right" inline /></span>
           </a>
         </li>
+        <li>
+          <a class="box box--interactive nf-card" href={routes.legislatures()}>
+            <span class="nf-card__icon" aria-hidden="true"><Icon name="congress" size={22} /></span>
+            <span class="nf-card__body">
+              <strong class="nf-card__title">Legislaturas</strong>
+              <span class="nf-card__desc">Votaciones del Pleno del Congreso desde 1979.</span>
+            </span>
+            <span class="nf-card__arrow" aria-hidden="true"><Icon name="arrow-right" inline /></span>
+          </a>
+        </li>
         {latestGeneral && (
           <li>
             <a class="box box--interactive nf-card" href={latestGeneral.href}>

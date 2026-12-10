@@ -12,6 +12,7 @@ import { siteTests } from '@/lib/tests';
 import { debatesFor } from '@/lib/debates';
 import { isCountActive } from '@/lib/hub';
 import { navIcons } from '@/lib/nav-icons';
+import { legislatureByElectionId } from '@/lib/congress-legislatures';
 
 interface Props {
   /** The main page of Electosfera: the logo goes to `/` and the menu lists the elections. */
@@ -39,7 +40,9 @@ const editionTitle =
     ? 'Municipales'
     : election.kind === 'autonomicas'
       ? election.place
-      : 'Generales';
+      : election.kind === 'europeas'
+        ? 'Europeas'
+        : 'Generales';
 
 const path = Astro.url.pathname;
 // The full menu of a general election (programs, results, polls, debates), or a short menu for an election whose
@@ -104,7 +107,12 @@ const toolLinks = [
   },
 ];
 
-// ---- «Guía»: the dates and how to vote ----
+// ---- «Guía»: the dates, how to vote, and the Congress legislatures ----
+// For 2026, link to the outgoing XV legislature; for past general elections (1979–2023), link to the legislature they produced.
+const electionLegislature =
+  election.id === '2026/generales'
+    ? legislatureByElectionId('2023/generales')
+    : legislatureByElectionId(election.id);
 const guideLinks = [
   {
     href: r.calendar(),
@@ -123,6 +131,24 @@ const guideLinks = [
         },
       ]
     : []),
+  ...(electionLegislature
+    ? [
+        {
+          href: r.legislature(electionLegislature.id),
+          label: 'Votaciones',
+          text: electionLegislature.hasPartyVotes
+            ? `Qué votó cada partido (${electionLegislature.roman}, ${electionLegislature.years})`
+            : `Totales del Pleno (${electionLegislature.roman}, ${electionLegislature.years})`,
+          icon: navIcons.votes,
+        },
+      ]
+    : []),
+  {
+    href: routes.legislatures(),
+    label: 'Legislaturas',
+    text: 'Todas las legislaturas del Congreso, 1979–2026',
+    icon: navIcons.hemicycle,
+  },
   {
     href: r.allElections(),
     label: 'Todas las elecciones',
@@ -196,6 +222,10 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
           <a class="nav__link nav__link--utility" href={routes.allParties()} aria-current={path.startsWith(routes.allParties()) ? 'page' : undefined}>
             <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.programs} />
             Partidos
+          </a>
+          <a class="nav__link" href={routes.legislatures()} aria-current={path.startsWith(routes.legislatures()) ? 'page' : undefined}>
+            <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.hemicycle} />
+            Legislaturas
           </a>
           <a class="nav__link nav__link--archive" href={routes.archive()}>
             <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.archive} />

@@ -5,7 +5,7 @@
  */
 
 /** Type of the election. */
-export type ElectionKind = 'generales' | 'autonomicas' | 'municipales';
+export type ElectionKind = 'generales' | 'autonomicas' | 'municipales' | 'europeas';
 
 /** A proclamation or correction of the official candidacies in the BOE (local PDF path or external BOE URL). */
 export interface CandidaciesDocument {

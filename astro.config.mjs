@@ -198,6 +198,7 @@ export default defineConfig({
       filter: (page) =>
         !isNotIndexablePage(page) &&
         !page.endsWith('/buscar/') &&
+        !page.endsWith('/votacion/') &&
         !page.endsWith('/municipio/') &&
         !page.includes('/design-system') &&
         !page.includes('/datos/medidas/') &&
@@ -214,8 +215,8 @@ export default defineConfig({
             ? 1
             : /^\/2026\/generales\/partidos\/[^/]+\/$/.test(ruta)
               ? 0.9
-              : // Todos los partidos y la historia de cada uno en las generales.
-                /^\/partidos\/(?:[^/]+\/)?$/.test(ruta)
+              : // Todos los partidos, su historia y las legislaturas del Congreso.
+                /^\/(?:partidos|legislaturas)\/(?:[^/]+\/)?$/.test(ruta)
                 ? 0.8
                 : 0.6;
         return item;

@@ -32,6 +32,8 @@ import { breadcrumbStructuredData } from '@/lib/structured-data';
 import type { KeyFinding } from '@/lib/election-data';
 import { getProgramElection } from '@/lib/program-election';
 import { unifiedPartyById } from '@/lib/all-parties';
+import { legislatureByElectionId } from '@/lib/congress-legislatures';
+import { legislatureVotes, legislatureVotesById } from '@/lib/congress-votes-data';
 
 interface Props {
   partyId: string;
@@ -124,6 +126,39 @@ const hasFigures = program.figures.length > 0;
 const hasMoreData = repealingMeasures.length > 0 || pendingMeasures.length > 0 || verbs.verbs.length > 0;
 const documentLabel = isWebProgram ? 'Programa oficial' : isLocalDocument ? 'Descargar programa completo' : 'PDF original';
 
+// Direct link from a general election party program to what that party voted in the following Congress legislature
+// (or the outgoing XV legislature for 2026).
+const unifiedParty = unifiedPartyById(program.id);
+const legislatureAction = (() => {
+  if (election.kind !== 'generales') return null;
+  const fullLeg =
+    ctx.id === '2026/generales'
+      ? legislatureVotesById('xv')
+      : legislatureVotes.find((item) => item.config.electionId === ctx.id);
+  if (fullLeg) {
+    const bloc = fullLeg.blocs.find(
+      (b) =>
+        b.id !== 'otros' &&
+        (b.program === program.id || (b.partyId && (b.partyId === program.id || b.partyId === unifiedParty?.id))),
+    );
+    if (bloc) {
+      return {
+        href: bloc.partyId ? `${routes.partyHistory(bloc.partyId)}#votaciones` : routes.legislature(fullLeg.config.id),
+        label: `Qué votó en la ${fullLeg.config.roman} legislatura (${fullLeg.config.years})`,
+      };
+    }
+    return null;
+  }
+  const totalsLeg = legislatureByElectionId(ctx.id);
+  if (totalsLeg) {
+    return {
+      href: routes.legislature(totalsLeg.id),
+      label: `Votaciones de la ${totalsLeg.roman} legislatura (${totalsLeg.years})`,
+    };
+  }
+  return null;
+})();
+
 // Masculine units ("compromiso", "eje") take "uno": «cada uno con su texto original».
 const eachOne = isMasculineUnit(singular) ? 'cada uno' : 'cada una';
 const documentDate = program.documentDate ? formatLongDate(program.documentDate) : null;
@@ -186,6 +221,11 @@ for (const figure of program.figures) {
       <>
         <UnpublishedNotice program={program} electionId={ctx.id} />
         <div class="container">
+          {legislatureAction && (
+            <div class="hero__actions" style="margin-top: var(--space-5);">
+              <Button variant="ink" href={legislatureAction.href}><Icon name="congress" />{legislatureAction.label}</Button>
+            </div>
+          )}
           <SectionHeading title="Resultados y dónde se presenta">
             <p>Los votos y los escaños de {program.acronym} el {election.shortName} en cada provincia, y las provincias en las que presenta candidatura al Congreso o al Senado.</p>
           </SectionHeading>
@@ -230,8 +270,18 @@ for (const figure of program.figures) {
                     download={isWebProgram ? undefined : downloadFileNames[program.id]}
                   ><Icon name={isLocalDocument ? 'download' : 'external'} />{documentLabel}</Button>
                 )}
+                {program.originalScanUrl && (
+                  <Button
+                    href={program.originalScanUrl}
+                    download
+                    title="El escaneo tal como se recibió, sin cambios y sin capa de texto"
+                  ><Icon name="download" />Escaneo original</Button>
+                )}
                 {ctx.isMunicipal && unifiedPartyById(program.id) && (
                   <Button href={routes.partyHistory(program.id)}><Icon name="clock" />Historial del partido</Button>
+                )}
+                {legislatureAction && (
+                  <Button href={legislatureAction.href}><Icon name="congress" />{legislatureAction.label}</Button>
                 )}
                 {program.summaryUrl && (
                   <Button href={program.summaryUrl} download={summaryDownloadFileName}><Icon name="summary" />Resumen: las 29 medidas</Button>
@@ -241,9 +291,11 @@ for (const figure of program.figures) {
                     href={withBase(program.sourceUrl)}
                     target="_blank"
                     rel="noopener"
-                    title={isLocalDocument ? 'El documento original, en la web del partido' : undefined}
+                    title={program.unofficialSource
+                      ? 'Archivo o web de procedencia (fuera de la web del partido)'
+                      : isLocalDocument ? 'El documento original, en la web del partido' : undefined}
                   ><Icon name="external" />{program.unofficialSource
-                    ? 'Fuente de la copia (no oficial)'
+                    ? 'Procedencia del documento'
                     : isLocalDocument && /\.pdf($|\?)/i.test(program.sourceUrl) ? 'PDF original del partido' : 'Fuente oficial'}</Button>
                 )}
               </div>
@@ -275,6 +327,15 @@ for (const figure of program.figures) {
         >
           <p class="container">{bandSentence}</p>
         </section>
+
+        {program.acknowledgement && (
+          <div class="container notes">
+            <aside class="box notes__body">
+              <strong>Agradecimiento</strong>
+              <p>{program.acknowledgement}</p>
+            </aside>
+          </div>
+        )}
 
         {program.notes.map((note) => (
           <div class="container notes">
@@ -509,7 +570,7 @@ for (const figure of program.figures) {
                 <p>Los votos de {program.acronym} el {election.shortName} de {election.year}, provincia a provincia y municipio a municipio.</p>
               </SectionHeading>
               <Panel>
-                <p><a href={routes.results()}>Ver los resultados de las {election.kind === 'autonomicas' ? `autonómicas de ${election.place}` : 'municipales'} de {election.year}</a></p>
+                <p><a href={routes.results()}>Ver los resultados de las {election.kind === 'autonomicas' ? `autonómicas de ${election.place}` : election.kind === 'europeas' ? 'europeas' : 'municipales'} de {election.year}</a></p>
               </Panel>
             </>
           ) : (

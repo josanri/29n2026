@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HubArchive, { type CatalogElection } from '@/components/hub/HubArchive.astro';
+import HubLegislatures from '@/components/hub/HubLegislatures.astro';
 import HubNext from '@/components/hub/HubNext.astro';
 import HubResults from '@/components/hub/HubResults.astro';
 import HubTimeline from '@/components/hub/HubTimeline.astro';
@@ -125,6 +126,8 @@ const archiveCatalog: CatalogElection[] = existsSync(catalogPath)
     )}
 
     {archived.length > 0 && <HubArchive items={archived} catalog={archiveCatalog} />}
+
+    <HubLegislatures />
   </div>
 </BaseLayout>
 

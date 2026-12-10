@@ -13,6 +13,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AUTONOMOUS_TERRITORIES } from '@/data/archivo/comunidades';
 import { REGIONAL_REFERENDUMS } from '@/data/archivo/referendums-autonomicos';
+import { legislatureByElectionId } from '@/lib/congress-legislatures';
 import type { ElectionSummary } from '@/lib/elections';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { splitBackground } from '@/lib/party-paint';
@@ -119,6 +120,7 @@ const decimal = (value: number) => value.toFixed(1).replace('.', ',');
 
 const leadSeats = lead?.congress ? seatSlices(lead.congress) : null;
 const leadWinner = lead?.congress?.parties[0] ?? null;
+const leadLegislature = lead ? legislatureByElectionId(lead.election.id) : undefined;
 const hasLeadStats = Boolean(
   lead && (lead.election.measures > 0 || lead.election.programs > 0 || lead.election.parties > 0 || lead.election.debates > 0 || lead.congress),
 );
@@ -301,6 +303,7 @@ const hasLedger = tabs.length > 0;
             {lead.election.debates > 0 && <a href={lead.routes.debate()}>Debates</a>}
             <a href={lead.routes.simulator()}>Simulador</a>
             <a href={lead.routes.calendar()}>Calendario</a>
+            {leadLegislature && <a href={lead.routes.legislature(leadLegislature.id)}>Votaciones ({leadLegislature.roman})</a>}
           </nav>
         )}
       </div>
@@ -345,6 +348,7 @@ const hasLedger = tabs.length > 0;
             {older.map(({ election, routes: elRoutes, congress }, index) => {
               const seats = congress ? seatSlices(congress) : null;
               const winner = congress?.parties[0] ?? null;
+              const leg = legislatureByElectionId(election.id);
               const isExtra = index >= VISIBLE_BY_DEFAULT;
               return (
                 <article
@@ -454,6 +458,7 @@ const hasLedger = tabs.length > 0;
                         {election.debates > 0 && <a href={elRoutes.debate()}>Debates</a>}
                         <a href={elRoutes.simulator()}>Simulador</a>
                         <a href={elRoutes.calendar()}>Calendario</a>
+                        {leg && <a href={elRoutes.legislature(leg.id)}>Legislatura {leg.roman}</a>}
                       </nav>
                     )}
                   </div>
