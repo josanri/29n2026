@@ -1,10 +1,34 @@
 {
-  "jxcat": { "script": "extract_junts_2023.py", "pdf": "jxcat-per-catalunya-2023.pdf" },
-  "aragon-existe": { "script": "extract_aragon_existe_2023.py", "pdf": "teruel-existe-programa-23j-2023.pdf" },
-  "upl": { "script": "extract_upl_2023.py", "pdf": "upl-programa-23j-2023.pdf" },
-  "mundo-mas-justo": { "script": "extract_pumj_2023.py", "pdf": "pumj-programa-23j-2023.pdf" },
-  "nc-bc": { "script": "extract_nc_2023.py", "pdf": "ncbc-programa-23j-2023.pdf" },
-  "pdecat-espai-ciu": { "script": "extract_pdecat_2023.py", "pdf": "pdecat-espai-ciu-programa-2023.pdf" },
-  "pacma": { "script": "extract_pacma_2023.py", "pdf": "pacma-programa-2023.pdf" },
-  "soria-ya": { "script": "extract_soria_ya_2023.py", "cache": "soria-ya-programa-web.html" }
+  "jxcat": {
+    "script": "programas/extract_junts_2023.py",
+    "pdf": "jxcat-per-catalunya-2023.pdf"
+  },
+  "aragon-existe": {
+    "script": "programas/extract_aragon_existe_2023.py",
+    "pdf": "teruel-existe-programa-23j-2023.pdf"
+  },
+  "upl": {
+    "script": "programas/extract_upl_2023.py",
+    "pdf": "upl-programa-23j-2023.pdf"
+  },
+  "mundo-mas-justo": {
+    "script": "programas/extract_pumj_2023.py",
+    "pdf": "pumj-programa-23j-2023.pdf"
+  },
+  "nc-bc": {
+    "script": "programas/extract_nc_2023.py",
+    "pdf": "ncbc-programa-23j-2023.pdf"
+  },
+  "pdecat-espai-ciu": {
+    "script": "programas/extract_pdecat_2023.py",
+    "pdf": "pdecat-espai-ciu-programa-2023.pdf"
+  },
+  "pacma": {
+    "script": "programas/extract_pacma_2023.py",
+    "pdf": "pacma-programa-2023.pdf"
+  },
+  "soria-ya": {
+    "script": "programas/extract_soria_ya_2023.py",
+    "cache": "soria-ya-programa-web.html"
+  }
 }

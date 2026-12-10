@@ -1,10 +1,31 @@
 {
-  "cs": { "script": "extract_cs_2015.py", "input": ".cache/2015/fuentes/cs-2015.pdf", "noOutputArg": true },
-  "upyd": { "script": "extract_upyd_2015.py", "pdf": "upyd-mas-espana-20d-2015.pdf" },
-  "pacma": { "script": "extract_pacma_2015.py", "pdf": "pacma-programa-20d-2015.pdf" },
-  "p-lib": { "script": "extract_plib.py", "pdf": "p-lib-80-propuestas-2015.pdf" },
-  "vox": { "script": "extract_vox_2015.py", "pdf": "vox-tu-voz-en-el-congreso-2015.pdf" },
-  "iu": { "script": "extract_iu_2015.py", "pdf": "iu-cuadernos-unidad-popular-2015.pdf" },
-  "eaj-pnv": { "script": "extract_pnv_2015.py", "pdf": "pnv-lehenik-euskadi-2015.pdf" },
-  "eaj-pnv": { "script": "extract_pnv_2015.py", "pdf": "pnv-lehenik-euskadi-2015.pdf" }
+  "cs": {
+    "script": "programas/extract_cs_2015.py",
+    "input": ".cache/2015/fuentes/cs-2015.pdf",
+    "noOutputArg": true
+  },
+  "upyd": {
+    "script": "programas/extract_upyd_2015.py",
+    "pdf": "upyd-mas-espana-20d-2015.pdf"
+  },
+  "pacma": {
+    "script": "programas/extract_pacma_2015.py",
+    "pdf": "pacma-programa-20d-2015.pdf"
+  },
+  "p-lib": {
+    "script": "programas/extract_plib.py",
+    "pdf": "p-lib-80-propuestas-2015.pdf"
+  },
+  "vox": {
+    "script": "programas/extract_vox_2015.py",
+    "pdf": "vox-tu-voz-en-el-congreso-2015.pdf"
+  },
+  "iu": {
+    "script": "programas/extract_iu_2015.py",
+    "pdf": "iu-cuadernos-unidad-popular-2015.pdf"
+  },
+  "eaj-pnv": {
+    "script": "programas/extract_pnv_2015.py",
+    "pdf": "pnv-lehenik-euskadi-2015.pdf"
+  }
 }

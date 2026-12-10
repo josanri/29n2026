@@ -1,45 +1,174 @@
 {
-  "pp": { "script": "extract_pp.py", "pdf": "pp-reconstruccion-nacional.pdf", "enrich": "enrich_pp.py", "raw": "pp_raw.json" },
-  "bng": { "script": "extract_bng.py", "pdf": "bng-xerais-2026.pdf", "enrich": "enrich_bng.py", "raw": "bng_raw.json" },
-  "cc": { "script": "extract_cc.py", "pdf": "cc-defiende-canarias-2026.pdf" },
-  "erc": { "script": "extract_erc.py", "pdf": "erc-programa-electoral-2026.pdf" },
-  "salf": { "script": "extract_salf.py", "pdf": "salf-contrato-electoral-29n.pdf" },
-  "drago-canarias": { "script": "extract_drago_canarias.py", "pdf": "drago-la-esperanza-2026.pdf" },
-  "pfac": { "script": "extract_pfac.py", "pdf": "feministas-al-congreso-2026.pdf" },
-  "mundo-mas-justo": { "script": "extract_mundo_mas_justo.py", "pdf": "mundo-mas-justo-29n-2026.pdf" },
-  "tercera-edad": { "script": "extract_tercera_edad.py", "pdf": "en-accion-3e-2026.pdf" },
-  "podemos": { "script": "extract_podemos.py", "pdf": "podemos-paz-casa-y-trabajo-2026.pdf" },
-  "vox": { "script": "extract_vox.py", "pdf": "vox-es-sentido-comun-2026.pdf" },
-  "pacma": { "script": "extract_pacma.py", "pdf": "pacma-programa-generales-2026.pdf" },
-  "fe-jons": { "script": "extract_fe_jons.py", "pdf": "fe-jons-programa-electoral-2026.pdf" },
-  "pcte": { "script": "extract_pcte.py", "pdf": "pcte-programa-de-lucha-2026.pdf" },
-  "pctg": { "script": "extract_pctg.py", "pdf": "pctg-programa-de-loita-2026.pdf" },
-  "elak-pcte": { "script": "extract_elak.py", "pdf": "elak-borroka-programa-2026.pdf" },
-  "pctc": { "script": "extract_pctc.py", "pdf": "pctc-programa-de-lluita-2026.pdf" },
-  "psoe": { "script": "extract_psoe.py", "pdf": "psoe-la-fuerza-de-seguir-avanzando-2026.pdf" },
-  "convergents": { "script": "extract_convergents.py", "pdf": "convergents-programa-electoral-2026.pdf" },
-  "teruel-existe": { "script": "extract_teruel_existe.py", "pdf": "teruel-existe-programa-29n-2026.pdf" },
-  "compromis": { "script": "extract_compromis.py", "pdf": "compromis-front-valencia-programa-29n-2026.pdf" },
-  "geroa-bai": { "script": "extract_geroa_bai.py", "pdf": "geroa-bai-bases-politicas-29n-2026.pdf" },
-  "upc": { "script": "extract_upc.py", "pdf": "upc-programa-electoral-29n-2026.pdf" },
-  "psc": { "script": "extract_psc.py", "pdf": "psc-la-forca-de-catalunya-2026.pdf" },
-  "lib": { "script": "extract_lib.py", "input": "public/2026/generales/programas" },
-  "d21": { "script": "build_d21.py" },
-  "eh-bildu": { "script": "extract_ehbildu.py", "pdf": "eh-bildu-garantia-y-derechos-2026.pdf" },
-  "fa": { "script": "extract_fa.py", "pdf": "fa-programa-electoral-2026.pdf" },
-  "adelante": { "script": "extract_adelante.py", "noOutputArg": true },
-  "ixlg": { "script": "extract_ixlg.py", "pdf": "ixlg-programa-senado-2026.pdf" },
-  "eguzkilore": { "script": "extract_eguzkilore.py", "cache": "eguzkilore-web.html" },
-  "agenda-valenciana": { "script": "extract_agenda_valenciana.py", "cache": "agenda-valenciana-web.txt" },
-  "fia": { "script": "extract_fia.py" },
-  "alhora": { "script": "extract_alhora.py" },
-  "alantre": { "script": "extract_alantre.py" },
-  "comuns": { "script": "extract_comuns.py", "pdf": "comuns-programa-29n-2026.pdf" },
-  "nex": { "script": "extract_nex.py", "pdf": "nex-programa-generales-29n-2026.pdf" },
-  "junts": { "script": "extract_junts.py", "pdf": "junts-programa-electoral-29n-2026.pdf", "out": "jxcat.json" },
-  "upn": { "script": "extract_upn.py" },
-  "cha-fa": { "script": "extract_cha_fa.py", "pdf": "cha-fa-agenda-aragonesa-2026.pdf" },
-  "formentera-viva": { "script": "extract_formentera_viva.py", "pdf": "formentera-viva-senado-2026.pdf" },
-  "arames": { "script": "extract_arames.py", "pdf": "arames-programa-29n-2026.pdf" },
-  "candidaturas": { "script": "extract_candidaturas.py", "noOutputArg": true }
+  "pp": {
+    "script": "programas/extract_pp.py",
+    "pdf": "pp-reconstruccion-nacional.pdf",
+    "enrich": "programas/enrich_pp.py",
+    "raw": "pp_raw.json"
+  },
+  "bng": {
+    "script": "programas/extract_bng.py",
+    "pdf": "bng-xerais-2026.pdf",
+    "enrich": "programas/enrich_bng.py",
+    "raw": "bng_raw.json"
+  },
+  "cc": {
+    "script": "programas/extract_cc.py",
+    "pdf": "cc-defiende-canarias-2026.pdf"
+  },
+  "erc": {
+    "script": "programas/extract_erc.py",
+    "pdf": "erc-programa-electoral-2026.pdf"
+  },
+  "salf": {
+    "script": "programas/extract_salf.py",
+    "pdf": "salf-contrato-electoral-29n.pdf"
+  },
+  "drago-canarias": {
+    "script": "programas/extract_drago_canarias.py",
+    "pdf": "drago-la-esperanza-2026.pdf"
+  },
+  "pfac": {
+    "script": "programas/extract_pfac.py",
+    "pdf": "feministas-al-congreso-2026.pdf"
+  },
+  "mundo-mas-justo": {
+    "script": "programas/extract_mundo_mas_justo.py",
+    "pdf": "mundo-mas-justo-29n-2026.pdf"
+  },
+  "tercera-edad": {
+    "script": "programas/extract_tercera_edad.py",
+    "pdf": "en-accion-3e-2026.pdf"
+  },
+  "podemos": {
+    "script": "programas/extract_podemos.py",
+    "pdf": "podemos-paz-casa-y-trabajo-2026.pdf"
+  },
+  "vox": {
+    "script": "programas/extract_vox.py",
+    "pdf": "vox-es-sentido-comun-2026.pdf"
+  },
+  "pacma": {
+    "script": "programas/extract_pacma.py",
+    "pdf": "pacma-programa-generales-2026.pdf"
+  },
+  "fe-jons": {
+    "script": "programas/extract_fe_jons.py",
+    "pdf": "fe-jons-programa-electoral-2026.pdf"
+  },
+  "pcte": {
+    "script": "programas/extract_pcte.py",
+    "pdf": "pcte-programa-de-lucha-2026.pdf"
+  },
+  "pctg": {
+    "script": "programas/extract_pctg.py",
+    "pdf": "pctg-programa-de-loita-2026.pdf"
+  },
+  "elak-pcte": {
+    "script": "programas/extract_elak.py",
+    "pdf": "elak-borroka-programa-2026.pdf"
+  },
+  "pctc": {
+    "script": "programas/extract_pctc.py",
+    "pdf": "pctc-programa-de-lluita-2026.pdf"
+  },
+  "psoe": {
+    "script": "programas/extract_psoe.py",
+    "pdf": "psoe-la-fuerza-de-seguir-avanzando-2026.pdf"
+  },
+  "convergents": {
+    "script": "programas/extract_convergents.py",
+    "pdf": "convergents-programa-electoral-2026.pdf"
+  },
+  "teruel-existe": {
+    "script": "programas/extract_teruel_existe.py",
+    "pdf": "teruel-existe-programa-29n-2026.pdf"
+  },
+  "compromis": {
+    "script": "programas/extract_compromis.py",
+    "pdf": "compromis-front-valencia-programa-29n-2026.pdf"
+  },
+  "geroa-bai": {
+    "script": "programas/extract_geroa_bai.py",
+    "pdf": "geroa-bai-bases-politicas-29n-2026.pdf"
+  },
+  "upc": {
+    "script": "programas/extract_upc.py",
+    "pdf": "upc-programa-electoral-29n-2026.pdf"
+  },
+  "psc": {
+    "script": "programas/extract_psc.py",
+    "pdf": "psc-la-forca-de-catalunya-2026.pdf"
+  },
+  "lib": {
+    "script": "programas/extract_lib.py",
+    "input": "public/2026/generales/programas"
+  },
+  "d21": {
+    "script": "programas/build_d21.py"
+  },
+  "eh-bildu": {
+    "script": "programas/extract_ehbildu.py",
+    "pdf": "eh-bildu-garantia-y-derechos-2026.pdf"
+  },
+  "fa": {
+    "script": "programas/extract_fa.py",
+    "pdf": "fa-programa-electoral-2026.pdf"
+  },
+  "adelante": {
+    "script": "programas/extract_adelante.py",
+    "noOutputArg": true
+  },
+  "ixlg": {
+    "script": "programas/extract_ixlg.py",
+    "pdf": "ixlg-programa-senado-2026.pdf"
+  },
+  "eguzkilore": {
+    "script": "programas/extract_eguzkilore.py",
+    "cache": "eguzkilore-web.html"
+  },
+  "agenda-valenciana": {
+    "script": "programas/extract_agenda_valenciana.py",
+    "cache": "agenda-valenciana-web.txt"
+  },
+  "fia": {
+    "script": "programas/extract_fia.py"
+  },
+  "alhora": {
+    "script": "programas/extract_alhora.py"
+  },
+  "alantre": {
+    "script": "programas/extract_alantre.py"
+  },
+  "comuns": {
+    "script": "programas/extract_comuns.py",
+    "pdf": "comuns-programa-29n-2026.pdf"
+  },
+  "nex": {
+    "script": "programas/extract_nex.py",
+    "pdf": "nex-programa-generales-29n-2026.pdf"
+  },
+  "junts": {
+    "script": "programas/extract_junts.py",
+    "pdf": "junts-programa-electoral-29n-2026.pdf",
+    "out": "jxcat.json"
+  },
+  "upn": {
+    "script": "programas/extract_upn.py"
+  },
+  "cha-fa": {
+    "script": "programas/extract_cha_fa.py",
+    "pdf": "cha-fa-agenda-aragonesa-2026.pdf"
+  },
+  "formentera-viva": {
+    "script": "programas/extract_formentera_viva.py",
+    "pdf": "formentera-viva-senado-2026.pdf"
+  },
+  "arames": {
+    "script": "programas/extract_arames.py",
+    "pdf": "arames-programa-29n-2026.pdf"
+  },
+  "candidaturas": {
+    "script": "candidaturas/extract_candidaturas.py",
+    "noOutputArg": true
+  }
 }

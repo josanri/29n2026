@@ -8,7 +8,7 @@
  *   npm run data -- --dry-run [election] <target>        (prints the commands without running them)
  *
  * Targets for an election live in `scripts/data/<election>.json` (e.g. `scripts/data/2026/generales.json`).
- * If a target is not in the manifest, the runner falls back to `scripts/extract_<target>.py`.
+ * If a target is not in the manifest, the runner falls back to `scripts/programas/extract_<target>.py`.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -128,7 +128,7 @@ function main() {
     process.exit(targetId || listOnly ? 0 : 1);
   }
 
-  const target = manifest[targetId] ?? { script: `extract_${targetId.replace(/-/g, '_')}.py` };
+  const target = manifest[targetId] ?? { script: `programas/extract_${targetId.replace(/-/g, '_')}.py` };
   if (!existsSync(join(ROOT, 'scripts', target.script))) {
     console.error(`Unknown target "${targetId}" for ${election} (missing scripts/${target.script}).`);
     console.error(`Run "npm run data -- ${election} --list" to see available targets.`);

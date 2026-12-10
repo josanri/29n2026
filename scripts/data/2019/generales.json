@@ -1,8 +1,27 @@
 {
-  "erc": { "script": "extract_erc_2019.py", "pdf": "erc-programa-elecciones-generales-28a-2019.pdf" },
-  "pacma": { "script": "extract_pacma_2019.py", "pdf": "pacma-reevolucion-28a-2019.pdf" },
-  "vox": { "script": "extract_vox_2019.py", "pdf": "vox-100-medidas-2019.pdf", "noOutputArg": true },
-  "p-lib": { "script": "extract_plib.py", "pdf": "p-lib-80-propuestas-2018.pdf" },
-  "jxcat": { "script": "extract_junts_2019.py", "pdf": "jxcat-programa-28a-2019.pdf" },
-  "eaj-pnv": { "script": "extract_pnv_2019.py", "pdf": "pnv-programa-28a-2019.pdf" }
+  "erc": {
+    "script": "programas/extract_erc_2019.py",
+    "pdf": "erc-programa-elecciones-generales-28a-2019.pdf"
+  },
+  "pacma": {
+    "script": "programas/extract_pacma_2019.py",
+    "pdf": "pacma-reevolucion-28a-2019.pdf"
+  },
+  "vox": {
+    "script": "programas/extract_vox_2019.py",
+    "pdf": "vox-100-medidas-2019.pdf",
+    "noOutputArg": true
+  },
+  "p-lib": {
+    "script": "programas/extract_plib.py",
+    "pdf": "p-lib-80-propuestas-2018.pdf"
+  },
+  "jxcat": {
+    "script": "programas/extract_junts_2019.py",
+    "pdf": "jxcat-programa-28a-2019.pdf"
+  },
+  "eaj-pnv": {
+    "script": "programas/extract_pnv_2019.py",
+    "pdf": "pnv-programa-28a-2019.pdf"
+  }
 }

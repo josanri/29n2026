@@ -26,7 +26,7 @@ Se configuran mediante `resultsConfig.status` en `src/data/<elección>/resultado
 
 ## Captura desde la API oficial
 
-El script `scripts/results_official.ts` (adaptador en `src/lib/results_official.ts`) consulta la API oficial de difusión del Ministerio del Interior y escribe los archivos normalizados en `public/<elección>/resultados/datos/`:
+El script `scripts/resultados/results_official.ts` (adaptador en `src/lib/results_official.ts`) consulta la API oficial de difusión del Ministerio del Interior y escribe los archivos normalizados en `public/<elección>/resultados/datos/`:
 
 ```sh
 # Comprobar conectividad sin escribir archivos

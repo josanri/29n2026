@@ -1,22 +1,22 @@
 {
   "cha": {
-    "script": "extract_cha_2026.py",
+    "script": "programas/extract_cha_2026.py",
     "input": ".cache/2026/autonomicas/aragon/cha-programa-2026.pdf"
   },
   "iu-sumar": {
-    "script": "extract_iu_sumar_2026.py",
+    "script": "programas/extract_iu_sumar_2026.py",
     "input": ".cache/2026/autonomicas/aragon/iu-sumar-programa-2026.pdf"
   },
   "teruel-existe": {
-    "script": "extract_teruel_existe_a_2026.py",
+    "script": "programas/extract_teruel_existe_a_2026.py",
     "input": ".cache/2026/autonomicas/aragon/teruel-existe-programa-2026.pdf"
   },
   "par": {
-    "script": "extract_par_a_2026.py",
+    "script": "programas/extract_par_a_2026.py",
     "input": ".cache/2026/autonomicas/aragon/par-programa-2026.pdf"
   },
   "psoe": {
-    "script": "extract_psoe_ar_2026.py",
+    "script": "programas/extract_psoe_ar_2026.py",
     "input": ".cache/2026/autonomicas/aragon/psoe-programa-2026.pdf"
   }
 }

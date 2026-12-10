@@ -1,18 +1,18 @@
 {
   "psoe": {
-    "script": "extract_psoe_ex_2025.py",
+    "script": "programas/extract_psoe_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/psoe-programa-2025.pdf"
   },
   "unidas-por-extremadura": {
-    "script": "extract_unidas_ex_2025.py",
+    "script": "programas/extract_unidas_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/unidas-programa-2025.pdf"
   },
   "pp": {
-    "script": "extract_pp_ex_2025.py",
+    "script": "programas/extract_pp_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/pp-programa-2025.pdf"
   },
   "vox": {
-    "script": "extract_vox_ex_2025.py",
+    "script": "programas/extract_vox_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/vox-programa-2025.pdf"
   }
 }

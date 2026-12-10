@@ -1,14 +1,14 @@
 {
   "pp": {
-    "script": "extract_pp_historicos.py",
+    "script": "programas/extract_pp_historicos.py",
     "pdf": "cd-programa-1m-1979.pdf"
   },
   "psoe": {
-    "script": "extract_psoe_1979.py",
+    "script": "programas/extract_psoe_1979.py",
     "pdf": "psoe-programa-1m-1979.pdf"
   },
   "pce": {
-    "script": "extract_pce_1979.py",
+    "script": "programas/extract_pce_1979.py",
     "pdf": "pce-programa-1m-1979.pdf"
   }
 }

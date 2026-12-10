@@ -1,22 +1,22 @@
 {
   "psoe": {
-    "script": "extract_psoe_a_2026.py",
+    "script": "programas/extract_psoe_a_2026.py",
     "input": ".cache/2026/autonomicas/andalucia/psoe-programa-2026.pdf"
   },
   "pp": {
-    "script": "extract_pp_a_2026.py",
+    "script": "programas/extract_pp_a_2026.py",
     "input": ".cache/2026/autonomicas/andalucia/pp-programa-2026.pdf"
   },
   "adelante-andalucia": {
-    "script": "extract_adelante_a_2026.py",
+    "script": "programas/extract_adelante_a_2026.py",
     "input": ".cache/2026/autonomicas/andalucia/adelante-programa-2026.pdf"
   },
   "vox": {
-    "script": "extract_vox_a_2026.py",
+    "script": "programas/extract_vox_a_2026.py",
     "input": ".cache/2026/autonomicas/andalucia/vox-programa-2026.pdf"
   },
   "por-andalucia": {
-    "script": "extract_por_andalucia_2026.py",
+    "script": "programas/extract_por_andalucia_2026.py",
     "input": ".cache/2026/autonomicas/andalucia/por-andalucia-programa-2026.pdf"
   }
 }
