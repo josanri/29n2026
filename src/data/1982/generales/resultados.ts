@@ -10,6 +10,8 @@ export const resultsConfig = {
   municipalMapUrl: '/mapas/municipios/{provincia}.json',
   refreshSeconds: 60,
   source: { name: 'Ministerio del Interior', url: OFFICIAL_RESULTS_SITE },
+  /** El mapa por sección censal y mesa (`npm run mapas:mesas:publicar`): solo el Congreso, sin datos por mesa del Senado. */
+  mesaMap: { congreso: '02198210' },
 } as const;
 
 export const constituencySeats: Record<string, number> = {"10":5,"11":8,"12":5,"13":5,"14":7,"15":9,"16":4,"17":5,"18":7,"19":3,"20":7,"21":5,"22":3,"23":7,"24":6,"25":4,"26":4,"27":5,"28":32,"29":8,"30":8,"31":5,"32":5,"33":10,"34":3,"35":6,"36":8,"37":4,"38":7,"39":5,"40":3,"41":12,"42":3,"43":5,"44":3,"45":5,"46":15,"47":5,"48":10,"49":4,"50":8,"51":1,"52":1,"04":5,"07":6,"02":4,"05":3,"09":4,"08":33,"06":7,"01":4,"03":9};

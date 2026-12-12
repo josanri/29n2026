@@ -255,15 +255,19 @@ export const MESA_IMAGE_EVENT = 'territorio:imagen';
 export interface MesaImage {
   /** The shapes of the map as the reader sees them, with no OSM tiles and no paper (transparent). */
   image: HTMLCanvasElement;
+  /**
+   * The same picture with each shape in its own solid color: #000001 is the first shape, #000002 the second… (0 and a
+   * transparent pixel: no shape). The video and the GIF show the shapes one by one with it.
+   */
+  order?: HTMLCanvasElement;
   /** The legend of the map, as the image of the map draws it. */
   legend: import('./map-image').MapLegendItem[];
   /** «Partido más votado», «PP contra PSOE»… */
   title: string;
   /** What one shape of the image is. */
   unit: 'municipios' | 'secciones censales';
-  /** The election of the map («Congreso · julio de 2023»), and if it is not the election of the page («Histórico»). */
+  /** The election of the map: «Congreso · julio de 2023». */
   election: string;
-  otherElection: boolean;
 }
 export interface MesaImageRequest {
   reply: (image: Promise<MesaImage | null>) => void;

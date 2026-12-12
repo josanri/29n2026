@@ -82,10 +82,11 @@ export interface MapImageInput {
   outline?: { d: string; evenOdd?: boolean };
   /**
    * A map that is already an image, drawn in place of `shapes` (which is then empty): the map on OpenStreetMap, with
-   * its shapes and no tiles, on a transparent background. `viewBox` is then its size in pixels. The video shows it
-   * from west to east.
+   * its shapes and no tiles, on a transparent background. `viewBox` is then its size in pixels. With `order` (the
+   * same picture with each shape in its own color, #000001, #000002…), the video fills in the shapes one by one from
+   * west to east, as with `shapes`; without it, the picture shows from west to east.
    */
-  raster?: { image: CanvasImageSource; width: number; height: number };
+  raster?: { image: CanvasImageSource; width: number; height: number; order?: CanvasImageSource };
   legend: MapLegendItem[];
   /** The source of the data, in the band. */
   source: string;
@@ -150,6 +151,73 @@ const pathsOf = (input: MapImageInput) => {
     pathCache.set(input, paths);
   }
   return paths;
+};
+
+/**
+ * The frames of a raster map with `order`, at one size: the colors of the picture, and the time at which each pixel
+ * starts to show (the time of its shape, by the center of the shape from west to east, as `startTimes`). A frame only
+ * changes the alpha of each pixel.
+ */
+type RasterFrames = { width: number; height: number; colors: Uint8ClampedArray; starts: Float32Array; frame: ImageData; canvas: HTMLCanvasElement };
+const rasterCache = new WeakMap<MapImageInput, RasterFrames>();
+const rasterFramesOf = (input: MapImageInput, width: number, height: number): RasterFrames | null => {
+  const raster = input.raster;
+  if (!raster?.order || width < 1 || height < 1) return null;
+  const cached = rasterCache.get(input);
+  if (cached && cached.width === width && cached.height === height) return cached;
+  const read = (source: CanvasImageSource, smooth: boolean) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    ctx.imageSmoothingEnabled = smooth;
+    if (smooth) ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(source, 0, 0, width, height);
+    return ctx.getImageData(0, 0, width, height).data;
+  };
+  const colors = read(raster.image, true);
+  // The order is read with no smoothing: a mixed color would be another shape.
+  const order = read(raster.order, false);
+  const count = width * height;
+  const shapeOf = new Uint32Array(count);
+  const sums = new Map<number, { x: number; n: number }>();
+  for (let i = 0; i < count; i += 1) {
+    if (order[i * 4 + 3] < 255) continue;
+    const id = (order[i * 4] << 16) | (order[i * 4 + 1] << 8) | order[i * 4 + 2];
+    if (!id) continue;
+    shapeOf[i] = id;
+    const sum = sums.get(id) ?? sums.set(id, { x: 0, n: 0 }).get(id)!;
+    sum.x += i % width;
+    sum.n += 1;
+  }
+  const centers = new Map([...sums].map(([id, sum]) => [id, sum.x / sum.n]));
+  const xs = [...centers.values()];
+  const min = xs.length ? Math.min(...xs) : 0;
+  const span = (xs.length ? Math.max(...xs) : width) - min || 1;
+  const starts = new Float32Array(count);
+  for (let i = 0; i < count; i += 1) {
+    // A pixel of no shape (a line, an edge) starts with the place under it, by its own position.
+    const center = shapeOf[i] ? centers.get(shapeOf[i])! : i % width;
+    starts[i] = INTRO + SWEEP * clamp01((center - min) / span);
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const frame = new ImageData(new Uint8ClampedArray(colors), width, height);
+  const frames = { width, height, colors, starts, frame, canvas };
+  rasterCache.set(input, frames);
+  return frames;
+};
+/** One frame of a raster map with `order`: each pixel at the alpha of its shape at `time`. */
+const drawRasterFrame = (frames: RasterFrames, time: number) => {
+  const { colors, starts, frame, canvas } = frames;
+  const alpha = frame.data;
+  for (let i = 0, p = 3; i < starts.length; i += 1, p += 4) {
+    const shown = time <= starts[i] ? 0 : time >= starts[i] + APPEAR ? 1 : easeOutCubic((time - starts[i]) / APPEAR);
+    alpha[p] = colors[p] * shown;
+  }
+  canvas.getContext('2d')!.putImageData(frame, 0, 0);
+  return canvas;
 };
 
 type Offset = { dx: number; dy: number };
@@ -476,7 +544,13 @@ export const drawMapImage = (canvas: HTMLCanvasElement, input: MapImageInput, ti
   /** The transform of the map, moved by the offset of a place or a frame that a tall image stacks. */
   const place = (offset: Offset) => ctx.setTransform(s, 0, 0, s, ox + offset.dx * s, oy + offset.dy * s);
   place(NO_OFFSET);
-  if (input.raster) {
+  // With `order`, the final image takes the same pixels as the frames of the video: the last frame and the still image
+  // are the same, so a GIF does not jump when it starts again.
+  const frames = input.raster ? rasterFramesOf(input, Math.round(input.raster.width * s), Math.round(input.raster.height * s)) : null;
+  if (input.raster && frames) {
+    // The shapes one by one, from west to east.
+    ctx.drawImage(drawRasterFrame(frames, time), 0, 0, input.raster.width, input.raster.height);
+  } else if (input.raster) {
     const { image, width, height } = input.raster;
     const shown = Number.isFinite(time) ? clamp01((time - INTRO) / (SWEEP + APPEAR)) : 1;
     if (shown > 0) {

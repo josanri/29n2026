@@ -12,7 +12,7 @@ Steps (each one is skipped when its output is newer than its input; `--forzar` b
   5. `elecciones/index.json` and the page
 
 Files: 1 for each election (about 1 MB) plus the packs of each seccionado year; every file under 25 MiB (Cloudflare
-static assets). With the default tolerance, 3 seccionado years cover all elections. The base map is separate:
+static assets). With the default tolerance, 4 seccionado years cover all elections. The base map is separate:
 `fondo.py`.
 
 Requirements:
@@ -22,7 +22,7 @@ Requirements:
   - tippecanoe 2.x in WSL (Ubuntu). Without sudo: `apt-get download tippecanoe && dpkg -x tippecanoe_*.deb root` in
     `~/tools/tippe` (or set `TIPPECANOE_DIR`)
 
-    python scripts/mapas/mesas/build.py [--tolerancia 1.5] [--forzar]
+    python scripts/mapas/mesas/build.py [--tolerancia 1.2] [--forzar]
     node scripts/mapas/mesas/serve.mjs          (http://127.0.0.1:8767/)
 """
 import argparse
@@ -142,7 +142,7 @@ def choose(table, tolerance):
 
 def main():
     parser = argparse.ArgumentParser(description="Construye el mapa por mesas de todas las elecciones.")
-    parser.add_argument("--tolerancia", type=float, default=1.5, help="Puntos de cobertura que se aceptan perder para compartir geometría.")
+    parser.add_argument("--tolerancia", type=float, default=1.2, help="Puntos de cobertura que se aceptan perder para compartir geometría.")
     parser.add_argument("--forzar", action="store_true")
     args = parser.parse_args()
     os.makedirs(SITE, exist_ok=True)
@@ -195,6 +195,11 @@ def main():
         with gzip.open(os.path.join(SITE, "elecciones", f"{eid}.json.gz"), "rt", encoding="utf-8") as source:
             data = json.load(source)
         year = chosen[eid]
+        # Sections of the INE map that Infoelectoral has no row for (it numbers some sections differently): the page
+        # paints them with the result of their town, so no shape stays empty.
+        rows = set(data["s"])
+        rows_towns = {code[:5] for code in rows}
+        without_rows = sorted(c for c in ine_codes(year) if c not in rows and c[:5] in rows_towns)
         index.append({
             "id": eid,
             "titulo": data["titulo"],
@@ -202,6 +207,7 @@ def main():
             "seccionado": year,
             "geometria": f"geo-{year}",
             "cobertura": round(table[eid][year], 1),
+            "sinFila": without_rows,
         })
     with open(os.path.join(SITE, "elecciones", "index.json"), "w", encoding="utf-8") as target:
         json.dump(index, target, ensure_ascii=False, separators=(",", ":"))

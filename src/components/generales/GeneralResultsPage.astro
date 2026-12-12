@@ -20,9 +20,9 @@ import ShareIcon from '@/components/simulator/ShareIcon.astro';
 import { IMAGE_FORMATS } from '@/lib/simulator-image';
 import { geography } from '@/lib/geography';
 import { DUO_FOOT_BAND, duoGradientId, duoPairs } from '@/lib/party-paint';
-import { DEFAULT_ELECTION_ID, withElectionBase } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, routesFor, withElectionBase } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
-import { getGeneralElection } from '@/lib/general-election';
+import { HISTORICAL_ELECTION_IDS, getGeneralElection, type GeneralResultsConfig } from '@/lib/general-election';
 import { generalResultsAnswer } from '@/lib/results-answer';
 import { INFOELECTORAL_LICENSE, resultsDatasetStructuredData } from '@/lib/structured-data';
 
@@ -85,6 +85,13 @@ const provinceList = Object.keys(constituencySeats)
   .map((code) => ({ code, name: names[code], seats: constituencySeats[code] }));
 
 const isComingSoon = resultsConfig.status === 'proximamente';
+// «Histórico» of the map by mesa: every general election with that map, and its results page.
+const mesaHistory = resultsConfig.mesaMap
+  ? (['2023/generales', ...HISTORICAL_ELECTION_IDS] as const).flatMap((id) => {
+      const mesaMap = (getGeneralElection(id).results.config as GeneralResultsConfig).mesaMap;
+      return mesaMap ? [{ period: mesaMap.congreso.slice(2), url: routesFor(id).results() }] : [];
+    })
+  : [];
 const hasPublicFile = (url: string) => Boolean(url) && existsSync(join(process.cwd(), 'public', ...url.split('/')));
 const hasEvolutionFile = !isComingSoon && hasPublicFile(withBase(resultsConfig.evolutionFeedUrl));
 // A past election (not the one of the site now) is an archive: its texts speak in the past, with no «tonight».
@@ -386,25 +393,26 @@ const duos = duoPairs(resultsParties);
 
       <!-- One map for the drill-down: Spain, then the municipalities of the province. The button and breadcrumb go back. -->
       <section class="explore" id="explore" aria-labelledby="explore-title">
-        <div class="explore__head explore__head--studio">
-          <div class="explore__head-main">
-            <h2 class="explore__title" id="explore-title">Por territorio</h2>
+        <div class="explore__head explore__head--split">
+          <h2 class="explore__title" id="explore-title">Por territorio</h2>
+          <div class="explore__controls">
+            <div class="explore__nav">
+              <button type="button" id="explore-back" class="explore__back" hidden aria-label="Volver a España">
+                <Icon name="arrow-left" size={16} />
+                <span class="explore__back-text">Volver</span>
+                <span class="sr-only" id="explore-back-label">Volver a España</span>
+              </button>
+              <nav class="explore__crumbs" aria-label="Territorio que ves"><ol class="crumbs" id="crumbs"></ol></nav>
+            </div>
             <div class="chamber-switch" role="group" aria-label="Cámara que ves en el mapa y en la tabla" data-switch="territory" hidden={!hasSenate}>
               <button type="button" class="chamber-switch__btn" data-chamber="congreso" aria-pressed="true">Congreso</button>
               <button type="button" class="chamber-switch__btn" data-chamber="senado" aria-pressed="false">Senado</button>
             </div>
-            <Button size="sm" id="explore-back" class="explore__back" hidden><Icon name="arrow-left" inline /> <span id="explore-back-label">Volver a España</span></Button>
-            <nav aria-label="Territorio que ves"><ol class="crumbs" id="crumbs"></ol></nav>
-          </div>
-          <div class="explore__head-actions">
-            <!-- The image of the map: the same dialog as the one of the simulator (PNG, video or GIF). -->
-            <Button size="sm" class="map-export-open" data-map-export-open aria-haspopup="dialog" aria-label="Compartir el mapa como imagen o vídeo">
-              <ShareIcon name="share" /><span>Compartir</span>
-            </Button>
           </div>
         </div>
         <div class="grid grid--map explore__grid">
           <Panel class="map-panel">
+            <div class="map-panel__sticky">
             <p class="map-status" id="map-status"></p>
             <!-- Map toolbar: «Colorear por» (+ conditional Partido / Duelo) on the left, «Histórico» (from MesaMap) on the right. -->
             <div class="map-toolbar">
@@ -432,17 +440,22 @@ const duos = duoPairs(resultsParties);
                     <!-- Two lists of parties: each side adds the votes of its parties, and the map colors the side with more. -->
                     <div class="duel" role="group" aria-labelledby="duel-label">
                       <details class="duel__pick" data-duel="a">
-                        <summary><span class="duel__swatch" title="Color del bando en el mapa" aria-hidden="true"></span><span class="duel__names">Primer bando</span></summary>
+                        <summary><span class="duel__names">Primer bando</span></summary>
                         <div class="duel__list" role="group" aria-label="Partidos del primer bando"></div>
                       </details>
                       <span class="duel__vs">contra</span>
                       <details class="duel__pick" data-duel="b">
-                        <summary><span class="duel__swatch" title="Color del bando en el mapa" aria-hidden="true"></span><span class="duel__names">Segundo bando</span></summary>
+                        <summary><span class="duel__names">Segundo bando</span></summary>
                         <div class="duel__list" role="group" aria-label="Partidos del segundo bando"></div>
                       </details>
                     </div>
                   </div>
                 )}
+              </div>
+              <div class="map-toolbar__end">
+                <Button size="sm" class="map-export-open" data-map-export-open aria-haspopup="dialog" aria-label="Compartir el mapa como imagen o vídeo">
+                  <ShareIcon name="share" /><span>Compartir</span>
+                </Button>
               </div>
             </div>
             <div id="spain-map">
@@ -475,11 +488,12 @@ const duos = duoPairs(resultsParties);
             <!-- The same map on OpenStreetMap, by town and by census section, when the browser and OSM allow it. It follows the
                  switch, «Colorear por», the search and the selects of this section; the SVG maps above are its fallback. -->
             {resultsConfig.mesaMap && (
-              <MesaMap elections={resultsConfig.mesaMap} partyNames={Object.fromEntries(resultsParties.map((party) => [party.id, party.acronym]))} />
+              <MesaMap elections={resultsConfig.mesaMap} history={mesaHistory} partyNames={Object.fromEntries(resultsParties.map((party) => [party.id, party.acronym]))} />
             )}
             <p class="town-map__status" id="town-map-status" role="status"></p>
             <ul class="map-legend" id="map-legend" aria-label="Leyenda del mapa"></ul>
             <p class="map-hint" id="map-hint">Pulsa una provincia para ver sus municipios.</p>
+            </div>
           </Panel>
 
           <Panel class="table-panel inspector-panel">
@@ -1399,8 +1413,6 @@ const duos = duoPairs(resultsParties);
    * side only. After that a side can be empty: the map then asks for a party (no party comes back by itself).
    */
   let duelStarted = false;
-  /** The colors that the map gives to the two sides (`territorio:duelo`): the swatches show the same colors. */
-  let duelColors: { a: string; b: string } | null = null;
   /** The list of the last `fillDuel`: a change of a side fills the lists again with it. */
   let duelParties: PartyResult[] = [];
   const fillDuel = (list: PartyResult[]) => {
@@ -1434,14 +1446,12 @@ const duos = duoPairs(resultsParties);
         input.disabled = other.includes(input.value);
         input.checked = !input.disabled && side.includes(input.value);
       }
-      // Each party with its own color; the larger swatch in front is the color of the side on the map.
+      // Each party with its own color: the map colors each place with the strongest party of the side that wins.
       picker.querySelector('.duel__names')!.innerHTML = side.length
         ? side
             .map((id) => `<span class="duel__party"><span class="duel__party-swatch" style="background:${bgOf(id)}" aria-hidden="true"></span>${escapeHtml(colorParties.get(id)?.acronym ?? id)}</span>`)
             .join('<span class="duel__plus">+</span>')
         : 'Elige partidos';
-      const color = side.length ? (duelColors?.[isA ? 'a' : 'b'] ?? bgOf(side[0])) : 'transparent';
-      picker.querySelector<HTMLElement>('.duel__swatch')!.style.background = color;
     }
   };
   /** In a province, with a comparison with 2023 chosen in Spain: the seats or the share of the party there, against 2023. */
@@ -2075,7 +2085,10 @@ const duos = duoPairs(resultsParties);
     $('#towns-map').hidden = !selected;
     backButton.hidden = !selected;
     if (selected) {
-      $('#explore-back-label').textContent = selectedTown ? `Volver a ${data.names[selected]}` : 'Volver a España';
+      const backLabel = selectedTown ? `Volver a ${data.names[selected]}` : 'Volver a España';
+      $('#explore-back-label').textContent = backLabel;
+      backButton.setAttribute('aria-label', backLabel);
+      backButton.title = backLabel;
     }
     const crumbs: { label: string; go?: string }[] = [{ label: 'España', go: 'spain' }];
 
@@ -2611,10 +2624,10 @@ const duos = duoPairs(resultsParties);
     if (!shot) return null;
     const townName = selectedTown ? townMaps.get(selected)?.municipios.find((town) => town.codigo === selectedTown)?.nombre : undefined;
     const placeName = townName ?? (selected ? data.names[selected] : 'España');
-    const [chamberName, electionName] = shot.election.split(' · ');
-    const subtitle = `${placeName}, por ${shot.unit}${shot.otherElection ? ` · Elecciones de ${electionName}` : ''}`;
+    const chamberName = shot.election.split(' · ')[0];
+    const subtitle = `${placeName}, por ${shot.unit}`;
     return {
-      kicker: `Resultados · ${chamberName} · ${shot.otherElection ? electionName : data.electionName}`,
+      kicker: `Resultados · ${chamberName} · ${data.electionName}`,
       defaultTitle: shot.title,
       subtitle,
       viewBox: { x: 0, y: 0, width: shot.image.width, height: shot.image.height },
@@ -2622,12 +2635,12 @@ const duos = duoPairs(resultsParties);
       shapes: [],
       frames: [],
       texts: [],
-      raster: { image: shot.image, width: shot.image.width, height: shot.image.height },
+      raster: { image: shot.image, width: shot.image.width, height: shot.image.height, order: shot.order },
       legend: shot.legend,
       source: 'Ministerio del Interior, por mesa · INE, secciones censales',
       brand: SITE_NAME,
       address: `${location.host.replace(/^www\./, '')}${location.pathname}`.replace(/\/$/, ''),
-      fileSlug: slug(`${placeName}-${shot.title}-${shot.unit}${shot.otherElection ? `-${electionName}` : ''}`).slice(0, 80),
+      fileSlug: slug(`${placeName}-${shot.title}-${shot.unit}`).slice(0, 80),
       shareText: `${shot.title} · ${subtitle}`,
     };
   };
@@ -3199,13 +3212,22 @@ const duos = duoPairs(resultsParties);
     }
     selectTown(town);
   });
-  // The map colors each side of «Duelo» with its strongest party (or another color if the two are alike).
-  explore.addEventListener('territorio:duelo', (event) => {
-    duelColors = (event as CustomEvent<{ a: string; b: string }>).detail;
-    for (const picker of document.querySelectorAll<HTMLDetailsElement>('.duel__pick')) {
-      const side = picker.dataset.duel === 'a' ? duelA : duelB;
-      if (side.length) picker.querySelector<HTMLElement>('.duel__swatch')!.style.background = duelColors[picker.dataset.duel === 'a' ? 'a' : 'b'];
+  // From «Histórico»: the map gives «Colorear por» of the page before. A party or an option that this election does not
+  // have falls back to the default of the page (`fillDuel`, `fillColorOptions`).
+  explore.addEventListener('territorio:color', (event) => {
+    const { metric, party, duel } = (event as CustomEvent<{ metric: string; party: string; duel?: { a: string[]; b: string[] } }>).detail;
+    if (duel) {
+      // A side with none of its parties in this election gets the default party again (`fillDuel`).
+      duelA = duel.a;
+      duelB = duel.b;
+      duelStarted = false;
     }
+    if (party) mapColorBy = party;
+    const select = $<HTMLSelectElement>('#map-metric');
+    const option = [...select.options].find((item) => item.value === metric && !item.disabled && !item.hidden);
+    if (!option || select.value === metric) return render();
+    select.value = metric;
+    select.dispatchEvent(new Event('change'));
   });
   // A click outside a list of «Duelo» closes it.
   document.addEventListener('click', (event) => {
@@ -3221,7 +3243,6 @@ const duos = duoPairs(resultsParties);
       const next = input.checked ? [...list, input.value] : list.filter((id) => id !== input.value);
       if (picker.dataset.duel === 'a') duelA = next;
       else duelB = next;
-      duelColors = null;
       fillDuel(duelParties);
       announceTerritory();
     });
@@ -4089,7 +4110,21 @@ const duos = duoPairs(resultsParties);
     gap: var(--space-2) var(--space-4);
     margin-bottom: var(--space-3);
   }
-  .map-toolbar:not(:has(> :not([hidden]))) { display: none; }
+  .map-toolbar__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .map-toolbar__end :global(.map-export-open) {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 0.9375rem;
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+  }
+  .map-toolbar__end :global(.map-export-open:hover) { background: var(--color-ink); color: var(--color-paper); }
+  .map-toolbar__end :global(.map-export-open .share-icon) { width: 16px; height: 16px; }
   .district-color[hidden] { display: none; }
   /* Inline controls: «Color», plus conditional «Partido» or «Duelo», wrapping cleanly left-aligned. */
   .district-color {
@@ -4123,10 +4158,9 @@ const duos = duoPairs(resultsParties);
   }
   .duel__pick summary::-webkit-details-marker { display: none; }
   .duel__pick summary:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
-  .duel__swatch { flex: none; width: 18px; height: 18px; border: 2px solid var(--color-ink); }
   .duel__names { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .duel__names :global(.duel__party) { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-  .duel__names :global(.duel__party-swatch) { width: 10px; height: 10px; border: 1px solid var(--color-ink); }
+  .duel__names :global(.duel__party-swatch) { width: 14px; height: 14px; border: 1px solid var(--color-ink); }
   .duel__names :global(.duel__plus) { font-weight: 400; }
   .duel__list {
     position: absolute;
@@ -4506,49 +4540,72 @@ const duos = duoPairs(resultsParties);
     .parties :global(.pct__votes) { display: block; font-size: 0.8125rem; }
   }
 
-  /* «Por territorio»: the heading, the breadcrumb, search + share, then the 65/35 Cartographic Studio. */
+  /* «Por territorio»: the heading on the left, the location trail and chamber switch aligned on the right. */
   .explore { margin-top: var(--space-8); scroll-margin-top: 92px; }
   .explore__title { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; scroll-margin-top: 92px; }
   .explore__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
-  .explore__head--studio { justify-content: space-between; gap: var(--space-3) var(--space-4); }
-  .explore__head-main { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
-  .explore__head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-  .explore__head-actions :global(.map-export-open) { min-height: 44px; padding: 0 14px; font-size: 0.9375rem; }
-  .explore__head-actions :global(.map-export-open .share-icon) { width: 17px; height: 17px; }
-  .explore :global(.explore__back[hidden]) { display: none; }
-  /* Congreso | Senado: two buttons in one frame; the pressed one is ink on paper reversed. */
-  .chamber-switch { display: inline-flex; border: 2px solid var(--color-ink); }
+  .explore__head--split { justify-content: space-between; gap: var(--space-3) var(--space-4); }
+  .explore__controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); margin-left: auto; }
+  .explore__nav {
+    display: inline-flex;
+    align-items: stretch;
+    min-height: 44px;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .explore__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border: 0;
+    border-right: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 800 0.9375rem var(--font-body);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .explore__back[hidden] { display: none; }
+  .explore__back:hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .explore__back:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
+  .explore__crumbs { display: flex; align-items: center; padding: 0 12px; }
+  @media (max-width: 640px) {
+    .explore__controls { margin-left: 0; justify-content: flex-start; width: 100%; }
+  }
+  /* Congreso | Senado: two buttons in one thick square frame matching `.explore__nav`; pressed is ink on paper. */
+  .chamber-switch { display: inline-flex; min-height: 44px; border: var(--border-thick) solid var(--color-ink); background: var(--color-paper); }
   .chamber-switch[hidden],
   .sections__head[hidden] { display: none; }
   .chamber-switch__btn {
-    min-height: 44px;
+    min-height: 38px;
     padding: 0 var(--space-4);
     border: 0;
     background: var(--color-paper);
     color: var(--color-ink);
-    font: 700 1rem var(--font-body);
+    font: 800 0.9375rem var(--font-body);
     cursor: pointer;
   }
-  .chamber-switch__btn + .chamber-switch__btn { border-left: 2px solid var(--color-ink); }
+  .chamber-switch__btn + .chamber-switch__btn { border-left: var(--border-fine) solid var(--color-ink); }
   .chamber-switch__btn[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
   .chamber-switch__btn:not([aria-pressed='true']):hover { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .chamber-switch__btn:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
-  .crumbs { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: 1.1875rem; }
+  .chamber-switch__btn:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin: 0; padding: 0; list-style: none; font-size: 0.9375rem; line-height: 1.2; }
   .crumbs :global(li) { display: flex; align-items: center; }
-  .crumbs :global(li + li)::before { content: '›'; margin: 0 8px; font-weight: 700; }
+  .crumbs :global(li + li)::before { content: '›'; margin: 0 7px; font-weight: 800; color: var(--color-ink-muted); }
   .crumbs :global(button) {
-    min-height: 44px;
+    min-height: 36px;
     padding: 0 4px;
     border: 0;
     background: none;
     color: var(--color-ink);
-    font: inherit;
+    font: 600 0.9375rem var(--font-body);
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
   }
   .crumbs :global(button:hover) { background: var(--color-highlight); color: var(--color-on-highlight); }
-  .crumbs :global([aria-current]) { font-weight: 700; padding: 0 4px; }
+  .crumbs :global([aria-current]) { font-weight: 800; padding: 0 2px; }
 
   .map-panel :global(.province-map) { margin-top: 0; }
   /* Inspector panel inside «Por territorio»: tabs at the top, compact body below. */
@@ -4580,23 +4637,24 @@ const duos = duoPairs(resultsParties);
   .explore__grid .parties th,
   .explore__grid .parties td { padding: 7px 6px; }
 
-  /* Studio split: ~65% Map / ~35% Inspector on desktop, inside one unified broadsheet frame. */
+  /* Studio split: proportional ~62% Map / ~38% Inspector on desktop, inside one unified broadsheet frame. */
   @media (min-width: 1100px) {
     .explore__grid {
-      grid-template-columns: minmax(0, 1.85fr) minmax(340px, 430px);
+      grid-template-columns: minmax(0, 1.55fr) minmax(380px, 1fr);
       gap: 0;
       border: var(--border-thick) solid var(--color-ink);
       background: var(--color-paper);
     }
     .explore__grid > :global(.panel) { border: 0; }
     .explore__grid > :global(.map-panel) { border-right: var(--border-thick) solid var(--color-ink); padding: 16px 20px 20px; }
+    .map-panel__sticky { position: sticky; top: 84px; }
   }
-  /* On a wide screen, keep turnout's 5fr/7fr split while the studio gives the map ~65%+. */
+  /* On wide and ultra-wide screens, keep turnout's 5fr/7fr split while the studio scales proportionally (~62/38). */
   @media (min-width: 1400px) {
     .grid--map { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-    .explore__grid { grid-template-columns: minmax(0, 1.95fr) minmax(360px, 450px); }
+    .explore__grid { grid-template-columns: minmax(0, 1.6fr) minmax(420px, 1fr); }
     .map-panel :global(.province-map),
-    .town-map { max-width: 820px; margin-inline: auto; }
+    .town-map { max-width: 860px; margin-inline: auto; }
   }
   .map-hint { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
 

@@ -27,6 +27,8 @@ export const resultsConfig = {
   municipalMapUrl: '/mapas/municipios/{provincia}.json',
   refreshSeconds: 60,
   source: { name: 'Ministerio del Interior', url: OFFICIAL_RESULTS_SITE },
+  /** El mapa por sección censal y mesa (`npm run mapas:mesas:publicar`). */
+  mesaMap: { congreso: '02201904', senado: '03201904' },
 } as const;
 
 /** Seats of each constituency in the Congress (INE code of the province). The sum is 350. */

@@ -26,11 +26,16 @@ interface Props {
   elections: { congreso: string; senado?: string };
   /** The acronym of the site for each party id, so the map uses the same names as the rest of the page. */
   partyNames: Record<string, string>;
+  /**
+   * «Histórico»: the general elections with this map, and the address of the results page of each. The select opens
+   * that page, so the map, the tables and the texts always show the same election.
+   */
+  history: { period: string; url: string }[];
 }
 
-const { elections, partyNames } = Astro.props;
+const { elections, partyNames, history } = Astro.props;
 const dataUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/mapas/mesas/`;
-const config = { dataUrl, elections, partyNames };
+const config = { dataUrl, elections, partyNames, history };
 ---
 
 <div class="mesa-map" id="mesa-map-wrap" data-mesa-map={JSON.stringify(config)} hidden>
@@ -39,9 +44,10 @@ const config = { dataUrl, elections, partyNames };
     <span>Histórico</span>
     <select id="mesa-year"></select>
   </label>
-  <p class="mesa-map__past" id="mesa-past" role="status" hidden></p>
   <div class="mesa-map__frame">
     <div class="mesa-map__canvas" id="mesa-map" role="region" aria-label="Mapa de los resultados por municipio y sección censal"></div>
+    <!-- While the map loads: «Cargando el mapa…», or the picture of the map of the page before («Histórico»). -->
+    <div class="mesa-map__cover" aria-hidden="true"><span>Cargando el mapa…</span></div>
     <!-- The parts of Spain that are far from the peninsula, docked inside the map frame. -->
     <div class="mesa-map__regions" role="group" aria-label="Ir a una zona del mapa">
       {MAP_REGIONS.map((region) => (
@@ -72,6 +78,22 @@ const config = { dataUrl, elections, partyNames };
     wrap.hidden = false;
     wrap.classList.add('is-loading');
     wrap.closest('.map-panel')?.classList.add('has-osm');
+    // From «Histórico» on the page before: its picture of the map covers the frame until this map draws, and the page
+    // opens at the same scroll position (see `ARRIVAL_KEY` in the script below).
+    try {
+      const arrival = JSON.parse(sessionStorage.getItem('electosfera:mapa-mesas:paso') || 'null');
+      if (!arrival || arrival.path !== location.pathname || Date.now() - arrival.at > 60000) return;
+      const cover = wrap.querySelector('.mesa-map__cover');
+      if (arrival.image && cover) {
+        cover.style.backgroundImage = `url(${arrival.image})`;
+        wrap.classList.add('is-covering');
+      }
+      history.scrollRestoration = 'manual';
+      const frame = wrap.querySelector('.mesa-map__frame');
+      if (frame) scrollTo(0, frame.getBoundingClientRect().top + scrollY - arrival.top);
+    } catch {
+      /* No storage: the page opens as usual. */
+    }
   })();
 </script>
 
@@ -105,8 +127,9 @@ const config = { dataUrl, elections, partyNames };
     dataUrl: string;
     elections: { congreso: string; senado?: string };
     partyNames: Record<string, string>;
+    history: { period: string; url: string }[];
   }
-  interface IndexEntry { id: string; titulo: string; tipo: string; seccionado: number; geometria: string; cobertura: number }
+  interface IndexEntry { id: string; titulo: string; tipo: string; seccionado: number; geometria: string; cobertura: number; sinFila: string[] }
   /** The state of «Por territorio» (see `announceTerritory` in `GeneralResultsPage.astro`). */
   interface TerritoryState {
     chamber: 'congreso' | 'senado';
@@ -129,6 +152,45 @@ const config = { dataUrl, elections, partyNames };
     }
   };
 
+  /**
+   * «Histórico» opens the results page of another election. Before it leaves, the page saves here a picture of the
+   * map, its camera, its scroll position and «Colorear por»; the next page reads them, so the map changes its colors
+   * in place. The key is also in the inline script above.
+   */
+  const ARRIVAL_KEY = 'electosfera:mapa-mesas:paso';
+  interface Arrival {
+    at: number;
+    path: string;
+    image: string;
+    top: number;
+    center: [number, number];
+    zoom: number;
+    color: { metric: string; party: string; duel?: { a: string[]; b: string[] } };
+  }
+  const readArrival = (): Arrival | null => {
+    try {
+      const arrival = JSON.parse(sessionStorage.getItem(ARRIVAL_KEY) ?? 'null') as Arrival | null;
+      return arrival && arrival.path === location.pathname && Date.now() - arrival.at <= 60_000 ? arrival : null;
+    } catch {
+      return null;
+    }
+  };
+  const arrival = readArrival();
+  try {
+    sessionStorage.removeItem(ARRIVAL_KEY);
+  } catch {
+    /* No storage. */
+  }
+  // The page has grown since the inline script (fonts, tables): the frame goes back to its place on the screen.
+  const frameOnArrival = wrap?.querySelector<HTMLElement>('.mesa-map__frame');
+  if (arrival && frameOnArrival) scrollTo(0, frameOnArrival.getBoundingClientRect().top + scrollY - arrival.top);
+  // The transition between the two pages: only when «Histórico» leaves this page (see the CSS `@view-transition`).
+  let leavingByHistory = false;
+  addEventListener('pageswap', (event) => {
+    const transition = (event as Event & { viewTransition?: { skipTransition: () => void } | null }).viewTransition;
+    if (transition && !leavingByHistory) transition.skipTransition();
+  });
+
   if (wrap && explore && supportsWebGl() && 'DecompressionStream' in window) {
     // This browser can show the map: its frame is in the place of the SVG maps (the inline script above), with
     // «Cargando el mapa…», so the reader does not see the SVG map and then another map.
@@ -144,7 +206,7 @@ const config = { dataUrl, elections, partyNames };
   } else if (wrap) {
     // No WebGL (the inline script only asks if WebGL exists): the SVG maps.
     wrap.hidden = true;
-    wrap.classList.remove('is-loading');
+    wrap.classList.remove('is-loading', 'is-covering');
     wrap.closest('.map-panel')?.classList.remove('has-osm');
   }
 
@@ -178,14 +240,17 @@ const config = { dataUrl, elections, partyNames };
     const mapOnly = [...(metricSelect?.querySelectorAll<HTMLOptionElement>('option[data-map-only]') ?? [])];
     const yearLabel = root.querySelector<HTMLElement>('.mesa-map__year');
     const yearSelect = root.querySelector<HTMLSelectElement>('#mesa-year')!;
+    const toolbarEnd = panel.querySelector<HTMLElement>('.map-toolbar__end');
     const toolbar = panel.querySelector<HTMLElement>('.map-toolbar');
-    if (toolbar && yearLabel) toolbar.append(yearLabel);
+    if (toolbarEnd && yearLabel) toolbarEnd.prepend(yearLabel);
+    else if (toolbar && yearLabel) toolbar.append(yearLabel);
     const updateActive = () => {
       // While it loads, the map shows its empty frame (see the start of this script), not the SVG maps.
       const on = !failed && !suspended;
       const changed = root.hidden === on;
       root.hidden = !on;
       root.classList.toggle('is-loading', !ready);
+      if (failed) root.classList.remove('is-covering');
       if (yearLabel) yearLabel.hidden = !on;
       panel.classList.toggle('has-osm', on);
       fallbackNote.hidden = !failed;
@@ -304,8 +369,10 @@ const config = { dataUrl, elections, partyNames };
       const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
       const created = new maplibregl.Map({
         container: root.querySelector<HTMLElement>('#mesa-map')!,
-        bounds: [[peninsula[0], peninsula[1]], [peninsula[2], peninsula[3]]],
-        fitBoundsOptions: { padding: { top: 20, right: 44, bottom: 52, left: 20 } },
+        // From «Histórico»: the camera of the page before. Otherwise the peninsula.
+        ...(arrival
+          ? { center: arrival.center, zoom: arrival.zoom }
+          : { bounds: [[peninsula[0], peninsula[1]], [peninsula[2], peninsula[3]]] as [[number, number], [number, number]], fitBoundsOptions: { padding: { top: 20, right: 44, bottom: 52, left: 20 } } }),
         // The view stays around Spain (Canarias included): no panning to the rest of the world.
         maxBounds: [[-21, 26], [7, 45.5]],
         minZoom: 4,
@@ -315,8 +382,8 @@ const config = { dataUrl, elections, partyNames };
         dragRotate: false,
         pitchWithRotate: false,
         locale: {
-          'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + rueda para hacer zoom · o haz clic en el mapa',
-          'CooperativeGesturesHandler.MacHelpText': '⌘ + rueda para hacer zoom · o haz clic en el mapa',
+          'CooperativeGesturesHandler.WindowsHelpText': 'Ctrl + rueda para hacer zoom',
+          'CooperativeGesturesHandler.MacHelpText': '⌘ + rueda para hacer zoom',
           'CooperativeGesturesHandler.MobileHelpText': 'Usa dos dedos para mover el mapa',
           'NavigationControl.ZoomIn': 'Acercar',
           'NavigationControl.ZoomOut': 'Alejar',
@@ -338,18 +405,46 @@ const config = { dataUrl, elections, partyNames };
       created.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
       created.touchZoomRotate.disableRotation();
 
-      // The wheel: before an interaction inside the map frame, the wheel scrolls the page smoothly with a quiet
-      // top-edge cue. After any mouse click/drag in the map, zoom buttons, or region dock, the wheel zooms directly
-      // until the pointer leaves the map frame. On touch, two fingers move the map and one finger scrolls the page.
+      // Smart scroll vs. zoom:
+      // - While the user is scrolling the page, wheel events pass straight through to scroll the page (no map zoom,
+      //   no blocking banner).
+      // - Once the page scroll stops (~350 ms) — or immediately on mouse click/drag/Ctrl-wheel — wheel over the map
+      //   zooms directly with no click or modifier key required.
+      // - On touch screens, cooperative gestures stay enabled (one finger scrolls the page, two move the map).
       const gestures = created.cooperativeGestures;
       const frame = root.querySelector<HTMLElement>('.mesa-map__frame')!;
+      const isTouchOnly = () => matchMedia('(hover: none), (pointer: coarse)').matches;
+      if (!isTouchOnly() && gestures.isEnabled()) gestures.disable();
+
+      const SCROLL_GUARD_MS = 350;
+      let scrollPauseTimer: ReturnType<typeof setTimeout> | undefined;
+      const armWheelZoom = () => {
+        clearTimeout(scrollPauseTimer);
+        if (gestures.isEnabled()) gestures.disable();
+        if (!created.scrollZoom.isEnabled()) created.scrollZoom.enable();
+      };
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (created.scrollZoom.isEnabled()) created.scrollZoom.disable();
+          clearTimeout(scrollPauseTimer);
+          scrollPauseTimer = setTimeout(() => {
+            if (!isTouchOnly() && !created.scrollZoom.isEnabled()) created.scrollZoom.enable();
+          }, SCROLL_GUARD_MS);
+        },
+        { passive: true },
+      );
+      // Intentional pinch-zoom / Ctrl+wheel always zooms immediately, even mid-scroll.
+      frame.addEventListener(
+        'wheel',
+        (event) => {
+          if (event.ctrlKey || event.metaKey) armWheelZoom();
+        },
+        { capture: true, passive: true },
+      );
       frame.addEventListener('pointerdown', (event) => {
-        if (event.pointerType === 'mouse') {
-          if (gestures.isEnabled()) gestures.disable();
-        } else if (!gestures.isEnabled()) gestures.enable();
-      });
-      frame.addEventListener('mouseleave', () => {
-        if (!gestures.isEnabled()) gestures.enable();
+        if (event.pointerType === 'mouse') armWheelZoom();
+        else if (!gestures.isEnabled()) gestures.enable();
       });
 
       // The fallback: after some failed OSM tiles and no good one, the SVG maps of the page come back.
@@ -446,9 +541,8 @@ const config = { dataUrl, elections, partyNames };
       const indexesOf = (ids: readonly string[]) =>
         new Set(election!.file.partidos.flatMap((p, index) => (ids.includes(p.id) ? [index] : [])));
 
-      // ---------- Elections: this one, the year of «Histórico», and the one before (for «Cambio de ganador») ----------
+      // ---------- Elections: the one of the page, and the one before (for «Cambio de ganador») ----------
       const pagePeriod = config.elections.congreso.slice(2);
-      let period = pagePeriod;
       /** The elections of one chamber, oldest first. */
       const chamberList = (tipo: string) => index.filter((item) => item.tipo === tipo).sort((a, b) => a.id.slice(2).localeCompare(b.id.slice(2)));
       let previous: { entry: IndexEntry; data: MesaElection } | null = null;
@@ -469,7 +563,7 @@ const config = { dataUrl, elections, partyNames };
         | { kind: 'second' }
         | { kind: 'share'; index: number }
         | { kind: 'change'; before: MesaElection | null }
-        | { kind: 'duel'; a: Set<number>; b: Set<number>; colorA: string; colorB: string };
+        | { kind: 'duel'; a: Set<number>; b: Set<number>; color: Map<number, string> };
       const modeOf = (): Mode => {
         const senate = state.chamber === 'senado';
         if (state.metric === 'second') return { kind: 'second' };
@@ -478,14 +572,17 @@ const config = { dataUrl, elections, partyNames };
         if (state.metric === 'duel') {
           const a = indexesOf(state.duel?.a ?? []);
           const b = indexesOf(state.duel?.b ?? []);
-          // The color of a side: its party with the most votes in this election. If side B then has almost the color
-          // of side A (two reds), it takes the color of its next party, or a neutral color that is not the tie grey.
-          const byVotes = (group: Set<number>) => [...group].sort((x, y) => (stats.total.get(y) ?? 0) - (stats.total.get(x) ?? 0));
-          const colorA = a.size ? partyColor(byVotes(a)[0]) : GREY;
-          const colorB = !b.size
-            ? GREY
-            : (byVotes(b).map(partyColor).find((color) => colorDistance(color, colorA) >= 90) ?? (isDark() ? '#e0e0e0' : '#3a3a3a'));
-          return { kind: 'duel', a, b, colorA, colorB };
+          // Each place takes the color of the party with the most votes there in the side that wins: ERC in Girona and
+          // PP in Asturias for «PP + ERC». A party of side B with almost the color of a party of side A (two reds)
+          // takes a neutral color, so the two sides stay apart.
+          const color = new Map<number, string>();
+          for (const index of a) color.set(index, partyColor(index));
+          for (const index of b) {
+            const own = partyColor(index);
+            const clash = [...a].some((other) => colorDistance(own, partyColor(other)) < 90);
+            color.set(index, clash ? (isDark() ? '#e0e0e0' : '#3a3a3a') : own);
+          }
+          return { kind: 'duel', a, b, color };
         }
         return { kind: 'winner' };
       };
@@ -538,7 +635,10 @@ const config = { dataUrl, elections, partyNames };
             const result = duelResult(area, mode.a, mode.b);
             if (!result.side) return null;
             if (result.side === 'tie') return { c: GREY, o: 0.6 };
-            return { c: result.side === 'a' ? mode.colorA : mode.colorB, o: leadOpacity(result.lead) };
+            const side = result.side === 'a' ? mode.a : mode.b;
+            // `votes` is sorted by votes: the first party of the side is its strongest one in this place.
+            const strongest = area.votes.find(([index]) => side.has(index))![0];
+            return { c: mode.color.get(strongest)!, o: leadOpacity(result.lead) };
           }
           default:
             return first ? { c: partyColor(first[0]), o: leadOpacity(shareOf(first[1] - (second?.[1] ?? 0), valid)) } : null;
@@ -555,9 +655,14 @@ const config = { dataUrl, elections, partyNames };
             if (style) m.setFeatureState({ source, sourceLayer: layer, id }, style);
           }
         }
+        // A section with no row of its own in Infoelectoral takes the result of its town, fainter.
+        for (const id of entry?.sinFila ?? []) {
+          const town = election.towns.get(id.slice(0, 5));
+          const style = town && styleOf(town, id.slice(0, 5), false, mode);
+          if (style) m.setFeatureState({ source: 'sec', sourceLayer: 'secciones', id }, { c: style.c, o: style.o * 0.55 });
+        }
         if (state.town) m.setFeatureState({ source: 'mun', sourceLayer: 'municipios', id: state.town }, { chosen: true });
         drawLegend(mode);
-        if (mode.kind === 'duel') explore.dispatchEvent(new CustomEvent('territorio:duelo', { detail: { a: mode.colorA, b: mode.colorB } }));
       }
 
       // The legend is a list of items: the page writes them as HTML, and the image of «Compartir el mapa» draws them.
@@ -619,6 +724,8 @@ const config = { dataUrl, elections, partyNames };
             return 'Partido más votado';
         }
       };
+      /** The parties of a side, the most voted in this election first. */
+      const byVotesIn = (group: Set<number>) => [...group].sort((x, y) => (stats.total.get(y) ?? 0) - (stats.total.get(x) ?? 0));
       function drawLegend(mode: Mode) {
         if (!election) return;
         switch (mode.kind) {
@@ -653,11 +760,14 @@ const config = { dataUrl, elections, partyNames };
             const b = state.duel?.b ?? [];
             if (!a.length || !b.length) return setLegend(text('Elige al menos un partido en cada bando.'));
             const missing = [...a, ...b].filter((id) => !election!.file.partidos.some((p) => p.id === id));
+            const sideItems = (group: Set<number>) =>
+              byVotesIn(group).map((index) => swatch(mode.color.get(index)!, partyName(index)));
             return setLegend(
-              swatch(mode.colorA, groupName(a)),
-              swatch(mode.colorB, groupName(b)),
+              ...sideItems(mode.a),
+              text('contra'),
+              ...sideItems(mode.b),
               swatch(GREY, 'Empate', 0.6),
-              text('Más intenso: más ventaja'),
+              text('Cada lugar, con el color del partido más votado del bando que gana. Más intenso: más ventaja.'),
               ...(missing.length ? [text(`Sin candidatura en estas elecciones: ${groupName(missing)}`)] : []),
             );
           }
@@ -666,11 +776,8 @@ const config = { dataUrl, elections, partyNames };
         }
       }
 
-      /** The election that the map shows: the chamber of the page, in the year of «Histórico». */
-      const wantedId = () => {
-        const id = `${state.chamber === 'senado' ? '03' : '02'}${period}`;
-        return index.some((item) => item.id === id) ? id : `02${period}`;
-      };
+      /** The election that the map shows: the chamber of the page. A Senate with no data by mesa shows the SVG maps. */
+      const wantedId = () => (state.chamber === 'senado' && config.elections.senado) || config.elections.congreso;
       async function load(id: string) {
         const found = index.find((item) => item.id === id);
         if (!found) throw new Error(`La elección ${id} no está en el índice`);
@@ -683,18 +790,8 @@ const config = { dataUrl, elections, partyNames };
         stats = computeStats(data);
         await setGeometry(found.geometria);
         paint();
-        showNotice();
         note.textContent = `${found.tipo === 'Senado' ? 'Senado: cada partido cuenta con los votos de su candidato más votado. ' : ''}` +
           `Datos por mesa del Ministerio del Interior, sin el voto de los residentes en el extranjero (CERA). Tienen forma las secciones censales que suman el ${percent(found.cobertura)} del censo (secciones del INE de ${found.seccionado}).`;
-      }
-      /** The yellow note: another year than the page, or a Senate with no data by mesa in that year. */
-      function showNotice() {
-        if (!entry) return;
-        const chamberMissing = state.chamber === 'senado' && entry.tipo !== 'Senado';
-        past.hidden = period === pagePeriod && !chamberMissing;
-        past.textContent = chamberMissing
-          ? `No hay datos por mesa del Senado de ${yearName(period)}: el mapa muestra el Congreso.`
-          : `El mapa muestra las generales de ${yearName(period)} (${entry.tipo}); la tabla, las de esta página.`;
       }
       /** The previous election of «Cambio de ganador», loaded when that option is chosen. */
       async function loadPrevious() {
@@ -704,20 +801,54 @@ const config = { dataUrl, elections, partyNames };
         if (before) previous = { entry: before, data: await fetchElection(before.id) };
       }
 
-      // ---------- «Histórico» ----------
-      const past = root.querySelector<HTMLElement>('#mesa-past')!;
+      // ---------- «Histórico»: the results page of another general election ----------
       const yearName = (value: string) => {
         const item = index.find((x) => x.id === `02${value}`);
         return item ? item.titulo.replace(/^\S+ · /, '') : value;
       };
-      yearSelect.innerHTML = chamberList('Congreso')
-        .reverse()
-        .map((item) => `<option value="${item.id.slice(2)}">${escape(yearName(item.id.slice(2)))}${item.id.slice(2) === pagePeriod ? ' (esta página)' : ''}</option>`)
+      yearSelect.innerHTML = [...config.history]
+        .sort((a, b) => b.period.localeCompare(a.period))
+        .map((item) => `<option value="${escape(item.url)}"${item.period === pagePeriod ? ' selected' : ''}>${escape(yearName(item.period))}</option>`)
         .join('');
-      yearSelect.value = pagePeriod;
-      yearSelect.addEventListener('change', () => {
-        period = yearSelect.value;
-        void load(wantedId()).catch(fail);
+      // The other page opens on the same province and town, at the same place on the screen, with the same camera and
+      // the same «Colorear por». A picture of this map covers its frame until the new map draws.
+      const pictureOfMap = () =>
+        new Promise<string>((resolve) => {
+          m.once('render', () => {
+            try {
+              resolve(m.getCanvas().toDataURL('image/jpeg', 0.75));
+            } catch {
+              resolve('');
+            }
+          });
+          m.triggerRepaint();
+        });
+      yearSelect.addEventListener('change', async () => {
+        const next = new URL(yearSelect.value, location.href);
+        if (state.province) next.searchParams.set('provincia', state.province);
+        if (state.town) next.searchParams.set('municipio', state.town);
+        yearSelect.disabled = true;
+        const saved: Arrival = {
+          at: Date.now(),
+          path: next.pathname,
+          image: await pictureOfMap(),
+          top: root.querySelector('.mesa-map__frame')!.getBoundingClientRect().top,
+          center: m.getCenter().toArray() as [number, number],
+          zoom: m.getZoom(),
+          color: { metric: state.metric, party: state.party, duel: state.duel },
+        };
+        try {
+          sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify(saved));
+        } catch {
+          try {
+            // Too large for the storage: the same, with no picture.
+            sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify({ ...saved, image: '' }));
+          } catch {
+            /* No storage: the next page opens as usual. */
+          }
+        }
+        leavingByHistory = true;
+        location.assign(next.href);
       });
 
       // ---------- Places: the town boxes, the quick buttons, and the moves that follow the page ----------
@@ -765,7 +896,7 @@ const config = { dataUrl, elections, partyNames };
       const applyState = async (next: TerritoryState) => {
         const before = state;
         state = next;
-        suspended = next.metric === 'seats' || next.metric === 'pct-change';
+        suspended = next.metric === 'seats' || next.metric === 'pct-change' || (next.chamber === 'senado' && !config.elections.senado);
         updateActive();
         const id = wantedId();
         if (id !== entry?.id) await load(id);
@@ -773,7 +904,6 @@ const config = { dataUrl, elections, partyNames };
           if (next.metric === 'change') await loadPrevious();
           if (JSON.stringify([before.metric, before.party, before.town, before.duel]) !== JSON.stringify([next.metric, next.party, next.town, next.duel])) paint();
         }
-        showNotice();
         // The page can send two states at once (a province, then its town): the map moves for the last one.
         clearTimeout(moveTimer);
         moveTimer = setTimeout(() => void place(), 60);
@@ -793,9 +923,14 @@ const config = { dataUrl, elections, partyNames };
 
       // ---------- Hover and click ----------
       const placeName = (id: string, isSection: boolean) => (isSection ? sectionLabel(id, towns[id.slice(0, 5)]) : (towns[id] ?? id));
-      function summaryHtml(id: string, isSection: boolean) {
-        const area = (isSection ? election!.sections : election!.towns).get(id);
+      function summaryHtml(id: string, isSection: boolean): string {
+        let area = (isSection ? election!.sections : election!.towns).get(id);
         const title = `<b>${escape(placeName(id, isSection))}</b>`;
+        // A section with no row of its own: Infoelectoral numbers it differently, so the town result stands in.
+        if (!area && isSection && entry?.sinFila.includes(id)) {
+          area = election!.towns.get(id.slice(0, 5));
+          if (area) return `${title}<br><span>Sin resultado propio: se muestra el de ${escape(towns[id.slice(0, 5)] ?? 'su municipio')}</span>${summaryHtml(id.slice(0, 5), false).replace(/^<b>.*?<\/b>/, '')}`;
+        }
         if (!area) return `${title}<br><span>Sin datos en esta elección</span>`;
         const valid = validVotes(area);
         const rows = area.votes
@@ -837,9 +972,9 @@ const config = { dataUrl, elections, partyNames };
         m.getCanvas().style.cursor = '';
         hoverPopup.remove();
       };
-      // Dismiss hover tooltip when scrolling past the map or moving the camera so popups never clash with scroll cues.
+      // Dismiss hover tooltip when scrolling past the map or moving the camera so tooltips stay out of the way.
       m.getContainer().addEventListener('wheel', () => {
-        if (gestures.isEnabled()) clearHover();
+        if (!m.scrollZoom.isEnabled() || gestures.isEnabled()) clearHover();
       }, { passive: true });
       m.on('movestart', clearHover);
       for (const layer of ['mun-fill', 'sec-fill']) {
@@ -903,7 +1038,9 @@ const config = { dataUrl, elections, partyNames };
           m.triggerRepaint();
         });
       /** The box of the shapes that have color (alpha > 0), with a margin: the image keeps only that part. */
-      const cropToShapes = (source: HTMLCanvasElement) => {
+      type Crop = { x: number; y: number; width: number; height: number };
+      /** The box of the shapes that have color (alpha > 0), with a margin: the image keeps only that part. */
+      const shapesBox = (source: HTMLCanvasElement): Crop | null => {
         const { width, height } = source;
         const pixels = source.getContext('2d')!.getImageData(0, 0, width, height).data;
         let x0 = width;
@@ -919,17 +1056,66 @@ const config = { dataUrl, elections, partyNames };
             if (y > y1) y1 = y;
           }
         }
-        if (x1 < 0) return source;
+        if (x1 < 0) return null;
         const margin = Math.round(Math.max(width, height) * 0.01);
         x0 = Math.max(0, x0 - margin);
         y0 = Math.max(0, y0 - margin);
         x1 = Math.min(width, x1 + margin + 2);
         y1 = Math.min(height, y1 + margin + 2);
+        return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+      };
+      const cropTo = (source: HTMLCanvasElement, crop: Crop | null) => {
+        if (!crop) return source;
         const out = document.createElement('canvas');
-        out.width = x1 - x0;
-        out.height = y1 - y0;
-        out.getContext('2d')!.drawImage(source, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+        out.width = crop.width;
+        out.height = crop.height;
+        out.getContext('2d')!.drawImage(source, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
         return out;
+      };
+      /** The frame of the map now, copied in its own `render` event, before the browser clears the WebGL buffer. */
+      const copyFrame = () =>
+        new Promise<HTMLCanvasElement>((resolve) => {
+          m.once('render', () => {
+            const canvas = m.getCanvas();
+            const copy = document.createElement('canvas');
+            copy.width = canvas.width;
+            copy.height = canvas.height;
+            copy.getContext('2d', { willReadFrequently: true })!.drawImage(canvas, 0, 0);
+            resolve(copy);
+          });
+          m.triggerRepaint();
+        });
+      /**
+       * The same view with each shape in its own solid color (#000001, #000002…), with no lines and no smooth edges:
+       * the video and the GIF of «Compartir el mapa» know from it which shape each pixel is, and show the shapes one by
+       * one. Everything is put back after.
+       */
+      const orderPicture = async (prefix: string) => {
+        const sections = m.getZoom() >= 10;
+        const source = sections ? 'sec' : 'mun';
+        const sourceLayer = sections ? 'secciones' : 'municipios';
+        const layer = sections ? 'sec-fill' : 'mun-fill';
+        const keyed: string[] = [];
+        for (const id of (sections ? election!.sections : election!.towns).keys()) {
+          if (prefix && !id.startsWith(prefix)) continue;
+          keyed.push(id);
+          m.setFeatureState({ source, sourceLayer, id }, { k: `#${keyed.length.toString(16).padStart(6, '0')}` });
+        }
+        const others = ['mun-line', 'sec-line', 'mun-hover', 'sec-hover'];
+        try {
+          for (const id of others) m.setLayoutProperty(id, 'visibility', 'none');
+          m.setPaintProperty(layer, 'fill-color', ['coalesce', ['feature-state', 'k'], 'rgba(0,0,0,0)'] as never);
+          m.setPaintProperty(layer, 'fill-opacity', ['case', ['to-boolean', ['feature-state', 'k']], 1, 0] as never);
+          m.setPaintProperty(layer, 'fill-antialias', false);
+          await waitFor('idle', 6000);
+          return await copyFrame();
+        } finally {
+          m.setPaintProperty(layer, 'fill-color', fill['fill-color'] as never);
+          m.setPaintProperty(layer, 'fill-opacity', fill['fill-opacity'] as never);
+          m.setPaintProperty(layer, 'fill-antialias', true);
+          for (const id of others) m.setLayoutProperty(id, 'visibility', 'visible');
+          for (const id of keyed) m.removeFeatureState({ source, sourceLayer, id }, 'k');
+        }
       };
       const SHAPE_LAYERS = ['mun-fill', 'mun-line', 'sec-fill', 'sec-line'];
       const snapshot = async (): Promise<MesaImage | null> => {
@@ -980,25 +1166,22 @@ const config = { dataUrl, elections, partyNames };
           }
           if (target !== ratio) m.setPixelRatio(target);
           await waitFor('idle', 10000);
-          const image = document.createElement('canvas');
-          // The frame is read in its own `render` event, before the browser clears the WebGL buffer.
-          await new Promise<void>((resolve) => {
-            m.once('render', () => {
-              image.width = canvas.width;
-              image.height = canvas.height;
-              image.getContext('2d', { willReadFrequently: true })!.drawImage(canvas, 0, 0);
-              resolve();
-            });
-            m.triggerRepaint();
+          const image = await copyFrame();
+          const crop = shapesBox(image);
+          // The picture of the order of the shapes, for the video and the GIF. Without it, they show the map from west
+          // to east as one picture.
+          const order = await orderPicture(prefix).catch((error: unknown) => {
+            console.error(error);
+            return null;
           });
           drawLegend(modeOf());
           return {
-            image: cropToShapes(image),
+            image: cropTo(image, crop),
+            order: order && order.width === image.width && order.height === image.height ? cropTo(order, crop) : undefined,
             legend: legendItems,
             title: titleOf(modeOf()),
             unit: state.town || (!prefix && m.getZoom() >= 10) ? 'secciones censales' : 'municipios',
             election: entry.titulo,
-            otherElection: entry.id.slice(2) !== pagePeriod,
           };
         } finally {
           if (!failed) for (const id of OSM_LAYERS) m.setLayoutProperty(id, 'visibility', 'visible');
@@ -1029,7 +1212,13 @@ const config = { dataUrl, elections, partyNames };
       placed = { province: first.province, town: first.town };
       ready = true;
       updateActive();
-      if (first.province) {
+      if (arrival) {
+        // «Colorear por» of the page before (the page keeps only what this election has), then the picture fades out
+        // when this map has drawn its tiles.
+        explore.dispatchEvent(new CustomEvent('territorio:color', { detail: arrival.color }));
+        await waitFor('idle', 4000);
+        root.classList.remove('is-covering');
+      } else if (first.province) {
         const all = await loadBoxes();
         const box = all && (first.town ? all[first.town] : boxOfTowns(all, first.province));
         if (box) m.fitBounds([[box[0], box[1]], [box[2], box[3]]], { padding: { top: 24, right: 48, bottom: 56, left: 24 }, maxZoom: first.town ? 14 : 11, duration: 0 });
@@ -1064,24 +1253,42 @@ const config = { dataUrl, elections, partyNames };
     cursor: pointer;
   }
   .mesa-map__year select:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
-  /* Another year than the one of the page: a yellow band, so the reader does not mix the map with the table. */
-  .mesa-map__past { margin: 0 0 var(--space-2); padding: 6px 10px; background: var(--color-highlight); color: var(--color-on-highlight); font-weight: 700; font-size: 0.9375rem; }
-  .mesa-map__past[hidden] { display: none; }
 
   .mesa-map__frame { position: relative; border: 2px solid var(--color-ink); }
-  /* While MapLibre and the data load: the empty frame at its final size, with a short text. */
-  .mesa-map.is-loading .mesa-map__frame::after {
-    content: 'Cargando el mapa…';
+  /* The pages of two elections («Histórico»): the frame of the map stays in place, and the rest of the page fades. */
+  @view-transition { navigation: auto; }
+  .mesa-map__frame { view-transition-name: mesa-map; }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+  }
+  /* While MapLibre and the data load: the empty frame at its final size, with a short text, or the picture of the map
+     of the page before. It fades out when the map is there. */
+  .mesa-map__cover {
     position: absolute;
     inset: 0;
+    z-index: 2;
     display: grid;
     place-items: center;
-    background: var(--color-paper);
+    background: var(--color-paper) center / 100% 100% no-repeat;
     color: var(--color-ink);
     font-weight: 700;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .mesa-map:is(.is-loading, .is-covering) .mesa-map__cover { opacity: 1; visibility: visible; transition: none; }
+  /* Over the picture, the text is a small label in a corner. */
+  .mesa-map.is-covering .mesa-map__cover { place-items: start; }
+  .mesa-map.is-covering .mesa-map__cover span { margin: 10px; padding: 4px 10px; background: var(--color-paper); border: 2px solid var(--color-ink); font-size: 0.875rem; }
+  @media (prefers-reduced-motion: reduce) {
+    .mesa-map__cover { transition: none; }
   }
   .mesa-map.is-loading :is(.mesa-map__regions, .mesa-map__legend, .mesa-map__hint, .mesa-map__note) { visibility: hidden; }
-  .mesa-map__canvas { height: clamp(380px, 64vh, 620px); background: var(--color-paper); }
+  .mesa-map__canvas { height: clamp(420px, calc(100dvh - 230px), 740px); background: var(--color-paper); }
+  @media (max-width: 1099px) {
+    .mesa-map__canvas { height: clamp(360px, 56vh, 520px); }
+  }
   .mesa-map__regions {
     position: absolute;
     left: 10px;
