@@ -80,6 +80,12 @@ export interface MapImageInput {
   texts: MapText[];
   /** The outline of the selected place, if there is one. */
   outline?: { d: string; evenOdd?: boolean };
+  /**
+   * A map that is already an image, drawn in place of `shapes` (which is then empty): the map on OpenStreetMap, with
+   * its shapes and no tiles, on a transparent background. `viewBox` is then its size in pixels. The video shows it
+   * from west to east.
+   */
+  raster?: { image: CanvasImageSource; width: number; height: number };
   legend: MapLegendItem[];
   /** The source of the data, in the band. */
   source: string;
@@ -470,6 +476,19 @@ export const drawMapImage = (canvas: HTMLCanvasElement, input: MapImageInput, ti
   /** The transform of the map, moved by the offset of a place or a frame that a tall image stacks. */
   const place = (offset: Offset) => ctx.setTransform(s, 0, 0, s, ox + offset.dx * s, oy + offset.dy * s);
   place(NO_OFFSET);
+  if (input.raster) {
+    const { image, width, height } = input.raster;
+    const shown = Number.isFinite(time) ? clamp01((time - INTRO) / (SWEEP + APPEAR)) : 1;
+    if (shown > 0) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, width * shown, height);
+      ctx.clip();
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(image, 0, 0, width, height);
+      ctx.restore();
+    }
+  }
   // The colors first, then every border on top: a color never covers the border of the next place.
   input.shapes.forEach((shape, index) => {
     if (shape.fill === 'paper') return;

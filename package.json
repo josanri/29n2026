@@ -24,6 +24,10 @@
     "resultados:simulacro:api": "node scripts/resultados/results_rehearsal_api.ts servir",
     "mapas:municipios": "python scripts/mapas/municipal_maps.py",
     "mapas:secciones": "python scripts/mapas/section_maps.py",
+    "mapas:mesas": "python scripts/mapas/mesas/build.py",
+    "mapas:mesas:fondo": "python scripts/mapas/mesas/fondo.py",
+    "mapas:mesas:servir": "node scripts/mapas/mesas/serve.mjs",
+    "mapas:mesas:publicar": "node scripts/mapas/mesas/publicar.mjs --generales",
     "municipios:ine": "python scripts/mapas/municipios_ine.py",
     "municipios:concejales": "python scripts/resultados/concejales_2023.py",
     "og:atlas": "python scripts/og/og_atlas.py",
@@ -41,6 +45,7 @@
     "astro": "^7.4.10",
     "fuse.js": "^7.5.0",
     "gifenc": "^1.0.3",
+    "maplibre-gl": "^6.20.0",
     "mp4-muxer": "^5.2.2",
     "turndown": "7.2.5",
     "turndown-plugin-gfm": "1.0.2"

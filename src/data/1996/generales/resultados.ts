@@ -1,4 +1,4 @@
-import previous from './resultados-previos.json';
+import previous from './resultados-previos.json' with { type: 'json' };
 import { OFFICIAL_RESULTS_SITE } from './calendario.ts';
 import type { ResultsStatus, ResultsParty, SenateConstituency } from '@/lib/election-data';
 

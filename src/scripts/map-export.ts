@@ -19,7 +19,7 @@ export type MapImageContent = Omit<MapImageInput, 'format' | 'theme' | 'scale' |
 type FileKind = 'png' | 'video' | 'gif';
 const STORAGE_KEY = 'resultados-mapa-imagen';
 
-export const setupMapExport = (content: () => MapImageContent | null) => {
+export const setupMapExport = (content: () => MapImageContent | null | Promise<MapImageContent | null>) => {
   const $ = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const dialog = $<HTMLDialogElement>('#map-export');
   const form = $<HTMLFormElement>('#map-export-form');
@@ -222,8 +222,19 @@ export const setupMapExport = (content: () => MapImageContent | null) => {
 
   /** The title that the dialog wrote last: a title that the reader wrote stays when the map changes. */
   let lastDefault = '';
-  const open = () => {
-    snapshot = content();
+  // The map on OpenStreetMap gives its image after a frame: `content` can be a promise. A second click waits for it.
+  let opening = false;
+  const open = async () => {
+    if (opening) return;
+    opening = true;
+    try {
+      snapshot = await content();
+    } catch (error) {
+      console.error(error);
+      snapshot = null;
+    } finally {
+      opening = false;
+    }
     if (!snapshot) return;
     opened += 1;
     const current = titleInput.value.trim();
@@ -233,7 +244,7 @@ export const setupMapExport = (content: () => MapImageContent | null) => {
     dialog.showModal();
     render();
   };
-  for (const opener of document.querySelectorAll<HTMLButtonElement>('[data-map-export-open]')) opener.addEventListener('click', open);
+  for (const opener of document.querySelectorAll<HTMLButtonElement>('[data-map-export-open]')) opener.addEventListener('click', () => void open());
   dialog.querySelector('[data-map-export-close]')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();

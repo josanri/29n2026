@@ -80,6 +80,7 @@ const iconNames = [
   'pencil', 'mesa', 'info', 'mail', 'globe', 'count',
   'hemicycle', 'clock', 'access', 'calendar', 'voter', 'envelope',
   'arrow-right', 'arrow-left', 'arrow-down',
+  'map-peninsula', 'map-canarias', 'map-baleares', 'map-ceuta', 'map-melilla',
 ] as const;
 const electionKinds = [
   { kind: 'generales' as const, label: 'Generales' },
@@ -261,6 +262,7 @@ const sampleParties = congressGroups
         <Button>Secundario</Button>
         <Button variant="ink">Principal</Button>
         <Button size="sm">Compacto</Button>
+        <Button size="sm"><Icon name="map-peninsula" size={18} />Con icono</Button>
         <Button href="#components">Enlace</Button>
       </div>
       <p class="note">El botón principal es de tinta con texto de papel. El secundario tiene un borde de 3 px y se ilumina en amarillo al pasar el cursor.</p>

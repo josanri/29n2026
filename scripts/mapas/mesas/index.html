@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa por secciones y mesas · prueba</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; color: #1a1a1a; }
+  #map { position: absolute; inset: 0; }
+  [hidden] { display: none !important; }
+  .panel { position: absolute; z-index: 2; top: 10px; left: 10px; background: #fff; border-radius: 8px;
+           box-shadow: 0 1px 6px rgba(0,0,0,.25); padding: 10px 12px; width: 300px; max-height: calc(100% - 40px); overflow: auto; }
+  .panel h1 { font-size: 15px; margin: 0 0 6px; }
+  .panel label { display: block; font-size: 12px; color: #555; margin-top: 8px; }
+  .panel select { width: 100%; box-sizing: border-box; padding: 4px; font: inherit; }
+  .legend { margin-top: 8px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .ramp { height: 10px; border-radius: 2px; margin-top: 6px; }
+  .ramp-l { display: flex; justify-content: space-between; font-size: 11px; color: #555; }
+  .tip b { font-size: 13px; }
+  .tip table { border-collapse: collapse; margin-top: 4px; }
+  .tip td { padding: 0 6px 0 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tip td.n { text-align: right; }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+  .mesas { max-height: 280px; overflow: auto; }
+  .muted { color: #666; font-size: 12px; }
+  .maplibregl-popup-content { padding: 8px 10px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel">
+  <h1>Resultados por sección y mesa</h1>
+  <label>Elección <select id="election"></select></label>
+  <label>Qué pintar
+    <select id="mode">
+      <option value="winner">Candidatura más votada (intensidad = ventaja)</option>
+      <option value="share">Porcentaje de una candidatura</option>
+      <option value="turnout">Participación</option>
+    </select>
+  </label>
+  <label id="partyBox" hidden>Candidatura <select id="party"></select></label>
+  <label>Fondo
+    <select id="base"><option value="own">OpenStreetMap (teselas propias)</option><option value="osm">OpenStreetMap (servidor de OSM)</option><option value="light">OSM claro (CARTO)</option></select>
+  </label>
+  <div id="legend"></div>
+  <p class="muted" id="status"></p>
+</div>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script type="module">
+const GREY = '#9a9a9a';
+const LOCAL = '#9c7a5b'; // the color of the local lists, from `resultados.py` (LOCAL_COLOR)
+const $ = (id) => document.getElementById(id);
+const fmt = (x) => x.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+const base = location.origin + location.pathname.replace(/[^/]*$/, '');
+
+// ---------- Vector tiles in packs (`paquetes.py`) ----------
+// Cloudflare static assets ignore `Range`, so the tiles are not read from a PMTiles archive: they come in packs, one
+// static file with the tiles of one zoom inside one ancestor tile. `epk://<dir>/{z}/{x}/{y}` reads `<dir>/paquetes.json`
+// once, downloads a pack once, keeps the last packs in memory and gives each tile from its pack.
+const manifests = new Map(), packs = new Map();
+const manifest = (dir) => {
+  if (!manifests.has(dir)) {
+    manifests.set(dir, fetch(`${base}${dir}/paquetes.json`).then((r) => {
+      if (!r.ok) throw new Error(`${dir}/paquetes.json: ${r.status}`);
+      return r.json();
+    }).then((m) => {
+      m.roots = {};
+      for (const [z, list] of Object.entries(m.paquetes)) m.roots[z] = new Set(list.map(([k, ax, ay]) => `${k}/${ax}/${ay}`));
+      return m;
+    }).catch((error) => { manifests.delete(dir); throw error; }));
+  }
+  return manifests.get(dir);
+};
+const loadPack = async (url) => {
+  const answer = await fetch(url);
+  if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
+  const buf = new Uint8Array(await answer.arrayBuffer()), view = new DataView(buf.buffer);
+  const n = view.getUint32(4, true), start = 8 + 16 * n, tiles = new Map();
+  for (let i = 0, o = 8; i < n; i++, o += 16) {
+    tiles.set(`${view.getUint32(o, true)}/${view.getUint32(o + 4, true)}`, [start + view.getUint32(o + 8, true), view.getUint32(o + 12, true)]);
+  }
+  return { tiles, buf };
+};
+maplibregl.addProtocol('epk', async (params) => {
+  const parts = params.url.slice('epk://'.length).split('/');
+  const [z, x, y] = parts.splice(-3).map(Number), dir = parts.join('/');
+  const set = (await manifest(dir)).roots[z];
+  let name = null;
+  if (set) for (let k = Math.min(z, 7); k >= 0 && !name; k--) if (set.has(`${k}/${x >> k}/${y >> k}`)) name = `${z}-${k}-${x >> k}-${y >> k}`;
+  if (!name) return { data: new ArrayBuffer(0) };
+  const url = `${base}${dir}/t/${name}.bin`;
+  if (!packs.has(url)) {
+    packs.set(url, loadPack(url).catch((error) => { packs.delete(url); throw error; }));
+    if (packs.size > 80) packs.delete(packs.keys().next().value);
+  }
+  const pack = await packs.get(url);
+  const hit = pack.tiles.get(`${x}/${y}`);
+  if (!hit) return { data: new ArrayBuffer(0) };
+  const gz = pack.buf.subarray(hit[0], hit[0] + hit[1]);
+  return { data: await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() };
+});
+
+// ---------- Own base map: OpenStreetMap vector tiles of Spain (`fondo.py`) ----------
+// Without `fondo/`, the page uses the raster tiles of OpenStreetMap and CARTO only.
+const ownStyle = await fetch('fondo/style.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const own = Boolean(ownStyle);
+const ownLayers = ownStyle ? ownStyle.layers.map((l) => ({ ...l, id: `fondo-${l.id}` })) : [];
+
+const raster = (url, attribution) => ({ type: 'raster', tiles: [url], tileSize: 256, maxzoom: 19, attribution });
+const map = new maplibregl.Map({
+  container: 'map', center: [-3.7, 40.2], zoom: 5.3, maxZoom: 17, hash: 'mapa',
+  style: {
+    version: 8,
+    ...(ownStyle ? { glyphs: base + ownStyle.glyphs, sprite: base + ownStyle.sprite } : {}),
+    sources: {
+      osm: raster('https://tile.openstreetmap.org/{z}/{x}/{y}.png', '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'),
+      light: raster('https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png', '&copy; OpenStreetMap &copy; CARTO'),
+      ...(ownStyle ? ownStyle.sources : {}),
+    },
+    layers: [
+      { id: 'osm', type: 'raster', source: 'osm', layout: { visibility: own ? 'none' : 'visible' } },
+      { id: 'light', type: 'raster', source: 'light', layout: { visibility: 'none' } },
+      ...ownLayers,
+    ],
+  },
+});
+if (!own) $('base').querySelector('option[value="own"]').remove();
+map.addControl(new maplibregl.NavigationControl(), 'top-right');
+
+// ---------- Geometry: the packs of one INE seccionado year, shared by elections ----------
+let geometryKey = null;
+const FILL = { 'fill-color': ['coalesce', ['feature-state', 'c'], '#d0d0d0'], 'fill-opacity': ['coalesce', ['feature-state', 'o'], 0.08] };
+const hoverLine = { 'line-color': '#000', 'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2, 0] };
+async function setGeometry(name) {
+  if (name === geometryKey) return;
+  const dir = `geometria/${name}`, info = await manifest(dir);
+  for (const id of ['sec-hover', 'sec-line', 'sec-fill', 'mun-hover', 'mun-line', 'mun-fill']) if (map.getLayer(id)) map.removeLayer(id);
+  for (const id of ['sec', 'mun']) if (map.getSource(id)) map.removeSource(id);
+  // Two sources on the same packs: the feature ids of sections and towns must not mix in `feature-state`.
+  const source = { type: 'vector', tiles: [`epk://${dir}/{z}/{x}/{y}`], minzoom: info.minzoom, maxzoom: info.maxzoom,
+    bounds: info.bounds, promoteId: 'id', attribution: 'Ministerio del Interior · INE' };
+  map.addSource('mun', source);
+  map.addSource('sec', source);
+  map.addLayer({ id: 'mun-fill', type: 'fill', source: 'mun', 'source-layer': 'municipios', maxzoom: 10, paint: FILL });
+  map.addLayer({ id: 'mun-line', type: 'line', source: 'mun', 'source-layer': 'municipios', maxzoom: 10,
+    paint: { 'line-color': '#222', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.05, 9, 0.35], 'line-width': 0.5 } });
+  map.addLayer({ id: 'sec-fill', type: 'fill', source: 'sec', 'source-layer': 'secciones', minzoom: 10, paint: FILL });
+  map.addLayer({ id: 'sec-line', type: 'line', source: 'sec', 'source-layer': 'secciones', minzoom: 10,
+    paint: { 'line-color': '#222', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.15, 14, 0.5], 'line-width': 0.5 } });
+  map.addLayer({ id: 'mun-hover', type: 'line', source: 'mun', 'source-layer': 'municipios', maxzoom: 10, paint: hoverLine });
+  map.addLayer({ id: 'sec-hover', type: 'line', source: 'sec', 'source-layer': 'secciones', minzoom: 10, paint: hoverLine });
+  geometryKey = name;
+}
+
+// ---------- Results ----------
+// An area: [census, voters, blank, null, other, party index, votes, party index, votes, ...] (largest first).
+let election = null, towns = {}, stats = null;
+function areaInfo(row) {
+  const [census, voters, blank, , other] = row;
+  const votes = [];
+  for (let i = 5; i < row.length; i += 2) votes.push([row[i], row[i + 1]]);
+  const valid = votes.reduce((s, [, v]) => s + v, 0) + other + blank;
+  return { census, voters, valid, votes };
+}
+const color = (index) => election.partidos[index].c || GREY;
+const share = (votes, info) => (info.valid ? (100 * votes) / info.valid : 0);
+
+function computeStats() {
+  // Total votes per party (for the party list), winners (for the legend) and a high share for the color scale.
+  const total = new Map(), wins = new Map(), shares = new Map();
+  for (const row of Object.values(election.secciones)) {
+    const info = areaInfo(row);
+    if (info.votes[0]) wins.set(info.votes[0][0], (wins.get(info.votes[0][0]) || 0) + 1);
+    for (const [p, v] of info.votes) {
+      total.set(p, (total.get(p) || 0) + v);
+      (shares.get(p) || shares.set(p, []).get(p)).push(share(v, info));
+    }
+  }
+  const high = new Map();
+  for (const [p, list] of shares) {
+    list.sort((a, b) => a - b);
+    high.set(p, Math.max(5, list[Math.floor(0.95 * (list.length - 1))]));
+  }
+  return { total, wins, high };
+}
+
+function mix(hex, t) {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const m = (c) => Math.round(255 + (c - 255) * Math.max(0, Math.min(1, t)));
+  return `rgb(${m(r)},${m(g)},${m(b)})`;
+}
+
+function styleOf(row) {
+  const info = areaInfo(row), mode = $('mode').value;
+  if (!info.voters && !info.votes.length) return null;
+  if (mode === 'winner') {
+    const [first, second] = info.votes;
+    if (!first) return null;
+    const margin = share(first[1] - (second ? second[1] : 0), info);
+    return { c: color(first[0]), o: 0.3 + 0.6 * Math.min(1, margin / 30) };
+  }
+  if (mode === 'share') {
+    const p = Number($('party').value), found = info.votes.find(([q]) => q === p);
+    return { c: mix(color(p), share(found ? found[1] : 0, info) / stats.high.get(p)), o: 0.85 };
+  }
+  return { c: mix('#3b3b98', (100 * info.voters / info.census - 40) / 50), o: 0.85 };
+}
+
+function paint() {
+  if (!election) return;
+  for (const [source, layer, data] of [['sec', 'secciones', election.secciones], ['mun', 'municipios', election.municipios]]) {
+    map.removeFeatureState({ source, sourceLayer: layer });
+    for (const [id, row] of Object.entries(data)) {
+      const s = styleOf(row);
+      if (s) map.setFeatureState({ source, sourceLayer: layer, id }, s);
+    }
+  }
+  legend();
+}
+
+function legend() {
+  const mode = $('mode').value;
+  if (mode === 'winner') {
+    // The local lists (no party of the catalog) share one color, so they share one entry.
+    const wins = new Map();
+    for (const [p, n] of stats.wins) {
+      const key = election.partidos[p].local ? 'local' : p;
+      wins.set(key, (wins.get(key) || 0) + n);
+    }
+    const top = [...wins].sort((a, b) => b[1] - a[1]).slice(0, 12);
+    $('legend').innerHTML = '<div class="legend">' + top.map(([p]) => p === 'local'
+      ? `<span><i style="background:${LOCAL}"></i>${['04', '06'].includes(election.tipo) ? 'Candidaturas locales' : 'Otras candidaturas'}</span>`
+      : `<span><i style="background:${color(p)}"></i>${election.partidos[p].a}</span>`).join('') + '</div>';
+  } else {
+    const p = Number($('party').value);
+    const [c, lo, hi] = mode === 'share' ? [color(p), '0 %', `${fmt(stats.high.get(p))} % o más`] : ['#3b3b98', '40 %', '90 %'];
+    $('legend').innerHTML = `<div class="ramp" style="background:linear-gradient(90deg,#fff,${c})"></div><div class="ramp-l"><span>${lo}</span><span>${hi}</span></div>`;
+  }
+}
+
+// The file of an election is gzip JSON: decompress it here (a server may already do it, so check the gzip header).
+async function fetchGzipJson(url) {
+  const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+  if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+
+// Columns, one value for each mesa: add them up by section and by town, in the area format above.
+function decode(d) {
+  const secciones = {}, municipios = {}, townVotes = {};
+  const firstMesa = new Int32Array(d.s.length), firstVote = new Int32Array(d.l.length + 1);
+  const toRow = (t, votes) => [t[0], t[1], t[2], t[3], 0, ...[...votes].sort((a, b) => b[1] - a[1]).flat()];
+  let m = 0, k = 0;
+  d.s.forEach((code, i) => {
+    firstMesa[i] = m;
+    const t = [0, 0, 0, 0], votes = new Map();
+    for (let j = 0; j < d.ms[i]; j += 1, m += 1) {
+      t[0] += d.c[m]; t[1] += d.v[m]; t[2] += d.b[m]; t[3] += d.n[m];
+      firstVote[m] = k;
+      for (let q = 0; q < d.o[m]; q += 1, k += 2) votes.set(d.pv[k], (votes.get(d.pv[k]) || 0) + d.pv[k + 1]);
+    }
+    secciones[code] = toRow(t, votes);
+    const town = code.slice(0, 5), acc = (townVotes[town] ||= { t: [0, 0, 0, 0], votes: new Map() });
+    t.forEach((x, n) => { acc.t[n] += x; });
+    for (const [p, v] of votes) acc.votes.set(p, (acc.votes.get(p) || 0) + v);
+  });
+  firstVote[m] = k;
+  for (const [town, acc] of Object.entries(townVotes)) municipios[town] = toRow(acc.t, acc.votes);
+  const position = new Map(d.s.map((code, i) => [code, i]));
+  // The mesas of one section: [label, census, voters, blank, null, {party: votes}].
+  const mesasOf = (code) => {
+    const i = position.get(code);
+    if (i === undefined) return null;
+    const rows = [];
+    for (let j = 0, x = firstMesa[i]; j < d.ms[i]; j += 1, x += 1) {
+      const votes = {};
+      for (let y = firstVote[x]; y < firstVote[x + 1]; y += 2) votes[d.pv[y]] = d.pv[y + 1];
+      rows.push([d.l[x], d.c[x], d.v[x], d.b[x], d.n[x], votes]);
+    }
+    return rows;
+  };
+  return { ...d, secciones, municipios, mesasOf };
+}
+
+async function loadElection(meta) {
+  $('status').textContent = 'Cargando…';
+  election = decode(await fetchGzipJson(`elecciones/${meta.id}.json.gz`));
+  election.meta = meta;
+  stats = computeStats();
+  const keep = $('party').value && election.partidos[Number($('party').value)]?.id;
+  const order = [...stats.total].sort((a, b) => b[1] - a[1]).slice(0, 20);
+  $('party').innerHTML = order.map(([p]) => `<option value="${p}">${election.partidos[p].a}</option>`).join('');
+  const same = order.find(([p]) => election.partidos[p].id === keep);
+  if (same) $('party').value = same[0];
+  await setGeometry(meta.geometria);
+  paint();
+  $('status').innerHTML = `${election.titulo}. Secciones del INE de ${meta.seccionado}: tienen forma las secciones con el ${fmt(meta.cobertura)} % del censo.` +
+    (election.municipiosPequenos.length ? ` Los ${election.municipiosPequenos.length} municipios de menos de 250 habitantes solo tienen el total del municipio.` : '') +
+    ' Clic en una sección para ver sus mesas.';
+  const params = new URLSearchParams(location.hash.slice(1));
+  params.set('e', meta.id);
+  history.replaceState(null, '', `#${decodeURIComponent(params.toString())}`);
+}
+
+// ---------- Hover and click ----------
+function title(id, sec) {
+  const town = towns[id.slice(0, 5)] || id.slice(0, 5);
+  return sec ? `${town} · distrito ${id.slice(5, 7)} · sección ${id.slice(7)}` : town;
+}
+function tipHtml(f) {
+  const sec = f.sourceLayer === 'secciones', id = String(f.id);
+  const row = (sec ? election.secciones : election.municipios)[id];
+  if (!row) return `<div class="tip"><b>${title(id, sec)}</b><br><span class="muted">Sin datos en esta elección</span></div>`;
+  const info = areaInfo(row);
+  const rows = info.votes.slice(0, 6).map(([p, v]) => `<tr><td><span class="sw" style="background:${color(p)}"></span> ${election.partidos[p].a}</td><td class="n">${fmt(share(v, info))} %</td><td class="n">${v.toLocaleString('es-ES')}</td></tr>`).join('');
+  return `<div class="tip"><b>${title(id, sec)}</b><br><span class="muted">Participación ${fmt(100 * info.voters / info.census)} % · censo ${info.census.toLocaleString('es-ES')}</span><table>${rows}</table></div>`;
+}
+
+const hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '340px' });
+let hovered = null;
+function onMove(e) {
+  const f = e.features[0];
+  if (hovered) map.setFeatureState(hovered, { hover: false });
+  hovered = { source: f.source, sourceLayer: f.sourceLayer, id: f.id };
+  map.setFeatureState(hovered, { hover: true });
+  map.getCanvas().style.cursor = 'pointer';
+  hoverPopup.setLngLat(e.lngLat).setHTML(tipHtml(f)).addTo(map);
+}
+function onLeave() {
+  if (hovered) map.setFeatureState(hovered, { hover: false });
+  hovered = null;
+  map.getCanvas().style.cursor = '';
+  hoverPopup.remove();
+}
+for (const layer of ['mun-fill', 'sec-fill']) {
+  map.on('mousemove', layer, onMove);
+  map.on('mouseleave', layer, onLeave);
+}
+map.on('click', 'mun-fill', (e) => map.easeTo({ center: e.lngLat, zoom: 11.5 }));
+
+map.on('click', 'sec-fill', async (e) => {
+  const id = String(e.features[0].id);
+  const rows = election.mesasOf(id);
+  let html = `<div class="tip"><b>${title(id, true)}</b><br><span class="muted">Sin mesas en los datos</span></div>`;
+  if (rows) {
+    const total = {};
+    rows.forEach((m) => Object.entries(m[5]).forEach(([k, v]) => { total[k] = (total[k] || 0) + v; }));
+    const top = Object.keys(total).sort((a, b) => total[b] - total[a]).slice(0, 5);
+    const head = top.map((k) => `<td class="n"><span class="sw" style="background:${color(k)}"></span> ${election.partidos[k].a}</td>`).join('');
+    const body = rows.map(([label, census, voters, blank, , votes]) => {
+      const valid = Object.values(votes).reduce((s, v) => s + v, 0) + blank;
+      return `<tr><td>${label === 'T' ? 'Total' : label}</td><td class="n">${census}</td><td class="n">${fmt(100 * voters / census)}</td>${top.map((k) => `<td class="n">${fmt(valid ? 100 * (votes[k] || 0) / valid : 0)}</td>`).join('')}</tr>`;
+    }).join('');
+    html = `<div class="tip"><b>${title(id, true)}</b> <span class="muted">${rows.length} mesa(s)</span><div class="mesas"><table><tr><td>Mesa</td><td class="n">Censo</td><td class="n">Part.</td>${head}</tr>${body}</table></div><span class="muted">% de los votos válidos</span></div>`;
+  }
+  new maplibregl.Popup({ maxWidth: '480px' }).setLngLat(e.lngLat).setHTML(html).addTo(map);
+});
+
+// ---------- Controls ----------
+let index = [];
+$('mode').onchange = () => { $('partyBox').hidden = $('mode').value !== 'share'; paint(); };
+$('party').onchange = paint;
+$('election').onchange = () => loadElection(index.find((x) => x.id === $('election').value));
+$('base').onchange = () => {
+  const value = $('base').value, show = (on) => (on ? 'visible' : 'none');
+  map.setLayoutProperty('osm', 'visibility', show(value === 'osm'));
+  map.setLayoutProperty('light', 'visibility', show(value === 'light'));
+  for (const layer of ownLayers) map.setLayoutProperty(layer.id, 'visibility', show(value === 'own'));
+};
+
+map.on('load', async () => {
+  [index, towns] = await Promise.all([
+    fetch('elecciones/index.json').then((r) => r.json()),
+    fetch('municipios.json').then((r) => r.json()),
+  ]);
+  const groups = new Map();
+  for (const e of index) (groups.get(e.tipo) || groups.set(e.tipo, []).get(e.tipo)).push(e);
+  $('election').innerHTML = [...groups].map(([tipo, list]) =>
+    `<optgroup label="${tipo}">${list.map((e) => `<option value="${e.id}">${e.titulo}</option>`).join('')}</optgroup>`).join('');
+  const wanted = new URLSearchParams(location.hash.slice(1)).get('e');
+  const first = index.find((x) => x.id === wanted) || index.find((x) => x.tipo === 'Congreso') || index[0];
+  $('election').value = first.id;
+  loadElection(first);
+});
+</script>
+</body>
+</html>

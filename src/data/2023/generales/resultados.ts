@@ -3,7 +3,7 @@
  * Fuente: Ministerio del Interior (`PROV_02_202307_1.xlsx`) y Junta Electoral Central (BOE-A-2023-18907).
  */
 import { OFFICIAL_RESULTS_SITE } from './calendario.ts';
-import previous from './resultados-previos.json';
+import previous from './resultados-previos.json' with { type: 'json' };
 import type { ResultsStatus, SenateConstituency, ResultsParty } from '@/lib/election-data';
 
 export const resultsConfig = {
@@ -36,6 +36,8 @@ export const resultsConfig = {
   evolutionFeedUrl: '/resultados/datos/evolucion.json',
   /** Mapa de los municipios de una provincia (`scripts/municipal_maps.py`). */
   municipalMapUrl: '/mapas/municipios/{provincia}.json',
+  /** El mapa por sección censal y mesa de toda España (`npm run mapas:mesas:publicar`): Congreso y Senado de julio de 2023. */
+  mesaMap: { congreso: '02202307', senado: '03202307' },
   refreshSeconds: 60,
   source: { name: 'Ministerio del Interior', url: OFFICIAL_RESULTS_SITE },
 } as const;
@@ -120,6 +122,10 @@ export const resultsParties: ResultsParty[] = ([
       'SUMAR ANDALUCIA',
       'SUMAR-MÉS',
       'SUMAR-MES',
+      // Las siglas del fichero por mesas del Ministerio (`03022307.DAT`).
+      'SUMAR - ECP',
+      'SUMAR - COMPROMÍS',
+      'MÉS PER MALLORCA-MÉS PER MENORCA-SUMAR',
     ],
     programId: 'sumar',
   },

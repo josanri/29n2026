@@ -111,6 +111,8 @@ export interface GeneralResultsConfig {
   evolutionFeedUrl?: string;
   turnoutFeedUrl?: string;
   turnoutTownsFeedUrl?: string;
+  /** The map by census section and mesa (`MesaMap.astro`): the Infoelectoral id of each chamber in `public/mapas/mesas/`. */
+  mesaMap?: { congreso: string; senado?: string };
   refreshSeconds: number;
   source: { name: string; url: string };
 }

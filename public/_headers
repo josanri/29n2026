@@ -8,5 +8,10 @@
 /2026/generales/programas/*
   Cache-Control: public, max-age=86400
 
+# The packs of the map by mesa: they change only when someone publishes the map again (no versioned names), so one
+# day of cache, and one more day while the browser checks again in the background.
+/mapas/mesas/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=86400
+
 /*.md
   Content-Type: text/markdown; charset=utf-8

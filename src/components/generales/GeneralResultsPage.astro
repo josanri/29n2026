@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hemicycle from '@/components/simulator/Hemicycle.astro';
 import ProvinceMap from '@/components/candidacies/ProvinceMap.astro';
+import MesaMap from '@/components/generales/MesaMap.astro';
 import Button from '@/components/ui/Button.astro';
 import Panel from '@/components/ui/Panel.astro';
 import Tag from '@/components/ui/Tag.astro';
@@ -83,6 +84,12 @@ const provinceList = Object.keys(constituencySeats)
   .sort((a, b) => names[a].localeCompare(names[b], 'es'))
   .map((code) => ({ code, name: names[code], seats: constituencySeats[code] }));
 
+const isComingSoon = resultsConfig.status === 'proximamente';
+const hasPublicFile = (url: string) => Boolean(url) && existsSync(join(process.cwd(), 'public', ...url.split('/')));
+const hasEvolutionFile = !isComingSoon && hasPublicFile(withBase(resultsConfig.evolutionFeedUrl));
+// A past election (not the one of the site now) is an archive: its texts speak in the past, with no «tonight».
+const isArchive = ctx.id !== DEFAULT_ELECTION_ID;
+
 const pageData = {
   status: resultsConfig.status,
   opensAt: resultsConfig.opensAt,
@@ -92,13 +99,16 @@ const pageData = {
   districtMapUrl: withSharedMap(resultsConfig.districtMapUrl),
   districtTowns: resultsConfig.districtTowns,
   sectionFeedUrl: withBase(resultsConfig.sectionFeedUrl),
-  sectionIndexUrl: withBase(resultsConfig.sectionIndexUrl),
+  // An archive asks only for the files that it has: no request that ends in a 404. The election of the site writes
+  // its files on the night, after the build, so it always asks.
+  sectionIndexUrl: !isArchive || hasPublicFile(withBase(resultsConfig.sectionIndexUrl)) ? withBase(resultsConfig.sectionIndexUrl) : '',
   sectionMapUrl: withSharedMap(resultsConfig.sectionMapUrl),
   municipalMapUrl: withSharedMap(resultsConfig.municipalMapUrl),
   // Every municipality of Spain ([INE code, name]), for the search: the names of the municipal maps.
   townIndexUrl: withSharedMap('/mapas/municipios/indice.json'),
   senateFeedUrl: withBase(resultsConfig.senateFeedUrl),
   evolutionFeedUrl: withBase(resultsConfig.evolutionFeedUrl),
+  hasEvolutionFeed: !isArchive || hasEvolutionFile,
   refreshSeconds: resultsConfig.refreshSeconds,
   majority: ABSOLUTE_MAJORITY,
   seatsByCode: constituencySeats,
@@ -154,15 +164,10 @@ const turnoutData = {
 
 const formatDay = (date: string) =>
   new Date(date).toLocaleString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
-const isComingSoon = resultsConfig.status === 'proximamente';
-const hasPublicFile = (url: string) => Boolean(url) && existsSync(join(process.cwd(), 'public', ...url.split('/')));
-const hasEvolutionFile = !isComingSoon && hasPublicFile(withBase(resultsConfig.evolutionFeedUrl));
 const hasTurnoutFile = hasPublicFile(withBase(resultsConfig.turnoutFeedUrl));
 // The chamber after 29N: the 209 elected senators and the designated ones, which do not change tonight.
 const senateSeats = senateElectedSeats + SENATE_AUTONOMOUS_SEATS;
 const senateMajority = Math.floor(senateSeats / 2) + 1;
-// A past election (not the one of the site now) is an archive: its texts speak in the past, with no «tonight».
-const isArchive = ctx.id !== DEFAULT_ELECTION_ID;
 // The answer sentence (who won, with how many seats, on what date): the HTML of the page has no other result.
 const summary = isComingSoon ? null : generalResultsAnswer(ctx.id, election.longDate, CONGRESS_SEATS);
 const answer = summary?.answer ?? '';
@@ -217,22 +222,33 @@ const duos = duoPairs(resultsParties);
     </svg>
   )}
   <section class="page-hero">
-    <div class="container">
-      <Tag variant="ink">{hasSenate ? `Congreso · ${CONGRESS_SEATS} escaños · Senado · ${senateElectedSeats} senadores` : `Congreso · ${CONGRESS_SEATS} escaños · ${election.shortName}`}</Tag>
-      <h1 class="headline">Resultados</h1>
-      {answer && <p class="page-hero__answer">{answer}</p>}
-      <p class="page-hero__lede">
-        {hasSenate
-          ? isArchive
-            ? `Escaños, senadores, votos y participación de cada partido, en España, en cada provincia y en cada municipio, en las elecciones del ${election.longDate}. Son los datos definitivos del escrutinio general (${resultsConfig.source.name}).`
-            : `Escaños, senadores, votos y participación de cada partido, en España, en cada provincia y en cada municipio. Los datos de la noche son los provisionales del ${resultsConfig.source.name}; los oficiales salen del escrutinio general.`
-          : `Escaños, votos y participación definitivos de cada candidatura en España y en cada provincia en las elecciones del ${election.longDate}. Fuente: ${resultsConfig.source.name}.`}
-      </p>
-      <p class="status">
-        {isArchive ? 'Datos' : 'Estado actual'}: <b id="live-label">{isComingSoon ? 'Próximamente' : resultsConfig.status === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'}</b>
-        {' · '}Fuente: <a href={resultsConfig.source.url} rel="noopener">{resultsConfig.source.name}</a>
-        {updatedText && <>{' · '}Actualizado el <time datetime={summary!.updatedAt}>{updatedText}</time></>}
-      </p>
+    <div class="container page-hero__grid">
+      <div class="page-hero__main">
+        <div>
+          <Tag variant="ink">{hasSenate ? `Congreso · ${CONGRESS_SEATS} escaños · Senado · ${senateElectedSeats} senadores` : `Congreso · ${CONGRESS_SEATS} escaños · ${election.shortName}`}</Tag>
+          <h1 class="headline">Resultados</h1>
+        </div>
+        <p class="status">
+          {isArchive ? 'Datos' : 'Estado actual'}: <b id="live-label">{isComingSoon ? 'Próximamente' : resultsConfig.status === 'definitivo' ? 'Escrutinio general' : 'Datos provisionales'}</b>
+          {' · '}Fuente: <a href={resultsConfig.source.url} rel="noopener">{resultsConfig.source.name}</a>
+          {updatedText && <>{' · '}Actualizado el <time datetime={summary!.updatedAt}>{updatedText}</time></>}
+        </p>
+      </div>
+      <div class="page-hero__side">
+        {answer && (
+          <div class="page-hero__summary">
+            <p class="page-hero__kicker">{election.longDate} · Resumen</p>
+            <p class="page-hero__answer">{answer}</p>
+          </div>
+        )}
+        <p class="page-hero__lede">
+          {hasSenate
+            ? isArchive
+              ? `Escaños, senadores, votos y participación de cada partido, en España, en cada provincia y en cada municipio, en las elecciones del ${election.longDate}. Son los datos definitivos del escrutinio general (${resultsConfig.source.name}).`
+              : `Escaños, senadores, votos y participación de cada partido, en España, en cada provincia y en cada municipio. Los datos de la noche son los provisionales del ${resultsConfig.source.name}; los oficiales salen del escrutinio general.`
+            : `Escaños, votos y participación definitivos de cada candidatura en España y en cada provincia en las elecciones del ${election.longDate}. Fuente: ${resultsConfig.source.name}.`}
+        </p>
+      </div>
     </div>
   </section>
 
@@ -370,35 +386,64 @@ const duos = duoPairs(resultsParties);
 
       <!-- One map for the drill-down: Spain, then the municipalities of the province. The button and breadcrumb go back. -->
       <section class="explore" id="explore" aria-labelledby="explore-title">
-        <div class="explore__head">
-          <h2 class="explore__title" id="explore-title">Por territorio</h2>
-          <div class="chamber-switch" role="group" aria-label="Cámara que ves en el mapa y en la tabla" data-switch="territory" hidden={!hasSenate}>
-            <button type="button" class="chamber-switch__btn" data-chamber="congreso" aria-pressed="true">Congreso</button>
-            <button type="button" class="chamber-switch__btn" data-chamber="senado" aria-pressed="false">Senado</button>
+        <div class="explore__head explore__head--studio">
+          <div class="explore__head-main">
+            <h2 class="explore__title" id="explore-title">Por territorio</h2>
+            <div class="chamber-switch" role="group" aria-label="Cámara que ves en el mapa y en la tabla" data-switch="territory" hidden={!hasSenate}>
+              <button type="button" class="chamber-switch__btn" data-chamber="congreso" aria-pressed="true">Congreso</button>
+              <button type="button" class="chamber-switch__btn" data-chamber="senado" aria-pressed="false">Senado</button>
+            </div>
+            <Button size="sm" id="explore-back" class="explore__back" hidden><Icon name="arrow-left" inline /> <span id="explore-back-label">Volver a España</span></Button>
+            <nav aria-label="Territorio que ves"><ol class="crumbs" id="crumbs"></ol></nav>
           </div>
-          <Button size="sm" id="explore-back" class="explore__back" hidden><Icon name="arrow-left" inline /> <span id="explore-back-label">Volver a España</span></Button>
-          <nav aria-label="Territorio que ves"><ol class="crumbs" id="crumbs"></ol></nav>
+          <div class="explore__head-actions">
+            <!-- The image of the map: the same dialog as the one of the simulator (PNG, video or GIF). -->
+            <Button size="sm" class="map-export-open" data-map-export-open aria-haspopup="dialog" aria-label="Compartir el mapa como imagen o vídeo">
+              <ShareIcon name="share" /><span>Compartir</span>
+            </Button>
+          </div>
         </div>
-        <div class="grid grid--map">
+        <div class="grid grid--map explore__grid">
           <Panel class="map-panel">
             <p class="map-status" id="map-status"></p>
-            <!-- The color of the maps (Spain, a province, a city): the most voted party, or one party by its share or by
-                 the seats it wins or loses against 2023. When one party wins everywhere, the share still shows where it
-                 is stronger. Two selects: what to show, and the party. -->
-            <div class="district-color" role="group" aria-label="Color del mapa">
-              <label class="district-color__field" for="map-metric">
-                <span>Colorear por</span>
-                <select id="map-metric">
-                  <option value="">Más votado</option>
-                  <option value="pct">% de voto</option>
-                  {Object.keys(constituencySeatsPrevious).length > 0 && <option value="seats">Escaños ganados o perdidos</option>}
-                  {Object.keys(constituencySharesPrevious).length > 0 && <option value="pct-change">Porcentaje ganado o perdido</option>}
-                </select>
-              </label>
-              <label class="district-color__field" id="district-color-field" for="district-color" hidden>
-                <span>Partido</span>
-                <select id="district-color" disabled></select>
-              </label>
+            <!-- Map toolbar: «Colorear por» (+ conditional Partido / Duelo) on the left, «Histórico» (from MesaMap) on the right. -->
+            <div class="map-toolbar">
+              <div class="district-color" role="group" aria-label="Color del mapa">
+                <label class="district-color__field" for="map-metric">
+                  <span>Color</span>
+                  <select id="map-metric">
+                    <option value="">Más votado</option>
+                    <!-- `data-map-only`: by census section, only in the map on OpenStreetMap (`MesaMap.astro` shows them). -->
+                    {resultsConfig.mesaMap && <option value="second" data-map-only hidden disabled>Segundo más votado</option>}
+                    <option value="pct">% de voto</option>
+                    {resultsConfig.mesaMap && <option value="change" data-map-only hidden disabled>Cambio de ganador</option>}
+                    {resultsConfig.mesaMap && <option value="duel" data-map-only hidden disabled>Duelo entre partidos</option>}
+                    {Object.keys(constituencySeatsPrevious).length > 0 && <option value="seats">Escaños ganados o perdidos</option>}
+                    {Object.keys(constituencySharesPrevious).length > 0 && <option value="pct-change">Porcentaje ganado o perdido</option>}
+                  </select>
+                </label>
+                <label class="district-color__field" id="district-color-field" for="district-color" hidden>
+                  <span>Partido</span>
+                  <select id="district-color" disabled></select>
+                </label>
+                {resultsConfig.mesaMap && (
+                  <div class="district-color__field" id="duel-field" hidden>
+                    <span class="sr-only" id="duel-label">Duelo</span>
+                    <!-- Two lists of parties: each side adds the votes of its parties, and the map colors the side with more. -->
+                    <div class="duel" role="group" aria-labelledby="duel-label">
+                      <details class="duel__pick" data-duel="a">
+                        <summary><span class="duel__swatch" title="Color del bando en el mapa" aria-hidden="true"></span><span class="duel__names">Primer bando</span></summary>
+                        <div class="duel__list" role="group" aria-label="Partidos del primer bando"></div>
+                      </details>
+                      <span class="duel__vs">contra</span>
+                      <details class="duel__pick" data-duel="b">
+                        <summary><span class="duel__swatch" title="Color del bando en el mapa" aria-hidden="true"></span><span class="duel__names">Segundo bando</span></summary>
+                        <div class="duel__list" role="group" aria-label="Partidos del segundo bando"></div>
+                      </details>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
             <div id="spain-map">
               <ProvinceMap
@@ -427,78 +472,59 @@ const duos = duoPairs(resultsParties);
               </div>
               <svg class="town-map section-map" id="section-map" role="group" aria-label="Mapa de las secciones censales"></svg>
             </div>
+            <!-- The same map on OpenStreetMap, by town and by census section, when the browser and OSM allow it. It follows the
+                 switch, «Colorear por», the search and the selects of this section; the SVG maps above are its fallback. -->
+            {resultsConfig.mesaMap && (
+              <MesaMap elections={resultsConfig.mesaMap} partyNames={Object.fromEntries(resultsParties.map((party) => [party.id, party.acronym]))} />
+            )}
             <p class="town-map__status" id="town-map-status" role="status"></p>
             <ul class="map-legend" id="map-legend" aria-label="Leyenda del mapa"></ul>
             <p class="map-hint" id="map-hint">Pulsa una provincia para ver sus municipios.</p>
-            <!-- The image of the map: the same dialog as the one of the simulator (PNG, video or GIF), with a PNG of twice the pixels. -->
-            <Button class="map-export-open" data-map-export-open aria-haspopup="dialog">
-              <ShareIcon name="share" /><span data-map-export-label="Compartir el mapa como imagen…">Compartir el mapa como imagen o vídeo…</span>
-            </Button>
-            <!-- Under the map, where the panel has room: the seats closest to a change, for the chamber that is on. -->
-            <!-- At the level of Spain: the last seats that are closest to a change. The name opens the province. -->
-            <section class="dhondt" id="close-seats" aria-labelledby="close-seats-title">
-              <h3 class="dhondt__title" id="close-seats-title">Escaños en el aire</h3>
-              <p class="dhondt__lead">Las provincias donde el último escaño está más cerca de cambiar de partido, y los votos que le faltan a la lista que se lo puede quitar.</p>
-              <div class="table-wrap">
-                <table class="parties" id="close-seats-table">
-                  <caption class="sr-only">Provincias con el último escaño más ajustado</caption>
-                  <thead>
-                    <tr><th scope="col">Provincia</th><th scope="col">Último escaño</th><th scope="col">Se lo puede quitar</th><th scope="col" class="num">Le faltan</th></tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-            </section>
-            <!-- The Senate at the level of Spain, its «Escaños en el aire»: the constituencies whose last senator is closest to the first candidate out. -->
-            <section class="dhondt" id="senate-close" aria-labelledby="senate-close-title" hidden>
-              <h3 class="dhondt__title" id="senate-close-title">Senadores en el aire</h3>
-              <p class="dhondt__lead">En el Senado no hay D'Hondt: entran los candidatos más votados, sea cual sea su partido. Estas son las circunscripciones donde el último senador saca menos ventaja al primer candidato que se queda fuera.</p>
-              <div class="table-wrap">
-                <table class="parties" id="senate-close-table">
-                  <caption class="sr-only">Circunscripciones del Senado con el último escaño más ajustado</caption>
-                  <thead>
-                    <tr><th scope="col">Circunscripción</th><th scope="col">Último electo</th><th scope="col">Primero fuera</th><th scope="col" class="num">Ventaja</th></tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
-            </section>
           </Panel>
 
-          <Panel class="table-panel">
-            <!-- A search for any municipality of Spain: it opens the province and the municipality at once. -->
-            <div class="town-search">
-              <label for="town-search">Buscar un municipio</label>
-              <input
-                type="search"
-                id="town-search"
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded="false"
-                aria-controls="town-search-list"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="Escribe su nombre, por ejemplo Alcalá"
-              />
-              <ul class="town-search__list" id="town-search-list" role="listbox" aria-label="Municipios" hidden></ul>
+          <Panel class="table-panel inspector-panel">
+            <div class="inspector__tabs" id="inspector-tabs" role="group" aria-label="Vista del panel de datos">
+              <button type="button" class="inspector__tab" id="inspector-tab-data" data-inspector-tab="data" aria-pressed="true">Resultados</button>
+              <button type="button" class="inspector__tab" id="inspector-tab-close" data-inspector-tab="close" aria-pressed="false">
+                <span id="inspector-close-label">Escaños en el aire</span>
+              </button>
             </div>
-            <div class="pickers">
-              <label class="area-select" for="area-select">
-                <span>Provincia</span>
-                <select id="area-select">
-                  <option value="">Toda España</option>
-                  {provinceList.map((province) => (
-                    <option value={province.code}>{province.name} ({province.seats} {province.seats === 1 ? 'escaño' : 'escaños'})</option>
-                  ))}
-                </select>
-              </label>
-              <label class="area-select" for="town-select">
-                <span>Municipio</span>
-                <select id="town-select" disabled><option value="">Elige antes una provincia</option></select>
-              </label>
-            </div>
-            <h3 class="area-title" id="area-title">Toda España</h3>
-            <p class="area-summary" id="area-summary"></p>
+            <div class="inspector__body">
+              <div class="inspector__pane" id="inspector-pane-data">
+                <!-- A search for any municipality of Spain: lives beside the map, right above the province and town pickers. -->
+                <div class="town-search">
+                  <label class="sr-only" for="town-search">Buscar un municipio</label>
+                  <Icon name="search" size={16} class="town-search__icon" />
+                  <input
+                    type="search"
+                    id="town-search"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="town-search-list"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Buscar municipio (ej. Alcalá)…"
+                  />
+                  <ul class="town-search__list" id="town-search-list" role="listbox" aria-label="Municipios" hidden></ul>
+                </div>
+                <div class="pickers">
+                  <label class="area-select" for="area-select">
+                    <span>Provincia</span>
+                    <select id="area-select">
+                      <option value="">Toda España</option>
+                      {provinceList.map((province) => (
+                        <option value={province.code}>{province.name} ({province.seats} {province.seats === 1 ? 'escaño' : 'escaños'})</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label class="area-select" for="town-select">
+                    <span>Municipio</span>
+                    <select id="town-select" disabled><option value="">Elige provincia</option></select>
+                  </label>
+                </div>
+                <h3 class="area-title" id="area-title">Toda España</h3>
+                <p class="area-summary" id="area-summary"></p>
             <!-- The Senate at the level of Spain: the elected senators of each province (or of its islands). -->
             <div class="table-wrap table-wrap--scroll" id="senate-provinces-wrap" hidden>
               <table class="parties" id="senate-provinces-table">
@@ -601,6 +627,38 @@ const duos = duoPairs(resultsParties);
             <p class="note" id="note-town" hidden>Un municipio no elige diputados: los escaños se reparten en toda la provincia.</p>
             <!-- The Senate of the province: its candidates, or the candidates of each island. -->
             <div class="area-senate" id="area-senate" hidden></div>
+              </div>
+              <div class="inspector__pane" id="inspector-pane-close" hidden>
+                <!-- At the level of Spain: the last seats that are closest to a change. The name opens the province. -->
+                <section class="dhondt" id="close-seats" aria-labelledby="close-seats-title">
+                  <h3 class="dhondt__title" id="close-seats-title">Escaños en el aire</h3>
+                  <p class="dhondt__lead">Las provincias donde el último escaño está más cerca de cambiar de partido, y los votos que le faltan a la lista que se lo puede quitar.</p>
+                  <div class="table-wrap">
+                    <table class="parties" id="close-seats-table">
+                      <caption class="sr-only">Provincias con el último escaño más ajustado</caption>
+                      <thead>
+                        <tr><th scope="col">Provincia</th><th scope="col">Último escaño</th><th scope="col">Se lo puede quitar</th><th scope="col" class="num">Le faltan</th></tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </section>
+                <!-- The Senate at the level of Spain, its «Escaños en el aire»: the constituencies whose last senator is closest to the first candidate out. -->
+                <section class="dhondt" id="senate-close" aria-labelledby="senate-close-title" hidden>
+                  <h3 class="dhondt__title" id="senate-close-title">Senadores en el aire</h3>
+                  <p class="dhondt__lead">En el Senado no hay D'Hondt: entran los candidatos más votados, sea cual sea su partido. Estas son las circunscripciones donde el último senador saca menos ventaja al primer candidato que se queda fuera.</p>
+                  <div class="table-wrap">
+                    <table class="parties" id="senate-close-table">
+                      <caption class="sr-only">Circunscripciones del Senado con el último escaño más ajustado</caption>
+                      <thead>
+                        <tr><th scope="col">Circunscripción</th><th scope="col">Último electo</th><th scope="col">Primero fuera</th><th scope="col" class="num">Ventaja</th></tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            </div>
           </Panel>
         </div>
       </section>
@@ -826,7 +884,7 @@ const duos = duoPairs(resultsParties);
             {ctx.results.previousYear === '20D' && ' En el 20D, Podemos (con sus confluencias) e IU se presentaron por separado: aquí suman los dos en Unidos Podemos, y Democràcia i Llibertat cuenta como CDC.'}
           </li>
         )}
-        <li><b>Mapas:</b> límites municipales del Instituto Geográfico Nacional (paquete es-atlas); los distritos de las siete grandes ciudades, de las secciones censales de 2025 del Instituto Nacional de Estadística.</li>
+        <li><b>Mapas:</b> límites municipales del Instituto Geográfico Nacional (paquete es-atlas); los distritos de las siete grandes ciudades, de las secciones censales de 2025 del Instituto Nacional de Estadística.{resultsConfig.mesaMap && ' El mapa por sección censal y mesa usa los datos por mesa del Ministerio del Interior, las secciones censales del INE y el mapa de fondo de OpenStreetMap.'}</li>
       </ul>
     </section>
   </div>
@@ -862,6 +920,7 @@ const duos = duoPairs(resultsParties);
   import { SITE_NAME } from '@/lib/site';
   import { DUO_FOOT_BAND } from '@/lib/party-paint';
   import { setupMapExport, type MapImageContent } from '@/scripts/map-export';
+  import { MESA_IMAGE_EVENT, type MesaImage, type MesaImageRequest } from '@/lib/mesa-map';
   import { attachSvgPanZoom } from '@/lib/svg-pan-zoom';
   import { SECTIONS_FORMAT, type SectionFeed } from '@/lib/results_mesas';
 
@@ -891,6 +950,8 @@ const duos = duoPairs(resultsParties);
     municipalMapUrl: string;
     senateFeedUrl: string;
     evolutionFeedUrl: string;
+    /** False in an archive without `evolucion.json`: the page does not ask for it. */
+    hasEvolutionFeed: boolean;
     refreshSeconds: number;
     majority: number;
     seatsByCode: Record<string, number>;
@@ -1006,6 +1067,12 @@ const duos = duoPairs(resultsParties);
   /** What colors the maps: the most voted party (''), the share of one party, the seats it wins or loses, or the
    *  share it wins or loses (in points). */
   let mapMetric: '' | 'pct' | 'seats' | 'pct-change' = '';
+  /** A color by census section that only the map on OpenStreetMap has. The SVG maps show the most voted party then. */
+  let mapExtra: '' | 'second' | 'change' | 'duel' = '';
+  const MAP_ONLY = ['second', 'change', 'duel'];
+  /** The two sides of «Duelo entre partidos»: party ids. */
+  let duelA: string[] = [];
+  let duelB: string[] = [];
   /** The party of «Partido»: it colors the maps when `mapMetric` is not ''. */
   let mapColorBy = '';
   /** The party that colors the maps, or undefined for the most voted party. The Senate is a vote for candidates (up to
@@ -1314,6 +1381,7 @@ const duos = duoPairs(resultsParties);
       if (!colorParties.has(mapColorBy)) mapColorBy = list[0]?.id ?? '';
     }
     select.value = mapColorBy;
+    fillDuel(list);
     select.disabled = !mapMetric;
     $('#district-color-field').hidden = !mapMetric;
     // In a province the data of 2023 are one number, not a map: those options are off there, and the select says
@@ -1324,7 +1392,57 @@ const duos = duoPairs(resultsParties);
       option.disabled = Boolean(selected);
       option.textContent = selected ? `${option.dataset.label} (solo en España)` : option.dataset.label;
     }
-    metricSelect.value = shownMetric();
+    metricSelect.value = mapExtra || shownMetric();
+  };
+  /**
+   * The two lists of «Duelo»: the parties of Spain, by votes. The first time, the first two parties. A party is on one
+   * side only. After that a side can be empty: the map then asks for a party (no party comes back by itself).
+   */
+  let duelStarted = false;
+  /** The colors that the map gives to the two sides (`territorio:duelo`): the swatches show the same colors. */
+  let duelColors: { a: string; b: string } | null = null;
+  /** The list of the last `fillDuel`: a change of a side fills the lists again with it. */
+  let duelParties: PartyResult[] = [];
+  const fillDuel = (list: PartyResult[]) => {
+    const pickers = document.querySelectorAll<HTMLDetailsElement>('.duel__pick');
+    if (!pickers.length) return;
+    duelParties = list;
+    const order = new Map(list.map((party, index) => [party.id, index]));
+    const byVotes = (ids: string[]) => ids.filter((id) => order.has(id)).sort((x, y) => order.get(x)! - order.get(y)!);
+    duelA = byVotes(duelA);
+    duelB = byVotes(duelB).filter((id) => !duelA.includes(id));
+    if (!duelStarted && list.length > 1) {
+      if (!duelA.length) duelA = [list.find((party) => !duelB.includes(party.id))!.id];
+      if (!duelB.length) duelB = [list.find((party) => !duelA.includes(party.id))!.id];
+      duelStarted = true;
+    }
+    const key = list.map((party) => party.id).join(',');
+    for (const picker of pickers) {
+      const isA = picker.dataset.duel === 'a';
+      const side = isA ? duelA : duelB;
+      const other = isA ? duelB : duelA;
+      const box = picker.querySelector<HTMLElement>('.duel__list')!;
+      if (box.dataset.key !== key) {
+        box.dataset.key = key;
+        box.innerHTML = list
+          .slice(0, 16)
+          .map((party) => `<label class="duel__option"><input type="checkbox" value="${escapeHtml(party.id)}"><span class="swatch" style="background:${bgOf(party.id)}" aria-hidden="true"></span><span>${escapeHtml(party.acronym)}</span><span class="duel__taken">en el otro bando</span></label>`)
+          .join('');
+      }
+      for (const input of box.querySelectorAll<HTMLInputElement>('input')) {
+        // A party of the other side shows as taken: not checked, and it cannot be chosen here.
+        input.disabled = other.includes(input.value);
+        input.checked = !input.disabled && side.includes(input.value);
+      }
+      // Each party with its own color; the larger swatch in front is the color of the side on the map.
+      picker.querySelector('.duel__names')!.innerHTML = side.length
+        ? side
+            .map((id) => `<span class="duel__party"><span class="duel__party-swatch" style="background:${bgOf(id)}" aria-hidden="true"></span>${escapeHtml(colorParties.get(id)?.acronym ?? id)}</span>`)
+            .join('<span class="duel__plus">+</span>')
+        : 'Elige partidos';
+      const color = side.length ? (duelColors?.[isA ? 'a' : 'b'] ?? bgOf(side[0])) : 'transparent';
+      picker.querySelector<HTMLElement>('.duel__swatch')!.style.background = color;
+    }
   };
   /** In a province, with a comparison with 2023 chosen in Spain: the seats or the share of the party there, against 2023. */
   const provinceChangeLine = (area: AreaResult | undefined): MapLegendItem[] => {
@@ -1965,7 +2083,7 @@ const duos = duoPairs(resultsParties);
       `Escrutado ${percent(area.counted)} · participación ${area.voters ? percent(turnout(area)) : '–'}`;
 
     if (!selected) {
-      townSelect.replaceChildren(new Option('Elige antes una provincia', ''));
+      townSelect.replaceChildren(new Option('Elige provincia', ''));
       townSelect.disabled = true;
       townStatus.textContent = '';
       drawnMap = '';
@@ -2182,6 +2300,10 @@ const duos = duoPairs(resultsParties);
 
   const ensureSectionIndex = () => {
     if (sectionIndexChecked || loading.has('section-index')) return;
+    if (!data.sectionIndexUrl) {
+      sectionIndexChecked = true;
+      return;
+    }
     loading.add('section-index');
     void fetch(data.sectionIndexUrl, { cache: 'default' })
       .then(async (response) => {
@@ -2368,7 +2490,11 @@ const duos = duoPairs(resultsParties);
     render();
   });
   $<HTMLSelectElement>('#map-metric').addEventListener('change', (event) => {
-    mapMetric = (event.target as HTMLSelectElement).value as typeof mapMetric;
+    const value = (event.target as HTMLSelectElement).value;
+    mapExtra = (MAP_ONLY.includes(value) ? value : '') as typeof mapExtra;
+    mapMetric = (mapExtra ? '' : value) as typeof mapMetric;
+    const duelField = document.querySelector<HTMLElement>('#duel-field');
+    if (duelField) duelField.hidden = mapExtra !== 'duel';
     // A party by default: the most voted of Spain.
     if (mapMetric && !colorParties.has(mapColorBy)) mapColorBy = colorParties.keys().next().value ?? '';
     $<HTMLSelectElement>('#district-color').disabled = !mapMetric;
@@ -2472,7 +2598,40 @@ const duos = duoPairs(resultsParties);
       shareText: `${defaultTitle} · ${subtitle}`,
     };
   };
-  setupMapExport(mapImageContent);
+  /**
+   * The image of the map on OpenStreetMap, when that map is on screen (`MesaMap.astro`): its shapes and colors as an
+   * image, with no OSM tile, so the export makes no request to OpenStreetMap. Null when the map does not reply.
+   */
+  const osmImageContent = async (): Promise<MapImageContent | null> => {
+    const target = document.querySelector<HTMLElement>('#explore');
+    if (!target || !document.querySelector('.map-panel.has-osm')) return null;
+    const answer: { image: Promise<MesaImage | null> | null } = { image: null };
+    target.dispatchEvent(new CustomEvent<MesaImageRequest>(MESA_IMAGE_EVENT, { detail: { reply: (image) => (answer.image = image) } }));
+    const shot = await answer.image;
+    if (!shot) return null;
+    const townName = selectedTown ? townMaps.get(selected)?.municipios.find((town) => town.codigo === selectedTown)?.nombre : undefined;
+    const placeName = townName ?? (selected ? data.names[selected] : 'España');
+    const [chamberName, electionName] = shot.election.split(' · ');
+    const subtitle = `${placeName}, por ${shot.unit}${shot.otherElection ? ` · Elecciones de ${electionName}` : ''}`;
+    return {
+      kicker: `Resultados · ${chamberName} · ${shot.otherElection ? electionName : data.electionName}`,
+      defaultTitle: shot.title,
+      subtitle,
+      viewBox: { x: 0, y: 0, width: shot.image.width, height: shot.image.height },
+      borders: 'town',
+      shapes: [],
+      frames: [],
+      texts: [],
+      raster: { image: shot.image, width: shot.image.width, height: shot.image.height },
+      legend: shot.legend,
+      source: 'Ministerio del Interior, por mesa · INE, secciones censales',
+      brand: SITE_NAME,
+      address: `${location.host.replace(/^www\./, '')}${location.pathname}`.replace(/\/$/, ''),
+      fileSlug: slug(`${placeName}-${shot.title}-${shot.unit}${shot.otherElection ? `-${electionName}` : ''}`).slice(0, 80),
+      shareText: `${shot.title} · ${subtitle}`,
+    };
+  };
+  setupMapExport(async () => (await osmImageContent().catch(() => null)) ?? mapImageContent());
 
   const selectTown = (code: string) => {
     selectedTown = code.slice(0, 2) === selected ? code : '';
@@ -2988,7 +3147,85 @@ const duos = duoPairs(resultsParties);
     drawAreaSenate(activeSenate);
     applyChamber(activeSenate);
     applySeatsChamber();
+    syncInspectorTabs();
+    announceTerritory();
   };
+
+  // ---------- Inspector tabs (Resultados | Escaños en el aire) ----------
+  let inspectorTab: 'data' | 'close' = 'data';
+  const syncInspectorTabs = () => {
+    const hasClose = !selected && (chamber === 'senado' ? !$('#senate-close').hidden : !$('#close-seats').hidden);
+    if (!hasClose) inspectorTab = 'data';
+    $('#inspector-tabs').hidden = !hasClose;
+    $('#inspector-close-label').textContent = chamber === 'senado' ? 'Senadores en el aire' : 'Escaños en el aire';
+    $('#inspector-tab-data').setAttribute('aria-pressed', String(inspectorTab === 'data'));
+    $('#inspector-tab-close').setAttribute('aria-pressed', String(inspectorTab === 'close'));
+    $('#inspector-pane-data').hidden = inspectorTab !== 'data';
+    $('#inspector-pane-close').hidden = inspectorTab !== 'close';
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-inspector-tab]')) {
+    button.addEventListener('click', () => {
+      inspectorTab = button.dataset.inspectorTab === 'close' ? 'close' : 'data';
+      syncInspectorTabs();
+    });
+  }
+
+  // ---------- The map on OpenStreetMap (`MesaMap.astro`) ----------
+  // It follows the state of «Por territorio»: the JSON in `#explore[data-estado]` and the event `territorio:estado`.
+  // In the Senate the color is always the most voted list (as in `activeColorParty`).
+  const explore = $('#explore');
+  const announceTerritory = () => {
+    const state = JSON.stringify({
+      chamber,
+      metric: chamber === 'senado' ? '' : mapExtra || shownMetric(),
+      party: mapColorBy,
+      duel: { a: duelA, b: duelB },
+      province: selected,
+      town: selectedTown,
+    });
+    if (explore.dataset.estado === state) return;
+    explore.dataset.estado = state;
+    explore.dispatchEvent(new CustomEvent('territorio:estado'));
+  };
+  // A click on a town or a section of that map: the same as a click on the SVG map. The town is set before the
+  // province, so the page does not show the province alone in between.
+  explore.addEventListener('territorio:elegir', (event) => {
+    const town = (event as CustomEvent<{ town: string }>).detail.town;
+    const province = town.slice(0, 2);
+    if (!(province in data.seatsByCode)) return;
+    if (province !== selected) {
+      selectedTown = town;
+      selectArea(province);
+    }
+    selectTown(town);
+  });
+  // The map colors each side of «Duelo» with its strongest party (or another color if the two are alike).
+  explore.addEventListener('territorio:duelo', (event) => {
+    duelColors = (event as CustomEvent<{ a: string; b: string }>).detail;
+    for (const picker of document.querySelectorAll<HTMLDetailsElement>('.duel__pick')) {
+      const side = picker.dataset.duel === 'a' ? duelA : duelB;
+      if (side.length) picker.querySelector<HTMLElement>('.duel__swatch')!.style.background = duelColors[picker.dataset.duel === 'a' ? 'a' : 'b'];
+    }
+  });
+  // A click outside a list of «Duelo» closes it.
+  document.addEventListener('click', (event) => {
+    for (const picker of document.querySelectorAll<HTMLDetailsElement>('.duel__pick[open]')) {
+      if (!picker.contains(event.target as Node)) picker.open = false;
+    }
+  });
+  // «Duelo»: a party goes to a side or leaves it. Only the map on OpenStreetMap uses the duel.
+  for (const picker of document.querySelectorAll<HTMLDetailsElement>('.duel__pick')) {
+    picker.addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement;
+      const list = picker.dataset.duel === 'a' ? duelA : duelB;
+      const next = input.checked ? [...list, input.value] : list.filter((id) => id !== input.value);
+      if (picker.dataset.duel === 'a') duelA = next;
+      else duelB = next;
+      duelColors = null;
+      fillDuel(duelParties);
+      announceTerritory();
+    });
+  }
 
   // ---------- Search of a municipality ----------
   {
@@ -3017,14 +3254,18 @@ const duos = duoPairs(resultsParties);
     const update = () => {
       const query = fold(input.value);
       if (!index || query.length < 2) return close();
-      // First the names that start with the text, then the ones that have it inside; at most eight.
-      const starts: number[] = [];
-      const inside: number[] = [];
-      folded.forEach((name, i) => {
-        if (name.startsWith(query) || name.includes(` ${query}`)) starts.push(i);
-        else if (name.includes(query)) inside.push(i);
-      });
-      matches = [...starts, ...inside].slice(0, 8).map((i) => index![i]);
+      // First the name equal to the text, then the names that start with it, then the ones with a word that starts
+      // with it, then the ones that have it inside; the shorter names first («Madrid» before «Humanes de Madrid»).
+      const rank = (name: string) =>
+        name === query ? 0 : name.startsWith(query) ? 1 : name.includes(` ${query}`) ? 2 : name.includes(query) ? 3 : -1;
+      matches = folded
+        .flatMap((name, i) => {
+          const order = rank(name);
+          return order < 0 ? [] : [{ i, order, length: name.length }];
+        })
+        .sort((a, b) => a.order - b.order || a.length - b.length)
+        .slice(0, 8)
+        .map(({ i }) => index![i]);
       active = matches.length ? 0 : -1;
       list.innerHTML = matches.length
         ? matches
@@ -3103,6 +3344,7 @@ const duos = duoPairs(resultsParties);
     }
   };
   const loadEvolution = async () => {
+    if (!data.hasEvolutionFeed) return;
     try {
       const response = await fetch(data.evolutionFeedUrl, { cache: 'no-store' });
       if (!response.ok) return;
@@ -3599,12 +3841,56 @@ const duos = duoPairs(resultsParties);
 </script>
 
 <style>
-  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 32px 0; }
-  .page-hero h1 { font-size: clamp(3.25rem, 12cqi, 8.5rem); margin: var(--space-4) 0; }
-  .page-hero__lede { font-size: 1.1875rem; font-weight: 600; max-width: 60ch; }
-  .page-hero__answer { font-size: 1.375rem; font-weight: 700; max-width: 60ch; margin: 0 0 var(--space-3); }
+  .page-hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: var(--space-5) 0; }
+  .page-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--space-6);
+    align-items: stretch;
+  }
+  .page-hero__main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .page-hero h1 { font-size: clamp(3rem, 7cqi, 6.25rem); margin: var(--space-3) 0 0; }
+  .page-hero__side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-width: 0;
+    padding-left: var(--space-6);
+    border-left: var(--border-thick) solid var(--color-ink);
+  }
+  .page-hero__kicker {
+    display: inline-block;
+    margin: 0 0 var(--space-2);
+    padding: 3px 8px;
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .page-hero__answer { margin: 0; font-size: clamp(1.125rem, 1.8vw, 1.375rem); font-weight: 800; line-height: 1.3; }
+  .page-hero__lede { margin: 0; font-size: var(--text-md); font-weight: 500; color: var(--color-ink-muted); line-height: 1.45; }
 
-  .status { margin: var(--space-4) 0 0; font-weight: 600; }
+  .status { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-muted); }
+  .status b { color: var(--color-ink); }
+
+  @media (max-width: 860px) {
+    .page-hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    .page-hero__side {
+      padding-left: 0;
+      padding-top: var(--space-4);
+      border-left: 0;
+      border-top: var(--border-thick) solid var(--color-ink);
+    }
+  }
 
   .results { padding-top: var(--space-6); padding-bottom: var(--space-8); }
 
@@ -3729,17 +4015,25 @@ const duos = duoPairs(resultsParties);
   .chamber-switch__btn:disabled:not([aria-pressed='true']) { color: var(--color-ink-muted); cursor: not-allowed; }
   .chamber-switch__btn:disabled:not([aria-pressed='true']):hover { background: var(--color-paper); color: var(--color-ink-muted); }
 
-  .town-search { position: relative; margin-bottom: var(--space-4); }
-  .town-search label { display: block; margin-bottom: 4px; font-weight: 700; font-size: 0.9375rem; }
+  .town-search { position: relative; margin: 0 0 var(--space-2); width: 100%; }
+  .town-search :global(.town-search__icon) {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--color-ink-muted);
+  }
   .town-search input {
     width: 100%;
-    min-height: 44px;
-    padding: 8px 12px;
+    min-height: 40px;
+    padding: 6px 10px 6px 34px;
     border: var(--border-thick) solid var(--color-ink);
     border-radius: 0;
     background: var(--color-paper);
     color: var(--color-ink);
     font: inherit;
+    font-size: 0.9375rem;
   }
   .town-search input:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
   .town-search__list {
@@ -3787,12 +4081,76 @@ const duos = duoPairs(resultsParties);
   .map-legend :global(.map-legend__bar) { flex: 1 1 auto; min-width: 120px; max-width: 320px; height: 14px; border: var(--border-fine) solid var(--color-ink); }
   /* «Sin candidatura»: the paper of the map, with its ink line. */
   .map-legend :global(.swatch--paper) { background: var(--color-paper); border: var(--border-fine) solid var(--color-ink); }
+  .map-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-3);
+  }
+  .map-toolbar:not(:has(> :not([hidden]))) { display: none; }
   .district-color[hidden] { display: none; }
-  /* Two rows, «Colorear por» and «Partido»: the labels in one column, the two selects of the same width. */
-  .district-color { display: grid; grid-template-columns: auto minmax(0, 360px); align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-2); font-weight: 700; font-size: 0.9375rem; }
-  .district-color__field { display: contents; }
+  /* Inline controls: «Color», plus conditional «Partido» or «Duelo», wrapping cleanly left-aligned. */
+  .district-color {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-bottom: 0;
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+  .district-color__field { display: inline-flex; align-items: center; gap: var(--space-2); }
   .district-color__field[hidden] { display: none; }
   .district-color__field > span { white-space: nowrap; }
+  /* «Duelo entre partidos»: two lists of parties that open under their button, in the style of the selects. */
+  .duel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .duel__vs { font-weight: 400; }
+  .duel__pick { position: relative; }
+  .duel__pick summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  .duel__pick summary::-webkit-details-marker { display: none; }
+  .duel__pick summary:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: 2px; }
+  .duel__swatch { flex: none; width: 18px; height: 18px; border: 2px solid var(--color-ink); }
+  .duel__names { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .duel__names :global(.duel__party) { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .duel__names :global(.duel__party-swatch) { width: 10px; height: 10px; border: 1px solid var(--color-ink); }
+  .duel__names :global(.duel__plus) { font-weight: 400; }
+  .duel__list {
+    position: absolute;
+    z-index: var(--z-dropdown);
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    max-height: 280px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink) var(--color-paper);
+    padding: 4px 0;
+    border: var(--border-thick) solid var(--color-ink);
+    border-top: 0;
+    background: var(--color-paper);
+  }
+  .duel__list :global(.duel__option) { display: flex; align-items: center; gap: 8px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+  .duel__list :global(.duel__option:hover) { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .duel__list :global(.duel__option input) { accent-color: var(--color-ink); }
+  .duel__list :global(.duel__option:has(input:disabled)) { color: var(--color-ink-muted); cursor: not-allowed; }
+  .duel__list :global(.duel__option:has(input:disabled) .swatch) { opacity: 0.4; }
+  .duel__list :global(.duel__taken) { display: none; margin-left: auto; padding-left: 12px; font-size: 0.8125rem; font-weight: 400; white-space: nowrap; }
+  .duel__list :global(.duel__option:has(input:disabled) .duel__taken) { display: inline; }
+  .duel__list :global(.swatch) { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--color-ink); }
   /* The figure of the change of seats on each province: ink with a line of paper, so it reads on any color. */
   :global(#results-map .seat-labels) { pointer-events: none; }
   :global(#results-map .seat-labels__figure) {
@@ -3814,9 +4172,9 @@ const duos = duoPairs(resultsParties);
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    min-width: 180px;
-    min-height: 40px;
-    padding: 0 12px;
+    min-width: 160px;
+    min-height: 38px;
+    padding: 0 10px;
     border: var(--border-thick) solid var(--color-ink);
     border-radius: 0;
     background: var(--color-paper);
@@ -4148,11 +4506,16 @@ const duos = duoPairs(resultsParties);
     .parties :global(.pct__votes) { display: block; font-size: 0.8125rem; }
   }
 
-  /* «Por territorio»: the heading, the breadcrumb, one map and the table of the place. */
-  .explore { margin-top: var(--space-8); }
+  /* «Por territorio»: the heading, the breadcrumb, search + share, then the 65/35 Cartographic Studio. */
+  .explore { margin-top: var(--space-8); scroll-margin-top: 92px; }
+  .explore__title { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; scroll-margin-top: 92px; }
   .explore__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
+  .explore__head--studio { justify-content: space-between; gap: var(--space-3) var(--space-4); }
+  .explore__head-main { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+  .explore__head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+  .explore__head-actions :global(.map-export-open) { min-height: 44px; padding: 0 14px; font-size: 0.9375rem; }
+  .explore__head-actions :global(.map-export-open .share-icon) { width: 17px; height: 17px; }
   .explore :global(.explore__back[hidden]) { display: none; }
-  .explore__title { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1; }
   /* Congreso | Senado: two buttons in one frame; the pressed one is ink on paper reversed. */
   .chamber-switch { display: inline-flex; border: 2px solid var(--color-ink); }
   .chamber-switch[hidden],
@@ -4188,19 +4551,54 @@ const duos = duoPairs(resultsParties);
   .crumbs :global([aria-current]) { font-weight: 700; padding: 0 4px; }
 
   .map-panel :global(.province-map) { margin-top: 0; }
-  /* On a wide screen the page has no maximum width: the map gets one, so it does not fill the screen. The tables
-     fill their panel, with no empty band at the right. */
+  /* Inspector panel inside «Por territorio»: tabs at the top, compact body below. */
+  .explore__grid > :global(.inspector-panel) { padding: 0; display: flex; flex-direction: column; }
+  .inspector__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: var(--border-thick) solid var(--color-ink);
+  }
+  .inspector__tabs[hidden] { display: none; }
+  .inspector__tab {
+    min-height: 44px;
+    padding: 8px 10px;
+    border: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 800 0.875rem var(--font-body);
+    cursor: pointer;
+    text-align: center;
+  }
+  .inspector__tab + .inspector__tab { border-left: var(--border-thick) solid var(--color-ink); }
+  .inspector__tab[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+  .inspector__tab:not([aria-pressed='true']):hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .inspector__tab:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
+  .inspector__body { flex: 1; display: flex; flex-direction: column; padding: 14px 16px 16px; min-height: 0; }
+  .inspector__pane { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .inspector__pane[hidden] { display: none; }
+  .explore__grid .table-wrap--scroll { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper)); }
+  .explore__grid .parties th,
+  .explore__grid .parties td { padding: 7px 6px; }
+
+  /* Studio split: ~65% Map / ~35% Inspector on desktop, inside one unified broadsheet frame. */
+  @media (min-width: 1100px) {
+    .explore__grid {
+      grid-template-columns: minmax(0, 1.85fr) minmax(340px, 430px);
+      gap: 0;
+      border: var(--border-thick) solid var(--color-ink);
+      background: var(--color-paper);
+    }
+    .explore__grid > :global(.panel) { border: 0; }
+    .explore__grid > :global(.map-panel) { border-right: var(--border-thick) solid var(--color-ink); padding: 16px 20px 20px; }
+  }
+  /* On a wide screen, keep turnout's 5fr/7fr split while the studio gives the map ~65%+. */
   @media (min-width: 1400px) {
     .grid--map { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    .explore__grid { grid-template-columns: minmax(0, 1.95fr) minmax(360px, 450px); }
     .map-panel :global(.province-map),
-    .town-map { max-width: 760px; margin-inline: auto; }
+    .town-map { max-width: 820px; margin-inline: auto; }
   }
   .map-hint { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
-
-  /* «Compartir el mapa como imagen o vídeo»: the button of the simulator, black on yellow (13:1 in both themes). */
-  .map-panel :global(.map-export-open) { width: 100%; margin: var(--space-3) 0 0; background: var(--color-highlight); color: var(--color-on-highlight); }
-  .map-panel :global(.map-export-open:hover) { background: var(--color-ink); color: var(--color-paper); }
-  .map-panel :global(.map-export-open .share-icon) { width: 20px; height: 20px; }
 
   /* The dialog of the image of the map: the dialog of the simulator (src/pages/2026/generales/simulador/index.astro).
      The preview at the left, the options at the right (one column on a phone). */
@@ -4342,31 +4740,35 @@ const duos = duoPairs(resultsParties);
     .evolution__legend { min-height: 92px; }
     .turnout__status { min-height: 6.5em; }
     #map-legend { min-height: 100px; }
-    #close-seats .table-wrap { min-height: 534px; }
   }
 
-  .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   @media (max-width: 480px) { .pickers { grid-template-columns: minmax(0, 1fr); } }
-  .area-select { display: grid; gap: 4px; font-weight: 700; }
+  .area-select { display: grid; gap: 2px; font-weight: 700; font-size: 0.8125rem; min-width: 0; }
   .area-select select {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    min-height: 44px;
+    gap: 8px;
+    height: 38px;
+    min-height: 38px;
     width: 100%;
-    padding: 0 12px;
+    padding: 0 10px;
     border: var(--border-thick) solid var(--color-ink);
     border-radius: 0;
     background: var(--color-paper);
     color: var(--color-ink);
     font: inherit;
+    font-size: 0.9375rem;
     font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: pointer;
   }
   .area-select select::picker-icon { margin-left: auto; }
-  .area-select select:disabled { border-style: dashed; cursor: not-allowed; }
-  .area-title { margin: var(--space-5) 0 var(--space-1); font-size: 2rem; line-height: 1; }
+  .area-select select:disabled { border-style: dashed; color: var(--color-ink-muted); cursor: not-allowed; }
+  .area-title { margin: var(--space-3) 0 var(--space-1); font-size: 1.75rem; line-height: 1; }
 
   /* The Senate: the same panels as the Congress, under it. */
   /* «Escaños»: the heading with its switch, then the block of the chamber that is on. */
@@ -4434,8 +4836,8 @@ const duos = duoPairs(resultsParties);
   .area-summary { margin: 0 0 var(--space-3); min-height: 1.5em; font-weight: 600; }
   .note { margin-top: var(--space-3); font-size: 0.9375rem; }
   .dhondt { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 2px solid var(--color-ink); }
-  #close-seats { margin: var(--space-5) 0; padding-top: 0; border-top: 0; }
-  #close-seats .table-wrap { min-height: 452px; }
+  #close-seats,
+  #senate-close { margin: 0; padding-top: 0; border-top: 0; }
   .dhondt__title { margin: 0 0 var(--space-2); font-size: 1.125rem; }
   .dhondt__lead { margin: 0 0 var(--space-3); font-size: 0.9375rem; max-width: 62ch; }
   .dhondt__chart { display: block; width: 100%; max-width: 760px; height: auto; }

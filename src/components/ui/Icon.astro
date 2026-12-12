@@ -21,13 +21,15 @@
  * - `envelope`: a voting envelope with a ballot that comes out of it.
  * - `arrow-right`, `arrow-left`, `arrow-down`: a straight arrow, in place of the characters →, ← and ↓ of a text.
  *   With `inline`, the icon takes the size of the text (1em) and sits on its line.
+ * - `map-peninsula`, `map-canarias`, `map-baleares`, `map-ceuta`, `map-melilla`: filled silhouettes for the quick map buttons.
  */
 interface Props {
   name:
     | 'measures' | 'blocks' | 'download' | 'external' | 'summary' | 'search'
     | 'vote-valid' | 'vote-blank' | 'vote-null' | 'ballots' | 'congress' | 'senate-list' | 'pencil' | 'mesa'
     | 'info' | 'mail' | 'globe' | 'count' | 'hemicycle' | 'clock' | 'access' | 'calendar' | 'voter' | 'envelope'
-    | 'arrow-right' | 'arrow-left' | 'arrow-down';
+    | 'arrow-right' | 'arrow-left' | 'arrow-down'
+    | 'map-peninsula' | 'map-canarias' | 'map-baleares' | 'map-ceuta' | 'map-melilla';
   size?: number;
   /** The icon takes the size of the text around it (1em), not `size`. */
   inline?: boolean;
@@ -70,6 +72,16 @@ const shapes: Record<Props['name'], string> = {
   'arrow-right': '<path d="M3 10h11.5"/><path d="m11 4.5 5.5 5.5-5.5 5.5"/>',
   'arrow-left': '<path d="M17 10H5.5"/><path d="m9 4.5-5.5 5.5L9 15.5"/>',
   'arrow-down': '<path d="M10 3v11.5"/><path d="m4.5 11 5.5 5.5 5.5-5.5"/>',
+  'map-peninsula':
+    '<path class="icon__dot" d="M3.2 2.7L4.1 3.2L6.1 3L7.7 3.5L11.8 3.5L14.3 4.8L15.5 4.5L16.5 5.2L18.7 5.2L19 5.4L18.9 6.2L17.4 7.3L15.5 8L15.6 8.4L13.9 10.5L14 11.5L14.6 12.1L13.6 12.9L13.3 14.2L12 14.6L11.3 15.8L8.1 15.8L6.2 17.2L5.4 16.6L4.6 15.1L3.6 15L3.5 14.4L4.2 13.3L3.8 12.4L4.3 11.6L3.5 10.4L4.3 10.2L4.4 7.9L5.4 6.8L4.7 6.1L2.6 6.3L2.2 5.8L1.5 6.2L1.6 5.4L1 4.3L1.5 3.6Z"/>',
+  'map-canarias':
+    '<path class="icon__dot" d="M7.4 12.2L8 10.3L9.2 9L8.2 9L7.2 10.1L5.1 10.5L6.3 12.8ZM15.3 12.6L17.6 11.1L18 9L17.8 7.9L17.1 8.2L16 11.5L14.6 12.3ZM11.9 12.7L11.7 11L11.5 11.4L10.2 11.2L9.6 12.5L9.8 13.4L10.8 14L11.6 13.6ZM18.6 7.7L19.3 7.2L19.3 5.7L18.9 6.5L18.3 6.5L17.4 7.3L17.2 8.3ZM2.3 10L2.7 8.5L2.4 7.8L1.7 7.7L1.2 8.4L2.1 10.4ZM4.9 11.4L4.2 11L3.8 11.8L4.6 12.3L5.1 11.9ZM1.7 13.9L1.9 12.9L.7 13.5L1.5 14.3Z"/>',
+  'map-baleares':
+    '<path class="icon__dot" d="M11.6 10.9L11.8 11.1L12.9 10.3L14.5 7.3L13.7 6.6L13 7.1L12.3 6.7L12.2 6.3L12.7 5.8L12.1 6L11.9 5.6L12.8 5.1L9.9 6L7.1 8.3L7.2 8.8L7.8 8.8L8.2 9.5L8.4 8.9L9.2 8.6L9.7 9L10 10.3L11.1 10.3ZM19 6.1L19.3 6.2L18.9 5.2L18.5 5.2L18.2 4.5L18 4.9L17.7 4.4L15.8 5L16.1 5.1L16 5.8L17.1 5.7L18.9 6.8ZM2 13.7L3.4 12.6L3.2 12L1.7 12.2L1.2 12.6L1.3 13L.7 13.2L.9 14L1.6 13.9L2 14.2ZM1.8 15.6L2.2 15.3L3.1 15.4L2.5 15.2L2.1 14.5Z"/>',
+  'map-ceuta':
+    '<path class="icon__dot" d="M1 5.9L1.9 7.8L1.8 9.5L2.7 12.8L5.4 14.6L6.2 14.9L6.4 14.5L7.4 15.2L9 13.4L10.3 13.7L11.8 11.7L12.6 11.7L13.8 12.3L15.1 11.9L15.6 11.2L16.4 11.3L18.2 10L18.6 10L18.9 9.2L19 8.7L18.2 8.5L17.2 7.3L15.5 8.6L15.1 9.8L12.9 11.2L12.6 10.6L11 9.4L11.2 8.9L11 8.5L9.5 10L9 10L7.6 8.5L6.9 7L3.8 4.8L1.7 4.9Z"/>',
+  'map-melilla':
+    '<path class="icon__dot" d="M9.2 1L7.3 2.4L6.4 4.5L5.4 7.1L4.8 11.4L6 11.5L6.1 11.9L5.4 12.2L5.2 13.6L8.8 16.6L9.7 19L12.7 18.3L15.2 16.6L15 16L13.6 14.9L13 13.2L13.5 11L14.5 10.5L14.5 10L13.6 9.1L12.9 6.7L11.8 6.4L10.8 5.1L10.5 4.5L11.2 2.8L10.8 2.4L10.2 2.4Z"/>',
 };
 ---
 
