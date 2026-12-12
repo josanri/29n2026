@@ -2,5 +2,17 @@
   "pp": {
     "script": "programas/extract_pp_aragon_2023.py",
     "input": ".cache/2023/autonomicas/aragon/pp-programa-2023.pdf"
+  },
+  "teruel-existe": {
+    "script": "programas/extract_teruel_existe_aragon_2023.py",
+    "pdf": "teruel-existe-programa-aragon-2023.pdf"
+  },
+  "psoe": {
+    "script": "programas/extract_psoe_aragon_2023.py",
+    "pdf": "psoe-lectura-facil-aragon-2023.pdf"
+  },
+  "cha": {
+    "script": "programas/extract_cha_aragon_2023.py",
+    "pdf": "cha-programa-aragon-2023.pdf"
   }
 }

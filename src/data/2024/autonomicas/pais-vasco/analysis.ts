@@ -2,6 +2,32 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** «Las claves» of the programs of the pais-vasco regional election of 2024-04-21. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'pacma': [
+    {
+      title: 'Reforma integral de la ley vasca de protección animal sin exclusiones',
+      text:
+        'Propone reformar la Ley 9/2022 del País Vasco para amparar a todos los animales —incluidos fauna silvestre, caza, pesca y espectáculos taurinos—, prohibir la compraventa y las granjas peleteras, implantar el sacrificio cero y retirar de inmediato las subvenciones a festejos con animales.',
+      measureNumbers: [1, 2, 4, 7],
+    },
+    {
+      title: 'Protección del lobo y del zorro, freno a macrogranjas y transición ecológica',
+      text:
+        'El bloque ambiental y animalista incluye la oposición a la caza, la protección del lobo y del zorro, el cese inmediato de autorizaciones a macrogranjas y la creación de una unidad especializada en defensa medioambiental y animal en la Ertzaintza.',
+      measureNumbers: [8, 10, 12, 35],
+    },
+    {
+      title: 'El bloque de personas reúne 42 de las 90 propuestas',
+      text:
+        'Incluye medidas de sanidad pública sin copago, salud mental y bucodental, plazas públicas suficientes de 0 a 3 años en la red vasca, mayor parque de vivienda social y unidades especializadas disponibles 24 horas contra la violencia machista.',
+      measureNumbers: [50, 58, 76, 84],
+    },
+    {
+      title: 'Reforma electoral vasca sin barrera y con mayor proporcionalidad',
+      text:
+        'Plantea reformar la Ley de elecciones al Parlamento Vasco para eliminar la barrera electoral y mejorar la proporcionalidad territorial, junto con menos trabas para la iniciativa legislativa popular y medidas contra la corrupción.',
+      measureNumbers: [80, 81, 82, 83],
+    },
+  ],
   pnv: [
     { title: 'La economía es la parte más grande', text: 'La parte «Prosperidad inclusiva» reúne 200 de los 561 compromisos, algo más de un tercio. Las personas y los servicios que las atienden suman 148, y la parte verde, 82.', measureNumbers: [243, 244, 311, 312] },
     { title: 'Plazos de atención en Osakidetza', text: 'El programa promete cita con el médico de familia en 48 horas como máximo y listas de espera quirúrgicas por debajo de dos meses. Añade 250 millones de euros para equipos e infraestructuras sanitarias.', measureNumbers: [1, 13, 14] },

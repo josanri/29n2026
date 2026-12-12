@@ -14,6 +14,20 @@ import pymupdf
 from PIL import Image
 
 
+def a_imagen(pixmap):
+    """Convierte cualquier espacio de color (CMYK, Indexed, ICCBased, Lab…) a RGB o escala de grises."""
+    if pixmap.alpha:
+        return None, None
+    cs = pixmap.colorspace
+    if cs is None:
+        return None, None
+    if cs.name == 'DeviceGray' and pixmap.n == 1:
+        return 'L', Image.frombytes('L', (pixmap.width, pixmap.height), pixmap.samples)
+    if cs.name != 'DeviceRGB' or pixmap.n != 3:
+        pixmap = pymupdf.Pixmap(pymupdf.csRGB, pixmap)
+    return 'RGB', Image.frombytes('RGB', (pixmap.width, pixmap.height), pixmap.samples)
+
+
 def main():
     origen, destino = sys.argv[1], sys.argv[2]
     ancho_max = int(sys.argv[3]) if len(sys.argv) > 3 else 900
@@ -21,19 +35,24 @@ def main():
 
     documento = pymupdf.open(origen)
     vistas = set()
+    # Nunca tocar las máscaras de transparencia (SMask) referenciadas por otras imágenes.
+    for xref in range(1, documento.xref_length()):
+        if documento.xref_get_key(xref, 'Subtype') == ('name', '/Image'):
+            tipo, val = documento.xref_get_key(xref, 'SMask')
+            if tipo == 'xref':
+                vistas.add(int(val.split()[0]))
     for pagina in documento:
         for imagen in pagina.get_images(full=True):
             xref, smask = imagen[0], imagen[1]
+            if smask:
+                vistas.add(smask)
             if xref in vistas or smask:
                 continue
             vistas.add(xref)
             pixmap = pymupdf.Pixmap(documento, xref)
-            if pixmap.n - pixmap.alpha >= 4:
-                pixmap = pymupdf.Pixmap(pymupdf.csRGB, pixmap)
-            if pixmap.alpha:
+            modo, foto = a_imagen(pixmap)
+            if foto is None:
                 continue
-            modo = 'RGB' if pixmap.n == 3 else 'L'
-            foto = Image.frombytes(modo, (pixmap.width, pixmap.height), pixmap.samples)
             if foto.width > ancho_max:
                 foto = foto.resize((ancho_max, round(foto.height * ancho_max / foto.width)), Image.LANCZOS)
             salida = io.BytesIO()
@@ -51,12 +70,9 @@ def main():
             pixmap = pymupdf.Pixmap(documento, xref)
         except Exception:
             continue
-        if pixmap.n - pixmap.alpha >= 4:
-            pixmap = pymupdf.Pixmap(pymupdf.csRGB, pixmap)
-        if pixmap.alpha or pixmap.n not in (1, 3):
+        modo, foto = a_imagen(pixmap)
+        if foto is None:
             continue
-        modo = 'RGB' if pixmap.n == 3 else 'L'
-        foto = Image.frombytes(modo, (pixmap.width, pixmap.height), pixmap.samples)
         if foto.width > ancho_max:
             foto = foto.resize((ancho_max, round(foto.height * ancho_max / foto.width)), Image.LANCZOS)
         salida = io.BytesIO()

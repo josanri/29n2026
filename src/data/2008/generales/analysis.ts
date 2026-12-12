@@ -2,6 +2,38 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 9 de marzo de 2008, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'cs': [
+    {
+      title: 'Primer programa estatal de Ciudadanos: 552 medidas en doce bloques',
+      text:
+        'En sus primeras elecciones generales (9M de 2008), Ciudadanos presenta 552 medidas lideradas por asuntos sociales y trabajo (94), educación y cultura (75), modelo de Estado y democracia (62) y vivienda e infraestructuras (61).',
+      measureNumbers: [1, 38, 63, 131, 214],
+    },
+    {
+      title: 'Ley de Acceso a la Vivienda y parque público con el 75 % de la nueva VPO',
+      text:
+        'Propone una Ley de Derecho de Acceso a la Vivienda que permita al Estado subrogar competencias autonómicas si no se cumple, calificar la VPO a perpetuidad, destinar el 75 % de la nueva VPO a alquiler público y reservar un 20 % a alquiler social.',
+      measureNumbers: [63, 65, 67, 68],
+    },
+    {
+      title: 'Pactos de Estado, limitación a dos mandatos y Consejo de las Lenguas',
+      text:
+        'Abre defendiendo grandes pactos de Estado en educación, terrorismo, inmigración y modelo territorial, la limitación de cargos ejecutivos a dos legislaturas y una ley de oficialidad del castellano y protección de todas las lenguas de España.',
+      measureNumbers: [1, 38, 61, 62],
+    },
+    {
+      title: '5,8 % del PIB para educación y 3 % en I+D+i para 2012',
+      text:
+        'Fija como objetivo para 2012 alcanzar la media de la OCDE en educación (5,8 % del PIB) y el 3 % del PIB en I+D+i, y plantea llegar en dos legislaturas a una cama por habitación hospitalaria con un Decreto de Garantía de Plazos Mínimos.',
+      measureNumbers: [131, 300, 312, 423],
+    },
+    {
+      title: 'Subida del IRPF del capital del 18 % al 20 % y nuevo Fondo de Desarrollo Territorial',
+      text:
+        'En fiscalidad propone elevar del 18 % al 20 % el tipo de las rentas del capital, equiparar las pensiones más bajas al SMI y crear una Secretaría de Estado de Financiación y un Fondo Español de Desarrollo Territorial.',
+      measureNumbers: [214, 488, 515, 516],
+    },
+  ],
   upyd: [
     {
       title: 'Competencias de vuelta al Estado',

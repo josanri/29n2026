@@ -2,6 +2,38 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 14 de marzo de 2004, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'ciu': [
+    {
+      title: 'Nuevo Estatut, pacto fiscal inspirado en el concierto y reforma del Senado',
+      text:
+        'Abre el programa con 138 medidas de modelo de Estado: propone un nuevo Estatut que reconozca a Cataluña como nación con relación bilateral, un pacto fiscal inspirado en el concierto económico con publicación de balanzas fiscales y un Senado plurinacional.',
+      measureNumbers: [1, 15, 30, 56],
+    },
+    {
+      title: 'Un programa extenso de 2.121 medidas liderado por bienestar y economía',
+      text:
+        'Con 390 páginas y 2.121 medidas en once bloques, concentra la mayor parte en «El bienestar de las personas» (576 medidas), «Progreso y crecimiento económico» (444) y «La nueva sociedad del conocimiento» (253).',
+      measureNumbers: [139, 417, 715, 863, 1307],
+    },
+    {
+      title: 'Copropiedad del 20 % para vivienda joven y ley de dependencia',
+      text:
+        'En política social propone una ley que cree una prestación específica de dependencia, evitar la ejecución hipotecaria inmediata por fuerza mayor y aportar hasta el 20 % del coste de la primera vivienda en copropiedad a menores de 35 años.',
+      measureNumbers: [417, 442, 443],
+    },
+    {
+      title: 'Dos derogaciones explícitas: Ley General de Subvenciones y reglas de estabilidad',
+      text:
+        'En el bloque económico exige derogar la Ley General de Subvenciones y los conceptos de la Ley de Estabilidad que perjudiquen la inversión pública, y plantea subir del 10 % al 20 % la deducción fiscal por inversiones en Internet y nuevas tecnologías.',
+      measureNumbers: [881, 883, 923],
+    },
+    {
+      title: 'Inversión estatal en infraestructuras catalanas, renovables al 12 % y 0,7 % a cooperación',
+      text:
+        'Reclama elevar la inversión estatal en infraestructuras en Cataluña (107 medidas), cumplir el 12 % de demanda energética con renovables para 2010, reforzar el uso del catalán en la Administración del Estado y avanzar hacia el 0,7 % del PIB en Ayuda Oficial al Desarrollo.',
+      measureNumbers: [1560, 1728, 1865, 2080],
+    },
+  ],
   psoe: [
     {
       title: 'Seis grandes bloques y 1.453 medidas para el giro social y multilateral',

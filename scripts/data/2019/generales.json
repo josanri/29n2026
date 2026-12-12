@@ -23,5 +23,29 @@
   "eaj-pnv": {
     "script": "programas/extract_pnv_2019.py",
     "pdf": "pnv-programa-28a-2019.pdf"
+  },
+  "pcte": {
+    "script": "programas/extract_pcte_2019.py",
+    "pdf": "pcte-programa-28a-2019.pdf"
+  },
+  "compromis": {
+    "script": "programas/extract_compromis_2019.py",
+    "pdf": "compromis-imparables-28a-2019.pdf"
+  },
+  "recortes-cero": {
+    "script": "programas/extract_recortes_cero_2019.py",
+    "pdf": "recortes-cero-programa-28a-2019.pdf"
+  },
+  "eh-bildu": {
+    "script": "programas/extract_eh_bildu_2019.py",
+    "pdf": "eh-bildu-propuesta-programa-2019.pdf"
+  },
+  "pum-j": {
+    "script": "programas/extract_pumj_2019.py",
+    "pdf": "pum-j-programa-2019.pdf"
+  },
+  "iu": {
+    "script": "programas/extract_iu_2019.py",
+    "pdf": "iu-programa-28a-2019.pdf"
   }
 }

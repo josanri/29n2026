@@ -6,5 +6,77 @@
   "upn": {
     "script": "programas/extract_upn_2023.py",
     "input": ".cache/2023/fuentes/upn-2023.pdf"
+  },
+  "psoe": {
+    "script": "programas/extract_psoe_municipales_2023.py",
+    "pdf": "psoe-programa-marco-municipal-2023.pdf"
+  },
+  "iu": {
+    "script": "programas/extract_iu_municipales_2023.py",
+    "pdf": "iu-programa-marco-municipales-2023.pdf"
+  },
+  "podemos": {
+    "script": "programas/extract_podemos_municipales_2023.py",
+    "pdf": "podemos-programa-marco-28m-2023.pdf"
+  },
+  "pnv": {
+    "script": "programas/extract_pnv_municipales_2023.py",
+    "pdf": "pnv-aurrera-batera-municipales-2023.pdf"
+  },
+  "adelante": {
+    "script": "programas/extract_adelante_malaga_2023.py",
+    "pdf": "adelante-andalucia-malaga-programa-municipales-2023.pdf"
+  },
+  "mas-madrid": {
+    "script": "programas/extract_mas_madrid_saludable_2023.py",
+    "pdf": "mas-madrid-madrid-saludable-municipales-2023.pdf"
+  },
+  "bng": {
+    "script": "programas/extract_bng_nigran_2023.py",
+    "pdf": "bng-nigran-programa-municipais-2023.pdf"
+  },
+  "compromis-alacant": {
+    "script": "programas/extract_compromis_alacant_2023.py",
+    "pdf": "compromis-alacant-programa-municipal-2023.pdf"
+  },
+  "compromis-calp": {
+    "script": "programas/extract_compromis_calp_2023.py",
+    "pdf": "compromis-calp-programa-municipal-2023.pdf"
+  },
+  "pspv-valencia": {
+    "script": "programas/extract_pspv_valencia_lf_2023.py",
+    "pdf": "pspv-valencia-programa-lectura-facil-2023.pdf"
+  },
+  "cs": {
+    "script": "programas/extract_cs_municipales_2023.py",
+    "pdf": "cs-programa-marco-28m-2023.pdf"
+  },
+  "iu-municipios-pequenos": {
+    "script": "programas/extract_iu_pequenos_2023.py",
+    "pdf": "iu-programa-marco-municipios-pequenos-2023.pdf"
+  },
+  "psc-vilassar": {
+    "script": "programas/extract_psc_vilassar_2023.py",
+    "pdf": "psc-vilassar-de-mar-programa-municipals-2023.pdf"
+  },
+  "teruel-existe-terriente": {
+    "script": "programas/extract_teruel_existe_terriente_2023.py",
+    "pdf": "teruel-existe-terriente-programa-2023.pdf"
+  },
+  "teruel-existe-teruel": {
+    "script": "programas/extract_teruel_existe_teruel_2023.py",
+    "pdf": "teruel-existe-teruel-programa-pictogramas-2023.pdf"
+  },
+  "podemos-ssreyes": {
+    "script": "programas/extract_podemos_ssreyes_lf_2023.py",
+    "pdf": "podemos-ssreyes-programa-lectura-facil-2023.pdf"
+  },
+  "psoe-zamora": {
+    "script": "programas/extract_psoe_zamora_lf_2023.py",
+    "pdf": "psoe-zamora-programa-lectura-facil-2023.pdf"
+  },
+  "compromis-valencia": {
+    "script": "programas/extract_compromis_valencia_2023.py",
+    "pdf": "compromis-valencia-programa-municipal-2023.pdf"
   }
 }

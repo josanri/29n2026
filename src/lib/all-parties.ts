@@ -494,8 +494,48 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
   for (const { id: electionId, election } of localElections) {
     const key = `${election.kind}:${election.date.slice(0, 4)}${election.date.slice(5, 7)}`;
     for (const program of municipalPrograms(electionId)) {
-      const appearance = map.get(canonicalId(program.id))?.appearances.get(key);
-      if (!appearance) throw new Error(`No results for the ${election.kind} program ${electionId}/${program.id}`);
+      const id = canonicalId(program.id);
+      let appearance = map.get(id)?.appearances.get(key);
+      if (!appearance && program.resultsIds.length > 0) {
+        const coalition = program.resultsIds
+          .map((rid) => map.get(canonicalId(rid))?.appearances.get(key))
+          .find(Boolean);
+        if (coalition) {
+          const rec = ensure(id, {
+            acronym: program.acronym,
+            name: program.partyName,
+            color: program.color,
+            lightColor: program.lightColor,
+          });
+          appearance = { ...coalition };
+          rec.appearances.set(key, appearance);
+        }
+      }
+      if (!appearance) {
+        // A local party (a small town) may have a program and no row in the results archive: keep it, with no votes or seats.
+        const year = Number(election.date.slice(0, 4));
+        const rec = ensure(id, {
+          acronym: program.acronym,
+          name: program.partyName,
+          color: program.color,
+          lightColor: program.lightColor,
+        });
+        appearance = {
+          kind: election.kind,
+          ym: key.split(':')[1],
+          year,
+          date: election.date,
+          shortLabel: election.kind === 'europeas' ? `PE ${year}` : `Mun. ${year}`,
+          href: `/${year}/${election.kind}/resultados/`,
+          votes: 0,
+          seats: 0,
+          senateSeats: 0,
+          share: 0,
+          measureCount: 0,
+          hasProgram: false,
+        };
+        rec.appearances.set(key, appearance);
+      }
       const routes = routesFor(electionId);
       appearance.hasProgram = true;
       appearance.measureCount = announcedMeasures(program).length;

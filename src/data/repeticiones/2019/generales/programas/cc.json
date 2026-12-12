@@ -2,26 +2,1831 @@
  "id": "cc",
  "partido": "Coalición Canaria",
  "siglas": "CC",
+ "comunidad": "Canarias",
  "color": "#f4d03f",
  "colorClaro": "#fcf3cf",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "vacio": false,
+ "programa": "Hagamos fuerte a Canarias",
+ "subtitulo": "Manifiesto de CC-PNC-NC para las elecciones generales de noviembre de 2019",
  "elecciones": "Elecciones generales · 10 de noviembre de 2019",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "pdf": "/programas/cc-manifiesto-10n-2019.pdf",
+ "fuentePdf": "https://coalicioncanaria.org/wp-content/uploads/cc-pdf/programas-electorales/01%20Programa%20Electoral%20Elecciones%20Generales%20noviembre%202019.pdf",
+ "paginas": 17,
+ "fechaPdf": "2019-10-11",
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "observaciones": [
+  "El manifiesto de la coalición CC-PNC-NC no numera ni titula sus propuestas: cada párrafo con sangría de los apartados «Derechos…» es una propuesta, numerada por orden de aparición. Algunos párrafos describen la situación sin proponer nada; se recogen igual para no cortar el texto del apartado.",
+  "No se recogen la introducción, el acuerdo de coalición, las normas de funcionamiento ni las listas.",
+  "La taxonomía común no tiene una categoría de protección animal. Cada propuesta va a la categoría más cercana: el marco legal a «Justicia»."
+ ],
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Introducción",
+  "texto": "Los ciudadanos y ciudadanas hemos sido convocados a unas nuevas elecciones -las cuartas en poco más de tres años- por la incapacidad de diálogo de aquellos que han tenido en sus manos la firma de un acuerdo de estabilidad para la conformación de un nuevo Gobierno. El tacticismo, la soberbia y la torpeza de los líderes de las fuerzas políticas que han podido sellar un acuerdo, y no lo han hecho, nos arrastran a unos nuevos comicios, pese al clamor ciudadano que reclamaba un Gobierno estable. Los mismos culpables que no fueron capaces de pactar son los mismos líderes que encabezarán las listas de las cuatro primeras fuerzas políticas. La historia vuelve a repetirse cinco meses después con los mismos protagonistas. La indignación crece en las calles. Los ciudadanos reniegan de aquellos que dudan de su inteligencia para votar. ¿Por qué dar un nuevo voto de confianza a quienes desconfían de la sabiduría del voto ciudadano? Nos adentramos en un nuevo proceso electoral en el peor momento. Nos encontramos a las puertas de una crisis económica cuyos efectos comienzan a ser devastadores. La inestabilidad de unas elecciones agravará, previsiblemente, las consecuencias de la crisis. La tasa del paro ha comenzado a crecer y las perspectivas para los próximos meses son desalentadoras. La salida del Reino Unido y el enfriamiento de la economía de la Unión Europea, especialmente Alemania, agravarán todos los indicadores económicos. La quiebra de Thomas Cook y el cierre de las bases de Ryanair son dos duros golpes para la conectividad y el empleo. Canarias se encuentra en el epicentro de una tormenta perfecta que puede acabar con todos los avances experimentados en la última etapa, en los que ha sido decisivo el papel de los nacionalistas en las Cortes Generales. Que nos encontrábamos a las puertas de una crisis lo sabían los mismos, que prefirieron juexigieron en 2016 (PP). Los nacionalistas canarios hemos apostado por unir nuestras fuerzas en este nuevo proceso electoral para garantizar, en este periodo de inestabilidad política, que se respeten lo que entre ambos partidos hemos logrado en los últimos años: los mayores avances para Canarias en las dos últimas décadas."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "42 M€",
+   "unidad": "al año",
+   "texto": "para el convenio del Plan Especial de Infraestructura Educativa",
+   "contexto": "dotado con 42 millones de euros anuales",
+   "medida": 10
+  },
+  {
+   "valor": "10 %",
+   "unidad": "de la cuota nacional",
+   "texto": "de atún rojo para la flota atunera canaria, como mínimo",
+   "contexto": "al menos un 10% de la cuota nacional de atún rojo",
+   "medida": 33
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Inmediato",
+   "texto": "Derogar los coeficientes reductores de las jubilaciones anticipadas",
+   "medida": 17
+  }
+ ],
+ "ordenPlazos": [
+  "Inmediato"
+ ],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
- "comunidad": "Canarias"
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Derechos de canarias",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 2,
+   "titulo": "Derecho al empleo",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 3,
+   "titulo": "Derecho a la educación",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 4,
+   "titulo": "Derecho a unas pensiones dignas",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 5,
+   "titulo": "Derechos sociales y sanitarios",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 6,
+   "titulo": "Derecho a la igualdad y contra la violencia de género y la lgtbifobia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 7,
+   "titulo": "Derecho a la cultura y al deporte",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 7
+  },
+  {
+   "id": 8,
+   "titulo": "Derecho a una economía que trabaje para todas y para todos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 7
+  },
+  {
+   "id": 9,
+   "titulo": "Derecho a la movilidad para avanzar hacia un territorio de islas iguales",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 10,
+   "titulo": "Derecho a una canarias sostenible y líder en renovables",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 11,
+   "titulo": "Derechos de canarias en la ue",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 9
+  },
+  {
+   "id": 12,
+   "titulo": "Derecho a una canarias abierta al mundo",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 10
+  },
+  {
+   "id": 13,
+   "titulo": "Derecho a una migración ordenada y apoyo a los canarios retornados",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 11
+  },
+  {
+   "id": 14,
+   "titulo": "Derechos de los animales",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 11
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Derechos de canarias",
+   "tituloFrase": "Derechos de canarias",
+   "intro": "",
+   "pagina": 4,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Derecho al empleo",
+   "tituloFrase": "Derecho al empleo",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Derecho a la educación",
+   "tituloFrase": "Derecho a la educación",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Derecho a unas pensiones dignas",
+   "tituloFrase": "Derecho a unas pensiones dignas",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Derechos sociales y sanitarios",
+   "tituloFrase": "Derechos sociales y sanitarios",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Derecho a la igualdad y contra la violencia de género y la lgtbifobia",
+   "tituloFrase": "Derecho a la igualdad y contra la violencia de género y la lgtbifobia",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Derecho a la cultura y al deporte",
+   "tituloFrase": "Derecho a la cultura y al deporte",
+   "intro": "",
+   "pagina": 7,
+   "subapartados": []
+  },
+  {
+   "id": "8.1",
+   "bloque": 8,
+   "titulo": "Derecho a una economía que trabaje para todas y para todos",
+   "tituloFrase": "Derecho a una economía que trabaje para todas y para todos",
+   "intro": "",
+   "pagina": 7,
+   "subapartados": []
+  },
+  {
+   "id": "9.1",
+   "bloque": 9,
+   "titulo": "Derecho a la movilidad para avanzar hacia un territorio de islas iguales",
+   "tituloFrase": "Derecho a la movilidad para avanzar hacia un territorio de islas iguales",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "10.1",
+   "bloque": 10,
+   "titulo": "Derecho a una canarias sostenible y líder en renovables",
+   "tituloFrase": "Derecho a una canarias sostenible y líder en renovables",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "11.1",
+   "bloque": 11,
+   "titulo": "Derechos de canarias en la ue",
+   "tituloFrase": "Derechos de canarias en la ue",
+   "intro": "",
+   "pagina": 9,
+   "subapartados": []
+  },
+  {
+   "id": "12.1",
+   "bloque": 12,
+   "titulo": "Derecho a una canarias abierta al mundo",
+   "tituloFrase": "Derecho a una canarias abierta al mundo",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "13.1",
+   "bloque": 13,
+   "titulo": "Derecho a una migración ordenada y apoyo a los canarios retornados",
+   "tituloFrase": "Derecho a una migración ordenada y apoyo a los canarios retornados",
+   "intro": "",
+   "pagina": 11,
+   "subapartados": []
+  },
+  {
+   "id": "14.1",
+   "bloque": 14,
+   "titulo": "Derechos de los animales",
+   "tituloFrase": "Derechos de los animales",
+   "intro": "",
+   "pagina": 11,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Nos comprometemos a ejercer como garantes en el Congreso y el Senado de los nuevos derechos adquiridos por nuestro pueblo…",
+   "tituloFrase": "Nos comprometemos a ejercer como garantes en el Congreso y el Senado de los nuevos derechos adquiridos por nuestro pueblo…",
+   "texto": "Nos comprometemos a ejercer como garantes en el Congreso y el Senado de los nuevos derechos adquiridos por nuestro pueblo tras la reciente aprobación del nuevo Estatuto de Autonomía de Canarias y el nuevo Régimen Económico y Fiscal. Denunciaremos en el Congreso y en el Senado cualquier incumplimiento para que no haya ni un solo paso atrás que merme aquellos planes y proyectos que hemos conquistado en las leyes y en los Presupuestos del Estado; lo que nos corresponde a una comunidad insular y alejada del territorio continental europeo, para estar en igualdad de condiciones que el resto de los territorios de España.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "La primera medida que impulsaremos en ambas Cámaras será propiciar un gran acuerdo de todas las fuerzas políticas para…",
+   "tituloFrase": "La primera medida que impulsaremos en ambas Cámaras será propiciar un gran acuerdo de todas las fuerzas políticas para…",
+   "texto": "La primera medida que impulsaremos en ambas Cámaras será propiciar un gran acuerdo de todas las fuerzas políticas para exigir al futuro Gobierno de España que se comprometa a respetar íntegramente los fueros canarios y desarrolle los acuerdos incluidos en la “Agenda Canaria” impulsada en su momento por CC y NC.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "En los próximos años se abrirán relevantes debates en Madrid sobre la reforma del modelo de Estado, el futuro de las…",
+   "tituloFrase": "En los próximos años se abrirán relevantes debates en Madrid sobre la reforma del modelo de Estado, el futuro de las…",
+   "texto": "En los próximos años se abrirán relevantes debates en Madrid sobre la reforma del modelo de Estado, el futuro de las autonomías y su financiación, las libertades públicas, los derechos sociales, el futuro de las pensiones, las oportunidades de empleo de calidad para los jóvenes, etcétera. Y Canarias tiene que estar presente en un proceso que será clave para definir las singularidades y las aspiraciones de las distintas comunidades y de los derechos de su ciudadanía en condiciones de igualdad. Canarias debe tener voz en Madrid, una representación propia en las reuniones en las que se decidirá el futuro modelo territorial, el nuevo sistema de financiación autonómica y acuerdos en temas fundamentales para nuestra gente: la sanidad, la educación o las políticas sociales.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Si en la próxima legislatura se aborda una reforma de la Constitución, los nacionalistas canarios tenemos una posición…",
+   "tituloFrase": "Si en la próxima legislatura se aborda una reforma de la Constitución, los nacionalistas canarios tenemos una posición…",
+   "texto": "Si en la próxima legislatura se aborda una reforma de la Constitución, los nacionalistas canarios tenemos una posición definida sobre los grandes temas que se van a incluir en la revisión de la Carta Magna. Reformas que deben plantear la reforma del modelo de Estado, reconocer el estado autonómico con mayores cotas de autogobierno, un reconocimiento de las singularidades y las distintas nacionalidades, con una garantía de los derechos básicos y de las libertades ciudadanas, una reforma del Senado o la inclusión del principio de igualdad entre el hombre y la mujer en la sucesión de la Corona. Pero sin duda, para Canarias la reforma constitucional debería incluir dos principios irrenunciables: que la Constitución recoja lo que ya establecen los Tratados Europeos sobre la condición de ultraperificidad de Canarias, que viene a reconocer la lejanía y la insularidad, al igual que ahora lo hace el nuevo REF y Estatuto de Autonomía. Y, por otra parte, reforzar las garantías del Régimen Económico y Fiscal (REF) especial de Canarias.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Otro de los asuntos importantes para Canarias es el sistema de financiación autonómico, porque los recursos que…",
+   "tituloFrase": "Otro de los asuntos importantes para Canarias es el sistema de financiación autonómico, porque los recursos que…",
+   "texto": "Otro de los asuntos importantes para Canarias es el sistema de financiación autonómico, porque los recursos que proporciona el sistema actual no llegan a cubrir el gasto medio por habitante en servicios públicos. Defendemos una financiación igualitaria por habitante para el mantenimiento de los servicios básicos: sanidad, educación y servicios sociales, dentro de los que destacamos el desarrollo efectivo de la ley de dependencia.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Entre los grandes retos de las fuerzas políticas para la próxima legislatura debe figurar la creación de empleo",
+   "tituloFrase": "Entre los grandes retos de las fuerzas políticas para la próxima legislatura debe figurar la creación de empleo",
+   "texto": "Las políticas activas de empleo, el nuevo papel de la Formación Profesional y las modalidades de contrato de las leyes laborales de España deben estar dirigidas a la creación de puestos de trabajo, la mejora de la calidad del empleo y la estabilidad. Debemos dejar atrás la precariedad laboral y encaminar nuestros esfuerzos a conseguir plantillas formadas en las empresas, con sueldos dignos y una excelencia e implicación con las empresas como fin último y objetivo de empresarios, sindicatos y la sociedad en general.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "En ese escenario laboral, Canarias debe mantener una reivindicación muy importante: exigir el mantenimiento de políticas…",
+   "tituloFrase": "En ese escenario laboral, Canarias debe mantener una reivindicación muy importante: exigir el mantenimiento de políticas…",
+   "texto": "En ese escenario laboral, Canarias debe mantener una reivindicación muy importante: exigir el mantenimiento de políticas de empleo específicas con esta Comunidad Autónoma mientras no se llegue a la media de índice de empleo del resto del Estado. Por eso, planteamos, por un lado, que se siga respetando la partida presupuestaria en el Plan Integral de Empleo de Canarias (PIEC), recogida en una disposición adicional de la Ley de Empleo y, por otro, que se respete también la partida específica para la creación de empleo a través de las Infraestructuras Educativas en cumplimiento del artículo 29 del nuevo REF.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Abogamos por mantener los incentivos a la contratación indefinida a los jóvenes por microempresas y empresarios…",
+   "tituloFrase": "Abogamos por mantener los incentivos a la contratación indefinida a los jóvenes por microempresas y empresarios…",
+   "texto": "Abogamos por mantener los incentivos a la contratación indefinida a los jóvenes por microempresas y empresarios autónomos, incentivos a la contratación en nuevos proyectos de emprendimiento joven, primer empleo joven e incentivos a los contratos en prácticas. Y demandaremos bonificaciones en la cuota empresarial de la Seguridad Social para contratos indefinidos para jóvenes entre 16 y 30 años, para mayores de 45 años, y para mujeres en ocupaciones en las que el colectivo no está suficientemente representado.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes",
+    "mujeres",
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "No podemos pasar por alto tampoco uno de los grandes retos que se deberá abordar en la próxima Legislatura: el sistema…",
+   "tituloFrase": "No podemos pasar por alto tampoco uno de los grandes retos que se deberá abordar en la próxima Legislatura: el sistema…",
+   "texto": "No podemos pasar por alto tampoco uno de los grandes retos que se deberá abordar en la próxima Legislatura: el sistema educativo. El gran desafío es que podamos consensuar una nueva Ley de Educación apoyada por la mayoría de los partidos políticos, las Comunidades Autónomas, la representación de la Comunidad Educativa y el refrendo de la sociedad. Un gran Pacto social por la Educación. Pacto por una legislación estable que regule un marco global que permita colocar a la educación española, incluida la canaria, dentro de parámetros de calidad en competencias básicas, lenguas extranjeras y tecnologías, y que sirva a los objetivos de promoción social y de compensación de las desigualdades.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Exigiremos la continuidad del convenio plurianual para el Plan Especial de Infraestructura Educativa, dotado con 42…",
+   "tituloFrase": "Exigiremos la continuidad del convenio plurianual para el Plan Especial de Infraestructura Educativa, dotado con 42…",
+   "texto": "Exigiremos la continuidad del convenio plurianual para el Plan Especial de Infraestructura Educativa, dotado con 42 millones de euros anuales, que permita seguir desarrollando el sistema educativo canario, hasta recuperar su histórica desventaja con las condiciones de otras Comunidades Autónomas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Exigiremos la continuidad del convenio plurianual para el Plan Especial de Infraestructura Educativa, dotado con 42 millones de euros anuales, que permita seguir desarrollando el sistema educativo canario, hasta recuperar su histórica desventaja con las condiciones de otras Comunidades Autónomas."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Mucho se ha hablado de la primera etapa de la Educación Infantil, sin embargo, el marco legal dista mucho aún de ser claro",
+   "tituloFrase": "Mucho se ha hablado de la primera etapa de la Educación Infantil, sin embargo, el marco legal dista mucho aún de ser claro",
+   "texto": "Propondremos una reforma legislativa que reconozca la gratuidad del primer ciclo de la Educación Infantil (0-3 años) y que disponga el deber de las administraciones educativas de garantizar una oferta suficiente de plazas en centros públicos. Y que se realicen las modificaciones legislativas pertinentes, desarrollando de esta forma un real decreto por el que se establezcan las enseñanzas mínimas de esa etapa educativa.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Reivindicaremos que se desarrolle la normativa que regula la Formación Profesional Dual del sistema educativo",
+   "tituloFrase": "Reivindicaremos que se desarrolle la normativa que regula la Formación Profesional Dual del sistema educativo",
+   "texto": "Una modalidad de formación flexible y adecuada a la realidad social y a la demanda de la empresa, y que proporcione mayores posibilidades de inserción laboral, tanto en aquellos sectores económicos consolidados como aquellos emergentes, como la economía azul.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Demandaremos el cumplimiento del artículo 23 del REF en el que se indica que “se establecerá un programa específico de…",
+   "tituloFrase": "Demandaremos el cumplimiento del artículo 23 del REF en el que se indica que “se establecerá un programa específico de…",
+   "texto": "Demandaremos el cumplimiento del artículo 23 del REF en el que se indica que “se establecerá un programa específico de becas de estudio para los estudiantes canarios que no encuentren en su isla de residencia la oferta educativa que demanden. Asimismo, se establecerá un programa específico de becas de desplazamiento para los jóvenes canarios que hayan finalizado su formación profesional y que realicen prácticas en empresas españolas y en cualquier otro Estado miembro de la Unión Europea”.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes",
+    "empresas"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Las personas pensionistas han sido uno de los colectivos más afectados por la crisis",
+   "tituloFrase": "Las personas pensionistas han sido uno de los colectivos más afectados por la crisis",
+   "texto": "Proponemos establecer un plan de actualización de las pensiones no contributivas para igualar su cuantía al Salario Mínimo Interprofesional vigente en cada momento. Dado que la mayoría de las beneficiarias son mujeres, con un alto porcentaje en Canarias, solicitaremos que se corrija una injusticia histórica reconociendo el trabajo de las mujeres en el hogar, en el campo, en el comercio y en los sectores económicos de la economía sumergida. En el caso de las pensiones contributivas, el sistema debe establecer una cuantía mínima equivalente al Salario Mínimo Interprofesional vigente.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores",
+    "mujeres"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Defendemos la sostenibilidad del sistema de pensiones",
+   "tituloFrase": "Defendemos la sostenibilidad del sistema de pensiones",
+   "texto": "Garantizando pensiones dignas y actualizadas en función del coste de la vida. Reduciendo la actual brecha de género. Tomando decisiones, como la financiación vía Presupuestos Generales del Estado, que eliminen incertidumbres y blinden su presente y futuro.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Apoyamos el manifiesto de múltiples asociaciones de pensionistas para impulsar un Pacto de Estado, suscrito por todos los…",
+   "tituloFrase": "Apoyamos el manifiesto de múltiples asociaciones de pensionistas para impulsar un Pacto de Estado, suscrito por todos los…",
+   "texto": "Apoyamos el manifiesto de múltiples asociaciones de pensionistas para impulsar un Pacto de Estado, suscrito por todos los partidos políticos parlamentarios y con la participación de todos los actores sociales, que garantice un sistema de pensiones dignas, fiable y duradero, teniendo como objetivo la sostenibilidad y la suficiencia de las pensiones actuales y futuras, y tramitándose en la comisión del Pacto de Toledo.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Nos sumamos a la exigencia de la derogación total e inmediata de los coeficientes reductores aplicados, de por vida, a…",
+   "tituloFrase": "Nos sumamos a la exigencia de la derogación total e inmediata de los coeficientes reductores aplicados, de por vida, a…",
+   "texto": "Nos sumamos a la exigencia de la derogación total e inmediata de los coeficientes reductores aplicados, de por vida, a las jubilaciones anticipadas de aquellas personas que hayan cotizado 40 o más años a la Seguridad Social.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Inmediato",
+   "deroga": "Coeficientes reductores de las jubilaciones anticipadas"
+  },
+  {
+   "n": 18,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Reclamaremos al Gobierno del Estado la financiación prevista en nuestro Régimen Económico y Fiscal para luchar contra la…",
+   "tituloFrase": "Reclamaremos al Gobierno del Estado la financiación prevista en nuestro Régimen Económico y Fiscal para luchar contra la…",
+   "texto": "Reclamaremos al Gobierno del Estado la financiación prevista en nuestro Régimen Económico y Fiscal para luchar contra la pobreza en tanto en cuanto la situación de la pobreza en Canarias sea mayor que la media estatal.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "En el marco de la nueva Ley de Servicios Sociales, tras su aprobación, desarrollaremos e implementaremos un Sistema…",
+   "tituloFrase": "En el marco de la nueva Ley de Servicios Sociales, tras su aprobación, desarrollaremos e implementaremos un Sistema…",
+   "texto": "En el marco de la nueva Ley de Servicios Sociales, tras su aprobación, desarrollaremos e implementaremos un Sistema Canario de Servicios Sociales universal, personalizado, garantista, moderno y accesible. Ello conlleva la participación activa, descentralizada y simultánea de todas las administraciones y entidades sociales implicadas en la responsabilidad conjunta de la acción social, entre ellas el Estado.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Exigiremos al Estado que asuma también los compromisos presupuestarios que le corresponden, tanto en la cofinanciación de…",
+   "tituloFrase": "Exigiremos al Estado que asuma también los compromisos presupuestarios que le corresponden, tanto en la cofinanciación de…",
+   "texto": "Exigiremos al Estado que asuma también los compromisos presupuestarios que le corresponden, tanto en la cofinanciación de las prestaciones y plazas como en las inversiones que debe realizar en Canarias en materia de dependencia: la necesidad de integrar la financiación de dependencia en el sistema de financiación autonómica, con la contribución de la Administración General del Estado en un 50% de financiación por su parte con carácter finalista. Y plantearemos que se realice una revisión de la Ley 39/2006, de 14 de diciembre, de Promoción de la autonomía personal y atención a las personas en situación de dependencia, para que adapte sus mecanismos a la demanda de los ciudadanos, flexibilice sus estructuras para mejorar su capacidad de respuesta a los nuevos problemas sociales, mejore su encaje en el sistema público de servicios sociales y garantice la sostenibilidad del sistema.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Continuaremos exigiendo al Estado la protección constitucional de la salud como un derecho fundamental de las personas",
+   "tituloFrase": "Continuaremos exigiendo al Estado la protección constitucional de la salud como un derecho fundamental de las personas",
+   "texto": "Nos mantendremos firmes en la defensa de una Sanidad pública y universal. Y defenderemos un nuevo modelo de financiación en el que la obligación constitucional de financiación sanitaria por parte de Estado sea más trasparente, específica y no diluida en la financiación autonómica. Junto a ello, en aplicación de la Ley del REF de Canarias, reclamaremos una revisión del sobrecoste de la insularidad y la lejanía, propio del único territorio ultraperiférico que tiene España.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Nos opondremos a cualquier intento de retroceso o de desmontar las políticas y leyes contra la Violencia de Género",
+   "tituloFrase": "Nos opondremos a cualquier intento de retroceso o de desmontar las políticas y leyes contra la Violencia de Género",
+   "texto": "Pero además hemos de producir avances como la aplicación en todo el Estado español del Convenio de Estambul, incluyendo todas las formas de violencia de género en la legislación, en los presupuestos y en los servicios de atención a las víctimas, así como la aplicación de la justicia a la violencia sexual y otras formas de violencia contra las mujeres. Asimismo, exigiremos la aplicación efectiva del Pacto de Estado contra la Violencia de Género desarrollando y aplicando para ello mecanismos de prevención y protección de las mujeres y de sus hijos e hijas hoy existentes, y creando nuevas leyes, servicios y presupuestos. Impulsaremos y apoyaremos medidas legales en contra de la trata de mujeres con fines de explotación sexual y la prostitución.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres",
+    "victimas"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Exigiremos el cumplimiento efectivo de las leyes y mecanismos para superar las brechas de género y todas las…",
+   "tituloFrase": "Exigiremos el cumplimiento efectivo de las leyes y mecanismos para superar las brechas de género y todas las…",
+   "texto": "Exigiremos el cumplimiento efectivo de las leyes y mecanismos para superar las brechas de género y todas las discriminaciones que afectan a las mujeres en la economía y en el mundo laboral: empleo, condiciones de trabajo, retribución, pensiones y otras prestaciones. Asimismo, exigiremos atención y medidas concretas contra la feminización de la pobreza y contra las dobles y triples discriminaciones que afectan a los colectivos de mujeres con discapacidad, migrantes y racializadas, en colectivos laborales como las trabajadoras del hogar.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres",
+    "discapacidad",
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Propondremos más medidas para mejorar la corresponsabilidad del Estado, de las empresas y de toda la sociedad en las…",
+   "tituloFrase": "Propondremos más medidas para mejorar la corresponsabilidad del Estado, de las empresas y de toda la sociedad en las…",
+   "texto": "Propondremos más medidas para mejorar la corresponsabilidad del Estado, de las empresas y de toda la sociedad en las políticas de conciliación: en especial extender la escolarización de 0 a 3 años, la mejora de los permisos de paternidad y maternidad y atención a la dependencia. Especiales esfuerzos deberán hacerse en materia de legislación, políticas y recursos para la igualdad en educación, sanidad, vivienda, deportes, cultura y migraciones como motores del cambio de mentalidades y de prevención de las desigualdades futuras.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "familias",
+    "empresas",
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Uno de los desafíos políticos sigue siendo la lucha contra la LGTBIfobia, que continúa estando presente en los distintos…",
+   "tituloFrase": "Uno de los desafíos políticos sigue siendo la lucha contra la LGTBIfobia, que continúa estando presente en los distintos…",
+   "texto": "Uno de los desafíos políticos sigue siendo la lucha contra la LGTBIfobia, que continúa estando presente en los distintos ámbitos de nuestra sociedad. Un problema que precisa de medidas que contribuyan a respetar la realidad LGTBI y que ofrezca a este colectivo el respaldo legal y social que precisan para denunciar los actos de violencia, avanzar en la igualdad en el ámbito laboral, el impulso de protocolos de actuación para los casos de acoso escolar o una atención sanitaria que se ajuste a sus necesidades.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Exigiremos la recuperación de los recursos que desde el año 2004 destinaba el Gobierno de España para facilitar la…",
+   "tituloFrase": "Exigiremos la recuperación de los recursos que desde el año 2004 destinaba el Gobierno de España para facilitar la…",
+   "texto": "Exigiremos la recuperación de los recursos que desde el año 2004 destinaba el Gobierno de España para facilitar la movilidad cultural de los artistas y proyectos culturales de los territorios extrapeninsulares. Garantizaremos la suficiencia financiera que permita la movilidad de deportistas y clubes en el interior de las islas, así como los que participan en competiciones estatales e internacionales. Y lucharemos y reivindicaremos, concretamente ante el Consejo Superior de Deportes, el cumplimiento exhaustivo del artículo 4.3 de la Ley del deporte español, garantizando la financiación de los deportistas canarios en sus desplazamientos a otras Comunidades Autónomas.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Mantenimiento e impulso del incentivo a la deducción para inversiones en producciones cinematográficas de alta…",
+   "tituloFrase": "Mantenimiento e impulso del incentivo a la deducción para inversiones en producciones cinematográficas de alta…",
+   "texto": "Mantenimiento e impulso del incentivo a la deducción para inversiones en producciones cinematográficas de alta potencialidad en Canarias.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "El sector turístico continuará siendo el más importante de la economía canaria, pero seguiremos trabajando para…",
+   "tituloFrase": "El sector turístico continuará siendo el más importante de la economía canaria, pero seguiremos trabajando para…",
+   "texto": "El sector turístico continuará siendo el más importante de la economía canaria, pero seguiremos trabajando para consolidar el proceso de diversificación, creando nuevas oportunidades en el ámbito industrial, abriendo nuevas puertas a la I+D y apostando por el crecimiento del sector primario. En el caso del turismo, tras la crisis abierta por la quiebra de Thomas Cook y el posible cierre de las bases de Ryanair, reclamaremos que el Gobierno de España, junto al Gobierno de Canarias, implemente medidas para recuperar la conectividad aérea.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "El sector industrial es especialmente vulnerable a amenazas como la globalización y deslocalización industrial, la…",
+   "tituloFrase": "El sector industrial es especialmente vulnerable a amenazas como la globalización y deslocalización industrial, la…",
+   "texto": "El sector industrial es especialmente vulnerable a amenazas como la globalización y deslocalización industrial, la competencia de las producciones exteriores y la dependencia del crudo y de las materias primas del exterior. El apoyo decidido a la producción local es una parte importante de la solución a la actual crisis global, por los innumerables efectos de arrastre que ejerce sobre otros sectores, por su valor añadido, por el empleo de calidad que genera y por el arraigo que determinadas actividades productivas guardan con las Islas Canarias. Para ello, demandaremos que el Gobierno del Estado cumpla el nuevo REF para que se consoliden las medidas específicas que compensen los sobrecostes estructurales que limitan el desarrollo de la industria en Canarias, rebajando las condiciones de acceso a los Incentivos Económicos Regionales para que las empresas canarias puedan optar a estas ayudas.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas",
+    "discapacidad"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "El pueblo canario ha demostrado a lo largo de su historia su capacidad de evolución y adaptación a situaciones críticas",
+   "tituloFrase": "El pueblo canario ha demostrado a lo largo de su historia su capacidad de evolución y adaptación a situaciones críticas",
+   "texto": "Ha sido capaz de prosperar, sin perder con ello el apego a sus costumbres, incluso en los momentos más complicados y desfavorables. En las últimas décadas la actividad turística ha contribuido de manera fundamental a lograr una sociedad más próspera, madura y competitiva, pero consideramos que el sector primario puede y debe incrementar su peso en la economía canaria, dentro del marco de la Política Agraria Común y de la Política Pesquera Común.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Para garantizar la competitividad de los sectores agrícola y ganadero de Canarias, exigiremos que el Gobierno de España…",
+   "tituloFrase": "Para garantizar la competitividad de los sectores agrícola y ganadero de Canarias, exigiremos que el Gobierno de España…",
+   "texto": "Para garantizar la competitividad de los sectores agrícola y ganadero de Canarias, exigiremos que el Gobierno de España que cumpla el “REF agrario” y consigne anualmente en los Presupuestos Generales del Estado una dotación suficiente para garantizar el 100% de la aportación nacional de las medidas de fomento de las producciones agrícolas locales autorizada por la Unión Europea, en el marco del Programa de Opciones Específicas de Alejamiento e Insularidad (POSEI). La cobertura de los seguros agrarios y las subvenciones hasta el 100% del transporte de mercancías son dos logros que defenderemos cada día en las Cortes Generales.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [
+    "Unión Europea",
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Asimismo, reclamaremos que se cumpla el establecimiento de un sistema de compensación, consignado anualmente en los…",
+   "tituloFrase": "Asimismo, reclamaremos que se cumpla el establecimiento de un sistema de compensación, consignado anualmente en los…",
+   "texto": "Asimismo, reclamaremos que se cumpla el establecimiento de un sistema de compensación, consignado anualmente en los Presupuestos Generales del Estado, que garantice en las Islas Canarias la moderación de los precios del agua desalinizada, regenerada o reutilizada hasta alcanzar un nivel equivalente al del resto del territorio del Estado, así como los precios del agua de consumo agrario fruto de la extracción y elevación de pozos y galerías, y de la desalación para riego agrícola. Y reiteraremos nuestra demanda para que se introduzcan mejoras en la inspección fitosanitaria para impedir la entrada de plagas que destruyan nuestros cultivos.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "En lo que a la pesca se refiere, atendiendo a los retos futuros de nuestra flota pesquera, debemos centrar nuestra acción…",
+   "tituloFrase": "En lo que a la pesca se refiere, atendiendo a los retos futuros de nuestra flota pesquera, debemos centrar nuestra acción…",
+   "texto": "En lo que a la pesca se refiere, atendiendo a los retos futuros de nuestra flota pesquera, debemos centrar nuestra acción en continuar el trabajo ante la Administración Pesquera Estatal, con objeto de alcanzar al menos un 10% de la cuota nacional de atún rojo para la flota atunera canaria y defender los intereses del sector pesquero canario respecto al inminente reparto de la cuota de otras especies de túnidos migratorios.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "En lo que a la pesca se refiere, atendiendo a los retos futuros de nuestra flota pesquera, debemos centrar nuestra acción en continuar el trabajo ante la Administración Pesquera Estatal, con objeto de alcanzar al menos un 10% de la cuota nacional de atún rojo para la flota atunera canaria y defender los intereses del sector pesquero canario respecto al inminente reparto de la cuota de otras especies de túnidos migratorios."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Un asunto de vital importancia para el sector primario: ante el escenario de que el Reino Unido deje de pertenecer a la…",
+   "tituloFrase": "Un asunto de vital importancia para el sector primario: ante el escenario de que el Reino Unido deje de pertenecer a la…",
+   "texto": "Un asunto de vital importancia para el sector primario: ante el escenario de que el Reino Unido deje de pertenecer a la UE (Brexit), exigiremos a España que negocie con la Comisión Europea el mantenimiento o adaptación de las ayudas al transporte de mercancías y de comercialización del POSEI del tomate y el pepino de exportación.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "La potenciación, fortalecimiento y aprovechamiento de la oferta científico-tecnológica es fundamental para el desarrollo…",
+   "tituloFrase": "La potenciación, fortalecimiento y aprovechamiento de la oferta científico-tecnológica es fundamental para el desarrollo…",
+   "texto": "La potenciación, fortalecimiento y aprovechamiento de la oferta científico-tecnológica es fundamental para el desarrollo y el futuro de Canarias. Para ello, se hace necesario verificar qué parte de esta amplia oferta es capaz de contribuir más eficazmente al desarrollo socioeconómico y cubrir de forma efectiva las necesidades de innovación del tejido productivo y más competitivo, eficiente y sustentable, al objeto de concentrar la mayor parte de los recursos disponibles en esos ámbitos de especialización. Entre las medidas que debe impulsar el Gobierno del Estado, en colaboración con el Gobierno de Canarias, las Universidades canarias y los centros de investigación científica con sede en las Islas, figuran el fomento de las actividades de I+D y los procesos de transferencia de sus resultados al tejido productivo y la generación de conocimiento y potenciación de la excelencia, con énfasis en la especialización y el fortalecimiento de los siguientes ámbitos prioritarios: astrofísica y espacio, ciencias marino marítimas y biotecnología y biomedicina asociadas a la biodiversidad.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Canarias tiene que integrarse plenamente en el Mercado Único Digital Europeo",
+   "tituloFrase": "Canarias tiene que integrarse plenamente en el Mercado Único Digital Europeo",
+   "texto": "Sin embargo, tanto los ciudadanos como las empresas sufren de forma cotidiana dificultades para participar en el comercio electrónico, sea como vendedores o como compradores. Las dificultades no sólo se advierten en la comercialización de bienes materiales sino también en bienes inmateriales, tales como, por ejemplo, libros digitales. Es necesario acordar con el Estado y con la Unión Europea medidas que aseguren que la compra desde Canarias no se vea sujeta a sobrecostes de intermediación abusivos, teniendo acceso efectivo al conjunto de la oferta comercial disponible en la Unión Europea. Y que las ventas desde Canarias sean efectivamente accesibles desde cualquier Estado miembro, sin barreras ni dificultades para nuestras Pymes exportadoras. También han de corregirse los frecuentes errores impositivos en la compra de bienes digitales, en los que se daña al consumidor canario y a la Hacienda pública canaria, por recaudarse IVA en vez de IGIC en múltiples contrataciones electrónicas.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "autonomos",
+    "empresas"
+   ],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [
+    "Unión Europea",
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Alcanzar la cohesión territorial y sacar provecho a nuestra posición geográfica pasa por el desarrollo de las redes de…",
+   "tituloFrase": "Alcanzar la cohesión territorial y sacar provecho a nuestra posición geográfica pasa por el desarrollo de las redes de…",
+   "texto": "Alcanzar la cohesión territorial y sacar provecho a nuestra posición geográfica pasa por el desarrollo de las redes de transporte y la adecuación de nuestras infraestructuras marítimas y aéreas. Los canarios pagamos ocho veces más que un peninsular por el uso del transporte, un servicio esencial para garantizar la cohesión social y económica del archipiélago y para nuestra construcción como un pueblo único.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "El 75% de descuento en el transporte aéreo y marítimo de pasajeros ha sido un logro histórico para Canarias",
+   "tituloFrase": "El 75% de descuento en el transporte aéreo y marítimo de pasajeros ha sido un logro histórico para Canarias",
+   "texto": "Ahora bien, ante una posible colusión de intereses entre las compañías aéreas para llevar a cabo un artificial incremento de las tarifas, se precisa de claras decisiones como el establecimiento de precios máximos de referencia en aquellas líneas declaradas como obligación de servicio público. Este objetivo no es excusa para que se mantenga una continua vigilancia sobre posibles abusos en los precios por parte del Ministerio de Fomento y de la Comisión Nacional de los Mercados y la Competencia (CNMC), como hemos venido exigiendo reiteradamente al Gobierno del PSOE.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 39,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Demandaremos la obligación de servicio público marítimo, con un precio máximo, que una el triángulo de las Islas Verdes…",
+   "tituloFrase": "Demandaremos la obligación de servicio público marítimo, con un precio máximo, que una el triángulo de las Islas Verdes…",
+   "texto": "Demandaremos la obligación de servicio público marítimo, con un precio máximo, que una el triángulo de las Islas Verdes (La Palma, El Hierro y La Gomera), para garantizar la movilidad y la conectividad de los residentes y contribuir al impulso del sector turístico en dichas islas.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Reclamaremos al Estado la firma del convenio para el pago aplazado del importe íntegro de la deuda por el incumplimiento…",
+   "tituloFrase": "Reclamaremos al Estado la firma del convenio para el pago aplazado del importe íntegro de la deuda por el incumplimiento…",
+   "texto": "Reclamaremos al Estado la firma del convenio para el pago aplazado del importe íntegro de la deuda por el incumplimiento del anterior convenio de carreteras, que asciende a casi mil millones de euros.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 41,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Exigiremos que se recuperen para el interés público los aeropuertos canarios, concebidos como red específica, en la que…",
+   "tituloFrase": "Exigiremos que se recuperen para el interés público los aeropuertos canarios, concebidos como red específica, en la que…",
+   "texto": "Exigiremos que se recuperen para el interés público los aeropuertos canarios, concebidos como red específica, en la que las administraciones públicas canarias y los agentes económicos y sociales de Canarias jueguen un papel determinante en su estrategia comercial y de desarrollo de estas infraestructuras (segunda pista de Tenerife Sur y Gran Canaria, ampliación de las pistas de Lanzarote y el Hierro). En este sentido, es primordial que AENA avance decididamente en el proceso para el realojo de los vecinos de Ojos de Garza, afectados por la proyectada ampliación del aeropuerto de Gran Canaria, y acabar así con la incertidumbre que llevan sufriendo desde hace 20 años.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 42,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "La central hidroeólica de “Gorona del Viento”, en El Hierro, representa el más claro ejemplo de la vía por la que debemos…",
+   "tituloFrase": "La central hidroeólica de “Gorona del Viento”, en El Hierro, representa el más claro ejemplo de la vía por la que debemos…",
+   "texto": "La central hidroeólica de “Gorona del Viento”, en El Hierro, representa el más claro ejemplo de la vía por la que debemos transitar si queremos que nuestras Islas sean un modelo sostenible y un ejemplo para el resto del mundo. Para alcanzar el nivel más próximo a la autosuficiencia energética debemos pasar del 20% actual con el que cerramos el primer trimestre de 2019, a un modelo energético de transición que nos acerque a un 45% de renovables en 2025. España debe considerar a Canarias la región más sensible en materia de cambio climático y, por lo tanto, comprometerse a establecer series temporales fijas. Esta es la única forma que tenemos de conocer de verdad la dimensión del cambio climático.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 43,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "En especial, se instará al Estado a que tenga en cuenta las referencias que hace la nueva Directiva Europea de Energías…",
+   "tituloFrase": "En especial, se instará al Estado a que tenga en cuenta las referencias que hace la nueva Directiva Europea de Energías…",
+   "texto": "En especial, se instará al Estado a que tenga en cuenta las referencias que hace la nueva Directiva Europea de Energías Renovables a las regiones ultraperiféricas y a que, al amparo de lo que dicte la futura Ley de Transición Energética y Cambio Climático, se articulen medidas específicas para acelerar la transición energética en Canarias (considerando que en territorios insulares y aislados como Canarias resulta más difícil acometer los cambios necesarios del nuevo paradigma energético).",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 44,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Proponemos consolidar Canarias como un laboratorio natural de ensayos mundial para la sostenibilidad",
+   "tituloFrase": "Proponemos consolidar Canarias como un laboratorio natural de ensayos mundial para la sostenibilidad",
+   "texto": "Tras la puesta en marcha del primer aerogenerador offshore de España, lograremos posicionarnos como un referente tecnológico y de innovación en economía azul. Para ello, se instará al Gobierno de España para que tramite la primera área eólica marina de España. Por otro lado, en España y Europa se demandan lugares para certificar tecnología marina. Solo Canarias ofrece condiciones ambientales, meteorológicas y oceanográficas que le convierten en el lugar idóneo donde certificar instalaciones y tecnología marina.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 45,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Propondremos poner en marcha un Plan de Reducción de Emisiones",
+   "tituloFrase": "Propondremos poner en marcha un Plan de Reducción de Emisiones",
+   "texto": "Para ello sería necesario un calendario claro de cierre de los sectores fósiles. El cumplimiento de estos objetivos climáticos debe estar reflejado en el marco jurídico-constitucional con el mayor nivel de vinculatoriedad.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 46,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Plantearemos la aprobación de una Ley Estatal de Movilidad Sostenible",
+   "tituloFrase": "Plantearemos la aprobación de una Ley Estatal de Movilidad Sostenible",
+   "texto": "Dicha ley debería disponer de una financiación adecuada de fomento del transporte público municipal e intermunicipal, de nuevas infraestructuras que favorezcan el uso de vehículos alternativos (como la bici y los VMP), y un plan de impulso de carriles BUS-VAO, así como el transporte guiado. Dicha Ley debe obligar a entidades municipales y supramunicipales a desarrollar un Plan de Movilidad para que en 2030 las emisiones vinculadas al transporte se hayan reducido a la mitad.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 47,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Restricción a utilización de plásticos de un solo uso",
+   "tituloFrase": "Restricción a utilización de plásticos de un solo uso",
+   "texto": "La contaminación de los mares, playas y medio natural por plásticos es crítica. Los plásticos de un solo uso (bolsas, bastoncillos, envases, etc.) son el principal contaminante del medio marino, con las graves consecuencias para la salud humana de los microplásticos, resultado de su degradación a través de su fragmentación.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 48,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Modernización del Currículum y actividades escolares",
+   "tituloFrase": "Modernización del Currículum y actividades escolares",
+   "texto": "Adaptación del currículum educativo en todos los niveles a la necesaria transición a una sociedad ecológica y justa, lo que significa una reorganización del conjunto de las materias y de cada una de ellas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 49,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Combatir la obsolescencia tecnológica y los productos de “usar y tirar”",
+   "tituloFrase": "Combatir la obsolescencia tecnológica y los productos de “usar y tirar”",
+   "texto": "Poner en marcha mecanismos para aplicar la Resolución del Parlamento Europeo, de 4 de julio de 2017, sobre una vida útil más larga para los productos para combatir la obsolescencia tecnológica o programada. Así como añadir medidas de apoyo económico a las empresas para la reparación, reutilización y reciclaje de residuos.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 50,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Canarias debe ser un espacio puntero en el mundo en el desarrollo y la investigación vinculada a la Economía Circular",
+   "tituloFrase": "Canarias debe ser un espacio puntero en el mundo en el desarrollo y la investigación vinculada a la Economía Circular",
+   "texto": "Canarias debe ser el lugar donde España invierta en Economía Circular como herramienta global para el cambio social y la base de los Objetivos de Desarrollo Sostenible (ODS).",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 51,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "La defensa de las singularidades canarias como Región Ultraperiférica (RUP) de la Unión Europea (UE) será nuestra…",
+   "tituloFrase": "La defensa de las singularidades canarias como Región Ultraperiférica (RUP) de la Unión Europea (UE) será nuestra…",
+   "texto": "La defensa de las singularidades canarias como Región Ultraperiférica (RUP) de la Unión Europea (UE) será nuestra principal tarea en el ámbito de los asuntos europeos. Para ello es muy importante hacer un seguimiento e influir en el trabajo que desarrolle el futuro Gobierno central. Asimismo, nos parece muy relevante profundizar en las políticas hacia las RUP aprovechando las presidencias europeas de los estados con regiones ultraperiféricas: Portugal (2021), Francia (2022) y España (2023). La realidad ultraperiférica se ha visto reconocida al máximo nivel europeo al contar con una base jurídica específica, recogida actualmente en el artículo 349 del Tratado de Funcionamiento de la UE. Esta base jurídica se ha visto reforzada jurídicamente por el propio Tribunal de Justicia de la UE, a través de su sentencia de 15 de diciembre de 2015, en la que afirma que el artículo 349 permite al Consejo adoptar medidas específicas destinadas a tener en cuenta la situación estructural social y económica de las RUP Partimos, por tanto, de un marco jurídico europeo favorable que ha permitido el desarrollo de un estatuto específico de la ultraperiferia en Europa, que debe ser explotado exhaustivamente para defender los intereses canarios mediante la salvaguarda de la ultraperiferia, logrando el desarrollo de medidas y políticas específicas.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Unión Europea",
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 52,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "En ese sentido, nos parece esencial la defensa permanente y contundente de las singularidades canarias como RUP",
+   "tituloFrase": "En ese sentido, nos parece esencial la defensa permanente y contundente de las singularidades canarias como RUP",
+   "texto": "Con ejes como el mantenimiento de los presupuestos asignados a Canarias por su lejanía, insularidad y escasa diversificación económica, así como del diferencial fiscal canario con el resto del Estado y blindaje de su Régimen Económico y Fiscal (REF).",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 53,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Planteamos que en el nuevo Marco Financiero Comunitario 2021-2027 Canarias no vea reducido de forma significativa el…",
+   "tituloFrase": "Planteamos que en el nuevo Marco Financiero Comunitario 2021-2027 Canarias no vea reducido de forma significativa el…",
+   "texto": "Planteamos que en el nuevo Marco Financiero Comunitario 2021-2027 Canarias no vea reducido de forma significativa el importe de los Fondos Estructurales y de Cohesión que recibe actualmente. Es conocido que la retirada del Reino Unido de la Unión, el denominado Brexit, va a disminuir el presupuesto comunitario, pero la importancia de estos Fondos Europeos para las RUP hace necesario un tratamiento diferenciado de esta reducción.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 54,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Igualmente, hemos venido insistiendo en la necesidad de que se mantenga el presupuesto actual del Programa Comunitario de…",
+   "tituloFrase": "Igualmente, hemos venido insistiendo en la necesidad de que se mantenga el presupuesto actual del Programa Comunitario de…",
+   "texto": "Igualmente, hemos venido insistiendo en la necesidad de que se mantenga el presupuesto actual del Programa Comunitario de Apoyo a las Producciones Agrarias de Canarias (POSEI) en el nuevo Marco Presupuestario de la Política Agraria Común (PAC). Y, concretamente, que no se aplique la reducción presupuestaria del 3,9% en el POSEI prevista en la propuesta inicial de la Comisión Europea.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [
+    "Unión Europea",
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 55,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "También defendemos que la reducción que se aplique a España en la financiación del Programa de Desarrollo Rural…",
+   "tituloFrase": "También defendemos que la reducción que se aplique a España en la financiación del Programa de Desarrollo Rural…",
+   "texto": "También defendemos que la reducción que se aplique a España en la financiación del Programa de Desarrollo Rural (financiado por el FEADER), no se aplique al PDR de Canarias post 2020, atendiendo a la consideración de Canarias como RUP.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 56,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Entendemos, asimismo, que se hace preciso consolidar las medidas específicas que compensan los sobrecostes estructurales…",
+   "tituloFrase": "Entendemos, asimismo, que se hace preciso consolidar las medidas específicas que compensan los sobrecostes estructurales…",
+   "texto": "Entendemos, asimismo, que se hace preciso consolidar las medidas específicas que compensan los sobrecostes estructurales que limitan el desarrollo de la actividad económica en Canarias, con especial atención a las islas no capitalinas. Estas medidas se consideran “ayudas de Estado” por la Unión Europea, y las RUP tienen un trato singular en el artículo 107 del Tratado de Funcionamiento de la UE que las permite al margen del nivel de renta.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Unión Europea",
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 57,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Además, en el período legislativo que se abre tras la constitución del nuevo Parlamento Europeo (2019/2024) se tendrán…",
+   "tituloFrase": "Además, en el período legislativo que se abre tras la constitución del nuevo Parlamento Europeo (2019/2024) se tendrán…",
+   "texto": "Además, en el período legislativo que se abre tras la constitución del nuevo Parlamento Europeo (2019/2024) se tendrán que notificar y aprobar las ayudas de estado que contiene el REF en el nuevo mapa de ayudas 2021-2027 de la UE. Esto incluye el AIEM, las ayudas al transporte, las bonificaciones y deducciones en el Impuesto de Sociedades, la ZEC, etcétera. La renovación de estos instrumentos de compensación resulta fundamental para mantener la actividad económica en las Islas. Es importante recordar que el “Estudio sobre el coste privado de la ultraperiferia y la doble insularidad en Canarias”, publicado este año 2019, cuantifica la importancia de estos costes para las empresas y que afectan de forma más intensa a ciertos sectores económicos, en particular a la industria.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [
+    "Unión Europea",
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 58,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Igualmente, hay que defender ante la UE la búsqueda de fórmulas para que la situación de “país tercero” del Reino Unido…",
+   "tituloFrase": "Igualmente, hay que defender ante la UE la búsqueda de fórmulas para que la situación de “país tercero” del Reino Unido…",
+   "texto": "Igualmente, hay que defender ante la UE la búsqueda de fórmulas para que la situación de “país tercero” del Reino Unido no perjudique la llegada de turistas a las Islas. Asimismo, hay que salvaguardar la continuidad de las actuales ayudas al transporte de productos agrícolas a ese país en las negociaciones del Brexit, teniendo en cuenta la condición de RUP de Canarias.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 59,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Consideramos, por otra parte, que Europa debe estar mucho más comprometida contra la Crisis Climática",
+   "tituloFrase": "Consideramos, por otra parte, que Europa debe estar mucho más comprometida contra la Crisis Climática",
+   "texto": "Defendemos en los distintos ámbitos institucionales un nuevo modelo energético basado en las renovables (solar y eólica) con una transición rápida para la sustitución de los combustibles fósiles. Proponemos, además, la protección del medioambiente y el desarrollo local, con políticas de apoyo a las iniciativas locales de turismo sostenible y de agricultura ecológica.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 60,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "También planteamos la necesidad de participación de Canarias como RUP en",
+   "tituloFrase": "También planteamos la necesidad de participación de Canarias como RUP en",
+   "texto": "I+D+i y nuevo programa Horizon Europe Redes transeuropeas Educación y movilidad Cooperación territorial europea",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 61,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "En nuestras relaciones con el Gobierno de España, propiciaremos la definición de objetivos comunes y el impulso conjunto…",
+   "tituloFrase": "En nuestras relaciones con el Gobierno de España, propiciaremos la definición de objetivos comunes y el impulso conjunto…",
+   "texto": "En nuestras relaciones con el Gobierno de España, propiciaremos la definición de objetivos comunes y el impulso conjunto de actuaciones estratégicas para Canarias en el ámbito exterior, a través del establecimiento de planes estratégicos y la participación en consorcios como Casa África o la ZEC. Propiciaremos la condición de Canarias como Plataforma de Paz y fomentaremos esta circunstancia para la cooperación con África Occidental. Reclamaremos, por otro lado, una mayor participación de las empresas canarias en los programas y herramientas estatales –ICEX Next, FIEM, créditos ICO, Cofides, España Expansión Exterior o programas de conversión de deuda en países africanos– a través de una adaptación a sus necesidades y de una especialización en los sectores y países en los que la empresa canaria presenta ventajas comparativas.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 62,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Promoveremos la idea de Canarias como plataforma atlántica, como factor de atracción de inversiones exteriores que ponga…",
+   "tituloFrase": "Promoveremos la idea de Canarias como plataforma atlántica, como factor de atracción de inversiones exteriores que ponga…",
+   "texto": "Promoveremos la idea de Canarias como plataforma atlántica, como factor de atracción de inversiones exteriores que ponga en valor sus ventajas comparativas, destacando las oportunidades del archipiélago como plataforma atlántica de negocios, operaciones y servicios, y como laboratorio natural para la investigación, desarrollo y ensayo de tecnologías verdes.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 63,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Promoveremos la competitividad de nuestras estructuras de transporte portuarias y aeroportuarias, así como la…",
+   "tituloFrase": "Promoveremos la competitividad de nuestras estructuras de transporte portuarias y aeroportuarias, así como la…",
+   "texto": "Promoveremos la competitividad de nuestras estructuras de transporte portuarias y aeroportuarias, así como la conectividad marítima y aérea, y favoreceremos un papel más activo de los aeropuertos, defendiendo medidas como la reducción de las tasas aeroportuarias y la gestión de nuestros propios aeropuertos. Trabajaremos para exigir al Gobierno de España que aplique la Quinta Libertad, incluida en la reforma del REF, de tal manera que se facilite a las compañías aéreas establecer conexiones con Canarias.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 64,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Defenderemos la puesta en funcionamiento de nuevos cables submarinos que enlacen Europa, África y América a través de…",
+   "tituloFrase": "Defenderemos la puesta en funcionamiento de nuevos cables submarinos que enlacen Europa, África y América a través de…",
+   "texto": "Defenderemos la puesta en funcionamiento de nuevos cables submarinos que enlacen Europa, África y América a través de Canarias, y que sean capaces de contribuir a convertir a las islas en un punto de encuentro de conectividad fiable y de alta disponibilidad con el oeste de África.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 65,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Pondremos en práctica una política de atracción de inversiones que ponga en valor las ventajas de Canarias como…",
+   "tituloFrase": "Pondremos en práctica una política de atracción de inversiones que ponga en valor las ventajas de Canarias como…",
+   "texto": "Pondremos en práctica una política de atracción de inversiones que ponga en valor las ventajas de Canarias como laboratorio natural en materias como la astrofísica y el espacio, las ciencias marítimo-marinas, la biotecnología, las energías renovables o el ámbito audiovisual, entre otros.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 66,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Canarias tiene una relación histórica de amistad con el pueblo saharaui",
+   "tituloFrase": "Canarias tiene una relación histórica de amistad con el pueblo saharaui",
+   "texto": "Continuaremos exigiendo una solución política justa y definitiva del conflicto del Sahara Occidental, mutuamente aceptable entre las partes, ajustada a las diferentes resoluciones de la ONU, con respeto a los legítimos derechos del pueblo saharaui y a la legalidad internacional, y que posibilite su derecho a la libre determinación. El Estado español debe ejercer su responsabilidad como potencia administradora del territorio, tal y como señala la ONU, y seguiremos impulsando la ayuda humanitaria a los desplazados y promoviendo acciones, en colaboración con las instituciones estatales, que permitan mitigar su drama social y humano. Todo ello desde la exigencia el respeto a los Derechos Humanos en los territorios ocupados y el cese del expolio de los recursos naturales",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 67,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Demandaremos al Gobierno de España para que promueva en el ámbito de la Unión Europea una mayor coordinación entre las…",
+   "tituloFrase": "Demandaremos al Gobierno de España para que promueva en el ámbito de la Unión Europea una mayor coordinación entre las…",
+   "texto": "Demandaremos al Gobierno de España para que promueva en el ámbito de la Unión Europea una mayor coordinación entre las políticas de los diferentes Estados miembros, y entre ellas el rescate de inmigrantes en el mar, intensificándose el apoyo directo de la UE a los Estados Miembros en esta materia.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [
+    "Unión Europea"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 68,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Instaremos al Gobierno de España para que promueva en el ámbito de la UE una mayor cooperación con los países de origen y…",
+   "tituloFrase": "Instaremos al Gobierno de España para que promueva en el ámbito de la UE una mayor cooperación con los países de origen y…",
+   "texto": "Instaremos al Gobierno de España para que promueva en el ámbito de la UE una mayor cooperación con los países de origen y la lucha contra la inmigración ilegal. Pediremos al Gobierno de España que la llegada de menores extranjeros no acompañados empiece a considerarse un asunto prioritario para el Estado, y que promueva las modificaciones legislativas necesarias para que todas las comunidades autónomas se impliquen en la acogida, formación e integración de los menores que llegan de manera irregular a los territorios más próximos a las zonas de inmigración y aquellos lugares de más fácil acceso; que se aplique la solidaridad interterritorial y que se ofrezcan las condiciones de vida más apropiadas para ello, teniendo en cuenta las especiales condiciones de estos grupos poblacionales de inmigrantes por su condición de menores.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "autonomos",
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 69,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "En Canarias tenemos una especial preocupación por la situación de Venezuela en los últimos años y, específicamente, por…",
+   "tituloFrase": "En Canarias tenemos una especial preocupación por la situación de Venezuela en los últimos años y, específicamente, por…",
+   "texto": "En Canarias tenemos una especial preocupación por la situación de Venezuela en los últimos años y, específicamente, por la situación de los canarios y canarias y sus descendientes que allí se encuentran o que han retornado recientemente. Y de manera singular a aquellas personas ya mayores que necesitan de recursos mínimos para su subsistencia una vez terminada su vida laboral. Hemos de apoyar las medidas de soporte a los pensionistas españoles-venezolanos que se han visto en situación de precariedad debido a la inestabilidad política e institucional de Venezuela; y solicitar al Estado que apoye presupuestariamente las medidas de ayuda ya implementadas por el Gobierno de Canarias para estas personas. Reclamaremos al Estado que aumente las dotaciones y actuaciones dirigidas a prestar apoyo a los canarios y canarias y sus descendientes que viven en la República de Venezuela y a los que retornan a Canarias, especialmente a los jubilados y jubilados y jubiladas de Venezuela en nuestro país que no reciben sus pensiones.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Canarias"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 70,
+   "bloque": 14,
+   "seccion": "14.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Reconocer a los animales como seres que sienten y con derecho a no ser utilizados en actividades que conlleven maltrato o…",
+   "tituloFrase": "Reconocer a los animales como seres que sienten y con derecho a no ser utilizados en actividades que conlleven maltrato o…",
+   "texto": "Reconocer a los animales como seres que sienten y con derecho a no ser utilizados en actividades que conlleven maltrato o crueldad. Nos posicionamos al lado de las políticas europeas que favorecen no sólo la protección animal, sino su bienestar dentro de la sociedad. Este hecho se debe recoger en el código civil y es necesaria una normativa con mayor nivel de protección que defienda la lucha contra el maltrato animal.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
 }

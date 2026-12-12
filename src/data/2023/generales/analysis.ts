@@ -2,6 +2,152 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 23 de julio de 2023, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'por-avila': [
+    {
+      title: 'Todo gira en torno a Ávila',
+      text:
+        'Casi todas las 59 medidas hablan de la provincia de Ávila y de sus pueblos: inversiones, despoblación, comunicaciones y servicios. El programa dice que apoyará a quien se comprometa con inversiones para Ávila.',
+      measureNumbers: [1, 2, 3, 38],
+    },
+    {
+      title: 'Peajes, tren y autovías',
+      text:
+        'Pide que las autopistas AP-51, AP-6 y AP-61 acaben su concesión en 2024 y no en 2029, bonificaciones de hasta el 80 % para los vecinos, la entrada en la red de Cercanías de Madrid, el Corredor Atlántico y acabar la A-40.',
+      measureNumbers: [8, 9, 10, 11, 12],
+    },
+    {
+      title: 'Rebaja del IRPF y sedes de organismos públicos en las zonas despobladas',
+      text:
+        'Plantea rebajar el IRPF en los municipios de menos de 10.000 habitantes, instalar sedes de organismos públicos en las provincias periféricas y dar ayudas técnicas a los pueblos para acceder a los Fondos Next Generation.',
+      measureNumbers: [5, 6, 7],
+    },
+    {
+      title: 'Sanidad sin fronteras entre comunidades',
+      text:
+        'Defiende que los derechos sanitarios no cambien al pasar de comunidad y que los vecinos de zonas periféricas, como el Valle del Tiétar, puedan usar los sistemas de salud de las comunidades vecinas.',
+      measureNumbers: [15, 17],
+    },
+    {
+      title: 'Unidad territorial, castellano y igualdad entre territorios',
+      text:
+        'Defiende la unidad territorial de España, que no haya «ciudadanos de primera y de segunda» según el lugar de residencia y el castellano como lengua vehicular en los centros educativos.',
+      measureNumbers: [38, 52, 53, 55],
+    },
+  ],
+  fo: [
+    {
+      title: 'Fuera de la UE y de la OTAN, y nacionalización de los sectores estratégicos',
+      text:
+        'Propone la salida de la Unión Europea y la salida inmediata de la OTAN, expulsar las bases militares extranjeras, empezando por Gibraltar, y nacionalizar los sectores estratégicos de la economía.',
+      measureNumbers: [11, 12, 13, 18],
+    },
+    {
+      title: 'Inmigración, el capítulo más largo',
+      text:
+        'Inmigración tiene 15 de las 128 medidas, más que ningún otro capítulo: control absoluto de las fronteras, expulsión inmediata de los irregulares, cese de nacionalidades, retirada de la nacionalidad a quien cometa un delito grave y el ius sanguinis.',
+      measureNumbers: [101, 103, 106, 107, 114],
+    },
+    {
+      title: 'Energía nuclear y fin de la «transición ecológica»',
+      text:
+        'Quiere poner fin a la transición ecológica, frenar el cierre de centrales, ampliar el parque nuclear y explotar el uranio nacional. Las renovables quedan como complemento de la nuclear.',
+      measureNumbers: [20, 23, 24, 25],
+    },
+    {
+      title: 'Siete derogaciones, de las reformas laborales a la Ley Trans',
+      text:
+        'Deroga las reformas laborales, el Real Decreto de 1977 sobre relaciones de trabajo, la Ley Trans, las leyes de discriminación positiva, las que permiten la contratación colectiva en sectores precarizados, las que dañan el campo y toda normativa que ataque las libertades.',
+      measureNumbers: [3, 7, 8, 57, 58, 68, 79],
+    },
+    {
+      title: 'Bajar el IRPF a los trabajadores y subirlo a las rentas altas',
+      text:
+        'Reduce el impuesto sobre la renta a las rentas bajas y lo sube a las altas con más tramos, baja el IVA de los productos de primera necesidad y sube los impuestos de sociedades y patrimonio a las grandes empresas.',
+      measureNumbers: [26, 28, 30, 31],
+    },
+    {
+      title: 'Un Estado centralizado',
+      text:
+        'Pide las mismas competencias y el mismo régimen fiscal para todas las comunidades, centralizar sanidad, educación y emergencias, fusionar ayuntamientos y suprimir las policías autonómicas.',
+      measureNumbers: [116, 117, 119, 128],
+    },
+  ],
+  pcte: [
+    {
+      title: 'Control obrero y propiedad estatal de la industria y la energía',
+      text:
+        'Aspira al control obrero de la industria y de los sectores estratégicos y a la socialización de los medios de producción. Pone las empresas de energía bajo propiedad estatal y control obrero y rechaza cualquier deslocalización.',
+      measureNumbers: [3, 4, 17, 18],
+    },
+    {
+      title: 'Salida unilateral de la UE, el euro y la OTAN',
+      text:
+        'Exige la salida unilateral de la UE y del euro, unida a la implantación del poder obrero, y la de la OTAN, junto con el cierre inmediato de las bases militares extranjeras y la ruptura del concordato con el Vaticano.',
+      measureNumbers: [37, 38, 39, 52],
+    },
+    {
+      title: '35 horas, cinco semanas de vacaciones y jubilación a los 60',
+      text:
+        'Plantea una jornada de 35 horas semanales como máximo, al menos cinco semanas de vacaciones pagadas y una jubilación a los 60 años (a los 55 en los trabajos muy duros), además de prohibir las ETT.',
+      measureNumbers: [1, 2, 15, 16],
+    },
+    {
+      title: 'Vivienda: sin desahucios y con expropiación sin indemnización',
+      text:
+        'Pide prohibir todos los desahucios de familias trabajadoras y los cortes de suministros, expropiar sin indemnización las viviendas vacías de bancos y fondos y limitar los alquileres.',
+      measureNumbers: [8, 24, 25, 26],
+    },
+    {
+      title: 'Sanidad, educación y servicios sociales sin empresas privadas',
+      text:
+        'Defiende la expulsión de todas las empresas privadas de la educación, la sanidad y los servicios sociales, un único sistema de enseñanza público y laico y una sanidad pública y gratuita que incluya la atención bucodental.',
+      measureNumbers: [6, 7, 20, 22],
+    },
+    {
+      title: 'Prohibir la prostitución y cerrar las casas de apuestas',
+      text:
+        'Propone prohibir la prostitución con medidas de integración de las mujeres afectadas, mantener la ilegalidad de la gestación subrogada, cerrar las casas de apuestas y oponerse a la legalización de nuevas drogas.',
+      measureNumbers: [30, 34],
+    },
+  ],
+  'fe-jons': [
+    {
+      title: 'Sin autonomías, sin monarquía y sin democracia de partidos',
+      text:
+        'Propone retirar todas las competencias a las comunidades para disolverlas, abolir la monarquía, disolver el «régimen de 1978» y sustituir la democracia de partidos por una participación a través de la familia, el municipio y el sindicato.',
+      measureNumbers: [2, 7, 13, 14],
+    },
+    {
+      title: 'Fuera de la OTAN, de la UE y del euro',
+      text:
+        'Pide el abandono inmediato de la OTAN, el FMI, la UE y la ONU, la salida inmediata del euro, dejar el espacio Schengen y, para la permanencia en la Unión, una salida escalonada y pactada.',
+      measureNumbers: [17, 24, 25, 27, 150],
+    },
+    {
+      title: 'Nacionalizar la banca, la energía y los sectores estratégicos',
+      text:
+        'Dice que quiere desmontar el capitalismo. Nacionaliza la banca, la producción y la distribución de energía y la industria farmacéutica, y propone la nacionalización o la participación del Estado en todos los sectores e industrias estratégicos.',
+      measureNumbers: [41, 42, 43, 56, 83, 100],
+    },
+    {
+      title: 'Inmigración: fronteras cerradas, revisión de nacionalidades y expulsiones',
+      text:
+        'El bloque de inmigración tiene 9 de las 176 propuestas: fronteras cerradas, una visa, la revisión de las nacionalidades concedidas en 35 años, tres generaciones de ius sanguinis, expulsar a los extranjeros con antecedentes penales y un muro en la frontera sur.',
+      measureNumbers: [27, 28, 29, 31, 33],
+    },
+    {
+      title: 'Cuatro derogaciones explícitas y el fin del aborto y la eutanasia',
+      text:
+        'Deroga las leyes LGTBI y de género (incluida la de Violencia de Género), las reformas laborales de PP, PSOE y Podemos, las leyes de memoria y el decreto de zonas de bajas emisiones. Además, quiere ilegalizar las leyes del aborto y de la eutanasia.',
+      measureNumbers: [37, 40, 106, 126, 160],
+    },
+    {
+      title: 'Servicios públicos unificados y de titularidad estatal',
+      text:
+        'Quiere una sanidad y una educación únicas para toda España, acabar con la privatización de la sanidad, crear un Instituto Nacional de Vivienda y fijar un precio máximo del alquiler.',
+      measureNumbers: [52, 54, 60, 72, 78],
+    },
+  ],
   'mundo-mas-justo': [
     {
       title: 'Las personas ocupan casi tres cuartas partes del programa',

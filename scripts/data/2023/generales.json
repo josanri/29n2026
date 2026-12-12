@@ -30,5 +30,21 @@
   "soria-ya": {
     "script": "programas/extract_soria_ya_2023.py",
     "cache": "soria-ya-programa-web.html"
+  },
+  "fe-jons": {
+    "script": "programas/extract_fe_jons_2023.py",
+    "pdf": "fe-jons-programa-23j-2023.pdf"
+  },
+  "pcte": {
+    "script": "programas/extract_pcte_2023.py",
+    "pdf": "pcte-programa-de-lucha-23j-2023.pdf"
+  },
+  "fo": {
+    "script": "programas/extract_fo_2023.py",
+    "pdf": "fo-programa-politico-2023.pdf"
+  },
+  "por-avila": {
+    "script": "programas/extract_xav_2023.py",
+    "pdf": "xav-programa-cortes-generales-2023.pdf"
   }
 }

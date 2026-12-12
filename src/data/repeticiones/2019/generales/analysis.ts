@@ -5,6 +5,146 @@ import type { KeyFinding } from '@/lib/election-data';
  * `.cache/2019-11/analisis-10n-pp-psoe-podemos.md`; each measure number was checked in the program file.
  */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'iu': [
+    {
+      title: '338 propuestas en 17 partes, con la educación y el buen gobierno a la cabeza',
+      text:
+        'La síntesis recorta el programa de IU a viñetas y mantiene sus 17 partes. Las que reúnen más propuestas son la educación (59), «Gobernar obedeciendo», contra la corrupción y por la transparencia (49), la sanidad (43) y la protección social (39). La economía productiva (12) y los derechos de los animales (3) quedan reducidos a lo esencial.',
+      measureNumbers: [34, 124, 128, 166, 182],
+    },
+    {
+      title: 'Seis propuestas derogan una norma concreta',
+      text:
+        'La síntesis pide derogar la ley del factor de sostenibilidad de las pensiones, la LOMCE, la Ley de Seguridad Ciudadana, la Ley de Propiedad Intelectual, el voto rogado de los emigrantes y los tratados de libre comercio ya aprobados, como el CETA y el JEFTA.',
+      measureNumbers: [91, 124, 267, 278, 320, 329],
+    },
+    {
+      title: 'Jornada de 35 horas, SMI al 60 % del salario medio y un millón de empleos',
+      text:
+        'En empleo recoge el reparto del trabajo con jornada de 35 horas semanales, la subida del salario mínimo hasta el 60 % del salario medio, indemnizaciones por despido improcedente de hasta 45 días y un plan para crear de forma directa un millón de puestos de trabajo digno.',
+      measureNumbers: [71, 72, 82, 94],
+    },
+    {
+      title: 'Metas de gasto como porcentaje del PIB',
+      text:
+        'Fija objetivos de inversión: el 3 % del PIB en I+D, el 7 % en educación pública (la media de la UE), el 2 % en universidades públicas, hasta el 7,5 % en financiación sanitaria y hasta el 7 % en gasto público social. En el Impuesto sobre Sociedades propone cinco puntos más de tipo para las bases superiores al millón de euros.',
+      measureNumbers: [98, 115, 128, 166, 182, 224],
+    },
+  ],
+  'bng': [
+    {
+      title: 'Soberanía gallega, concierto económico y tarifa eléctrica propia',
+      text:
+        'Abre reclamando el derecho de autodeterminación y la República de Galicia, una Agencia Tributaria Gallega con plena responsabilidad fiscal, una banca pública gallega y una tarifa eléctrica gallega que compense la producción energética del territorio.',
+      measureNumbers: [1, 29, 41, 53, 56],
+    },
+    {
+      title: 'Catorce derogaciones explícitas de leyes laborales, sociales y penales',
+      text:
+        'Pide derogar de inmediato las reformas laborales y la Ley Mordaza, además de la LOMCE, el RDL 16/2012 sanitario, las reformas de pensiones de 2011 y 2013, la Ley de Amnistía para crímenes de lesa humanidad y la prisión permanente revisable.',
+      measureNumbers: [21, 87, 103, 129, 196, 197],
+    },
+    {
+      title: 'Jornada de 35 horas, jubilación a los 65 y SMI en el 60 % del salario medio',
+      text:
+        'Propone reducir la jornada laboral a 35 horas sin bajar salarios, equiparar el SMI y la pensión mínima al 60 % del salario medio con revalorización según el IPC, devolver la jubilación ordinaria a los 65 años (61 parcial) y reclamar 188 millones de deuda estatal en dependencia.',
+      measureNumbers: [68, 76, 90, 91],
+    },
+    {
+      title: 'Defensa del naval, los sectores primarios y la industria gallega',
+      text:
+        'Dedica 37 medidas a economía y empleo, con precios justos para el sector lácteo, pesca artesanal exenta de cuotas, reindustrialización de sectores en crisis, construcción civil naval y un estatuto para empresas electrointensivas.',
+      measureNumbers: [33, 35, 38, 40, 46],
+    },
+    {
+      title: 'Servicios públicos reforzados, voto a los 16 años y derechos feministas y LGBT',
+      text:
+        'Incluye 35 medidas en educación y sanidad —1,5 % del PIB para universidades públicas, odontología gratuita hasta los 18 años y regulación de la muerte digna—, el voto desde los 16 años y bloques propios de feminismo y derechos LGBT.',
+      measureNumbers: [116, 125, 132, 147, 159],
+    },
+    {
+      title: 'Anexo de propuestas de colectivos sociales gallegos',
+      text:
+        'El programa cierra con un anexo que incorpora trece propuestas con viñeta procedentes de la Asociación Mutua Motera sobre seguridad vial y del Colexio de Xornalistas de Galicia sobre estatuto profesional y formación mediática.',
+      measureNumbers: [231, 232, 239, 240, 242],
+    },
+  ],
+  'pum-j': [
+    {
+      title: 'Vías seguras de migración, visados en embajadas y permiso a los seis meses',
+      text:
+        'Dedica 6 medidas a migración y asilo: reducir de 3 años a 6 meses el plazo para pedir permiso de residencia por trabajo, reabrir visados humanitarios y solicitudes de asilo en embajadas y permitir operar a las ONG de rescate en el Mediterráneo.',
+      measureNumbers: [3, 4, 5, 6, 8],
+    },
+    {
+      title: 'Contabilidad pública en tiempo real y retirada de billetes mayores de 50 euros',
+      text:
+        'Abre el programa exigiendo publicar a diario movimientos bancarios, recibos y facturas de toda entidad que gestione dinero público y retirar de la circulación los billetes superiores a 50 euros contra el mercado negro.',
+      measureNumbers: [1, 2],
+    },
+    {
+      title: 'Jornada de 30 horas, 0,7 % del PIB a cooperación y renta básica infantil',
+      text:
+        'Propone avanzar hacia la jornada de 30 horas semanales, blindar las pensiones en la Constitución, iniciar una garantía de ingresos universal por la infancia y destinar el 0,7 % del PIB anual a Ayuda Oficial al Desarrollo.',
+      measureNumbers: [13, 18, 23, 25],
+    },
+    {
+      title: 'Dación en pago, IBI del 300 % a pisos vacíos y 300 euros al alquiler joven',
+      text:
+        'Plantea limitar la deuda hipotecaria al valor del inmueble, crear un impuesto del 300 % del IBI desde la cuarta vivienda vacía, bonificar el 100 % del IBI por alquilar, dar 300 euros mensuales a estudiantes y rebajar un 30 % las tasas universitarias.',
+      measureNumbers: [26, 27, 28, 29, 30],
+    },
+    {
+      title: 'Duplicar jueces y recursos de Hacienda y acabar con los paraísos fiscales',
+      text:
+        'Propone igualar la tributación de capitales repatriados para cerrar paraísos fiscales, subir impuestos a las SICAV, duplicar los medios contra el fraude fiscal y doblar el número de jueces hasta 20 por cada 100.000 habitantes.',
+      measureNumbers: [14, 15, 16, 17],
+    },
+    {
+      title: 'IVA cero a reparaciones y formación obligatoria contra la violencia machista',
+      text:
+        'Incluye eliminar el IVA a toda reparación de bienes de consumo para frenar residuos, recuperar la cobertura sanitaria previa a la crisis y exigir formación obligatoria en violencia de género a policías, jueces, abogados y sanitarios.',
+      measureNumbers: [35, 38, 43, 44],
+    },
+  ],
+  'cc': [
+    {
+      title: 'Defender los derechos de Canarias en Madrid',
+      text:
+        'Se compromete a ser garante en el Congreso y el Senado del nuevo Estatuto y del Régimen Económico y Fiscal, y a pedir un gran acuerdo para respetar los fueros canarios y desarrollar la Agenda Canaria.',
+      measureNumbers: [1, 2, 3, 4],
+    },
+    {
+      title: 'Educación: 42 millones al año y primer ciclo infantil gratuito',
+      text:
+        'Exige la continuidad del convenio de infraestructura educativa, dotado con 42 millones de euros al año, y una reforma para que el primer ciclo de Educación Infantil (0-3 años) sea gratuito.',
+      measureNumbers: [9, 10, 11],
+    },
+    {
+      title: 'Pensiones: Pacto de Estado y fin de los coeficientes reductores',
+      text:
+        'Apoya un Pacto de Estado de pensiones y la derogación total e inmediata de los coeficientes reductores de las jubilaciones anticipadas, y propone igualar las pensiones no contributivas al salario mínimo.',
+      measureNumbers: [14, 16, 17],
+    },
+    {
+      title: 'Atún rojo, agricultura y agua con compensación del Estado',
+      text:
+        'Pide al Estado que cumpla el «REF agrario», una compensación para el precio del agua desalinizada y al menos el 10 % de la cuota nacional de atún rojo para la flota canaria.',
+      measureNumbers: [31, 32, 33],
+    },
+    {
+      title: 'Transporte: descuento del 75 % y servicio público marítimo',
+      text:
+        'Defiende el descuento del 75 % en el transporte aéreo y marítimo de residentes, un servicio público marítimo con precio máximo entre La Palma, El Hierro y La Gomera y recuperar los aeropuertos canarios para el interés público.',
+      measureNumbers: [38, 39, 41],
+    },
+    {
+      title: 'Las regiones ultraperiféricas en la UE',
+      text:
+        'Dedica un apartado a la defensa de Canarias como región ultraperiférica: mantener su financiación en el marco comunitario 2021-2027, no recortar un 3,9 % el POSEI y consolidar las medidas que compensan los sobrecostes.',
+      measureNumbers: [51, 53, 54, 56],
+    },
+  ],
   erc: [
     {
       title: '496 propuestas para un nuevo inicio independentista',

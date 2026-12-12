@@ -140,6 +140,10 @@ export function routesFor(electionId: string) {
     /** JSON file with the deputy-by-deputy votes of one year of one legislature, for the hemicycle detail view. */
     legislatureDeputiesData: (legislatureId: string, year: string) =>
       withSiteBase(`/legislaturas/${legislatureId}/datos/${year}-diputados.json`),
+    /** Data for the AI agents of the browser (WebMCP): every election with results, and its data files. */
+    agentElections: () => withSiteBase('/agentes/elecciones.json'),
+    /** Data for the AI agents of the browser (WebMCP): every legislature of the Congress with votes. */
+    agentLegislatures: () => withSiteBase('/agentes/legislaturas.json'),
     /** The page that lists the tests. */
     tests: () => scoped('/tests/'),
     /** «Temas que dividen»: the reader takes a side on each polarizing topic and compares the parties. */

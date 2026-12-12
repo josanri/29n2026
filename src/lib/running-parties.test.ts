@@ -28,7 +28,11 @@ describe('parties that ran in each general election', () => {
   it('the program lists of the past elections match the parties of the results', () => {
     const ids = ['2015/generales', 'repeticiones/2016/generales', '2019/generales', 'repeticiones/2019/generales', '2023/generales'] as const;
     for (const id of ids) {
-      expect(getGeneralElection(id).programs.length, id).toBe(resultsPartyCount(id));
+      // A program that ran inside a coalition (IU in Unidas Podemos) has no results of its own: it links to them in `resultados`.
+      const programs = getGeneralElection(id).programs;
+      const own = programs.filter((program) => program.resultsIds.length === 0).length;
+      expect(own, id).toBeLessThanOrEqual(resultsPartyCount(id));
+      expect(programs.length, id).toBeGreaterThanOrEqual(resultsPartyCount(id));
     }
   });
 

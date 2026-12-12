@@ -2,6 +2,32 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 20 de noviembre de 2011, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'bng': [
+    {
+      title: 'Sectores productivos gallegos, reforma fiscal y salida social a la crisis',
+      text:
+        'El bloque de sectores productivos (crédito, energía, naval, agro, pesca e infraestructuras) lidera el programa con 56 de las 203 medidas, seguido por políticas sociales (27) y finanzas públicas (26), junto con 150 millones mínimos para aliviar el endeudamiento agrario.',
+      measureNumbers: [1, 2, 94, 100],
+    },
+    {
+      title: 'IRPF al 50 % desde 100.000 euros, Sociedades al 35 % y vuelta al IVA del 16 %',
+      text:
+        'Propone crear un tramo del 50 % en el IRPF para rentas superiores a 100.000 euros, elevar al 35 % el Impuesto de Sociedades a grandes beneficios y revertir la subida del IVA al 16 % general y 7 % reducido.',
+      measureNumbers: [3, 6, 7],
+    },
+    {
+      title: 'Jubilación a los 65 años, despido de 45 días y equiparación social con la UE',
+      text:
+        'Defiende recuperar la edad de jubilación a los 65 años con 15 años de cómputo, restablecer los 45 días por año de indemnización por despido improcedente y equiparar en cuatro años el gasto en protección social con la media europea.',
+      measureNumbers: [28, 41, 53, 152],
+    },
+    {
+      title: 'Caducidad de ENCE en 2018, 1,5 % del PIB a universidades y derogación de la Ley Sinde',
+      text:
+        'Exige mantener la caducidad en 2018 de la concesión de ENCE-ELNOSA en la ría de Pontevedra, elevar la financiación universitaria al 1,5 % del PIB, derogar el cierre gubernativo de webs de la Ley Sinde y cerrar de inmediato Guantánamo.',
+      measureNumbers: [129, 151, 158, 203],
+    },
+  ],
   pacma: [
     {
       title: 'Los animales, en cuatro de cada cinco propuestas',

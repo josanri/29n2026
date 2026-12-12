@@ -2,6 +2,82 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 20 de diciembre de 2015, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'cc': [
+    {
+      title: 'Blindar el REF, la financiación autonómica y la ultraperificidad en la Constitución',
+      text:
+        'Dedica 52 propuestas a financiación, Régimen Económico y Fiscal (REF), autogobierno y reforma constitucional: denuncia 800 millones anuales de infrafinanciación y pide blindar la Disposición Adicional Tercera y convertir el Senado en cámara territorial.',
+      measureNumbers: [21, 22, 27, 158, 171],
+    },
+    {
+      title: 'Rescatar el Plan Integral de Empleo de Canarias y rebajar cotizaciones',
+      text:
+        'Abre el programa exigiendo recuperar el Plan Integral de Empleo de Canarias, incluir rebajas de cotizaciones sociales en el REF y bonificar al 100 % las cotizaciones durante dos años a nuevos autónomos y al primer contrato.',
+      measureNumbers: [1, 5, 6, 14, 20],
+    },
+    {
+      title: 'Bonificaciones del 75 % a pasajeros en rutas débiles y 100 % a mercancías',
+      text:
+        'Reclama elevar hasta el 75 % la subvención al billete en rutas aéreas y marítimas de débil tráfico y recuperar el 100 % de bonificación al transporte de mercancías agrícolas e industriales, además de proteger el POSEI.',
+      measureNumbers: [76, 85, 101, 103],
+    },
+    {
+      title: 'Transición renovable: 60 % en veinte años y 100 % en 2050',
+      text:
+        'Propone un sistema retributivo propio para las renovables en Canarias sin cupos ni plazos, pasar del 9 % al 60 % de renovables en veinte años y alcanzar el 100 % de energía final renovable en 2050.',
+      measureNumbers: [139, 147, 148, 149],
+    },
+    {
+      title: 'Igualdad, vivienda en alquiler y rehabilitación de barrios',
+      text:
+        'Incluye 23 propuestas en igualdad —renta básica de conciliación hasta los cuatro años, educación 0-3 años y lucha contra la trata— y once sobre vivienda centradas en rehabilitación, alquiler social y frenar desahucios.',
+      measureNumbers: [124, 130, 131, 210, 222, 227],
+    },
+    {
+      title: 'Una derogación explícita: protesta pacífica en Código Penal y Ley Mordaza',
+      text:
+        'En el bloque de Seguridad exige derogar las disposiciones del Código Penal y de la Ley de Seguridad Ciudadana que sancionan penal o administrativamente acciones de protesta pacífica.',
+      measureNumbers: [205, 206],
+    },
+  ],
+  'recortes-cero': [
+    {
+      title: 'Salario mínimo y pensión mínima de 1.000 euros con tope salarial de 10.000',
+      text:
+        'Propone un SMI de 1.000 euros netos, un salario máximo de 10.000 euros (5.000 para altos cargos públicos), subir todas las pensiones a 1.000 euros al final de la legislatura y blindarlas en la Constitución por referéndum.',
+      measureNumbers: [1, 2, 3, 7, 8],
+    },
+    {
+      title: 'Sociedades al 50 % para bancos y monopolios e IRPF hasta el 75 %',
+      text:
+        'Plantea subir Sociedades al 50 % para bancos, monopolios y multinacionales, acabar con el 1 % de las SICAV, fijar un IRPF del 0 % al 75 % desde 500.000 euros anuales y abrir una moratoria y auditoría ciudadana de la deuda.',
+      measureNumbers: [9, 11, 12, 28, 29],
+    },
+    {
+      title: 'Bankia Pública, fondo de 100.000 millones y derogación de reformas laborales',
+      text:
+        'Pide fusionar Bankia y Mare Nostrum en un banco público, revertir la venta de cajas rescatadas, dotar un fondo de empleo de 100.000 millones para dos millones de empleos y derogar las reformas laborales de Zapatero y Rajoy.',
+      measureNumbers: [14, 15, 16, 17],
+    },
+    {
+      title: 'Renta social de 645 euros con contrapartidas y prohibición de cortes y desahucios',
+      text:
+        'Propone un Plan de Urgencia con una renta de 645 euros (+200 euros con menores en riesgo de pobreza) ligada a formación y trabajo comunitario, garantizar luz y agua, dación en pago inmediata y parque público con viviendas de la SAREB.',
+      measureNumbers: [30, 31, 32, 33, 34],
+    },
+    {
+      title: 'Ocho derogaciones explícitas y salida de la OTAN',
+      text:
+        'Deroga las reformas laborales, la Ley Mordaza, la LOMCE (reforma Wert), la Reforma Energética, la Ley de Propiedad Intelectual, la Ley de Comunicación Audiovisual y el acuerdo de Rota; exige salir de la OTAN y vetar el TTIP.',
+      measureNumbers: [15, 39, 44, 45, 53, 112],
+    },
+    {
+      title: 'Anexos detallados de Cultura, Sanidad, Educación, Ciencia y Empleo',
+      text:
+        'La segunda mitad del programa añade anexos sectoriales con 69 medidas: bajar el IVA cultural al 8 %, elevar la sanidad al 7,4 % del PIB, recuperar 25.000 profesores e incorporar 45.000, llevar la I+D+i al 2,9 % en cinco años y crear un Plan de Ordenación del Empleo.',
+      measureNumbers: [75, 91, 105, 122, 125],
+    },
+  ],
   eb: [
     {
       title: 'Un programa de artículo único para dejar escaños vacíos',

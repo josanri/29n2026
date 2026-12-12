@@ -2,6 +2,32 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 12 de marzo de 2000, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'erc': [
+    {
+      title: 'Cultura, mujer, medio ambiente y lengua suman más de un tercio de las 747 medidas',
+      text:
+        'El programa de ERC para el 12M de 2000 (en catalán original) concentra sus bloques más extensos en Cultura (90 medidas), Mujer (88), Política ambiental (56), Política lingüística (46) y Enseñanza (45).',
+      measureNumbers: [431, 597, 615, 644],
+    },
+    {
+      title: 'Estatuto Nacional de Autogobierno y concierto económico al margen de la LOFCA',
+      text:
+        'Abre con la reivindicación de relaciones bilaterales Cataluña-España, un nuevo Estatuto Nacional con reconocimiento del derecho de autodeterminación y un nuevo sistema de financiación fuera de la LOFCA basado en el concierto económico.',
+      measureNumbers: [1, 2, 10, 44],
+    },
+    {
+      title: 'Jornada laboral de 35 horas, reforma del artículo 3 y 1,5 % del PIB a I+D',
+      text:
+        'Propone reducir por ley la jornada laboral a 35 horas sin recorte salarial, reformar el artículo 3 de la Constitución para el reconocimiento pleno de la unidad y oficialidad del catalán y elevar el gasto en I+D por encima del 1,5 % del PIB.',
+      measureNumbers: [135, 597, 617, 644],
+    },
+    {
+      title: 'Derecho al aborto libre, amnistía a insumisos y derogación de la ley estatal de urbanismo',
+      text:
+        'Incluye el derecho al aborto libre y gratuito, la amnistía para insumisos ante el fin del servicio militar obligatorio y la derogación de la legislación estatal de urbanismo que invade competencias autonómicas.',
+      measureNumbers: [159, 166, 431, 517],
+    },
+  ],
   psoe: [
     {
       title: 'Quince bloques temáticos y 490 medidas para la cohesión y el conocimiento',

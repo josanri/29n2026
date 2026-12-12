@@ -2,6 +2,84 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** «Las claves» of the programs of the Aragon regional election of 28 May 2023. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'psoe': [
+    {
+      title: 'Edición oficial en Lectura Fácil centrada en el Estado de Bienestar',
+      text:
+        'El documento resume las propuestas del PSOE Aragón 2023-2027 en formato de Lectura Fácil: Servicios Sociales (19 bloques), Pacto por el Crecimiento (15), Educación (9) y Sanidad (9) concentran más de la mitad de las 99 propuestas.',
+      measureNumbers: [15, 22, 57, 62],
+    },
+    {
+      title: 'Más de 20.000 pisos de alquiler social en 20 años y ayudas para menores de 40',
+      text:
+        'Propone construir más de 20.000 pisos de alquiler social en terreno público en un horizonte de 20 años, financiar parte de la vivienda a menores de 40 años y rehabilitar edificios para reducir su consumo energético.',
+      measureNumbers: [24, 25, 26, 27],
+    },
+    {
+      title: 'Centro Aragonés de Talento en Zaragoza y escuelas infantiles de 0 a 3 años',
+      text:
+        'Plantea crear el Centro Aragonés de Talento (CAT) para impulsar ciencia, investigación y empresas, combatir la subcontratación laboral y extender las escuelas infantiles de 0 a 3 años en pueblos y ciudades.',
+      measureNumbers: [15, 22, 57],
+    },
+    {
+      title: 'Urgencias 24 horas todo el año, transporte eléctrico y digitalización rural',
+      text:
+        'Compromete un servicio de urgencias y emergencias 24 horas todos los días del año, mejorar el transporte público eléctrico, apoyar a agricultores y ganaderos y llevar la sociedad digital a municipios envejecidos y dispersos.',
+      measureNumbers: [28, 29, 62, 85],
+    },
+  ],
+  'cha': [
+    {
+      title: 'Feminismos, medio ambiente, sanidad y educación dominan las 1.173 medidas',
+      text:
+        'Es el programa más extenso de la convocatoria aragonesa de 2023: Feminismos y diversidades (137 medidas), Sostenibilidad medioambiental (99), Sanidad (95), Educación (65) y Políticas Sociales (65) concentran casi cuatro de cada diez propuestas.',
+      measureNumbers: [128, 163, 459, 825],
+    },
+    {
+      title: 'Máximo autogobierno, financiación bilateral y sufragio desde los 16 años',
+      text:
+        'Reivindica completar el techo competencial del Estatuto de Autonomía, exigir el acuerdo bilateral de financiación Aragón-Estado, crear una policía autonómica propia y ampliar el derecho de sufragio activo y pasivo a los mayores de 16 años.',
+      measureNumbers: [5, 7, 33, 58],
+    },
+    {
+      title: '18 horas lectivas en secundaria, cribado desde los 45 años y freno a macroproyectos de más de 20 MW',
+      text:
+        'Propone recuperar las 18 horas lectivas en secundaria y 23 en maestros, adelantar a los 45 años el cribado de cáncer de mama y frenar macroproyectos eólicos y fotovoltaicos de más de 20 MW concebidos como producto financiero en favor del autoconsumo.',
+      measureNumbers: [128, 163, 389],
+    },
+    {
+      title: 'Dos derogaciones explícitas: Pacto de Estabilidad y Concordatos con la Iglesia',
+      text:
+        'Plantea reformar el artículo 135 de la Constitución con la derogación del Pacto de Estabilidad y proponer la derogación inmediata de los Concordatos con la Iglesia Católica para garantizar la laicidad institucional.',
+      measureNumbers: [805, 1139],
+    },
+  ],
+  'teruel-existe': [
+    {
+      title: 'Pacto Aragonés de Salud, Atención Primaria al 25 % y empresa pública Transporte Salud',
+      text:
+        'Abre con 33 medidas sanitarias: elevar la Atención Primaria al 18 % en tres años y al 25 % como objetivo final, crear la empresa pública Transporte Salud con urgencias 24 horas los 365 días y reforzar los consultorios rurales y las plazas de difícil cobertura.',
+      measureNumbers: [1, 6, 7, 11],
+    },
+    {
+      title: 'FITE a 100 millones anuales y Departamento de Repoblación con Mecanismo Rural de Garantía',
+      text:
+        'Propone aumentar en 40 millones al año el Fondo de Inversiones de Teruel hasta alcanzar 100 millones de euros, crear una consejería específica de Repoblación, Desarrollo Rural y Digitalización y aplicar un Mecanismo Rural de Garantía en toda norma autonómica.',
+      measureNumbers: [68, 90, 91, 92],
+    },
+    {
+      title: 'Servicios sociales, sector primario y consolidación docente en zonas rurales',
+      text:
+        'Los bloques de servicios sociales e igualdad (53 medidas), sanidad (33) y sector primario (28) concentran un tercio del programa, junto con la consolidación de plaza en cinco años para docentes rurales y la ampliación del campus de Teruel.',
+      measureNumbers: [48, 56, 175, 223],
+    },
+    {
+      title: 'Democratización energética, prevención forestal todo el año y vivienda rural pública',
+      text:
+        'Defiende autoconsumo y renovables ordenadas sin macropoyectos lesivos, cuadrillas forestales activas los doce meses del año, mejora del corredor ferroviario y carreteras de Teruel y creación de una categoría específica de vivienda rural pública en alquiler.',
+      measureNumbers: [108, 128, 293, 314],
+    },
+  ],
   pp: [
     {
       title: 'Sistema social, sanidad y educación suman más de un tercio del programa',

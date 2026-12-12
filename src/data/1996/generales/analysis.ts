@@ -2,6 +2,32 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 3 de marzo de 1996, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'bng': [
+    {
+      title: 'Primera representación gallega en las Cortes y reforma plurinacional del Estado',
+      text:
+        'Con el objetivo de entrar por primera vez en el Congreso en 1996, propone reformar la Constitución para reconocer un Estado plurinacional con derecho de autodeterminación, convertir el Senado en cámara paritaria con derecho de veto y suprimir diputaciones y gobiernos civiles.',
+      measureNumbers: [40, 41, 42, 43],
+    },
+    {
+      title: 'Sectores productivos gallegos, 12 millas marítimas y responsabilidad por el Mar Egeo',
+      text:
+        'Abre con nueve medidas económicas centradas en tarifa eléctrica más barata, defensa del sector lácteo y pesquero, transferencia de los puertos gallegos y las 12 millas litorales, y exige al Estado asumir las indemnizaciones por la catástrofe del Mar Egeo.',
+      measureNumbers: [2, 5, 7, 8, 22],
+    },
+    {
+      title: 'Tres derogaciones explícitas y fin del servicio militar obligatorio',
+      text:
+        'Pide derogar la Ley de Participación, Evaluación y Gobierno de Centros Docentes, la Ley de Extranjería y la Ley de Infraestructuras de Defensa, además de eliminar la obligatoriedad del servicio militar y despenalizar la insumisión.',
+      measureNumbers: [14, 38, 39, 47],
+    },
+    {
+      title: 'Oposición al Tratado de Maastricht y renegociación de la adhesión a la CEE',
+      text:
+        'Dedica su bloque final a rechazar la Europa de Maastricht y reclamar la renegociación del Tratado de Adhesión a la CEE, la supresión de las cuotas lácteas de la PAC y la participación directa de Galicia en acuerdos pesqueros y comunitarios.',
+      measureNumbers: [48, 49, 50, 51],
+    },
+  ],
   psoe: [
     {
       title: 'Doce capítulos y 1.258 medidas en defensa del empleo y del Estado de Bienestar',

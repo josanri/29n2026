@@ -4,23 +4,1204 @@
  "siglas": "PUM+J",
  "color": "#F6C293",
  "colorClaro": "#fdf0e4",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "vacio": false,
+ "programa": "40 medidas por un mundo más justo",
+ "subtitulo": "Programa electoral de Por Un Mundo Más Justo para las elecciones generales de abril de 2019",
  "elecciones": "Elecciones generales · 28 de abril de 2019",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
+ "pdf": "/programas/pum-j-programa-2019.pdf",
+ "fuentePdf": "https://www.porunmundomasjusto.es/wp-content/uploads/2019/04/PROGRAMA-ELECTORAL-POR-UN-MUNDO-MAS-JUSTO-ELECCIONES-2019.pdf",
+ "paginas": 20,
+ "fechaPdf": "2019-04-23",
  "unidadMedida": "medida",
  "unidadMedidas": "medidas",
+ "observaciones": [
+  "Aunque la portada titula el documento «40 medidas por un mundo más justo», las trece páginas temáticas (páginas 3 a 15) contienen 44 medidas.",
+  "No se recogen la portada, la página del vídeo resumen, la cita del candidato (página 16) ni la letra del rap del programa (páginas 17 a 20)."
+ ],
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Por un mundo más justo",
+  "texto": "«El fin de la pobreza en el mundo es una decisión política». Desde el año 2004 trabajamos con pasión por la construcción de un mundo más justo."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "50 €",
+   "unidad": "billete máximo",
+   "texto": "retirar billetes superiores a 50 euros para frenar el mercado negro",
+   "contexto": "billetes superiores a 50€",
+   "medida": 2
+  },
+  {
+   "valor": "6 meses",
+   "unidad": "de estancia",
+   "texto": "tiempo mínimo para pedir permiso de residencia por trabajo (frente a 3 años)",
+   "contexto": "Reducir de 3 años a seis meses",
+   "medida": 3
+  },
+  {
+   "valor": "0,7 %",
+   "unidad": "del PIB anual",
+   "texto": "para Ayuda Oficial al Desarrollo",
+   "contexto": "0.7% del PIB anual",
+   "medida": 13
+  },
+  {
+   "valor": "20",
+   "unidad": "jueces / 100.000 hab.",
+   "texto": "duplicar la plantilla judicial hasta el nivel de Portugal",
+   "contexto": "20 jueces por cada cien mil habitantes",
+   "medida": 17
+  },
+  {
+   "valor": "30",
+   "unidad": "horas semanales",
+   "texto": "jornada laboral máxima hacia la que avanzar de forma progresiva",
+   "contexto": "jornada hasta 30 horas semanales",
+   "medida": 18
+  },
+  {
+   "valor": "300 €",
+   "unidad": "al mes",
+   "texto": "ayuda al alquiler y transporte público gratuito para estudiantes universitarios y de FP",
+   "contexto": "ayuda mensual al alquiler de 300 €",
+   "medida": 26
+  },
+  {
+   "valor": "300 %",
+   "unidad": "del IBI",
+   "texto": "Impuesto a la Vivienda Desocupada desde la cuarta propiedad (y 100 % de desgravación al alquilar)",
+   "contexto": "equivalente al 300% del valor del IBI",
+   "medida": 30
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Septiembre de 2019",
+   "texto": "Presentar plan de acción de la Agenda 2030 en el Foro Político de Alto Nivel",
+   "medida": 10
+  }
+ ],
+ "ordenPlazos": [
+  "Septiembre de 2019"
+ ],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": []
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Transparencia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 2,
+   "titulo": "Derechos humanos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 3,
+   "titulo": "Asuntos exteriores y cooperación internacional",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 4,
+   "titulo": "Economía y fiscalidad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 5,
+   "titulo": "Empleo y conciliación",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 7
+  },
+  {
+   "id": 6,
+   "titulo": "Pensiones y Estado de bienestar",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 7,
+   "titulo": "Jóvenes",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 9
+  },
+  {
+   "id": 8,
+   "titulo": "Vivienda",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 10
+  },
+  {
+   "id": 9,
+   "titulo": "Interior, paz y justicia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 11
+  },
+  {
+   "id": 10,
+   "titulo": "Sanidad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 12
+  },
+  {
+   "id": 11,
+   "titulo": "Medio ambiente",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 13
+  },
+  {
+   "id": 12,
+   "titulo": "Educación y cultura",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 14
+  },
+  {
+   "id": 13,
+   "titulo": "Violencia de género",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 15
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Transparencia",
+   "tituloFrase": "Transparencia",
+   "intro": "",
+   "pagina": 3,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Derechos humanos",
+   "tituloFrase": "Derechos humanos",
+   "intro": "",
+   "pagina": 4,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Asuntos exteriores y cooperación internacional",
+   "tituloFrase": "Asuntos exteriores y cooperación internacional",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Economía y fiscalidad",
+   "tituloFrase": "Economía y fiscalidad",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Empleo y conciliación",
+   "tituloFrase": "Empleo y conciliación",
+   "intro": "",
+   "pagina": 7,
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Pensiones y Estado de bienestar",
+   "tituloFrase": "Pensiones y Estado de bienestar",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Jóvenes",
+   "tituloFrase": "Jóvenes",
+   "intro": "",
+   "pagina": 9,
+   "subapartados": []
+  },
+  {
+   "id": "8.1",
+   "bloque": 8,
+   "titulo": "Vivienda",
+   "tituloFrase": "Vivienda",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "9.1",
+   "bloque": 9,
+   "titulo": "Interior, paz y justicia",
+   "tituloFrase": "Interior, paz y justicia",
+   "intro": "",
+   "pagina": 11,
+   "subapartados": []
+  },
+  {
+   "id": "10.1",
+   "bloque": 10,
+   "titulo": "Sanidad",
+   "tituloFrase": "Sanidad",
+   "intro": "",
+   "pagina": 12,
+   "subapartados": []
+  },
+  {
+   "id": "11.1",
+   "bloque": 11,
+   "titulo": "Medio ambiente",
+   "tituloFrase": "Medio ambiente",
+   "intro": "",
+   "pagina": 13,
+   "subapartados": []
+  },
+  {
+   "id": "12.1",
+   "bloque": 12,
+   "titulo": "Educación y cultura",
+   "tituloFrase": "Educación y cultura",
+   "intro": "",
+   "pagina": 14,
+   "subapartados": []
+  },
+  {
+   "id": "13.1",
+   "bloque": 13,
+   "titulo": "Violencia de género",
+   "tituloFrase": "Violencia de género",
+   "intro": "",
+   "pagina": 15,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Obligar a publicar toda la contabilidad en tiempo real (movimientos diarios de cuentas bancarias, recibos y facturas) de…",
+   "tituloFrase": "Obligar a publicar toda la contabilidad en tiempo real (movimientos diarios de cuentas bancarias, recibos y facturas) de…",
+   "texto": "Obligar a publicar toda la contabilidad en tiempo real (movimientos diarios de cuentas bancarias, recibos y facturas) de toda entidad cuando gestione dinero público (Partidos políticos, Administración pública, Empresas públicas, Fundaciones y ONG).",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Quitar de la circulación billetes superiores a 50€ para evitar las grandes transacciones del mercado negro vinculadas a…",
+   "tituloFrase": "Quitar de la circulación billetes superiores a 50€ para evitar las grandes transacciones del mercado negro vinculadas a…",
+   "texto": "Quitar de la circulación billetes superiores a 50€ para evitar las grandes transacciones del mercado negro vinculadas a actividades delictivas como droga, prostitución, armamento y corrupción, que se blanquean comprando arte, antigüedades, lujo e inmuebles.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Quitar de la circulación billetes superiores a 50€ para evitar las grandes transacciones del mercado negro vinculadas a actividades delictivas como droga, prostitución, armamento y corrupción, que se blanquean comprando arte, antigüedades, lujo e inmuebles."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Reducir de 3 años a seis meses el tiempo mínimo para que las personas inmigrantes puedan solicitar un permiso de…",
+   "tituloFrase": "Reducir de 3 años a seis meses el tiempo mínimo para que las personas inmigrantes puedan solicitar un permiso de…",
+   "texto": "Reducir de 3 años a seis meses el tiempo mínimo para que las personas inmigrantes puedan solicitar un permiso de residencia por trabajo desde España, aún en situación administrativa irregular, para aquellas personas que tengan una oferta de trabajo de una empresa que pueda acreditar su solvencia económica.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "empresas",
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Reducir de 3 años a seis meses el tiempo mínimo para que las personas inmigrantes puedan solicitar un permiso de residencia por trabajo desde España, aún en situación administrativa irregular, para aquellas personas que tengan una oferta de trabajo de una empresa que pueda acreditar su solvencia económica."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Abrir de nuevo la posibilidad de que se puedan pedir visados humanitarios desde las embajadas de España en el extranjero…",
+   "tituloFrase": "Abrir de nuevo la posibilidad de que se puedan pedir visados humanitarios desde las embajadas de España en el extranjero…",
+   "texto": "Abrir de nuevo la posibilidad de que se puedan pedir visados humanitarios desde las embajadas de España en el extranjero cuando las personas se vean perseguidas o amenazadas, para poder viajar a España de forma segura y solicitar asilo.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Establecer vías seguras de migración para evitar las más de mil muertes de jóvenes, mujeres y niños africanos en el…",
+   "tituloFrase": "Establecer vías seguras de migración para evitar las más de mil muertes de jóvenes, mujeres y niños africanos en el…",
+   "texto": "Establecer vías seguras de migración para evitar las más de mil muertes de jóvenes, mujeres y niños africanos en el Mediterráneo. Facilitar la obtención de visados de estudios y de trabajo desde las embajadas españolas en África, estableciendo unas cuotas anuales en función del país de origen y de la profesión.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "jovenes",
+    "mujeres",
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Desarrollar el reglamento de la Ley 12/2009 de Asilo para que se habilite la posibilidad de solicitar protección…",
+   "tituloFrase": "Desarrollar el reglamento de la Ley 12/2009 de Asilo para que se habilite la posibilidad de solicitar protección…",
+   "texto": "Desarrollar el reglamento de la Ley 12/2009 de Asilo para que se habilite la posibilidad de solicitar protección internacional desde las embajadas de España en el extranjero.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Colaborar con Marruecos para garantizar que las personas subsaharianas en territorio marroquí puedan acceder a los…",
+   "tituloFrase": "Colaborar con Marruecos para garantizar que las personas subsaharianas en territorio marroquí puedan acceder a los…",
+   "texto": "Colaborar con Marruecos para garantizar que las personas subsaharianas en territorio marroquí puedan acceder a los puestos fronterizos de Ceuta y Melilla para solicitar asilo.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Temporalmente, y hasta que se garanticen las vías seguras, permitir a las ONGs que salvan vidas en el Mediterráneo, salir…",
+   "tituloFrase": "Temporalmente, y hasta que se garanticen las vías seguras, permitir a las ONGs que salvan vidas en el Mediterráneo, salir…",
+   "texto": "Temporalmente, y hasta que se garanticen las vías seguras, permitir a las ONGs que salvan vidas en el Mediterráneo, salir al mar.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Promover un plan de desarrollo africano y fomentar un plan de inversiones europeas que garantice el pleno acceso de su…",
+   "tituloFrase": "Promover un plan de desarrollo africano y fomentar un plan de inversiones europeas que garantice el pleno acceso de su…",
+   "texto": "Promover un plan de desarrollo africano y fomentar un plan de inversiones europeas que garantice el pleno acceso de su población a servicios de salud y educativos en toda África.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Involucrar en la implementación de la Agenda 2030 de Naciones Unidas para el Desarrollo Sostenible a los diferentes…",
+   "tituloFrase": "Involucrar en la implementación de la Agenda 2030 de Naciones Unidas para el Desarrollo Sostenible a los diferentes…",
+   "texto": "Involucrar en la implementación de la Agenda 2030 de Naciones Unidas para el Desarrollo Sostenible a los diferentes niveles de gobierno y sectores de la sociedad, convertirla en el marco real del conjunto de políticas nacionales y concretar un plan detallado de acción que será presentado en el Foro Político de Alto Nivel de septiembre de 2019.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Septiembre de 2019",
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Controlar y fiscalizar las redes comerciales en España de dictadores en cualquier país del mundo",
+   "tituloFrase": "Controlar y fiscalizar las redes comerciales en España de dictadores en cualquier país del mundo",
+   "texto": "",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Exigir que todas las empresas internacionales que quieran operar en España, deben certificar que sus actividades respetan…",
+   "tituloFrase": "Exigir que todas las empresas internacionales que quieran operar en España, deben certificar que sus actividades respetan…",
+   "texto": "Exigir que todas las empresas internacionales que quieran operar en España, deben certificar que sus actividades respetan los Derechos Humanos.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Ejecutar una política de Cooperación Internacional al Desarrollo en el marco de la coherencia de políticas nacionales…",
+   "tituloFrase": "Ejecutar una política de Cooperación Internacional al Desarrollo en el marco de la coherencia de políticas nacionales…",
+   "texto": "Ejecutar una política de Cooperación Internacional al Desarrollo en el marco de la coherencia de políticas nacionales para el desarrollo sostenible y con un incremento tanto en cantidad como en calidad de la Ayuda Oficial al Desarrollo española, otorgándoles el 0.7% del PIB anual.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Ejecutar una política de Cooperación Internacional al Desarrollo en el marco de la coherencia de políticas nacionales para el desarrollo sostenible y con un incremento tanto en cantidad como en calidad de la Ayuda Oficial al Desarrollo española, otorgándoles el 0.7% del PIB anual."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Aplicar la misma carga de impuestos a los rendimientos de capital generados en España que a los rendimientos de capital…",
+   "tituloFrase": "Aplicar la misma carga de impuestos a los rendimientos de capital generados en España que a los rendimientos de capital…",
+   "texto": "Aplicar la misma carga de impuestos a los rendimientos de capital generados en España que a los rendimientos de capital generados fuera de España. De manera que cuando se repatrian los beneficios a España se paga la diferencia entre el impuesto de sociedades en el extranjero y el impuesto de sociedades en España. De esta manera terminamos con los paraísos fiscales y con la competencia entre países por disminuir el impuesto de sociedades para atraer el dinero.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Incrementar las cargas fiscales a las llamadas Sociedades de Inversión de Capital Variable (SICAVs)",
+   "tituloFrase": "Incrementar las cargas fiscales a las llamadas Sociedades de Inversión de Capital Variable (SICAVs)",
+   "texto": "",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Duplicar los recursos del Ministerio de Hacienda en la lucha contra el fraude fiscal",
+   "tituloFrase": "Duplicar los recursos del Ministerio de Hacienda en la lucha contra el fraude fiscal",
+   "texto": "",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Duplicar el número de jueces y todo su personal asociado, hasta llegar al menos al nivel de Portugal de 20 jueces por…",
+   "tituloFrase": "Duplicar el número de jueces y todo su personal asociado, hasta llegar al menos al nivel de Portugal de 20 jueces por…",
+   "texto": "Duplicar el número de jueces y todo su personal asociado, hasta llegar al menos al nivel de Portugal de 20 jueces por cada cien mil habitantes.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Duplicar el número de jueces y todo su personal asociado, hasta llegar al menos al nivel de Portugal de 20 jueces por cada cien mil habitantes."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Reducir de forma progresiva la jornada hasta 30 horas semanales con su consiguiente aumento del número de personas…",
+   "tituloFrase": "Reducir de forma progresiva la jornada hasta 30 horas semanales con su consiguiente aumento del número de personas…",
+   "texto": "Reducir de forma progresiva la jornada hasta 30 horas semanales con su consiguiente aumento del número de personas contratadas.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Reducir de forma progresiva la jornada hasta 30 horas semanales con su consiguiente aumento del número de personas contratadas."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Disminuir las cotizaciones a la seguridad social de los contratos a jornada parcial o reducida",
+   "tituloFrase": "Disminuir las cotizaciones a la seguridad social de los contratos a jornada parcial o reducida",
+   "texto": "",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Establecer en el trabajo flexibilidad horaria de 1 hora diaria con opción a ausentarse sin retribución para personas que…",
+   "tituloFrase": "Establecer en el trabajo flexibilidad horaria de 1 hora diaria con opción a ausentarse sin retribución para personas que…",
+   "texto": "Establecer en el trabajo flexibilidad horaria de 1 hora diaria con opción a ausentarse sin retribución para personas que convivan con personas mayores o menores a su cuidado.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Desarrollar a nivel nacional un Plan Integral de Apoyo a la Mujer Embarazada, que respalde de manera particular a las…",
+   "tituloFrase": "Desarrollar a nivel nacional un Plan Integral de Apoyo a la Mujer Embarazada, que respalde de manera particular a las…",
+   "texto": "Desarrollar a nivel nacional un Plan Integral de Apoyo a la Mujer Embarazada, que respalde de manera particular a las mujeres en situación de vulnerabilidad o en riesgo de exclusión social y que prevea el trabajo conjunto entre las distintas administraciones públicas a nivel nacional y autonómico.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Promover activamente la mejora de los estándares de calidad de las empresas, la inversión en Innovación y Desarrollo y la…",
+   "tituloFrase": "Promover activamente la mejora de los estándares de calidad de las empresas, la inversión en Innovación y Desarrollo y la…",
+   "texto": "Promover activamente la mejora de los estándares de calidad de las empresas, la inversión en Innovación y Desarrollo y la cualificación de las personas trabajadoras para aumentar sus oportunidades de empleabilidad.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Blindar las pensiones en la Constitución reconociéndolas como Derecho Fundamental, para que ningún Gobierno pueda…",
+   "tituloFrase": "Blindar las pensiones en la Constitución reconociéndolas como Derecho Fundamental, para que ningún Gobierno pueda…",
+   "texto": "Blindar las pensiones en la Constitución reconociéndolas como Derecho Fundamental, para que ningún Gobierno pueda privatizarlas, congelarlas o recortarlas.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Recuperar progresivamente todas las políticas sociales, de educación y de salud que han sido recortadas en los últimos 10…",
+   "tituloFrase": "Recuperar progresivamente todas las políticas sociales, de educación y de salud que han sido recortadas en los últimos 10…",
+   "texto": "Recuperar progresivamente todas las políticas sociales, de educación y de salud que han sido recortadas en los últimos 10 años y financiar de las mismas mediante una distribución más equitativa de la carga fiscal entre capital y trabajo",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Avanzar en el diseño de una política de garantía de ingresos universal como forma de eliminar los esquemas de…",
+   "tituloFrase": "Avanzar en el diseño de una política de garantía de ingresos universal como forma de eliminar los esquemas de…",
+   "texto": "Avanzar en el diseño de una política de garantía de ingresos universal como forma de eliminar los esquemas de estigmatización de la pobreza que tienen muchos de los sistemas de garantía de ingresos existentes, muy fragmentados y en ocasiones poco eficientes; e iniciar su implementación con una renta básica para la infancia cuyo titular de derecho serán las personas menores de edad.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Otorgar a todos los jóvenes estudiantes de formación universitaria y profesional, una ayuda mensual al alquiler de 300 €…",
+   "tituloFrase": "Otorgar a todos los jóvenes estudiantes de formación universitaria y profesional, una ayuda mensual al alquiler de 300 €…",
+   "texto": "Otorgar a todos los jóvenes estudiantes de formación universitaria y profesional, una ayuda mensual al alquiler de 300 € y transporte público gratuito.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Otorgar a todos los jóvenes estudiantes de formación universitaria y profesional, una ayuda mensual al alquiler de 300 € y transporte público gratuito."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Reducir en un 30% las tasas universitarias",
+   "tituloFrase": "Reducir en un 30% las tasas universitarias",
+   "texto": "",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "En caso de imposibilidad de pago de la hipoteca de una primera vivienda, limitar la deuda hipotecaria al valor del inmueble",
+   "tituloFrase": "En caso de imposibilidad de pago de la hipoteca de una primera vivienda, limitar la deuda hipotecaria al valor del inmueble",
+   "texto": "",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Desgravación fiscal del 100% del valor del IBI a alquiladores que hayan tenido alquilada una vivienda al menos 22 meses…",
+   "tituloFrase": "Desgravación fiscal del 100% del valor del IBI a alquiladores que hayan tenido alquilada una vivienda al menos 22 meses…",
+   "texto": "Desgravación fiscal del 100% del valor del IBI a alquiladores que hayan tenido alquilada una vivienda al menos 22 meses en los dos últimos años.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Crear el Impuesto a la Vivienda Desocupada aplicado a partir de la cuarta propiedad equivalente al 300% del valor del IBI…",
+   "tituloFrase": "Crear el Impuesto a la Vivienda Desocupada aplicado a partir de la cuarta propiedad equivalente al 300% del valor del IBI…",
+   "texto": "Crear el Impuesto a la Vivienda Desocupada aplicado a partir de la cuarta propiedad equivalente al 300% del valor del IBI para viviendas que no hayan sido alquiladas al menos 6 meses en el último año.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Crear el Impuesto a la Vivienda Desocupada aplicado a partir de la cuarta propiedad equivalente al 300% del valor del IBI para viviendas que no hayan sido alquiladas al menos 6 meses en el último año."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Incentivar la orientación de la legislación urbanística de las diferentes comunidades autónomas y el desarrollo urbano de…",
+   "tituloFrase": "Incentivar la orientación de la legislación urbanística de las diferentes comunidades autónomas y el desarrollo urbano de…",
+   "texto": "Incentivar la orientación de la legislación urbanística de las diferentes comunidades autónomas y el desarrollo urbano de los municipios para promover la vivienda en alquiler frente a la vivienda en propiedad como opción preferente, los alquileres sociales para quienes los necesitan.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Favorecer el establecimiento de medidas de urgencia, para evitar la quiebra familiar como consecuencia de las deudas…",
+   "tituloFrase": "Favorecer el establecimiento de medidas de urgencia, para evitar la quiebra familiar como consecuencia de las deudas…",
+   "texto": "Favorecer el establecimiento de medidas de urgencia, para evitar la quiebra familiar como consecuencia de las deudas hipotecarias, tales como: la creación de comisiones de sobreendeudamiento para analizar el riesgo de precariedad y exclusión social de las familias embargadas, la permanencia de las familias en riesgo de excusión social en los pisos desahuciados hasta ser incluidas entre los beneficiarios de una vivienda social y la ampliación de la red de acogida de emergencias.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Promover desde las instituciones públicas la adhesión ciudadana al proyecto europeo frente al resurgir de los…",
+   "tituloFrase": "Promover desde las instituciones públicas la adhesión ciudadana al proyecto europeo frente al resurgir de los…",
+   "texto": "Promover desde las instituciones públicas la adhesión ciudadana al proyecto europeo frente al resurgir de los nacionalismos excluyentes, mediante la defensa de su dimensión social, de la consecución de relaciones justas con sus vecinos más próximos, especialmente África, y la defensa y protección de los derechos humanos dentro y fuera de sus fronteras.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Apoyar que el Tratado Internacional sobre Comercio de Armas sea un instrumento efectivo de control sobre todo tipo de…",
+   "tituloFrase": "Apoyar que el Tratado Internacional sobre Comercio de Armas sea un instrumento efectivo de control sobre todo tipo de…",
+   "texto": "Apoyar que el Tratado Internacional sobre Comercio de Armas sea un instrumento efectivo de control sobre todo tipo de armas y para ello aplicar íntegra y estrictamente la Ley 53/2007 sobre el control del comercio exterior del material de defensa y armamentístico, que adecúa la legislación española para el cumplimiento del Tratado Internacional sobre el Comercio de Armas aprobado por las Naciones Unidas.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Dotar al Sistema Nacional de Salud de los recursos económicos necesarios, de manera que se aseguren en España al menos…",
+   "tituloFrase": "Dotar al Sistema Nacional de Salud de los recursos económicos necesarios, de manera que se aseguren en España al menos…",
+   "texto": "Dotar al Sistema Nacional de Salud de los recursos económicos necesarios, de manera que se aseguren en España al menos los niveles de cobertura sanitaria universal y gratuita previos a la crisis para el conjunto de la población y se termine con la precariedad laboral de gran parte de los profesionales de la sanidad.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Aprobar mecanismos de de atención específica dirigidos a aquellos grupos que tienen más dificultades en el acceso al…",
+   "tituloFrase": "Aprobar mecanismos de de atención específica dirigidos a aquellos grupos que tienen más dificultades en el acceso al…",
+   "texto": "Aprobar mecanismos de de atención específica dirigidos a aquellos grupos que tienen más dificultades en el acceso al Sistema de Salud o que requieren de una especial atención (personas con discapacidad, personas con problemas de salud mental, personas con enfermedades raras y crónicas, personas con drogodependencias, personas sin hogar, minorías étnicas, etc.)",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "discapacidad"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Defendemos la libertad de elección del paciente que ya reconoce la Ley de Autonomía del Paciente y la también necesaria…",
+   "tituloFrase": "Defendemos la libertad de elección del paciente que ya reconoce la Ley de Autonomía del Paciente y la también necesaria…",
+   "texto": "Defendemos la libertad de elección del paciente que ya reconoce la Ley de Autonomía del Paciente y la también necesaria regulación de las terapias no convencionales, para garantizar que todos los que las practiquen tengan un nivel de conocimiento y competencias adecuado. El Plan Estratégico de la Organización Mundial de la Salud 2014- 2023 ya aconseja su inclusión en los sistemas de salud nacionales.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Eliminar el IVA a toda la actividad económica destinada a la reparación de cualquier bien de consumo (móviles…",
+   "tituloFrase": "Eliminar el IVA a toda la actividad económica destinada a la reparación de cualquier bien de consumo (móviles…",
+   "texto": "Eliminar el IVA a toda la actividad económica destinada a la reparación de cualquier bien de consumo (móviles, electrodomésticos, vehículos, etc).",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 39,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Potenciar el Consumo Responsable y favorecer el desarrollo de la Economía Social porque garantizan la protección del…",
+   "tituloFrase": "Potenciar el Consumo Responsable y favorecer el desarrollo de la Economía Social porque garantizan la protección del…",
+   "texto": "Potenciar el Consumo Responsable y favorecer el desarrollo de la Economía Social porque garantizan la protección del medio ambiente y el respeto a los derechos de todas las personas que han intervenido en la cadena de producción de bienes y servicios.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Promover una ordenación sostenible del territorio mediante las modificaciones necesarias en la actual Ley del Suelo que…",
+   "tituloFrase": "Promover una ordenación sostenible del territorio mediante las modificaciones necesarias en la actual Ley del Suelo que…",
+   "texto": "Promover una ordenación sostenible del territorio mediante las modificaciones necesarias en la actual Ley del Suelo que persigan entre otros fines la resolución de los actuales conflictos autonómicos generados por la no coincidencia entre las líneas administrativas de división de las comunidades y la separación entre áreas ambientales y funcionales.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 41,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Impulsar una revisión de los fines del modelo educativo de manera que se priorice la educación para la ciudadanía global…",
+   "tituloFrase": "Impulsar una revisión de los fines del modelo educativo de manera que se priorice la educación para la ciudadanía global…",
+   "texto": "Impulsar una revisión de los fines del modelo educativo de manera que se priorice la educación para la ciudadanía global, la democracia participativa, la sostenibilidad y la transformación social; con libertad de educación y sin adoctrinamiento ni imposiciones ideológicas por parte de los poderes públicos.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 42,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Garantizar con el consenso político adecuado y la dotación presupuestaria necesaria (equiparada al menos con la media…",
+   "tituloFrase": "Garantizar con el consenso político adecuado y la dotación presupuestaria necesaria (equiparada al menos con la media…",
+   "texto": "Garantizar con el consenso político adecuado y la dotación presupuestaria necesaria (equiparada al menos con la media europea), el acceso a una educación de calidad, inclusiva y gratuita que entre otros objetivos contemple la reducción de las tasas de abandono escolar y facilite la reincorporación al sistema educativo de aquellas personas que lo han abandonado.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 43,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Reforzar los servicios sociales que lleven acabo procesos de acogida, acompañamiento y de apoyo social, terapéutico y…",
+   "tituloFrase": "Reforzar los servicios sociales que lleven acabo procesos de acogida, acompañamiento y de apoyo social, terapéutico y…",
+   "texto": "Reforzar los servicios sociales que lleven acabo procesos de acogida, acompañamiento y de apoyo social, terapéutico y personal a las mujeres víctimas de violencia, así como aumentar la conciencia pública a través de una sistema educativo en igualdad, trabajando especialmente con los jóvenes en tanto que agentes de cambio para poner fin a la violencia contra las mujeres y, de esta manera, los empodere para establecer relaciones de género basadas en la armonía, el respeto mutuo y la no violencia.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "jovenes",
+    "mujeres",
+    "victimas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 44,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Cómo afirma la última campaña de Amnistía Internacional España, el camino de una mujer que ha sufrido violencia de género…",
+   "tituloFrase": "Cómo afirma la última campaña de Amnistía Internacional España, el camino de una mujer que ha sufrido violencia de género…",
+   "texto": "Cómo afirma la última campaña de Amnistía Internacional España, el camino de una mujer que ha sufrido violencia de género para denunciar está lleno de piedras: personal que las atiende que no tiene la suficiente formación, falta de preparación psicológica para afrontar el juicio, palabras recriminatorias... Por todo ello, desde M+J creemos fundamental llevar a cabo una medida política que ningún partido ha propuesto hasta el momento con tanta intensidad y es necesaria e imprescindible: Un periodo obligatorio de formación de género, psicológica, judicial y de actuación a aquellos profesionales que trabajen en los servicios esenciales: especialmente a policías, abogados, jueces, trabajadores sociales, médicos y personal de salud. De este modo garantizamos un cumplimiento del protocolo de calidad, con unos servicios confidenciales, sensibles y adecuados para las mujeres que sufran violencia de género",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
 }

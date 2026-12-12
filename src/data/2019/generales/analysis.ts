@@ -2,6 +2,234 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** Key findings of the programs of the 28 de abril de 2019, by program id. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'iu': [
+    {
+      title: '1.523 propuestas en 17 partes, con el empleo, los servicios públicos y la educación a la cabeza',
+      text:
+        'Es un programa extenso y detallado: sus propuestas son las viñetas de cada apartado. Las partes con más propuestas son «Servicios públicos de calidad que protejan derechos» (177), «Las personas y el empleo en el centro de la economía» (157) y «Educación pública, gratuita, inclusiva y democrática» (146). Solo la cultura suma 104 propuestas, más que todo el modelo productivo (59). La parte de derechos LGTBI (113) tiene más propuestas que la de sanidad (111).',
+      measureNumbers: [232, 406, 764, 818, 819],
+    },
+    {
+      title: '19 propuestas derogan una norma concreta',
+      text:
+        'Entre ellas, las reformas laborales del PP y del PSOE, la LOMCE, la Ley de Seguridad Ciudadana 4/2015, la Ley de Extranjería, la Ley 23/2013 del factor de sostenibilidad de las pensiones y la Ley 27/2013 de racionalización de la Administración local. También pide derogar los acuerdos con el Vaticano y otras confesiones religiosas para dejar la religión fuera del currículo escolar.',
+      measureNumbers: [215, 406, 415, 764, 1090, 1277, 1383],
+    },
+    {
+      title: 'Menos horas, un salario mínimo del 60 % del medio y un millón de empleos directos',
+      text:
+        'El programa propone una jornada normal de 35 horas semanales, un salario mínimo de al menos el 60 % del salario medio (1.176 euros al mes en 14 pagas), un salario máximo de diez veces el más bajo de la empresa, indemnizaciones por despido de hasta 45 días y la creación directa de un millón de puestos de trabajo en el primer año.',
+      measureNumbers: [119, 121, 125, 134, 232],
+    },
+    {
+      title: 'Impuestos más altos arriba y un fraude fiscal limitado a 3 puntos del PIB',
+      text:
+        'En fiscalidad plantea un tipo del 35 % para las bases imponibles de más de un millón de euros, un impuesto del 0,3 % sobre las transacciones financieras, otro del 3 % sobre determinados servicios digitales, reformar las SICAV y reducir el fraude fiscal a un máximo de 3 puntos del PIB como primer paso para erradicarlo.',
+      measureNumbers: [280, 285, 288, 289, 296],
+    },
+    {
+      title: 'Lo público como eje: banca, energía y sectores estratégicos',
+      text:
+        'Propone nacionalizar las entidades financieras intervenidas por el FROB, recuperar una banca pública, crear una Compañía de Ahorro Energético de titularidad pública y desarrollar un polo público en los sectores estratégicos (energía, transporte, alimentación, comunicaciones y nuevas tecnologías). Fija además un suelo de financiación del 6,7 % del PIB para la sanidad y del 2 % para las universidades públicas.',
+      measureNumbers: [325, 330, 343, 345, 508, 549],
+    },
+    {
+      title: 'Voto a los 16, Estado federal y salida de la OTAN',
+      text:
+        'Pide reconocer el voto a partir de los 16 años, también a inmigrantes con dos años de residencia, y dedica 23 propuestas a las características de un Estado federal y republicano de soberanía compartida. En política exterior exige la retirada de las bases de la OTAN y trabajar por la disolución de la alianza.',
+      measureNumbers: [2, 7, 23, 1413],
+    },
+  ],
+  'pum-j': [
+    {
+      title: 'Vías seguras de migración, visados en embajadas y permiso a los seis meses',
+      text:
+        'Dedica 6 medidas a migración y asilo: reducir de 3 años a 6 meses el plazo para pedir permiso de residencia por trabajo, reabrir visados humanitarios y solicitudes de asilo en embajadas y permitir operar a las ONG de rescate en el Mediterráneo.',
+      measureNumbers: [3, 4, 5, 6, 8],
+    },
+    {
+      title: 'Contabilidad pública en tiempo real y retirada de billetes mayores de 50 euros',
+      text:
+        'Abre el programa exigiendo publicar a diario movimientos bancarios, recibos y facturas de toda entidad que gestione dinero público y retirar de la circulación los billetes superiores a 50 euros contra el mercado negro.',
+      measureNumbers: [1, 2],
+    },
+    {
+      title: 'Jornada de 30 horas, 0,7 % del PIB a cooperación y renta básica infantil',
+      text:
+        'Propone avanzar hacia la jornada de 30 horas semanales, blindar las pensiones en la Constitución, iniciar una garantía de ingresos universal por la infancia y destinar el 0,7 % del PIB anual a Ayuda Oficial al Desarrollo.',
+      measureNumbers: [13, 18, 23, 25],
+    },
+    {
+      title: 'Dación en pago, IBI del 300 % a pisos vacíos y 300 euros al alquiler joven',
+      text:
+        'Plantea limitar la deuda hipotecaria al valor del inmueble, crear un impuesto del 300 % del IBI desde la cuarta vivienda vacía, bonificar el 100 % del IBI por alquilar, dar 300 euros mensuales a estudiantes y rebajar un 30 % las tasas universitarias.',
+      measureNumbers: [26, 27, 28, 29, 30],
+    },
+    {
+      title: 'Duplicar jueces y recursos de Hacienda y acabar con los paraísos fiscales',
+      text:
+        'Propone igualar la tributación de capitales repatriados para cerrar paraísos fiscales, subir impuestos a las SICAV, duplicar los medios contra el fraude fiscal y doblar el número de jueces hasta 20 por cada 100.000 habitantes.',
+      measureNumbers: [14, 15, 16, 17],
+    },
+    {
+      title: 'IVA cero a reparaciones y formación obligatoria contra la violencia machista',
+      text:
+        'Incluye eliminar el IVA a toda reparación de bienes de consumo para frenar residuos, recuperar la cobertura sanitaria previa a la crisis y exigir formación obligatoria en violencia de género a policías, jueces, abogados y sanitarios.',
+      measureNumbers: [35, 38, 43, 44],
+    },
+  ],
+  'eh-bildu': [
+    {
+      title: 'Tres volúmenes temáticos con 212 medidas de alcance territorial y municipal',
+      text:
+        'La propuesta reúne tres cuadernos («Un País avanzado», «Un País democrático» y «Un País de futuro») publicados en octubre de 2018 para el ciclo electoral de 2019, divididos en 13 capítulos que abarcan economía, gobernanza, derechos y lengua.',
+      measureNumbers: [1, 12, 80, 108, 192],
+    },
+    {
+      title: 'Diversidad cultural y migraciones es el bloque más extenso',
+      text:
+        'El capítulo de «Diversidad cultural y migraciones» concentra 47 medidas (más de una quinta parte del total), con redes de acogida, servicios de traducción, oficinas contra el racismo y programas de convivencia.',
+      measureNumbers: [127, 133, 153, 164, 165],
+    },
+    {
+      title: 'Soberanía alimentaria y modelo industrial arraigado en el territorio',
+      text:
+        '«Soberanía alimentaria» reúne 28 medidas sobre gestión pública de tierra y semillas, agroecología y comedores locales; «Industria» y «Comercio» suman 24 medidas de reconversión industrial, fondos de emergencia y apoyo al comercio local.',
+      measureNumbers: [1, 2, 12, 24, 30],
+    },
+    {
+      title: 'Reforma policial, auditorías de deuda foral y derogación de tasas judiciales',
+      text:
+        'El volumen «Un País democrático» incluye 14 medidas sobre el modelo policial, auditorías ciudadanas de deudas forales y municipales, reivindicación de una justicia propia vasca y la derogación de las tasas judiciales.',
+      measureNumbers: [94, 109, 114, 118, 119],
+    },
+    {
+      title: 'Vivienda como derecho subjetivo desde los 18 años para la juventud',
+      text:
+        'El bloque de «Juventud» (21 medidas) propone reconocer el acceso al alquiler protegido desde los 18 años sin requisitos de ingresos mínimos, bolsas de alquiler social, transporte adaptado y ayudas al emprendimiento cooperativo.',
+      measureNumbers: [172, 173, 174, 176, 178],
+    },
+    {
+      title: 'Euskaldunización de la administración, el comercio y los medios',
+      text:
+        'Dedica 21 medidas a políticas lingüísticas —priorizar el euskera en las relaciones con menores de 16 años y en el ámbito socioeconómico— y 8 a exigir cuota en euskera a los medios subvencionados con dinero público.',
+      measureNumbers: [72, 192, 194, 200, 205],
+    },
+  ],
+  'recortes-cero': [
+    {
+      title: 'Topes salariales y pensiones mínimas de 1.000 euros blindadas en la Constitución',
+      text:
+        'Propone fijar un salario mínimo de 1.000 euros y un máximo de 10.000 (5.000 para altos cargos públicos), blindar las pensiones en la Constitución mediante referéndum y garantizar que ninguna baje de 1.000 euros al mes.',
+      measureNumbers: [1, 2, 7, 8],
+    },
+    {
+      title: 'Sociedades al 50 % para bancos y monopolios e IRPF hasta el 75 %',
+      text:
+        'Plantea una reforma fiscal con Sociedades al 50 % para bancos, monopolios, multinacionales y SICAV, y una escala de IRPF del 0 % al 75 % a partir de 500.000 euros anuales, además de una moratoria y auditoría ciudadana de la deuda.',
+      measureNumbers: [9, 10, 11, 15, 16],
+    },
+    {
+      title: 'Bankia Pública y un fondo de empleo de 100.000 millones',
+      text:
+        'Reclama detener la privatización de Bankia para fusionarla con Mare Nostrum en un banco público, revertir la venta de cajas rescatadas y dotar un Fondo Especial de Fomento del Empleo con 100.000 millones de euros.',
+      measureNumbers: [12, 13, 14],
+    },
+    {
+      title: 'Renta básica de 665 euros, fin a los cortes y parque público de alquiler',
+      text:
+        'Incluye un Plan de Urgencia con una renta básica de 665 euros (+200 euros con menores en riesgo de pobreza) con contrapartidas de reintegración, prohibición de cortes de luz y agua, moratoria hipotecaria contra desahucios y alquiler social con pisos de la banca.',
+      measureNumbers: [18, 19, 20, 21, 22],
+    },
+    {
+      title: 'Salida de la OTAN, asambleas revocatorias y corrupción como crimen organizado',
+      text:
+        'Defiende salir de la OTAN, cerrar las bases de Rota y Morón, anular la reforma constitucional de la deuda, crear Asambleas de Electores con capacidad revocatoria, derogar las «leyes mordaza» y juzgar la corrupción como crimen organizado.',
+      measureNumbers: [27, 29, 30, 31, 34, 37],
+    },
+    {
+      title: 'Bloques propios para la cultura y un Decálogo Verde',
+      text:
+        'Dedica 6 medidas a cultura —IVA cultural previo a la crisis, nueva Ley General de Comunicación y acceso libre a museos públicos— y un Decálogo Verde de 10 puntos con cierre nuclear, fin del fracking y prohibición de la obsolescencia programada.',
+      measureNumbers: [42, 44, 46, 47, 52],
+    },
+  ],
+  'compromis': [
+    {
+      title: 'Un programa de 150 medidas con una parte valenciana muy grande',
+      text:
+        'El programa tiene 150 medidas en 13 temas. 44 medidas nombran la palabra «valenciano» o «valenciana» y nueve nombran a la Generalitat. Muchas piden desarrollar leyes de la Comunidad Valenciana.',
+      measureNumbers: [7, 13, 40, 57, 99],
+    },
+    {
+      title: 'Derechos de la ciudadanía es el tema más largo',
+      text:
+        'El tema «Derechos de la ciudadanía» reúne 24 medidas. Es el tema con más medidas, por delante de «Modelo económico» (17) y «Territorio» (14). Mezcla transparencia, justicia, igualdad y migración.',
+      measureNumbers: [111, 117, 123, 128, 134],
+    },
+    {
+      title: 'Dos derogaciones explícitas',
+      text:
+        'El programa deroga dos normas: las reformas laborales del PP y del PSOE, y la Ley de Protección de la Seguridad Ciudadana, conocida como Ley Mordaza.',
+      measureNumbers: [54, 125],
+    },
+    {
+      title: 'La financiación autonómica abre el programa',
+      text:
+        'El primer tema trata solo de financiación. Seis medidas piden reformar el sistema, reconocer la deuda histórica y dar más espacio fiscal a las entidades locales.',
+      measureNumbers: [1, 2, 3, 4, 6],
+    },
+    {
+      title: 'Pocas cifras y pocos plazos',
+      text:
+        'Solo tres medidas dan una cifra: la jornada de 32 horas, los permisos de 24 semanas y el voto a los 16 años. Tres medidas dan un plazo: los CIE, los comedores escolares y los permisos de nacimiento.',
+      measureNumbers: [49, 141, 148, 129, 32],
+    },
+    {
+      title: 'Medidas para jóvenes y para la igualdad',
+      text:
+        'Los temas «Juventud» y «Feminismos» suman 16 medidas. Incluyen el voto a los 16 años, un abono único de transporte joven y la educación afectivo-sexual desde los 6 años.',
+      measureNumbers: [137, 141, 144, 148, 149],
+    },
+  ],
+  'pcte': [
+    {
+      title: 'Nacionalizar la energía, la banca y las empresas que deslocalicen',
+      text:
+        'Pide la nacionalización inmediata del sector energético, de la banca y los seguros y de las instalaciones de toda empresa que quiera deslocalizar, además de recuperar sectores industriales estratégicos.',
+      measureNumbers: [4, 5, 7, 10],
+    },
+    {
+      title: 'Romper con la UE, el euro y la OTAN',
+      text:
+        'Exige la salida unilateral de la UE y del euro, la salida de la OTAN, el cierre inmediato de las bases militares extranjeras, la ruptura del concordato con el Vaticano y la declaración de España como país neutral.',
+      measureNumbers: [55, 57, 58, 59, 65],
+    },
+    {
+      title: 'Tres derogaciones explícitas',
+      text:
+        'Deroga todas las contrarreformas laborales, con carácter inmediato las de 2011 y 2012, todos los conciertos sanitarios y la Ley Mordaza.',
+      measureNumbers: [1, 15, 54],
+    },
+    {
+      title: 'Sanidad y educación exclusivamente públicas',
+      text:
+        'Elimina los conciertos educativos, nacionaliza los centros privados, quiere una universidad exclusivamente pública y una sanidad pública y única con incompatibilidad del personal sanitario con la privada.',
+      measureNumbers: [15, 18, 24, 25, 29],
+    },
+    {
+      title: 'Vivienda: expropiar a bancos y fondos y cero desahucios',
+      text:
+        'Propone expropiar las viviendas de bancos y fondos buitre, crear una bolsa pública de alquiler con precios regulados y tolerancia cero con los desahucios y los cortes de suministros.',
+      measureNumbers: [36, 37, 38, 39],
+    },
+    {
+      title: 'Abolir la prostitución y prohibir las casas de apuestas',
+      text:
+        'Plantea abolir la prostitución con un plan de reinserción laboral, prohibir las casas de apuestas, garantizar el aborto libre y gratuito en el sistema público y clausurar los CIE.',
+      measureNumbers: [19, 23, 34, 53],
+    },
+  ],
   erc: [
     {
       title: 'Una gran mayoría de propuestas construye la República',

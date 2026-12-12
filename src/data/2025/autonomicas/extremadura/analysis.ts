@@ -2,6 +2,58 @@ import type { KeyFinding } from '@/lib/election-data';
 
 /** «Las claves» of the programs of the extremadura regional election of 2025-12-21. */
 export const keyFindingsByParty: Record<string, KeyFinding[]> = {
+  'mundo-mas-justo': [
+    {
+      title: 'Renta Extremeña Garantizada ligada al SMI y Ley de Servicios a 20 minutos',
+      text:
+        'Propone vincular la Renta Extremeña Garantizada al SMI con concesión automatizada, ayudas de cuidados hasta los 14 años, «cohousing» rural para mayores y una Ley de Servicios a 20 minutos que asegure sanidad, educación, cajero e internet en cada núcleo rural.',
+      measureNumbers: [2, 3, 5, 7, 94],
+    },
+    {
+      title: 'Repoblación con inmigración reglada, voto municipal y 0,7 % a cooperación',
+      text:
+        'Plantea una Oficina Regional de Acompañamiento para alojar y formar a familias migrantes en zonas rurales, permitir el voto municipal a residentes legales y destinar el 0,7 % del presupuesto regional a Cooperación Internacional.',
+      measureNumbers: [8, 20, 21, 30],
+    },
+    {
+      title: 'Reforma del SEXPE, hubs de teletrabajo rural y central de Almaraz con transición justa',
+      text:
+        'Dedica 26 medidas a empleo y economía del bien común —reforma del SEXPE, hubs rurales con fibra y sello de Comercio Justo Extremeño— y propone mantener Almaraz durante su vida útil preparando un Plan de Transición Laboral Justa.',
+      measureNumbers: [47, 50, 69, 87, 88],
+    },
+    {
+      title: 'Salud mental comunitaria, topes al alquiler y prohibición de desahucios sin alternativa',
+      text:
+        'Incluye centros comunitarios de salud mental sin derivaciones largas, universalización de la educación 0-3 años, topes temporales a alquileres en zonas tensionadas, parque público de alquiler rural y prohibición de desahucios sin alternativa habitacional.',
+      measureNumbers: [73, 76, 81, 107, 109, 110],
+    },
+  ],
+  'cs': [
+    {
+      title: 'Becas «Quédate» y tres años sin cuota de autónomos en pueblos pequeños',
+      text:
+        'Propone matrícula gratuita en grados y FP estratégicos a cambio de trabajar tres años en zonas rurales, prácticas de FP dual remuneradas y bonificación del 100 % de la cuota de autónomos durante tres años en municipios de menos de 5.000 habitantes.',
+      measureNumbers: [1, 2, 8, 12],
+    },
+    {
+      title: 'Continuidad de Almaraz y Plan VIVE ampliado hasta los 40 años',
+      text:
+        'Defiende prolongar la central nuclear de Almaraz combinada con renovables y comunidades energéticas, elevar a 40 años y 150.000 euros el Plan VIVE de primera vivienda y endurecer el desahucio exprés contra la ocupación ilegal.',
+      measureNumbers: [20, 21, 23, 24],
+    },
+    {
+      title: 'AVE Madrid-Lisboa, autovía Cáceres-Badajoz antes de 2029 y 20.000 hectáreas contra incendios',
+      text:
+        'Exige acelerar el AVE Madrid-Lisboa, terminar la autovía Cáceres-Badajoz antes de 2029, finalizar la fase 2 del hospital de Cáceres con fechas verificables e intervenir anualmente en 20.000 hectáreas estratégicas frente a incendios.',
+      measureNumbers: [28, 29, 35, 36],
+    },
+    {
+      title: 'Limitación a dos mandatos, Gobierno Abierto 360º y auditorías anuales',
+      text:
+        'Dedica 11 medidas a regeneración democrática: reformar el Estatuto para limitar a dos mandatos la presidencia y las consejerías, publicar en tiempo real contratos y subvenciones y someter cada consejería a auditorías independientes anuales.',
+      measureNumbers: [43, 44, 46, 47],
+    },
+  ],
   psoe: [
     {
       title: 'Empleo, industria y campo abren el programa',

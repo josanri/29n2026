@@ -22,5 +22,9 @@
   "pp": {
     "script": "programas/extract_pp_pv_2024.py",
     "input": ".cache/2024/autonomicas/pais-vasco/pp-programa-2024.pdf"
+  },
+  "pacma": {
+    "script": "programas/extract_pacma_pv_2024.py",
+    "pdf": "pacma-programa-pais-vasco-2024.pdf"
   }
 }

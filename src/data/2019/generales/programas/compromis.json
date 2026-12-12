@@ -2,26 +2,3336 @@
  "id": "compromis",
  "partido": "Compromís",
  "siglas": "Compromís",
+ "comunidad": "Comunidad Valenciana",
  "color": "#f0861e",
  "colorClaro": "#fbe1c7",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "vacio": false,
+ "programa": "Imparables",
+ "subtitulo": "Programa de Compromís para las elecciones generales de abril de 2019",
  "elecciones": "Elecciones generales · 28 de abril de 2019",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
+ "pdf": "/programas/compromis-imparables-28a-2019.pdf",
+ "fuentePdf": "https://imparables.compromis.net/docs/programa150_CAS.pdf",
+ "paginas": 22,
+ "fechaPdf": "2019-04-16",
  "unidadMedida": "medida",
  "unidadMedidas": "medidas",
+ "observaciones": [
+  "El PDF numera sus propuestas de nuevo en cada tema; aquí llevan un número correlativo en todo el programa.",
+  "No se recogen la portada, el índice ni los diagnósticos que abren cada tema.",
+  "La taxonomía común no tiene una categoría de protección animal. Cada propuesta va a la categoría más cercana: el marco legal a «Justicia» y los impuestos a «Impuestos»."
+ ],
  "presentacion": {
-  "titulo": "",
+  "titulo": "Imparables",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "32",
+   "unidad": "horas semanales",
+   "texto": "jornada laboral que propone a nivel estatal",
+   "contexto": "jornada laboral de 32 horas",
+   "medida": 49
+  },
+  {
+   "valor": "24",
+   "unidad": "semanas",
+   "texto": "de permiso igual e intransferible para cada progenitor",
+   "contexto": "hasta las 24 semanas",
+   "medida": 148
+  },
+  {
+   "valor": "16",
+   "unidad": "años",
+   "texto": "edad para votar",
+   "contexto": "derecho a voto en los 16 años",
+   "medida": 141
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Durante la legislatura",
+   "texto": "Comedores escolares gratuitos",
+   "medida": 32
+  },
+  {
+   "plazo": "En tres años",
+   "texto": "Permisos iguales e intransferibles por nacimiento",
+   "medida": 148
+  },
+  {
+   "plazo": "Inmediato",
+   "texto": "Cierre de los CIE",
+   "medida": 129
+  }
+ ],
+ "ordenPlazos": [
+  "Inmediato",
+  "En tres años",
+  "Durante la legislatura"
+ ],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
- "comunidad": "Comunidad Valenciana"
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Financiación",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 2,
+   "titulo": "Servicios sociales",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 3,
+   "titulo": "Salud",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 4,
+   "titulo": "Educación",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 7
+  },
+  {
+   "id": 5,
+   "titulo": "Cultura y deporte",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 6,
+   "titulo": "Empleo",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 9
+  },
+  {
+   "id": 7,
+   "titulo": "Medio ambiente",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 10
+  },
+  {
+   "id": 8,
+   "titulo": "Territorio",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 12
+  },
+  {
+   "id": 9,
+   "titulo": "Modelo económico",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 14
+  },
+  {
+   "id": 10,
+   "titulo": "Agricultura",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 16
+  },
+  {
+   "id": 11,
+   "titulo": "Derechos de la ciudadanía",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 18
+  },
+  {
+   "id": 12,
+   "titulo": "Juventud",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 20
+  },
+  {
+   "id": 13,
+   "titulo": "Feminismos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 21
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Financiación",
+   "tituloFrase": "Financiación",
+   "intro": "",
+   "pagina": 3,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Servicios sociales",
+   "tituloFrase": "Servicios sociales",
+   "intro": "",
+   "pagina": 4,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Salud",
+   "tituloFrase": "Salud",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Educación",
+   "tituloFrase": "Educación",
+   "intro": "",
+   "pagina": 7,
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Cultura y deporte",
+   "tituloFrase": "Cultura y deporte",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Empleo",
+   "tituloFrase": "Empleo",
+   "intro": "",
+   "pagina": 9,
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Medio ambiente",
+   "tituloFrase": "Medio ambiente",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "8.1",
+   "bloque": 8,
+   "titulo": "Territorio",
+   "tituloFrase": "Territorio",
+   "intro": "",
+   "pagina": 12,
+   "subapartados": []
+  },
+  {
+   "id": "9.1",
+   "bloque": 9,
+   "titulo": "Modelo económico",
+   "tituloFrase": "Modelo económico",
+   "intro": "",
+   "pagina": 14,
+   "subapartados": []
+  },
+  {
+   "id": "10.1",
+   "bloque": 10,
+   "titulo": "Agricultura",
+   "tituloFrase": "Agricultura",
+   "intro": "",
+   "pagina": 16,
+   "subapartados": []
+  },
+  {
+   "id": "11.1",
+   "bloque": 11,
+   "titulo": "Derechos de la ciudadanía",
+   "tituloFrase": "Derechos de la ciudadanía",
+   "intro": "",
+   "pagina": 18,
+   "subapartados": []
+  },
+  {
+   "id": "12.1",
+   "bloque": 12,
+   "titulo": "Juventud",
+   "tituloFrase": "Juventud",
+   "intro": "",
+   "pagina": 20,
+   "subapartados": []
+  },
+  {
+   "id": "13.1",
+   "bloque": 13,
+   "titulo": "Feminismos",
+   "tituloFrase": "Feminismos",
+   "intro": "",
+   "pagina": 21,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Exigiremos al Gobierno del Estado el establecimiento de un calendario para la reforma inmediata del sistema de…",
+   "tituloFrase": "Exigiremos al Gobierno del Estado el establecimiento de un calendario para la reforma inmediata del sistema de…",
+   "texto": "Exigiremos al Gobierno del Estado el establecimiento de un calendario para la reforma inmediata del sistema de financiación autonómica, basada en las recomendaciones de los expertos nombrados por el Consell; así como la aprobación de mecanismos temporales de compensación mientras esta reforma no se produzca.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Defenderemos que la reforma inmediata y profunda del sistema de financia ción autonómica se produzca con efectos del 1 de…",
+   "tituloFrase": "Defenderemos que la reforma inmediata y profunda del sistema de financia ción autonómica se produzca con efectos del 1 de…",
+   "texto": "Defenderemos que la reforma inmediata y profunda del sistema de financia ción autonómica se produzca con efectos del 1 de enero de 2014 y posibilite así a los valencianos y valencianas disponer de unos servicios públicos fun damentales (sanidad, educación, servicios sociales y protección social) de calidad, y permita, de igual manera, el ejercicio de las competencias propias (empleo, vivienda, medio ambiente, infraestructuras, cultura, promoción económica, etc.) con el fin de alcanzar, al menos, la media de financiación por habitante del conjunto de comunidades autónomas.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Propondremos que el nuevo sistema de financiación contemple un tramo a través del cual las administraciones autonómicas…",
+   "tituloFrase": "Propondremos que el nuevo sistema de financiación contemple un tramo a través del cual las administraciones autonómicas…",
+   "texto": "Propondremos que el nuevo sistema de financiación contemple un tramo a través del cual las administraciones autonómicas puedan desarrollar otro tipo de competencias no básicas. Este tramo debería poder ser financiado, en buena medida, con tributos propios que recaudara la propia comunidad autónoma o, en caso de insuficiencia fiscal, con transferencias de nivela ción. A través de este mecanismo aseguraríamos una mayor corresponsabi lidad fiscal y, al mismo tiempo, un mayor grado de autonomía.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Exigiremos el reconocimiento de la deuda histórica desde que se produjeron las transferencias de competencias a la…",
+   "tituloFrase": "Exigiremos el reconocimiento de la deuda histórica desde que se produjeron las transferencias de competencias a la…",
+   "texto": "Exigiremos el reconocimiento de la deuda histórica desde que se produjeron las transferencias de competencias a la Generalitat Valenciana, cifrada en, por lo menos, 20.000 millones de euros; así como la definición y el estableci miento de un mecanismo de compensación de estos déficits.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Continuaremos desplegando la Agencia Tributaria Valenciana como instrumento para asumir la descentralización de los…",
+   "tituloFrase": "Continuaremos desplegando la Agencia Tributaria Valenciana como instrumento para asumir la descentralización de los…",
+   "texto": "Continuaremos desplegando la Agencia Tributaria Valenciana como instrumento para asumir la descentralización de los ingresos y mejorar la eficiencia y la autonomía en la gestión de los tributos propios, aprovechando el conocimiento y la implantación territorial de la Generalitat.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.1",
+   "subapartado": null,
+   "pagina": 3,
+   "titulo": "Defenderemos una reforma del sistema de financiación de las entidades locales que les garantice un espacio fiscal propio…",
+   "tituloFrase": "Defenderemos una reforma del sistema de financiación de las entidades locales que les garantice un espacio fiscal propio…",
+   "texto": "Defenderemos una reforma del sistema de financiación de las entidades locales que les garantice un espacio fiscal propio con el que hacer frente a sus competencias y que tenga en cuenta la diversidad del mundo local con vista a una segunda descentralización.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Desplegaremos intensamente la nueva Ley de Servicios Sociales Inclusivos, para garantizar los derechos sociales de la…",
+   "tituloFrase": "Desplegaremos intensamente la nueva Ley de Servicios Sociales Inclusivos, para garantizar los derechos sociales de la…",
+   "texto": "Desplegaremos intensamente la nueva Ley de Servicios Sociales Inclusivos, para garantizar los derechos sociales de la ciudadanía. En este sentido, diseñaremos el Sistema de Información Valenciano en Servicios Sociales, para poder desarrollar la Historia Social Única, y crearemos el Comité Va lenciano de Ética para velar por un funcionamiento profesional y de calidad, con garantías y empatía en los servicios sociales.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Potenciaremos e implementaremos el Plan Valenciano de Inclusión y Cohesión Social como hoja de ruta compartida del Govern…",
+   "tituloFrase": "Potenciaremos e implementaremos el Plan Valenciano de Inclusión y Cohesión Social como hoja de ruta compartida del Govern…",
+   "texto": "Potenciaremos e implementaremos el Plan Valenciano de Inclusión y Cohesión Social como hoja de ruta compartida del Govern y la sociedad civil, para garantizar una sociedad más justa, igualitaria y feliz.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Regularemos la profesionalización de las personas cuidadoras en el entorno familiar",
+   "tituloFrase": "Regularemos la profesionalización de las personas cuidadoras en el entorno familiar",
+   "texto": "",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Pondremos en marcha, en colaboración con las diputaciones provinciales, una red de centros sociales públicos, comarcales…",
+   "tituloFrase": "Pondremos en marcha, en colaboración con las diputaciones provinciales, una red de centros sociales públicos, comarcales…",
+   "texto": "Pondremos en marcha, en colaboración con las diputaciones provinciales, una red de centros sociales públicos, comarcales, basados en un modelo que fomente la autonomía personal, la solidaridad intergeneracional y evite el desarraigo.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Impulsaremos la Estrategia Estatal de Envejecimiento Activo 2020-2025 que incluya, junto a los programas de estancias…",
+   "tituloFrase": "Impulsaremos la Estrategia Estatal de Envejecimiento Activo 2020-2025 que incluya, junto a los programas de estancias…",
+   "texto": "Impulsaremos la Estrategia Estatal de Envejecimiento Activo 2020-2025 que incluya, junto a los programas de estancias vacacionales y el termalismo, una programación cultural, deportiva y social que fomente el envejecimiento activo, saludable e inclusivo.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Flexibilizaremos la regla de gasto que actualmente se aplica en los ayunta mientos y que dificulta la reinversión de los…",
+   "tituloFrase": "Flexibilizaremos la regla de gasto que actualmente se aplica en los ayunta mientos y que dificulta la reinversión de los…",
+   "texto": "Flexibilizaremos la regla de gasto que actualmente se aplica en los ayunta mientos y que dificulta la reinversión de los superávits, para que se puedan destinar recursos a vivienda y alquiler social.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Elaboraremos y pondremos en marcha la Ley Valenciana de Accesibilidad Universal, para garantizar los derechos de las…",
+   "tituloFrase": "Elaboraremos y pondremos en marcha la Ley Valenciana de Accesibilidad Universal, para garantizar los derechos de las…",
+   "texto": "Elaboraremos y pondremos en marcha la Ley Valenciana de Accesibilidad Universal, para garantizar los derechos de las personas en su acceso a todos los espacios públicos y privados, entornos naturales, sistemas de transporte, medios de comunicación y servicios de atención a la ciudadanía.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Desarrollaremos la Ley para la Función Social de la Vivienda, para hacer efectivo el derecho a una vivienda digna y…",
+   "tituloFrase": "Desarrollaremos la Ley para la Función Social de la Vivienda, para hacer efectivo el derecho a una vivienda digna y…",
+   "texto": "Desarrollaremos la Ley para la Función Social de la Vivienda, para hacer efectivo el derecho a una vivienda digna y acabar con los desahucios de las personas más vulnerables de la sociedad. En esta línea, ampliaremos el parque público de viviendas para ponerlo a disposición del alquiler social y del alquiler asequible, de forma que ninguna unidad familiar destine más del 30% de los ingresos.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Promoveremos una ley estatal que garantice el derecho a una vivienda digna; que contemple la regulación del precio del…",
+   "tituloFrase": "Promoveremos una ley estatal que garantice el derecho a una vivienda digna; que contemple la regulación del precio del…",
+   "texto": "Promoveremos una ley estatal que garantice el derecho a una vivienda digna; que contemple la regulación del precio del alquiler, la dación en pago de la primera vivienda, la destinación de un 30% de la nueva construcción a vivienda protegida, de la cual un 7% irá destinada a alquiler joven; y que pare los desahucios.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 4,
+   "titulo": "Simplificaremos y unificaremos las distintas prestaciones por desempleo de larga duración, como la renta activa de…",
+   "tituloFrase": "Simplificaremos y unificaremos las distintas prestaciones por desempleo de larga duración, como la renta activa de…",
+   "texto": "Simplificaremos y unificaremos las distintas prestaciones por desempleo de larga duración, como la renta activa de inserción (RAI) y el programa de activación para el empleo (PAE), y lo dotaremos de mayor estabilidad y lo referenciaremos al 60% del SMI. Además, añadiremos un incremento sobre la prestación del 20% por cada hija o hijo menor de edad, y facilitaremos la complementariedad con la Renta Valenciana de Inclusión.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 2,
+   "seccion": "2.1",
+   "subapartado": null,
+   "pagina": 5,
+   "titulo": "Continuaremos desplegando la Ley Valenciana de Cooperación y Desarrollo Sostenible y el IV Plan Director de la…",
+   "tituloFrase": "Continuaremos desplegando la Ley Valenciana de Cooperación y Desarrollo Sostenible y el IV Plan Director de la…",
+   "texto": "Continuaremos desplegando la Ley Valenciana de Cooperación y Desarrollo Sostenible y el IV Plan Director de la Cooperación Valenciana para cumplir los compromisos del Pacto Valenciano contra la Pobreza y promover el desarrollo humano sostenible. Impulsaremos procesos de democratización, buen gobierno, fomento de la paz y el respecto de los derechos humanos de las mujeres y de los hombres, que consideran a las personas como titulares de derechos y a las administraciones como titulares de obligaciones.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Impulsaremos un plan de choque contra las listas de espera, mediante la contratación de más personal sanitario y la…",
+   "tituloFrase": "Impulsaremos un plan de choque contra las listas de espera, mediante la contratación de más personal sanitario y la…",
+   "texto": "Impulsaremos un plan de choque contra las listas de espera, mediante la contratación de más personal sanitario y la mejora de los servicios.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Mejoraremos las contrataciones de profesionales sanitarios de atención continuada y de sustituciones, con la creación de…",
+   "tituloFrase": "Mejoraremos las contrataciones de profesionales sanitarios de atención continuada y de sustituciones, con la creación de…",
+   "texto": "Mejoraremos las contrataciones de profesionales sanitarios de atención continuada y de sustituciones, con la creación de las plazas necesarias. Tra bajaremos contra la precariedad en la atención primaria y aumentaremos la tasa de profesionales de enfermería, para llegar a la media de los estados de la UE. También reclamaremos al Estado el aumento de las plazas de formación MIR, en especial de MIR pediátrico, para ajustarlas a la demanda real del Sistema Nacional de Salud, con la actualización de los estándares y el diseño de las especializaciones médicas y de enfermería.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Comunicaremos completamente los sistemas de historia clínica de primaria y especializada, y trabajaremos para que se…",
+   "tituloFrase": "Comunicaremos completamente los sistemas de historia clínica de primaria y especializada, y trabajaremos para que se…",
+   "texto": "Comunicaremos completamente los sistemas de historia clínica de primaria y especializada, y trabajaremos para que se pueda compartir la información de la historia clínica entre distintos hospitales o departamentos de salud.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Incluiremos a los psicólogos en los equipos de atención primaria, como recurso fundamental para desmedicalizar la…",
+   "tituloFrase": "Incluiremos a los psicólogos en los equipos de atención primaria, como recurso fundamental para desmedicalizar la…",
+   "texto": "Incluiremos a los psicólogos en los equipos de atención primaria, como recurso fundamental para desmedicalizar la atención que recibe la ciuda danía.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Crearemos centros integrales de atención pediátrica donde se abordarán los trastornos infantiles y juveniles",
+   "tituloFrase": "Crearemos centros integrales de atención pediátrica donde se abordarán los trastornos infantiles y juveniles",
+   "texto": "En estos centros integraremos los de desarrollo infantil y atención temprana y las unidades de neurorrehabilita ción infantil. Pondremos orden en el ámbito de la atención al autismo.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Reorientaremos la atención a la salud mental hacia un modelo organizativo y de provisión de servicios más comunitario…",
+   "tituloFrase": "Reorientaremos la atención a la salud mental hacia un modelo organizativo y de provisión de servicios más comunitario…",
+   "texto": "Reorientaremos la atención a la salud mental hacia un modelo organizativo y de provisión de servicios más comunitario, equitativo, mejor coordinado, mejor gobernado, accesible, de calidad, eficaz y eficiente.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Continuaremos con la reversión de los servicios y la recuperación de las concesiones administrativas de departamentos…",
+   "tituloFrase": "Continuaremos con la reversión de los servicios y la recuperación de las concesiones administrativas de departamentos…",
+   "texto": "Continuaremos con la reversión de los servicios y la recuperación de las concesiones administrativas de departamentos sanitarios privatizadas, para garantizar un servicio público y de calidad.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Estudiaremos la ampliación de las prestaciones sanitarias a ámbitos como son odontología, nutrición, podología, prótesis…",
+   "tituloFrase": "Estudiaremos la ampliación de las prestaciones sanitarias a ámbitos como son odontología, nutrición, podología, prótesis…",
+   "texto": "Estudiaremos la ampliación de las prestaciones sanitarias a ámbitos como son odontología, nutrición, podología, prótesis, psicología, fisioterapia, estomatología y otras disciplinas de las ciencias de la salud.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Garantizaremos el derecho de las mujeres a elegir el hospital en el que serán atendidas durante el parto y a ser…",
+   "tituloFrase": "Garantizaremos el derecho de las mujeres a elegir el hospital en el que serán atendidas durante el parto y a ser…",
+   "texto": "Garantizaremos el derecho de las mujeres a elegir el hospital en el que serán atendidas durante el parto y a ser informadas de todas las intervenci ones sanitarias que se les propongan.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Propondremos en el Congreso la promulgación de la Ley de Muerte Digna y de Atención Sanitaria al Final de la Vida",
+   "tituloFrase": "Propondremos en el Congreso la promulgación de la Ley de Muerte Digna y de Atención Sanitaria al Final de la Vida",
+   "texto": "",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Impulsaremos una política decidida de prevención y detección de las infec ciones de transmisión sexual, con la…",
+   "tituloFrase": "Impulsaremos una política decidida de prevención y detección de las infec ciones de transmisión sexual, con la…",
+   "texto": "Impulsaremos una política decidida de prevención y detección de las infec ciones de transmisión sexual, con la multiplicación de recursos de atención y la implementación de las pruebas rápidas.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 3,
+   "seccion": "3.1",
+   "subapartado": null,
+   "pagina": 6,
+   "titulo": "Pondremos en marcha medidas específicas para la prevención de la ludopatía y restringiremos la publicidad del juego en…",
+   "tituloFrase": "Pondremos en marcha medidas específicas para la prevención de la ludopatía y restringiremos la publicidad del juego en…",
+   "texto": "Pondremos en marcha medidas específicas para la prevención de la ludopatía y restringiremos la publicidad del juego en línea, y regularemos la instalación y el funcionamiento de las casas de apuestas.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Aumentaremos la oferta pública de Educación Infantil del nivel 2-3 años en centros públicos de educación infantil y…",
+   "tituloFrase": "Aumentaremos la oferta pública de Educación Infantil del nivel 2-3 años en centros públicos de educación infantil y…",
+   "texto": "Aumentaremos la oferta pública de Educación Infantil del nivel 2-3 años en centros públicos de educación infantil y primaria y seguiremos ampliando la oferta gratuita de plazas 0-3 en las escuelas infantiles en todo el territorio.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Seguiremos bajando la ratio en todos los niveles y enseñanzas y recupera remos la jornada lectiva del profesorado de 18…",
+   "tituloFrase": "Seguiremos bajando la ratio en todos los niveles y enseñanzas y recupera remos la jornada lectiva del profesorado de 18…",
+   "texto": "Seguiremos bajando la ratio en todos los niveles y enseñanzas y recupera remos la jornada lectiva del profesorado de 18 horas de docencia directa en enseñanza secundaria y bachillerato y de 23 horas en enseñanza infantil y primaria. Así mismo, impulsaremos la mejora continuada de las condiciones económicas y laborales de los equipos docentes valencianos.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Haremos gratuitos los comedores escolares durante la legislatura, con un proyecto integral como espacio de socialización…",
+   "tituloFrase": "Haremos gratuitos los comedores escolares durante la legislatura, con un proyecto integral como espacio de socialización…",
+   "texto": "Haremos gratuitos los comedores escolares durante la legislatura, con un proyecto integral como espacio de socialización en igualdad, donde se fomente una alimentación saludable, sostenible y de proximidad, que, además, potencie el producto de proximidad y ecológico.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Durante la legislatura",
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Seguiremos aumentando las plazas de profesorado generalista y específico y mejoraremos la gestión del personal, asumiendo…",
+   "tituloFrase": "Seguiremos aumentando las plazas de profesorado generalista y específico y mejoraremos la gestión del personal, asumiendo…",
+   "texto": "Seguiremos aumentando las plazas de profesorado generalista y específico y mejoraremos la gestión del personal, asumiendo la Conselleria compe tente en educación la gestión de aquellos profesionales que trabajen en los centros educativos y que ahora dependen de la Conselleria de Justicia.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Profundizaremos en el programa de oferta rural: un pueblo, una escuela",
+   "tituloFrase": "Profundizaremos en el programa de oferta rural: un pueblo, una escuela",
+   "texto": "Potenciaremos equipos docentes que dan continuidad a los proyectos educativos en coherencia con el medio, de forma que la escuela rural sea también un núcleo de irradiación de cultura y un espacio de socialización del municipio. Garantizaremos el servicio de transporte escolar en las zonas rurales. Facilitaremos la agrupación de centros rurales y los dotaremos de los recursos necesarios que les faciliten la organización de acuerdo con su singularidad.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Integraremos las áreas de formación profesional y de empleo para contribuir al cambio de modelo productivo, mejorar la…",
+   "tituloFrase": "Integraremos las áreas de formación profesional y de empleo para contribuir al cambio de modelo productivo, mejorar la…",
+   "texto": "Integraremos las áreas de formación profesional y de empleo para contribuir al cambio de modelo productivo, mejorar la empleabilidad de la gente, la ca lidad del trabajo y para que el mundo empresarial valenciano pueda contar con más personal cualificado. La formación profesional del alumnado estará en consonancia con las necesidades de nuestras empresas y aprovechare mos de forma más eficiente todos los recursos de formación.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia",
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Después de haber doblado el presupuesto en becas universitarias durante la pasada legislatura, pondremos en marcha un…",
+   "tituloFrase": "Después de haber doblado el presupuesto en becas universitarias durante la pasada legislatura, pondremos en marcha un…",
+   "texto": "Después de haber doblado el presupuesto en becas universitarias durante la pasada legislatura, pondremos en marcha un nuevo sistema de tasas universitarias relacionado directamente con los ingresos de forma pro gresiva, tanto para títulos de grado como para títulos de máster, de forma que ninguna persona tenga que renunciar a los estudios universitarios por razones económicas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 4,
+   "seccion": "4.1",
+   "subapartado": null,
+   "pagina": 7,
+   "titulo": "Pondremos en marcha un Instituto Valenciano de la Investigación y Estudios Avanzados para sacar adelante nuevas fórmulas…",
+   "tituloFrase": "Pondremos en marcha un Instituto Valenciano de la Investigación y Estudios Avanzados para sacar adelante nuevas fórmulas…",
+   "texto": "Pondremos en marcha un Instituto Valenciano de la Investigación y Estudios Avanzados para sacar adelante nuevas fórmulas que nos permitan competir en igualdad con otros sistemas de investigación, mediante la colaboración con las universidades valencianas y la contratación indefinida de los inves tigadores que se hayan beneficiado del programa GENT, que aportarán un mayor retorno a la sociedad valenciana.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Crearemos la campaña “Elige un libro” para impulsar los hábitos de lectura a través de las librerías: regalaremos un…",
+   "tituloFrase": "Crearemos la campaña “Elige un libro” para impulsar los hábitos de lectura a través de las librerías: regalaremos un…",
+   "texto": "Crearemos la campaña “Elige un libro” para impulsar los hábitos de lectura a través de las librerías: regalaremos un libro a cada niño/a al cumplir 6 años y profundizaremos en el plan de fomento del libro y la lectura que ya hemos iniciado.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 39,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Impulsaremos una plaza virtual de encuentro (Market Place) entre creativos de contenidos, productores de contenidos y…",
+   "tituloFrase": "Impulsaremos una plaza virtual de encuentro (Market Place) entre creativos de contenidos, productores de contenidos y…",
+   "texto": "Impulsaremos una plaza virtual de encuentro (Market Place) entre creativos de contenidos, productores de contenidos y exhibidores de contenidos para intercambiar talentos, contenidos, conocimientos y know-how.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Elaboraremos la Ley de las Artes Escénicas Valencianas que impulsará la formación y el acompañamiento para compañías de…",
+   "tituloFrase": "Elaboraremos la Ley de las Artes Escénicas Valencianas que impulsará la formación y el acompañamiento para compañías de…",
+   "texto": "Elaboraremos la Ley de las Artes Escénicas Valencianas que impulsará la formación y el acompañamiento para compañías de artes escénicas en cuestiones relativas a mecenazgo, gestión, comunicación e internacio nalización; crearemos centros de referencia escénica como espacios de investigación y experimentación de las nuevas dramaturgias; promoveremos nuevas relaciones para consolidar programas de residencia, movilidad e intercambio con otros centros territoriales del mundo, y estableceremos un programa plurianual de ayudas.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 41,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Crearemos espacios culturales en las ciudades de Alicante y Castelló si guiendo el modelo de éxito del Centre de Cultura…",
+   "tituloFrase": "Crearemos espacios culturales en las ciudades de Alicante y Castelló si guiendo el modelo de éxito del Centre de Cultura…",
+   "texto": "Crearemos espacios culturales en las ciudades de Alicante y Castelló si guiendo el modelo de éxito del Centre de Cultura Contemporània del Carme (CCCC), situado en València, como universos de promoción, producción, investigación y residencia cultural.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 42,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Impulsaremos, en colaboración con los ayuntamientos, el programa Patrimonio Edificante",
+   "tituloFrase": "Impulsaremos, en colaboración con los ayuntamientos, el programa Patrimonio Edificante",
+   "texto": "Para ello delegaremos las competencias necesarias y dotaremos económicamente a los ayuntamientos valencianos que se adhieran al plan, para impulsar el patrimonio cultural valenciano en todo el territorio.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 43,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Aprobaremos el Estatuto de la Música para dar respuesta a la falta de adecuación de la reglamentación existente en…",
+   "tituloFrase": "Aprobaremos el Estatuto de la Música para dar respuesta a la falta de adecuación de la reglamentación existente en…",
+   "texto": "Aprobaremos el Estatuto de la Música para dar respuesta a la falta de adecuación de la reglamentación existente en materia laboral y jurídica, así como a las necesidades de las distintas profesiones de la música valencia na.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 44,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Crearemos un Centro de Alto Rendimiento Deportivo en el territorio valenci ano",
+   "tituloFrase": "Crearemos un Centro de Alto Rendimiento Deportivo en el territorio valenci ano",
+   "texto": "",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 45,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Pondremos en marcha el Plan Estratégico del Deporte en el que se ha estado trabajando y redactando con la participación…",
+   "tituloFrase": "Pondremos en marcha el Plan Estratégico del Deporte en el que se ha estado trabajando y redactando con la participación…",
+   "texto": "Pondremos en marcha el Plan Estratégico del Deporte en el que se ha estado trabajando y redactando con la participación del sector durante esta legislatura.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 46,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Crearemos un programa de asesoramiento y de atención a deportistas de élite no profesionales y exprofesionales, tanto en…",
+   "tituloFrase": "Crearemos un programa de asesoramiento y de atención a deportistas de élite no profesionales y exprofesionales, tanto en…",
+   "texto": "Crearemos un programa de asesoramiento y de atención a deportistas de élite no profesionales y exprofesionales, tanto en lo relativo a la vertiente académica y formativa como a la inserción laboral, durante su trayectoria deportiva y los años posteriores.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 47,
+   "bloque": 5,
+   "seccion": "5.1",
+   "subapartado": null,
+   "pagina": 8,
+   "titulo": "Aumentaremos las ayudas a la construcción y reforma de infraestructuras deportivas municipales establecidas en la actual…",
+   "tituloFrase": "Aumentaremos las ayudas a la construcción y reforma de infraestructuras deportivas municipales establecidas en la actual…",
+   "texto": "Aumentaremos las ayudas a la construcción y reforma de infraestructuras deportivas municipales establecidas en la actual legislatura.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 48,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Elaboraremos una Ley Valenciana de Empleo que estructure todo el sistema de agentes e instituciones que intervienen en…",
+   "tituloFrase": "Elaboraremos una Ley Valenciana de Empleo que estructure todo el sistema de agentes e instituciones que intervienen en…",
+   "texto": "Elaboraremos una Ley Valenciana de Empleo que estructure todo el sistema de agentes e instituciones que intervienen en materia de políticas de empleo y desarrollo territorial.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 49,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Propondremos el establecimiento, a nivel estatal, de la jornada laboral de 32 horas como instrumento para la creación de…",
+   "tituloFrase": "Propondremos el establecimiento, a nivel estatal, de la jornada laboral de 32 horas como instrumento para la creación de…",
+   "texto": "Propondremos el establecimiento, a nivel estatal, de la jornada laboral de 32 horas como instrumento para la creación de empleo. Mientras tanto, desde la Generalitat pondremos en marcha un programa de ayudas para empresas que quieran, voluntariamente, reducir su jornada laboral, manteniendo los salarios y creando nuevos puestos de trabajo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Propondremos el establecimiento, a nivel estatal, de la jornada laboral de 32 horas como instrumento para la creación de empleo."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 50,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Trabajaremos contra la precariedad mediante ayudas y programas especí ficos que subvencionen la contratación estable y de…",
+   "tituloFrase": "Trabajaremos contra la precariedad mediante ayudas y programas especí ficos que subvencionen la contratación estable y de…",
+   "texto": "Trabajaremos contra la precariedad mediante ayudas y programas especí ficos que subvencionen la contratación estable y de calidad.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 51,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Impulsaremos un programa de control y sanciones para evitar las horas extra no remuneradas",
+   "tituloFrase": "Impulsaremos un programa de control y sanciones para evitar las horas extra no remuneradas",
+   "texto": "",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 52,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Incidiremos en la incorporación de la perspectiva de género en todos los programas de empleo como herramienta para…",
+   "tituloFrase": "Incidiremos en la incorporación de la perspectiva de género en todos los programas de empleo como herramienta para…",
+   "texto": "Incidiremos en la incorporación de la perspectiva de género en todos los programas de empleo como herramienta para facilitar la inclusión sociola boral de las mujeres.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 53,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Intensificaremos las campañas de inspección y prevención de la economía irregular, principalmente en aquellos sectores…",
+   "tituloFrase": "Intensificaremos las campañas de inspección y prevención de la economía irregular, principalmente en aquellos sectores…",
+   "texto": "Intensificaremos las campañas de inspección y prevención de la economía irregular, principalmente en aquellos sectores con más incidencia y en los que las mujeres se ven más afectadas. Introduciremos sesiones formativas en derechos laborales dirigidas al alumnado de las últimas etapas obligato rias.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "mujeres",
+    "infancia"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 54,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Derogaremos las reformas laborales desarrolladas por los gobiernos del PP y el PSOE, y promoveremos un nuevo marco…",
+   "tituloFrase": "Derogaremos las reformas laborales desarrolladas por los gobiernos del PP y el PSOE, y promoveremos un nuevo marco…",
+   "texto": "Derogaremos las reformas laborales desarrolladas por los gobiernos del PP y el PSOE, y promoveremos un nuevo marco laboral que recupere los derec hos de las personas trabajadoras para impulsar una economía sostenible.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "Reformas laborales del PP y del PSOE"
+  },
+  {
+   "n": 55,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Impulsaremos políticas de reconocimiento de los derechos de las personas trabajadoras del hogar, exigiendo la…",
+   "tituloFrase": "Impulsaremos políticas de reconocimiento de los derechos de las personas trabajadoras del hogar, exigiendo la…",
+   "texto": "Impulsaremos políticas de reconocimiento de los derechos de las personas trabajadoras del hogar, exigiendo la ratificación del Convenio 189 de la Organización Internacional del Trabajo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 56,
+   "bloque": 6,
+   "seccion": "6.1",
+   "subapartado": null,
+   "pagina": 9,
+   "titulo": "Exigiremos el traspaso de la inspección de trabajo a aquellas comunidades autónomas que lo pidan, con el establecimiento…",
+   "tituloFrase": "Exigiremos el traspaso de la inspección de trabajo a aquellas comunidades autónomas que lo pidan, con el establecimiento…",
+   "texto": "Exigiremos el traspaso de la inspección de trabajo a aquellas comunidades autónomas que lo pidan, con el establecimiento de mecanismos de coordi nación en el ámbito estatal.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 57,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Aprobaremos una nueva Ley de Protección de Espacios Naturales para desarrollar y adaptar a la realidad valenciana la…",
+   "tituloFrase": "Aprobaremos una nueva Ley de Protección de Espacios Naturales para desarrollar y adaptar a la realidad valenciana la…",
+   "texto": "Aprobaremos una nueva Ley de Protección de Espacios Naturales para desarrollar y adaptar a la realidad valenciana la normativa europea y estatal vigente en materia de patrimonio natural, biodiversidad, conservación de los ecosistemas acuáticos y espacios protegidos por sus altos valores ecoló gicos.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 58,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Ampliaremos la red de espacios naturales protegidos de la Comunidad Valenciana con la creación de los parques naturales…",
+   "tituloFrase": "Ampliaremos la red de espacios naturales protegidos de la Comunidad Valenciana con la creación de los parques naturales…",
+   "texto": "Ampliaremos la red de espacios naturales protegidos de la Comunidad Valenciana con la creación de los parques naturales de El Caroig, de Aitana y de Serra Escalona, e impulsaremos la declaración del Parque Natural de la Albufera como Reserva de la Biosfera en colaboración con las diversas administraciones públicas, los actores sociales, económicos y ambientales y las poblaciones involucradas en estos espacios naturales.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 59,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Fortaleceremos el despliegue y la aplicación de las Líneas Estratégicas para la Prevención de Incendios Forestales, así…",
+   "tituloFrase": "Fortaleceremos el despliegue y la aplicación de las Líneas Estratégicas para la Prevención de Incendios Forestales, así…",
+   "texto": "Fortaleceremos el despliegue y la aplicación de las Líneas Estratégicas para la Prevención de Incendios Forestales, así como la colaboración y coordina ción entre administraciones para la prevención y la extinción de incendios forestales, y reforzaremos la implementación de los planes municipales de prevención de incendios forestales.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 60,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Pondremos en marcha un Fondo Forestal Valenciano como instrumento para que los propietarios y los municipios que…",
+   "tituloFrase": "Pondremos en marcha un Fondo Forestal Valenciano como instrumento para que los propietarios y los municipios que…",
+   "texto": "Pondremos en marcha un Fondo Forestal Valenciano como instrumento para que los propietarios y los municipios que gestionan sus bosques de manera sostenible reciban una compensación que incentive estas prácticas y que reconozca aquello que los terrenos forestales ofrecen a la sociedad.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 61,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Desplegaremos el nuevo Plan Integral de Residuos, una política de gestión de residuos coordinada entre las…",
+   "tituloFrase": "Desplegaremos el nuevo Plan Integral de Residuos, una política de gestión de residuos coordinada entre las…",
+   "texto": "Desplegaremos el nuevo Plan Integral de Residuos, una política de gestión de residuos coordinada entre las administraciones, transparente e inte grada, basada en la reducción, la reutilización, la recogida selectiva y el reciclaje y la valorización de los materiales.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 62,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Exigiremos al Gobierno central un calendario de cierre definitivo de la central nuclear de Cofrents al final de la actual…",
+   "tituloFrase": "Exigiremos al Gobierno central un calendario de cierre definitivo de la central nuclear de Cofrents al final de la actual…",
+   "texto": "Exigiremos al Gobierno central un calendario de cierre definitivo de la central nuclear de Cofrents al final de la actual prórroga de funcionamien to, en marzo de 2021; así como la elaboración de un plan de contingencia social y económica del área de influencia socioeconómica de la central y del abastecimiento eléctrico postcierre .",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 63,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Elaboraremos una Ley de Transición Hidrológica, basada en la aplicación de la Directiva Marco del Agua (DMA) para…",
+   "tituloFrase": "Elaboraremos una Ley de Transición Hidrológica, basada en la aplicación de la Directiva Marco del Agua (DMA) para…",
+   "texto": "Elaboraremos una Ley de Transición Hidrológica, basada en la aplicación de la Directiva Marco del Agua (DMA) para recuperar y conservar el buen estado de los ríos, acuíferos, lagos, estuarios y aguas costeras; para garantizar el uso sostenible del agua en cada cuenca; para garantizar la aplicación de medidas de mitigación y adaptación a los efectos del cambio climático; y para reconocer y garantizar el ejercicio del derecho humano esencial de acceso al agua potable y el saneamiento a todas las personas.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 64,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Finalizaremos las obras complementarias en el trasvase Júcar-Vinalopó para permitir la plena operatividad de esta…",
+   "tituloFrase": "Finalizaremos las obras complementarias en el trasvase Júcar-Vinalopó para permitir la plena operatividad de esta…",
+   "texto": "Finalizaremos las obras complementarias en el trasvase Júcar-Vinalopó para permitir la plena operatividad de esta infraestructura con el fin de satisfacer los usos agrarios del Vinalopó y revertir la sobreexplotación de los acuíferos.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 65,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 10,
+   "titulo": "Promoveremos que desde las confederaciones hidrográficas se elaboren planes de recuperación ecológica, socioeconómica y…",
+   "tituloFrase": "Promoveremos que desde las confederaciones hidrográficas se elaboren planes de recuperación ecológica, socioeconómica y…",
+   "texto": "Promoveremos que desde las confederaciones hidrográficas se elaboren planes de recuperación ecológica, socioeconómica y patrimonial de las prin cipales cuencas fluviales que atraviesan el País Valenciano empezando por las cuencas del Júcar, Vinalopó, Segura, Turia, Palancia, Millares y Serpis, en colaboración con las autoridades autonómicas y municipales, contando con la participación de la población y de todas las partes interesadas.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 66,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Aprobaremos una ley para garantizar la dignidad y el bienestar animal",
+   "tituloFrase": "Aprobaremos una ley para garantizar la dignidad y el bienestar animal",
+   "texto": "Apoyaremos a las entidades locales para los planes de esterilización felina y la atención de los animales abandonados con sacrificio cero, en colabora ción con las asociaciones protectoras de animales.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 67,
+   "bloque": 7,
+   "seccion": "7.1",
+   "subapartado": null,
+   "pagina": 11,
+   "titulo": "Promoveremos la reducción del IVA de los servicios veterinarios",
+   "tituloFrase": "Promoveremos la reducción del IVA de los servicios veterinarios",
+   "texto": "",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 68,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Desplegaremos intensamente la nueva Ley de Urbanismo para promover un modelo territorial al servicio de las personas, que…",
+   "tituloFrase": "Desplegaremos intensamente la nueva Ley de Urbanismo para promover un modelo territorial al servicio de las personas, que…",
+   "texto": "Desplegaremos intensamente la nueva Ley de Urbanismo para promover un modelo territorial al servicio de las personas, que nos permita un futuro sostenible y que no deprede el medio ni especule con el suelo.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 69,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Adaptaremos las ciudades y pueblos al cambio climático, con el estudio de su funcionamiento bioclimático, y diseñaremos…",
+   "tituloFrase": "Adaptaremos las ciudades y pueblos al cambio climático, con el estudio de su funcionamiento bioclimático, y diseñaremos…",
+   "texto": "Adaptaremos las ciudades y pueblos al cambio climático, con el estudio de su funcionamiento bioclimático, y diseñaremos programas de reintroduc ción de arbolado y espacios verdes ajardinados en las ciudades, con el fin de mitigar el efecto isla de calor.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 70,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Impulsaremos en el Estado la promulgación de leyes de protección del terri torio, siguiendo la filosofía de las ya…",
+   "tituloFrase": "Impulsaremos en el Estado la promulgación de leyes de protección del terri torio, siguiendo la filosofía de las ya…",
+   "texto": "Impulsaremos en el Estado la promulgación de leyes de protección del terri torio, siguiendo la filosofía de las ya promulgadas en las Corts Valencianes.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 71,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Impulsaremos la reforma de la Ley 7/1985 Reguladora de Bases del Régimen Local y el resto de normativa en materia de…",
+   "tituloFrase": "Impulsaremos la reforma de la Ley 7/1985 Reguladora de Bases del Régimen Local y el resto de normativa en materia de…",
+   "texto": "Impulsaremos la reforma de la Ley 7/1985 Reguladora de Bases del Régimen Local y el resto de normativa en materia de régimen local para permitir que las comunidades autónomas puedan eliminar las diputaciones provinci ales y diseñar su propia estructura de gobierno territorial. Mientras tanto, continuaremos trabajando en la coordinación y vaciado de competencias de las diputaciones y promoveremos la agrupación de entidades locales, como las comarcas, mancomunidades o áreas metropolitanas, priorizando la proximidad a la ciudadanía en la toma de decisiones y la eficiencia en la prestación de servicios.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 72,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Desarrollaremos una Estrategia Valenciana de Desarrollo Rural Sostenible con el objetivo de revertir el despoblamiento y…",
+   "tituloFrase": "Desarrollaremos una Estrategia Valenciana de Desarrollo Rural Sostenible con el objetivo de revertir el despoblamiento y…",
+   "texto": "Desarrollaremos una Estrategia Valenciana de Desarrollo Rural Sostenible con el objetivo de revertir el despoblamiento y mejorar la calidad de vida de las personas que viven en las zonas rurales; incrementando las rentas y puestos de trabajo, fomentando el trabajo autónomo, la creación de pymes y cooperativas y el teletrabajo; promoviendo actividades económicas sostenibles y nuevas actividades innovadoras y de bajo impacto territorial; incorporando incentivos fiscales y económicos y mejorando las dotaciones y servicios públicos, de comunicación y financieros.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 73,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Crearemos un fondo específico para promover el desarrollo rural integral gestionado desde la Agencia Valenciana de…",
+   "tituloFrase": "Crearemos un fondo específico para promover el desarrollo rural integral gestionado desde la Agencia Valenciana de…",
+   "texto": "Crearemos un fondo específico para promover el desarrollo rural integral gestionado desde la Agencia Valenciana de Promoción Rural y Lucha contra el Despoblamiento.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 74,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Impulsaremos la Ley de Servicios Sociales en el Mundo Rural (sanidad, edu cación, servicios sociales, movilidad y…",
+   "tituloFrase": "Impulsaremos la Ley de Servicios Sociales en el Mundo Rural (sanidad, edu cación, servicios sociales, movilidad y…",
+   "texto": "Impulsaremos la Ley de Servicios Sociales en el Mundo Rural (sanidad, edu cación, servicios sociales, movilidad y conectividad). Es necesario romper con el círculo vicioso de la despoblación invirtiendo en servicios públicos que atraigan población que busca en el entorno rural una mejor forma de vida.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 75,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Avanzaremos decididamente hacia un modelo de movilidad basado en premisas de sostenibilidad, eficiencia energética…",
+   "tituloFrase": "Avanzaremos decididamente hacia un modelo de movilidad basado en premisas de sostenibilidad, eficiencia energética…",
+   "texto": "Avanzaremos decididamente hacia un modelo de movilidad basado en premisas de sostenibilidad, eficiencia energética, integración social, mejora de la seguridad vial y de la salud, dando prioridad al transporte público.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 76,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 12,
+   "titulo": "Abordaremos un nuevo enfoque de las inversiones en infraestructuras de movilidad y transporte, priorizando la mejora de…",
+   "tituloFrase": "Abordaremos un nuevo enfoque de las inversiones en infraestructuras de movilidad y transporte, priorizando la mejora de…",
+   "texto": "Abordaremos un nuevo enfoque de las inversiones en infraestructuras de movilidad y transporte, priorizando la mejora de los servicios de cercanías, de los ferrocarriles regionales, autonómicos, carriles bici, carriles bus y VAO de acceso a las ciudades, así como en las infraestructuras que permitan la rápida electrificación del transporte.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 77,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Exigiremos al Estado una inversión adecuada para dignificar las infraestruc turas en nuestro territorio, con especial…",
+   "tituloFrase": "Exigiremos al Estado una inversión adecuada para dignificar las infraestruc turas en nuestro territorio, con especial…",
+   "texto": "Exigiremos al Estado una inversión adecuada para dignificar las infraestruc turas en nuestro territorio, con especial hincapié a la red de cercanías, el corredor mediterráneo, el tren Gandia-Dénia, las mejoras de la vía Xàtiva-Al coi, la doble línea ferroviaria allí donde todavía no haya y el túnel pasante en la ciudad de València.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 78,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Impulsaremos el traspaso a la Generalitat de las competencias del tren de cercanías y de todos los transportes que operan…",
+   "tituloFrase": "Impulsaremos el traspaso a la Generalitat de las competencias del tren de cercanías y de todos los transportes que operan…",
+   "texto": "Impulsaremos el traspaso a la Generalitat de las competencias del tren de cercanías y de todos los transportes que operan con red autonómica. Pro moveremos acuerdos entre comunidades para la potenciación de las líneas que las interconectan (Castilla-La Mancha, Aragón, Cataluña, Murcia). El traspaso deberá ir acompañado de un plan de inversiones del Estado para la mejora, reparación y modernización de las líneas y el material.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 79,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Exigiremos la gratuidad total de la AP-7 y la adecuación urgente de los accesos en las distintas comarcas",
+   "tituloFrase": "Exigiremos la gratuidad total de la AP-7 y la adecuación urgente de los accesos en las distintas comarcas",
+   "texto": "",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 80,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Mejoraremos el transporte colectivo, priorizando los vehículos de menores emisiones: tranvía, trolebús, autobuses a gas…",
+   "tituloFrase": "Mejoraremos el transporte colectivo, priorizando los vehículos de menores emisiones: tranvía, trolebús, autobuses a gas…",
+   "texto": "Mejoraremos el transporte colectivo, priorizando los vehículos de menores emisiones: tranvía, trolebús, autobuses a gas, híbridos y eléctricos, siempre teniendo en cuenta los criterios de eficiencia y de ajuste a la demanda real.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 81,
+   "bloque": 8,
+   "seccion": "8.1",
+   "subapartado": null,
+   "pagina": 13,
+   "titulo": "Potenciaremos el transporte público en entornos rurales como herramienta de cohesión social y territorial y de lucha…",
+   "tituloFrase": "Potenciaremos el transporte público en entornos rurales como herramienta de cohesión social y territorial y de lucha…",
+   "texto": "Potenciaremos el transporte público en entornos rurales como herramienta de cohesión social y territorial y de lucha contra el despoblamiento.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 82,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "DDesarrollaremos el Plan Estratégico de la Industria Valenciana (PEIV) y lo ampliaremos a nuevos clústeres emergentes y…",
+   "tituloFrase": "DDesarrollaremos el Plan Estratégico de la Industria Valenciana (PEIV) y lo ampliaremos a nuevos clústeres emergentes y…",
+   "texto": "DDesarrollaremos el Plan Estratégico de la Industria Valenciana (PEIV) y lo ampliaremos a nuevos clústeres emergentes y potenciales, sobre los criterios de sostenibilidad, y potenciaremos y pondremos en valor sectores productivos como la ganadería, la química verde, la cultura y el sector audio visual, la artesanía o la prestación de servicios de cuidados.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 83,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Impulsaremos programas específicos para apoyar a las pymes industri ales, que contarán con las necesidades de…",
+   "tituloFrase": "Impulsaremos programas específicos para apoyar a las pymes industri ales, que contarán con las necesidades de…",
+   "texto": "Impulsaremos programas específicos para apoyar a las pymes industri ales, que contarán con las necesidades de financiación productiva y de inversiones, para la transformación digital, la incorporación de I+D+i, la diversificación productiva y la internacionalización. También trabajaremos a nivel estatal para crear un Plan Integral de apoyo especial a las pymes y microempresas, por su importancia para la disminución del desempleo. Facilitaremos el acceso al crédito de las pequeñas empresas que sean económicamente viables.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos",
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 84,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Promoveremos una Ley de Institutos Tecnológicos que dote de estabilidad al sector y de un espacio de colaboración a largo…",
+   "tituloFrase": "Promoveremos una Ley de Institutos Tecnológicos que dote de estabilidad al sector y de un espacio de colaboración a largo…",
+   "texto": "Promoveremos una Ley de Institutos Tecnológicos que dote de estabilidad al sector y de un espacio de colaboración a largo plazo. Crearemos una Escuela de Innovación que ayudará a nuestras pymes a introducir nuevos procesos, nuevas maneras de organizarse y principios de gestión avanzada para que puedan ganar productividad.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 85,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Potenciaremos, en coordinación con las empresas tecnológicas que operan en nuestro territorio, un rápido despliegue de la…",
+   "tituloFrase": "Potenciaremos, en coordinación con las empresas tecnológicas que operan en nuestro territorio, un rápido despliegue de la…",
+   "texto": "Potenciaremos, en coordinación con las empresas tecnológicas que operan en nuestro territorio, un rápido despliegue de la Red 5G y la extensión de su cobertura a todo el territorio, para estar al frente de las regiones de Europa en el impulso a la economía del conocimiento.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 86,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Desarrollaremos la Ley de Gestión, Modernización y Promoción de Áreas Industriales y el Mapa del Suelo Industrial del…",
+   "tituloFrase": "Desarrollaremos la Ley de Gestión, Modernización y Promoción de Áreas Industriales y el Mapa del Suelo Industrial del…",
+   "texto": "Desarrollaremos la Ley de Gestión, Modernización y Promoción de Áreas Industriales y el Mapa del Suelo Industrial del IVACE para la modernización y mejora de los servicios y dotaciones de los polígonos industriales y la generación de un contexto industrial competitivo.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 87,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Fomentaremos las cooperativas y la economía social para impulsar un cam bio en el modelo productivo basado en valores…",
+   "tituloFrase": "Fomentaremos las cooperativas y la economía social para impulsar un cam bio en el modelo productivo basado en valores…",
+   "texto": "Fomentaremos las cooperativas y la economía social para impulsar un cam bio en el modelo productivo basado en valores democráticos, participativos, igualitarios y sostenibles. Promoveremos las fórmulas cooperativas para el emprendimiento y para la recuperación, por parte de los trabajadores y trabajadoras, de empresas en proceso de quiebra.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 88,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Defenderemos los productos industriales propios contra la competencia desleal de los productos extracomunitarios…",
+   "tituloFrase": "Defenderemos los productos industriales propios contra la competencia desleal de los productos extracomunitarios…",
+   "texto": "Defenderemos los productos industriales propios contra la competencia desleal de los productos extracomunitarios, promoviendo una legislación europea adecuada (mayor control de los productos perniciosos y nocivos en el consumo, de los fabricados con trabajo infantil o cuasiesclavitud, de los generadores de contaminación en su producción, etc.), acompañada de medidas que posibiliten su aplicación.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 89,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 14,
+   "titulo": "Pondremos en marcha un programa integral de fomento del emprendimi ento con el objetivo de facilitar un apoyo eficaz a la…",
+   "tituloFrase": "Pondremos en marcha un programa integral de fomento del emprendimi ento con el objetivo de facilitar un apoyo eficaz a la…",
+   "texto": "Pondremos en marcha un programa integral de fomento del emprendimi ento con el objetivo de facilitar un apoyo eficaz a la creación de empresas y crear un entorno más favorable para poner en marcha y desarrollar los proyectos, con instrumentos de asesoramiento y seguimiento en todas las fases de la puesta en marcha y durante los primeros años de vida de la empresa.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 90,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Construiremos un gran acuerdo transversal del Gobierno con la sociedad",
+   "tituloFrase": "Construiremos un gran acuerdo transversal del Gobierno con la sociedad",
+   "texto": "Acuerdo Valenciano para la Transición Energética, para proponer y compartir una hoja de ruta hacia la transición energética con el objetivo de llegar al año 2050 con un 100% de renovables en el sector eléctrico, logrando también capacidad y soberanía para conseguirlo y alinear los otros sectores (transporte, agricultura, industria...) con los objetivos de la UE.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 91,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Apoyaremos al pequeño y mediano comercio a través de los planes de ayudas Avalamos Comercio y Emprendemos Comercio, el…",
+   "tituloFrase": "Apoyaremos al pequeño y mediano comercio a través de los planes de ayudas Avalamos Comercio y Emprendemos Comercio, el…",
+   "texto": "Apoyaremos al pequeño y mediano comercio a través de los planes de ayudas Avalamos Comercio y Emprendemos Comercio, el Plan de Impulso al Comercio Electrónico, la profesionalización del sector comercial a través de la formación y la acreditación de las competencias profesionales y el fomento del consumo del producto de proximidad y tradicional.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 92,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Impulsaremos la Ley Estatal de Regulación de los Horarios Comerciales para favorecer la conciliación familiar y la…",
+   "tituloFrase": "Impulsaremos la Ley Estatal de Regulación de los Horarios Comerciales para favorecer la conciliación familiar y la…",
+   "texto": "Impulsaremos la Ley Estatal de Regulación de los Horarios Comerciales para favorecer la conciliación familiar y la protección del comercio de proximidad.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 93,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Ante la finalización de la concesión en la próxima legislatura, trabajaremos para devolver a la gestión pública directa…",
+   "tituloFrase": "Ante la finalización de la concesión en la próxima legislatura, trabajaremos para devolver a la gestión pública directa…",
+   "texto": "Ante la finalización de la concesión en la próxima legislatura, trabajaremos para devolver a la gestión pública directa el servicio de las Inspecciones Téc nicas de Vehículos (ITV), con la total prioridad de salvaguardar la seguridad vial en las carreteras valencianas, la mejora en la calidad del servicio, la rebaja de las tarifas para las personas usuarias y una gestión transparente y eficiente.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 94,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Colaboraremos con los municipios para que apliquen la nueva Ley de Turismo y regulen y delimiten los recursos turísticos…",
+   "tituloFrase": "Colaboraremos con los municipios para que apliquen la nueva Ley de Turismo y regulen y delimiten los recursos turísticos…",
+   "texto": "Colaboraremos con los municipios para que apliquen la nueva Ley de Turismo y regulen y delimiten los recursos turísticos a través de la ordena ción urbanística; y facilitaremos apoyo técnico, en especial a los municipios pequeños, para elaborar un Plan de Ordenación de los Recursos Turísticos (PORT).",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 95,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Actualizaremos el Registro de Turismo de la Comunidad Valenciana para que la totalidad de los apartamentos turísticos…",
+   "tituloFrase": "Actualizaremos el Registro de Turismo de la Comunidad Valenciana para que la totalidad de los apartamentos turísticos…",
+   "texto": "Actualizaremos el Registro de Turismo de la Comunidad Valenciana para que la totalidad de los apartamentos turísticos cumplan la normativa urbanísti ca municipal y vigilaremos el cumplimiento de la obligación de las platafor mas digitales de alojamiento de hacer constar el número de inscripción en todas las ofertas. Así mismo, aumentaremos la inspección y la lucha contra el intrusismo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 96,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Estudiaremos la creación de un fondo de sostenibilidad turística que ayude a mitigar los efectos negativos sociales y…",
+   "tituloFrase": "Estudiaremos la creación de un fondo de sostenibilidad turística que ayude a mitigar los efectos negativos sociales y…",
+   "texto": "Estudiaremos la creación de un fondo de sostenibilidad turística que ayude a mitigar los efectos negativos sociales y medioambientales que puede producir la presión turística en zonas de máxima afluencia, financiado con figuras fiscales suficientes y proporcionales.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 97,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Mejoraremos las condiciones laborales y la seguridad laboral de los traba jadores y las trabajadoras del sector…",
+   "tituloFrase": "Mejoraremos las condiciones laborales y la seguridad laboral de los traba jadores y las trabajadoras del sector…",
+   "texto": "Mejoraremos las condiciones laborales y la seguridad laboral de los traba jadores y las trabajadoras del sector turístico, en particular de los colectivos que más sufren la precariedad laboral, como las “kellys”, y atenderemos los fenómenos de la externalización de servicios y de los “falsos autónomos”.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 98,
+   "bloque": 9,
+   "seccion": "9.1",
+   "subapartado": null,
+   "pagina": 15,
+   "titulo": "Impulsaremos un Plan de Turismo Rural en comarcas de interior, que apoye las modalidades que más se adecuan al entorno…",
+   "tituloFrase": "Impulsaremos un Plan de Turismo Rural en comarcas de interior, que apoye las modalidades que más se adecuan al entorno…",
+   "texto": "Impulsaremos un Plan de Turismo Rural en comarcas de interior, que apoye las modalidades que más se adecuan al entorno cultural y ambiental, minimizando impactos y creando efectos socioeconómicos sinérgicos con las potencialidades del territorio. Un eje transversal principal del Plan será el empoderamiento de las mujeres en el medio rural, como agente de desarrollo económico y generador de nueva riqueza y de puestos de trabajo en las comarcas rurales.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "mujeres",
+    "rural"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 99,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Impulsaremos la Ley para las Elecciones en el Campo Valenciano y el Consejo Agrario Valenciano, como órgano consultivo de…",
+   "tituloFrase": "Impulsaremos la Ley para las Elecciones en el Campo Valenciano y el Consejo Agrario Valenciano, como órgano consultivo de…",
+   "texto": "Impulsaremos la Ley para las Elecciones en el Campo Valenciano y el Consejo Agrario Valenciano, como órgano consultivo de la Conselleria, con representación de las organizaciones profesionales agrarias más repre sentativas. Además, promoveremos el Consejo Agroalimentario Valenciano: un instrumento de participación y consulta con presencia de las entidades representativas en el ámbito del mundo rural y la cadena alimentaria.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 100,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Mejoraremos el modelo de servicio del sector agrario, mediante la reactiva ción de las oficinas comarcales como oficinas…",
+   "tituloFrase": "Mejoraremos el modelo de servicio del sector agrario, mediante la reactiva ción de las oficinas comarcales como oficinas…",
+   "texto": "Mejoraremos el modelo de servicio del sector agrario, mediante la reactiva ción de las oficinas comarcales como oficinas de atención y promoción del sector primario valenciano, desarrollando un papel impulsor y promotor del sector agroalimentario y del medio rural valenciano.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 101,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Incorporaremos especialistas en materia agraria a la Oficina de la Comuni dad Valenciana en Bruselas, nexo de la…",
+   "tituloFrase": "Incorporaremos especialistas en materia agraria a la Oficina de la Comuni dad Valenciana en Bruselas, nexo de la…",
+   "texto": "Incorporaremos especialistas en materia agraria a la Oficina de la Comuni dad Valenciana en Bruselas, nexo de la Generalitat Valenciana con la UE y los subsectores agrarios valencianos, referencia y vehículo para la vertebra ción de los subsectores agrarios valencianos, con el objeto de articular un lobby valenciano real a las instituciones comunitarias.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 102,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Impulsaremos una estrategia para la industria agroalimentaria valenciana basada en el producto de proximidad, de calidad…",
+   "tituloFrase": "Impulsaremos una estrategia para la industria agroalimentaria valenciana basada en el producto de proximidad, de calidad…",
+   "texto": "Impulsaremos una estrategia para la industria agroalimentaria valenciana basada en el producto de proximidad, de calidad y ecológico, priorizando la financiación de inversiones y/o nuevos proyectos que den valor a la cadena.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 103,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Elaboraremos una Ley Valenciana de Estructuras Comerciales que unifique la legislación actual e incorpore una nueva…",
+   "tituloFrase": "Elaboraremos una Ley Valenciana de Estructuras Comerciales que unifique la legislación actual e incorpore una nueva…",
+   "texto": "Elaboraremos una Ley Valenciana de Estructuras Comerciales que unifique la legislación actual e incorpore una nueva regulación sobre mercados locales y de proximidad, así como medidas de mejora de la competitividad.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 104,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Impulsaremos iniciativas para la conversión de la agricultura de secano y la ganadería extensiva hacia la producción…",
+   "tituloFrase": "Impulsaremos iniciativas para la conversión de la agricultura de secano y la ganadería extensiva hacia la producción…",
+   "texto": "Impulsaremos iniciativas para la conversión de la agricultura de secano y la ganadería extensiva hacia la producción ecológica, que tendrá que con templar medidas económicas y fiscales, medidas de I+D+i y de formación continuada e instrumentos de financiación.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 105,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Implementaremos la Ley de Estructuras Agrarias de la Comunidad Valencia na, que favorecerá la viabilidad y racionalidad…",
+   "tituloFrase": "Implementaremos la Ley de Estructuras Agrarias de la Comunidad Valencia na, que favorecerá la viabilidad y racionalidad…",
+   "texto": "Implementaremos la Ley de Estructuras Agrarias de la Comunidad Valencia na, que favorecerá la viabilidad y racionalidad de las explotaciones agrarias, manteniendo la biodiversidad de los agrosistemas, bienes patrimoniales y todos aquellos factores de diferenciación que vayan en beneficio de la calidad agroalimentaria.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 106,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Promoveremos la Ley de Pastoreo Racional, en la que se reconozca su valor ambiental, con el equilibrio de las cargas…",
+   "tituloFrase": "Promoveremos la Ley de Pastoreo Racional, en la que se reconozca su valor ambiental, con el equilibrio de las cargas…",
+   "texto": "Promoveremos la Ley de Pastoreo Racional, en la que se reconozca su valor ambiental, con el equilibrio de las cargas ganaderas a nuestras montañas, y se garanticen los servicios necesarios para la trashumancia, la transtermi tancia y el pasto.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 107,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Desarrollaremos la Ley de Pesca Marítima y Acuicultura para promover la diversificación de la actividad pesquera, el paro…",
+   "tituloFrase": "Desarrollaremos la Ley de Pesca Marítima y Acuicultura para promover la diversificación de la actividad pesquera, el paro…",
+   "texto": "Desarrollaremos la Ley de Pesca Marítima y Acuicultura para promover la diversificación de la actividad pesquera, el paro biológico y el fomento de la gastronomía y el turismo de este sector primario.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 108,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Presentaremos el Plan Director Citrícola de la Comunidad Valenciana (2019- 2023), con el objetivo de mejorar la posición…",
+   "tituloFrase": "Presentaremos el Plan Director Citrícola de la Comunidad Valenciana (2019- 2023), con el objetivo de mejorar la posición…",
+   "texto": "Presentaremos el Plan Director Citrícola de la Comunidad Valenciana (2019- 2023), con el objetivo de mejorar la posición competitiva de la citricultura valenciana.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 109,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 16,
+   "titulo": "Defenderemos que la agroalimentación quede fuera de los acuerdos comer ciales extracomunitarios para proteger la…",
+   "tituloFrase": "Defenderemos que la agroalimentación quede fuera de los acuerdos comer ciales extracomunitarios para proteger la…",
+   "texto": "Defenderemos que la agroalimentación quede fuera de los acuerdos comer ciales extracomunitarios para proteger la seguridad fitosanitaria y alimenta ria de nuestras producciones, la soberanía alimentaria y el futuro del mundo agrario y su desarrollo rural; así como todos los servicios ecosistémicos que aporta al conjunto de la UE.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 110,
+   "bloque": 10,
+   "seccion": "10.1",
+   "subapartado": null,
+   "pagina": 17,
+   "titulo": "Reclamaremos al Gobierno del Estado que recupere las tasas de inversión presupuestaria para realizar políticas efectivas…",
+   "tituloFrase": "Reclamaremos al Gobierno del Estado que recupere las tasas de inversión presupuestaria para realizar políticas efectivas…",
+   "texto": "Reclamaremos al Gobierno del Estado que recupere las tasas de inversión presupuestaria para realizar políticas efectivas de mantenimiento y defensa de los recursos agrarios, ganaderos, forestales y pesqueros.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 111,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Impulsaremos una Ley de Gobierno Abierto, que abra las puertas de la administración a la ciudadanía, que fomente su…",
+   "tituloFrase": "Impulsaremos una Ley de Gobierno Abierto, que abra las puertas de la administración a la ciudadanía, que fomente su…",
+   "texto": "Impulsaremos una Ley de Gobierno Abierto, que abra las puertas de la administración a la ciudadanía, que fomente su participación en la toma de decisiones y que garantice la transparencia en la gestión del dinero público.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 112,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Tal como hemos hecho en el gobierno valenciano, impulsaremos en el Esta do la aprobación del código ético de buen…",
+   "tituloFrase": "Tal como hemos hecho en el gobierno valenciano, impulsaremos en el Esta do la aprobación del código ético de buen…",
+   "texto": "Tal como hemos hecho en el gobierno valenciano, impulsaremos en el Esta do la aprobación del código ético de buen gobierno y también la regulación de la actividad de los lobbies o grupos de presión, garantizando la transpa rencia en la participación de los grupos de interés en la toma de decisiones de políticas públicas y en la elaboración de proyectos normativos, siempre de acuerdo con los principios de legalidad, publicidad, transparencia, rendi ción de cuentas y responsabilidad en la gestión pública.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 113,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Pondremos en marcha una unidad de los servicios jurídicos de la Generalitat para recuperar el dinero robado por las…",
+   "tituloFrase": "Pondremos en marcha una unidad de los servicios jurídicos de la Generalitat para recuperar el dinero robado por las…",
+   "texto": "Pondremos en marcha una unidad de los servicios jurídicos de la Generalitat para recuperar el dinero robado por las tramas de corrupción.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 114,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Potenciaremos los sistemas de alerta para detectar posibles irregularida des en cualquier procedimiento de contratación…",
+   "tituloFrase": "Potenciaremos los sistemas de alerta para detectar posibles irregularida des en cualquier procedimiento de contratación…",
+   "texto": "Potenciaremos los sistemas de alerta para detectar posibles irregularida des en cualquier procedimiento de contratación pública, e impulsaremos estas mismas medidas en la Administración Central del Estado. También dotaremos de un nuevo impulso a la Agencia de Prevención y Lucha contra el Fraude y la Corrupción de la Comunidad Valenciana.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 115,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Desplegaremos la Ley Valenciana de Fomento de la Responsabilidad Social para garantizar que se incluyan cláusulas éticas…",
+   "tituloFrase": "Desplegaremos la Ley Valenciana de Fomento de la Responsabilidad Social para garantizar que se incluyan cláusulas éticas…",
+   "texto": "Desplegaremos la Ley Valenciana de Fomento de la Responsabilidad Social para garantizar que se incluyan cláusulas éticas y sociales en la contrata ción y las subvenciones públicas a empresas y entidades.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 116,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Plantearemos las reformas legales necesarias para garantizar el recono cimiento de la capacidad de la Generalitat…",
+   "tituloFrase": "Plantearemos las reformas legales necesarias para garantizar el recono cimiento de la capacidad de la Generalitat…",
+   "texto": "Plantearemos las reformas legales necesarias para garantizar el recono cimiento de la capacidad de la Generalitat Valenciana de legislar sobre el Derecho Civil propio, sin interferencias por parte del Estado, tal como reconoce el Estatuto de Autonomía.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 117,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Volveremos a proponer una reforma de la Ley Electoral Valenciana para hacerla más democrática, más moderna y más…",
+   "tituloFrase": "Volveremos a proponer una reforma de la Ley Electoral Valenciana para hacerla más democrática, más moderna y más…",
+   "texto": "Volveremos a proponer una reforma de la Ley Electoral Valenciana para hacerla más democrática, más moderna y más representativa, y acabar con la valla del 5%. Una ley que fomente la paridad entre mujeres y hombres y facilite el voto preferencial a la ciudadanía.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 118,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Impulsaremos el Servicio de Justicia Gratuita como derecho constitucional de la ciudadanía por medio de la dignificación…",
+   "tituloFrase": "Impulsaremos el Servicio de Justicia Gratuita como derecho constitucional de la ciudadanía por medio de la dignificación…",
+   "texto": "Impulsaremos el Servicio de Justicia Gratuita como derecho constitucional de la ciudadanía por medio de la dignificación del trabajo de los letrados, unas retribuciones dignas y una formación continua.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 119,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Democratizaremos el sistema de acceso a la carrera judicial y fiscal con un sistema de becas que premie la capacidad y no…",
+   "tituloFrase": "Democratizaremos el sistema de acceso a la carrera judicial y fiscal con un sistema de becas que premie la capacidad y no…",
+   "texto": "Democratizaremos el sistema de acceso a la carrera judicial y fiscal con un sistema de becas que premie la capacidad y no la situación económica de la persona aspirante.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 120,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Garantizaremos que la formación especializada en materia de género sea obligatoria y evaluable en las oposiciones a…",
+   "tituloFrase": "Garantizaremos que la formación especializada en materia de género sea obligatoria y evaluable en las oposiciones a…",
+   "texto": "Garantizaremos que la formación especializada en materia de género sea obligatoria y evaluable en las oposiciones a judicatura, la Escuela Judicial y la formación continua anual, impartida por el Consejo General del Poder Judicial; y también para los jueces y juezas ya en activo.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 121,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 18,
+   "titulo": "Seguiremos desarrollando la Ley Valenciana de Memoria Democrática y por la Convivencia",
+   "tituloFrase": "Seguiremos desarrollando la Ley Valenciana de Memoria Democrática y por la Convivencia",
+   "texto": "En el Estado Español, entre otras iniciativas, se confeccio nará un censo de víctimas y se elaborarán mapas de las zonas del territorio en las cuales se presuma que puedan localizarse restos de víctimas desa parecidas durante la Guerra Civil y la dictadura.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "victimas"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 122,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Garantizaremos que todas las personas sean atendidas por las adminis traciones públicas en igualdad de condiciones en…",
+   "tituloFrase": "Garantizaremos que todas las personas sean atendidas por las adminis traciones públicas en igualdad de condiciones en…",
+   "texto": "Garantizaremos que todas las personas sean atendidas por las adminis traciones públicas en igualdad de condiciones en cualquiera de las lenguas oficiales.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 123,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Impulsaremos una Ley Valenciana de Igualdad de Trato, No Discriminación y Prevención de los Delitos de Odio",
+   "tituloFrase": "Impulsaremos una Ley Valenciana de Igualdad de Trato, No Discriminación y Prevención de los Delitos de Odio",
+   "texto": "",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 124,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Desarrollaremos la Ley Integral del Derecho a Ia Identidad y Expresión de Género y la Ley de Igualdad de las Personas…",
+   "tituloFrase": "Desarrollaremos la Ley Integral del Derecho a Ia Identidad y Expresión de Género y la Ley de Igualdad de las Personas…",
+   "texto": "Desarrollaremos la Ley Integral del Derecho a Ia Identidad y Expresión de Género y la Ley de Igualdad de las Personas LGTBI y velaremos por su cum plimiento. Así mismo, impulsaremos una ley estatal para el pleno reconoci miento de los derechos LGTBI.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 125,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Derogaremos la Ley de Protección de la Seguridad Ciudadana, conocida como Ley Mordaza, porque es una norma lesiva para la…",
+   "tituloFrase": "Derogaremos la Ley de Protección de la Seguridad Ciudadana, conocida como Ley Mordaza, porque es una norma lesiva para la…",
+   "texto": "Derogaremos la Ley de Protección de la Seguridad Ciudadana, conocida como Ley Mordaza, porque es una norma lesiva para la libertad de expresión y otros derechos ciudadanos.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": "Ley Mordaza"
+  },
+  {
+   "n": 126,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Impulsaremos la Ley Valenciana de Diversidad Familiar y Apoyo a las Familias",
+   "tituloFrase": "Impulsaremos la Ley Valenciana de Diversidad Familiar y Apoyo a las Familias",
+   "texto": "",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 127,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Promoveremos un pacto por unos nuevos usos del tiempo, basado en la corresponsabilidad y el fomento de la crianza…",
+   "tituloFrase": "Promoveremos un pacto por unos nuevos usos del tiempo, basado en la corresponsabilidad y el fomento de la crianza…",
+   "texto": "Promoveremos un pacto por unos nuevos usos del tiempo, basado en la corresponsabilidad y el fomento de la crianza familiar, la redistribución del trabajo, el reconocimiento del ocio educativo y el respeto hacia nuestro medio ambiente.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 128,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Crearemos la Oficina Valenciana de Personas Refugiadas como servicio de atención a las personas refugiadas y solicitantes…",
+   "tituloFrase": "Crearemos la Oficina Valenciana de Personas Refugiadas como servicio de atención a las personas refugiadas y solicitantes…",
+   "texto": "Crearemos la Oficina Valenciana de Personas Refugiadas como servicio de atención a las personas refugiadas y solicitantes de asilo, con asesoramien to legal y acompañamiento en su inclusión en la sociedad valenciana.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 129,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Exigiremos el cierre inmediato de los CIE, así como una política migratoria más solidaria, que incluya el cumplimiento de…",
+   "tituloFrase": "Exigiremos el cierre inmediato de los CIE, así como una política migratoria más solidaria, que incluya el cumplimiento de…",
+   "texto": "Exigiremos el cierre inmediato de los CIE, así como una política migratoria más solidaria, que incluya el cumplimiento de las cifras de acogida de personas refugiadas aprobadas internacionalmente.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Inmediato",
+   "deroga": null
+  },
+  {
+   "n": 130,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Daremos preferencia a la titularidad pública y la gestión directa de todos los servicios públicos, mejoraremos la gestión…",
+   "tituloFrase": "Daremos preferencia a la titularidad pública y la gestión directa de todos los servicios públicos, mejoraremos la gestión…",
+   "texto": "Daremos preferencia a la titularidad pública y la gestión directa de todos los servicios públicos, mejoraremos la gestión de los instrumentos de Derec ho Público (contratos públicos, gestión presupuestaria, procedimientos administrativos) e implantaremos mecanismos evaluadores de la eficacia de la actividad administrativa y de los servicios públicos, y de sistemas de exigencia de responsabilidades a los gestores y gestoras.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 131,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Asesoraremos y apoyaremos a los municipios que pongan en marcha procesos de remunicipalización del servicio del agua y…",
+   "tituloFrase": "Asesoraremos y apoyaremos a los municipios que pongan en marcha procesos de remunicipalización del servicio del agua y…",
+   "texto": "Asesoraremos y apoyaremos a los municipios que pongan en marcha procesos de remunicipalización del servicio del agua y que apuesten por un modelo energético público.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 132,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Blindaremos el servicio de radio y televisión públicas en el Estatuto de Autonomía para garantizar su independencia, y…",
+   "tituloFrase": "Blindaremos el servicio de radio y televisión públicas en el Estatuto de Autonomía para garantizar su independencia, y…",
+   "texto": "Blindaremos el servicio de radio y televisión públicas en el Estatuto de Autonomía para garantizar su independencia, y continuaremos apoyando la reactivación del sector audiovisual valenciano.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 133,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Trabajaremos por una reforma del Estatuto que amplíe el reconocimiento de derechos de los valencianos y valencianas, en…",
+   "tituloFrase": "Trabajaremos por una reforma del Estatuto que amplíe el reconocimiento de derechos de los valencianos y valencianas, en…",
+   "texto": "Trabajaremos por una reforma del Estatuto que amplíe el reconocimiento de derechos de los valencianos y valencianas, en especial los derechos sociales; que incorpore en las instituciones una visión de la democracia más moderna y participativa y que blinde las competencias que ejerce la Gene ralitat e incorpore otras nuevas, como la gestión de cercanías o la definición de la estructura territorial.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 134,
+   "bloque": 11,
+   "seccion": "11.1",
+   "subapartado": null,
+   "pagina": 19,
+   "titulo": "Realizaremos un estudio de viabilidad para iniciar una transición de las cuentas de la Generalitat hacia bancos y…",
+   "tituloFrase": "Realizaremos un estudio de viabilidad para iniciar una transición de las cuentas de la Generalitat hacia bancos y…",
+   "texto": "Realizaremos un estudio de viabilidad para iniciar una transición de las cuentas de la Generalitat hacia bancos y cooperativas de crédito éticos, que no financien armas y guerras, en coherencia con la Ley de Fomento de la Responsabilidad Social y los Objetivos de Desarrollo Sostenible de Naciones Unidas.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 135,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Desarrollaremos la Estrategia Valenciana de la Juventud como eje verte brador de las políticas de juventud de la…",
+   "tituloFrase": "Desarrollaremos la Estrategia Valenciana de la Juventud como eje verte brador de las políticas de juventud de la…",
+   "texto": "Desarrollaremos la Estrategia Valenciana de la Juventud como eje verte brador de las políticas de juventud de la Generalitat, con el presupuesto necesario para su ejecución.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 136,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Crearemos un Observatorio de la Juventud en el seno del IVAJ, con capaci dad para realizar estudios y conocer la realidad…",
+   "tituloFrase": "Crearemos un Observatorio de la Juventud en el seno del IVAJ, con capaci dad para realizar estudios y conocer la realidad…",
+   "texto": "Crearemos un Observatorio de la Juventud en el seno del IVAJ, con capaci dad para realizar estudios y conocer la realidad de la juventud valenciana y para orientar las políticas de todas las Conselleries.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 137,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Integraremos en un único abono de transporte, con tarifa reducida, el uso de las distintas modalidades de transporte…",
+   "tituloFrase": "Integraremos en un único abono de transporte, con tarifa reducida, el uso de las distintas modalidades de transporte…",
+   "texto": "Integraremos en un único abono de transporte, con tarifa reducida, el uso de las distintas modalidades de transporte público para fomentar su uso, luchar contra el cambio climático y garantizar el derecho a la movilidad de la juventud valenciana.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 138,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Fomentaremos la creación de proyectos empresariales jóvenes, especial mente a través de cooperativas, facilitando la…",
+   "tituloFrase": "Fomentaremos la creación de proyectos empresariales jóvenes, especial mente a través de cooperativas, facilitando la…",
+   "texto": "Fomentaremos la creación de proyectos empresariales jóvenes, especial mente a través de cooperativas, facilitando la cesión de espacios públicos de trabajo compartido y acompañándolos durando todo su proceso de creación y consolidación.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 139,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Incrementaremos el presupuesto de la línea de ayudas específica para facilitar el acceso de los jóvenes y las jóvenes a…",
+   "tituloFrase": "Incrementaremos el presupuesto de la línea de ayudas específica para facilitar el acceso de los jóvenes y las jóvenes a…",
+   "texto": "Incrementaremos el presupuesto de la línea de ayudas específica para facilitar el acceso de los jóvenes y las jóvenes a una vivienda digna a través del alquiler, estableciendo criterios de renta; crearemos una red de vivienda pública y exigiremos un 30% de vivienda de protección oficial en las nuevas promociones y un 7% específico para jóvenes.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 140,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Ampliaremos los recursos y el personal de la Red Joven y de los Centros de Información Juvenil (CIJ) y crearemos una mesa…",
+   "tituloFrase": "Ampliaremos los recursos y el personal de la Red Joven y de los Centros de Información Juvenil (CIJ) y crearemos una mesa…",
+   "texto": "Ampliaremos los recursos y el personal de la Red Joven y de los Centros de Información Juvenil (CIJ) y crearemos una mesa entre las entidades juveni les de ocio educativo y el IVAJ.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 141,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Modificaremos la Ley Orgánica del Régimen Electoral General para estable cer el derecho a voto en los 16 años",
+   "tituloFrase": "Modificaremos la Ley Orgánica del Régimen Electoral General para estable cer el derecho a voto en los 16 años",
+   "texto": "",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Modificaremos la Ley Orgánica del Régimen Electoral General para estable cer el derecho a voto en los 16 años."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 142,
+   "bloque": 12,
+   "seccion": "12.1",
+   "subapartado": null,
+   "pagina": 20,
+   "titulo": "Exigiremos al Gobierno central la modificación del Programa de Garantía Juvenil con una mayor dotación para las políticas…",
+   "tituloFrase": "Exigiremos al Gobierno central la modificación del Programa de Garantía Juvenil con una mayor dotación para las políticas…",
+   "texto": "Exigiremos al Gobierno central la modificación del Programa de Garantía Juvenil con una mayor dotación para las políticas activas de empleo de la juventud y una mayor participación en el programa de las comunidades autónomas y de los instrumentos de participación joven.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "jovenes",
+    "autonomos"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 143,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Impulsaremos una nueva Ley de Igualdad puntera en todo el Estado que garantice la igualdad real entre mujeres y hombres…",
+   "tituloFrase": "Impulsaremos una nueva Ley de Igualdad puntera en todo el Estado que garantice la igualdad real entre mujeres y hombres…",
+   "texto": "Impulsaremos una nueva Ley de Igualdad puntera en todo el Estado que garantice la igualdad real entre mujeres y hombres desde una vertiente feminista, transversal e inclusiva para construir una sociedad realmente democrática.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 144,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Implementaremos un programa de educación afectivo-sexual a las aulas, a partir de los 6 años, como herramienta de…",
+   "tituloFrase": "Implementaremos un programa de educación afectivo-sexual a las aulas, a partir de los 6 años, como herramienta de…",
+   "texto": "Implementaremos un programa de educación afectivo-sexual a las aulas, a partir de los 6 años, como herramienta de prevención de la violencia mac hista, de fomento de los buenos tratos y de derecho a la sexualidad.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 145,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Reformaremos la Ley de Igualdad Estatal para garantizar la paridad en los espacios de decisión de todos los ámbitos…",
+   "tituloFrase": "Reformaremos la Ley de Igualdad Estatal para garantizar la paridad en los espacios de decisión de todos los ámbitos…",
+   "texto": "Reformaremos la Ley de Igualdad Estatal para garantizar la paridad en los espacios de decisión de todos los ámbitos, incluyendo las grandes empres as. Además, impulsaremos un nuevo Pacto “Empresa y Género” que incluya la perspectiva de género en la óptica empresarial y laboral con medidas de corresponsabilidad, igualdad salarial y participación de las mujeres en los órganos de decisión.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres",
+    "empresas"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 146,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Desarrollaremos una estrategia valenciana para la erradicación de la violencia sexual que incorpore la prostitución como…",
+   "tituloFrase": "Desarrollaremos una estrategia valenciana para la erradicación de la violencia sexual que incorpore la prostitución como…",
+   "texto": "Desarrollaremos una estrategia valenciana para la erradicación de la violencia sexual que incorpore la prostitución como una forma de violencia hacia las mujeres.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 147,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Desarrollaremos el Pacto Valenciano contra la Violencia de Género y Mac hista, y lo dotaremos del presupuesto necesario…",
+   "tituloFrase": "Desarrollaremos el Pacto Valenciano contra la Violencia de Género y Mac hista, y lo dotaremos del presupuesto necesario…",
+   "texto": "Desarrollaremos el Pacto Valenciano contra la Violencia de Género y Mac hista, y lo dotaremos del presupuesto necesario para que sea efectivo.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 148,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Implementaremos, en tres años de forma progresiva, los permisos iguales, intransferibles e irrenunciables por nacimiento…",
+   "tituloFrase": "Implementaremos, en tres años de forma progresiva, los permisos iguales, intransferibles e irrenunciables por nacimiento…",
+   "texto": "Implementaremos, en tres años de forma progresiva, los permisos iguales, intransferibles e irrenunciables por nacimiento, acogida y adopción hasta las 24 semanas por parte de ambas personas progenitoras. En el caso de las familias monoparentales, se disfrutará de la suma de los dos permisos. Además, en el caso de los niños y niñas con diversidad funcional o necesida des especiales se ampliará hasta las 26 semanas.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "familias",
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "Implementaremos, en tres años de forma progresiva, los permisos iguales, intransferibles e irrenunciables por nacimiento, acogida y adopción hasta las 24 semanas por parte de ambas personas progenitoras."
+   ],
+   "plazo": "En tres años",
+   "deroga": null
+  },
+  {
+   "n": 149,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Crearemos un programa específico contra la brecha salarial y lucharemos contra las formas de precariedad que castigan…",
+   "tituloFrase": "Crearemos un programa específico contra la brecha salarial y lucharemos contra las formas de precariedad que castigan…",
+   "texto": "Crearemos un programa específico contra la brecha salarial y lucharemos contra las formas de precariedad que castigan especialmente a las mujeres.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 150,
+   "bloque": 13,
+   "seccion": "13.1",
+   "subapartado": null,
+   "pagina": 21,
+   "titulo": "Eliminaremos de la normativa estatal la obligatoriedad de mantener los conciertos educativos a los centros que segregan…",
+   "tituloFrase": "Eliminaremos de la normativa estatal la obligatoriedad de mantener los conciertos educativos a los centros que segregan…",
+   "texto": "Eliminaremos de la normativa estatal la obligatoriedad de mantener los conciertos educativos a los centros que segregan el alumnado por razón de sexo, e impulsaremos medidas que fortalezcan la coeducación entre los niños y niñas.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
 }
