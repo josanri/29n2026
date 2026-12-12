@@ -22,6 +22,9 @@
   // Text that the CSS cuts with an ellipsis (one line or a line clamp) shows in full on hover.
   // Only an element that is really cut gets the tooltip.
   const isCut = (element: Element) => {
+    if (element instanceof HTMLSelectElement || element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+      return false;
+    }
     const style = getComputedStyle(element);
     if (style.textOverflow === 'ellipsis' && element.scrollWidth > element.clientWidth) return true;
     const clamp = style.getPropertyValue('-webkit-line-clamp');
@@ -42,7 +45,8 @@
     const spanish = document.documentElement.dataset.lang === 'es' ? target.getAttribute('data-tooltip-es') : null;
     const html = spanish ?? target.getAttribute('data-tooltip');
     if (html) return html;
-    const text = target.textContent?.replace(/\s+/g, ' ').trim();
+    const rawText = target instanceof HTMLSelectElement ? target.selectedOptions[0]?.textContent : target.textContent;
+    const text = rawText?.replace(/\s+/g, ' ').trim();
     return text ? escapeHtml(text) : null;
   };
   const targetOf = (start: Element | null) => start?.closest?.('[data-tooltip]') ?? (start ? findCut(start) : null);

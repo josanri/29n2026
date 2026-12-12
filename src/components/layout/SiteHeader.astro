@@ -1096,7 +1096,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     gap: 10px;
     width: 100%;
     min-height: 48px;
-    padding: 0 6px;
+    padding: 8px 6px;
     border: 0;
     border-bottom: var(--border-fine) solid var(--color-ink);
     background: transparent;
@@ -1107,8 +1107,8 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     cursor: pointer;
   }
   .nav-row .nav__icon { margin: 0; }
-  .nav-row__label { flex: 1 0 auto; }
-  .nav-row__count { font-weight: 400; font-size: 0.9375rem; white-space: nowrap; }
+  .nav-row__label { flex: 0 0 auto; }
+  .nav-row__count { flex: 1 1 auto; min-width: 0; font-weight: 400; font-size: 0.9375rem; text-align: right; }
   .nav-row__go { flex: none; width: 8px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; }
   .nav-row:hover,
   .nav-row[aria-current='page'] { background: var(--color-highlight); color: var(--color-on-highlight); }
@@ -1306,13 +1306,13 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
       align-items: center;
       gap: 10px;
       min-height: 48px;
-      padding: 0 6px;
+      padding: 8px 6px;
       border-top: 0;
       border-bottom: var(--border-fine) solid var(--color-ink);
     }
     .guide a .nav__icon { margin: 0; }
-    .guide a b { flex: 1; min-width: 0; font: 700 1.0625rem var(--font-body); text-transform: none; }
-    .guide a span { font-size: 0.9375rem; text-align: right; }
+    .guide a b { flex: 0 0 auto; font: 700 1.0625rem var(--font-body); text-transform: none; }
+    .guide a span { flex: 1 1 auto; min-width: 0; font-size: 0.9375rem; text-align: right; }
     .guide .nav-row__go { display: block; }
     .guide--tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     /* `:first-child` too: the rows of «Guía» take away the top border of the first row, a tile keeps all four. */
@@ -1369,6 +1369,16 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     .logo--edition :global(.wordmark) { font-size: clamp(1.375rem, calc((100vw - 236px) / 5.5), 2rem); }
     .logo__edition { gap: 4px; padding-left: 8px; }
     .logo__edition b { padding: 2px 5px; font-size: 0.95rem; }
+    .guide:not(.guide--tiles) a {
+      display: grid;
+      grid-template-columns: 14px minmax(0, 1fr) 8px;
+      gap: 2px 10px;
+      padding: 10px 6px;
+    }
+    .guide:not(.guide--tiles) a .nav__icon { grid-row: 1 / 3; }
+    .guide:not(.guide--tiles) a b { grid-column: 2; }
+    .guide:not(.guide--tiles) a span { grid-column: 2; font-size: 0.875rem; text-align: left; }
+    .guide:not(.guide--tiles) a .nav-row__go { grid-column: 3; grid-row: 1 / 3; }
   }
   @media (max-width: 374px) {
     .logo :global(.wordmark) { font-size: 1.75rem; }
@@ -1379,11 +1389,9 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
     .site-header__row { gap: 4px; }
     .menu-toggle { padding: 0 10px; }
     .theme-toggle { width: 40px; height: 40px; margin-right: 2px; }
-    .guide a span { display: none; }
     .nav-row { gap: 8px; }
     .nav-row__count { font-size: 0.8125rem; }
     .guide--tiles a { padding: 10px; }
     .guide--tiles a b { font-size: 1.3125rem; }
-    .guide--tiles a span { display: block; }
   }
 </style>

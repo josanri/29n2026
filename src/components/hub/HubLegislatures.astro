@@ -325,7 +325,7 @@ const maxRestVotes = Math.max(...restVotes.map((item) => item.file.votaciones.le
   .hub-leg__row {
     flex: 1;
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-columns: 8.5rem minmax(0, 1fr);
     align-items: center;
     gap: 12px;
     padding: 12px 16px;
@@ -348,6 +348,7 @@ const maxRestVotes = Math.max(...restVotes.map((item) => item.file.votaciones.le
     display: flex;
     align-items: baseline;
     gap: 8px;
+    min-width: 0;
   }
   .hub-leg__row-id strong {
     font-family: var(--font-display);
@@ -474,6 +475,8 @@ const maxRestVotes = Math.max(...restVotes.map((item) => item.file.votaciones.le
     .hub-leg__bar,
     .hub-leg__lead-body,
     .hub-leg__foot { padding-inline: 16px; }
-    .hub-leg__row { grid-template-columns: 96px minmax(0, 1fr); padding-inline: 12px; }
+    .hub-leg__row { grid-template-columns: 5.5rem minmax(0, 1fr); padding-inline: 12px; }
+    .hub-leg__row-id { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .hub-leg__row-id strong { min-width: 0; }
   }
 </style>
