@@ -44,9 +44,9 @@ describe('general election contexts', () => {
     expect(getGeneralElection('1993/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
     expect(getGeneralElection('1996/generales').programs.map((program) => program.id)).toEqual(['bng', 'iu', 'pp', 'psoe']);
     expect(getGeneralElection('2000/generales').programs.map((program) => program.id)).toEqual(['bng', 'erc', 'iu', 'pp', 'psoe']);
-    expect(getGeneralElection('2004/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'iu', 'pp', 'psoe']);
-    expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['bng', 'cs', 'iu', 'pp', 'psoe', 'upyd']);
-    expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['bng', 'iu', 'pacma', 'pp', 'psoe', 'upyd']);
+    expect(getGeneralElection('2004/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'pnv', 'iu', 'pp', 'psoe']);
+    expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['bng', 'cs', 'pnv', 'iu', 'pp', 'psoe', 'upyd']);
+    expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'pnv', 'iu', 'pacma', 'pp', 'psoe', 'upyd']);
   });
 
   it('makes all 50 numbered proposals of the 1982 PCE document available', () => {

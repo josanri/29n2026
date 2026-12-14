@@ -15,6 +15,7 @@ import { QUANTIFIED_MEASURES_THRESHOLD, countQuantifiedMeasures } from './quanti
 /** Read in full: its numbers are context data (statistics, plan names, ages), not commitments. */
 const REVIEWED = new Set<string>([
   '2015/municipales/pnv',
+  '2023/autonomicas/navarra/vox',
   '2024/europeas/pacma',
 ]);
 

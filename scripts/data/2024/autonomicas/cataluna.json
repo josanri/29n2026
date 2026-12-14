@@ -30,5 +30,9 @@
   "alianca": {
     "script": "programas/extract_alianca_cat_2024.py",
     "input": ".cache/2024/autonomicas/cataluna/alianca-programa-2024.pdf"
+  },
+  "pp": {
+    "script": "programas/extract_pp_cat_2024.py",
+    "pdf": "pp-plan-para-cataluna-2024.pdf"
   }
 }

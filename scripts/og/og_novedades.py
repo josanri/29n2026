@@ -501,17 +501,22 @@ Aprobado por el Comité Central del PCE los días 15 y 16 de septiembre de 1982,
 
 #ArchivoElectoral #Transición #PCE #Generales1982 #CCOOAndalucía #Electosfera
 
-## X (imagen: pce-1982-x.png)
+## X (vídeo: pce-1982-reel-v3.mp4 · imagen alternativa: pce-1982-x-v3.png)
 
-📜 Programa del PCE (Generales 1982): {p['medidas']} propuestas, un millón de empleos, jornada de 40 horas, referéndum sobre la OTAN y PDF buscable.
+¿Qué proponía el PCE en 1982?
 
-🙏 Gracias al Archivo Histórico de CCOO de Andalucía (F39) por digitalizar el folleto.
+Un millón de empleos nuevos en cuatro años y una jornada de 40 horas en 1983, con la meta de llegar a 35.
 
-electosfera.es/1982/generales/partidos/pce
+Lee las 50 propuestas en https://electosfera.es/1982/generales/partidos/pce
+
+Digitalización del Archivo Histórico de CCOO de Andalucía.
 
 ## Alt text
 
-- **Imagen de X (`pce-1982-x.png`) y portada de Instagram (`pce-1982-portada.png`):**
+- **Imagen de X (`pce-1982-x-v3.png`)**
+  Portada del programa electoral del Partido Comunista de España para las generales del 28 de octubre de 1982. Contiene 50 propuestas en 16 apartados. Digitalización del Archivo Histórico de CCOO de Andalucía, signatura F39.
+
+- **Portada de Instagram (`pce-1982-portada.png`)**
   Ficha resumen de Electosfera del programa del PCE (Generales 1982): {p['medidas']} propuestas, {p['paginas']} páginas, {p['secciones']} apartados y {p['cifras']} cifras. Destaca un millón de empleos, jornada de 40 horas, el 25 % del presupuesto para la enseñanza y el referéndum sobre la OTAN.
 """
 
@@ -537,15 +542,20 @@ Cada programa tiene sus propuestas por temas, sus cifras y el PDF original.
 
 #ArchivoElectoral #ProgramasElectorales #Autonómicas #Municipales #Electosfera
 
-## X (imagen: archivo-programas-x.png)
+## X (vídeo: archivo-programas-reel-v5.mp4 · imagen alternativa: archivo-programas-x-v5.png)
 
-📚 {a['programas']} programas nuevos en Electosfera ({a['desde']}–{a['hasta']}): {t['autonomicas']} autonómicos de {a['comunidades']} comunidades y {t['municipales']} municipales, con {fmt_int(a['medidas'])} propuestas transcritas y el PDF original.
+¿Qué proponían los partidos en tu comunidad o municipio?
 
-electosfera.es
+Sumamos {a['programas']} programas de {a['desde']} a {a['hasta']} al archivo. Hay {t['autonomicas']} autonómicos de {a['comunidades']} comunidades, {t['municipales']} municipales y {t['europeas']} europeo.
+
+Consulta las {fmt_int(a['medidas'])} propuestas y los PDF originales en https://electosfera.es
 
 ## Alt text
 
-- **Imagen de X (`archivo-programas-x.png`) y portada de Instagram (`archivo-programas-portada.png`):**
+- **Imagen de X (`archivo-programas-x-v5.png`)**
+  Treinta portadas de igual tamaño ilustran los 59 programas de elecciones celebradas entre 1999 y 2024. Los 45 autonómicos, 13 municipales y 1 europeo reúnen 21.826 propuestas.
+
+- **Portada de Instagram (`archivo-programas-portada.png`)**
   Ficha resumen de Electosfera: {a['programas']} programas nuevos de {a['desde']} a {a['hasta']}, con {fmt_int(a['medidas'])} propuestas y {fmt_int(a['paginas'])} páginas. Son {t['autonomicas']} autonómicos de {a['comunidades']} comunidades y {t['municipales']} municipales, y {a['cifras_nuevas']} cifras nuevas en programas ya publicados.
 """
 

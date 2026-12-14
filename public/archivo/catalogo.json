@@ -1,6 +1,10 @@
 {
- "generatedAt": "2026-12-02T19:27:29.815Z",
+ "generatedAt": "2026-12-14T14:19:22.720Z",
  "source": "Ministerio del Interior (Infoelectoral)",
+ "license": {
+  "name": "CC BY 4.0",
+  "url": "https://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
+ },
  "count": 65,
  "elections": [
   {
@@ -53,6 +57,7 @@
    "turnout": 66.59,
    "valid": 24688087,
    "summaryUrl": "/archivo/congreso/202307/resumen.json",
+   "specialHref": "/2023/generales/",
    "top": [
     {
      "label": "PP",
@@ -188,6 +193,7 @@
    "turnout": 66.23,
    "valid": 24258228,
    "summaryUrl": "/archivo/congreso/201911/resumen.json",
+   "specialHref": "/repeticiones/2019/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -362,6 +368,7 @@
    "turnout": 71.76,
    "valid": 26201371,
    "summaryUrl": "/archivo/congreso/201904/resumen.json",
+   "specialHref": "/2019/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -419,6 +426,7 @@
    "turnout": 66.48,
    "valid": 24053755,
    "summaryUrl": "/archivo/congreso/201606/resumen.json",
+   "specialHref": "/repeticiones/2016/generales/",
    "top": [
     {
      "label": "PP",
@@ -476,6 +484,7 @@
    "turnout": 69.67,
    "valid": 25211313,
    "summaryUrl": "/archivo/congreso/201512/resumen.json",
+   "specialHref": "/2015/generales/",
    "top": [
     {
      "label": "PP",
@@ -650,6 +659,7 @@
    "turnout": 68.94,
    "valid": 24348886,
    "summaryUrl": "/archivo/congreso/201111/resumen.json",
+   "specialHref": "/2011/generales/",
    "top": [
     {
      "label": "PP",
@@ -824,6 +834,7 @@
    "turnout": 73.85,
    "valid": 25734863,
    "summaryUrl": "/archivo/congreso/200803/resumen.json",
+   "specialHref": "/2008/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -1022,6 +1033,7 @@
    "turnout": 75.66,
    "valid": 25891299,
    "summaryUrl": "/archivo/congreso/200403/resumen.json",
+   "specialHref": "/2004/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -1157,6 +1169,7 @@
    "turnout": 68.71,
    "valid": 23181290,
    "summaryUrl": "/archivo/congreso/200003/resumen.json",
+   "specialHref": "/2000/generales/",
    "top": [
     {
      "label": "PP",
@@ -1331,6 +1344,7 @@
    "turnout": 77.38,
    "valid": 25046276,
    "summaryUrl": "/archivo/congreso/199603/resumen.json",
+   "specialHref": "/1996/generales/",
    "top": [
     {
      "label": "PP",
@@ -1505,6 +1519,7 @@
    "turnout": 76.43,
    "valid": 23590805,
    "summaryUrl": "/archivo/congreso/199306/resumen.json",
+   "specialHref": "/1993/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -1640,6 +1655,7 @@
    "turnout": 69.74,
    "valid": 20493682,
    "summaryUrl": "/archivo/congreso/198910/resumen.json",
+   "specialHref": "/1989/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -1853,6 +1869,7 @@
    "turnout": 70.49,
    "valid": 20202919,
    "summaryUrl": "/archivo/congreso/198606/resumen.json",
+   "specialHref": "/1986/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -1934,6 +1951,7 @@
    "turnout": 79.97,
    "valid": 21050038,
    "summaryUrl": "/archivo/congreso/198210/resumen.json",
+   "specialHref": "/1982/generales/",
    "top": [
     {
      "label": "PSOE",
@@ -1943,7 +1961,7 @@
     },
     {
      "label": "AP-PDP",
-     "votes": 5548275,
+     "votes": 5548107,
      "seats": 107,
      "share": 26.36
     },
@@ -1991,6 +2009,7 @@
    "turnout": 68.04,
    "valid": 17990915,
    "summaryUrl": "/archivo/congreso/197903/resumen.json",
+   "specialHref": "/1979/generales/",
    "top": [
     {
      "label": "UCD",
@@ -2072,6 +2091,7 @@
    "turnout": 78.83,
    "valid": 18324333,
    "summaryUrl": "/archivo/congreso/197706/resumen.json",
+   "specialHref": "/1977/generales/",
    "top": [
     {
      "label": "UCD",
@@ -2142,9 +2162,5 @@
     }
    ]
   }
- ],
- "license": {
-  "name": "CC BY 4.0",
-  "url": "https://publications.europa.eu/resource/authority/licence/CC_BY_4_0"
- }
+ ]
 }

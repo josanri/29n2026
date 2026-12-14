@@ -4,8 +4,8 @@
     "pdf": "psn-lectura-facil-navarra-2023.pdf"
   },
   "geroa-bai": {
-    "script": "programas/extract_geroa_bai_navarra_2023.py",
-    "pdf": "geroa-bai-lectura-facil-navarra-2023.pdf"
+    "script": "programas/extract_geroa_bai_completo_navarra_2023.py",
+    "pdf": "geroa-bai-programa-navarra-2023.pdf"
   },
   "iun-neb": {
     "script": "programas/extract_iun_navarra_2023.py",
@@ -14,5 +14,9 @@
   "contigo-navarra": {
     "script": "programas/extract_contigo_navarra_2023.py",
     "pdf": "contigo-navarra-programa-2023.pdf"
+  },
+  "vox": {
+    "script": "programas/extract_vox_navarra_2023.py",
+    "pdf": "vox-programa-navarra-2023.pdf"
   }
 }

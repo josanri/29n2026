@@ -6,5 +6,21 @@
   "erc": {
     "script": "programas/extract_erc_cataluna_2021.py",
     "pdf": "erc-programa-cataluna-2021.pdf"
+  },
+  "junts": {
+    "script": "programas/extract_junts_cataluna_2021.py",
+    "pdf": "junts-programa-14f-2021.pdf"
+  },
+  "pp": {
+    "script": "programas/extract_pp_cat_2021.py",
+    "pdf": "pp-101-propostes-2021.pdf"
+  },
+  "comuns": {
+    "script": "programas/extract_comuns_cat_2021.py",
+    "pdf": "comuns-programa-14f-2021.pdf"
+  },
+  "cup": {
+    "script": "programas/extract_cup_cat_2021.py",
+    "pdf": "cup-programa-14f-2021.pdf"
   }
 }
