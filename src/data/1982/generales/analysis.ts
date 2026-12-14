@@ -48,4 +48,36 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [12, 20, 29, 40],
     },
   ],
+  pce: [
+    {
+      title: 'Un millón de empleos y una jornada de 40 horas en 1983',
+      text:
+        'El PCE propone aumentar la inversión pública en 300.000 millones de pesetas de 1982 cada año del cuatrienio. Su objetivo es crear un millón de empleos en cuatro años. Para repartir el trabajo, plantea una jornada máxima de 40 horas en 1983 con el objetivo de llegar a 35, y ayudas al primer empleo con una exención del 75 % de las cotizaciones empresariales para contratos de al menos doce meses.',
+      measureNumbers: [1, 2, 3, 4],
+    },
+    {
+      title: 'Alquiler público limitado al 10 % del salario y seguro de paro prorrogable',
+      text:
+        'Fija un tope del 10 % del salario para los alquileres de vivienda pública, un salario mínimo de 37.000 pesetas mensuales en 1983 y la equiparación en cuatro años de la pensión mínima con el salario mínimo. Propone doce meses de seguro de desempleo prorrogables otros doce si se ha cotizado al menos seis meses en los cuatro anteriores.',
+      measureNumbers: [7, 11, 12, 13],
+    },
+    {
+      title: 'Servicio Nacional de Salud y más presupuesto para la enseñanza',
+      text:
+        'Plantea integrar los recursos públicos en un Servicio Nacional de Salud de gestión descentralizada. En educación, propone llevar su parte del presupuesto estatal del 14 % al 25 % en cuatro años, alcanzar el 85 % de plazas públicas en los niveles obligatorios donde no se llegue a esa proporción y fijar un máximo de 30 alumnos por aula en la enseñanza pública. El objetivo para investigación es el 1,5 % del PIB.',
+      measureNumbers: [18, 27, 28, 31],
+    },
+    {
+      title: 'Más gasto municipal, proporcionalidad electoral y retirada de la LOAPA',
+      text:
+        'Propone duplicar la participación de los municipios en el gasto público del 8 % al 16 % el primer año, una ley electoral que desarrolle la proporcionalidad y una Ley del Jurado. Pide retirar la LOAPA y aprobar los estatutos de autonomía pendientes antes del 31 de diciembre de 1982.',
+      measureNumbers: [36, 38, 39, 42],
+    },
+    {
+      title: 'Neutralidad, referéndum sobre la OTAN y negociación con el Mercado Común',
+      text:
+        'Defiende una política exterior de neutralidad y un referéndum consultivo sobre la permanencia en la OTAN en seis meses, con las negociaciones de integración suspendidas hasta la consulta. Mantiene el objetivo de entrar en el Mercado Común, propone el 1 de enero de 1984 como fecha de adhesión y un período de adaptación de cinco a siete años.',
+      measureNumbers: [48, 49, 50],
+    },
+  ],
 };

@@ -409,6 +409,7 @@ function historicalModules(id: HistoricalElectionId): HistoricalModules {
 
 /** The editorial key findings of a historical election, when it has them: src/data/<election>/analysis.ts. */
 const ANALYSIS_FILES = import.meta.glob<{ keyFindingsByParty: Record<string, KeyFinding[]> }>('/src/data/**/generales/analysis.ts', { eager: true });
+const DOWNLOAD_NAME_FILES = import.meta.glob<{ downloadFileNames: Record<string, string> }>('/src/data/**/generales/download-names.ts', { eager: true });
 
 /** The programs of a historical election, read from disk at build time and checked with the same schema. */
 function historicalPrograms(id: HistoricalElectionId): Program[] {
@@ -515,7 +516,7 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
       officialResultsSite: m.calendar.OFFICIAL_RESULTS_SITE,
     },
     keyFindingsByParty: ANALYSIS_FILES[`/src/data/${id}/analysis.ts`]?.keyFindingsByParty ?? {},
-    downloadFileNames: {},
+    downloadFileNames: DOWNLOAD_NAME_FILES[`/src/data/${id}/download-names.ts`]?.downloadFileNames ?? {},
     summaryDownloadFileName: '',
     features: {
       hasBanner: false,

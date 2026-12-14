@@ -49,13 +49,17 @@ describe('general election contexts', () => {
     expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['bng', 'iu', 'pacma', 'pp', 'psoe', 'upyd']);
   });
 
-  it('makes the 1982 PCE document available without counting it as an analysed program', () => {
+  it('makes all 50 numbered proposals of the 1982 PCE document available', () => {
     const ctx = getGeneralElection('1982/generales');
     expect(ctx.getProgram('pce')).toMatchObject({
       hasDocument: true,
-      acknowledgement: 'Archivo Histórico de CCOO de Andalucía',
+      hasProgram: true,
+      acknowledgement: expect.stringContaining('Archivo Histórico de CCOO de Andalucía'),
       pageCount: 50,
     });
-    expect(ctx.publishedPrograms.map((program) => program.id)).toEqual(['pp', 'psoe']);
+    expect(ctx.publishedPrograms.map((program) => program.id)).toEqual(['pp', 'pce', 'psoe']);
+    expect(ctx.getProgram('pce').measures.map((measure) => measure.number)).toEqual(
+      Array.from({ length: 50 }, (_, index) => index + 1),
+    );
   });
 });
