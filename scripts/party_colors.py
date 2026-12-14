@@ -2,7 +2,7 @@
 
 One table for all the elections, so that a party keeps its colour everywhere. Run it after an import:
 
-    python scripts/apply_party_colors.py [--dry-run]
+    python scripts/programas/apply_party_colors.py [--dry-run]
 
 The key is the program id of the party; ALIASES are the other ids of the same party (also the ids of
 the results, without their «x-»). A party with no reliable source stays grey.

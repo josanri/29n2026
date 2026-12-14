@@ -2,7 +2,7 @@
 
 It changes only the grey colour of a party with a known id; the rest of each file stays as it is.
 
-    python scripts/apply_party_colors.py [--dry-run]
+    python scripts/programas/apply_party_colors.py [--dry-run]
 """
 import collections
 import json

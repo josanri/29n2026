@@ -11,15 +11,20 @@
  *   - `07` Parlamento Europeo (9 elections, 1987–2024, national + provincial + municipal)
  *
  * Outputs:
- *   1. Full Electosfera general-election specials (`src/data/<year>/generales/`, `src/pages/<year>/generales/`,
- *      and `public/<year>/generales/resultados/datos/{espana.json, municipios-<prov>.json}`) for all 12
+ *   1. Full Electosfera general-election specials (`src/data/<year>/generales/` and
+ *      `public/<year>/generales/resultados/datos/{espana.json, municipios-<prov>.json}`) for all 12
  *      historical general elections from 1977 to 2015 (preserving existing 2016–2026 specials).
+ *      The `.ts` files of `src/data/<year>/generales/` are written only when they do not exist: their
+ *      calendar, candidacies, `programId`, `color2` and `mesaMap` are edited by hand. The pages come from
+ *      `src/pages/[...election]/generales/`. At the end it runs `scripts/programas/apply_party_colors.py`,
+ *      so that the parties that the import leaves grey get their colour again.
  *   2. Normalized JSON archive under `public/archivo/<kind>/<YYYYMM>/` + master `public/archivo/catalogo.json`.
  *
  * Usage:
  *   node scripts/infoelectoral_import.ts
  *   node scripts/infoelectoral_import.ts --only=generales
  */
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -233,6 +238,12 @@ function writeText(filePath: string, content: string): void {
   writeFileSync(filePath, content, 'utf8');
 }
 
+/** A source file of `src/data/`: written only when it does not exist, because it is edited by hand after. */
+function writeSourceOnce(filePath: string, content: string): void {
+  if (existsSync(filePath)) return;
+  writeText(filePath, content);
+}
+
 // ---------------------------------------------------------------------------
 // Header column finder (works across all 1976–2024 Infoelectoral XLSX variants)
 // ---------------------------------------------------------------------------
@@ -335,27 +346,6 @@ const ISLANDS: SenateConstituency[] = [
   { code: 'la-gomera', name: 'La Gomera', province: '38', seats: 1 },
   { code: 'el-hierro', name: 'El Hierro', province: '38', seats: 1 },
 ];`;
-
-function createGeneralPages(meta: GeneralMeta): void {
-  const dir = join(ROOT, 'src', 'pages', ...meta.id.split('/'));
-  writeText(join(dir, 'index.astro'), `---\nreturn Astro.redirect('/${meta.id}/resultados/');\n---\n`);
-  writeText(
-    join(dir, 'resultados', 'index.astro'),
-    `---\nimport GeneralResultsPage from '@/components/generales/GeneralResultsPage.astro';\n---\n\n<GeneralResultsPage electionId="${meta.id}" />\n`,
-  );
-  writeText(
-    join(dir, 'simulador', 'index.astro'),
-    `---\nimport GeneralSimulatorPage from '@/components/generales/GeneralSimulatorPage.astro';\n---\n\n<GeneralSimulatorPage electionId="${meta.id}" />\n`,
-  );
-  writeText(
-    join(dir, 'calendario', 'index.astro'),
-    `---\nimport CalendarPage from '@/components/calendar/CalendarPage.astro';\nimport { calendarEvents, ELECTION_DATE } from '@/data/${meta.id}/calendario';\nimport { election } from '@/data/${meta.id}/eleccion';\n---\n\n<CalendarPage\n  election={election}\n  calendarEvents={calendarEvents}\n  electionDate={ELECTION_DATE}\n/>\n`,
-  );
-  writeText(
-    join(dir, 'halftone-sphere.svg.ts'),
-    `import type { APIRoute } from 'astro';\nimport { sphereDots } from '@/lib/sphere';\nimport { renderSphereSvg } from '@/lib/sphere-svg';\n\nexport const GET: APIRoute = () => renderSphereSvg(sphereDots);\n`,
-  );
-}
 
 async function processGeneralElections(): Promise<void> {
   console.log('\n[1/6] Processing Congreso de los Diputados (1977–2023)...');
@@ -505,7 +495,7 @@ async function processGeneralElections(): Promise<void> {
       const withSeats = topParties.filter((p) => p.seats > 0).sort((a, b) => hemicycleKey(a.id) - hemicycleKey(b.id));
       const prevSeatsMap = prevState?.partySeats ?? {};
 
-      writeText(
+      writeSourceOnce(
         join(dataDir, 'eleccion.ts'),
         `import type { ElectionInfo } from '@/lib/election-data';\n\nexport const election = {\n  id: '${meta.id}',\n  year: ${meta.year},\n  kind: 'generales',\n  place: 'España',\n  shortName: '${meta.shortName}',\n  name: 'Elecciones generales',\n  date: '${meta.date}',\n  longDate: '${meta.longDate}',\n  sections: ['generales'],\n} as const satisfies ElectionInfo;\n\nexport const electionLabel = \`\${election.name} · \${election.longDate}\`;\n`,
       );
@@ -513,17 +503,17 @@ async function processGeneralElections(): Promise<void> {
       const congressLines = withSeats.map(
         (p) => `  { id: ${JSON.stringify(p.id)}, acronym: ${JSON.stringify(p.acronym)}, name: ${JSON.stringify(p.name)}, seatsNow: ${p.seats}, seats2023: ${p.seats}, color: ${JSON.stringify(p.color)} },`,
       );
-      writeText(
+      writeSourceOnce(
         join(dataDir, 'congreso.ts'),
         `import type { CongressGroup } from '@/lib/election-data';\n\nexport const CONGRESS_SEATS = 350;\nexport const ABSOLUTE_MAJORITY = 176;\n\nexport const congressGroups: CongressGroup[] = [\n${congressLines.join('\n')}\n];\n`,
       );
 
-      writeText(
+      writeSourceOnce(
         join(dataDir, 'senado.ts'),
         `import type { SenateGroup } from '@/lib/election-data';\n\nexport const SENATE_SEATS = 266;\nexport const SENATE_ELECTED_SEATS = 208;\nexport const SENATE_AUTONOMOUS_SEATS = 58;\nexport const SENATE_ABSOLUTE_MAJORITY = 134;\nexport const SENATE_THREE_FIFTHS = 160;\nexport const SENATE_TWO_THIRDS = 178;\n\nexport const senateGroups: SenateGroup[] = [];\n`,
       );
 
-      writeText(
+      writeSourceOnce(
         join(dataDir, 'calendario.ts'),
         `import type { CalendarEvent, ScheduleItem } from '@/lib/election-data';\n\nexport const OFFICIAL_SITE = 'https://infoelectoral.interior.gob.es/es/elecciones-celebradas/area-de-descargas/';\nexport const OFFICIAL_RESULTS_SITE = 'https://infoelectoral.interior.gob.es/es/elecciones-celebradas/area-de-descargas/';\nexport const ELECTION_DAY_SCHEDULE: ScheduleItem[] = [];\nexport const OFFICIAL_EMAIL = 'infoelectoral@interior.es';\nexport const ELECTION_DATE = '${meta.date}';\nexport const calendarEvents: CalendarEvent[] = [];\n`,
       );
@@ -551,12 +541,11 @@ async function processGeneralElections(): Promise<void> {
         return `  {\n    id: ${JSON.stringify(p.id)},\n    acronym: ${JSON.stringify(p.acronym)},\n    name: ${JSON.stringify(p.name)},\n    color: ${JSON.stringify(p.color)},\n    seats2023: ${ps},\n    seatsPrevious: ${ps},\n    aliases: [],\n  },`;
       });
 
-      writeText(
+      writeSourceOnce(
         join(dataDir, 'resultados.ts'),
         `import previous from './resultados-previos.json';\nimport { OFFICIAL_RESULTS_SITE } from './calendario.ts';\nimport type { ResultsStatus, ResultsParty, SenateConstituency } from '@/lib/election-data';\n\nexport const resultsConfig = {\n  status: 'definitivo' as ResultsStatus,\n  opensAt: '${meta.date}T20:00:00+02:00',\n  feedUrl: '/resultados/datos/espana.json',\n  municipalFeedUrl: '/resultados/datos/municipios-{provincia}.json',\n  municipalMapUrl: '/mapas/municipios/{provincia}.json',\n  refreshSeconds: 60,\n  source: { name: 'Ministerio del Interior', url: OFFICIAL_RESULTS_SITE },\n} as const;\n\nexport const constituencySeats: Record<string, number> = ${JSON.stringify(constituencySeats)};\nexport const regionalAcronyms: Record<string, Record<string, string>> = {};\nexport const previousElection = { year: ${JSON.stringify(prevState?.shortName ?? '')}, label: ${JSON.stringify(prevState?.label ?? '')} } as const;\nexport const constituencySeatsPrevious: Record<string, Record<string, number>> = previous.seats;\nexport const constituencySharesPrevious: Record<string, Record<string, number>> = previous.shares;\nexport const spainSharesPrevious: Record<string, number> = previous.spainShares;\n\n${SENATE_ISLANDS_TS}\n\nexport const senateConstituencies: SenateConstituency[] = [\n  ...Object.keys(constituencySeats)\n    .filter((code) => !ISLAND_PROVINCES.has(code))\n    .map((code) => ({ code, name: code, province: code, seats: code === '51' || code === '52' ? 2 : 4 })),\n  ...ISLANDS,\n];\n\nexport const senateElectedSeats = senateConstituencies.reduce((sum, constituency) => sum + constituency.seats, 0);\n\nexport const resultsParties: ResultsParty[] = [\n${resultsPartiesLines.join('\n')}\n];\n\nexport const OTHER_PARTY_COLOR = '${OTHER_COLOR}';\n`,
       );
 
-      createGeneralPages(meta);
     }
 
     // Process municipal Congress file (`02_<ym>_1.zip`) into `public/<id>/resultados/datos/municipios-<prov>.json` (for 1977–2015)
@@ -1413,6 +1402,10 @@ async function main(): Promise<void> {
     count: merged.length,
     elections: merged,
   }, true);
+
+  // The import knows only the colours of the big parties: the rest come from `party_colors.py`.
+  const colors = spawnSync('python', [join(ROOT, 'scripts', 'programas', 'apply_party_colors.py')], { stdio: 'inherit' });
+  if (colors.status !== 0) console.warn('\nRun `python scripts/programas/apply_party_colors.py`: the minor parties are still grey.');
 
   console.log(`\nDone: ${catalog.length} elections processed (${merged.length} total in catalog) in ${((Date.now() - t0) / 1000).toFixed(1)}s -> public/archivo/catalogo.json`);
 }
