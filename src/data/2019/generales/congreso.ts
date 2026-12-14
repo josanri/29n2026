@@ -15,7 +15,7 @@ export const congressGroups: CongressGroup[] = [
   { id: 'unidas-podemos', acronym: 'UP', name: 'Unidas Podemos', seatsNow: 42, seats2023: 42, color: '#7a2c85', programId: 'podemos' },
   { id: 'compromis', acronym: 'Compromís', name: 'Compromís', seatsNow: 1, seats2023: 1, color: '#f0861e', programId: 'compromis' },
   { id: 'psoe', acronym: 'PSOE', name: 'Partido Socialista Obrero Español', seatsNow: 123, seats2023: 123, color: '#e30613', programId: 'psoe' },
-  { id: 'prc', acronym: 'PRC', name: 'Partido Regionalista de Cantabria', seatsNow: 1, seats2023: 1, color: '#b7db57', programId: 'prc' },
+  { id: 'prc', acronym: 'PRC', name: 'Partido Regionalista de Cantabria', seatsNow: 1, seats2023: 1, color: '#bfcd16', color2: '#c90b3a', programId: 'prc' },
   { id: 'pnv', acronym: 'EAJ-PNV', name: 'Partido Nacionalista Vasco', seatsNow: 6, seats2023: 6, color: '#2e8b57', programId: 'eaj-pnv' },
   { id: 'junts', acronym: 'JxCat', name: 'Junts per Catalunya', seatsNow: 7, seats2023: 7, color: '#00a99d', programId: 'jxcat' },
   { id: 'cc', acronym: 'CC', name: 'Coalición Canaria', seatsNow: 2, seats2023: 2, color: '#f4d03f', programId: 'cc' },

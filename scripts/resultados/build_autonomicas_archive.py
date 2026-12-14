@@ -80,7 +80,7 @@ PARTY_COLORS = {
     'COMPROMÍS': '#f0861e',
     'UP-EUPV': '#7a2c85',
     # Regional parties. Colour of the box of the party in Spanish Wikipedia (read on 6 December 2026).
-    'PRC': '#b7db57',
+    'PRC': '#bfcd16',  # logo before May 2025 (green with the flag); #b7db57 since then
     'PAR': '#ffb812',
     'CHA': '#ad0017',
     'UPL': '#c71585',

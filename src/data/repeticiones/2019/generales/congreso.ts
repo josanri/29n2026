@@ -19,7 +19,7 @@ export const congressGroups: CongressGroup[] = [
   { id: 'bng', acronym: 'BNG', name: 'Bloque Nacionalista Galego', seatsNow: 1, seats2023: 1, color: '#5bb5e6', programId: 'bng' },
   { id: 'psoe', acronym: 'PSOE', name: 'Partido Socialista Obrero Español', seatsNow: 120, seats2023: 120, color: '#e30613', programId: 'psoe' },
   { id: 'teruel-existe', acronym: 'Teruel Existe', name: 'Teruel Existe', seatsNow: 1, seats2023: 1, color: '#6b7280', programId: 'teruel-existe' },
-  { id: 'prc', acronym: 'PRC', name: 'Partido Regionalista de Cantabria', seatsNow: 1, seats2023: 1, color: '#b7db57', programId: 'prc' },
+  { id: 'prc', acronym: 'PRC', name: 'Partido Regionalista de Cantabria', seatsNow: 1, seats2023: 1, color: '#bfcd16', color2: '#c90b3a', programId: 'prc' },
   { id: 'pnv', acronym: 'EAJ-PNV', name: 'Partido Nacionalista Vasco', seatsNow: 6, seats2023: 6, color: '#2e8b57', programId: 'eaj-pnv' },
   { id: 'junts', acronym: 'JxCat', name: 'Junts per Catalunya', seatsNow: 8, seats2023: 8, color: '#00a99d', programId: 'jxcat' },
   { id: 'cc', acronym: 'CC', name: 'Coalición Canaria', seatsNow: 2, seats2023: 2, color: '#f4d03f', programId: 'cc' },
