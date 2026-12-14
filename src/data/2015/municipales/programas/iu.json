@@ -21,9 +21,57 @@
   "titulo": "Programa Marco Municipales y Autonómicas 2015",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "5 %",
+   "unidad": "del presupuesto municipal para políticas de mujeres",
+   "texto": "Asignación gradual en cuatro años",
+   "contexto": "5 % del total del Presupuesto municipal",
+   "medida": 234
+  },
+  {
+   "valor": "2 %",
+   "unidad": "del PIB para las universidades públicas",
+   "texto": "Financiación pública",
+   "contexto": "al menos el 2% del PIB",
+   "medida": 73
+  },
+  {
+   "valor": "150 %",
+   "unidad": "del SMI para la prestación de asistente personal",
+   "texto": "Prestación desde el 1 de enero de 2016",
+   "contexto": "150% del Salario Mínimo Interprofesional",
+   "medida": 149
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "3 meses",
+   "texto": "En los tres primeros meses de la legislatura, los gobiernos autonómicos en colaboración con las Corporaciones Locales…",
+   "medida": 143
+  },
+  {
+   "plazo": "4 años",
+   "texto": "Asignación del 5 % del total del Presupuesto municipal para políticas específicas para mujeres, incorporado gradualmente…",
+   "medida": 234
+  },
+  {
+   "plazo": "2015",
+   "texto": "Antes del 31 de diciembre del 2015 se habrá resuelto la lista de espera de las solicitudes",
+   "medida": 144
+  },
+  {
+   "plazo": "2016",
+   "texto": "A partir del 1 de enero del 2016 se incrementará la cuantía de la prestación de asistente personal, fijándose en el 150%…",
+   "medida": 149
+  }
+ ],
+ "ordenPlazos": [
+  "3 meses",
+  "4 años",
+  "2015",
+  "2016"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -561,7 +609,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Impedir que en los tres años siguientes al cese de sus funciones puedan ejercer funciones en empresas privadas o prestar servicios remunerados en las mismas que desarrollen actividades en los sectores en que desplegaron directamente responsabilidades en el ejercicio de su cargo, cuando las empresas hayan sido objeto de privatización o se beneficien de contratos públicos de servicios externalizados, ayudas financieras o ventajas fiscales de naturaleza contractual."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -759,7 +809,9 @@
     "organizacion"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Establecer, por plazo de cinco años, un registro público de actividades profesionales de miembros del Gobierno, altos cargos, así como gestores públicos que cesen en el desempeño de sus funciones."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -780,7 +832,10 @@
     "organizacion"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Los obsequios con valor superior a 200 euros serán rechazados o entregados a la institución.",
+    "Se creará un Registro Público de Obsequios e Invitaciones para cuantías inferiores a 200 euros."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1525,7 +1580,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Para garantizar financiación pública suficiente de las universidades públicas se destinará al menos el 2% del PIB."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2891,8 +2948,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "En los tres primeros meses de la legislatura, los gobiernos autonómicos en colaboración con las Corporaciones Locales, diseñarán y pondrán en marcha un programa de amplia difusión del derecho a la atención a la dependencia."
+   ],
+   "plazo": "3 meses",
    "deroga": null
   },
   {
@@ -2909,8 +2968,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "A partir del 1 de septiembre del 2015 el plazo máximo de tramitación de las solicitudes (desde la presentación de la solicitud a la emisión del dictamen) será de tres meses."
+   ],
+   "plazo": "2015",
    "deroga": null
   },
   {
@@ -3010,8 +3071,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "A partir del 1 de enero del 2016 se incrementará la cuantía de la prestación de asistente personal, fijándose en el 150% del Salario Mínimo Interprofesional vigente en cada momento para el Grado III y en el 100% del SMI para el grado II."
+   ],
+   "plazo": "2016",
    "deroga": null
   },
   {
@@ -4650,8 +4713,10 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Asignación del 5 % del total del Presupuesto municipal para políticas específicas para mujeres, incorporado gradualmente en los cuatro años de gobierno."
+   ],
+   "plazo": "4 años",
    "deroga": null
   },
   {
@@ -5056,7 +5121,9 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Asignación del 5 % del total del presupuesto autonómico para políticas específicas para mujeres, asignado de manera trasversal en todos los programas e inversiones, en desarrollo efectivo de la Ley de Igualdad"
+   ],
    "plazo": null,
    "deroga": null
   },

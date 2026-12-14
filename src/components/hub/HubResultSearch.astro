@@ -1,0 +1,128 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { StationCoverage } from '@/lib/hub-stations';
+
+interface Props {
+  results: string;
+  coverage: StationCoverage;
+}
+const { results, coverage } = Astro.props;
+const label = coverage ? 'Buscar mi mesa' : 'Buscar mi municipio';
+---
+
+<a class="launch" id="hub-search" href={`${results}#town-search`}>
+  <Icon name="search" />{label}
+</a>
+<dialog id="hub-finder" aria-labelledby="finder-title" data-results={results} data-towns={Array.isArray(coverage) ? coverage.join(',') : undefined}>
+  <form method="dialog">
+    <h2 id="finder-title">{label}</h2>
+    <button aria-label="Cerrar" type="submit">×</button>
+  </form>
+  <label for="hub-town">Municipio del 29N</label>
+  <input id="hub-town" type="search" placeholder="Escribe el nombre del municipio" autocomplete="off" />
+  <p role="status"></p>
+  <ul></ul>
+  <a href={`${results}#explore-title`}>Ver el mapa de resultados</a>
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>('#hub-search');
+  const dialog = document.querySelector<HTMLDialogElement>('#hub-finder');
+  if (trigger && dialog && typeof dialog.showModal === 'function') {
+    const input = dialog.querySelector('input')!;
+    const status = dialog.querySelector('p')!;
+    const list = dialog.querySelector('ul')!;
+    const base = dialog.dataset.results!;
+    const codes = dialog.dataset.towns ? new Set(dialog.dataset.towns.split(',')) : null;
+    const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+    type Town = [string, string, string];
+    let towns: { row: Town; key: string }[] | undefined;
+    let loading = false;
+    function update() {
+      if (!towns) return;
+      const query = fold(input.value);
+      list.replaceChildren();
+      if (!query && towns.length > 10) {
+        status.textContent = '';
+        return;
+      }
+      const matches = towns.filter(t => t.key.includes(query))
+        .sort((a,b) => a.key.indexOf(query) - b.key.indexOf(query) || a.key.length - b.key.length);
+      status.textContent = !matches.length ? 'Sin coincidencias. Prueba con otro nombre.' :
+        matches.length > 10 ? 'Escribe más letras para acotar la búsqueda.' : '';
+
+      for (const { row: [code, name, province] } of matches.slice(0, 10)) {
+        const link = document.createElement('a');
+        const anchor = codes ? 'sections-head' : 'explore-title';
+        link.href = `${base}?provincia=${code.slice(0, 2)}&municipio=${code}#${anchor}`;
+        link.textContent = `${name} · ${province}`;
+        const item = document.createElement('li');
+        item.append(link);
+        list.append(item);
+      }
+    }
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        dialog.close();
+      }
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        list.querySelector('a')?.click();
+      }
+    });
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', async event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      input.focus();
+      input.select();
+      if (towns || loading) return;
+      loading = true;
+      status.textContent = 'Cargando municipios…';
+      try {
+        const response = await fetch(`${base}municipios.json`);
+        if (!response.ok) throw new Error();
+        const rows: Town[] = await response.json();
+        towns = rows.filter(([code]) => !codes || codes.has(code)).map(row => ({ row, key: fold(row[1]) }));
+        update();
+      } catch {
+        status.textContent = 'No se pudo cargar el buscador. Puedes consultar el mapa de resultados.';
+      } finally {
+        loading = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .launch {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    background: var(--color-fixed-dark); color: var(--color-fixed-light);
+    border: var(--border-thin) solid var(--color-fixed-dark);
+    min-height: var(--space-7); padding: var(--space-3) var(--space-4);
+    text-decoration: none; font-weight: 750;
+  }
+  .launch:hover { background: var(--color-fixed-light); color: var(--color-fixed-dark); }
+  .launch:focus-visible { outline-color: var(--color-fixed-dark); }
+  dialog {
+    width: min(94vw, 34rem); max-height: 88dvh; padding: var(--space-5);
+    color: var(--color-ink); background: var(--color-paper); border: var(--border-thick) solid;
+  }
+  dialog::backdrop { background: color-mix(in srgb, var(--color-fixed-dark) 60%, transparent); }
+  form { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-4); }
+  h2 { font-size: var(--text-xl); }
+  button { font: inherit; font-size: var(--text-xl); cursor: pointer; color: inherit; background: none; border: 0; min-width: var(--space-7); min-height: var(--space-7); }
+  label, a { font-weight: 700; }
+  input { font: inherit; width: 100%; padding: var(--space-3); margin: var(--space-2) 0; border: var(--border-thin) solid; background: var(--color-paper); color: inherit; }
+  p { color: var(--color-ink-muted); font-size: var(--text-sm); }
+  ul { padding: 0; max-height: 39dvh; overflow-y: auto; list-style: none; }
+  ul :global(a) { display: block; padding: var(--space-3) var(--space-1); border-bottom: var(--border-fine) solid; }
+  ul :global(a:focus-visible) { outline-offset: calc(-1 * var(--space-1)); }
+  @container (max-width: 58rem) {
+    .launch { padding: var(--space-2) var(--space-1); font-size: var(--text-xs); gap: var(--space-1); }
+  }
+  @container (max-width: 38rem) { .launch { flex: 1 1 auto; } }
+</style>

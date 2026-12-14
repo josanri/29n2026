@@ -4,9 +4,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { siteTests } from '@/lib/tests';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
+import { election } from '@eleccion/eleccion';
+import { electionPageTitle } from '@/lib/seo';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 ---
 
-<BaseLayout title="Tests" description="Tests para leer los programas electorales sin prejuicios y comparar la postura de cada partido." image={SECTION_SHARE_IMAGES.tests}>
+<BaseLayout title={electionPageTitle(['Test electoral: ¿con qué partido coincides?', 'Test electoral'], election)} structuredData={electionBreadcrumbs(Astro.site!, election, [{ name: 'Tests' }])} description="Tests para leer los programas electorales sin prejuicios y comparar la postura de cada partido." image={SECTION_SHARE_IMAGES.tests}>
   <section class="page-hero">
     <div class="container">
       <Tag variant="ink">Tests</Tag>

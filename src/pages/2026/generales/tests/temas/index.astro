@@ -16,6 +16,9 @@ import { activeTopics, topics } from '@/data/temas';
 import { stances } from '@eleccion/posturas';
 import { getProgram, programs } from '@/lib/programs';
 import { routes } from '@/lib/routes';
+import { election } from '@eleccion/eleccion';
+import { electionPageTitle } from '@/lib/seo';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import { tooltip } from '@/lib/tooltip';
 
 // Every stance must point to a topic, a party and measures that exist. A typo fails the build.
@@ -73,9 +76,10 @@ const partyData = JSON.stringify(
 ---
 
 <BaseLayout
-  title="Temas que dividen"
+  title={electionPageTitle(['Temas que dividen: test de posturas de los partidos', 'Temas que dividen: test de posturas'], election)}
   description="Elige tu postura en los temas que más dividen (inmigración, aborto, monarquía, vivienda…) y compara qué dicen los programas, con la medida en la que se apoyan."
   image={SECTION_SHARE_IMAGES.tests}
+  structuredData={electionBreadcrumbs(Astro.site!, election, [{ name: 'Tests', path: routes.tests() }, { name: 'Temas que dividen' }])}
 >
   <section class="page-hero">
     <div class="container">

@@ -54,6 +54,70 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [11, 21, 52, 54, 55],
     },
   ],
+  'pp': [
+    {
+      title: 'Duplicar el parque de vivienda pública hasta 8.000 viviendas en 2028',
+      text:
+        'Propone duplicar el parque autonómico hasta 8.000 viviendas de promoción pública en 2028, renovar el pacto social por la vivienda, crear una plataforma de suelo residencial para vivienda protegida y ayudar a los concellos a crear sus parques públicos de vivienda.',
+      measureNumbers: [23, 26, 27, 28, 30],
+    },
+    {
+      title: 'Consolidar las rebajas de IRPF y sucesiones',
+      text:
+        'Promete consolidar las rebajas del IRPF y del impuesto de sucesiones, para que más del 99,9 % de los gallegos sigan sin pagar por la herencia de un familiar directo, y mantener la exención del impuesto de transmisiones para jóvenes, familias numerosas y otros colectivos que compren su vivienda habitual en zonas poco pobladas.',
+      measureNumbers: [216, 217],
+    },
+    {
+      title: 'Primera ley de infancia y gratuidad de las escuelas infantiles',
+      text:
+        'Anuncia la primera ley de infancia de Galicia y garantiza la gratuidad de las escuelas infantiles, en la que Galicia fue pionera. El capítulo de familia reúne las propuestas sobre natalidad y conciliación.',
+      measureNumbers: [1, 3],
+    },
+    {
+      title: 'Universidad: matrícula gratuita y el 1 % del PIB',
+      text:
+        'Propone la gratuidad de la primera matrícula universitaria por materia para el alumnado gallego, destinar el 1 % del PIB gallego a recursos públicos para las universidades del sistema universitario gallego y una nueva ley de universidades de Galicia.',
+      measureNumbers: [58, 59, 60],
+    },
+    {
+      title: 'Lo que pide al Gobierno de España',
+      text:
+        'El último capítulo lista las demandas al Estado: modificar la ley estatal de vivienda por invadir competencias autonómicas, endurecer las penas por ocupación de una vivienda, suprimir la tasa de reposición en el empleo público y rebajar el IVA de los productos del mar y cárnicos o compensar a Galicia.',
+      measureNumbers: [758, 754, 767, 789],
+    },
+  ],
+  'sumar': [
+    {
+      title: 'Triplicar el parque público de vivienda',
+      text:
+        'El programa «Emerxencia Vivenda» parte de 3.788 viviendas públicas frente a una demanda de 18.000 y propone triplicar el parque en la primera legislatura. Añade un banco de suelo urbano, el alquiler social y límites a las viviendas de uso turístico.',
+      measureNumbers: [270, 271, 281],
+    },
+    {
+      title: 'Consellería de Igualdad y lucha contra la brecha salarial',
+      text:
+        'Propone crear una Consellería de Igualdad, una nueva ley gallega de salud sexual y reproductiva que derogue la Ley 5/2010 y garantice el derecho al aborto en la sanidad pública, y medidas contra la brecha salarial.',
+      measureNumbers: [2, 9, 10, 11],
+    },
+    {
+      title: 'Plan de rescate de la atención primaria',
+      text:
+        'Plantea un plan de rescate de la atención primaria y atención en menos de 48 horas, con solo 24 horas para las urgencias.',
+      measureNumbers: [61, 62],
+    },
+    {
+      title: 'Cultura al 2 % del presupuesto en 2028',
+      text:
+        'Quiere subir de forma gradual el presupuesto de la Consellaría de Cultura desde el 0,9 % actual hasta el 2 % en 2028, y crear un Fondo Cultural Galego junto con una ley del mecenazgo.',
+      measureNumbers: [88, 89],
+    },
+    {
+      title: 'Más capacidad fiscal y fiscalidad verde',
+      text:
+        'Pide más capacidad fiscal y más autofinanciación para la Xunta, y crear una fiscalidad verde que grave la contaminación atmosférica, las emisiones de gases de efecto invernadero, el uso de energías no renovables y la generación de residuos.',
+      measureNumbers: [352, 356],
+    },
+  ],
   psoe: [
     {
       title: 'Campo, escuela y servicios sociales',

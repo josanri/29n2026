@@ -18,9 +18,92 @@
   "titulo": "Texto del programa",
   "texto": "Programa del PSOE para las elecciones generales del 10 de noviembre de 2019."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "60 %",
+   "unidad": "del salario medio al final de la legislatura",
+   "texto": "Salario Mínimo Interprofesional",
+   "contexto": "en el 60% del salario medio",
+   "medida": 3
+  },
+  {
+   "valor": "2 %",
+   "unidad": "del PIB en I+D+i al final de la legislatura",
+   "texto": "Inversión total en I+D+i",
+   "contexto": "al 2% del PIB",
+   "medida": 127
+  },
+  {
+   "valor": "0,5 %",
+   "unidad": "del RNB en ayuda al desarrollo",
+   "texto": "Recursos presupuestarios al final de la legislatura",
+   "contexto": "el 0,5% de la RNB",
+   "medida": 155
+  },
+  {
+   "valor": "75 %",
+   "unidad": "menos de lista de espera de dependencia",
+   "texto": "Reducción de las listas de espera del sistema de atención a la dependencia",
+   "contexto": "en al menos un 75%",
+   "medida": 36
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Primer año de legislatura",
+   "texto": "La lucha contra la precariedad en el empleo.",
+   "medida": 1
+  },
+  {
+   "plazo": "6 meses",
+   "texto": "Pacto educativo.",
+   "medida": 57
+  },
+  {
+   "plazo": "4 años",
+   "texto": "Estableceremos en cuatro años y de forma progresiva, la obligación de que los consejos de administración…",
+   "medida": 14
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Incremento del Salario Mínimo Interprofesional (SMI).",
+   "medida": 3
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Aumentaremos la inversión pública en I+D+i y estimularemos la inversión privada, de manera que la…",
+   "medida": 127
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Contribuir, desde España y desde la UE, al desarrollo de terceros países, en aplicación de la Agenda 2030.",
+   "medida": 155
+  },
+  {
+   "plazo": "2020",
+   "texto": "El Gobierno planteará a todas las fuerzas políticas y a los agentes sociales un nuevo Pacto de Toledo, que…",
+   "medida": 9
+  },
+  {
+   "plazo": "2021",
+   "texto": "La digitalización implica una nueva forma de construir conocimiento que supondrá transformaciones…",
+   "medida": 51
+  },
+  {
+   "plazo": "2030",
+   "texto": "Con carácter inmediato, impulsaremos la aprobación de la Ley de Cambio Climático y Transición Energética,…",
+   "medida": 101
+  }
+ ],
+ "ordenPlazos": [
+  "Primer año de legislatura",
+  "6 meses",
+  "4 años",
+  "Final de la legislatura",
+  "2020",
+  "2021",
+  "2030"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -132,7 +215,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Primer año de legislatura",
    "deroga": null
   },
   {
@@ -167,8 +250,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Continuaremos aumentando el SMI, de forma progresiva y acordada en el diálogo social, 19 hasta situarlo al final de la legislatura en el 60% del salario medio, de acuerdo con lo establecido en la Carta Social Europea."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -275,8 +360,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "El salario de los empleados públicos se elevará en un 2% en 2020. 1.13.",
+    "Se impulsará también el Plan de Infraestructuras para la seguridad del Estado con una dotación de 600 millones en los próximos años, para mejorar comisarías y cuarteles de las Fuerzas y Cuerpos de Seguridad del Estado. 21 2."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -366,7 +454,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "4 años",
    "deroga": null
   },
   {
@@ -635,7 +723,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aprobaremos una Estrategia de Renovación del Sistema Nacional de Salud e incrementaremos los recursos destinados, alcanzando una inversión en servicios públicos análoga a la de otros Estados de la zona euro durante la legislatura, pasando del actual 6% del PIB en sanidad al 7% del PIB en 2023."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -689,7 +779,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Añadiremos los responsables solidarios a la lista de morosos de la AEAT y se reducirá a 600.000 euros el importe de deuda para ser incluido en la lista."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -761,7 +853,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "En cooperación con las administraciones autonómicas y locales, reduciremos en al menos un 75% las listas de espera de los beneficiarios del Sistema de Atención a la Dependencia, comenzando por los casos más graves y procurando la igualdad en la atención en todos los territorios."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1032,7 +1126,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2021",
    "deroga": null
   },
   {
@@ -1139,8 +1233,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "El pacto educativo recogerá el compromiso de incrementar los recursos públicos destinados a la educación y becas, hasta situar la inversión educativa en España en un 5% del PIB."
+   ],
+   "plazo": "6 meses",
    "deroga": null
   },
   {
@@ -1931,8 +2027,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Nuestro objetivo es alcanzar en 2030 un porcentaje de electricidad producida con energías renovables del 74%, entre el 85% y el 95% en 2040, y del 100% en el 2050; todo ello, con un calendario de cierre de centrales de carbón y nucleares, y sin aumento de los precios de la electricidad."
+   ],
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -2399,8 +2497,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Aumentaremos la inversión pública en I+D+i y estimularemos la inversión privada, de manera que la inversión total llegue al 2% del PIB al final de la legislatura, aumentando el peso de las partidas destinadas a inversión directa, garantizando una planificación plurianual de la financiación a través de la Agencia Estatal de Investigación."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -2903,8 +3003,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Incrementaremos los recursos presupuestarios hasta situarnos en el 0,5% de la RNB a final de la legislatura, destinando el 10% de la Ayuda Oficial al Desarrollo (AOD) a la ayuda humanitaria."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {

@@ -3,6 +3,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Panel from '@/components/ui/Panel.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { routes } from '@/lib/routes';
+import { election } from '@eleccion/eleccion';
+import { electionPageTitle } from '@/lib/seo';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import { OFFICIAL_SITE, OFFICIAL_EMAIL } from '@/data/2026/generales/calendario';
 
 // Source: the official site of the Ministry of the Interior. The page is a summary, not a legal text.
@@ -58,8 +61,9 @@ const siteSections = [
 ---
 
 <BaseLayout
-  title="Información oficial"
+  title={electionPageTitle(['Cómo votar: voto por correo, documentos y Mesas', 'Cómo votar: información oficial'], election)}
   description="Cómo, dónde y cuándo votar el 29 de noviembre de 2026: documentos, voto por correo, voto en el extranjero, Mesas, escrutinio y accesibilidad."
+  structuredData={electionBreadcrumbs(Astro.site!, election, [{ name: 'Cómo votar' }])}
 >
   <section class="intro">
     <div class="container">

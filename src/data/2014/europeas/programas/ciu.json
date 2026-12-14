@@ -24,9 +24,25 @@
   "titulo": "20 punts per Europa",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "3.500 millones",
+   "unidad": "de euros para un fondo europeo contra la pobreza de 2014 a 2020",
+   "texto": "Fondo europeo contra la pobreza",
+   "contexto": "3500 milions d’euros",
+   "medida": 2
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "2020",
+   "texto": "Polítiques socials",
+   "medida": 2
+  }
+ ],
+ "ordenPlazos": [
+  "2020"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -84,8 +100,10 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Seguirem donant suport a l’existència d’un fons europeu contra la pobresa a nivell europeu, que de 2014 a 2020 serà equivalent a 3500 milions d’euros."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {

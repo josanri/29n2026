@@ -24,7 +24,8 @@ import { DEFAULT_ELECTION_ID, routesFor, withElectionBase } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
 import { HISTORICAL_ELECTION_IDS, getGeneralElection, type GeneralResultsConfig } from '@/lib/general-election';
 import { generalResultsAnswer } from '@/lib/results-answer';
-import { INFOELECTORAL_LICENSE, resultsDatasetStructuredData } from '@/lib/structured-data';
+import { electionBreadcrumbs, INFOELECTORAL_LICENSE, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
+import { electionPageTitle } from '@/lib/seo';
 
 interface Props {
   electionId?: string;
@@ -198,6 +199,7 @@ const datasetData = summary
       files: [{ path: withBase(resultsConfig.feedUrl), format: 'application/json' }],
     })
   : undefined;
+const resultsBreadcrumbs = electionBreadcrumbs(Astro.site!, election, [{ name: 'Resultados' }]);
 // The dates of the official count, from the calendar of the election: «, del 4 al 7 de diciembre».
 const countEvent = ctx.calendar.events.find((event) => event.id === 'escrutinio-general');
 const dayMonth = (date: string) => new Date(`${date}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
@@ -210,11 +212,11 @@ const duos = duoPairs(resultsParties);
 ---
 
 <BaseLayout
-  title={`Resultados de las elecciones generales (${election.shortName})`}
+  title={electionPageTitle(['Resultados de las elecciones generales', 'Resultados electorales'], election)}
   election={election}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.results : undefined}
   description={pageDescription}
-  structuredData={datasetData}
+  structuredData={datasetData ? structuredDataGraph(datasetData, resultsBreadcrumbs) : resultsBreadcrumbs}
 >
   {duos.length > 0 && (
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -601,7 +603,11 @@ const duos = duoPairs(resultsParties);
                 <button type="button" class="section-map__btn" id="section-open-map" hidden>Ver mapa de secciones</button>
               </div>
               <div class="districts" id="sections-wrap" hidden>
-                <p class="map-hint" id="section-hint">Pulsa una sección censal en el mapa para ver sus votos y el desglose por mesa electoral.</p>
+                <label class="section-choice">
+                  Sección censal
+                  <select id="section-select"></select>
+                </label>
+                <p class="map-hint" id="section-hint">Elige una sección para ver sus votos y el desglose por mesa electoral.</p>
                 <div class="districts__detail" id="section-detail" hidden>
                   <h5 class="districts__name" id="section-name"></h5>
                   <p class="area-summary" id="section-summary"></p>
@@ -1071,8 +1077,10 @@ const duos = duoPairs(resultsParties);
   let sectionIndex: Set<string> | null = null;
   let sectionIndexChecked = false;
   const liveSections = new Map<string, SectionFeed>();
-  const sectionMaps = new Map<string, SectionMap>();
+  const sectionMaps = new Map<string, SectionMap | null>();
   let selectedSection = '';
+  // The target of a link from the front page is hidden until its municipality has loaded.
+  let pendingSections = location.hash === '#sections-head' ? selectedTown : '';
   let drawnSectionMap = '';
   /** When a large city has both districts and census sections, lets the reader switch between the two maps. */
   let preferDistrictMap = false;
@@ -2132,7 +2140,7 @@ const duos = duoPairs(resultsParties);
       setMapLegend([...provinceChangeLine(province), ...(townsShareLegend.length ? townsShareLegend : legendItems(wins))]);
       crumbs.push({ label: data.names[selected], go: selectedTown ? 'province' : undefined });
       const townArea = towns?.areas.find((area) => area.code === selectedTown);
-      const townName = map?.municipios.find((town) => town.codigo === selectedTown)?.nombre;
+      const townName = map?.municipios.find((town) => town.codigo === selectedTown)?.nombre ?? townArea?.name;
       if (selectedTown && townName) crumbs.push({ label: townName });
       $('#map-hint').textContent = `Pulsa un municipio para ver sus votos.${shareHint()}`;
 
@@ -2337,6 +2345,10 @@ const duos = duoPairs(resultsParties);
     const wrap = $('#section-map-wrap');
     const map = sectionMaps.get(town);
     if (!map) {
+      // The results may be published before the geometry. Avoid a fetch/render loop on a missing map.
+      wrap.hidden = true;
+      if (sectionMaps.has(town)) return;
+      sectionMaps.set(town, null);
       void loadJson(`section-map-${town}`, data.sectionMapUrl.replace('{municipio}', town), (value) => sectionMaps.set(town, value as SectionMap));
       return;
     }
@@ -2442,6 +2454,18 @@ const duos = duoPairs(resultsParties);
       $('#section-map-wrap').hidden = true;
     }
 
+    // A keyboard alternative to the map, also available before the INE outlines arrive.
+    const picker = $<HTMLSelectElement>('#section-select');
+    if (picker.dataset.town !== town) {
+      picker.replaceChildren(new Option('Elige distrito y sección', ''), ...sections.areas.map(area => new Option(area.name, area.code)));
+      picker.dataset.town = town;
+    }
+    picker.value = selectedSection;
+    if (pendingSections === town) {
+      pendingSections = '';
+      picker.focus({ preventScroll: true });
+      head.scrollIntoView({ block: 'start' });
+    }
     const chosen = sections.areas.find((area) => area.code === selectedSection);
     $('#section-hint').hidden = Boolean(chosen);
     $('#section-detail').hidden = !chosen;
@@ -2482,6 +2506,10 @@ const duos = duoPairs(resultsParties);
     }
   };
 
+  $('#section-select').addEventListener('change', (event) => {
+    selectedSection = (event.target as HTMLSelectElement).value;
+    render();
+  });
   sectionSvg.addEventListener('click', (event) => {
     if (sectionPanZoom.wasDragged()) return;
     const path = (event.target as Element).closest<SVGPathElement>('path[data-section]');
@@ -4258,6 +4286,8 @@ const duos = duoPairs(resultsParties);
     justify-content: space-between;
     gap: var(--space-2);
   }
+  .section-choice { display: grid; gap: var(--space-1); margin: var(--space-3) 0; font-weight: 700; }
+  .section-choice select { width: 100%; min-width: 0; font: inherit; color: inherit; background: var(--color-paper); padding: var(--space-2); }
   .mesas { margin-top: var(--space-4); }
   .mesas__title {
     margin: 0 0 var(--space-2);

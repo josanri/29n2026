@@ -15,6 +15,8 @@ import Panel from '@/components/ui/Panel.astro';
 import Tag from '@/components/ui/Tag.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { election } from '@eleccion/eleccion';
+import { electionPageTitle, fitDescription } from '@/lib/seo';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import { DEFAULT_SAMPLE, FRENTE_AMPLIO_FROM, pollAggregator, pollParties, polls, pollsters } from '@eleccion/encuestas';
 import { ABSOLUTE_MAJORITY } from '@eleccion/congreso';
 import { formatLongDate } from '@/lib/format';
@@ -146,9 +148,13 @@ const lastUpdate = sorted.at(-1)!.date;
 ---
 
 <BaseLayout
-  title="Encuestas"
-  description={`Seguimiento de las encuestas de las ${election.name.toLowerCase()} del ${election.longDate}: CIS, 40dB., Sigma Dos, SocioMétrica y GAD3, con su evolución y sus fuentes.`}
+  title={electionPageTitle(['Encuestas de las elecciones generales', 'Encuestas electorales'], election)}
+  description={fitDescription([
+    `Seguimiento de las encuestas de las ${election.name.toLowerCase()} del ${election.longDate}: CIS, 40dB., Sigma Dos, SocioMétrica y GAD3, con su evolución y sus fuentes.`,
+    `Las encuestas de las ${election.name.toLowerCase()} del ${election.longDate}: CIS, 40dB., Sigma Dos, SocioMétrica y GAD3, con su evolución y sus fuentes.`,
+  ])}
   image={SECTION_SHARE_IMAGES.polls}
+  structuredData={electionBreadcrumbs(Astro.site!, election, [{ name: 'Encuestas' }])}
 >
   <section class="page-hero">
     <div class="container">

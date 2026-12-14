@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" stroke="#10100f" fill="#10100f" stroke-width="5" stroke-linejoin="round">
+  <title>Localizador sobre un plano plegado</title>
+  <defs>
+    <pattern id="trama" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r=".95" fill="#10100f" stroke="none"/>
+    </pattern>
+    <!-- Un solo callejero, recortado en los tres pliegues. -->
+    <g id="plano" stroke="white" fill="none">
+      <rect width="516" height="263" fill="#cbd0d4" stroke="none"/>
+      <path stroke-width="7" d="M-20 62 280 -13M-20 154 536 15M-20 243 536 104M90 274 536 163M300 275 536 216
+        M-6 -10 65 274M109 -10 180 274M173 -10 244 274M305 -10 376 274M365 -10 436 274M475 -10 546 274
+        M35 48 46 94M97 169 124 274M402 137 425 230"/>
+      <path stroke-width="14" d="M-20 110 460 -10M-20 200 536 61M47 -10 118 274M231 -10 302 274M414 -10 485 274"/>
+    </g>
+  </defs>
+  <path d="M18 453 232 509 621 430 405 380Z" stroke="none" fill="url(#trama)"/>
+  <g transform="matrix(1 -.29 -.13 1 77 176)">
+    <svg width="172" height="263" viewBox="0 0 172 263" overflow="hidden"><use href="#plano"/></svg>
+  </g>
+  <g transform="matrix(1 .32 -.13 1 249 126.12)">
+    <svg width="172" height="263" viewBox="172 0 172 263" overflow="hidden"><use href="#plano"/></svg>
+    <rect width="172" height="263" fill="#10100f" opacity=".14" stroke="none"/>
+  </g>
+  <g transform="matrix(1 -.29 -.13 1 421 181.16)">
+    <svg width="172" height="263" viewBox="344 0 172 263" overflow="hidden"><use href="#plano"/></svg>
+  </g>
+  <path fill="none" d="M77 176 249 126.12 421 181.16 593 131.28 558.81 394.28 386.81 444.16 214.81 389.12 42.81 439Z
+    M249 126.12 214.81 389.12M421 181.16 386.81 444.16"/>
+  <ellipse cx="315" cy="330" rx="68" ry="17" fill="white"/>
+  <ellipse cx="315" cy="330" rx="32" ry="7"/>
+  <path d="M315 328C292 290 196 194 196 125a119 119 0 1 1 238 0c0 69-96 165-119 203Z" fill="white" stroke-width="7"/>
+  <circle cx="315" cy="124" r="65" fill="#ffd23f"/>
+  <circle cx="315" cy="124" r="30"/>
+</svg>

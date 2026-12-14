@@ -5,11 +5,7 @@
 import type { CalendarEvent } from '@/lib/election-data';
 import { nationalTotal, senateTotal, share, sortParties, turnout, type ResultsFeed, type SenateFeed } from '@/lib/results';
 
-/**
- * The election whose count goes on, and until when (YYYY-MM-DD, included): the general count and the vote from abroad
- * (CERA). Until then its result leads the front page and the menu marks it as «Escrutinio»; after it, it moves to
- * «Archivo histórico». The site is static: the change comes with the first build after the date.
- */
+/** Only the menu badge expires. The featured election on the front page is independent of the count. */
 export const ACTIVE_COUNT = { electionId: '2026/generales', until: '2026-12-15' } as const;
 
 /** True while the count of `electionId` goes on, on the day `today` (YYYY-MM-DD). */

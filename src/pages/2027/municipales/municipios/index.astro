@@ -9,6 +9,7 @@ import { election, electionLabel } from '@/data/2027/municipales/eleccion';
 import { municipalities, municipalProvinces, municipalSource, provinceByCode, totalCouncillors } from '@/lib/municipalities';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { routes, routesFor } from '@/lib/routes';
+import { electionPageTitle } from '@/lib/seo';
 
 const elRoutes = routesFor(election.id);
 
@@ -41,7 +42,7 @@ const options = municipalities.map((town) => ({
 ---
 
 <BaseLayout
-  title="Municipios"
+  title={electionPageTitle(['Municipios y concejales', 'Municipios'], election)}
   description={`Los ${formatNumber(municipalities.length)} municipios de las ${election.name.toLowerCase()} del ${election.longDate}, por provincia, con su población y sus concejales.`}
   election={election}
 >

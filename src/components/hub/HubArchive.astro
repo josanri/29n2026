@@ -276,9 +276,13 @@ const hasLedger = tabs.length > 0;
         </div>
 
         {lead.election.kind === 'generales' && (
-          <a class="archive-lead__sphere" href={lead.election.href} tabindex="-1" aria-hidden="true">
-            <img src={lead.routes.asset('/halftone-sphere.svg')} alt="" width="240" height="240" loading="lazy" decoding="async" />
-          </a>
+          <a
+            class="archive-lead__sphere"
+            href={lead.election.href}
+            tabindex="-1"
+            aria-label={`Especial ${lead.election.shortName}`}
+            style={`--sphere:url('${lead.routes.asset('/halftone-sphere.svg')}')`}
+          ></a>
         )}
       </div>
 
@@ -1139,10 +1143,11 @@ const hasLedger = tabs.length > 0;
     font-variant-numeric: tabular-nums;
   }
 
-  .archive-lead__sphere { display: block; width: 100%; max-width: 230px; justify-self: end; background: transparent; }
+  /* The sphere is decoration, so it is a CSS background: the Image component does not change an SVG. */
+  .archive-lead__sphere,
   .archive-lead__sphere:hover,
-  .archive-lead__sphere:focus-visible { background: transparent; }
-  .archive-lead__sphere img { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+  .archive-lead__sphere:focus-visible { background: var(--sphere) center / contain no-repeat; }
+  .archive-lead__sphere { display: block; width: 100%; max-width: 230px; aspect-ratio: 1; justify-self: end; }
 
   .archive-lead__foot {
     display: flex;

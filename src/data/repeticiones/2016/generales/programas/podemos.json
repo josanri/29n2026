@@ -19,9 +19,122 @@
   "titulo": "Texto del programa",
   "texto": "Programa de Unidos Podemos para las elecciones generales del 26 de junio de 2016."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "3 %",
+   "unidad": "de los Presupuestos en I+D+i en 2020",
+   "texto": "Inversión en I+D+i sobre los Presupuestos Generales",
+   "contexto": "El objetivo será alcanzar el 2,7% de inver- sión en I+D+i del total de los Presupuestos Generales del Estado (PGE) en 2017, y el 3% en 2020.",
+   "medida": 51
+  },
+  {
+   "valor": "100 %",
+   "unidad": "del consumo con renovables en 2050",
+   "texto": "Plan de Transición Energética",
+   "contexto": "Implementar un Plan de Transición Energé- tica, para que en 2050 el 100% del consumo proceda de las energías renovables.",
+   "medida": 444
+  },
+  {
+   "valor": "800 €",
+   "unidad": "de salario mínimo al mes en 2018",
+   "texto": "Salario mínimo interprofesional",
+   "contexto": "alcanzar los 800 € mensuales en 2018",
+   "medida": 25
+  },
+  {
+   "valor": "55 %",
+   "unidad": "menos de emisiones en 2030",
+   "texto": "Ley de cambio climático",
+   "contexto": "una reducción de emisiones de gases de efecto invernadero del 55%",
+   "medida": 646
+  },
+  {
+   "valor": "0,7 %",
+   "unidad": "de la RNB en ayuda al desarrollo",
+   "texto": "Ayuda Oficial al Desarrollo",
+   "contexto": "al 0,7% de la Renta Nacional Bruta",
+   "medida": 646
+  },
+  {
+   "valor": "4,6 %",
+   "unidad": "del PIB en educación en dos años",
+   "texto": "Inversión en educación",
+   "contexto": "la cota del 4,6% del PIB",
+   "medida": 646
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "100 días",
+   "texto": "Llevar a cabo una adaptación normativa relativa al ejercicio de la capacidad jurídica de las personas con…",
+   "medida": 222
+  },
+  {
+   "plazo": "2 años",
+   "texto": "Aprobar un calendario de incremento del sa- lario mínimo interprofesional (SMI) que permita alcanzar los…",
+   "medida": 623
+  },
+  {
+   "plazo": "2 años",
+   "texto": "La mayor parte del paquete de expansión fiscal iría destinada a educación y sanidad, de forma que en los…",
+   "medida": 628
+  },
+  {
+   "plazo": "2 años",
+   "texto": "Recuperación de los niveles de financiación por dependiente anteriores a los recortes realizados unidades…",
+   "medida": 646
+  },
+  {
+   "plazo": "Una legislatura",
+   "texto": "Estableceremos un precio mínimo en los derechos de emisión de CO2.",
+   "medida": 75
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Reduciremos la relación alumno/profesor del 13/1 actual a 10/1 al final de la legis- latura.",
+   "medida": 177
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Elaborar un estatuto básico de la Agencia Tributaria para garantizar su autonomía, una dirección…",
+   "medida": 627
+  },
+  {
+   "plazo": "2018",
+   "texto": "Subidas progresivas en el salario mínimo interprofesional, para alcanzar los 800 € mensuales en 2018.",
+   "medida": 25
+  },
+  {
+   "plazo": "2019",
+   "texto": "Elaboración de una Ley de Servicios Sociales.",
+   "medida": 645
+  },
+  {
+   "plazo": "2020",
+   "texto": "Convocaremos ayudas para el desarrollo de proyectos de investigación y tecnología de asociaciones de…",
+   "medida": 51
+  },
+  {
+   "plazo": "2020",
+   "texto": "Apoyaremos la declaración del olivar andaluz como Patrimonio Mundial por parte de la Unesco.",
+   "medida": 526
+  },
+  {
+   "plazo": "2050",
+   "texto": "Implementar un Plan de Transición Energé- tica, para que en 2050 el 100% del consumo proceda de las…",
+   "medida": 444
+  }
+ ],
+ "ordenPlazos": [
+  "100 días",
+  "2 años",
+  "Final de la legislatura",
+  "Una legislatura",
+  "2018",
+  "2019",
+  "2020",
+  "2050"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -594,8 +707,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Subidas progresivas en el salario mínimo interprofesional, para alcanzar los 800 € mensuales en 2018."
+   ],
+   "plazo": "2018",
    "deroga": null
   },
   {
@@ -702,7 +817,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Adopción progresiva de una energía 100% renovable en todas las depen- dencias de la Administración Pública Contrataremos, de forma progresiva, el 100% de la energía renovable en todas las dependencias de la Administración Pública a través de una comercializadora eléctrica que ofrezca ese servicio."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -972,7 +1089,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ampliación a diez años del plazo de prescripción de los delitos fiscales Tipificación del delito fiscal a partir de los 50.000 euros defraudados.",
+    "Rebajare- mos y homogeneizaremos la cuantía para considerar objetivamente la comisión de Reformaremos los estatutos de los OPIS e implementaremos planes estratégicos plurianuales adecuados a cada organis- mo."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1062,8 +1182,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Inversión en ciencia e I+D+i respon- sable Devolveremos la inversión pública en I+D+i a los niveles anteriores a la crisis y aposta- remos por devolver los objetivos de inver- sión en I+D+i nacionales a niveles europeos (2% del PIB).",
+    "El objetivo será alcanzar el 2,7% de inver- sión en I+D+i del total de los Presupuestos Generales del Estado (PGE) en 2017, y el 3% en 2020."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -1134,7 +1257,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aumentaremos un 100% todas las con- vocatorias posdoctorales dependientes del Gobierno central."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1495,7 +1620,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Una legislatura",
    "deroga": null
   },
   {
@@ -1530,7 +1655,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Estableceremos un tipo diferenciado en función del destino de los beneficios: un tipo estándar para los beneficios distribuidos a los accionistas (30%) y un tipo inferior (25%) para los beneficios reinvertidos pro- ductivamente en la empresa, en particular en actividades de ampliación y renovación de bienes de equipo y actividades de I+D+i."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1548,7 +1675,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aumentaremos los alimentos y las bebidas no alcohólicas a los que se aplica el tipo superreducido del 4% (en todo caso, se excluirán aquellos para los que resulte desaconsejable tal aumento por motivos de salud pública) y aplicaremos el tipo reducido del 10% a todos los suministros básicos (calefacción, gas, electricidad) a los que se les aplique el tipo general del 21% en este momento.",
+    "Reduciremos el tipo aplicable a productos de gran interés social como son los productos culturales y escolares, lo que significa que volveremos a la situación previa antes de la reforma del Partido Popular (PP).",
+    "La primera vivienda seguirá estando exenta en el cálculo del impuesto hasta un valor de 300.000 euros."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1584,7 +1715,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reforma del IRPF Reformaremos el impuesto sobre la renta de las personas físicas (IRPF) con la ampliación del número y los tipos de tramos en las ren- tas de más de 60.000 euros anuales:"
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1602,7 +1735,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aumentaremos el número de tramos del IRPF a partir de 60.000 euros, y elevaremos progresivamente el tipo marginal de cada tramo desde el 45% actual hasta alcanzar un tipo marginal del 55% para rentas supe- riores a 300.000 euros anuales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1656,7 +1791,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Disminuiremos el mínimo exento en el impuesto del patrimonio a 400.000 euros netos, frente a los 700.000 euros aplica- 134 queremos, sabemos, podemos queremos, sabemos, podemos 135 de recursos, ofrecer servicios compartidos y facilitar la innovación de forma descen- tralizada, para que la ciudadanía y el tejido productivo se beneficien de ello."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1908,7 +2045,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incremento del presupuesto público en sanidad en 8.800 millones de euros Frente a los recortes del gasto sanitario acometidos en la última legislatura, reverti- remos de manera inmediata el presupuesto anual destinado a gasto sanitario para re- cuperar durante el primer año de legislatura los niveles de dotación previos a 2012."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1980,7 +2119,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "EDUCACIÓN 13.700 millones de euros para la educa- ción pública: plazas escolares gratuitas y de proximidad para todos los niños y todas las niñas Procederemos al incremento progresivo de la partida destinada a educación a lo largo de toda la legislatura hasta alcanzar los 13.700 millones de euros al final de 2020.",
+    "En la medida de lo posible, trataremos de alcanzar el objetivo de 15.600 millones de euros en gasto educativo, lo que nos situaría en la actual media de gasto de los países de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), con un 5,6% del PIB.",
+    "Se trabajará para lograr que, a largo plazo, el gasto educativo en España alcance el 7% del PIB."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2304,7 +2447,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Igualmente, se regulará por ley el concep- to de alquiler social, que no podrá superar el 30% de la renta familiar (suministros básicos incluidos)."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3330,8 +3475,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Reduciremos la relación alumno/profesor del 13/1 actual a 10/1 al final de la legis- latura."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -3348,7 +3495,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Estableceremos por ley el porcentaje máximo de profesorado asociado que puede haber en una universidad (10%), con un tratamiento especial para los grados de la rama biosanitaria, cuyos asociados presen- tan unas características especiales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3456,7 +3605,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Dotación estatal de 85 millones de euros para el Plan Concertado de Prestaciones Básicas de Servicios Socia- les en corporaciones municipales Recuperaremos el nivel de crédito estatal para el Plan Concertado de Prestacio- nes Básicas de Servicios Sociales para la financiación de corporaciones municipales a los montos de gasto de 2011, con el fin de revertir los sucesivos recortes aplicados desde entonces hasta 2015."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3708,7 +3859,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "- Ministerio de Educación, Cultura y Depor- te: el 2% en cada oferta pública. 148 queremos, sabemos, podemos queremos, sabemos, podemos 149"
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4141,7 +4294,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "100 días",
    "deroga": null
   },
   {
@@ -4212,7 +4365,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incrementaremos para los beneficiarios actuales el importe de la prestación de la Seguridad Social por hijo o hija a cargo, hasta 150 euros mensuales, en el caso de las familias monoparentales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5058,7 +5213,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "El 1,5% cultural reflejado en la Ley de Patrimonio Histórico y que establece la obligación de destinar este porcentaje desde los presupuestos de los convenios de contratos de obras públicas a los trabajos de conservación o protección del patrimonio y el fomento de la creatividad artística."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -6156,7 +6313,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Establecer un mínimo de diez años hasta que un ex alto cargo pueda intervenir en un ámbito afectado directamente por una decisión adoptada por él durante el ejercicio de su responsabilidad pública."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -7470,7 +7629,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Por ello, estableceremos un único límite para los delitos fiscales: 50.000 euros, que es la cantidad fijada para las subvenciones en materia europea."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -7614,7 +7775,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Publicar la identidad de todo aquel donan- te que aporte más de 5.000 euros al año."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -8136,8 +8299,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Implementar un Plan de Transición Energé- tica, para que en 2050 el 100% del consumo proceda de las energías renovables."
+   ],
+   "plazo": "2050",
    "deroga": null
   },
   {
@@ -8982,7 +9147,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Acortaremos los plazos requeridos para adquirir la nacionalidad por residencia: cinco años de plazo general, tres años para refu- giados, y un año para la población originaria de países con los que España mantiene históricamente una buena relación."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -9000,7 +9167,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Por último, destinaremos el 15% de los fon- dos de la AOD a intervenciones específicas de género, al empoderamiento de las mujeres y a la salud sexual y reproductiva, priorizando la asignación de recursos a los movimientos feministas y a favor de los derechos de las mujeres, en los ámbitos locales, nacionales, regionales e internacionales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -9613,7 +9782,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -10476,7 +10645,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Apoyo a la agricultura, la ganadería y la pesca Aplicaremos un complemento de un 20% con cargo a los Presupuestos Generales del Estado de los fondos destinados por la Comunidad Valenciana a las siguientes partidas:"
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -11142,7 +11313,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aumentar el número de tramos del im- puesto a partir de 60.000 €, elevando pro- gresivamente el tipo marginal de cada tramo desde el 45% actual hasta alcanzar un tipo marginal del 55% para rentas superiores a 300.000 € anuales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -11358,8 +11531,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Aprobar un calendario de incremento del sa- lario mínimo interprofesional (SMI) que permita alcanzar los 800 euros al mes en 14 pagas al final de los dos primeros años de legislatura, y que en 2019 sea de al menos 900 euros al mes."
+   ],
+   "plazo": "2 años",
    "deroga": null
   },
   {
@@ -11430,8 +11605,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Creemos que puede alcanzarse el objetivo de elevar la ratio ingresos/PIB en un 3% al final de la legislatura a través de las medidas que se proponen más adelante."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -11448,8 +11625,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "La mayor parte del paquete de expansión fiscal iría destinada a educación y sanidad, de forma que en los dos primeros años de la legislatura se recupere el nivel de gasto nominal previo a los recortes, y al final del mandato se haya alcanzado el peso sobre el PIB de 2009 (4,6% y 6,8%, respectivamente)."
+   ],
+   "plazo": "2 años",
    "deroga": null
   },
   {
@@ -11646,7 +11825,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "La cuantía inicial será de 600 euros mensuales para las endeudamiento lastra la demanda privada y dificulta la recuperación."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -11700,7 +11881,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Fijar como objetivo que la inversión nacional en I+D+i se sitúe en el 2% del PIB."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -11754,8 +11937,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Se incrementará el presupuesto público en sanidad hasta alcanzar la cota de 6,8% del PIB en 2019."
+   ],
+   "plazo": "2019",
    "deroga": null
   },
   {
@@ -11772,8 +11957,16 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Esta ley incorporará objetivos ambiciosos para 2030 con una reducción de emisiones de gases de efecto invernadero del 55% como mí- nimo, una generación con energías renovables al menos del 45% y de reducción en el consumo de energía del 40% respecto a 1990.",
+    "El Plan de Transición Energética contemplado en el apartado de «Democracia económica» debería garantizar que en 2050 el 100% del consumo energético proceda de fuentes renovables.",
+    "Se recuperará la inversión en educación hasta alcanzar la cota del 4,6% del PIB durante los primeros dos años de legis- latura, que se ampliará progresivamente para alcanzar la media europea (6,2%).",
+    "Asimismo, el BCE debería reestructurar las deu- das públicas de las economías de la zona euro que excedan el 60% del PIB; y desarrollar esta operación de supresión de deuda pública para todos los países de la eurozona, mutualizando de este modo la deuda. 43.",
+    "Ayuda al desarrollo Nos comprometemos a aumentar el presupues- to destinado a la Ayuda Oficial al Desarrollo al 0,7% de la Renta Nacional Bruta.",
+    "Se regulará por ley el concepto de alquiler social, que no podrá superar el 30% de la renta familiar (incluidos los gastos de suministros).",
+    "A iniciativa de 158 diputados y un 15% de las firmas del censo electoral, se podrá llevar a cabo un referéndum vinculante en el que se preguntará a la ciudadanía si deben celebrarse nuevas elecciones por incumplimiento del pro- grama de Gobierno."
+   ],
+   "plazo": "2 años",
    "deroga": null
   }
  ]

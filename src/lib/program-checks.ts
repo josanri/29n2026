@@ -16,6 +16,7 @@ import { downloadFileNames } from '@eleccion/download-names';
 import { programPublishedOn } from '@eleccion/publicaciones';
 import { withBase } from './routes';
 import { announcedMeasures, publishedPrograms } from './programs';
+import { QUANTIFIED_MEASURES_THRESHOLD, countQuantifiedMeasures } from './quantified-text';
 
 // The build runs from the project folder; `import.meta.url` points into the build bundle, not into `src/lib`.
 const ROOT = process.cwd();
@@ -100,9 +101,14 @@ export function checkPrograms(): void {
     if (program.figures.length > 0 && measuresWithFigures === 0) {
       warnings.push(`${id}: la cabecera tiene ${program.figures.length} cifras pero ninguna medida lleva cifras.`);
     }
-    const measuresWithDigits = measures.filter((measure) => /\d/.test(`${measure.title} ${measure.text}`)).length;
-    if (measuresWithFigures === 0 && measuresWithDigits >= 15) {
-      warnings.push(`${id}: 0 cifras extraídas, pero ${measuresWithDigits} medidas contienen dígitos (revisar extractor o revisiones.json).`);
+    // The page says «Ninguna de las N medidas concreta cifras ni plazos» when both are zero: false if the text states
+    // quantities or dates. The same rule runs for every election in `quantified-commitments.test.ts`.
+    const measuresWithDeadline = measures.filter((measure) => measure.deadline).length;
+    const quantifiedMeasures = countQuantifiedMeasures(measures);
+    if (measuresWithFigures === 0 && measuresWithDeadline === 0 && quantifiedMeasures >= QUANTIFIED_MEASURES_THRESHOLD) {
+      warnings.push(
+        `${id}: 0 cifras y 0 plazos, pero ${quantifiedMeasures} medidas citan cantidades o fechas; la ficha diría «ninguna concreta cifras ni plazos» (revisar las medidas y completar cifras/plazos, o revisiones.json).`,
+      );
     }
     if (!keyFindingsByParty[id]?.length) warnings.push(`${id}: sin «Las claves» en analysis.ts; la ficha usa la versión automática.`);
   }

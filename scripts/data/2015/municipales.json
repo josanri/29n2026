@@ -10,5 +10,33 @@
   "pnv": {
     "script": "programas/extract_pnv_mun_2015.py",
     "pdf": "pnv-euskadi-hazi-arazi-2015.pdf"
+  },
+  "compromis-vilamarxant": {
+    "script": "programas/extract_compromis_vilamarxant_2015.py",
+    "pdf": "compromis-vilamarxant-programa-municipal-2015.pdf"
+  },
+  "guanyem-palma": {
+    "script": "programas/extract_guanyem_palma_2015.py",
+    "pdf": "guanyem-palma-programa-municipal-2015.pdf"
+  },
+  "erc-vilanova": {
+    "script": "programas/extract_erc_vilanova_2015.py",
+    "pdf": "erc-vilanova-linies-basiques-2015.pdf"
+  },
+  "pcpe-catalunya": {
+    "script": "programas/extract_pcpe_catalunya_2015.py",
+    "pdf": "pcpe-catalunya-triptic-municipal-2015.pdf"
+  },
+  "cup-sant-celoni": {
+    "script": "programas/extract_cup_sant_celoni_2015.py",
+    "pdf": "cup-sant-celoni-programa-municipal-2015.pdf"
+  },
+  "cup-bellpuig": {
+    "script": "programas/extract_cup_bellpuig_2015.py",
+    "pdf": "cup-bellpuig-programa-municipal-2015.pdf"
+  },
+  "cs-barcelona": {
+    "script": "programas/extract_cs_barcelona_2015.py",
+    "pdf": "cs-barcelona-municipals-2015.pdf"
   }
 }

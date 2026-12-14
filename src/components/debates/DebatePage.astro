@@ -14,9 +14,9 @@ import type { Debate, DebateSpeaker } from '@/lib/debate';
 import { getGeneralElection } from '@/lib/general-election';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
-import { breadcrumbStructuredData } from '@/lib/structured-data';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import { pollParties } from '@eleccion/encuestas';
-import { fitDescription, fitTitle } from '@/lib/seo';
+import { electionPageTitle, fitDescription } from '@/lib/seo';
 
 interface Props {
   debate: Debate;
@@ -199,12 +199,11 @@ const ASIDE_WORDS = 15;
 
 <BaseLayout
   election={election}
-  title={fitTitle([`${debate.title}: transcripción e interrupciones`, `${debate.title}: transcripción`, debate.title])}
+  title={electionPageTitle([`${debate.title}: transcripción e interrupciones`, `${debate.title}: transcripción`, debate.title], election)}
   description={metaDescription}
   noindex={debate.published === false}
   image={SECTION_SHARE_IMAGES.debates}
-  structuredData={breadcrumbStructuredData(Astro.site!, [
-    { name: 'Inicio', path: routes.home() },
+  structuredData={electionBreadcrumbs(Astro.site!, election, [
     { name: 'Debates', path: routes.debate() },
     { name: debate.title },
   ])}

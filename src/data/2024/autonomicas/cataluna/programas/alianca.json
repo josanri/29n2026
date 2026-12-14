@@ -22,9 +22,32 @@
   "titulo": "Què proposa Aliança Catalana?",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "25 %",
+   "unidad": "del PIB en industria en 2030",
+   "texto": "Peso de la industria catalana",
+   "contexto": "un 25% del PIB l’any 2030",
+   "medida": 4
+  },
+  {
+   "valor": "3 %",
+   "unidad": "de bonificación para familias con un hijo",
+   "texto": "Bonificación fiscal por número de hijos",
+   "contexto": "una bonificació del 3%",
+   "medida": 9
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "2030",
+   "texto": "Nacionalisme Industrial",
+   "medida": 4
+  }
+ ],
+ "ordenPlazos": [
+  "2030"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -144,8 +167,10 @@
     "España",
     "Unión Europea"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Per aquest motiu, Aliança Catalana es marca l’objectiu que el pes de la indústria catalana sigui d’un 25% del PIB l’any 2030."
+   ],
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -257,7 +282,10 @@
     "Catalunya",
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Les famílies amb un fill han de tenir una bonificació del 3%;",
+    "Les famílies amb dos fills, una bonificació del 10%; les famílies amb tres fills, una bonificació del 20%; les famílies amb quatre fills o més, una bonificació del 30% l’IRPF fins que el menor dels fills compleixi els vint-i-un anys."
+   ],
    "plazo": null,
    "deroga": null
   },

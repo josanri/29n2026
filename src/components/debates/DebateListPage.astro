@@ -12,6 +12,7 @@ import type { Debate } from '@/lib/debate';
 import { getGeneralElection } from '@/lib/general-election';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 
 interface Props {
   debates: Debate[];
@@ -31,7 +32,7 @@ const clock = (seconds: number) => {
 };
 ---
 
-<BaseLayout election={election} title={electionPageTitle('Debates', election)} description={`Transcripciones de los debates de las ${election.name.toLowerCase()} del ${election.longDate}, con cada interrupción marcada y el tiempo de palabra de cada candidato.`} image={SECTION_SHARE_IMAGES.debates}>
+<BaseLayout election={election} title={electionPageTitle(['Debates electorales: transcripciones', 'Debates electorales'], election)} description={`Transcripciones de los debates de las ${election.name.toLowerCase()} del ${election.longDate}, con cada interrupción marcada y el tiempo de palabra de cada candidato.`} image={SECTION_SHARE_IMAGES.debates} structuredData={electionBreadcrumbs(Astro.site!, election, [{ name: 'Debates' }])}>
   <section class="page-hero">
     <div class="container">
       <Tag variant="ink">Transcripciones</Tag>

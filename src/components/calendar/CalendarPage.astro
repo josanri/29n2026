@@ -10,6 +10,7 @@ import { routesFor } from '@/lib/routes';
 import type { ShareImage } from '@/lib/site';
 import { capitalize, padNumber } from '@/lib/format';
 import { tooltip } from '@/lib/tooltip';
+import { electionPageTitle } from '@/lib/seo';
 
 interface Props {
   election: ElectionInfo;
@@ -104,7 +105,7 @@ const months = monthKeys.map((key) => {
 ---
 
 <BaseLayout
-  title={`Calendario electoral del ${election.shortName}: ${election.kind === 'autonomicas' ? election.place : `elecciones ${election.kind}`}`}
+  title={electionPageTitle([`Calendario electoral: ${election.kind === 'autonomicas' ? election.place : `elecciones ${election.kind}`}`, 'Calendario electoral'], election)}
   description={`Las fechas clave de las ${election.name.toLowerCase()} del ${election.longDate}, con la opción de añadirlas a tu calendario.`}
   image={image}
   election={election}

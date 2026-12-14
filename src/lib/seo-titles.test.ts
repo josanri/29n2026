@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DESCRIPTION_MAX, electionPageTitle, fitDescription, fitTitle, sentenceCase } from './seo';
+import { DESCRIPTION_MAX, electionPageTitle, electionTag, fitDescription, fitTitle, sentenceCase } from './seo';
 import { TITLE_MAX } from './site';
 
 describe('fitTitle', () => {
@@ -16,25 +16,30 @@ describe('fitTitle', () => {
 });
 
 describe('electionPageTitle', () => {
-  const at = (id: string, longDate: string) => ({ id, longDate });
+  const at = (shortName: string, year: number) => ({ shortName, year });
 
-  it('adds only the year of an old general election', () => {
-    expect(electionPageTitle('Categorías', at('2015/generales', '20 de diciembre de 2015'))).toBe('Categorías · 2015');
-    expect(electionPageTitle('Categorías', at('repeticiones/2016/generales', '26 de junio de 2016'))).toBe('Categorías · 2016');
+  it('ends with the short name and the year of the election', () => {
+    expect(electionPageTitle('Debates electorales', at('20D', 2015))).toBe('Debates electorales · 20D 2015');
+    expect(electionPageTitle('Debates electorales', at('26J', 2016))).toBe('Debates electorales · 26J 2016');
   });
 
-  it('names the month in 2019, which had two general elections', () => {
-    expect(electionPageTitle('Debates', at('2019/generales', '28 de abril de 2019'))).toBe('Debates · abril 2019');
-    expect(electionPageTitle('Debates', at('repeticiones/2019/generales', '10 de noviembre de 2019'))).toBe('Debates · noviembre 2019');
+  it('tells apart the two general elections of 2019', () => {
+    expect(electionPageTitle('Debates', at('28A', 2019))).not.toBe(electionPageTitle('Debates', at('10N', 2019)));
   });
 
-  it('adds nothing to the current election', () => {
-    expect(electionPageTitle('Debates', at('2026/generales', '29 de noviembre de 2026'))).toBe('Debates');
+  it('names the current election too', () => {
+    expect(electionPageTitle('Debates electorales', at('29N', 2026))).toBe('Debates electorales · 29N 2026');
   });
 
   it('takes the shorter title of the list when the long one does not fit', () => {
     const names = ['España Vaciada - Partido Castellano - Tierra Comunera (EV-PCAS-TC): medidas', 'EV-PCAS-TC: medidas'];
-    expect(electionPageTitle(names, at('2023/generales', '23 de julio de 2023'))).toBe('EV-PCAS-TC: medidas · 2023');
+    expect(electionPageTitle(names, at('23J', 2023))).toBe('EV-PCAS-TC: medidas · 23J 2023');
+  });
+});
+
+describe('electionTag', () => {
+  it('joins the short name and the year', () => {
+    expect(electionTag({ shortName: '29N', year: 2026 })).toBe('29N 2026');
   });
 });
 

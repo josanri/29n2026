@@ -24,9 +24,133 @@
   "titulo": "Programa electoral 2019",
   "texto": "Vivimos en un momento histórico de gran complejidad, en un mundo globalizado, con desafíos compartidos e interdependientes, frente a los que los gobiernos de cada nivel –europeo, nacional, autonómico y local– deben coordinarse y complementar su acción política para dar respuestas integrales, que resulten justas y eficaces. Las socialistas y los socialistas nos enfrentaremos este año a cuatro citas con la ciudadanía –elecciones generales, municipales, autonómicas y al Parlamento Europeo–, cuyos resultados redefinirán el mapa político de España, así como el futuro del proyecto europeo. Nuestro empeño es el de movilizar al mayor número de ciudadanos y ciudadanas para garantizar el avance de las propuestas de progreso."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "35 %",
+   "unidad": "renovables en 2030",
+   "texto": "Peso de las renovables en el consumo de energía final",
+   "contexto": "como mínimo hasta un 35% en 2030",
+   "medida": 21
+  },
+  {
+   "valor": "50 %",
+   "unidad": "menores de 3 años en 2025",
+   "texto": "Menores de tres años atendidos en centros educativos",
+   "contexto": "un 50% de los menores de tres años",
+   "medida": 58
+  },
+  {
+   "valor": "60 %",
+   "unidad": "del salario medio",
+   "texto": "Salario Mínimo Interprofesional a corto plazo",
+   "contexto": "el 60% del salario medio",
+   "medida": 8
+  },
+  {
+   "valor": "3 %",
+   "unidad": "del PIB",
+   "texto": "Inversión total en I+D+i como objetivo europeo",
+   "contexto": "una inversión total del 3% del PIB",
+   "medida": 232
+  },
+  {
+   "valor": "4 %",
+   "unidad": "IVA de productos infantiles",
+   "texto": "IVA reducido de productos infantiles de primera necesidad",
+   "contexto": "Reducir al 4% el IVA de productos infantiles",
+   "medida": 123
+  },
+  {
+   "valor": "16 semanas",
+   "unidad": "permiso del otro progenitor",
+   "texto": "Permiso por nacimiento ampliado de forma progresiva",
+   "contexto": "hasta las 16 semanas",
+   "medida": 258
+  },
+  {
+   "valor": "580 €/mes",
+   "unidad": "pobreza severa con un hijo",
+   "texto": "Mínimo por hogar al final de la legislatura",
+   "contexto": "un mínimo de 580 €/mes",
+   "medida": 111
+  },
+  {
+   "valor": "0,5 %",
+   "unidad": "del RNB en ayuda al desarrollo",
+   "texto": "Nivel mínimo de la AOD en los próximos años",
+   "contexto": "al menos un porcentaje del 0,5% del RNB",
+   "medida": 304
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Primeros meses de la legislatura",
+   "texto": "Para ello, impulsaremos las siguientes medidas concretas",
+   "medida": 134
+  },
+  {
+   "plazo": "3 años",
+   "texto": "Con la llegada al Gobierno, conseguimos desbloquear la tramitación de la Proposición de Ley para garantizar la igualdad…",
+   "medida": 258
+  },
+  {
+   "plazo": "5 años",
+   "texto": "El PSOE se compromete a",
+   "medida": 102
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "La combinación de ambas líneas de actuación permitirá ir avanzando progresivamente hasta alcanzar a final de la…",
+   "medida": 111
+  },
+  {
+   "plazo": "Esta legislatura",
+   "texto": "Acordar una senda de crecimiento sostenido de los Presupuestos Generales del Estado (PGE) en las partidas de educación…",
+   "medida": 231
+  },
+  {
+   "plazo": "2020",
+   "texto": "Pero queda mucha tarea para la próxima legislatura",
+   "medida": 193
+  },
+  {
+   "plazo": "2020",
+   "texto": "Que la política de cooperación debe dotarse de instrumentos de coordinación, consulta y seguimiento acordes con esta…",
+   "medida": 304
+  },
+  {
+   "plazo": "2021",
+   "texto": "Durante los diez meses de Gobierno socialista hemos trabajado para revertir los efectos perniciosos de la reforma…",
+   "medida": 8
+  },
+  {
+   "plazo": "2025",
+   "texto": "El PSOE se compromete a",
+   "medida": 58
+  },
+  {
+   "plazo": "2030",
+   "texto": "El Gobierno ha aprobado el anteproyecto de ley sobre cambio climático y transición energética, el borrador del Plan…",
+   "medida": 21
+  },
+  {
+   "plazo": "2050",
+   "texto": "Durante la próxima legislatura nos comprometemos a desarrollar plenamente la Estrategia de Economía Circular, que el…",
+   "medida": 30
+  }
+ ],
+ "ordenPlazos": [
+  "Primeros meses de la legislatura",
+  "3 años",
+  "5 años",
+  "Esta legislatura",
+  "Final de la legislatura",
+  "2020",
+  "2021",
+  "2025",
+  "2030",
+  "2050"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -564,8 +688,11 @@
     "España",
     "Unión Europea"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "El objetivo es que el Salario Mínimo Interprofesional alcance a corto plazo el 60% del salario medio en España, tal y como recomienda la Carta Social Europea.",
+    "Para el progenitor distinto a la madre biológica se prevé la ampliación gradual del permiso a 8 semanas en 2019, 12 semanas en 2020 y 16 semanas en 2021."
+   ],
+   "plazo": "2021",
    "deroga": null
   },
   {
@@ -882,8 +1009,11 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "– Reducción de un 20% de las emisiones de gases de efecto invernadero en 2020 y de un 90% en 2050.",
+    "– Aumento en el peso de las energías renovables en el consumo de energía final como mínimo hasta un 35% en 2030, con al menos un 74% de generación de electricidad de origen renovable, con el compromiso de alcanzar, en el horizonte de 2050, el 100% de la electricidad de origen renovable."
+   ],
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -1083,7 +1213,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2050",
    "deroga": null
   },
   {
@@ -1154,7 +1284,9 @@
    "territorios": [
     "Unión Europea"
    ],
-   "cifras": [],
+   "cifras": [
+    "Impulsaremos un Pacto de Estado por la Industria con participación de los agentes sociales, que buscará dar cumplimiento al objetivo de la UE de incrementar al menos hasta el 20% el peso de la industria en el conjunto del PIB español."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1718,8 +1850,11 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "– Para llevar a cabo este enfoque ambicioso, nos comprometemos a aumentar gradualmente los recursos públicos destinados a la educación y becas hasta situar a España en la media de los países de nuestro entorno (el 5% del PIB).",
+    "Nuestro objetivo es que para 2025 un 50% de los menores de tres años estén atendidos en centros de carácter educativo."
+   ],
+   "plazo": "2025",
    "deroga": null
   },
   {
@@ -2057,7 +2192,9 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "– Inicialmente, se eliminará el copago farmacéutico para los pensionistas con rentas anuales inferiores a los 11.200€ y los perceptores de prestaciones económicas de la Seguridad Social por hijo a cargo con rentas anuales inferiores a 12.300 € y de aquellas familias con hijos con discapacidad."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2722,8 +2859,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "– Establecer una senda de cinco años para superar y eliminar el déficit del sistema de seguridad social a través de la adopción de un conjunto de medidas que garanticen la sostenibilidad financiera de largo plazo del sistema."
+   ],
+   "plazo": "5 años",
    "deroga": null
   },
   {
@@ -2916,8 +3055,10 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "La combinación de ambas líneas de actuación permitirá ir avanzando progresivamente hasta alcanzar a final de la legislatura, en los casos de pobreza severa un mínimo de 580 €/mes (con un hijo a cargo) y los 858 €/mes (con tres personas a cargo)."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -3214,7 +3355,10 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Nuestro objetivo es que para 2025 un 50% de los menores de tres años estén atendidos en centros de carácter educativo.",
+    "– Reducir al 4% el IVA de productos infantiles de primera necesidad, como los pañales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3489,7 +3633,7 @@
     "España"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Primeros meses de la legislatura",
    "deroga": null
   },
   {
@@ -4874,8 +5018,10 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Para ello, ejecutaremos el programa ya iniciado durante el Gobierno socialista para garantizar antes del 1 de enero de 2020, el acceso a Internet de más de 30 Mbps al 95% de los ciudadanos y ciudadanas de municipios de menos de 5000 habitantes, y seguiremos avanzando con el objetivo de que todos los españoles y españolas, independientemente de donde vivan, puedan acceder a una banda ancha de calidad antes de final de legislatura."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -5436,7 +5582,9 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "– Modificar el Reglamento de Circulación para establecer los 30 kms/hr como la velocidad máxima legal en las calles de un único carril de circulación por sentido."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5774,8 +5922,10 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Se recuperará en esta nueva legislatura el nivel de gasto del 2,5% de los Presupuestos Generales del Estado en I+D+I civil alcanzado entre 2007 y 2010, y que en 2018 se situó en el 1,5%."
+   ],
+   "plazo": "Esta legislatura",
    "deroga": null
   },
   {
@@ -5796,7 +5946,10 @@
    "territorios": [
     "Unión Europea"
    ],
-   "cifras": [],
+   "cifras": [
+    "Facilitar y estimular la inversión privada para alcanzar una inversión total en innovación e I+D que represente como mínimo el 2% del PIB, la media actual de la UE.",
+    "Asimismo, recuperar como objetivo estratégico el horizonte europeo de alcanzar una inversión total del 3% del PIB."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -6443,8 +6596,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "La ampliación del permiso de los padres, hasta las 16 semanas, se hará de forma progresiva en 3 años."
+   ],
+   "plazo": "3 años",
    "deroga": null
   },
   {
@@ -6799,7 +6954,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reduciremos el IVA de los productos de higiene femenina al 4% porque son artículos de primera necesidad."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -7595,8 +7752,10 @@
     "España",
     "Unión Europea"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "– Establecer un compromiso presupuestario sostenido y creíble, que permita recuperar gradualmente los niveles de AOD, hasta alcanzar al menos un porcentaje del 0,5% del RNB en los próximos años, como paso intermedio hasta llegar al compromiso con el 0,7% en 2030."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {

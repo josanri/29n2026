@@ -79,7 +79,7 @@ const viewBox = (() => {
 ---
 
 <BaseLayout
-  title={fitTitle([entry.name, `Referéndum en ${entry.communityName} (${entry.year})`], ' · Resultados')}
+  title={fitTitle([...(entry.name.includes(String(entry.year)) ? [entry.name] : []), `${entry.name} (${entry.year})`, `Referéndum en ${entry.communityName} (${entry.year})`], ' · Resultados')}
   description={fitDescription([
     `Resultados oficiales del ${entry.name} (${formatLongDate(entry.date)}): SÍ ${decimal(entry.yesShare)} %, NO ${decimal(entry.noShare)} %, participación ${decimal(entry.turnout)} %.`,
     `Resultados del referéndum en ${entry.communityName} del ${formatLongDate(entry.date)}: SÍ ${decimal(entry.yesShare)} %, NO ${decimal(entry.noShare)} %, participación ${decimal(entry.turnout)} %.`,

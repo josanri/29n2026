@@ -23,9 +23,107 @@
   "titulo": "Programa electoral 2019",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "44 %",
+   "unidad": "tipo marginal máximo del IRPF",
+   "texto": "Límite para que los impuestos no sean confiscatorios",
+   "contexto": "un tipo marginal máximo en el IRPF del 44%",
+   "medida": 36
+  },
+  {
+   "valor": "2 %",
+   "unidad": "del PIB en I+D+i",
+   "texto": "Presupuesto de I+D+i al final de la legislatura",
+   "contexto": "alcanzar el 2% del PIB",
+   "medida": 46
+  },
+  {
+   "valor": "16 semanas",
+   "unidad": "de permiso para cada progenitor",
+   "texto": "Equiparación de los permisos de maternidad y paternidad",
+   "contexto": "hasta las 16 semanas",
+   "medida": 97
+  },
+  {
+   "valor": "0,7 %",
+   "unidad": "del PIB en cooperación en 2030",
+   "texto": "Objetivo de cooperación para el desarrollo",
+   "contexto": "un 0,7% del PIB",
+   "medida": 175
+  },
+  {
+   "valor": "10 árboles",
+   "unidad": "por cada español",
+   "texto": "Plan Nacional de Reforestación",
+   "contexto": "plantar 10 árboles por cada español",
+   "medida": 131
+  },
+  {
+   "valor": "60 %",
+   "unidad": "menos de IRPF en municipios en riesgo de despoblación",
+   "texto": "Rebaja del IRPF",
+   "contexto": "Bajaremos el IRPF un 60%",
+   "medida": 136
+  },
+  {
+   "valor": "1.000 €",
+   "unidad": "límite del pago en efectivo",
+   "texto": "Restricción del pago en efectivo contra el blanqueo",
+   "contexto": "restringiremos el pago en efectivo a 1.000 euros",
+   "medida": 31
+  },
+  {
+   "valor": "600.000 €",
+   "unidad": "umbral de la lista de morosos con Hacienda",
+   "texto": "Reducción del umbral",
+   "contexto": "reduciendo su umbral a 600.000 euros",
+   "medida": 32
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Elevaremos el presupuesto en I+D+i para alcanzar el 2% del PIB al final de la legislatura",
+   "medida": 46
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Pondremos en marcha un ambicioso Plan Nacional de Reforestación con el objetivo de plantar 10 árboles por cada español al final de la leg...",
+   "medida": 131
+  },
+  {
+   "plazo": "2021",
+   "texto": "Terminaremos con la práctica del bipartidismo de prorrogar de forma automática las concesiones de autopistas de peaje sin ninguna justifi...",
+   "medida": 150
+  },
+  {
+   "plazo": "2021",
+   "texto": "Recuperaremos las pérdidas retributivas existentes y adecuaremos el marco salarial de los funcionarios de prisiones a las funciones y res...",
+   "medida": 154
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aprobaremos un Plan de Turismo Español Horizonte 2030 para mejorar la competitividad e incrementar la inversión en un sector que es un mo...",
+   "medida": 77
+  },
+  {
+   "plazo": "2030",
+   "texto": "Haremos que cada euro invertido en Cooperación para el Desarrollo y la Agenda 2030 tenga mayor impacto",
+   "medida": 175
+  },
+  {
+   "plazo": "2050",
+   "texto": "Promoveremos una Ley de Cambio Climático y Transición Energética que garantice la seguridad jurídica y la no dependencia de combustibles ...",
+   "medida": 126
+  }
+ ],
+ "ordenPlazos": [
+  "Final de la legislatura",
+  "2021",
+  "2030",
+  "2050"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -601,7 +699,10 @@
     "ley"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incluiremos en la Ley Orgánica del Tribunal Constitucional el requisito de que todos sus miembros sean reconocidos juristas con al menos 25 años de ejercicio acreditado.",
+    "El mandato será de 12 años, con jubilación a los 75."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -631,7 +732,9 @@
     "País Vasco",
     "Navarra"
    ],
-   "cifras": [],
+   "cifras": [
+    "En su lugar, la legislación de extraordinaria y urgente necesidad se tramitará por las Cortes en un plazo máximo de 72 horas garantizando el debate parlamentario."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -655,7 +758,9 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "– Estableceremos el requisito de que los partidos tengan que conseguir como mínimo el 3% del voto nacional para entrar en el Congreso."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1045,7 +1150,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Será elegido por un periodo de 6 años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1112,7 +1219,9 @@
     "España",
     "Unión Europea"
    ],
-   "cifras": [],
+   "cifras": [
+    "Para evitar el blanqueo, restringiremos el pago en efectivo a 1.000 euros, manteniendo el límite de 2.500 en los pagos realizados por particulares."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1134,7 +1243,9 @@
     "organizacion"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Extenderemos la lista de morosos con Hacienda, reduciendo su umbral a 600.000 euros y ampliando la información para incluir a los responsables solidarios de los deudores."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1219,7 +1330,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Estableceremos un tipo marginal máximo en el IRPF del 44% para garantizar que los impuestos nunca sean confiscatorios."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1240,7 +1353,9 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Bonificaremos al 100% este impuesto en las herencias y donaciones entre parientes directos y lo reduciremos en las transmisiones entre otros parientes en toda España."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1411,7 +1526,9 @@
     "organizacion"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Tomando como referencia el sistema SEIS del Reino Unido, las startups innovadoras no pagarán impuestos durante los 2 primeros años y la inversión en sus acciones podrá desgravarse fiscalmente."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1436,8 +1553,10 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Elevaremos el presupuesto en I+D+i para alcanzar el 2% del PIB al final de la legislatura."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -1523,7 +1642,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "– Ampliaremos a 2 años la tarifa plana para nuevos autónomos.",
+    "– Los autónomos también tienen derecho a conciliar: no pagarán cuotas en los 2 años siguientes a ser padre o madre."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1542,7 +1664,9 @@
     "ley"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Garantizaremos que los proveedores cobren en un máximo de 30 días en los contratos con la Administración o de 60 días en el resto de casos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1644,7 +1768,9 @@
    ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Garantizaremos que sea compatible tener un trabajo asalariado y percibir el 100% de la pensión de jubilación."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2089,7 +2215,7 @@
     "España"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -2540,7 +2666,11 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "– Ampliaremos y equipararemos los permisos de maternidad y paternidad hasta las 16 semanas para cada progenitor.",
+    "Bonificaremos el 100% de las cotizaciones empresariales durante una incapacidad temporal por causas relacionadas con el embarazo o parto y durante el disfrute de los permisos por maternidad y paternidad.",
+    "Bonificaremos con 100 euros/mes (1.200 euros/año) durante 2 años las cotizaciones sociales de las trabajadoras que se reincorporen a su trabajo o sean contratadas en otro después de su permiso de maternidad."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3171,7 +3301,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2050",
    "deroga": null
   },
   {
@@ -3275,8 +3405,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Pondremos en marcha un ambicioso Plan Nacional de Reforestación con el objetivo de plantar 10 árboles por cada español al final de la legislatura."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -3388,7 +3520,11 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "– Bajaremos el IRPF un 60% a todas las personas que vivan en municipios en riesgo de despoblación.",
+    "Aplicaremos una deducción en el IRPF de hasta el 60% sobre las rentas generadas en municipios en riesgo de despoblación para los contribuyentes empadronados y con residencia habitual y efectiva en los mismos.",
+    "Las mujeres y los jóvenes menores de 30 años que abran un negocio en municipios de menos de 5.000 habitantes tendrán una tarifa superreducida de 30 € durante 2 años, y los autónomos que sean padres o madres no pagarán cuotas durante los 3 años siguientes a la finalización de sus permisos por el nacimiento de un hijo."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3637,7 +3773,9 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Renovaremos el parque móvil y el transporte público para que sea 100% sostenible."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3675,7 +3813,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2021",
    "deroga": null
   },
   {
@@ -3758,7 +3896,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2021",
    "deroga": null
   },
   {
@@ -4206,8 +4344,10 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Facilitaremos la cooperación público-privada en proyectos internacionales con el objetivo de alcanzar un 0,7% del PIB destinado a cooperación en 2030."
+   ],
+   "plazo": "2030",
    "deroga": null
   }
  ]

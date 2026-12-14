@@ -19,9 +19,155 @@
   "titulo": "Texto del programa",
   "texto": "Programa de Podemos para las elecciones generales de abril de 2019."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "1.200 €",
+   "unidad": "salario mínimo en la próxima legislatura",
+   "texto": "Salario mínimo interprofesional",
+   "contexto": "un salario mínimo interprofesional de 1200 euros",
+   "medida": 164
+  },
+  {
+   "valor": "600 millones",
+   "unidad": "al año contra la violencia machista",
+   "texto": "Plan Estatal de Lucha contra las Violencias Machistas",
+   "contexto": "con una dotación anual de 600 millones de euros",
+   "medida": 45
+  },
+  {
+   "valor": "7,5 %",
+   "unidad": "del PIB en sanidad en 2023",
+   "texto": "Gasto en sanidad, desde el 6 % actual",
+   "contexto": "al 7,5 % del PIB en 2023",
+   "medida": 201
+  },
+  {
+   "valor": "5,6 %",
+   "unidad": "del PIB en educación en 2023",
+   "texto": "Gasto en educación, desde el 4 % actual",
+   "contexto": "al 5,6 % en 2023",
+   "medida": 201
+  },
+  {
+   "valor": "50.000",
+   "unidad": "viviendas de alquiler social al año",
+   "texto": "Parque de vivienda en alquiler social durante la legislatura",
+   "contexto": "50 000 viviendas al año",
+   "medida": 190
+  },
+  {
+   "valor": "7 horas",
+   "unidad": "jornada de lunes a jueves",
+   "texto": "Jornada de 7 horas de lunes a jueves y 6 los viernes",
+   "contexto": "una jornada de 7 horas de lunes a jueves",
+   "medida": 59
+  },
+  {
+   "valor": "1 %",
+   "unidad": "del PIB con el impuesto a las grandes fortunas",
+   "texto": "Recaudación del impuesto a los grandes patrimonios",
+   "contexto": "recaudar un 1 % del PIB",
+   "medida": 237
+  },
+  {
+   "valor": "2 %",
+   "unidad": "del PIB en I+D+i al final de la legislatura",
+   "texto": "Inversión pública en I+D+i",
+   "contexto": "al 2 % del PIB al final de la legislatura",
+   "medida": 75
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Inmediata",
+   "texto": "Permisos de paternidad y maternidad iguales e intransferibles.",
+   "medida": 60
+  },
+  {
+   "plazo": "Inmediata",
+   "texto": "Actualizar el indicador público de renta de efectos múltiples (IPREM).",
+   "medida": 200
+  },
+  {
+   "plazo": "4 años",
+   "texto": "Instaurar la paridad en las Administraciones Públicas y en los organismos financiados con dinero público.",
+   "medida": 51
+  },
+  {
+   "plazo": "Una legislatura",
+   "texto": "Recuperar para lo público y con la máxima transparencia toda la gestión del agua en una legislatura.",
+   "medida": 7
+  },
+  {
+   "plazo": "Siguiente legislatura",
+   "texto": "Garantizar la cobertura universal y gratuita de la educación infantil (de 0 a 3 años).",
+   "medida": 57
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Convertir la ciencia y la I+D+i en un puntal de nuestra economía aumentando la inversión pública en…",
+   "medida": 75
+  },
+  {
+   "plazo": "Una legislatura",
+   "texto": "Revertir la expulsión de científicos y científicas con un plan de choque para situarnos, en una…",
+   "medida": 77
+  },
+  {
+   "plazo": "Próxima legislatura",
+   "texto": "Alcanzar un salario mínimo interprofesional de 1200 euros en la próxima legislatura.",
+   "medida": 164
+  },
+  {
+   "plazo": "Toda la legislatura",
+   "texto": "Crear un gran parque de alquiler público de precio asequible.",
+   "medida": 190
+  },
+  {
+   "plazo": "Una legislatura",
+   "texto": "Reducir las listas de espera para garantizar que, en una legislatura, ninguna cita con un especialista…",
+   "medida": 203
+  },
+  {
+   "plazo": "2020",
+   "texto": "Objetivo 2020: cero muertes en el Mediterráneo.",
+   "medida": 132
+  },
+  {
+   "plazo": "2023",
+   "texto": "Alcanzar la inversión en servicios públicos propia de otros Estados de la zona euro en una legislatura.",
+   "medida": 201
+  },
+  {
+   "plazo": "2025",
+   "texto": "Aumento de hasta el 25 % de coches eléctricos o que funcionen con otras tecnologías alternativas a los…",
+   "medida": 10
+  },
+  {
+   "plazo": "2030",
+   "texto": "Incrementar las frecuencias y líneas en los servicios de corta y media distancia (metro,…",
+   "medida": 261
+  },
+  {
+   "plazo": "2040",
+   "texto": "Reducir la producción energética primaria basada en combustibles fósiles a la mitad en una década y…",
+   "medida": 1
+  }
+ ],
+ "ordenPlazos": [
+  "Inmediata",
+  "4 años",
+  "Final de la legislatura",
+  "Próxima legislatura",
+  "Siguiente legislatura",
+  "Toda la legislatura",
+  "Una legislatura",
+  "2020",
+  "2023",
+  "2025",
+  "2030",
+  "2040"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -162,8 +308,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Reducir la producción energética primaria basada en combustibles fósiles a la mitad en una década y alcanzar el 100 % de la producción de fuentes renovables en 2040.",
+    "Se garantizará por ley que, antes de que se pierda un empleo del sector de los combustibles fósiles, se crearán dos empleos con condiciones laborales idénticas o mejores en la misma comarca y que tendrán prioridad absoluta de acceso a ellos las personas afectadas."
+   ],
+   "plazo": "2040",
    "deroga": null
   },
   {
@@ -271,7 +420,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Una legislatura",
    "deroga": null
   },
   {
@@ -324,8 +473,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Aumento de hasta el 25 % de coches eléctricos o que funcionen con otras tecnologías alternativas a los combustibles fósiles en los turismos vendidos en España en 2025 y hasta el 70 % en 2030, para aproximarnos al objetivo del 100 % en 2040."
+   ],
+   "plazo": "2025",
    "deroga": null
   },
   {
@@ -396,7 +547,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Se impulsarán planes plurianuales que, en función del vehículo, cubrirán como mínimo entre el 15 % y el 20 % del precio de adquisición, así como una reforma de la fiscalidad que favorezca la introducción de los modelos más adecuados (por ejemplo, aquellos con un peso y un consumo reducidos de materiales asociados a la fabricación) y que tenga en cuenta factores como la renta del comprador, al tiempo que se garantice que esta progresiva sustitución de los combustibles fósiles no va a correr a cargo de las personas usuarias."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -414,7 +567,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "En el mismo año, se alcanzará el 100 % de kilómetros electrificados y un sistema libre de consumo directo de combustibles fósiles."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -468,7 +623,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Declarar el taxi servicio público de interés general y establecer un requisito de 2 horas de precontratación para las VTC."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -486,7 +643,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Con esta regulación se impedirá la emisión de pagarés a más de 30 días, se garantizará un precio mínimo por kilómetro basado en los precios medios, se reconocerán adecuadamente los periodos de carga y descarga, se permitirá una jubilación anticipada sin penalización en razón de la especial dureza de este empleo y se prohibirán las prácticas de competencia desleal basadas en la utilización de flotas de otros países para la prestación de servicios internos con el objetivo de reducir sus ingresos y su poder de negociación en periodos de huelga o conflicto laboral."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -630,7 +789,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "El término fijo, que pagas aunque no consumas nada, no será superior al 25 % de la factura y, respecto a lo que se paga en función de la energía consumida, los primeros kWh (que son imprescindibles para llevar una vida digna) tendrán un precio muy bajo, que aumentará en los siguientes hasta penalizar el derroche."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -756,7 +917,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Una nueva PAC necesita destinar al menos el 10 % de los fondos a establecer medidas eficaces que corrijan los desequilibrios del mercado, introduciendo ayudas directas a la incorporación de mujeres y complementarias para las que continúan la actividad, constituyendo un apoyo eficaz para la dedicación de la juventud y reforzando las ayudas y el asesoramiento a jóvenes para que tomen el relevo en las explotaciones."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -828,7 +991,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Para ello se aprobará una Ley de Bienestar Animal en la que se introducirá una rebaja del IVA de los servicios veterinarios del 21 % actual al 10 % y de los productos de alimentación animal del 10 % actual al 4 %, un incremento en la protección a través de la creación de unidades especializadas en los cuerpos y fuerzas de seguridad del Estado, la tipificación del delito de maltrato de animales salvajes y una elevación de penas al abandono de animales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -864,7 +1029,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Quienes reciban ayudas o subvenciones públicas firmarán un contrato de diez años de permanencia y la Administración tendrá la obligación de estudiar la viabilidad de las empresas que quieran marcharse con el objetivo de apoyar técnica y financieramente a sus trabajadores y trabajadoras en la adquisición de la empresa, si así lo deciden."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -954,7 +1121,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Implementar un Plan Estatal de Lucha contra las Violencias Machistas con una dotación anual de 600 millones de euros."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -972,7 +1141,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "La prestación supondrá un mínimo equivalente al salario mínimo interprofesional (900 euros) durante 6 meses prorrogables, que se incrementará según el número de personas que cada mujer tenga a su cargo."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1063,7 +1234,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "4 años",
    "deroga": null
   },
   {
@@ -1171,7 +1342,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Siguiente legislatura",
    "deroga": null
   },
   {
@@ -1188,7 +1359,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Este sistema nos permitirá aumentar el número de personas dependientes atendidas hasta llegar a los 1,6 millones y crear hasta 400 000 nuevos empleos a través de un plan de choque que eliminará las listas de espera y hará llegar de manera efectiva las prestaciones y los servicios a quienes tengan reconocida una situación de dependencia."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1206,7 +1379,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Para paliar estas desigualdades, implementaremos una jornada de 7 horas de lunes a jueves y de 6 horas los viernes sin reducción de salario; protegeremos el tiempo de desconexión del trabajo; permitiremos flexibilizar los horarios y aprovechar las posibilidades del teletrabajo; estableceremos planes de respiro familiar para Programa para un nuevo país personas que cuidan y se protegerá a estas personas profesionales con la ratificación del Convenio 189 de la Organización Internacional del Trabajo (OIT) y su entrada de pleno derecho en el Régimen General de la Seguridad Social, lo que implicaría igualar en derechos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1224,8 +1399,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Con estas características, propondremos la equiparación inmediata a 16 semanas para ambos progenitores o progenitoras y un aumento de 2 semanas al año hasta alcanzar las 24 semanas (medio año) para cada progenitor o progenitora."
+   ],
+   "plazo": "Inmediata",
    "deroga": null
   },
   {
@@ -1242,7 +1419,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Acabar con la brecha salarial a través de una ley de igualdad retributiva que analizará las remuneraciones y considerará discriminación una brecha de más del 20 % en las retribuciones de las empresas, de manera que deberán justificarlas ante los tribunales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1314,7 +1493,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Prestación para el cuidado de niños, niñas y adolescentes, que llegará a los 1200 euros al año de manera universal y a los 2000 euros al año para situaciones de pobreza severa, y que se iniciará de manera urgente con 600 euros al año para familias en riesgo de pobreza, con un incremento del 50 % para familias de una sola progenitora o de un solo progenitor."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1494,8 +1675,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Convertir la ciencia y la I+D+i en un puntal de nuestra economía aumentando la inversión pública en I+D+i al 2 % del PIB al final de la legislatura para liderar sectores como la producción de vehículos eléctricos, energías renovables, inteligencia artificial, fármacos y biotecnologías."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -1531,7 +1714,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Una legislatura",
    "deroga": null
   },
   {
@@ -1548,7 +1731,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Un nuevo Estatuto del Personal Investigador establecerá unos criterios claros y objetivos para acceder a cada nueva fase, de manera que hasta un 75 % de las personas que inician una carrera científica puedan dedicarse de manera estable a la ciencia o a la educación superior."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1566,7 +1751,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Programa de Retorno de Investigadores e Investigadoras en el Extranjero, con una oferta de un contrato de cuatro años de duración al final del cual será posible la estabilización mediante criterios objetivos y predeterminados."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1674,7 +1861,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incorporaremos un canon a las operadoras destinado a financiar la ampliación de la red, que permanecerá en vigor hasta alcanzar el objetivo del 100 % de cobertura.",
+    "Para ello, el 10 % del tráfico de las instalaciones actuales y de las nuevas se destinará a tarifas accesibles bajo la gestión de Red. es."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2016,7 +2206,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Recuperar los 60 000 millones del rescate bancario."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2034,7 +2226,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "El BCE reestructuraría las deudas públicas de las economías de la zona euro que excedan del 60 % del PIB."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2124,7 +2318,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Por eso, consideraremos a las empresas que cotizan en bolsa como empresas en las que existe conflicto de intereses, ampliaremos a cinco años la duración de la incompatibilidad para poder pasar al sector privado y tipificaremos como delito los casos graves de puertas giratorias. 51 PODEMOS."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2322,7 +2518,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reconocer el derecho de sufragio a partir de los 16 años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2340,7 +2538,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Además, cuando el 15 % del censo electoral entienda que el Gobierno le ha dado la espalda, podrá iniciar un proceso revocatorio que terminará con un referéndum en que se decida de manera vinculante si quien ocupa la presidencia del Gobierno debe dimitir y convocar nuevas elecciones generales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2520,8 +2720,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Objetivo 2020: cero muertes en el Mediterráneo."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -2844,7 +3046,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "En caso de poderse celebrar un contrato temporal conforme a la nueva ley, este tendrá una duración de entre 1 mes y 6 meses, después de los cuales se pasará automáticamente a uno fijo."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3096,8 +3300,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Alcanzar un salario mínimo interprofesional de 1200 euros en la próxima legislatura.",
+    "A partir de aquí, el objetivo debe ser llegar inmediatamente a los 1000 euros y asegurar que esta cuantía se actualiza al nivel establecido en la Carta Social Europea en una legislatura: que el SMI sea, al menos, el 60 % del salario medio."
+   ],
+   "plazo": "Próxima legislatura",
    "deroga": null
   },
   {
@@ -3114,7 +3321,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incrementaremos la prestación al 70 % de la base reguladora desde el primer día y hasta el final, sin recortes, y elevaremos las cuantías máximas y mínimas."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3132,7 +3341,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "El periodo de cotización exigido para tener derecho a la prestación por desempleo se reducirá a la mitad para menores de 30 años, al mismo tiempo que la duración de la prestación subirá de un tercio del tiempo trabajado a la mitad."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3330,7 +3541,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aumentar un 50 % la tasa de actividad de las personas con diversidad funcional y garantizar el empleo con apoyos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3402,7 +3615,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Al establecer una garantía universal de ingresos suficientes de, al menos, 600 euros por persona sola —que, además, podrá elevarse en función de la situación y el tamaño del hogar, como señalaremos en el apartado «Garantías de Justicia Social»—, se habrán elevado de un plumazo estas pensiones mínimas y no contributivas, como algunas pensiones de jubilación, viudedad, por incapacidad, etcétera, que principalmente reciben mujeres."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3456,7 +3671,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Las personas que hayan cotizado al menos 35 años podrán jubilarse anticipadamente sin penalización en sus pensiones."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3564,8 +3781,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Siguiendo el modelo exitoso de ciudades europeas como Viena, incrementaremos en 50 000 viviendas al año, durante toda la legislatura, el parque de vivienda en alquiler social mediante un mecanismo de cesión obligatoria de las viviendas vacías de los grandes tenedores de vivienda, junto con otros sancionatorios, para impedir el acaparamiento y la especulación con viviendas vacías."
+   ],
+   "plazo": "Toda la legislatura",
    "deroga": null
   },
   {
@@ -3690,7 +3909,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Se trata de una prestación de suficiencia de ingresos que tendrá una cuantía inicial garantizada por adulto de 600 euros al mes, que se incrementará en función del número de miembros del hogar hasta los 1200 euros."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3744,8 +3965,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Subiremos inmediatamente este índice un 25 % y lo ligaremos al valor más alto entre el IPC y el crecimiento del salario mediano para evitar que las prestaciones que se vinculan a este índice vuelvan a perder valor o sean menos accesibles."
+   ],
+   "plazo": "Inmediata",
    "deroga": null
   },
   {
@@ -3762,8 +3985,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Esto supondrá pasar del actual 6 % del PIB en sanidad al 7,5 % del PIB en 2023, lo que nos permitirá impulsar la atención primaria con recursos suficientes, que supondrán al menos el 20 % del gasto sanitario.",
+    "En educación, se pasará del 4 % del PIB al 5,6 % en 2023, con una financiación suficiente de las comunidades autónomas."
+   ],
+   "plazo": "2023",
    "deroga": null
   },
   {
@@ -3799,7 +4025,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Una legislatura",
    "deroga": null
   },
   {
@@ -4176,7 +4402,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Crear por ley un Fondo Estatal para la Accesibilidad Universal, con una dotación del 1 % de la inversión anual de los Presupuestos Generales del Estado en obras públicas e infraestructuras, nuevas tecnologías y sociedad de la información."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4320,7 +4548,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aumentar el presupuesto de Ayuda Oficial al Desarrollo (AOD) hasta la media de los Estados del entorno de la Unión Europea (UE-15), del 0,5 % de la renta nacional bruta (RNB) en 2023 y del 0,7 % de la RNB en 2027."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4356,7 +4586,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Estableceremos un tipo efectivo mínimo, más eficaz y justo, del 15 % sobre el rendimiento neto positivo para los grupos empresariales, que se ampliaría hasta el 20 % para las entidades financieras y empresas de hidrocarburos.",
+    "Al mismo tiempo, rebajaremos el tipo para las pequeñas empresas (aquellas que facturen menos de un millón de euros) del 25 % al 23 %."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4410,7 +4643,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Crear un impuesto para las grandes fortunas que grave los grandes patrimonios con el fin de recaudar un 1 % del PIB de patrimonios superiores a un millón de euros, y de forma progresiva.",
+    "Tendrá un mínimo exento por primera vivienda de 400 000 euros y gravará con un 2 % los patrimonios de más de un millón de euros, con un 2,5 % los patrimonios de más de 10 millones de euros, con un 3 % los patrimonios superiores a los 50 millones y con un 3,5 % los patrimonios de más de 100 millones de euros, de forma que la mayor parte del impuesto recaiga sobre los mil patrimonios más altos del país."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4446,7 +4682,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Por un lado, las rentas de más de 100 000 euros anuales contribuirán un poco más, con un 47 %, que llegará hasta el 55 % para rentas superiores a 300 000 euros anuales, y corregiremos la injusticia de que las rentas del capital (por productos financieros e inversiones) tributen mucho menos que las rentas del trabajo.",
+    "Al mismo tiempo, se reducirá el tipo del primer tramo no exento del IRPF —el tramo más bajo— al 18 %."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4518,7 +4757,11 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Bajar el IVA al tipo del 4 % a más alimentos y bebidas no alcohólicas, y del 10 % a todos los suministros básicos (calefacción, gas, electricidad) de los consumidores vulnerables.",
+    "Impulsaremos, al mismo tiempo, una reforma de la directiva del IVA para establecer un plus del 4 % a los artículos de lujo, que dejaría el IVA de estos productos en el 25 %.",
+    "También se bajará el IVA de los servicios veterinarios, del 21 % actual al 10 %, y de los productos de higiene femenina y de alimentación animal, del 10 % actual al 4 %."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4554,7 +4797,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Situaremos el umbral para considerar delito de defraudación a la Hacienda estatal, autonómica, foral y local en 50 000 euros."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4680,7 +4925,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Por otra parte, crearemos el marco para reducir a la mitad el IBI de las poblaciones con menos de 5000 habitantes, compensando a los municipios por el descenso en la recaudación, y crearemos un fondo para luchar contra la despoblación en las comarcas más vulnerables, con una dotación inicial de 500 millones anuales del Estado, que se complementará con el presupuesto europeo derivado del Programa Marco de Desarrollo Sostenible del Medio Rural, que impulsaremos en la Unión Europea con un horizonte de 5 años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4842,8 +5089,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "El objetivo es que, en el año 2030, la demanda de transporte ferroviario de todos los municipios con más de 20 000 habitantes esté atendida."
+   ],
+   "plazo": "2030",
    "deroga": null
   },
   {

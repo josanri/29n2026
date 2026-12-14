@@ -21,9 +21,57 @@
   "titulo": "Presentación",
   "texto": "Queridos amigos y amigas: Os presentamos aquí el Programa electoral de Izquierda Unida para las elecciones europeas de 2009. Como todos los programas de IU, ha querido ser un texto participativo, en el que queden reflejados los análisis y las propuestas de todas las personas de izquierdas que en nuestro país, dentro y fuera de IU, luchan y trabajan cambiar un modelo económico, social y político injusto. Este texto sintetiza la necesidad de democratizar la economía, de empoderar a los trabajadores y trabajadoras, de construir entre todos un Estado Social en el que se reparta mejor la riqueza y que mejore la vidas de todos los ciudadanos y ciudadanas de nuestro país y de Europa. La crisis económica y política que vive la Unión Europea hace evidente la necesidad de un cambio real. Es el momento de la alternativa. Y ahí va a estar IU, movilizándonos por un nuevo modelo de desarrollo, socialmente justo y ecológicamente sostenible. Se necesitan ideas, iniciativas y un gran esfuerzo de los protagonistas políticos y de las fuerzas democráticas, de los sindicatos, de los movimientos sociales, de los ciudadanos y las ciudadanas. Las alternativas son posibles, a través de una lucha común tanto en las calles como en los parlamentos. Damos las gracias a las más de 200 personas y 30 organizaciones sociales que han participado directamente en la elaboración de este programa, así como a todos aquellos que sueñan, luchan y trabajan por cambiar el mundo. Un abrazo: Cayo Lara Coordinador General de Izquierda Unida Marga Ferré Coordinadora Elaboración y Propuesta Programática"
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "60 %",
+   "unidad": "del salario medio nacional como salario mínimo europeo",
+   "texto": "Salario mínimo europeo",
+   "contexto": "el 60% del salario medio nacional",
+   "medida": 25
+  },
+  {
+   "valor": "25 %",
+   "unidad": "menos de consumo de energía primaria en 2020",
+   "texto": "Reducción del consumo de energía primaria",
+   "contexto": "un 25% para el 2020",
+   "medida": 72
+  },
+  {
+   "valor": "2.000 millones",
+   "unidad": "de euros para autoconstrucción de viviendas",
+   "texto": "Subvención a fondo perdido del Plan de Vivienda 2009-2012",
+   "contexto": "2.000 millones de €",
+   "medida": 41
+  },
+  {
+   "valor": "6 %",
+   "unidad": "del PIB en gasto público en educación",
+   "texto": "Cuantía mínima en todos los sistemas educativos europeos",
+   "contexto": "en torno al 6% del PIB",
+   "medida": 168
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "2012",
+   "texto": "Durante el ejercicio de 2009 se propone la adquisición de 100.000 viviendas por este procedimiento",
+   "medida": 41
+  },
+  {
+   "plazo": "2020",
+   "texto": "El cumplimiento del vigente Libro Blanco del Transporte de 2001 y la obligación de que en el horizonte de 2020 al menos…",
+   "medida": 56
+  },
+  {
+   "plazo": "2020",
+   "texto": "Reducir el consumo de energía primaria un 25% para el 2020 y aumentar la eficiencia energética en un 2% por año…",
+   "medida": 72
+  }
+ ],
+ "ordenPlazos": [
+  "2012",
+  "2020"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -587,7 +635,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Exigimos un salario mínimo europeo que represente (al menos) el 60% del salario medio nacional y que no ponga en riesgo la negociación colectiva nacional."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -800,7 +850,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Las Comunidades Autónomas se subrogarán en el pago de los intereses de los créditos hipotecarios de los trabajadores en paro, cuyos ingresos familiares no superen la cantidad de 3,5 veces el IPREM y acordarán ayudas a fondo perdido para el pago del principal de la hipoteca de hasta el 50% del mismo, destinados a trabajadores en paro cuyos ingresos no lleguen a 2, 5 veces el IPREM."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -822,7 +874,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Esta ayuda llegará hasta el 50% del alquiler mensual con un límite de 350€ por vivienda y mes."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -919,8 +973,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "El Estado incorporará en su Plan de Vivienda 2009-2012 un apartado específicamente dedicado a apoyar la autoconstrucción de viviendas con una línea de subvención a fondo perdido de 2.000 millones de € dedicado a apoyar, en colaboración con las corporaciones locales, la autoconstrucción de unas 20.000 viviendas."
+   ],
+   "plazo": "2012",
    "deroga": null
   },
   {
@@ -1206,8 +1262,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "El cumplimiento del vigente Libro Blanco del Transporte de 2001 y la obligación de que en el horizonte de 2020 al menos el 30% de todas las mercancías que se transportan por tierra en la UE lo hagan por tren, reduciendo la influencia negativa del transporte en el cambio climático y disminuyendo los enormes problemas de congestión, contaminación y siniestralidad que causa la preferencia abusiva por la carretera, los grandes camiones y los combustibles fósiles."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -1514,8 +1572,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Reducir el consumo de energía primaria un 25% para el 2020 y aumentar la eficiencia energética en un 2% por año, incluyendo una limitación de consumo per cápita."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -3252,7 +3312,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Establecer la edad mínima para poder ejercer el voto a los 16 años para cualquier tipo de elecciones en los estados de la Unión, equiparando este derecho político a otros derechos, libertades y deberes, como son el del trabajo, tener responsabilidad penal, conducir ciertos vehículos motorizados o poder usar armas."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3364,7 +3426,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "La vida laboral no deberá superar, en ningún caso, los cuarenta años de dedicación y el derecho a la jubilación se podrá ejercer, con carácter general, a partir de los 60 años de edad."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3424,7 +3488,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Establecimiento de una cuantía mínima de gasto público en educación (en torno al 6% del PIB) en todos los sistemas educativos europeos, y constitución de un fondo de cohesión educativo que corrija los desequilibrios y desigualdades territoriales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3460,7 +3526,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Establecimiento para toda la UE del período obligatorio de escolarización, con una duración de al menos doce años para la enseñanza básica común, y una permanencia en el sistema educativo hasta los 18 años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3821,7 +3889,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Para ello se requiere incrementar los fondos destinados a las universidades públicas hasta alcanzar el 2% del PIB."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5595,7 +5665,9 @@
    "territorios": [
     "Unión Europea"
    ],
-   "cifras": [],
+   "cifras": [
+    "Cambiar le porcentaje destinado a cooperación, entendiendo que el 80% de lo presupuestado debiera dedicarse a la co-financiación de proyectos con ONGs y dedicar sólo el 20% a la cooperación bilateral."
+   ],
    "plazo": null,
    "deroga": null
   }

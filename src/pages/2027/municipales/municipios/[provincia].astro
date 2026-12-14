@@ -8,6 +8,7 @@ import { election, electionLabel } from '@/data/2027/municipales/eleccion';
 import { councilMajority, municipalProvinces, municipalSource, type MunicipalProvince } from '@/lib/municipalities';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { routesFor } from '@/lib/routes';
+import { electionPageTitle } from '@/lib/seo';
 import { tooltip } from '@/lib/tooltip';
 
 const routes = routesFor(election.id);
@@ -42,7 +43,7 @@ const townMap: TownMapFile | null = existsSync(mapPath) ? (JSON.parse(readFileSy
 ---
 
 <BaseLayout
-  title={`Municipios de ${province.name}`}
+  title={electionPageTitle([`Municipios de ${province.name}`], election)}
   description={`Los ${formatNumber(towns.length)} municipios de ${province.name} en las ${election.name.toLowerCase()} del ${election.longDate}: población y concejales de cada uno.`}
   election={election}
 >

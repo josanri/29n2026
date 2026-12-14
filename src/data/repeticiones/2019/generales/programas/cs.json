@@ -22,9 +22,107 @@
   "titulo": "Un gran acuerdo nacional para poner España en marcha",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "44 %",
+   "unidad": "tipo marginal máximo del IRPF",
+   "texto": "Límite para que los impuestos no sean confiscatorios",
+   "contexto": "un tipo marginal máximo en el IRPF del 44%",
+   "medida": 136
+  },
+  {
+   "valor": "0,7 %",
+   "unidad": "del PIB en cooperación en 2030",
+   "texto": "Objetivo de cooperación para el desarrollo",
+   "contexto": "un 0,7% del PIB",
+   "medida": 250
+  },
+  {
+   "valor": "10 árboles",
+   "unidad": "por cada español",
+   "texto": "Plan Nacional de Reforestación",
+   "contexto": "plantar 10 árboles por cada español",
+   "medida": 98
+  },
+  {
+   "valor": "600.000 €",
+   "unidad": "umbral de la lista de morosos con Hacienda",
+   "texto": "Reducción del umbral",
+   "contexto": "reduciendo su umbral a 600.000 euros",
+   "medida": 156
+  },
+  {
+   "valor": "3 %",
+   "unidad": "del PIB en I+D+i en 2030",
+   "texto": "Presupuesto de I+D+i: triplicarlo",
+   "contexto": "alcanzar el 3% del PIB para 2030",
+   "medida": 163
+  },
+  {
+   "valor": "430 €",
+   "unidad": "al mes de Complemento Naranja",
+   "texto": "Ayuda a jóvenes que retoman los estudios",
+   "contexto": "430€ al mes",
+   "medida": 198
+  },
+  {
+   "valor": "15.000 €",
+   "unidad": "de préstamo sin intereses para la primera vivienda",
+   "texto": "Ayuda a la compra de la primera vivienda",
+   "contexto": "hasta 15.000€",
+   "medida": 201
+  },
+  {
+   "valor": "3 %",
+   "unidad": "del voto nacional para entrar en el Congreso",
+   "texto": "Umbral electoral",
+   "contexto": "un mínimo del 3% del voto nacional",
+   "medida": 206
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Pondremos en marcha un ambicioso Plan Nacional de Reforestación con el objetivo de plantar 10 árboles por cada español al final de la leg...",
+   "medida": 98
+  },
+  {
+   "plazo": "2021",
+   "texto": "Terminaremos con la práctica del bipartidismo de prorrogar de forma automática las concesiones de autopistas de peaje sin ninguna justifi...",
+   "medida": 110
+  },
+  {
+   "plazo": "2021",
+   "texto": "Recuperaremos las pérdidas retributivas existentes y adecuaremos el marco salarial de los funcionarios de prisiones a las funciones y res...",
+   "medida": 232
+  },
+  {
+   "plazo": "2026",
+   "texto": "Garantizaremos la igualdad y la plena inclusión social de las personas con discapacidad en España",
+   "medida": 78
+  },
+  {
+   "plazo": "2030",
+   "texto": "Triplicaremos el presupuesto en I+D+i para alcanzar el 3% del PIB para 2030",
+   "medida": 163
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aprobaremos un Plan de Turismo Español Horizonte 2030 para mejorar la competitividad e incrementar la inversión en un sector que es un mo...",
+   "medida": 166
+  },
+  {
+   "plazo": "2030",
+   "texto": "Haremos que cada euro invertido en Cooperación para el Desarrollo y la Agenda 2030 tenga mayor impacto",
+   "medida": 250
+  }
+ ],
+ "ordenPlazos": [
+  "Final de la legislatura",
+  "2021",
+  "2026",
+  "2030"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -706,7 +804,9 @@
    ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Completaremos la equiparación de los permisos de maternidad y paternidad hasta las 16 semanas para cada progenitor."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -819,7 +919,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Bonificaremos el 100% de las cotizaciones empresariales de los trabajadores durante una incapacidad temporal por causa del embarazo o del parto y durante el disfrute de los permisos por maternidad y paternidad."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2174,7 +2276,7 @@
     "España"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2026",
    "deroga": null
   },
   {
@@ -2287,7 +2389,11 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Apoyaremos el emprendimiento en el mundo rural: los autónomos que se den de alta en municipios de menos de 5.000 habitantes tendrán derecho una cuota superreducida de 30 € durante 2 años.",
+    "Los autónomos que sean mujeres o jóvenes menores de 30 años tendrán derecho, además, a una bonificación del 50% durante los 6 meses siguientes y otra del 30% durante los 6 meses siguientes.",
+    "En paralelo, los autónomos que sean padres o madres no pagarán cuotas durante los 3 años siguientes a la finalización de sus permisos por el nacimiento de un hijo."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2310,7 +2416,12 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "– Una deducción en el IRPF de hasta el 60% sobre las rentas generadas en municipios en riesgo de despoblación para contribuyentes que estén empadronados y tengan su residencia habitual y efectiva en los mismos.",
+    "– Una bonificación en el Impuesto de Sociedades de hasta el 60% sobre las rentas generadas en centros de trabajo permanentes en municipios en riesgo de despoblación y que tengan su sede social y fiscal en los mismos.",
+    "– Una bonificación en el ITP/AJD de hasta el 50% sobre las transmisiones de inmuebles y terrenos sitos en municipios en riesgo de despoblación, así como en los derechos (hipotecas, arrendamientos, etc.) que se constituyan sobre ellos.",
+    "– Una bonificación en la cotización a la Seguridad Social de hasta el 40%, tanto para trabajadores por cuenta ajena como por cuenta propia que estén empadronados, tengan su residencia habitual y efectiva y trabajen en centros de trabajo permanentes sitos en municipios en riesgo de despoblación."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2626,8 +2737,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Pondremos en marcha un ambicioso Plan Nacional de Reforestación con el objetivo de plantar 10 árboles por cada español al final de la legislatura."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -2811,7 +2924,9 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Renovaremos el parque móvil y el transporte público para que sea 100% sostenible."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2871,7 +2986,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2021",
    "deroga": null
   },
   {
@@ -3420,7 +3535,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Estableceremos un tipo marginal máximo en el IRPF del 44% para que los impuestos nunca sean confiscatorios."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3442,7 +3559,9 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Bonificaremos al 100% este impuesto en las herencias y donaciones entre parientes directos y lo reduciremos en las transmisiones entre parientes más lejanos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3465,7 +3584,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Bajaremos al 15% el Impuesto de Sociedades a las pymes que reinviertan sus beneficios para estimular su crecimiento y que puedan hacer frente a la próxima desaceleración."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3532,7 +3653,9 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "– Los autónomos también tengan derecho a conciliar: no pagarán cuotas en los 2 años siguientes a ser padre o madre."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3578,7 +3701,9 @@
     "organizacion"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Garantizaremos que los proveedores cobren en un máximo de 30 días en los contratos con la Administración o de 60 días en el resto de casos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3804,7 +3929,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Restringiremos el pago en efectivo a 1.000 euros para evitar el blanqueo y el fraude, manteniendo el límite de 2.500 en los pagos realizados por particulares."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3868,7 +3995,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Extenderemos la lista de morosos con Hacienda, reduciendo su umbral a 600.000 euros."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4024,8 +4153,10 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Triplicaremos el presupuesto en I+D+i para alcanzar el 3% del PIB para 2030."
+   ],
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -4090,7 +4221,7 @@
     "España"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -4402,7 +4533,9 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Equiparemos al tipo superreducido del 4% el IVA del libro electrónico con el del libro en papel."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4489,7 +4622,9 @@
     "ley"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Garantizaremos que sea compatible trabajar y percibir el 100% de la pensión."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4536,7 +4671,10 @@
     "organizacion"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "– Incrementaremos los descuentos de la Tarjeta Dorada de Renfe: al 60% en los servicios de AVE entre semana, Avant en fines de semana, Media Distancia, Cercanías y FEVE y al 30% en AVE en fines de semana y Avant entre semana.",
+    "– Crearemos nuevos descuentos para estancias en la red de Paradores: de hasta el 40% para pensión completa en función de temporada."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4755,7 +4893,10 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Garantizaremos una primera oportunidad laboral para todos nuestros jóvenes con un primer contrato de trabajo 100% bonificado durante el primer año.",
+    "Bonificaremos las cuotas empresariales a la Seguridad Social en la primera contratación indefinida de trabajadores menores de 30 años al 100% durante los primeros 12 meses, al 50% durante los 6 meses siguientes y al 30% durante los 6 siguientes, hasta completar un total de 2 años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4802,7 +4943,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Recuperaremos el Complemento Naranja de 430€ al mes para los jóvenes que decidan retomar los estudios mientras trabajan."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4870,7 +5013,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ayudaremos a quien quiera comprar su primera vivienda en propiedad con un préstamo sin intereses de hasta 15.000€ para cubrir parte del coste de la entrada."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4977,7 +5122,10 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Reformaremos la Ley Electoral para que los partidos tengan que conseguir un mínimo del 3% del voto nacional para entrar en el Congreso y que España no dependa de los que quieren romperla.",
+    "Este umbral será del 6% en el caso de coaliciones electorales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5406,7 +5554,10 @@
     "ley"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incluiremos en la Ley Orgánica del Tribunal Constitucional el requisito de que todos sus miembros sean reconocidos juristas con al menos 25 años de ejercicio acreditado.",
+    "El mandato será de 12 años, con jubilación a los 75."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5537,7 +5688,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2021",
    "deroga": null
   },
   {
@@ -5937,8 +6088,10 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Facilitaremos la cooperación público-privada en proyectos internacionales con el objetivo de alcanzar un 0,7% del PIB destinado a cooperación en 2030."
+   ],
+   "plazo": "2030",
    "deroga": null
   }
  ]

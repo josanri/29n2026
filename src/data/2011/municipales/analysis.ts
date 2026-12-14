@@ -28,4 +28,30 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [216, 228, 242],
     },
   ],
+  'erc-acord-agramunt': [
+    {
+      title: 'Equilibrio presupuestario, cuentas abiertas y pago ágil a proveedores',
+      text:
+        'En el bloque de economía (5 propuestas) y gobierno (7) plantea exponer el estado de las finanzas municipales, equilibrar gastos e ingresos para reducir la deuda, acortar el plazo de pago a proveedores y retribuir a los concejales sin dedicación en el mismo plazo que a los acreedores.',
+      measureNumbers: [1, 5, 8, 9, 11, 12],
+    },
+    {
+      title: 'Cohesión social, tercera edat, CAP y Llar d’Infants',
+      text:
+        'Diez propuestas corresponden a cohesión social y se suman a equipamientos básicos: finalizar la primera fase del CAP e impulsar la segunda, ampliar la Llar d’Infants con comedor, dinamizar el Casal d’avis, facilitar la teleasistencia y crear una bolsa de voluntariado.',
+      measureNumbers: [18, 19, 20, 30, 31, 34],
+    },
+    {
+      title: 'Identidad cultural de Agramunt, Fira del Torró y asociacionismo',
+      text:
+        'Dedica 10 propuestas a cultura, lengua, fiestas y deporte, más un bloque entero al asociacionismo (4). Incluye rehabilitar l’Escorxador con implicación ciudadana, reajustar el presupuesto de la Fira del Torró hacia el producto de proximidad, ofrecer cursos de catalán y crear un portal interactivo de entidades.',
+      measureNumbers: [28, 32, 48, 50, 53, 57],
+    },
+    {
+      title: 'Pueblos agregados, POUM, variante y reforma parcelaria',
+      text:
+        'Reserva un bloque propio a los núcleos agregados (5 propuestas), con más servicios, contenedores y rebaja del impuesto de obras, junto al impulso del POUM, la variante para tráfico pesado, el Plan de deyecciones ganaderas y la reforma parcelaria.',
+      measureNumbers: [13, 15, 40, 42, 43, 45],
+    },
+  ],
 };

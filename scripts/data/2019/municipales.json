@@ -6,5 +6,25 @@
   "pnv": {
     "script": "programas/extract_pnv_mun_2019.py",
     "pdf": "pnv-municipales-2019.pdf"
+  },
+  "compromis-novelda": {
+    "script": "programas/extract_compromis_novelda_2019.py",
+    "pdf": "compromis-novelda-programa-municipal-2019.pdf"
+  },
+  "compromis-betera": {
+    "script": "programas/extract_compromis_betera_2019.py",
+    "pdf": "compromis-betera-programa-municipal-2019.pdf"
+  },
+  "compromis-benifaio": {
+    "script": "programas/extract_compromis_benifaio_2019.py",
+    "pdf": "compromis-benifaio-programa-municipal-2019.pdf"
+  },
+  "prune-algeciras": {
+    "script": "programas/extract_prune_algeciras_2019.py",
+    "pdf": "prune-algeciras-programa-municipal-2019.pdf"
+  },
+  "unidas-pinto": {
+    "script": "programas/extract_unidas_pinto_2019.py",
+    "pdf": "unidas-pinto-lectura-facil-municipal-2019.pdf"
   }
 }

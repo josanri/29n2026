@@ -17,6 +17,9 @@ import { PAPER, readableTextColor, shiftForContrast } from '@/lib/color';
 import { compareText } from '@/lib/format';
 import { categories } from '@/lib/taxonomy';
 import { routes } from '@/lib/routes';
+import { election } from '@eleccion/eleccion';
+import { electionPageTitle } from '@/lib/seo';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import { ROUND_SIZE, ROUND_SIZES } from '@/lib/party-quiz';
 
 // The parties go to the script as data: it chooses the measures in the browser, so each round is new.
@@ -68,9 +71,10 @@ const networks = [
 ---
 
 <BaseLayout
-  title="Sin siglas"
+  title={electionPageTitle(['Test sin siglas: vota medidas sin saber de qué partido son', 'Test sin siglas: medidas sin partido'], election)}
   description="Vota medidas de los programas de tu provincia sin saber de qué partido son. Al final descubres quién propone cada una."
   image={SECTION_SHARE_IMAGES.tests}
+  structuredData={electionBreadcrumbs(Astro.site!, election, [{ name: 'Tests', path: routes.tests() }, { name: 'Sin siglas' }])}
 >
   <section class="page-hero">
     <div class="container">

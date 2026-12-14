@@ -24,9 +24,84 @@
   "titulo": "Seguir avanzando 2016-2020",
   "texto": "En los dos últimos años, hemos creado casi un millón de empleos. Hemos dejado de provocar la mitad del paro en la Unión Europea para ser el país que crea la mitad de puestos de trabajo. Queremos seguir manteniendo este ritmo para que en 2020 haya 20 millones de personas trabajando en España. Ese es nuestro objetivo. El crecimiento es la base de tu bienestar y el de los tuyos. Genera empleo e ingresos, reduce la desigualdad y permite financiar el Estado del Bienestar. Crecer y ser competitivos significa prosperidad. Ahora, España ha demostrado que es capaz de superarse a sí misma y situarse a la cabeza del crecimiento de las grandes economías europeas. Debemos consolidar nuestra posición de liderazgo apostando por ser una economía fuerte, capaz de competir en los mercados internacionales, apoyando a los emprendedores y las pymes, los autónomos y la economía digital."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "1.800 millones",
+   "unidad": "de euros en eficiencia energética en 4 años",
+   "texto": "Inversión del Fondo Nacional de Eficiencia Energética",
+   "contexto": "más de 1.800 millones de euros",
+   "medida": 72
+  },
+  {
+   "valor": "2 %",
+   "unidad": "del PIB en I+D+i en 2020",
+   "texto": "Objetivo de inversión en I+D+i",
+   "contexto": "supere el 2% del PIB",
+   "medida": 611
+  },
+  {
+   "valor": "330 millones",
+   "unidad": "de euros para 6.500 centros públicos",
+   "texto": "Plan de digitalización de centros educativos",
+   "contexto": "330 millones de euros",
+   "medida": 597
+  },
+  {
+   "valor": "10 %",
+   "unidad": "de la superficie marina protegida",
+   "texto": "Nuevas áreas marinas protegidas",
+   "contexto": "el 10% de la superficie marina protegida",
+   "medida": 158
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "4 años",
+   "texto": "Invertiremos, a través del Fondo Nacional de Eficiencia Energética y otros mecanismos, más de 1.800 millones de euros…",
+   "medida": 72
+  },
+  {
+   "plazo": "4 años",
+   "texto": "La eficiencia energética será un instrumento clave para lograr nuestros objetivos medioambientales, ya que las…",
+   "medida": 150
+  },
+  {
+   "plazo": "4 años",
+   "texto": "Desarrollaremos un plan de modernización y adecuación de la red de infraestructuras de seguridad del Estado en los…",
+   "medida": 492
+  },
+  {
+   "plazo": "2020",
+   "texto": "Implantaremos un Plan Estratégico de la Inspección de Trabajo y Seguridad Social 2016-2020, desde la configuración del…",
+   "medida": 3
+  },
+  {
+   "plazo": "2020",
+   "texto": "Aprobaremos un nuevo Plan de Inclusión Social 2016-2020, que avance en la necesidad de dar respuesta a las situaciones…",
+   "medida": 357
+  },
+  {
+   "plazo": "2020",
+   "texto": "Destinaremos los recursos necesarios para que en 2020 la inversión en I+D+i supere el 2% del PIB español, que es el…",
+   "medida": 611
+  },
+  {
+   "plazo": "2027",
+   "texto": "Elaboraremos una Estrategia de Desarrollo del Sector Agroalimentario, con horizonte 2027, acompasada con la futura PAC…",
+   "medida": 114
+  },
+  {
+   "plazo": "2030",
+   "texto": "Impulsaremos una Hoja de Ruta horizonte 2030 que establezca la estrategia para cumplir con nuestras obligaciones…",
+   "medida": 148
+  }
+ ],
+ "ordenPlazos": [
+  "4 años",
+  "2020",
+  "2027",
+  "2030"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -408,7 +483,7 @@
     "Unión Europea"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -1863,8 +1938,10 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Invertiremos, a través del Fondo Nacional de Eficiencia Energética y otros mecanismos, más de 1.800 millones de euros en los próximos 4 años y realizaremos acciones que permitirán cumplir con los objetivos de ahorro energético a 2020, lo que supondrá un ahorro equivalente al consumo de los hogares españoles durante todo un año."
+   ],
+   "plazo": "4 años",
    "deroga": null
   },
   {
@@ -2751,7 +2828,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2027",
    "deroga": null
   },
   {
@@ -3484,7 +3561,7 @@
     "Unión Europea"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -3521,8 +3598,10 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Para ello, invertiremos, a través del Fondo Nacional de Eficiencia Energética y otros mecanismos, más de 1.800 millones de euros en los próximos 4 años y adoptaremos actuaciones en áreas como la rehabilitación de edificios, la eficiencia del transporte o los servicios públicos."
+   ],
+   "plazo": "4 años",
    "deroga": null
   },
   {
@@ -3689,7 +3768,9 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Identificaremos nuevas áreas para alcanzar el 10% de la superficie marina protegida en los próximos años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -4206,7 +4287,9 @@
     "gasto"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Asimismo, promoveremos que las ayudas para este tipo de actuaciones puedan llegar hasta el 70%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -7942,7 +8025,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -10637,7 +10720,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "4 años",
    "deroga": null
   },
   {
@@ -12829,7 +12912,9 @@
    "territorios": [
     "España"
    ],
-   "cifras": [],
+   "cifras": [
+    "Un plan dotado de 330 millones de euros y que permitirá que 6.500 centros públicos de primaria y secundaria de toda España disfruten de una conexión de banda ancha ultrarrápida (100 Mbps) en el año 2017."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -13129,8 +13214,10 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Destinaremos los recursos necesarios para que en 2020 la inversión en I+D+i supere el 2% del PIB español, que es el objetivo que se aprobó con el consenso de todas las Comunidades Autónomas en la Estrategia Española de Ciencia, Tecnología e Innovación y en el Programa Nacional de Reformas."
+   ],
+   "plazo": "2020",
    "deroga": null
   },
   {
@@ -14162,7 +14249,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Mantendremos el tipo súper reducido del 4% a los libros y revistas."
+   ],
    "plazo": null,
    "deroga": null
   },

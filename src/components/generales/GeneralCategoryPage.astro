@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { electionPageTitle } from '@/lib/seo';
+import { electionPageTitle, electionTag, fitDescription } from '@/lib/seo';
 import MeasureCard from '@/components/measures/MeasureCard.astro';
 import BarList from '@/components/charts/BarList.astro';
 import Button from '@/components/ui/Button.astro';
@@ -12,7 +12,7 @@ import { countBy } from '@/lib/collections';
 import { compareText, measureNoun } from '@/lib/format';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { SECTION_SHARE_IMAGES } from '@/lib/site';
-import { breadcrumbStructuredData } from '@/lib/structured-data';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import { getGeneralElection } from '@/lib/general-election';
 
 interface Props {
@@ -39,18 +39,24 @@ const byTargetGroup = countBy(publishedMeasures, (measure) => measure.targetGrou
 }));
 // The longest group fills the bar of its row; the others are a part of it.
 const mostMeasures = Math.max(1, ...groups.map((group) => group.measures.length));
+// «vivienda», «exterior y Unión Europea»: only the first letter changes, a proper name keeps its capitals.
+const topic = category.name.charAt(0).toLocaleLowerCase('es') + category.name.slice(1);
+const measuresText = `${publishedMeasures.length} ${publishedMeasures.length === 1 ? 'medida' : 'medidas'} de ${groups.length} ${groups.length === 1 ? 'programa' : 'programas'}`;
 const nextCategory = categories[(categories.findIndex((item) => item.id === category.id) + 1) % categories.length];
 ---
 
 <BaseLayout
-  title={electionPageTitle(category.name, election)}
+  title={electionPageTitle([`${category.name}: propuestas de los partidos`, `${category.name}: propuestas`, category.name], election)}
   // A category with no measure in this election (some of 1977) is an empty page: it is not indexed.
   noindex={publishedMeasures.length === 0}
-  description={`Medidas sobre ${category.name.toLowerCase()} en los programas electorales del ${election.shortName}.`}
+  description={fitDescription([
+    `Qué proponen los partidos sobre ${topic} en las ${election.name.toLowerCase()} del ${election.longDate}: ${measuresText}, con su texto original.`,
+    `Qué proponen los partidos sobre ${topic} para el ${electionTag(election)}: ${measuresText}, con su texto original.`,
+    `Qué proponen los partidos sobre ${topic} para el ${electionTag(election)}: ${measuresText}.`,
+  ])}
   election={election}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.categories : undefined}
-  structuredData={breadcrumbStructuredData(Astro.site!, [
-    { name: 'Inicio', path: r.home() },
+  structuredData={electionBreadcrumbs(Astro.site!, election, [
     { name: 'Categorías', path: r.categories() },
     { name: category.name },
   ])}

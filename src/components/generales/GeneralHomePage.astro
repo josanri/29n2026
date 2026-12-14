@@ -11,7 +11,7 @@ import { provinceRegions, provinces } from '@/lib/presence';
 import { partySearchText } from '@/lib/party-search';
 import { compareText, formatNumber } from '@/lib/format';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
-import { SITE_NAME } from '@/lib/site';
+import { electionTag } from '@/lib/seo';
 import { siteStructuredData } from '@/lib/structured-data';
 import { getGeneralElection } from '@/lib/general-election';
 
@@ -45,7 +45,7 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
 ---
 
 <BaseLayout
-  title={`${SITE_NAME}: programas electorales del ${election.shortName}, medida a medida`}
+  title={`Programas electorales del ${electionTag(election)}, medida a medida`}
   description={`Programas electorales, medidas y resultados de las ${election.name.toLowerCase()} del ${election.longDate}.`}
   election={election}
   structuredData={ctx.id === DEFAULT_ELECTION_ID ? siteStructuredData(Astro.site!) : undefined}

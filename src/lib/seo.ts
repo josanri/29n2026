@@ -9,7 +9,6 @@ import { election as defaultElection } from '@eleccion/eleccion';
 import type { ElectionInfo } from './election-data';
 import type { MeasureCard, PartyCard } from '../../worker/og/card.ts';
 import { CARD_VERSION } from '../../worker/og/version.ts';
-import { DEFAULT_ELECTION_ID } from './routes';
 import { allOf } from './format';
 import { announcedMeasures, type Block, type Measure, type Program } from './programs';
 import { TITLE_MAX, type ShareImage } from './site';
@@ -49,34 +48,32 @@ export const fitDescription = (candidates: readonly string[]) => fitTitle(candid
 export const sentenceCase = (text: string) =>
   text.length > 12 && text === text.toLocaleUpperCase('es') ? text.charAt(0) + text.slice(1).toLocaleLowerCase('es') : text;
 
-/** The years with two general elections (April and November 2019): the title of their pages names the month. */
-const TWO_ELECTION_YEARS: ReadonlySet<string> = new Set(['2019']);
-
-/** «2015», or «abril 2019» when the year had two general elections. */
-const electionYearText = (election: { longDate: string }) => {
-  const match = /de (\S+) de (\d{4})$/.exec(election.longDate);
-  if (!match) return election.longDate;
-  const [, month, year] = match;
-  return TWO_ELECTION_YEARS.has(year) ? `${month} ${year}` : year;
-};
+/**
+ * «29N 2026»: the short name and the year of an election, as people write it in a search. The short name alone
+ * («20N») is the same for 2011 and for other years, and the year alone does not tell April 2019 (28A) from
+ * November 2019 (10N).
+ */
+export const electionTag = (election: { shortName: string; year: number }) => `${election.shortName} ${election.year}`;
 
 /**
- * The title of a page that every general election has: an old election adds its year («· 2015»). `title` is one
- * title, or a list from the most complete to the shortest (see `fitTitle`).
+ * The title of a page of an election: it ends with the election («· 29N 2026»), so that two elections never share
+ * a title and a search for «debates 2026» finds the page. Every election adds it, the current one too.
+ * `title` is one title, or a list from the most complete to the shortest (see `fitTitle`).
  */
-export const electionPageTitle = (title: string | readonly string[], election: { id: string; longDate: string }): string => {
-  const suffix = election.id === DEFAULT_ELECTION_ID || !election.id.endsWith('generales') ? '' : ` · ${electionYearText(election)}`;
-  return fitTitle(typeof title === 'string' ? [title] : title, suffix);
-};
+export const electionPageTitle = (title: string | readonly string[], election: { shortName: string; year: number }): string =>
+  fitTitle(typeof title === 'string' ? [title] : title, ` · ${electionTag(election)}`);
 
 /** «Partido Popular (PP)», then «Partido Popular», then «PP»: the names of a party for a title, from the longest. */
 export const partyTitleNames = (program: Program) => [...new Set([partyLabel(program), program.partyName, program.acronym])];
 
-/** «Partido Popular (PP): Programa electoral 2026»; «Frente Amplio (FA): programa pendiente» without one. */
+/**
+ * «Partido Popular (PP): programa electoral»; «Frente Amplio (FA): candidaturas» without a program. The words that
+ * people search («programa electoral» and the party) go in the title; the name that the party gives its program
+ * («Un programa como una casa») is not a search word, and it stays in the page.
+ */
 export const partyPageTitle = (program: Program): string[] => {
-  const what = program.hasProgram ? program.programName || 'programa electoral' : 'programa pendiente';
-  const names = partyTitleNames(program);
-  return [...new Set([...names.map((name) => `${name}: ${what}`), ...(program.hasProgram ? names.map((name) => `${name}: programa electoral`) : [])])];
+  const what = program.hasProgram ? 'programa electoral' : 'candidaturas';
+  return partyTitleNames(program).map((name) => `${name}: ${what}`);
 };
 
 export const partyPageDescription = (program: Program, info: ElectionInfo = defaultElection) => {

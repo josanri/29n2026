@@ -16,9 +16,49 @@
   "titulo": "Texto del programa",
   "texto": "Programa electoral del PP para las elecciones generales del 10 de noviembre de 2019."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "40 %",
+   "unidad": "tipo máximo del IRPF, por debajo",
+   "texto": "Rebaja del tipo máximo del IRPF",
+   "contexto": "por debajo del 40%",
+   "medida": 16
+  },
+  {
+   "valor": "200 millones",
+   "unidad": "de fondo de garantía para la innovación",
+   "texto": "Fondo de garantía para programas de innovación empresarial",
+   "contexto": "un fondo de garantía de 200 millo",
+   "medida": 34
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "2022",
+   "texto": "Aprobaremos el nuevo Plan Estratégico de Igualdad de Oportunidades 2019-2022.",
+   "medida": 115
+  },
+  {
+   "plazo": "2023",
+   "texto": "Prorrogaremos hasta 2023 la moratoria en los desahucios a familias con hijos en situación de vulnerabilidad.",
+   "medida": 132
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aprobaremos un Plan Nacional de Infraestructuras y Transportes Prioritarios 2020-2030 con el fin de…",
+   "medida": 124
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aprobaremos un Plan Nacional de Energía y Clima 2021 - 2030 que fije las políticas y medidas que deben…",
+   "medida": 144
+  }
+ ],
+ "ordenPlazos": [
+  "2022",
+  "2023",
+  "2030"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -444,7 +484,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "El tipo máximo se situará por debajo del 40%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -462,7 +504,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Impulsaremos una rebaja del Impuesto de Sociedades, situando el tipo máximo por debajo del 20%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -768,7 +812,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incrementaremos el acceso a tramos no reembolsables en programas de innovación empresarial y estableceremos un fondo de garantía de 200 millones de euros para proyectos innovadores en etapas tempranas de alta valoración, bajo la coordinación del Centro para el Desarrollo Tecnológico Industrial."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -822,7 +868,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ampliaremos, doce meses más, hasta los dos años la tarifa plana vigente y la extenderemos a los mayores de 52 años, los parados de larga duración, emprendedores del ámbito rural, autónomos menores de 30 años así como a las personas más vulnerables como las víctimas de violencia de género o los que acrediten un grado de discapacidad superior al 33%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -858,7 +906,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ampliaremos la jubilación activa al 100% a todos los autónomos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1974,7 +2024,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Para impulsar la conciliación, mantendremos el “cheque 0-3” de 1.000 euros al año para compensar a las familias con hijos menores de 3 años tanto por gastos de guardería y colegio como de cuidadores profesionales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2227,7 +2279,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2022",
    "deroga": null
   },
   {
@@ -2389,7 +2441,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -2532,8 +2584,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Prorrogaremos hasta 2023 la moratoria en los desahucios a familias con hijos en situación de vulnerabilidad."
+   ],
+   "plazo": "2023",
    "deroga": null
   },
   {
@@ -2550,7 +2604,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reforzaremos el delito de usurpación de viviendas pasando de multa a pena de privación de libertad de uno a tres años y se modificará el Código Penal para la lucha contra las mafias de la ocupación."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2749,7 +2805,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {

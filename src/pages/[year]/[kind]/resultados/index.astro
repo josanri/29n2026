@@ -491,7 +491,8 @@ const programs = isEuropeanProgramElection(programElectionId)
 ---
 
 <BaseLayout
-  title={fitTitle([title], ' · Resultados')}
+  // The year goes in the title: the same body has elections in many years («Elecciones a la Junta General…»).
+  title={fitTitle([title.replace(/\s+(?:de\s+)?\d{4}$/, '')], ` · Resultados ${year}`)}
   description={fitDescription([
     `Resultados oficiales de ${title} (${formatLongDate(meta.date)}): participación, mapas provinciales y datos del Ministerio del Interior.`,
     `Resultados oficiales de ${title} (${formatLongDate(meta.date)}): participación y mapas provinciales.`,

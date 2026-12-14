@@ -22,6 +22,30 @@ import { keyFindingsByParty as findingsGalicia2024 } from '@/data/2024/autonomic
 import { keyFindingsByParty as findingsPaisVasco2024 } from '@/data/2024/autonomicas/pais-vasco/analysis';
 import { keyFindingsByParty as findingsAragon2026 } from '@/data/2026/autonomicas/aragon/analysis';
 import { keyFindingsByParty as findingsAndalucia2026 } from '@/data/2026/autonomicas/andalucia/analysis';
+import { keyFindingsByParty as findingsAndalucia2015 } from '@/data/2015/autonomicas/andalucia/analysis';
+import { keyFindingsByParty as findingsAndalucia2018 } from '@/data/2018/autonomicas/andalucia/analysis';
+import { keyFindingsByParty as findingsAsturias2023 } from '@/data/2023/autonomicas/asturias/analysis';
+import { keyFindingsByParty as findingsAragon2019 } from '@/data/2019/autonomicas/aragon/analysis';
+import { keyFindingsByParty as findingsMadrid2023 } from '@/data/2023/autonomicas/madrid/analysis';
+import { keyFindingsByParty as findingsNavarra2023 } from '@/data/2023/autonomicas/navarra/analysis';
+import { keyFindingsByParty as findingsLaRioja2023 } from '@/data/2023/autonomicas/la-rioja/analysis';
+import { keyFindingsByParty as findingsCantabria2023 } from '@/data/2023/autonomicas/cantabria/analysis';
+import { keyFindingsByParty as findingsCantabria2019 } from '@/data/2019/autonomicas/cantabria/analysis';
+import { keyFindingsByParty as findingsCantabria2015 } from '@/data/2015/autonomicas/cantabria/analysis';
+import { keyFindingsByParty as findingsCastillaLaMancha2023 } from '@/data/2023/autonomicas/castilla-la-mancha/analysis';
+import { keyFindingsByParty as findingsComunitatValenciana2023 } from '@/data/2023/autonomicas/comunitat-valenciana/analysis';
+import { keyFindingsByParty as findingsCanarias2023 } from '@/data/2023/autonomicas/canarias/analysis';
+import { keyFindingsByParty as findingsComunitatValenciana2015 } from '@/data/2015/autonomicas/comunitat-valenciana/analysis';
+import { keyFindingsByParty as findingsMurcia2019 } from '@/data/2019/autonomicas/murcia/analysis';
+import { keyFindingsByParty as findingsAndalucia2022 } from '@/data/2022/autonomicas/andalucia/analysis';
+import { keyFindingsByParty as findingsMadrid2021 } from '@/data/2021/autonomicas/madrid/analysis';
+import { keyFindingsByParty as findingsGalicia2020 } from '@/data/2020/autonomicas/galicia/analysis';
+import { keyFindingsByParty as findingsComunitatValenciana2019 } from '@/data/2019/autonomicas/comunitat-valenciana/analysis';
+import { keyFindingsByParty as findingsCataluna2015 } from '@/data/2015/autonomicas/cataluna/analysis';
+import { keyFindingsByParty as findingsComunitatValenciana1999 } from '@/data/1999/autonomicas/comunitat-valenciana/analysis';
+import { keyFindingsByParty as findingsBaleares2019 } from '@/data/2019/autonomicas/baleares/analysis';
+import { keyFindingsByParty as findingsBaleares2015 } from '@/data/2015/autonomicas/baleares/analysis';
+import { keyFindingsByParty as findingsCantabria2011 } from '@/data/2011/autonomicas/cantabria/analysis';
 import { keyFindingsByParty as findingsEuropeas1994 } from '@/data/1994/europeas/analysis';
 import { keyFindingsByParty as findingsEuropeas1999 } from '@/data/1999/europeas/analysis';
 import { keyFindingsByParty as findingsEuropeas2004 } from '@/data/2004/europeas/analysis';
@@ -73,6 +97,11 @@ export const MUNICIPAL_PROGRAM_ELECTIONS = {
     downloadFileNames: {
       erc: 'programa-erc-programa-marc-municipals-2019.pdf',
       pnv: 'programa-eaj-pnv-municipales-2019.pdf',
+      'compromis-novelda': 'programa-compromis-novelda-municipales-2019.pdf',
+      'compromis-betera': 'programa-compromis-betera-municipales-2019.pdf',
+      'compromis-benifaio': 'programa-compromis-benifaio-municipales-2019.pdf',
+      'prune-algeciras': 'programa-prune-algeciras-municipales-2019.pdf',
+      'unidas-pinto': 'programa-unidas-pinto-lectura-facil-municipales-2019.pdf',
     } as Record<string, string>,
   },
   '2015/municipales': {
@@ -92,6 +121,13 @@ export const MUNICIPAL_PROGRAM_ELECTIONS = {
       pnv: 'programa-eaj-pnv-euskadi-hazi-arazi-2015.pdf',
       iu: 'programa-iu-programa-marco-municipales-2015.pdf',
       pacma: 'programa-pacma-municipales-2015.pdf',
+      'compromis-vilamarxant': 'programa-compromis-vilamarxant-municipales-2015.pdf',
+      'guanyem-palma': 'programa-guanyem-palma-municipales-2015.pdf',
+      'erc-vilanova': 'programa-erc-vilanova-linies-basiques-2015.pdf',
+      'pcpe-catalunya': 'programa-pcpc-triptic-municipales-2015.pdf',
+      'cup-sant-celoni': 'programa-cup-pc-sant-celoni-municipales-2015.pdf',
+      'cup-bellpuig': 'programa-cup-bellpuig-municipales-2015.pdf',
+      'cs-barcelona': 'programa-cs-barcelona-municipals-2015.pdf',
     } as Record<string, string>,
   },
   '2011/municipales': {
@@ -109,6 +145,7 @@ export const MUNICIPAL_PROGRAM_ELECTIONS = {
     keyFindingsByParty: findingsMunicipales2011,
     downloadFileNames: {
       bng: 'programa-bng-programa-marco-municipais-2011.pdf',
+      'erc-acord-agramunt': 'programa-erc-acord-agramunt-municipals-2011.pdf',
     } as Record<string, string>,
   },
 };
@@ -161,6 +198,8 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
     } satisfies ElectionInfo,
     keyFindingsByParty: findingsGalicia2024,
     downloadFileNames: {
+      pp: 'programa-pp-galicia-2024.pdf',
+      sumar: 'programa-sumar-galicia-2024.pdf',
       psoe: 'programa-psdeg-galicia-2024.pdf',
       bng: 'programa-bng-galicia-2024.pdf',
       vox: 'programa-vox-galicia-2024.pdf',
@@ -295,6 +334,429 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
       'por-andalucia': 'programa-por-andalucia-2026.pdf',
     } as Record<string, string>,
   },
+  '2015/autonomicas/andalucia': {
+    election: {
+      id: '2015/autonomicas/andalucia',
+      year: 2015,
+      kind: 'autonomicas',
+      place: 'Andalucía',
+      shortName: '22M',
+      name: 'Elecciones al Parlamento de Andalucía',
+      date: '2015-03-22',
+      longDate: '22 de marzo de 2015',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsAndalucia2015,
+    downloadFileNames: {
+      pumj: 'programa-pumj-andalucia-2015.pdf',
+      pcpe: 'programa-pcpe-andalucia-2015.pdf',
+    } as Record<string, string>,
+  },
+  '2018/autonomicas/andalucia': {
+    election: {
+      id: '2018/autonomicas/andalucia',
+      year: 2018,
+      kind: 'autonomicas',
+      place: 'Andalucía',
+      shortName: '2D',
+      name: 'Elecciones al Parlamento de Andalucía',
+      date: '2018-12-02',
+      longDate: '2 de diciembre de 2018',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsAndalucia2018,
+    downloadFileNames: {
+      alter: 'programa-alter-andalucia-2018.pdf',
+      'equo-iniciativa': 'programa-equo-verdes-iniciativa-andalucia-2018.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/asturias': {
+    election: {
+      id: '2023/autonomicas/asturias',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Principado de Asturias',
+      shortName: '28M',
+      name: 'Elecciones a la Junta General del Principado de Asturias',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsAsturias2023,
+    downloadFileNames: {
+      mj: 'programa-mj-asturias-2023.pdf',
+      convocatoria: 'programa-convocatoria-lectura-facil-asturias-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2019/autonomicas/aragon': {
+    election: {
+      id: '2019/autonomicas/aragon',
+      year: 2019,
+      kind: 'autonomicas',
+      place: 'Aragón',
+      shortName: '26M',
+      name: 'Elecciones a las Cortes de Aragón',
+      date: '2019-05-26',
+      longDate: '26 de mayo de 2019',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsAragon2019,
+    downloadFileNames: {
+      cha: 'programa-cha-lectura-facil-aragon-2019.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/madrid': {
+    election: {
+      id: '2023/autonomicas/madrid',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Comunidad de Madrid',
+      shortName: '28M',
+      name: 'Elecciones a la Asamblea de Madrid',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsMadrid2023,
+    downloadFileNames: {
+      'mas-madrid': 'programa-mas-madrid-lectura-facil-madrid-2023.pdf',
+      'pp': 'programa-pp-madrid-completo-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/navarra': {
+    election: {
+      id: '2023/autonomicas/navarra',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Comunidad Foral de Navarra',
+      shortName: '28M',
+      name: 'Elecciones al Parlamento de Navarra',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsNavarra2023,
+    downloadFileNames: {
+      psn: 'programa-psn-lectura-facil-navarra-2023.pdf',
+      'geroa-bai': 'programa-geroa-bai-lectura-facil-navarra-2023.pdf',
+      'iun-neb': 'programa-iun-neb-navarra-2023.pdf',
+      'contigo-navarra': 'programa-contigo-navarra-forales-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/la-rioja': {
+    election: {
+      id: '2023/autonomicas/la-rioja',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'La Rioja',
+      shortName: '28M',
+      name: 'Elecciones al Parlamento de La Rioja',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsLaRioja2023,
+    downloadFileNames: {
+      pp: 'programa-pp-la-rioja-2023.pdf',
+      psoe: 'programa-psoe-la-rioja-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/cantabria': {
+    election: {
+      id: '2023/autonomicas/cantabria',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Cantabria',
+      shortName: '28M',
+      name: 'Elecciones al Parlamento de Cantabria',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCantabria2023,
+    downloadFileNames: {
+      pp: 'programa-pp-cantabria-2023.pdf',
+      psoe: 'programa-psc-psoe-cantabria-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2019/autonomicas/cantabria': {
+    election: {
+      id: '2019/autonomicas/cantabria',
+      year: 2019,
+      kind: 'autonomicas',
+      place: 'Cantabria',
+      shortName: '26M',
+      name: 'Elecciones al Parlamento de Cantabria',
+      date: '2019-05-26',
+      longDate: '26 de mayo de 2019',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCantabria2019,
+    downloadFileNames: {
+      pp: 'programa-pp-cantabria-2019.pdf',
+    } as Record<string, string>,
+  },
+  '2015/autonomicas/cantabria': {
+    election: {
+      id: '2015/autonomicas/cantabria',
+      year: 2015,
+      kind: 'autonomicas',
+      place: 'Cantabria',
+      shortName: '24M',
+      name: 'Elecciones al Parlamento de Cantabria',
+      date: '2015-05-24',
+      longDate: '24 de mayo de 2015',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCantabria2015,
+    downloadFileNames: {
+      prc: 'programa-prc-cantabria-2015.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/castilla-la-mancha': {
+    election: {
+      id: '2023/autonomicas/castilla-la-mancha',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Castilla-La Mancha',
+      shortName: '28M',
+      name: 'Elecciones a las Cortes de Castilla-La Mancha',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCastillaLaMancha2023,
+    downloadFileNames: {
+      psoe: 'programa-pscm-psoe-castilla-la-mancha-2023.pdf',
+      vox: 'programa-vox-castilla-la-mancha-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/comunitat-valenciana': {
+    election: {
+      id: '2023/autonomicas/comunitat-valenciana',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Comunitat Valenciana',
+      shortName: '28M',
+      name: 'Elecciones a las Corts Valencianes',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsComunitatValenciana2023,
+    downloadFileNames: {
+      pspv: 'programa-pspv-psoe-comunitat-valenciana-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2023/autonomicas/canarias': {
+    election: {
+      id: '2023/autonomicas/canarias',
+      year: 2023,
+      kind: 'autonomicas',
+      place: 'Canarias',
+      shortName: '28M',
+      name: 'Elecciones al Parlamento de Canarias',
+      date: '2023-05-28',
+      longDate: '28 de mayo de 2023',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCanarias2023,
+    downloadFileNames: {
+      cc: 'programa-cc-canarias-2023.pdf',
+      'nc-bc': 'programa-nc-bc-lectura-facil-canarias-2023.pdf',
+    } as Record<string, string>,
+  },
+  '2015/autonomicas/comunitat-valenciana': {
+    election: {
+      id: '2015/autonomicas/comunitat-valenciana',
+      year: 2015,
+      kind: 'autonomicas',
+      place: 'Comunitat Valenciana',
+      shortName: '24M',
+      name: 'Elecciones a las Corts Valencianes',
+      date: '2015-05-24',
+      longDate: '24 de mayo de 2015',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsComunitatValenciana2015,
+    downloadFileNames: {
+      eupv: 'programa-eupv-corts-valencianes-2015.pdf',
+      compromis: 'programa-compromis-corts-valencianes-2015.pdf',
+    } as Record<string, string>,
+  },
+  '2019/autonomicas/murcia': {
+    election: {
+      id: '2019/autonomicas/murcia',
+      year: 2019,
+      kind: 'autonomicas',
+      place: 'Región de Murcia',
+      shortName: '26M',
+      name: 'Elecciones a la Asamblea Regional de Murcia',
+      date: '2019-05-26',
+      longDate: '26 de mayo de 2019',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsMurcia2019,
+    downloadFileNames: {
+      'podemos-equo': 'programa-podemos-equo-lectura-facil-murcia-2019.pdf',
+      psoe: 'programa-psrm-psoe-lectura-facil-murcia-2019.pdf',
+    } as Record<string, string>,
+  },
+  '2022/autonomicas/andalucia': {
+    election: {
+      id: '2022/autonomicas/andalucia',
+      year: 2022,
+      kind: 'autonomicas',
+      place: 'Andalucía',
+      shortName: '19J',
+      name: 'Elecciones al Parlamento de Andalucía',
+      date: '2022-06-19',
+      longDate: '19 de junio de 2022',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsAndalucia2022,
+    downloadFileNames: {
+      'adelante-andalucia': 'programa-adelante-andalucia-19j-2022.pdf',
+      pacma: 'programa-pacma-andalucia-2022.pdf',
+    } as Record<string, string>,
+  },
+  '2021/autonomicas/madrid': {
+    election: {
+      id: '2021/autonomicas/madrid',
+      year: 2021,
+      kind: 'autonomicas',
+      place: 'Comunidad de Madrid',
+      shortName: '4M',
+      name: 'Elecciones a la Asamblea de Madrid',
+      date: '2021-05-04',
+      longDate: '4 de mayo de 2021',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsMadrid2021,
+    downloadFileNames: {
+      cs: 'programa-cs-lectura-facil-madrid-2021.pdf',
+      'mas-madrid': 'programa-mas-madrid-equo-2021.pdf',
+    } as Record<string, string>,
+  },
+  '2020/autonomicas/galicia': {
+    election: {
+      id: '2020/autonomicas/galicia',
+      year: 2020,
+      kind: 'autonomicas',
+      place: 'Galicia',
+      shortName: '12J',
+      name: 'Elecciones al Parlamento de Galicia',
+      date: '2020-07-12',
+      longDate: '12 de julio de 2020',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsGalicia2020,
+    downloadFileNames: {
+    } as Record<string, string>,
+  },
+  '2019/autonomicas/comunitat-valenciana': {
+    election: {
+      id: '2019/autonomicas/comunitat-valenciana',
+      year: 2019,
+      kind: 'autonomicas',
+      place: 'Comunitat Valenciana',
+      shortName: '28A',
+      name: 'Elecciones a las Corts Valencianes',
+      date: '2019-04-28',
+      longDate: '28 de abril de 2019',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsComunitatValenciana2019,
+    downloadFileNames: {
+      'unides-podem': 'programa-unides-podem-corts-valencianes-2019.pdf',
+      auna: 'programa-auna-corts-valencianes-2019.pdf',
+      alter: 'programa-alter-corts-valencianes-2019.pdf',
+    } as Record<string, string>,
+  },
+  '2015/autonomicas/cataluna': {
+    election: {
+      id: '2015/autonomicas/cataluna',
+      year: 2015,
+      kind: 'autonomicas',
+      place: 'Cataluña',
+      shortName: '27S',
+      name: 'Elecciones al Parlament de Catalunya',
+      date: '2015-09-27',
+      longDate: '27 de septiembre de 2015',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCataluna2015,
+    downloadFileNames: {
+    } as Record<string, string>,
+  },
+  '1999/autonomicas/comunitat-valenciana': {
+    election: {
+      id: '1999/autonomicas/comunitat-valenciana',
+      year: 1999,
+      kind: 'autonomicas',
+      place: 'Comunitat Valenciana',
+      shortName: '13J',
+      name: 'Elecciones a las Corts Valencianes',
+      date: '1999-06-13',
+      longDate: '13 de junio de 1999',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsComunitatValenciana1999,
+    downloadFileNames: {
+      eupv: 'EUPV-programa-autonomicas-1999.pdf',
+    } as Record<string, string>,
+  },
+  '2019/autonomicas/baleares': {
+    election: {
+      id: '2019/autonomicas/baleares',
+      year: 2019,
+      kind: 'autonomicas',
+      place: 'Illes Balears',
+      shortName: '26M',
+      name: 'Elecciones al Parlament de les Illes Balears',
+      date: '2019-05-26',
+      longDate: '26 de mayo de 2019',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsBaleares2019,
+    downloadFileNames: {
+      'mes-per-mallorca': 'MES-per-Mallorca-programa-2019.pdf',
+    } as Record<string, string>,
+  },
+  '2015/autonomicas/baleares': {
+    election: {
+      id: '2015/autonomicas/baleares',
+      year: 2015,
+      kind: 'autonomicas',
+      place: 'Illes Balears',
+      shortName: '24M',
+      name: 'Elecciones al Parlament de les Illes Balears',
+      date: '2015-05-24',
+      longDate: '24 de mayo de 2015',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsBaleares2015,
+    downloadFileNames: {
+      'mes-per-mallorca': 'MES-per-Mallorca-programa-2015.pdf',
+    } as Record<string, string>,
+  },
+  '2011/autonomicas/cantabria': {
+    election: {
+      id: '2011/autonomicas/cantabria',
+      year: 2011,
+      kind: 'autonomicas',
+      place: 'Cantabria',
+      shortName: '22M',
+      name: 'Elecciones al Parlamento de Cantabria',
+      date: '2011-05-22',
+      longDate: '22 de mayo de 2011',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCantabria2011,
+    downloadFileNames: {
+      prc: 'PRC-programa-cantabria-2011.pdf',
+    } as Record<string, string>,
+  },
 };
 
 export type AutonomicProgramElectionId = keyof typeof AUTONOMIC_PROGRAM_ELECTIONS;
@@ -395,6 +857,7 @@ export const EUROPEAN_PROGRAM_ELECTIONS = {
       pnv: 'programa-eaj-pnv-mas-euskadi-otra-europa-2014.pdf',
       equo: 'programa-equo-europeas-2014.pdf',
       ciu: 'programa-ciu-20-punts-per-europa-2014.pdf',
+      'iu-jovenes': 'programa-iu-juventud-europeas-2014.pdf',
     } as Record<string, string>,
   },
   '2019/europeas': {

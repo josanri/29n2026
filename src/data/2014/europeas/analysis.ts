@@ -106,4 +106,36 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [67, 68, 71, 74],
     },
   ],
+  'iu-jovenes': [
+    {
+      title: 'Salario mínimo europeo al 60 % del salario medio y renta básica',
+      text:
+        'Pide una directiva que fije el salario mínimo europeo en el 60 % del salario medio, con revalorización, y un sistema de rentas básicas garantizadas en la Unión Europea para que toda persona tenga recursos mínimos.',
+      measureNumbers: [1],
+    },
+    {
+      title: 'Reparto del trabajo, fin de las ETT y del becario sin derechos',
+      text:
+        'Propone adelantar la jubilación, reducir la jornada y fomentar los contratos de relevo; eliminar las empresas de trabajo temporal y la figura del becario, que sería sustituida por trabajadores de pleno derecho; y exigir que el 10 % de las plantillas sean menores de 31 años.',
+      measureNumbers: [2, 11, 12, 15],
+    },
+    {
+      title: 'Educación pública y gratuita, sin enseñanza privada',
+      text:
+        'Plantea renunciar a la privatización de la educación, eliminar los precios públicos de acceso para garantizar la gratuidad, un sistema de becas públicas, más alojamiento universitario y la abolición de la enseñanza privada como fuente de desigualdad.',
+      measureNumbers: [19, 21, 22, 23, 25],
+    },
+    {
+      title: 'Red europea de vivienda pública con alquiler máximo del 20 % de los ingresos',
+      text:
+        'Propone una red de vivienda pública de alquiler a escala europea cuyo coste no supere el 20 % de los ingresos del solicitante y regular la vivienda como derecho, no como bien de consumo.',
+      measureNumbers: [30, 31],
+    },
+    {
+      title: 'Voto a los 16 años, anticoncepción gratuita y debate sobre el cannabis',
+      text:
+        'Quiere fijar la edad mínima de voto en los 16 años en cualquier elección, anticoncepción gratuita dentro del sistema de salud y abrir un debate europeo sobre la regulación del cannabis y la despenalización del consumo de drogas.',
+      measureNumbers: [42, 34, 36],
+    },
+  ],
 };

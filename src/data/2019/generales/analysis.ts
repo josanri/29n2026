@@ -436,4 +436,36 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [128, 130, 131, 132],
     },
   ],
+  bng: [
+    {
+      title: 'Trece derogaciones explícitas en trabajo, pensiones, educación y justicia',
+      text:
+        'Incluye 13 derogaciones explícitas: las reformas laborales y de pensiones (Ley 27/2011 y RD 23/2013), la LOMCE, el RD 43/2015 universitario, el RDL 16/2012 sanitario, el RD 20/2012 de dependencia, las leyes de estabilidad financiera y unidad de mercado, la Ley de Amnistía de 1977 y la prisión permanente revisable.',
+      measureNumbers: [21, 51, 88, 104, 130, 198],
+    },
+    {
+      title: 'Economía, políticas sociales y servicios públicos reúnen el 45 % del programa',
+      text:
+        'Los bloques de economía (38 medidas), políticas sociales (36) y servicios públicos (35) suman 109 de las 243 medidas. Plantea jornada de 35 horas, equiparar SMI y pensión mínima al 60 % del salario medio, jubilación ordinaria a los 65 años y parcial a los 61, y 1,5 % del PIB para universidades públicas.',
+      measureNumbers: [69, 77, 91, 92, 117],
+    },
+    {
+      title: 'Soberanía nacional de Galiza y concierto económico propio',
+      text:
+        'Abre el programa con 14 medidas sobre el reconocimiento nacional y el derecho de autodeterminación y dedica el bloque 3 (10 medidas) a que Galiza gestione sus recursos públicos y fiscales frente al marco de estabilidad presupuestaria estatal.',
+      measureNumbers: [1, 2, 50, 55, 56],
+    },
+    {
+      title: 'Tarifa eléctrica galega, transición energética y defensa del medio rural',
+      text:
+        'En economía y medio ambiente (19 medidas) reclama un estatuto para empresas electrointensivas, la recuperación de concesiones hidroeléctricas, prohibir el fracking y medidas específicas para los sectores agroganadero, pesquero y forestal.',
+      measureNumbers: [33, 45, 46, 47, 48, 174],
+    },
+    {
+      title: 'Anexo propio con propuestas de colectivos sociales gallegos',
+      text:
+        'Cierra con un anexo de 13 medidas incorporadas directamente de colectivos sociales gallegos sobre movilidad segura, educación, empleo, lengua y cultura.',
+      measureNumbers: [231, 233, 238, 240, 243],
+    },
+  ],
 };

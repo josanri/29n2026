@@ -11,7 +11,7 @@ import { measureNoun, padNumber, splitParagraphs } from '@/lib/format';
 import { blockColor } from '@/lib/blocks';
 import { blockPageDescription, partyLabel, partyShareImage } from '@/lib/seo';
 import { DEFAULT_ELECTION_ID, SECTION_ID_PREFIX } from '@/lib/routes';
-import { breadcrumbStructuredData } from '@/lib/structured-data';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import { getProgramElection } from '@/lib/program-election';
 
 interface Props {
@@ -49,14 +49,14 @@ const byCategory = countBy(blockMeasures, (measure) => measure.categoryId).map((
 ---
 
 <BaseLayout
-  title={electionPageTitle([`Bloque ${blockId}: ${sentenceCase(block.title)} (${program.acronym})`, `${sentenceCase(block.title)} (${program.acronym})`], election)}
+  title={electionPageTitle([`Bloque ${blockId}: ${sentenceCase(block.title)} (${program.acronym})`, `${program.acronym}, bloque ${blockId}: ${sentenceCase(block.title)}`], election)}
   description={blockPageDescription(program, block, election)}
   election={election}
   accent={program.color}
   accentLight={program.lightColor}
   image={ctx.features.hasShareCards ? partyShareImage(program, election) : undefined}
-  structuredData={breadcrumbStructuredData(Astro.site!, [
-    { name: 'Inicio', path: routes.home() },
+  structuredData={electionBreadcrumbs(Astro.site!, election, [
+    { name: 'Partidos', path: routes.parties() },
     { name: partyLabel(program), path: routes.party(program.id) },
     { name: `Bloque ${blockId}: ${block.title}` },
   ])}

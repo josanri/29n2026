@@ -26,8 +26,129 @@
   "texto": ""
  },
  "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "plazos": [
+  {
+   "plazo": "Inmediata",
+   "texto": "Transposarem de manera immediata de la Directiva (UE) 2024/1203 del Parlament Europeu i del Consell, d’11 d’abril de 2024, relativa a la ...",
+   "medida": 988
+  },
+  {
+   "plazo": "Primer año",
+   "texto": "Aprovar durant el primer any de legislatura una llei orgànica de drets digitals i governança de la IA.",
+   "medida": 1060
+  },
+  {
+   "plazo": "100 días",
+   "texto": "Estudiarem el pagament per ús de grans infraestructures viàries de titularitat estatal, sota criteris de proporcionalitat, exempcions soc...",
+   "medida": 186
+  },
+  {
+   "plazo": "Durante la legislatura",
+   "texto": "Duplicar en quatre anys la plantilla de l’Agència Tributària per igualar-la a la mitjana dels països europeus de referència.",
+   "medida": 138
+  },
+  {
+   "plazo": "Una legislatura",
+   "texto": "Duplicar en una legislatura la plantilla d’inspectors, inspectores, subinspectors i subinspectores fins a arribar a la ràtio recomanada p...",
+   "medida": 231
+  },
+  {
+   "plazo": "Esta legislatura",
+   "texto": "La desplegarem en aquesta legislatura, començant per la primera infància: de 0 a 6 anys el primer any, fins als 12 anys el segon i fins a...",
+   "medida": 530
+  },
+  {
+   "plazo": "10 años",
+   "texto": "Una inversió pública a l’altura de l’emergència.",
+   "medida": 1
+  },
+  {
+   "plazo": "12 años",
+   "texto": "Reglamentar l’adquisició d’habitatge privat per part de l’Estat per a dedicar-les al lloguer social mitjançant la modificació de la llei ...",
+   "medida": 23
+  },
+  {
+   "plazo": "12 años",
+   "texto": "Aprovació d’una Llei d’Expropiació a propietaris privats amb més de 1.000 habitatges en la primera fase, de 700 habitatges en la segona i...",
+   "medida": 24
+  },
+  {
+   "plazo": "2026",
+   "texto": "Prioritzar en la contractació pública les empreses amb conveni col·lectiu aplicable, representació sindical efectiva i òrgans de particip...",
+   "medida": 261
+  },
+  {
+   "plazo": "2027",
+   "texto": "Impulsarem les negociacions amb el Govern de la Generalitat per al traspàs del servei ferroviari AVANT amb origen i destinació a Catalunya.",
+   "medida": 415
+  },
+  {
+   "plazo": "2027",
+   "texto": "Augmentar la inversió en educació, començant pel 5% del PIB el 2027, amb l’objectiu d’arribar al 7%.",
+   "medida": 602
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aprovarem una llei estatal del dret a la llar i d’erradicació del sensellarisme, perquè el 2030 ningú no dormi al carrer.",
+   "medida": 6
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aconseguirem una inversió en R+D+i del 3% del PIB i del 4% el 2030.",
+   "medida": 116
+  },
+  {
+   "plazo": "2030",
+   "texto": "Eliminarem el gasoil de calefacció el 2030 i el gas de calefacció als edificis públics el 2035 i als privats el 2040.",
+   "medida": 320
+  },
+  {
+   "plazo": "2030",
+   "texto": "Planificarem els centres de dades.",
+   "medida": 329
+  },
+  {
+   "plazo": "2030",
+   "texto": "Arribarem a la mitjana europea d’inversió en cures en el marc d’un Pacte d’Estat que ho impulsi i blindi.",
+   "medida": 535
+  },
+  {
+   "plazo": "2035",
+   "texto": "Afavorirem que el transport públic, ja sigui en tren o autobús de titularitat estatal, mantinguin parades als municipis rurals sota el cr...",
+   "medida": 392
+  },
+  {
+   "plazo": "2040",
+   "texto": "Augmentarem les ajudes a les comunitats energètiques i a l’autoconsum col·lectiu, incloses les bateries, i reconeixerem el dret a l’autoc...",
+   "medida": 313
+  },
+  {
+   "plazo": "2040",
+   "texto": "Eliminarem les subvencions als combustibles fòssils i les ajudes en crisis es donaran segons la renda.",
+   "medida": 331
+  },
+  {
+   "plazo": "2050",
+   "texto": "Treballarem sota tres eixos fonamentals: › La neutralitat climàtica pel 2050 › L’augment del percentatge en la generació d’electricitat a...",
+   "medida": 291
+  }
+ ],
+ "ordenPlazos": [
+  "Inmediata",
+  "Primer año",
+  "100 días",
+  "Durante la legislatura",
+  "Esta legislatura",
+  "Una legislatura",
+  "10 años",
+  "12 años",
+  "2026",
+  "2027",
+  "2030",
+  "2035",
+  "2040",
+  "2050"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -154,7 +275,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "10 años",
    "deroga": null
   },
   {
@@ -262,7 +383,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -597,7 +718,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "12 años",
    "deroga": null
   },
   {
@@ -620,7 +741,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "12 años",
    "deroga": null
   },
   {
@@ -2529,7 +2650,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -2992,7 +3113,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Durante la legislatura",
    "deroga": null
   },
   {
@@ -4013,7 +4134,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "100 días",
    "deroga": null
   },
   {
@@ -4950,7 +5071,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Una legislatura",
    "deroga": null
   },
   {
@@ -5592,7 +5713,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2026",
    "deroga": null
   },
   {
@@ -6217,7 +6338,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2050",
    "deroga": null
   },
   {
@@ -6672,7 +6793,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2040",
    "deroga": null
   },
   {
@@ -6814,7 +6935,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -7009,7 +7130,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -7055,7 +7176,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2040",
    "deroga": null
   },
   {
@@ -8298,7 +8419,7 @@
     "España"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2035",
    "deroga": null
   },
   {
@@ -8772,7 +8893,7 @@
     "Cataluña"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2027",
    "deroga": null
   },
   {
@@ -11139,7 +11260,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Esta legislatura",
    "deroga": null
   },
   {
@@ -11253,7 +11374,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -12662,7 +12783,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2027",
    "deroga": null
   },
   {
@@ -20575,7 +20696,7 @@
     "Unión Europea"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Inmediata",
    "deroga": null
   },
   {
@@ -22055,7 +22176,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Primer año",
    "deroga": null
   },
   {

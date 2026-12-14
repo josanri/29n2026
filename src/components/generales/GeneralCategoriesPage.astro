@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { electionPageTitle } from '@/lib/seo';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import Panel from '@/components/ui/Panel.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import Tag from '@/components/ui/Tag.astro';
@@ -69,10 +70,11 @@ const categoryPetals = sphereCategories.map((category) => ({
 ---
 
 <BaseLayout
-  title={electionPageTitle('Categorías', election)}
+  title={electionPageTitle(['Programas electorales por temas', 'Programas por temas'], election)}
   description={`Las medidas de todos los programas del ${election.shortName} agrupadas por categoría temática, con una tabla que compara el peso de cada tema en cada programa.`}
   election={election}
   image={ctx.features.hasShareCards ? SECTION_SHARE_IMAGES.categories : undefined}
+  structuredData={electionBreadcrumbs(Astro.site!, election, [{ name: 'Categorías' }])}
 >
   <section class="page-hero">
     <div class="container hero-rose">

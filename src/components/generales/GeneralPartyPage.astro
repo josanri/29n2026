@@ -28,7 +28,7 @@ import LanguageToggle from '@/components/party/LanguageToggle.astro';
 import { translatedPhraseTitle, translatedQuote, translationInfo } from '@/lib/translations';
 import { programVerbs } from '@/lib/verbs';
 import { electionPageTitle, partyLabel, partyPageDescription, partyPageTitle, partyShareImage } from '@/lib/seo';
-import { breadcrumbStructuredData } from '@/lib/structured-data';
+import { electionBreadcrumbs } from '@/lib/structured-data';
 import type { KeyFinding } from '@/lib/election-data';
 import { getProgramElection } from '@/lib/program-election';
 import { unifiedPartyById } from '@/lib/all-parties';
@@ -211,8 +211,8 @@ for (const figure of program.figures) {
   accent={program.color}
   accentLight={program.lightColor}
   image={ctx.features.hasShareCards ? partyShareImage(program, election) : undefined}
-  structuredData={breadcrumbStructuredData(Astro.site!, [
-    { name: 'Inicio', path: routes.home() },
+  structuredData={electionBreadcrumbs(Astro.site!, election, [
+    { name: 'Partidos', path: routes.parties() },
     { name: partyLabel(program) },
   ])}
 >

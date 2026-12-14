@@ -1,0 +1,84 @@
+"""Reserva de trabajo para varios agentes que comparten el mismo árbol de trabajo.
+
+Uso (desde la raíz del repositorio):
+    python scripts/programas/claim.py list
+    python scripts/programas/claim.py take <id> <agente> [nota]
+    python scripts/programas/claim.py release <id>
+    python scripts/programas/claim.py lock-build <agente>
+    python scripts/programas/claim.py unlock-build
+
+Cada reserva es un archivo en .claims/<id>.json. Se crea con O_EXCL: si dos agentes
+reservan el mismo id a la vez, solo uno lo consigue. La carpeta .claims/ no se versiona.
+"""
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[2]
+CARPETA = RAIZ / ".claims"
+CADUCA_HORAS = 6
+
+
+def ruta(id_):
+    if not id_ or any(c in id_ for c in "/\\ "):
+        sys.exit("El id no puede tener espacios ni barras: usa <eleccion>-<partido>, por ejemplo 2019-municipales-compromis-betera")
+    return CARPETA / f"{id_}.json"
+
+
+def leer(p):
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def caducada(datos):
+    return time.time() - datos.get("hora", 0) > CADUCA_HORAS * 3600
+
+
+def tomar(id_, agente, nota=""):
+    CARPETA.mkdir(exist_ok=True)
+    p = ruta(id_)
+    if p.exists() and caducada(leer(p)):
+        print(f"La reserva de {id_} caducó ({CADUCA_HORAS} h); se reemplaza.")
+        p.unlink()
+    try:
+        fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        d = leer(p)
+        sys.exit(f"OCUPADO: {id_} lo tiene {d.get('agente', '?')} ({d.get('nota', '')}). Elige otro.")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump({"agente": agente, "nota": nota, "hora": time.time()}, f, ensure_ascii=False)
+    print(f"OK: {id_} reservado para {agente}.")
+
+
+def main(argv):
+    if len(argv) < 2:
+        sys.exit(__doc__)
+    orden = argv[1]
+    if orden == "list":
+        if not CARPETA.exists() or not any(CARPETA.glob("*.json")):
+            print("Sin reservas.")
+        for p in sorted(CARPETA.glob("*.json")) if CARPETA.exists() else []:
+            d = leer(p)
+            edad = int((time.time() - d.get("hora", 0)) / 60)
+            marca = " (caducada)" if caducada(d) else ""
+            print(f"{p.stem}: {d.get('agente', '?')}, hace {edad} min{marca} {d.get('nota', '')}")
+    elif orden == "take" and len(argv) >= 4:
+        tomar(argv[2], argv[3], " ".join(argv[4:]))
+    elif orden == "release" and len(argv) >= 3:
+        ruta(argv[2]).unlink(missing_ok=True)
+        print(f"Liberado {argv[2]}.")
+    elif orden == "lock-build" and len(argv) >= 3:
+        tomar("_build", argv[2], "compilación en curso")
+    elif orden == "unlock-build":
+        ruta("_build").unlink(missing_ok=True)
+        print("Compilación liberada.")
+    else:
+        sys.exit(__doc__)
+
+
+main(sys.argv)

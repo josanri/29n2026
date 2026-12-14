@@ -429,4 +429,36 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [127, 129, 130, 131],
     },
   ],
+  'cup': [
+    {
+      title: 'Presencia en el Congreso solo para denunciar, sin dinámica parlamentaria regular',
+      text:
+        'La CUP–PR dice que no presenta un programa exhaustivo y que no pretende gobernar ni reformar el Estado. Participaría solo en el debate de investidura, en el de política general y en el de presupuestos, y bloquearía las iniciativas regresivas.',
+      measureNumbers: [1, 2, 3, 4],
+    },
+    {
+      title: 'Independencia de los Països Catalans, abolición de la Monarquía y amnistía total',
+      text:
+        'Defiende la plena soberanía e independencia de los Països Catalans, la abolición de la Monarquía, la amnistía total para las personas represaliadas y combatir la legislación de excepción que niega derechos civiles, políticos y digitales.',
+      measureNumbers: [5, 6, 7, 8],
+    },
+    {
+      title: 'Contra la deuda, el IBEX 35, la OTAN, la Unión Europea y el FMI',
+      text:
+        'Plantea combatir la «dictadura de la deuda», las privatizaciones y los recortes, plantar cara al IBEX 35 y a las multinacionales, y defender una Europa de los pueblos y los trabajadores, con la disolución de la OTAN y rechazo a la UE y al FMI.',
+      measureNumbers: [9, 10, 11, 12],
+    },
+    {
+      title: 'Modelo ecológico y socialista frente a la emergencia climática',
+      text:
+        'Propone hacer frente a la emergencia climática, recuperar la decisión del pueblo sobre la alimentación, el territorio y la energía, y apostar por un modelo económico ecológico y socialista.',
+      measureNumbers: [13, 14, 15, 16],
+    },
+    {
+      title: 'Feminismo y lucha contra la corrupción',
+      text:
+        'Quiere poner la vida en el centro y defender el sistema público, acabar con la violencia machista, repartir el trabajo y garantizar el aborto libre. Contra la corrupción propone democracia directa, auditar el fraude fiscal y señalar a la monarquía y a los lobbies.',
+      measureNumbers: [17, 18, 19, 20, 21, 22, 23, 24],
+    },
+  ],
 };

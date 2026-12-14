@@ -227,7 +227,9 @@ const majorityNote =
 ---
 
 <BaseLayout
-  title={fitTitle([data.name], ' · Resultados')}
+  // The year goes in the suffix, which is never cut: one parliament has elections in many years, and a long name
+  // («Elecciones a la Junta General del Principado de Asturias 1983») loses its end when it is cut.
+  title={fitTitle([data.name.replace(/\s+(?:de\s+)?\d{4}$/, '')], ` · Resultados ${data.date.slice(0, 4)}`)}
   description={fitDescription([
     `Resultados oficiales de las ${data.name} (${data.parliament}, ${formatLongDate(data.date)}): votos, porcentajes y reparto de ${data.totalSeats} escaños.`,
     `Resultados oficiales de las ${data.name} (${formatLongDate(data.date)}): votos, porcentajes y reparto de ${data.totalSeats} escaños.`,

@@ -22,9 +22,84 @@
   "titulo": "Centrados en tu futuro",
   "texto": "Las próximas elecciones van a ser decisivas para España. La moción de censura contra el Gobierno del PP provocó un cambio haciendo Presidente a quien ha demostrado no tener más proyecto que el de pactar con populistas y secesionistas poniendo en riesgo la unidad y la igualdad de todos los españoles solo por garantizarse el ejercicio del poder. Desde el Partido Popular hemos denunciado con determinación su política de cesiones humillantes, como fue el aceptar un relator y hemos presentado nuestra alternativa a través del Congreso y del Senado demostrando que estamos preparados para gobernar. Además, hemos liderado una oposición responsable, cercana al ciudadano y basada en continuar planteando propuestas para mejorar el bienestar de los españoles. Concurrimos a estas elecciones asumiendo plenamente el mandato que dio la “España de los balcones”."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "40 %",
+   "unidad": "tipo máximo del IRPF, por debajo",
+   "texto": "Rebaja del tipo máximo del IRPF",
+   "contexto": "por debajo del 40%",
+   "medida": 19
+  },
+  {
+   "valor": "20 %",
+   "unidad": "tipo máximo del Impuesto de Sociedades, por debajo",
+   "texto": "Rebaja del Impuesto de Sociedades",
+   "contexto": "por debajo del 20%",
+   "medida": 25
+  },
+  {
+   "valor": "200 millones",
+   "unidad": "de fondo de garantía para la innovación",
+   "texto": "Fondo de garantía para programas de innovación empresarial",
+   "contexto": "un fondo de garantía de 200 millo",
+   "medida": 66
+  },
+  {
+   "valor": "1.000 €",
+   "unidad": "al año por hijo menor de 3 años",
+   "texto": "Cheque 0-3",
+   "contexto": "1.000 euros al año",
+   "medida": 125
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Próxima legislatura",
+   "texto": "Durante la próxima legislatura aprobaremos una moratoria que paralizará la cesión de nuevas transferencias a las…",
+   "medida": 8
+  },
+  {
+   "plazo": "2022",
+   "texto": "Impulsaremos mecanismos de evaluación transparentes de la calidad de la docencia y la investigación de las…",
+   "medida": 147
+  },
+  {
+   "plazo": "2022",
+   "texto": "Aprobaremos el nuevo Plan Estratégico de Igualdad de Oportunidades 2019-2022",
+   "medida": 253
+  },
+  {
+   "plazo": "2025",
+   "texto": "Desarrollaremos una Estrategia Nacional de Regadíos 2025 para culminar la modernización, mejorar la eficiencia y…",
+   "medida": 374
+  },
+  {
+   "plazo": "2030",
+   "texto": "Impulsaremos el Plan Nacional de Transformación Digital 2030 con el objetivo de acelerar el proceso de digitalización…",
+   "medida": 78
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aprobaremos un Plan Nacional de Infraestructuras y Transportes Prioritarios 2020-2030 con el fin de alcanzar los…",
+   "medida": 298
+  },
+  {
+   "plazo": "2030",
+   "texto": "Impulsaremos una reducción de emisiones que cumpla los objetivos comprometidos por España para 2030, teniendo en cuenta…",
+   "medida": 334
+  },
+  {
+   "plazo": "2030",
+   "texto": "Aprobaremos un Plan Nacional de Energía y Clima 2021 - 2030 que fije las políticas y medidas que deben aplicarse para…",
+   "medida": 343
+  }
+ ],
+ "ordenPlazos": [
+  "Próxima legislatura",
+  "2022",
+  "2025",
+  "2030"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -659,7 +734,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Próxima legislatura",
    "deroga": null
   },
   {
@@ -886,7 +961,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "El tipo máximo se situará por debajo del 40%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1018,7 +1095,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Rebajaremos el Impuesto de Sociedades, situando el tipo máximo por debajo del 20%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1921,7 +2000,9 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Incrementaremos el acceso a tramos no reembolsables en programas de innovación empresarial y estableceremos un fondo de garantía de 200 millones de euros para proyectos innovadores en etapas tempranas de alta valoración, bajo la coordinación del Centro para el Desarrollo Tecnológico Industrial."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1939,7 +2020,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Cumpliremos con el objetivo del 3% de las compras públicas en compra pública innovadora mediante estimulo de la I+D+I desde la demanda mediante sistemas de gestión simplificados."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2016,7 +2099,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Facilitaremos el acceso de los investigadores al 50% de los retornos derivados de la explotación de patentes o derechos de las que sean inventores."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2163,7 +2248,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -2310,7 +2395,9 @@
    ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ampliaremos, doce meses más, hasta los tres años la tarifa plana vigente y la extenderemos a los mayores de 52 años, los parados de larga duración, autónomos menores de 30 años así como a las personas más vulnerables como las víctimas de violencia de género o los que acrediten un grado de discapacidad superior al 33%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2376,7 +2463,9 @@
    ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ampliaremos la jubilación activa al 100% a todos los autónomos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3175,7 +3264,9 @@
     "ley"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Además, mantendremos el “cheque 0-3” de 1.000 euros al año para compensar a las familias con hijos menores de 3 años tanto por gastos de guardería y colegio como de cuidadores profesionales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3640,7 +3731,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2022",
    "deroga": null
   },
   {
@@ -5104,7 +5195,9 @@
    ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Para impulsar la conciliación, mantendremos el “cheque 0-3” de 1.000 euros al año para compensar a las familias con hijos menores de 3 años tanto por gastos de guardería y colegio como de cuidadores profesionales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5921,7 +6014,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2022",
    "deroga": null
   },
   {
@@ -6906,7 +6999,7 @@
     "España"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -7104,7 +7197,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Garantizaremos que todas las capitales de provincias estén a menos de dos horas de un punto de conexión internacional."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -7638,7 +7733,7 @@
     "España"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -7823,7 +7918,7 @@
     "Unión Europea"
    ],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -8469,7 +8564,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2025",
    "deroga": null
   },
   {
@@ -10019,7 +10114,9 @@
     "ley"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reforzaremos el delito de usurpación de viviendas pasando de multa a pena de privación de libertad de uno a tres años y se modificará el Código Penal para la lucha contra las mafias de la ocupación."
+   ],
    "plazo": null,
    "deroga": null
   },

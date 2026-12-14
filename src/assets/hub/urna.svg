@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" fill="#10100f" stroke="#10100f" stroke-width="5" stroke-linejoin="round">
+  <title>Sobre del 23M entrando en la urna</title>
+  <defs>
+    <clipPath id="ranura"><path d="M0 0H640V323H0Z"/></clipPath>
+  </defs>
+  <path d="M42 393H455V540H42Z" fill="white"/>
+  <path d="M455 393 595 269V540H455Z" fill="#cbd0d4"/>
+  <path d="M42 417H455L595 293V306L455 430H42Z" fill="#10100f" stroke="none" opacity=".14"/>
+  <path d="M42 393H455V417H42Z" fill="#eceeef"/>
+  <path d="M455 393 595 269V293L455 417Z" fill="#a9afb4"/>
+  <path d="M42 393 182 269H595L455 393Z" fill="white"/>
+  <path d="M145 325 168 305H534L511 325Z"/>
+  <g clip-path="url(#ranura)">
+    <g transform="rotate(-16 315 225)">
+      <path d="M189 57H463V400H189z" fill="white"/>
+      <path d="M189 57 326 140 463 57" fill="#cbd0d4" stroke="none"/>
+      <path d="M189 57 326 124 463 57Z" fill="white" stroke-width="4"/>
+      <g transform="translate(215 157)" stroke="none">
+        <path d="M0 46V30Q0 0 32 0T64 30V42Q64 56 48 78L23 113H64V137H0V113L31 66Q40 52 40 41V29Q40 20 32 20T24 29V46Z"/>
+        <path transform="translate(71)" d="M0 44V29Q0 0 32 0T64 30V48Q64 63 53 67Q64 71 64 87V110Q64 139 32 139T0 110V92H24V108Q24 118 32 118T40 108V86Q40 78 30 78H21V57H30Q40 57 40 48V29Q40 20 32 20T24 29V44Z"/>
+        <path transform="translate(143)" d="M0 137V2H31L41 75 51 2H82V137H61V58L50 137H32L21 58V137Z"/>
+      </g>
+    </g>
+  </g>
+  <path d="M135 124 93 98M121 161 52 152M110 197 80 206M499 81 521 49M517 108 568 76M528 139 559 137" stroke-width="6" stroke-linecap="round"/>
+</svg>

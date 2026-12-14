@@ -12,7 +12,7 @@
  * https://developers.google.com/search/docs/appearance/structured-data/organization
  */
 import { DEFAULT_DESCRIPTION, SITE_ALTERNATE_NAMES, SITE_NAME, SOCIAL_ACCOUNTS } from '@/lib/site';
-import { routes } from '@/lib/routes';
+import { routes, routesFor } from '@/lib/routes';
 
 export interface BreadcrumbItem {
   name: string;
@@ -67,6 +67,24 @@ export function breadcrumbStructuredData(site: URL, items: readonly BreadcrumbIt
       ...(item.path ? { item: new URL(item.path, site).href } : {}),
     })),
   };
+}
+
+/**
+ * The breadcrumb trail of a page of an election: «Electosfera › Elecciones generales 2026 › Debates › …». On a
+ * computer, Google shows it above the title instead of the folders of the address («› generales › debates»), which
+ * do not say the year. `items` are the steps after the home page of the election.
+ */
+export function electionBreadcrumbs(
+  site: URL,
+  election: { id: string; name: string; year: number },
+  items: readonly BreadcrumbItem[],
+): Record<string, unknown> {
+  const electionName = election.name.includes(String(election.year)) ? election.name : `${election.name} ${election.year}`;
+  return breadcrumbStructuredData(site, [
+    { name: SITE_NAME, path: routes.rootAsset('/') },
+    { name: electionName, path: routesFor(election.id).home() },
+    ...items,
+  ]);
 }
 
 /** The JSON for a `<script type="application/ld+json">`. `<` is escaped so the text cannot close the script. */

@@ -1,10 +1,5 @@
 ---
-/**
- * The front page of Electosfera (`/`).
- * - While the count of a general election goes on (until `ACTIVE_COUNT_UNTIL`): its result first (Congress and
- *   Senate), then the next election day in one block.
- * - After that: a timeline from the last election to the next one, the next election day, and the archive.
- */
+/** The latest general election stays above the next election day, even after the count ends. */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -15,13 +10,14 @@ import HubResults from '@/components/hub/HubResults.astro';
 import HubTimeline from '@/components/hub/HubTimeline.astro';
 import type { CalendarEvent } from '@/lib/election-data';
 import { splitByDate } from '@/lib/elections';
-import { congressSnapshot, isCountActive, milestones, senateSnapshot } from '@/lib/hub';
+import { congressSnapshot, milestones, senateSnapshot } from '@/lib/hub';
+import { pollingStationCoverage } from '@/lib/hub-stations.ts';
 import { readResultsFile } from '@/lib/results-files';
 import type { ResultsFeed, SenateFeed } from '@/lib/results';
-import { routesFor } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, routesFor } from '@/lib/routes';
 import { SITE_NAME } from '@/lib/site';
 import { ABSOLUTE_MAJORITY } from '@eleccion/congreso';
-import { OTHER_PARTY_COLOR, resultsParties } from '@eleccion/resultados';
+import { OTHER_PARTY_COLOR, resultsConfig, resultsParties } from '@eleccion/resultados';
 import { SENATE_AUTONOMOUS_SEATS } from '@eleccion/senado';
 
 const today = new Date().toISOString().slice(0, 10);
@@ -45,23 +41,24 @@ const nextCalendar = (() => {
   return election ? (calendars[`/src/data/${election.id}/calendario.ts`]?.calendarEvents ?? []) : [];
 })();
 
-// While the count goes on (`ACTIVE_COUNT` in hub.ts), its result leads the page. After it, the page shows the
-// timeline, and the election moves to «Archivo histórico».
+// The menu badge has its own deadline. Keep the 29N results visible while the next election approaches.
 const resultsModules = import.meta.glob<{ resultsParties?: typeof resultsParties; OTHER_PARTY_COLOR?: string }>('/src/data/**/resultados.ts', { eager: true });
 
 const pastWithArchive = past.map((election) => {
   const resMod = resultsModules[`/src/data/${election.id}/resultados.ts`];
   const catalog = resMod?.resultsParties ?? resultsParties;
   const otherColor = resMod?.OTHER_PARTY_COLOR ?? OTHER_PARTY_COLOR;
+  const feed = election.kind === 'generales' ? readResultsFile<ResultsFeed>('espana.json', election.id) : null;
   return {
     election,
     routes: routesFor(election.id),
-    congress: election.kind === 'generales' ? congressSnapshot(readResultsFile<ResultsFeed>('espana.json', election.id), catalog, otherColor) : null,
-    isActiveCount: isCountActive(election.id, today),
+    congress: congressSnapshot(feed, catalog, otherColor),
+    status: feed?.kind,
   };
 });
 
-const active = pastWithArchive.find((item) => item.isActiveCount && item.congress) ?? null;
+const active = pastWithArchive.find((item) => item.election.id === DEFAULT_ELECTION_ID && item.congress) ?? null;
+const coverage = active ? pollingStationCoverage(active.election.id, resultsConfig) : null;
 const activeSenateFeed = active ? readResultsFile<SenateFeed>('senado.json', active.election.id) : null;
 const activeSenate = senateSnapshot(activeSenateFeed, resultsParties, OTHER_PARTY_COLOR);
 // In the Senate the PSOE goes in most provinces inside a joint list (SDP), and alone in the rest: say it, or the
@@ -94,9 +91,11 @@ const archiveCatalog: CatalogElection[] = existsSync(catalogPath)
   canonicalPath="/"
   hub
 >
-  <div class="container">
+  <div class="container hub">
     {active && active.congress ? (
       <HubResults election={active.election} routes={active.routes} congress={active.congress} senate={activeSenate}
+        coverage={coverage}
+        final={active.status === 'definitivo'}
         senateAutonomous={SENATE_AUTONOMOUS_SEATS}
         senateNote={senateNote}
         majority={ABSOLUTE_MAJORITY}
@@ -130,6 +129,10 @@ const archiveCatalog: CatalogElection[] = existsSync(catalogPath)
     <HubLegislatures />
   </div>
 </BaseLayout>
+
+<style>
+  .hub { --gutter: clamp(var(--space-4), 4%, var(--space-8)); }
+</style>
 
 <script>
   // The page is built once a day: the countdowns use the date of the reader.

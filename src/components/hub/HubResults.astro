@@ -1,9 +1,13 @@
 ---
 /**
- * The result of a general election on the front page, while the count goes on: the headline, the hemicycle of the
+ * The result of a general election on the front page: a poster, the hemicycle of the
  * Congress (one dot for each seat), the seats of each party with the change from 2023, and the Senate.
  */
 import DuoDefs from '@/components/ui/DuoDefs.astro';
+import HubResultSearch from './HubResultSearch.astro';
+import congressArt from '@/assets/hub/congreso.svg?url';
+import stationArt from '@/assets/hub/mesas.svg?url';
+import type { StationCoverage } from '@/lib/hub-stations';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
 import Icon from '@/components/ui/Icon.astro';
 import type { ElectionSummary } from '@/lib/elections';
@@ -25,9 +29,11 @@ interface Props {
   /** A line that explains a list of the Senate (for example, a joint list of several parties). */
   senateNote?: string;
   majority: number;
+  final: boolean;
+  coverage: StationCoverage;
 }
 
-const { election, routes, congress, senate, senateAutonomous, senateNote, majority } = Astro.props;
+const { election, routes, congress, senate, senateAutonomous, senateNote, majority, final, coverage } = Astro.props;
 
 // The text inside a segment of the Senate bar: white when it reaches 3:1 on the party color, else black. The text is
 // large (19px bold and more), so 3:1 is the WCAG minimum. On mid blues and reds WCAG 2 gives black a higher ratio
@@ -40,10 +46,10 @@ const textOn = (hex: string) => {
 
 const decimal = (value: number) => value.toFixed(1).replace('.', ',');
 const winner = congress.parties[0];
-const headline =
-  winner.seats >= majority
-    ? `${winner.acronym} gana con mayoría absoluta: ${winner.seats} escaños`
-    : `${winner.acronym} gana con ${winner.seats} escaños; la mayoría está en ${majority}`;
+const lead = `${winner.acronym === 'PP' || winner.acronym === 'PSOE' ? 'El ' : ''}${winner.acronym} obtiene ${winner.seats} de los ${congress.totalSeats} escaños del Congreso. La mayoría absoluta está en ${majority}.`;
+const summary = congress.parties.slice(0, 5).map(({ acronym, seats, ...party }) => ({ acronym, seats, paint: splitBackground(party) }));
+const rest = congress.parties.slice(5).reduce((sum, party) => sum + party.seats, 0);
+if (rest) summary.push({ acronym: 'Resto', seats: rest, paint: 'var(--color-ink-muted)' });
 const counted = `Escrutado ${countedText(congress.counted)}`;
 
 // The hemicycle: one dot for each seat, from the left to the right in the order of /resultados/. The seats of a party
@@ -71,7 +77,7 @@ const plural = (count: number, one: string, many: string) => `${count} ${count =
 const doors = [
   { title: 'Resultados por provincia', text: 'Mapa, escaños y votos de cada circunscripción', href: routes.results(), nav: navIcons.results },
   { title: 'Senado', text: 'Los senadores elegidos en cada provincia e isla', href: `${routes.results()}?camara=senado`, icon: 'senate-list' as const },
-  { title: 'Simulador de pactos', text: `¿Quién suma ${majority} escaños?`, href: routes.simulator(), icon: 'hemicycle' as const },
+  { title: 'Especial ' + election.shortName, text: 'Todas las secciones de las elecciones generales', href: routes.home(), icon: 'hemicycle' as const },
   { title: 'Partidos', text: `${plural(election.programs, 'programa analizado', 'programas analizados')}`, href: routes.parties(), nav: navIcons.programs },
   { title: `${formatNumber(election.measures)} medidas`, text: 'Las propuestas, por categorías', href: routes.categories(), nav: navIcons.categories },
   { title: 'Debates', text: plural(election.debates, 'debate electoral', 'debates electorales'), href: routes.debate(), nav: navIcons.debates },
@@ -79,21 +85,51 @@ const doors = [
 ---
 
 <section class="result" aria-labelledby="hub-result-title">
-  <div class="result__frame">
-    <div class="result__poster">
-      <div class="result__dateline">
-        <p class="result__kicker">
-          <ElectionMark kind={election.kind} size={18} />
-          {election.shortName} · Congreso de los Diputados
-        </p>
-        <p class="result__figures">
-          <span>{counted}</span>
-          <span>Participación: {decimal(congress.turnout)} %</span>
-        </p>
+  <div class="result__poster">
+    <div class="result__copy">
+      <p class="result__kicker">Generales {election.year} · {final ? 'Definitivo' : 'Provisional'}</p>
+      <h1 id="hub-result-title">
+        {coverage ? <>El {election.shortName}<br /> mesa a mesa</> : <>Resultados<br /> del {election.shortName}</>}
+      </h1>
+      <p class="result__lead">{coverage
+        ? 'Busca tu municipio y elige una sección censal para consultar los votos de cada mesa electoral.'
+        : lead}</p>
+      <div class="result__actions">
+        <HubResultSearch results={routes.results()} coverage={coverage} />
+        <a href={routes.simulator()}><Icon name="hemicycle" />Simular pactos</a>
       </div>
-      <h1 class="result__title" id="hub-result-title">{headline}</h1>
-      <p class="result__note">El voto exterior (CERA) todavía puede mover algún escaño.</p>
     </div>
+    <picture class="result__art" aria-hidden="true">
+      {!coverage && <source media="(max-width: 560px)" srcset={`${congressArt}#sin-alas`} />}
+      <img src={coverage ? stationArt : congressArt} alt="" width="640" height="540" fetchpriority="high" />
+    </picture>
+  </div>
+
+  <div class="snapshot">
+    <div class="snapshot__head">
+      <h2>Congreso</h2>
+      <p>{counted} · Participación {decimal(congress.turnout)}&nbsp;%</p>
+      <a href={routes.results()}>Ver resultados <Icon name="arrow-right" inline /></a>
+    </div>
+    <div class="snapshot__bar" aria-hidden="true">
+      {summary.map(item => <i style={`flex:${item.seats};background:${item.paint}`} />)}
+    </div>
+    <ul class="snapshot__figures" aria-label="Escaños por partido">
+      {summary.map(item => <li><i style={`background:${item.paint}`}></i>{item.acronym} <b>{item.seats}</b></li>)}
+    </ul>
+  </div>
+
+  <details class="breakdown">
+    <summary>
+      <Icon name="hemicycle" size={26} />
+      <span>Hemiciclo, escaños por partido{senate && ' y Senado'}</span>
+      <span class="breakdown__toggle">
+        <span class="breakdown__show">Ver detalle</span>
+        <span class="breakdown__hide">Ocultar detalle</span>
+        <Icon name="arrow-down" inline />
+      </span>
+    </summary>
+    <div class="result__frame">
 
     <!-- On a phone, one link in place of the six doors: the special of the election has all of them in its menu. -->
     <a class="door-all" href={routes.home()}>
@@ -203,6 +239,7 @@ const doors = [
     </section>
   )}
 
+  </details>
 </section>
 
 <script>
@@ -230,68 +267,116 @@ const doors = [
     /* Change in seats. Light theme, on white: 5.4:1 and 6.5:1. Dark theme, on black: 13.7:1 and 10.3:1. */
     --result-up: light-dark(#2c7a0e, #9ee37a);
     --result-down: light-dark(#b3261e, #ff9b8f);
-    margin: var(--space-5) 0 var(--space-7);
+    margin-bottom: var(--space-6);
     background: var(--result-bg);
     color: var(--result-fg);
   }
-  /* Unified poster frame: full-bleed yellow header above, six doors attached below. */
-  .result__frame {
-    margin: 0 0 var(--space-5);
-    border: var(--border-thick) solid var(--color-ink);
-  }
+  .result__frame { margin: var(--space-4) 0; border-bottom: var(--border-fine) solid; }
   .result__poster {
-    padding: var(--space-4) var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 47rem) minmax(0, 56rem);
+    justify-content: center;
     background: var(--color-highlight);
     color: var(--color-on-highlight);
-    --mark-accent: var(--color-on-highlight);
+    box-shadow: 0 0 0 100vmax var(--color-highlight);
+    clip-path: inset(0 -100vmax);
+    position: relative;
   }
-  .result__dateline {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-    padding-bottom: var(--space-2);
-    margin-bottom: var(--space-3);
-    border-bottom: var(--border-fine) solid var(--color-on-highlight);
+  .result__poster::after {
+    content: ''; position: absolute; inset: auto 0 0; height: var(--border-thick);
+    background: var(--color-fixed-dark); box-shadow: 0 0 0 100vmax var(--color-fixed-dark);
+    clip-path: inset(0 -100vmax);
   }
+  .result__copy { padding-block: clamp(var(--space-6), 4.5cqi, var(--space-8)); }
   .result__kicker {
+    display: flex; align-items: center; gap: var(--space-2);
+    font-size: var(--text-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .07em;
+    margin: 0;
+  }
+  .result__kicker::before, .snapshot__figures i {
+    content: ''; width: var(--space-3); height: var(--space-3); border-radius: 50%; background: currentColor; flex: none;
+  }
+  .result__copy h1 { font-size: min(9.4cqi, 9rem); line-height: .96; letter-spacing: -.025em; margin: var(--space-4) 0 var(--space-5); text-wrap: initial; }
+  .result__lead { font-size: var(--text-lg); max-width: 25em; font-weight: 500; line-height: 1.4; margin: 0 0 var(--space-5); text-wrap: pretty; }
+  .result__actions, .result__actions > a {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);
+  }
+  .result__actions > a {
+    justify-content: center; gap: var(--space-2);
+    padding: var(--space-3) var(--space-4); font-weight: 750; text-decoration: none;
+    border: var(--border-thin) solid; min-height: var(--space-7);
+  }
+  .result__actions > a:hover { background: var(--color-fixed-light); }
+  .result__actions > a:focus-visible { outline-color: var(--color-fixed-dark); }
+  .result__art { position: relative; overflow: hidden; }
+  .result__art::before {
+    content: ''; position: absolute; width: min(76%, 34rem); aspect-ratio: 1; left: 48%; top: 50%; transform: translate(-50%, -50%);
+    border-radius: 50%; background: var(--trama-light); background-size: var(--trama-size);
+  }
+  .result__art img { position: absolute; inset: auto 0 0; width: 100%; height: 96%; object-fit: contain; object-position: center bottom; }
+  .snapshot { padding: var(--space-5) 0; }
+  .snapshot__head, .snapshot__bar, .snapshot__figures, .snapshot__figures li {
+    display: flex; align-items: center; gap: var(--space-3);
+  }
+  .snapshot__head { flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+  .snapshot__head h2 { font-size: clamp(2rem, 3.6cqi, 3rem); }
+  .snapshot__head p { margin: 0; font-size: var(--text-sm); font-weight: 600; }
+  .snapshot__head a { margin-left: auto; font-size: var(--text-sm); font-weight: 750; }
+  .snapshot__bar { gap: var(--border-fine); margin: var(--space-4) 0 var(--space-3); }
+  .snapshot__bar i { height: var(--space-3); }
+  .snapshot__figures { justify-content: space-between; list-style: none; padding: 0; margin: 0; }
+  .snapshot__figures li { font-weight: 700; gap: var(--space-2); }
+  .snapshot__figures b { font: 900 2.25rem/1 var(--font-display); }
+  .breakdown[open] { padding-bottom: var(--space-5); }
+  .breakdown summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    cursor: pointer;
+    list-style: none;
+    border: var(--border-fine) solid currentColor;
+    font-weight: 750;
+    line-height: var(--leading-snug);
+  }
+  .breakdown summary::-webkit-details-marker { display: none; }
+  .breakdown__toggle {
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.3rem;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .result__figures {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin: 0;
+    gap: var(--space-2);
     font-size: var(--text-sm);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
-  .result__title {
-    /* One line on a wide screen, so that the two chambers fit in the first screen. */
-    max-width: none;
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.3rem, 4.5vw, 3.8rem);
-    font-weight: 900;
-    line-height: 0.88;
-    text-transform: uppercase;
+  .breakdown__hide, .breakdown[open] .breakdown__show { display: none; }
+  .breakdown[open] .breakdown__hide { display: inline; }
+  .breakdown[open] .breakdown__toggle :global(svg) { transform: rotate(180deg); }
+  .breakdown summary:hover, .breakdown[open] summary { background: var(--color-highlight); color: var(--color-on-highlight); }
+  @container (max-width: 38rem) {
+    .breakdown summary { font-size: var(--text-sm); gap: var(--space-2); padding-inline: var(--space-3); }
+    .breakdown .breakdown__toggle > span { display: none; }
   }
-  .result__note {
-    margin: var(--space-2) 0 0;
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: color-mix(in srgb, var(--color-on-highlight) 78%, var(--color-highlight));
+  @container (max-width: 58rem) {
+    .result__actions { gap: var(--space-2); }
+    .result__actions > a { font-size: var(--text-xs); padding: var(--space-2) var(--space-1); gap: var(--space-1); }
+    .result__actions :global(.icon) { width: var(--space-4); }
+  }
+  @container (max-width: 38rem) { .result__actions > a { flex: 1 1 auto; } }
+  @container (max-width: 46rem) {
+    .result__poster { grid-template-columns: 1fr; }
+    .result__copy { padding-bottom: 0; }
+    .result__copy h1 { font-size: min(18cqi, 6rem); }
+    .result__lead { font-size: var(--text-base); }
+    .result__art { height: min(75cqi, 22rem); margin-top: var(--space-4); }
+    .result__art::before { width: min(75cqi, 21rem); left: 50%; transform: translate(-50%, -50%); }
+
+    .snapshot__head p { order: 1; width: 100%; font-size: var(--text-xs); }
+    .snapshot__figures { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .snapshot__figures li { font-size: var(--text-xs); gap: var(--space-1); }
+    .snapshot__figures b { font-size: var(--text-xl); }
+  }
+  @container (max-width: 21rem) {
+    .snapshot__figures { grid-template-columns: repeat(2, 1fr); }
   }
 
   .result__grid {
@@ -488,10 +573,7 @@ const doors = [
     .door-all:focus-visible span { color: inherit; }
   }
   @media (max-width: 560px) {
-    .result { margin-top: var(--space-3); }
     .result__frame { margin-bottom: var(--space-4); }
-    .result__poster { padding: var(--space-3); }
-    .result__kicker { font-size: 1.1rem; }
     .doors__item { min-height: 48px; }
     .doors__item b { font-size: var(--text-sm); }
   }
@@ -499,5 +581,11 @@ const doors = [
     .seats th,
     .seats td { padding: 5px 2px; font-size: var(--text-xs); }
     .hemi__caption span:nth-child(2) { text-align: center; }
+    .seats .seats__bar, .seats thead td { display: none; }
+    .seats thead th { white-space: normal; line-height: var(--leading-snug); }
+    .seats th:first-child { width: 31%; }
+    .seats td:last-child, .seats th:last-child { padding-left: var(--space-3); }
+    .seats tbody th { overflow-wrap: anywhere; }
+    .seats tbody th i { margin-right: var(--space-1); }
   }
 </style>

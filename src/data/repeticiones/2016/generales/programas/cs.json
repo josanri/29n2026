@@ -18,9 +18,86 @@
   "titulo": "Texto del programa",
   "texto": "Programa de gobierno de Ciudadanos para las elecciones generales del 26 de junio de 2016."
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "2 puntos",
+   "unidad": "menos de IRPF para las clases medias",
+   "texto": "Rebaja del IRPF, con tipos entre el 18 % y el 43,5 %",
+   "contexto": "disminuiremos el IRPF 2 puntos",
+   "medida": 37
+  },
+  {
+   "valor": "26 semanas",
+   "unidad": "de permiso por nacimiento",
+   "texto": "Permiso de 8 semanas por progenitor y 10 compartidas",
+   "contexto": "un permiso de 26 semanas",
+   "medida": 97
+  },
+  {
+   "valor": "3 %",
+   "unidad": "del PIB en I+D",
+   "texto": "Inversión pública y privada en I+D",
+   "contexto": "hasta el 3% del PIB anual",
+   "medida": 177
+  },
+  {
+   "valor": "10 %",
+   "unidad": "IVA cultural, desde el 21 %",
+   "texto": "Rebaja inmediata del IVA a las actividades culturales",
+   "contexto": "del 21% al 10%",
+   "medida": 190
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Inmediata",
+   "texto": "Rebajaremos de manera inmediata el IVA a las actividades culturales hasta el tipo reducido, del 21% al 10%.",
+   "medida": 190
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Cumpliremos con los españoles y con Europa.",
+   "medida": 34
+  },
+  {
+   "plazo": "Segundo presupuesto",
+   "texto": "Bajaremos los impuestos a las clases medias y trabajadoras: disminuiremos el IRPF 2 puntos hasta dejarlo…",
+   "medida": 37
+  },
+  {
+   "plazo": "Final de la legislatura",
+   "texto": "Reduciremos radicalmente la burocracia simplificando y eliminando leyes y normas redundantes a la que se…",
+   "medida": 184
+  },
+  {
+   "plazo": "2030",
+   "texto": "Asumiremos y cumpliremos todos los compromisos de la agenda europea 2020 e impulsaremos los objetivos…",
+   "medida": 207
+  },
+  {
+   "plazo": "2030",
+   "texto": "Asumiremos el objetivo finalista europeo de “Cero Residuos a Vertedero”, con las metas fijadas por la…",
+   "medida": 212
+  },
+  {
+   "plazo": "2050",
+   "texto": "Aprobaremos un Plan Estratégico de Transición Energética (PETE) 2030-2050 para impulsar las energías…",
+   "medida": 208
+  },
+  {
+   "plazo": "20 años",
+   "texto": "Propondremos un Gran Pacto Nacional para el avance de la Ciencia.",
+   "medida": 168
+  }
+ ],
+ "ordenPlazos": [
+  "Inmediata",
+  "Final de la legislatura",
+  "Segundo presupuesto",
+  "2030",
+  "2050",
+  "20 años"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -790,7 +867,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Se reforzará la prohibición de trabajar directa o indirectamente en y para empresas de los sectores regulados durante 4 años y no 2 como en la actual legislación."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -935,7 +1014,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -988,8 +1067,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Bajaremos los impuestos a las clases medias y trabajadoras: disminuiremos el IRPF 2 puntos hasta dejarlo entre el 18% y el 43.5%."
+   ],
+   "plazo": "Segundo presupuesto",
    "deroga": null
   },
   {
@@ -2014,7 +2095,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Adaptaremos el calendario escolar de festivos y la jornada escolar al calendario laboral, para reducir las vacaciones escolares de verano a 2 meses."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2068,7 +2151,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Proponemos un permiso de 26 semanas: 8 semanas reservadas para cada progenitor, con carácter intransferible, y las 10 semanas restantes compartidas."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3238,7 +3323,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Mantendremos el objetivo europeo de invertir el 3% del PIB en Educación Superior."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3347,7 +3434,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "20 años",
    "deroga": null
   },
   {
@@ -3508,7 +3595,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aumentaremos la inversión pública y privada en I+D hasta el 3% del PIB anual y desarrollaremos la Ley de Mecenazgo para dirigir la filantropía hacia la I+D."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3544,7 +3633,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Los Centros de Investigación de Excelencia serán dotados de forma sostenible de hasta el 50% de autofinanciación por inversión pública."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3580,7 +3671,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Se financiará en un 60% de fondos públicos, un 35% de fondos privados y un 5% de becas internacionales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3634,8 +3727,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Estaremos en el top 10 del ranking internacional Doing Business a final de legislatura."
+   ],
+   "plazo": "Final de la legislatura",
    "deroga": null
   },
   {
@@ -3742,8 +3837,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Rebajaremos de manera inmediata el IVA a las actividades culturales hasta el tipo reducido, del 21% al 10%."
+   ],
+   "plazo": "Inmediata",
    "deroga": null
   },
   {
@@ -4048,8 +4145,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Asumiremos y cumpliremos todos los compromisos de la agenda europea 2020 e impulsaremos los objetivos 2030; reducir los GEI un 40%, incrementar un 27% las RES y aumentar un 20% la eficiencia energética así como cumplir los acuerdos de la COP21."
+   ],
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -4067,7 +4166,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2050",
    "deroga": null
   },
   {
@@ -4138,8 +4237,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Cumplir los objetivos comunes europeos para el reciclado de 65% de los residuos municipales antes de 2030, 75% de los residuos de embalajes antes de 2030 y reducir los depósitos en vertederos a un máximo de 10 % de todos los residuos antes de 2030."
+   ],
+   "plazo": "2030",
    "deroga": null
   },
   {
@@ -5506,7 +5607,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Restringiremos las “puertas giratorias” entre justicia y política, imponiendo a jueces y magistrados una excedencia mínima de dos años antes de ocupar cargos políticos."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5560,7 +5663,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Desarrollaremos un plan de modernización para mejorar la tecnología de la Justicia y la interconexión entre administraciones dotado con 500 millones de euros."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5614,7 +5719,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "El mandato será de 12 años con jubilación a los 75.",
+    "Se fijará un plazo máximo para que el Tribunal se pronuncie, que no podrá superar los 90 días, cuando estén afectados derechos fundamentales."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5632,7 +5740,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Impulsaremos una verdadera iniciativa legislativa popular reduciendo el número de firmas exigidas a 250.000 y fijando un plazo máximo de tres meses para su toma en consideración por el Congreso."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -5812,7 +5922,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Estableceremos el derecho de los consumidores a pagar cualquier bien o servicio cuyo importe supere los 10 euros a través de tarjeta de crédito reduciendo las comisiones."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -6010,7 +6122,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Impulsaremos un Pacto de Estado de política exterior, asumiendo los nuevos Objetivos del Milenio definidos por la ONU para 2030 y el 0,7 del PIB en Ayuda Oficial al Desarrollo."
+   ],
    "plazo": null,
    "deroga": null
   },
