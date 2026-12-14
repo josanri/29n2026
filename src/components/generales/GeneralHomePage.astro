@@ -25,6 +25,7 @@ const { election, programs, publishedPrograms, totalMeasures, partiesRunning, ro
 const { nationalPrograms, provincesOf, regionalProgramsIn, regionalRegions } = ctx.presence;
 
 const nationalSorted = publishedFirst(nationalPrograms);
+const hasDocumentOnlyPrograms = programs.some((program) => program.hasDocument && !program.hasProgram);
 
 // Example parties for the placeholder of the search fields, by province code ('' = all provinces).
 // `local` are the parties of one region; `other` are the parties of the whole country.
@@ -36,7 +37,7 @@ const examplesByProvince: Record<string, { local: Example[]; other: Example[] }>
 for (const program of programs) {
   const kind = nationalIds.has(program.id) ? 'other' : 'local';
   for (const code of ['', ...provincesOf(program)]) {
-    (examplesByProvince[code] ??= emptyExamples())[kind].push({ a: program.acronym, p: program.hasProgram });
+    (examplesByProvince[code] ??= emptyExamples())[kind].push({ a: program.acronym, p: program.hasProgram || program.hasDocument });
   }
 }
 const examplesJson = JSON.stringify(examplesByProvince);
@@ -68,9 +69,9 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
   <CandidacyMap electionId={ctx.id} />
 
   <section class="container" id="programas">
-    <SectionHeading title="Programas analizados">
+    <SectionHeading title={hasDocumentOnlyPrograms ? 'Programas electorales' : 'Programas analizados'}>
       <p>
-        {publishedPrograms.some((program) => program.unofficialSource)
+        {programs.some((program) => program.unofficialSource)
           ? 'Se incorporan los programas con fuente disponible; la ficha avisa cuando la copia no es oficial.'
           : 'Se incorporan los programas con fuente oficial disponible.'}{' '}{publishedPrograms.length} de los {formatNumber(partiesRunning)} partidos que se
         presentan {publishedPrograms.length === 1 ? 'tiene' : 'tienen'} programa analizado. Cada partido tiene una esfera de su color.
@@ -104,7 +105,7 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
       </label>
       <button class="filters__switch" type="button" id="published-filter" aria-pressed="true">
         <span class="filters__track" aria-hidden="true"></span>
-        Solo con programa analizado
+        {hasDocumentOnlyPrograms ? 'Solo con programa disponible' : 'Solo con programa analizado'}
       </button>
       <p class="filters__summary" id="filter-summary" aria-live="polite"></p>
     </div>
@@ -117,7 +118,7 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
             class="card"
             data-card={program.id}
             data-provinces={provincesOf(program).join(' ')}
-            data-unpublished={String(!program.hasProgram)}
+            data-unpublished={String(!program.hasProgram && !program.hasDocument)}
             data-search={partySearchText(program)}
           >
             <ProgramCard program={program} electionId={ctx.id} />
@@ -137,7 +138,7 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
                 class="card"
                 data-card={program.id}
                 data-provinces={provincesOf(program).join(' ')}
-                data-unpublished={String(!program.hasProgram)}
+                data-unpublished={String(!program.hasProgram && !program.hasDocument)}
                 data-search={partySearchText(program)}
               >
                 <ProgramCard program={program} electionId={ctx.id} />

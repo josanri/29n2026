@@ -77,6 +77,11 @@ const sphereSize = program.hasProgram ? 112 : 56;
         <h3>{program.programName}</h3>
         <span class="program-card__facts">{facts}.{isWeb ? ' Programa en la web del partido.' : ''}</span>
       </>
+    ) : program.hasDocument ? (
+      <>
+        <h3>{program.programName}</h3>
+        <span class="program-card__facts">Programa en PDF{program.pageCount ? ` · ${program.pageCount} páginas` : ''}</span>
+      </>
     ) : (
       <span class="program-card__facts">Programa aún no analizado (puede existir en otra fuente).</span>
     )
@@ -97,7 +102,7 @@ const sphereSize = program.hasProgram ? 112 : 56;
     )
   }
   {program.notes[0] && <span class="program-card__warning">{program.notes[0]}</span>}
-  <span class="program-card__link">{program.hasProgram ? 'Leer el programa' : 'Ver la ficha'}</span>
+  <span class="program-card__link">{program.hasProgram || program.hasDocument ? 'Leer el programa' : 'Ver la ficha'}</span>
 </a>
 
 <style>

@@ -38,7 +38,7 @@ describe('general election contexts', () => {
   it('an election only has the programs of its own folder', () => {
     expect(getGeneralElection('1977/generales').programs.map((program) => program.id)).toEqual(['pp', 'pce', 'psoe']);
     expect(getGeneralElection('1979/generales').programs.map((program) => program.id)).toEqual(['pp', 'pce', 'psoe']);
-    expect(getGeneralElection('1982/generales').programs.map((program) => program.id)).toEqual(['pp', 'psoe']);
+    expect(getGeneralElection('1982/generales').programs.map((program) => program.id)).toEqual(['pp', 'pce', 'psoe']);
     expect(getGeneralElection('1986/generales').programs.map((program) => program.id)).toEqual(['pp', 'iu', 'psoe']);
     expect(getGeneralElection('1989/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
     expect(getGeneralElection('1993/generales').programs.map((program) => program.id)).toEqual(['iu', 'pp', 'psoe']);
@@ -47,5 +47,15 @@ describe('general election contexts', () => {
     expect(getGeneralElection('2004/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'iu', 'pp', 'psoe']);
     expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['bng', 'cs', 'iu', 'pp', 'psoe', 'upyd']);
     expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['bng', 'iu', 'pacma', 'pp', 'psoe', 'upyd']);
+  });
+
+  it('makes the 1982 PCE document available without counting it as an analysed program', () => {
+    const ctx = getGeneralElection('1982/generales');
+    expect(ctx.getProgram('pce')).toMatchObject({
+      hasDocument: true,
+      acknowledgement: 'Archivo Histórico de CCOO de Andalucía',
+      pageCount: 50,
+    });
+    expect(ctx.publishedPrograms.map((program) => program.id)).toEqual(['pp', 'psoe']);
   });
 });

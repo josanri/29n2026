@@ -72,13 +72,16 @@ export const partyTitleNames = (program: Program) => [...new Set([partyLabel(pro
  * («Un programa como una casa») is not a search word, and it stays in the page.
  */
 export const partyPageTitle = (program: Program): string[] => {
-  const what = program.hasProgram ? 'programa electoral' : 'candidaturas';
+  const what = program.hasProgram || program.hasDocument ? 'programa electoral' : 'candidaturas';
   return partyTitleNames(program).map((name) => `${name}: ${what}`);
 };
 
 export const partyPageDescription = (program: Program, info: ElectionInfo = defaultElection) => {
   const names = partyTitleNames(program);
   if (!program.hasProgram) {
+    if (program.hasDocument) {
+      return fitDescription(names.map((name) => `${name}: programa electoral en PDF para las ${electionText(info)}.`));
+    }
     return fitDescription([
       `${partyLabel(program)}: aún no hemos analizado su programa para las ${electionText(info)} (puede existir en otra fuente). Aquí, dónde presenta candidatura al Congreso y al Senado.`,
       ...names.map((name) => `${name}: aún no hemos analizado su programa para las ${electionText(info)}. Aquí, dónde presenta candidatura al Congreso y al Senado.`),

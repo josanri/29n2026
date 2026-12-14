@@ -347,7 +347,7 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
                 {he ? (
                   <>
                     <a class="stop__cta" href={he.ctx.routes.party(he.program.id)}>
-                      <span>{he.program.hasProgram ? 'Ver programa' : 'Ver ficha'}</span>
+                      <span>{he.program.hasProgram || he.program.hasDocument ? 'Ver programa' : 'Ver ficha'}</span>
                       <Icon name="arrow-right" inline />
                     </a>
                     {he.program.hasProgram && (

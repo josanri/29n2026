@@ -168,6 +168,7 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       methodNoteTemplate: raw.notaMetodo,
       /** `false` when the party has not published a program yet. */
       hasProgram: !raw.vacio,
+      hasDocument: Boolean(raw.pdf),
       isCoalition: raw.coalicion ?? false,
       color: raw.color,
       lightColor: raw.colorClaro,

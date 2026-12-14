@@ -22,6 +22,10 @@ const regions = regionalRegions.map((name) => ({
   name,
   parties: publishedFirst(regionalProgramsIn(name)),
 }));
+const programLabel = (party: (typeof national)[number]) => {
+  if (party.hasProgram) return `${announcedMeasures(party).length} medidas`;
+  return party.hasDocument ? 'Programa en PDF' : 'Sin programa analizado';
+};
 ---
 
 <BaseLayout
@@ -48,7 +52,7 @@ const regions = regionalRegions.map((name) => ({
           <a class="party-card" href={r.party(party.id)} style={`--party-color:${party.color}`}>
             <b>{party.acronym}</b>
             <span>{party.partyName}</span>
-            <small>{party.hasProgram ? `${announcedMeasures(party).length} medidas` : 'Sin programa analizado'}</small>
+            <small>{programLabel(party)}</small>
           </a>
         </li>
       ))}
@@ -64,7 +68,7 @@ const regions = regionalRegions.map((name) => ({
               <a class="party-card" href={r.party(party.id)} style={`--party-color:${party.color}`}>
                 <b>{party.acronym}</b>
                 <span>{party.partyName}</span>
-                <small>{party.hasProgram ? `${announcedMeasures(party).length} medidas` : 'Sin programa analizado'}</small>
+                <small>{programLabel(party)}</small>
               </a>
             </li>
           ))}

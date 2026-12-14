@@ -1,6 +1,8 @@
 ---
-/** Shown on the pages of a party that has not published a program yet. */
+/** Shown on party pages without an analysis, including those with an archived document. */
 import type { Program } from '@/lib/programs';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { readableTextColor } from '@/lib/color';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
@@ -25,9 +27,21 @@ const list = ctx.relations.jointListMembers(program);
     <span class="notice__name">{program.partyName}</span>
     <span class="notice__elections"><PartyHistoryLink partyId={program.id} electionId={ctx.id} /></span>
   </div>
-  <h1 class="headline">{list ? 'Lista conjunta' : 'Programa aún no analizado'}</h1>
+  <h1 class="headline">{program.hasDocument ? program.programName : list ? 'Lista conjunta' : 'Programa aún no analizado'}</h1>
   {
-    list ? (
+    program.hasDocument ? (
+      <>
+        <p>{program.subtitle}</p>
+        <p>
+          <Button variant="ink" href={program.documentUrl} download>
+            <Icon name="download" />Descargar programa completo{program.pageCount ? ` (${program.pageCount} páginas)` : ''}
+          </Button>
+        </p>
+        {program.acknowledgement && (
+          <p>Procedencia del documento · {program.sourceUrl ? <a href={program.sourceUrl}>{program.acknowledgement}</a> : program.acknowledgement}</p>
+        )}
+      </>
+    ) : list ? (
       <>
         <p>Se presenta en una candidatura conjunta y aquí no tiene un programa propio: consulta el de cada partido de la lista.</p>
         <p class="notice__members">
