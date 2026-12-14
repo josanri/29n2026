@@ -1,0 +1,512 @@
+{
+  "contextuales": [
+    {
+      "id": "partido-proverista",
+      "tipo": "generales",
+      "año": 1982,
+      "iguales": [
+        "PP"
+      ],
+      "salvoId": "pp",
+      "porque": "En 1982 la sigla PP identificaba al Partido Proverista; la coalición de Alianza Popular llega como «pp» con siglas AP-PDP."
+    },
+    {
+      "id": "erc",
+      "tipo": "municipales",
+      "fecha": "202305",
+      "iguales": [
+        "AM"
+      ],
+      "porque": "28M 2023: los resultados oficiales llaman «AM» a ERC - Acord Municipal."
+    },
+    {
+      "id": "junts",
+      "tipo": "municipales",
+      "fecha": "202305",
+      "iguales": [
+        "CM"
+      ],
+      "porque": "28M 2023: los resultados oficiales llaman «CM» a Junts - Compromís Municipal."
+    },
+    {
+      "id": "falange-autentica",
+      "antesDe": 2026,
+      "iguales": [
+        "FA"
+      ],
+      "porque": "Antes de 2026, «FA» era Falange Auténtica, no Frente Amplio (fundado en 2026)."
+    }
+  ],
+  "partidos": [
+    {
+      "id": "psoe",
+      "iguales": [
+        "PSOE"
+      ],
+      "empiezan": [
+        "PSOE-",
+        "PSOE ",
+        "PSC",
+        "PSE-EE"
+      ],
+      "terminan": [
+        "-PSOE"
+      ]
+    },
+    {
+      "id": "pp",
+      "iguales": [
+        "PP",
+        "AP",
+        "CP",
+        "CD",
+        "UPN-PP"
+      ],
+      "empiezan": [
+        "PP-",
+        "AP-"
+      ]
+    },
+    {
+      "id": "vox",
+      "iguales": [
+        "VOX"
+      ]
+    },
+    {
+      "id": "sumar",
+      "iguales": [
+        "SUMAR"
+      ],
+      "empiezan": [
+        "SUMAR"
+      ]
+    },
+    {
+      "id": "podemos",
+      "iguales": [
+        "UNIDAS-PODEMOS",
+        "PODEMOS"
+      ],
+      "empiezan": [
+        "UNIDAS-PODEMOS",
+        "PODEMOS",
+        "UNIDAS PODEMOS",
+        "UNIDOS PODEMOS"
+      ]
+    },
+    {
+      "id": "cs",
+      "iguales": [
+        "CS",
+        "C'S"
+      ],
+      "empiezan": [
+        "CIUDADANOS"
+      ]
+    },
+    {
+      "id": "ucd",
+      "iguales": [
+        "UCD"
+      ],
+      "empiezan": [
+        "UCD-"
+      ]
+    },
+    {
+      "id": "cds",
+      "iguales": [
+        "CDS"
+      ]
+    },
+    {
+      "id": "pce",
+      "iguales": [
+        "PCE",
+        "PCE-PSUC"
+      ]
+    },
+    {
+      "id": "iu",
+      "iguales": [
+        "IU"
+      ],
+      "empiezan": [
+        "IU-",
+        "IZQUIERDA UNIDA"
+      ]
+    },
+    {
+      "id": "ciu",
+      "iguales": [
+        "CIU"
+      ]
+    },
+    {
+      "id": "cdc",
+      "iguales": [
+        "CDC",
+        "DL"
+      ]
+    },
+    {
+      "id": "pdecat-espai-ciu",
+      "iguales": [
+        "PDECAT-E-CIU",
+        "PDECAT-ESPAI-CIU"
+      ],
+      "empiezan": [
+        "PDECAT"
+      ],
+      "porque": "The results of 2023 write «PDeCAT-E-CiU»; its program is `pdecat-espai-ciu`: one party, one page."
+    },
+    {
+      "id": "junts",
+      "iguales": [
+        "JUNTS"
+      ],
+      "empiezan": [
+        "JUNTS",
+        "JXCAT"
+      ]
+    },
+    {
+      "id": "erc",
+      "iguales": [
+        "ERC",
+        "ESQUERRA",
+        "ERFN"
+      ],
+      "empiezan": [
+        "ERC-",
+        "ERC ",
+        "ESQUERRA-"
+      ]
+    },
+    {
+      "id": "eaj-pnv",
+      "iguales": [
+        "PNV",
+        "EAJ-PNV"
+      ],
+      "empiezan": [
+        "EAJ-PNV"
+      ]
+    },
+    {
+      "id": "eh-bildu",
+      "iguales": [
+        "BILDU",
+        "EHBILDU",
+        "EH-BILDU",
+        "AMAIUR"
+      ],
+      "empiezan": [
+        "BILDU-",
+        "EH BILDU"
+      ]
+    },
+    {
+      "id": "ahora-republicas",
+      "empiezan": [
+        "AHORA REPUBLICAS"
+      ]
+    },
+    {
+      "id": "hb",
+      "iguales": [
+        "HB"
+      ]
+    },
+    {
+      "id": "ee",
+      "iguales": [
+        "EE"
+      ]
+    },
+    {
+      "id": "ea",
+      "iguales": [
+        "EA"
+      ]
+    },
+    {
+      "id": "bng",
+      "iguales": [
+        "BNG"
+      ],
+      "empiezan": [
+        "BNG-"
+      ]
+    },
+    {
+      "id": "cc",
+      "iguales": [
+        "CC",
+        "CCA",
+        "AIC"
+      ],
+      "empiezan": [
+        "CCA-",
+        "CC-",
+        "COALICION CANARIA"
+      ]
+    },
+    {
+      "id": "upn",
+      "iguales": [
+        "UPN",
+        "NA+",
+        "NAVARRA-SUMA",
+        "NAVARRA SUMA"
+      ]
+    },
+    {
+      "id": "pa",
+      "iguales": [
+        "PA",
+        "PSA",
+        "PA-PAP"
+      ]
+    },
+    {
+      "id": "par",
+      "iguales": [
+        "PAR"
+      ]
+    },
+    {
+      "id": "cha",
+      "iguales": [
+        "CHA"
+      ]
+    },
+    {
+      "id": "uv",
+      "iguales": [
+        "UV",
+        "UV-CCV"
+      ]
+    },
+    {
+      "id": "compromis",
+      "iguales": [
+        "COMPROMIS"
+      ],
+      "empiezan": [
+        "COMPROMIS"
+      ],
+      "contienen": [
+        "COMPROMIS"
+      ],
+      "sinContener": [
+        "COMPROMISO"
+      ]
+    },
+    {
+      "id": "cup",
+      "iguales": [
+        "CUP"
+      ],
+      "empiezan": [
+        "CUP-"
+      ]
+    },
+    {
+      "id": "upyd",
+      "iguales": [
+        "UPYD",
+        "UP Y D"
+      ]
+    },
+    {
+      "id": "prc",
+      "iguales": [
+        "PRC"
+      ]
+    },
+    {
+      "id": "fac",
+      "iguales": [
+        "FAC",
+        "FORO"
+      ]
+    },
+    {
+      "id": "gbai",
+      "iguales": [
+        "GBAI",
+        "GEROA BAI",
+        "GEROA-BAI",
+        "NABAI"
+      ]
+    },
+    {
+      "id": "teruel-existe",
+      "iguales": [
+        "TERUEL-EXISTE"
+      ],
+      "contienen": [
+        "TERUEL EXISTE"
+      ]
+    },
+    {
+      "id": "pacma",
+      "iguales": [
+        "PACMA"
+      ]
+    },
+    {
+      "id": "salf",
+      "iguales": [
+        "SALF"
+      ],
+      "contienen": [
+        "SE ACABO LA FIESTA"
+      ]
+    },
+    {
+      "id": "escanos-en-blanco",
+      "iguales": [
+        "EB",
+        "ESCANOS-EN-BLANCO",
+        "ESCANOS EN BLANCO"
+      ]
+    },
+    {
+      "id": "mundo-mas-justo",
+      "iguales": [
+        "PUM-J",
+        "PUM+J",
+        "MUNDO-MAS-JUSTO",
+        "MUNDO+JUSTO"
+      ]
+    },
+    {
+      "id": "fe-jons",
+      "iguales": [
+        "FE-JONS",
+        "FE-DE-LAS-JONS",
+        "FE DE LAS JONS",
+        "FE DE LAS J"
+      ]
+    },
+    {
+      "id": "recortes-cero",
+      "empiezan": [
+        "RECORTES CE",
+        "RECORTES-CE"
+      ],
+      "porque": "The archive of 20D 2015 cuts the acronyms at 11 letters: the same parties as the ids of its programs."
+    },
+    {
+      "id": "centro-moderado",
+      "iguales": [
+        "CENTRO MODE",
+        "CENTRO MODERADO",
+        "CENTRO-MODERADO"
+      ]
+    },
+    {
+      "id": "canarias-decide",
+      "iguales": [
+        "CANARIAS DE",
+        "CANARIAS DECIDE",
+        "CANARIAS-DECIDE"
+      ]
+    },
+    {
+      "id": "x-la-izquierda",
+      "iguales": [
+        "X LA IZQUIE",
+        "X LA IZQUIERDA",
+        "X-LA-IZQUIERDA"
+      ]
+    },
+    {
+      "id": "unio-cat",
+      "iguales": [
+        "UNIOCAT",
+        "UNIO-CAT"
+      ]
+    },
+    {
+      "id": "nc",
+      "iguales": [
+        "NC",
+        "NCA",
+        "NC-BC",
+        "NC-FA",
+        "NC-FAC"
+      ],
+      "empiezan": [
+        "NUEVA CANARIAS"
+      ]
+    },
+    {
+      "id": "andecha-astur",
+      "iguales": [
+        "ANDECHA",
+        "ANDECHA-ASTUR",
+        "ANDECHA ASTUR"
+      ]
+    },
+    {
+      "id": "convergents",
+      "iguales": [
+        "CNV",
+        "CONVERGENTS"
+      ]
+    },
+    {
+      "id": "por-avila",
+      "iguales": [
+        "XAV",
+        "POR-AVILA",
+        "POR AVILA"
+      ]
+    },
+    {
+      "id": "icv",
+      "iguales": [
+        "ICV"
+      ],
+      "empiezan": [
+        "ICV-",
+        "IC-V-"
+      ]
+    },
+    {
+      "id": "fia",
+      "iguales": [
+        "FIA",
+        "INDEPENDIENTES-FIA"
+      ]
+    },
+    {
+      "id": "psp",
+      "iguales": [
+        "PSP"
+      ]
+    },
+    {
+      "id": "volt",
+      "iguales": [
+        "VOLT"
+      ],
+      "empiezan": [
+        "VOLT "
+      ]
+    },
+    {
+      "id": "mas-madrid",
+      "iguales": [
+        "MM-VQ"
+      ],
+      "empiezan": [
+        "MAS MADRID"
+      ]
+    }
+  ]
+}

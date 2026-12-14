@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { allUnifiedParties, unifiedPartyById } from './all-parties';
 
 describe('allUnifiedParties', () => {
+  it('distinguishes Partido Proverista from AP-PDP and the later Partido Popular', () => {
+    const at1982 = (id: string) =>
+      unifiedPartyById(id)?.appearances.find((a) => a.kind === 'generales' && a.year === 1982);
+    // «PP» in the results of 1982 is the Partido Proverista (`src/data/identidades-partidos.json`): its 168 votes
+    // are not the votes of AP-PDP. The rule itself is tested in `party-identity.test.ts`.
+    expect(at1982('pp')?.seats).toBe(107);
+    expect(at1982('pp')?.votes).toBe(5548107);
+    expect(unifiedPartyById('pp')?.appearances.some((a) => a.kind === 'generales' && a.year === 1989)).toBe(true);
+  });
   it('merges PDeCAT-E-CiU (2023 results) with its program `pdecat-espai-ciu`', () => {
     const pdecat = unifiedPartyById('pdecat-espai-ciu');
     expect(pdecat).toBeDefined();

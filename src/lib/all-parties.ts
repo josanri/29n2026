@@ -18,6 +18,7 @@ import {
 } from './program-election';
 import { announcedMeasures } from './programs';
 import { routesFor } from './routes';
+import { canonicalPartyId, partyIdInElection } from './party-identity';
 
 export type ArchivePartyKind = 'generales' | 'europeas' | 'municipales' | 'cabildos';
 
@@ -85,6 +86,7 @@ function allocateDhondt(parties: { label: string; votes: number }[], totalSeats:
 const CANONICAL_META: Record<string, { acronym: string; name: string; color: string }> = {
   psoe: { acronym: 'PSOE', name: 'Partido Socialista Obrero Español', color: '#e30613' },
   pp: { acronym: 'PP', name: 'Partido Popular', color: '#1d84ce' },
+  'partido-proverista': { acronym: 'PP', name: 'Partido Proverista', color: '#8c8c8c' },
   vox: { acronym: 'VOX', name: 'Vox', color: '#63be21' },
   sumar: { acronym: 'Sumar', name: 'Sumar', color: '#e51c55' },
   podemos: { acronym: 'Podemos', name: 'Podemos / Unidas Podemos', color: '#7a2c85' },
@@ -199,72 +201,7 @@ const CANONICAL_META: Record<string, { acronym: string; name: string; color: str
   'mas-madrid': { acronym: 'Más Madrid', name: 'Más Madrid', color: '#0fdbb9' },
 };
 
-const norm = (text: string) =>
-  text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/\./g, '').toUpperCase().trim();
-
-const slugOf = (text: string) =>
-  norm(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'otro';
-
-function canonicalId(rawIdOrLabel: string): string {
-  const s = norm(rawIdOrLabel);
-  if (s === 'PSOE' || s.startsWith('PSOE-') || s.startsWith('PSOE ') || s.startsWith('PSC') || s.endsWith('-PSOE') || s.startsWith('PSE-EE')) return 'psoe';
-  if (s === 'PP' || s.startsWith('PP-') || s === 'AP' || s.startsWith('AP-') || s === 'CP' || s === 'CD' || s === 'UPN-PP') return 'pp';
-  if (s === 'VOX') return 'vox';
-  if (s === 'SUMAR' || s.startsWith('SUMAR')) return 'sumar';
-  if (s === 'UNIDAS-PODEMOS' || s.startsWith('UNIDAS-PODEMOS') || s === 'PODEMOS' || s.startsWith('PODEMOS') || s.startsWith('UNIDAS PODEMOS') || s.startsWith('UNIDOS PODEMOS')) return 'podemos';
-  if (s === 'CS' || s === "C'S" || s.startsWith('CIUDADANOS')) return 'cs';
-  if (s === 'UCD' || s.startsWith('UCD-')) return 'ucd';
-  if (s === 'CDS') return 'cds';
-  if (s === 'PCE' || s === 'PCE-PSUC') return 'pce';
-  if (s === 'IU' || s.startsWith('IU-') || s.startsWith('IZQUIERDA UNIDA')) return 'iu';
-  if (s === 'CIU') return 'ciu';
-  if (s === 'CDC' || s === 'DL') return 'cdc';
-  // The results of 2023 write «PDeCAT-E-CiU»; its program is `pdecat-espai-ciu`: one party, one page.
-  if (s === 'PDECAT-E-CIU' || s === 'PDECAT-ESPAI-CIU' || s.startsWith('PDECAT')) return 'pdecat-espai-ciu';
-  if (s === 'JUNTS' || s.startsWith('JUNTS') || s.startsWith('JXCAT')) return 'junts';
-  if (s === 'ERC' || s.startsWith('ERC-') || s.startsWith('ERC ') || s === 'ESQUERRA' || s.startsWith('ESQUERRA-') || s === 'ERFN') return 'erc';
-  if (s === 'PNV' || s === 'EAJ-PNV' || s.startsWith('EAJ-PNV')) return 'eaj-pnv';
-  if (s === 'BILDU' || s.startsWith('BILDU-') || s === 'EHBILDU' || s === 'EH-BILDU' || s.startsWith('EH BILDU') || s === 'AMAIUR') return 'eh-bildu';
-  if (s.startsWith('AHORA REPUBLICAS')) return 'ahora-republicas';
-  if (s === 'HB') return 'hb';
-  if (s === 'EE') return 'ee';
-  if (s === 'EA') return 'ea';
-  if (s === 'BNG' || s.startsWith('BNG-')) return 'bng';
-  if (s === 'CC' || s === 'CCA' || s.startsWith('CCA-') || s.startsWith('CC-') || s.startsWith('COALICION CANARIA') || s === 'AIC') return 'cc';
-  if (s === 'UPN' || s === 'NA+' || s === 'NAVARRA-SUMA' || s === 'NAVARRA SUMA') return 'upn';
-  if (s === 'PA' || s === 'PSA' || s === 'PA-PAP') return 'pa';
-  if (s === 'PAR') return 'par';
-  if (s === 'CHA') return 'cha';
-  if (s === 'UV' || s === 'UV-CCV') return 'uv';
-  if (s === 'COMPROMIS' || s.startsWith('COMPROMIS') || (s.includes('COMPROMIS') && !s.includes('COMPROMISO'))) return 'compromis';
-  if (s === 'CUP' || s.startsWith('CUP-')) return 'cup';
-  if (s === 'UPYD' || s === 'UP Y D') return 'upyd';
-  if (s === 'PRC') return 'prc';
-  if (s === 'FAC' || s === 'FORO') return 'fac';
-  if (s === 'GBAI' || s === 'GEROA BAI' || s === 'GEROA-BAI' || s === 'NABAI') return 'gbai';
-  if (s === 'TERUEL-EXISTE' || s.includes('TERUEL EXISTE')) return 'teruel-existe';
-  if (s === 'PACMA') return 'pacma';
-  if (s === 'SALF' || s.includes('SE ACABO LA FIESTA')) return 'salf';
-  if (s === 'EB' || s === 'ESCANOS-EN-BLANCO' || s === 'ESCANOS EN BLANCO') return 'escanos-en-blanco';
-  if (s === 'PUM-J' || s === 'PUM+J' || s === 'MUNDO-MAS-JUSTO' || s === 'MUNDO+JUSTO') return 'mundo-mas-justo';
-  if (s === 'FE-JONS' || s === 'FE-DE-LAS-JONS' || s === 'FE DE LAS JONS' || s === 'FE DE LAS J') return 'fe-jons';
-  // The archive of 20D 2015 cuts the acronyms at 11 letters: the same parties as the ids of its programs.
-  if (s.startsWith('RECORTES CE') || s.startsWith('RECORTES-CE')) return 'recortes-cero';
-  if (s === 'CENTRO MODE' || s === 'CENTRO MODERADO' || s === 'CENTRO-MODERADO') return 'centro-moderado';
-  if (s === 'CANARIAS DE' || s === 'CANARIAS DECIDE' || s === 'CANARIAS-DECIDE') return 'canarias-decide';
-  if (s === 'X LA IZQUIE' || s === 'X LA IZQUIERDA' || s === 'X-LA-IZQUIERDA') return 'x-la-izquierda';
-  if (s === 'UNIOCAT' || s === 'UNIO-CAT') return 'unio-cat';
-  if (s === 'NC' || s === 'NCA' || s === 'NC-BC' || s === 'NC-FA' || s === 'NC-FAC' || s.startsWith('NUEVA CANARIAS')) return 'nc';
-  if (s === 'ANDECHA' || s === 'ANDECHA-ASTUR' || s === 'ANDECHA ASTUR') return 'andecha-astur';
-  if (s === 'CNV' || s === 'CONVERGENTS') return 'convergents';
-  if (s === 'XAV' || s === 'POR-AVILA' || s === 'POR AVILA') return 'por-avila';
-  if (s === 'ICV' || s.startsWith('ICV-') || s.startsWith('IC-V-')) return 'icv';
-  if (s === 'FIA' || s === 'INDEPENDIENTES-FIA') return 'fia';
-  if (s === 'PSP') return 'psp';
-  if (s === 'VOLT' || s.startsWith('VOLT ')) return 'volt';
-  if (s === 'MM-VQ' || s.startsWith('MAS MADRID')) return 'mas-madrid';
-  return slugOf(rawIdOrLabel);
-}
+const canonicalId = canonicalPartyId;
 
 interface ResumenParty {
   id?: string;
@@ -423,18 +360,8 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
       for (const pt of list) {
         const rawLabel = pt.acronym ?? pt.label ?? pt.id ?? '';
         if (!rawLabel) continue;
-        // 28M 2023: the official results call «AM» ERC - Acord Municipal and «CM» Junts - Compromís Municipal.
-        // Before 2026, «FA» was Falange Auténtica, not Frente Amplio (founded in 2026).
-        const isAcordMunicipal = kind === 'municipales' && ym === '202305' && rawLabel === 'AM';
-        const isCompromisMunicipal = kind === 'municipales' && ym === '202305' && rawLabel === 'CM';
-        const isFalangeAutentica = year < 2026 && norm(rawLabel) === 'FA';
-        const id = isAcordMunicipal
-          ? 'erc'
-          : isCompromisMunicipal
-            ? 'junts'
-            : isFalangeAutentica
-              ? 'falange-autentica'
-              : canonicalId(pt.id && !pt.id.startsWith('x-') ? pt.id : rawLabel);
+        // An acronym that means another party in this election («PP» in 1982, «AM» in 2023…): `src/data/identidades-partidos.json`.
+        const id = partyIdInElection({ kind, year, ym, acronym: rawLabel, id: pt.id });
         const key = `${kind}:${ym}`;
         if (skipExisting && map.get(id)?.appearances.has(key)) continue;
 
