@@ -23,9 +23,38 @@
   "titulo": "Preàmbul",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "30%",
+   "unidad": "% del PIB",
+   "texto": "Inversión progresiva en polítiques socials hasta el 30 % del PIB",
+   "contexto": "fins al 30% del PIB",
+   "medida": 171
+  },
+  {
+   "valor": "100%",
+   "unidad": "% renovable",
+   "texto": "Pacto nacional para alcanzar una producción energética 100 % renovable en 2050",
+   "contexto": "producció energètica 100% renovable",
+   "medida": 434
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "2016",
+   "texto": "Activar la reforma horaria mediante comisión parlamentaria y programa del Govern",
+   "medida": 543
+  },
+  {
+   "plazo": "2050",
+   "texto": "Alcanzar una producción energética 100 % renovable",
+   "medida": 434
+  }
+ ],
+ "ordenPlazos": [
+  "2016",
+  "2050"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -3298,7 +3327,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "S'incrementarà progressivament la inversió en polítiques socials fins al 30% del PIB, d’acord amb la mitjana UE17 (Eurostat 2012)."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -8114,8 +8145,10 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
-   "plazo": null,
+   "cifras": [
+    "Un pacte nacional entre les institucions i els agents econòmics i socials per tal d’assolir l’any 2050 una producció energètica 100% renovable."
+   ],
+   "plazo": "2050",
    "deroga": null
   },
   {
@@ -10093,7 +10126,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "2016",
    "deroga": null
   },
   {

@@ -66,4 +66,18 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [275, 276, 281, 282],
     },
   ],
+  eb: [
+    {
+      title: 'Artículo único: dejar el escaño vacío',
+      text:
+        'El programa consta de una sola propuesta: sus candidatos electos no adquieren la condición plena de diputado o concejal para visibilizar el voto en blanco mediante escaños vacíos.',
+      measureNumbers: [1],
+    },
+    {
+      title: 'Renuncia a sueldos, dietas y subvenciones públicas',
+      text:
+        'Al no ejercer el cargo, los electos no perciben sueldo, dietas ni complementos, y el partido rechaza cualquier subvención pública por escaños, votos o envío electoral.',
+      measureNumbers: [1],
+    },
+  ],
 };

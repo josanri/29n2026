@@ -46,6 +46,15 @@ import { keyFindingsByParty as findingsComunitatValenciana1999 } from '@/data/19
 import { keyFindingsByParty as findingsBaleares2019 } from '@/data/2019/autonomicas/baleares/analysis';
 import { keyFindingsByParty as findingsBaleares2015 } from '@/data/2015/autonomicas/baleares/analysis';
 import { keyFindingsByParty as findingsCantabria2011 } from '@/data/2011/autonomicas/cantabria/analysis';
+import { keyFindingsByParty as findingsGalicia2016 } from '@/data/2016/autonomicas/galicia/analysis';
+import { keyFindingsByParty as findingsCataluna2021 } from '@/data/2021/autonomicas/cataluna/analysis';
+import { keyFindingsByParty as findingsCanarias2015 } from '@/data/2015/autonomicas/canarias/analysis';
+import { keyFindingsByParty as findingsNavarra2015 } from '@/data/2015/autonomicas/navarra/analysis';
+import { keyFindingsByParty as findingsCataluna2017 } from '@/data/2017/autonomicas/cataluna/analysis';
+import { keyFindingsByParty as findingsCastillaYLeon2022 } from '@/data/2022/autonomicas/castilla-y-leon/analysis';
+import { keyFindingsByParty as findingsGalicia2005 } from '@/data/2005/autonomicas/galicia/analysis';
+import { keyFindingsByParty as findingsPaisVasco2020 } from '@/data/2020/autonomicas/pais-vasco/analysis';
+import { keyFindingsByParty as findingsGalicia1997 } from '@/data/1997/autonomicas/galicia/analysis';
 import { keyFindingsByParty as findingsEuropeas1994 } from '@/data/1994/europeas/analysis';
 import { keyFindingsByParty as findingsEuropeas1999 } from '@/data/1999/europeas/analysis';
 import { keyFindingsByParty as findingsEuropeas2004 } from '@/data/2004/europeas/analysis';
@@ -582,6 +591,7 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
     downloadFileNames: {
       eupv: 'programa-eupv-corts-valencianes-2015.pdf',
       compromis: 'programa-compromis-corts-valencianes-2015.pdf',
+      eb: 'programa-eb-corts-valencianes-2015.pdf',
     } as Record<string, string>,
   },
   '2019/autonomicas/murcia': {
@@ -671,6 +681,7 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
       'unides-podem': 'programa-unides-podem-corts-valencianes-2019.pdf',
       auna: 'programa-auna-corts-valencianes-2019.pdf',
       alter: 'programa-alter-corts-valencianes-2019.pdf',
+      vox: 'programa-vox-corts-valencianes-2019.pdf',
     } as Record<string, string>,
   },
   '2015/autonomicas/cataluna': {
@@ -687,6 +698,8 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
     } satisfies ElectionInfo,
     keyFindingsByParty: findingsCataluna2015,
     downloadFileNames: {
+      jxsi: 'programa-jxsi-cataluna-2015.pdf',
+      pacma: 'programa-pacma-cataluna-2015.pdf',
     } as Record<string, string>,
   },
   '1999/autonomicas/comunitat-valenciana': {
@@ -755,6 +768,160 @@ export const AUTONOMIC_PROGRAM_ELECTIONS = {
     keyFindingsByParty: findingsCantabria2011,
     downloadFileNames: {
       prc: 'PRC-programa-cantabria-2011.pdf',
+    } as Record<string, string>,
+  },
+  '2016/autonomicas/galicia': {
+    election: {
+      id: '2016/autonomicas/galicia',
+      year: 2016,
+      kind: 'autonomicas',
+      place: 'Galicia',
+      shortName: '25S',
+      name: 'Elecciones al Parlamento de Galicia',
+      date: '2016-09-25',
+      longDate: '25 de septiembre de 2016',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsGalicia2016,
+    downloadFileNames: {
+      pacma: 'programa-pacma-galicia-2016.pdf',
+    } as Record<string, string>,
+  },
+  '2021/autonomicas/cataluna': {
+    election: {
+      id: '2021/autonomicas/cataluna',
+      year: 2021,
+      kind: 'autonomicas',
+      place: 'Cataluña',
+      shortName: '14F',
+      name: 'Elecciones al Parlament de Catalunya',
+      date: '2021-02-14',
+      longDate: '14 de febrero de 2021',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCataluna2021,
+    downloadFileNames: {
+      psc: 'programa-psc-pla-de-govern-cataluna-2021.pdf',
+      erc: 'programa-erc-cataluna-2021.pdf',
+    } as Record<string, string>,
+  },
+  '2015/autonomicas/canarias': {
+    election: {
+      id: '2015/autonomicas/canarias',
+      year: 2015,
+      kind: 'autonomicas',
+      place: 'Canarias',
+      shortName: '24M',
+      name: 'Elecciones al Parlamento de Canarias',
+      date: '2015-05-24',
+      longDate: '24 de mayo de 2015',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCanarias2015,
+    downloadFileNames: {
+      cc: 'programa-cc-canarias-2015.pdf',
+    } as Record<string, string>,
+  },
+  '2015/autonomicas/navarra': {
+    election: {
+      id: '2015/autonomicas/navarra',
+      year: 2015,
+      kind: 'autonomicas',
+      place: 'Comunidad Foral de Navarra',
+      shortName: '24M',
+      name: 'Elecciones al Parlamento de Navarra',
+      date: '2015-05-24',
+      longDate: '24 de mayo de 2015',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsNavarra2015,
+    downloadFileNames: {
+      'eh-bildu': 'programa-eh-bildu-navarra-2015.pdf',
+    } as Record<string, string>,
+  },
+  '2017/autonomicas/cataluna': {
+    election: {
+      id: '2017/autonomicas/cataluna',
+      year: 2017,
+      kind: 'autonomicas',
+      place: 'Cataluña',
+      shortName: '21D',
+      name: 'Elecciones al Parlament de Catalunya',
+      date: '2017-12-21',
+      longDate: '21 de diciembre de 2017',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCataluna2017,
+    downloadFileNames: {
+      psc: 'programa-psc-cataluna-2017.pdf',
+    } as Record<string, string>,
+  },
+  '2022/autonomicas/castilla-y-leon': {
+    election: {
+      id: '2022/autonomicas/castilla-y-leon',
+      year: 2022,
+      kind: 'autonomicas',
+      place: 'Castilla y León',
+      shortName: '13F',
+      name: 'Elecciones a las Cortes de Castilla y León',
+      date: '2022-02-13',
+      longDate: '13 de febrero de 2022',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsCastillaYLeon2022,
+    downloadFileNames: {
+      psoe: 'programa-psoe-castilla-y-leon-2022.pdf',
+    } as Record<string, string>,
+  },
+  '2005/autonomicas/galicia': {
+    election: {
+      id: '2005/autonomicas/galicia',
+      year: 2005,
+      kind: 'autonomicas',
+      place: 'Galicia',
+      shortName: '19J',
+      name: 'Elecciones al Parlamento de Galicia',
+      date: '2005-06-19',
+      longDate: '19 de junio de 2005',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsGalicia2005,
+    downloadFileNames: {
+      bng: 'programa-bng-galicia-2005.pdf',
+    } as Record<string, string>,
+  },
+  '2020/autonomicas/pais-vasco': {
+    election: {
+      id: '2020/autonomicas/pais-vasco',
+      year: 2020,
+      kind: 'autonomicas',
+      place: 'País Vasco',
+      shortName: '12J',
+      name: 'Elecciones al Parlamento Vasco',
+      date: '2020-07-12',
+      longDate: '12 de julio de 2020',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsPaisVasco2020,
+    downloadFileNames: {
+      pnv: 'programa-pnv-pais-vasco-2020.pdf',
+    } as Record<string, string>,
+  },
+  '1997/autonomicas/galicia': {
+    election: {
+      id: '1997/autonomicas/galicia',
+      year: 1997,
+      kind: 'autonomicas',
+      place: 'Galicia',
+      shortName: '19O',
+      name: 'Elecciones al Parlamento de Galicia',
+      date: '1997-10-19',
+      longDate: '19 de octubre de 1997',
+      sections: [],
+    } satisfies ElectionInfo,
+    keyFindingsByParty: findingsGalicia1997,
+    downloadFileNames: {
+      bng: 'programa-bng-galicia-1997.pdf',
     } as Record<string, string>,
   },
 };

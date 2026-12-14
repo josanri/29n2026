@@ -155,9 +155,57 @@ CFG = {
     },
     'retoques_titulos': {},
     'excepciones': {},
-    'cifras': [],
-    'plazos': [],
-    'orden_plazos': [],
+    'cifras': [
+        {
+            'valor': '40%',
+            'unidad': 'IRPF (máx. 4.000 €)',
+            'texto': 'Deducción autonómica del 40 % del IRPF para agricultores socios de cooperativas de trabajo asociado',
+            'contexto': 'para los agricultores socios de cooperativas de trabajo asociado',
+        },
+        {
+            'valor': '40%',
+            'unidad': 'IRPF (máx. 4.000 €)',
+            'texto': 'Deducción autonómica del 40 % del IRPF para profesionales de la agricultura por primer contrato indefinido',
+            'contexto': 'para profesionales de la agricultura que realicen el primer contrato laboral indefinido',
+        },
+        {
+            'valor': '30',
+            'unidad': 'días',
+            'texto': 'Garantizar el plazo máximo de pago de las administraciones a 30 días para pymes',
+            'contexto': 'plazo de pago de las administraciones a 30 días',
+        },
+        {
+            'valor': '90%',
+            'unidad': 'recorte',
+            'texto': 'Reducir un 90 % el gasto público en dietas y vehículos oficiales',
+            'contexto': 'dietas y vehículos oficiales en el 90%',
+        },
+        {
+            'valor': '2',
+            'unidad': 'años',
+            'texto': 'Ampliar la baja por maternidad y paternidad hasta dos años',
+            'contexto': 'baja por maternidad/paternidad hasta dos años',
+        },
+        {
+            'valor': '70%',
+            'unidad': 'ahorro energético',
+            'texto': 'Rehabilitación integral de edificios que reduzca al menos el 70 % del consumo energético',
+            'contexto': 'al menos el 70% del consumo energético',
+        },
+    ],
+    'plazos': [
+        {
+            'plazo': 'Inmediato',
+            'texto': 'Cesar los programas de reproducción de animales en cautividad',
+            'prueba': 'Cesar inmediatamente los programas de reproducción en cautividad',
+        },
+        {
+            'plazo': 'Inmediato',
+            'texto': 'Implantar más controles e inspecciones en instalaciones con animales',
+            'prueba': 'Implantación de forma inmediata de un mayor número de controles e inspecciones',
+        },
+    ],
+    'orden_plazos': ['Inmediato'],
     'deroga': {},
 }
 

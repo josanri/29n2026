@@ -144,9 +144,33 @@ CFG = {
     },
     'retoques_titulos': {},
     'excepciones': {},
-    'cifras': [],
-    'plazos': [],
-    'orden_plazos': [],
+    'cifras': [
+        {
+            'valor': '30%',
+            'unidad': '% del PIB',
+            'texto': 'Inversión progresiva en polítiques socials hasta el 30 % del PIB',
+            'contexto': 'fins al 30% del PIB',
+        },
+        {
+            'valor': '100%',
+            'unidad': '% renovable',
+            'texto': 'Pacto nacional para alcanzar una producción energética 100 % renovable en 2050',
+            'contexto': 'producció energètica 100% renovable',
+        },
+    ],
+    'plazos': [
+        {
+            'plazo': '2016',
+            'texto': 'Activar la reforma horaria mediante comisión parlamentaria y programa del Govern',
+            'prueba': 'Activar la reforma horària el 2016',
+        },
+        {
+            'plazo': '2050',
+            'texto': 'Alcanzar una producción energética 100 % renovable',
+            'prueba': 'assolir l’any 2050 una producció energètica 100% renovable',
+        },
+    ],
+    'orden_plazos': ['2016', '2050'],
     'deroga': {},
 }
 

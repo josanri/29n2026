@@ -23,9 +23,65 @@
   "titulo": "Introducción",
   "texto": ""
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "40%",
+   "unidad": "IRPF (máx. 4.000 €)",
+   "texto": "Deducción autonómica del 40 % del IRPF para agricultores socios de cooperativas de trabajo asociado",
+   "contexto": "para los agricultores socios de cooperativas de trabajo asociado",
+   "medida": 107
+  },
+  {
+   "valor": "40%",
+   "unidad": "IRPF (máx. 4.000 €)",
+   "texto": "Deducción autonómica del 40 % del IRPF para profesionales de la agricultura por primer contrato indefinido",
+   "contexto": "para profesionales de la agricultura que realicen el primer contrato laboral indefinido",
+   "medida": 108
+  },
+  {
+   "valor": "30",
+   "unidad": "días",
+   "texto": "Garantizar el plazo máximo de pago de las administraciones a 30 días para pymes",
+   "contexto": "plazo de pago de las administraciones a 30 días",
+   "medida": 125
+  },
+  {
+   "valor": "90%",
+   "unidad": "recorte",
+   "texto": "Reducir un 90 % el gasto público en dietas y vehículos oficiales",
+   "contexto": "dietas y vehículos oficiales en el 90%",
+   "medida": 138
+  },
+  {
+   "valor": "2",
+   "unidad": "años",
+   "texto": "Ampliar la baja por maternidad y paternidad hasta dos años",
+   "contexto": "baja por maternidad/paternidad hasta dos años",
+   "medida": 171
+  },
+  {
+   "valor": "70%",
+   "unidad": "ahorro energético",
+   "texto": "Rehabilitación integral de edificios que reduzca al menos el 70 % del consumo energético",
+   "contexto": "al menos el 70% del consumo energético",
+   "medida": 337
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Inmediato",
+   "texto": "Cesar los programas de reproducción de animales en cautividad",
+   "medida": 61
+  },
+  {
+   "plazo": "Inmediato",
+   "texto": "Implantar más controles e inspecciones en instalaciones con animales",
+   "medida": 71
+  }
+ ],
+ "ordenPlazos": [
+  "Inmediato"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -1368,7 +1424,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Inmediato",
    "deroga": null
   },
   {
@@ -1552,7 +1608,7 @@
    "palancas": [],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Inmediato",
    "deroga": null
   },
   {
@@ -2248,7 +2304,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aplicar una deducción del 40% de la cuota íntegra autonómica del IRPF, con un límite de 4.000 euros y durante dos ejercicios consecutivos, para los agricultores socios de cooperativas de trabajo asociado con domicilio en Cataluña y constituidas en 2015 o 2016, siempre que se mantenga la actividad durante un plazo mínimo de tres años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2268,7 +2326,9 @@
     "impuestos"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Aplicar una deducción del 40% de la cuota íntegra autonómica del IRPF, con un límite de 4.000 euros y durante dos ejercicios consecutivos, para profesionales de la agricultura que realicen el primer contrato laboral indefinido a jornada completa en 2015 o 2016, siempre que se mantenga la actividad durante un plazo mínimo de tres años."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2595,7 +2655,9 @@
    ],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Garantizar el plazo de pago de las administraciones a 30 días para evitar el colapso de las pequeñas y medianas empresas, cuya liquidez se ve gravemente afectada."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -2860,7 +2922,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Reducir el gasto público en dietas y vehículos oficiales en el 90%."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3489,7 +3553,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Ampliar la duración de la baja por maternidad/paternidad hasta dos años, como se aplica en otros países Europeos, tanto para madres como para padres, haciendo que 60 días después del parto el permiso pueda ser compartido, y en el que los padres estén obligados a tomarse al menos el 10% de ese tiempo."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -6689,7 +6755,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Promover modelos de rehabilitación integral y profunda, que llegue a una reducción de al menos el 70% del consumo energético de cada edificio."
+   ],
    "plazo": null,
    "deroga": null
   },

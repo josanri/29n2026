@@ -98,4 +98,36 @@ export const keyFindingsByParty: Record<string, KeyFinding[]> = {
       measureNumbers: [64, 73],
     },
   ],
+  'vox': [
+    {
+      title: 'Devolver al Estado sanidad, educación, orden público y justicia',
+      text:
+        'Pide recentralizar las competencias de educación, sanidad, orden público y justicia, con una legislación educativa estatal y el profesorado de los centros públicos seleccionado y nombrado por el Estado. Propone además una comisión paritaria entre el Estado y la Generalitat para devolver competencias.',
+      measureNumbers: [21, 13],
+    },
+    {
+      title: 'Cheque escolar y cheque sanitario',
+      text:
+        'Plantea el cheque escolar desde la guardería hasta secundaria para que los padres elijan centro, y extender a toda la población el modelo MUFACE o un cheque sanitario, con libre elección entre lo público y lo privado.',
+      measureNumbers: [12, 22, 14],
+    },
+    {
+      title: 'Bajar o suprimir impuestos',
+      text:
+        'Propone bajar el IBI y los impuestos locales, suprimir patrimonio, sucesiones y donaciones, fijar un IRPF de tipo único, reducir Sociedades y eliminar cualquier impuesto a la electricidad solar, eólica o de biomasa de los particulares.',
+      measureNumbers: [7, 20, 27],
+    },
+    {
+      title: 'Una Generalitat más pequeña',
+      text:
+        'Quiere reducir a la mitad los altos cargos de la Consejería de Sanidad, fusionarla con la de Servicios Sociales y Familia, y privatizar o cerrar la corporación valenciana de medios de comunicación.',
+      measureNumbers: [15, 16, 27],
+    },
+    {
+      title: 'Trasvase del Ebro, tren a Canfranc y obras de Valencia',
+      text:
+        'Defiende un Plan Hidrológico Nacional con trasvase del Ebro, una vía férrea Valencia-Teruel hacia Canfranc, una variante Vinaròs-Castelló-Sagunt y el soterramiento del túnel pasante con el Parque Central.',
+      measureNumbers: [26, 23, 24, 25],
+    },
+  ],
 };
