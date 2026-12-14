@@ -452,6 +452,7 @@ def datos_archivo() -> dict:
     comunidades, anios = set(), set()
     medidas = paginas = 0
     mayor = (0, '', '')
+    lista = []
     for ruta in nuevos:
         partes = ruta.split('/')
         anio, tipo = partes[2], partes[3]
@@ -465,6 +466,7 @@ def datos_archivo() -> dict:
         paginas += d.get('paginas') or 0
         if n > mayor[0]:
             mayor = (n, d['siglas'], anio)
+        lista.append({'archivo': Path(ruta).stem, 'anio': int(anio), 'tipo': tipo, 'siglas': d['siglas'], 'comunidad': d.get('comunidad', ''), 'medidas': n})
     cifras_nuevas = con_cifras = 0
     for ruta in revisados:
         antes = len(leer(f'{ARCHIVO_COMMIT}^', ruta).get('cifras', []))
@@ -475,7 +477,7 @@ def datos_archivo() -> dict:
     return {
         'programas': len(nuevos), 'tipos': tipos, 'comunidades': len(comunidades),
         'desde': min(anios), 'hasta': max(anios), 'medidas': medidas, 'paginas': paginas,
-        'mayor': mayor, 'cifras_nuevas': cifras_nuevas, 'con_cifras': con_cifras,
+        'mayor': mayor, 'cifras_nuevas': cifras_nuevas, 'con_cifras': con_cifras, 'lista': lista,
     }
 
 
@@ -519,6 +521,8 @@ def textos_archivo(a: dict) -> str:
     return f"""# Archivo de programas · {a['programas']} programas nuevos · textos para redes
 
 ## Instagram (reel: archivo-programas-reel.mp4, portada: archivo-programas-portada.png)
+
+Reel de 16 s en 7 escenas, con cortes en el pulso. Pista: `sonidos/21-archivo-pulso-124bpm.mp3` (124 BPM, La menor).
 
 📚 El archivo de programas de Electosfera crece: {a['programas']} programas electorales nuevos, de {a['desde']} a {a['hasta']}.
 
@@ -687,7 +691,10 @@ def main() -> None:
             'url': 'electosfera.es',
             'pie_fuente': 'Archivo de programas de Electosfera',
         }
-        renderizar(lambda f: pagina_programa(spec_a, f), 'archivo-programas', con_reel)
+        # El reel de esta pieza tiene escenas y pista propias: lo dibuja `og_archivo_reel.py`.
+        renderizar(lambda f: pagina_programa(spec_a, f), 'archivo-programas', False)
+        if con_reel:
+            subprocess.run([sys.executable, str(Path(__file__).with_name('og_archivo_reel.py'))], check=True)
         ruta_txt = SALIDA / 'archivo-programas-textos.md'
         ruta_txt.write_text(textos_archivo(a), encoding='utf-8')
         print(ruta_txt.relative_to(RAIZ))
