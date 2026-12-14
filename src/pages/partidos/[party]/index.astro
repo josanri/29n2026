@@ -1,9 +1,9 @@
 ---
 /**
  * Complete electoral history of one party (`/partidos/<id>/`) across all elections it ran in (1977–2026):
- *   - Shows ONLY elections where the party actually presented a list (no empty placeholder stops).
+ *   - Organized into focused top-level views (Resumen, Elecciones, Programas, Congreso) so large parties stay scannable.
  *   - Covers Generales (1977–2026), Europeas (1987–2024), Municipales (1987–2023), and Cabildos (1987–2023).
- *   - Preserves full program, measure, and joint-list details for analyzed general elections (2015–2026).
+ *   - Preserves full program, measure, and joint-list details for analyzed elections.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
@@ -48,11 +48,14 @@ const KIND_LABELS: Record<ArchivePartyKind, string> = {
   cabildos: 'Cabildos',
 };
 
-// Chronological order (oldest -> newest) for the «Elección a elección» timeline.
+// Newest first for the «Elección a elección» timeline; oldest first for comparative bar charts.
+const newestFirst = [...party.appearances];
 const chronological = [...party.appearances].reverse();
 const generalApps = chronological.filter((a) => a.kind === 'generales');
 const europeanApps = chronological.filter((a) => a.kind === 'europeas');
 const analyzedApps = chronological.filter((a) => a.hasProgram);
+const analyzedNewest = newestFirst.filter((a) => a.hasProgram || Boolean(a.municipalProgram));
+const latestApp = newestFirst[0];
 
 const firstYear = party.years[party.years.length - 1];
 const lastYear = party.years[0];
@@ -65,13 +68,15 @@ const kindSummary = party.kinds.map((k) => KIND_LABELS[k].toLowerCase());
 const lede = [
   `${party.acronym} figura en ${party.appearances.length} ${party.appearances.length === 1 ? 'convocatoria electoral' : 'convocatorias electorales'} (${spanText}) en ${listText(kindSummary)}.`,
   analyzedApps.length > 0
-    ? `Programa analizado medida a medida en ${listText(analyzedApps.map((a) => a.shortLabel))}.`
+    ? `Programa analizado medida a medida en ${analyzedApps.length} ${analyzedApps.length === 1 ? 'convocatoria' : 'convocatorias'}.`
     : '',
 ]
   .filter(Boolean)
   .join(' ');
 
 interface Metric {
+  id: string;
+  shortTitle: string;
   title: string;
   scale: string;
   max: number;
@@ -85,6 +90,8 @@ if (generalApps.length > 1) {
   const maxSeats = Math.max(0, ...generalApps.map((a) => a.seats));
   if (maxSeats > 0) {
     metrics.push({
+      id: 'escanos',
+      shortTitle: 'Escaños',
       title: 'Escaños en el Congreso',
       scale: 'La barra entera son los 350 escaños. La raya marca la mayoría absoluta (176).',
       max: 350,
@@ -99,6 +106,8 @@ if (generalApps.length > 1) {
   const maxShare = Math.max(0, ...generalApps.map((a) => a.share));
   if (maxShare > 0) {
     metrics.push({
+      id: 'voto',
+      shortTitle: '% voto',
       title: 'Voto en generales (% válido)',
       scale: 'Porcentaje sobre los votos válidos de toda España. La barra más larga es el mejor resultado del partido.',
       max: maxShare,
@@ -115,6 +124,8 @@ if (europeanApps.length > 1) {
   const maxMeps = Math.max(0, ...europeanApps.map((a) => a.seats));
   if (maxMeps > 0) {
     metrics.push({
+      id: 'eurodiputados',
+      shortTitle: 'Eurodiputados',
       title: 'Eurodiputados en el Parlamento Europeo',
       scale: 'Escaños obtenidos en España (circunscripción única, reparto D\'Hondt).',
       max: maxMeps,
@@ -131,6 +142,8 @@ if (analyzedApps.length > 1) {
   const maxMeasures = Math.max(0, ...analyzedApps.map((a) => a.measureCount));
   if (maxMeasures > 0) {
     metrics.push({
+      id: 'medidas',
+      shortTitle: 'Medidas',
       title: 'Medidas del programa',
       scale: 'Medidas publicadas en cada programa analizado en Electosfera.',
       max: maxMeasures,
@@ -187,6 +200,18 @@ const voteSources: VoteSource[] = congressStays.flatMap(({ legislature, bloc }) 
   })),
 );
 const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `${party.acronym} (${party.name})` : party.acronym;
+
+const hasTabs = showComparison || congressStays.length > 0 || analyzedNewest.length > 0;
+const defaultTimelineKind: ArchivePartyKind | 'all' =
+  party.kinds.length > 1 && generalApps.length > 0 && newestFirst.length > 12 ? 'generales' : 'all';
+const TIMELINE_LIMIT = 10;
+
+const seatsLabelFor = (kind: ArchivePartyKind) =>
+  kind === 'europeas'
+    ? 'Eurodiputados'
+    : kind === 'municipales'
+      ? 'Concejales'
+      : 'Escaños en el Congreso';
 ---
 
 <BaseLayout
@@ -214,258 +239,559 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
     </ol>
   </nav>
 
-  <section class="hero">
+  <section class:list={['hero', hasTabs && 'hero--tabbed']} style={`--stop-color:${party.color}`}>
     <div class="container hero__inner">
-      <Tag variant="ink">Historial electoral · {spanText}</Tag>
-      <h1 class="hero__title">
-        <span class="hero__acronym">{party.acronym}</span>
-        {party.name.toLowerCase() !== party.acronym.toLowerCase() && <span class="hero__name">{party.name}</span>}
-      </h1>
-      <p class="hero__lede">{lede}</p>
+      <div class="hero__top">
+        <div class="hero__identity">
+          <Tag variant="ink">Historial electoral · {spanText}</Tag>
+          <h1 class="hero__title">
+            <span class="hero__acronym">{party.acronym}</span>
+            {party.name.toLowerCase() !== party.acronym.toLowerCase() && <span class="hero__name">{party.name}</span>}
+          </h1>
+          <p class="hero__lede">{lede}</p>
+        </div>
+
+        {latestApp && (
+          <div class="hero__latest">
+            {latestApp.historyEntry ? (
+              <>
+                <a class="hero__action hero__action--primary" href={latestApp.historyEntry.ctx.routes.party(latestApp.historyEntry.program.id)}>
+                  <span>{latestApp.historyEntry.program.hasProgram ? `Programa ${latestApp.shortLabel}` : `Ficha ${latestApp.shortLabel}`}</span>
+                  <Icon name="arrow-right" inline />
+                </a>
+                <a class="hero__action" href={latestApp.historyEntry.ctx.routes.results()}>Resultados {latestApp.shortLabel}</a>
+              </>
+            ) : (
+              <a class="hero__action hero__action--primary" href={latestApp.href}>
+                <span>Resultados {latestApp.shortLabel}</span>
+                <Icon name="arrow-right" inline />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
 
       <dl class="hero__kpis">
-        <div><dt>Convocatorias</dt><dd>{party.appearances.length}</dd></div>
-        <div><dt>Periodo</dt><dd>{spanText}</dd></div>
+        {latestApp && (latestApp.seats > 0 || latestApp.share > 0) && (
+          <div>
+            <dt>Última · {latestApp.shortLabel}{latestApp.seats > 0 && latestApp.share > 0 ? ` (${decimal(latestApp.share)} %)` : ''}</dt>
+            <dd>{latestApp.seats > 0 ? formatNumber(latestApp.seats) : `${decimal(latestApp.share)} %`}</dd>
+          </div>
+        )}
         {party.peakCongressSeats > 0 && (
-          <div><dt>Máximo Congreso</dt><dd>{party.peakCongressSeats} ({party.peakSeatsYear})</dd></div>
+          <div>
+            <dt>Máximo Congreso · {party.peakSeatsYear}</dt>
+            <dd>{party.peakCongressSeats}</dd>
+          </div>
         )}
         {party.peakShare > 0 && (
-          <div><dt>Mejor % voto</dt><dd>{decimal(party.peakShare)} %</dd></div>
+          <div>
+            <dt>Mejor % voto</dt>
+            <dd>{decimal(party.peakShare)} %</dd>
+          </div>
         )}
+        <div>
+          <dt>Convocatorias · {spanText}</dt>
+          <dd>{party.appearances.length}</dd>
+        </div>
       </dl>
     </div>
   </section>
 
-  <div class="container" data-party-timeline-root>
-    <SectionHeading title="Elección a elección">
-      <p>Solo las convocatorias en las que {party.acronym} presentó candidatura, de la más antigua a la más reciente.</p>
-    </SectionHeading>
-
-    {party.kinds.length > 1 && (
-      <div class="kind-filters" role="group" aria-label="Filtrar línea temporal por tipo de elección">
-        <button type="button" class="pill" data-tl-kind="all" aria-pressed="true">
-          Todas ({chronological.length})
+  <div class:list={['container', 'party-shell', hasTabs && 'party-shell--tabbed']} data-party-page>
+    {hasTabs && (
+      <nav class="view-tabs" role="tablist" aria-label={`Secciones de ${party.acronym}`}>
+        <button
+          type="button"
+          class="view-tab"
+          role="tab"
+          id="tab-resumen"
+          aria-controls="panel-resumen"
+          aria-selected="true"
+          data-view-tab="resumen"
+        >
+          Resumen
         </button>
-        {party.kinds.map((k) => (
-          <button type="button" class="pill" data-tl-kind={k} aria-pressed="false">
-            {KIND_LABELS[k]} ({chronological.filter((a) => a.kind === k).length})
+        <button
+          type="button"
+          class="view-tab"
+          role="tab"
+          id="tab-elecciones"
+          aria-controls="panel-elecciones"
+          aria-selected="false"
+          data-view-tab="elecciones"
+        >
+          Elecciones <span>{newestFirst.length}</span>
+        </button>
+        {analyzedNewest.length > 0 && (
+          <button
+            type="button"
+            class="view-tab"
+            role="tab"
+            id="tab-programas"
+            aria-controls="panel-programas"
+            aria-selected="false"
+            data-view-tab="programas"
+          >
+            Programas <span>{analyzedNewest.length}</span>
           </button>
-        ))}
-      </div>
+        )}
+        {congressStays.length > 0 && (
+          <button
+            type="button"
+            class="view-tab"
+            role="tab"
+            id="tab-congreso"
+            aria-controls="panel-congreso"
+            aria-selected="false"
+            data-view-tab="congreso"
+          >
+            Congreso <span>{formatNumber(congressTotal)}</span>
+          </button>
+        )}
+      </nav>
     )}
 
-    <ol class="timeline">
-      {chronological.map((app) => {
-        const he = app.historyEntry;
-        const seatsLabel =
-          app.kind === 'europeas'
-            ? 'Eurodiputados'
-            : app.kind === 'municipales'
-              ? 'Concejales'
-              : 'Escaños en el Congreso';
-        return (
-          <li class="stop" style={`--stop-color:${party.color}`} data-tl-stop={app.kind}>
-            <div class="stop__head">
-              <span class="stop__kind">{KIND_LABELS[app.kind]}</span>
-              <p class="stop__date">
-                {app.kind === 'generales' && <ElectionMark kind="generales" size={16} />}
-                {app.kind === 'municipales' && <ElectionMark kind="municipales" size={16} />}
-                <b>{app.shortLabel}</b>
-                <span>{formatLongDate(app.date)}</span>
-              </p>
-            </div>
+    {hasTabs && (
+      <section class="view-panel" role="tabpanel" id="panel-resumen" aria-labelledby="tab-resumen" data-view-panel="resumen">
 
-            <div class="stop__body">
-              {he && (he.program.acronym !== party.acronym || he.program.partyName !== party.name) && (
-                <p class="stop__as">Se presentó como <b>{he.program.acronym}</b> ({he.program.partyName}).</p>
-              )}
-
-              {app.municipalProgram && (
-                <>
-                  <p class="stop__as">Se presentó como <b>{app.municipalProgram.acronym}</b> ({app.municipalProgram.partyName}).</p>
-                  <div class="stop__prog">
-                    <p class="stop__kicker">Programa analizado</p>
-                    <h3 class="stop__program">{app.municipalProgram.name}</h3>
-                  </div>
-                </>
-              )}
-
-              {he?.program.hasProgram && (
-                <div class="stop__prog">
-                  <p class="stop__kicker">Programa analizado</p>
-                  <h3 class="stop__program">{he.program.programName}</h3>
+        {showComparison && (
+          <section class="compare" aria-labelledby="comparativa">
+            <SectionHeading title="Comparativa entre elecciones" headingId="comparativa">
+              <p>Evolución de {party.acronym} en las convocatorias en las que presentó candidatura.</p>
+            </SectionHeading>
+            <Panel class="metric metric--tabbed" data-chart-tabs>
+              {metrics.length > 1 && (
+                <div class="metric__tabs" role="tablist" aria-label="Indicador de la comparativa">
+                  {metrics.map((metric, index) => (
+                    <button
+                      type="button"
+                      class="pill"
+                      role="tab"
+                      id={`chart-tab-${metric.id}`}
+                      aria-controls={`chart-panel-${metric.id}`}
+                      aria-selected={index === 0 ? 'true' : 'false'}
+                      aria-pressed={index === 0 ? 'true' : 'false'}
+                      data-chart-tab={metric.id}
+                    >
+                      {metric.shortTitle}
+                    </button>
+                  ))}
                 </div>
               )}
-
-              {he?.jointList && (
-                <p class="stop__joint">
-                  Lista conjunta con{' '}
-                  {he.jointList.map((member, index) => (
-                    <>
-                      {index > 0 && (index === he.jointList!.length - 1 ? ' y ' : ', ')}
-                      <a href={he.ctx.routes.party(member.id)}>{member.acronym}</a>
-                    </>
-                  ))}
-                  .
-                </p>
-              )}
-
-              <dl class="stop__figures">
-                {(app.seats > 0 || app.kind === 'generales' || app.kind === 'europeas') && (
-                  <div>
-                    <dt>{seatsLabel}</dt>
-                    <dd>{formatNumber(app.seats)}</dd>
-                  </div>
-                )}
-                {app.share > 0 && (
-                  <div>
-                    <dt>% voto válido</dt>
-                    <dd>{decimal(app.share)} %</dd>
-                  </div>
-                )}
-                {app.votes > 0 && (
-                  <div>
-                    <dt>Votos</dt>
-                    <dd>{formatNumber(app.votes)}</dd>
-                  </div>
-                )}
-                {app.senateSeats > 0 && (
-                  <div>
-                    <dt>Senadores</dt>
-                    <dd>{app.senateSeats}</dd>
-                  </div>
-                )}
-                {app.hasProgram && (
-                  <div>
-                    <dt>Medidas</dt>
-                    <dd>{formatNumber(app.measureCount)}</dd>
-                  </div>
-                )}
-              </dl>
-
-              <div class="stop__links">
-                {he ? (
-                  <>
-                    <a class="stop__cta" href={he.ctx.routes.party(he.program.id)}>
-                      <span>{he.program.hasProgram || he.program.hasDocument ? 'Ver programa' : 'Ver ficha'}</span>
-                      <Icon name="arrow-right" inline />
-                    </a>
-                    {he.program.hasProgram && (
-                      <a class="stop__link" href={he.ctx.routes.measures(he.program.id)}>Medidas</a>
-                    )}
-                    <a class="stop__link" href={he.ctx.routes.results()}>Resultados</a>
-                  </>
-                ) : app.municipalProgram ? (
-                  <>
-                    <a class="stop__cta" href={app.municipalProgram.href}>
-                      <span>Ver programa</span>
-                      <Icon name="arrow-right" inline />
-                    </a>
-                    <a class="stop__link" href={app.municipalProgram.measuresHref}>Medidas</a>
-                    <a class="stop__link" href={app.href}>Resultados</a>
-                  </>
-                ) : (
-                  <a class="stop__cta" href={app.href}>
-                    <span>Ver resultados</span>
-                    <Icon name="arrow-right" inline />
-                  </a>
-                )}
-              </div>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-
-    {showComparison && (
-      <section class="compare" aria-labelledby="comparativa">
-        <SectionHeading title="Comparativa entre elecciones" headingId="comparativa">
-          <p>Evolución de {party.acronym} en las convocatorias en las que presentó candidatura.</p>
-        </SectionHeading>
-        <div class="metrics">
-          {metrics.map((metric) => (
-            <Panel class="metric">
-              <h3>{metric.title}</h3>
-              <p class="metric__scale">{metric.scale}</p>
-              <ol class="bars">
-                {metric.rows.map((row) => (
-                  <li class="bar-row">
-                    <span class="bar-row__label">{row.label}</span>
-                    <span class="bar-row__track">
-                      {row.value !== null && row.value > 0 && (
-                        <span
-                          class="bar-row__fill"
-                          style={`width:${Math.min(100, (row.value / metric.max) * 100)}%`}
-                        ></span>
-                      )}
-                      {metric.marker && (
-                        <span
-                          class="bar-row__marker"
-                          style={`left:${(metric.marker.value / metric.max) * 100}%`}
-                          aria-hidden="true"
-                        ></span>
-                      )}
-                    </span>
-                    <span class="bar-row__val">{row.text}</span>
-                  </li>
-                ))}
-              </ol>
+              {metrics.map((metric, index) => (
+                <div
+                  class="metric__pane"
+                  role={metrics.length > 1 ? 'tabpanel' : undefined}
+                  id={`chart-panel-${metric.id}`}
+                  aria-labelledby={metrics.length > 1 ? `chart-tab-${metric.id}` : undefined}
+                  data-chart-panel={metric.id}
+                  hidden={index !== 0}
+                >
+                  <h3>{metric.title}</h3>
+                  <p class="metric__scale">{metric.scale}</p>
+                  <ol class="bars">
+                    {metric.rows.map((row) => (
+                      <li class="bar-row">
+                        <span class="bar-row__label">{row.label}</span>
+                        <span class="bar-row__track">
+                          {row.value !== null && row.value > 0 && (
+                            <span
+                              class="bar-row__fill"
+                              style={`width:${Math.min(100, (row.value / metric.max) * 100)}%`}
+                            ></span>
+                          )}
+                          {metric.marker && (
+                            <span
+                              class="bar-row__marker"
+                              style={`left:${(metric.marker.value / metric.max) * 100}%`}
+                              aria-hidden="true"
+                            ></span>
+                          )}
+                        </span>
+                        <span class="bar-row__val">{row.text}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
             </Panel>
+          </section>
+        )}
+
+        {congressStays.length > 0 && (
+          <section class="congress-summary" aria-labelledby="resumen-congreso">
+            <SectionHeading title={`En el Congreso, ${congressSpan}`} headingId="resumen-congreso">
+              <p>
+                Resumen de las {formatNumber(congressTotal)} votaciones del Pleno en las que {party.acronym} tuvo diputados.
+                Compáralo con los demás partidos en <a href={routes.legislatures()}>Legislaturas</a>.
+              </p>
+            </SectionHeading>
+            <Panel class="metric">
+              <h3>Su voto, legislatura a legislatura</h3>
+              <p class="metric__scale">
+                El voto del partido es el que eligió la mayoría de sus diputados. «Dividido»: al menos dos diputados y una décima parte
+                votaron otra cosa. El programa es el de las elecciones que hicieron ese Congreso.
+              </p>
+              <div class="congress__table">
+                <table>
+                  <caption class="sr-only">Votaciones de {party.acronym} en el Pleno del Congreso por legislatura</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Legislatura</th>
+                      <th scope="col">Votaciones</th>
+                      <th scope="col">Sí</th>
+                      <th scope="col">No</th>
+                      <th scope="col">Abst.</th>
+                      <th scope="col">No votó</th>
+                      <th scope="col">Dividido</th>
+                      <th scope="col">Programa</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {congressStays.map(({ legislature, bloc, summary, programHref }) => (
+                      <tr>
+                        <th scope="row">
+                          <a href={routes.legislature(legislature.config.id)}>{legislature.config.roman} · {legislature.config.years}</a>
+                          {bloc.acronym !== party.acronym && <span class="congress__as">como {bloc.acronym}</span>}
+                        </th>
+                        <td>{formatNumber(summary.votes)}</td>
+                        <td>{percentOf(summary.si, summary.votes)} %</td>
+                        <td>{percentOf(summary.no, summary.votes)} %</td>
+                        <td>{percentOf(summary.abstencion, summary.votes)} %</td>
+                        <td>{percentOf(summary.ausente, summary.votes)} %</td>
+                        <td>{formatNumber(summary.divided)}</td>
+                        <td>{programHref ? <a href={programHref}>{bloc.inList ? `En la lista de ${bloc.inList}` : 'Ver'}</a> : '–'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div class="congress-summary__foot">
+                <button type="button" class="stop__cta" data-jump-tab="congreso">
+                  <span>Ver afinidad y {formatNumber(congressTotal)} votaciones</span>
+                  <Icon name="arrow-right" inline />
+                </button>
+              </div>
+            </Panel>
+          </section>
+        )}
+      </section>
+    )}
+
+    <section
+      class="view-panel"
+      role={hasTabs ? 'tabpanel' : undefined}
+      id="panel-elecciones"
+      aria-labelledby={hasTabs ? 'tab-elecciones' : undefined}
+      data-view-panel="elecciones"
+      hidden={hasTabs}
+      data-party-timeline-root
+      data-default-kind={defaultTimelineKind}
+      data-limit={TIMELINE_LIMIT}
+    >
+      <SectionHeading title="Elección a elección">
+        <p>Solo las convocatorias en las que {party.acronym} presentó candidatura, de la más reciente a la más antigua.</p>
+      </SectionHeading>
+
+      {party.kinds.length > 1 && (
+        <div class="kind-filters" role="group" aria-label="Filtrar línea temporal por tipo de elección">
+          <button
+            type="button"
+            class="pill"
+            data-tl-kind="all"
+            aria-pressed={defaultTimelineKind === 'all' ? 'true' : 'false'}
+          >
+            Todas ({newestFirst.length})
+          </button>
+          {party.kinds.map((k) => (
+            <button
+              type="button"
+              class="pill"
+              data-tl-kind={k}
+              aria-pressed={defaultTimelineKind === k ? 'true' : 'false'}
+            >
+              {KIND_LABELS[k]} ({newestFirst.filter((a) => a.kind === k).length})
+            </button>
           ))}
         </div>
+      )}
+
+      <ol class="timeline">
+        {newestFirst.map((app) => {
+          const he = app.historyEntry;
+          const hasAnalyzed = Boolean(he?.program.hasProgram || app.municipalProgram);
+          const seatsLabel = seatsLabelFor(app.kind);
+          return (
+            <li
+              class:list={['stop', !hasAnalyzed && 'stop--compact']}
+              style={`--stop-color:${party.color}`}
+              data-tl-stop={app.kind}
+            >
+              {hasAnalyzed ? (
+                <>
+                  <div class="stop__head">
+                    <span class="stop__kind">{KIND_LABELS[app.kind]}</span>
+                    <p class="stop__date">
+                      {app.kind === 'generales' && <ElectionMark kind="generales" size={16} />}
+                      {app.kind === 'municipales' && <ElectionMark kind="municipales" size={16} />}
+                      <b>{app.shortLabel}</b>
+                      <span>{formatLongDate(app.date)}</span>
+                    </p>
+                  </div>
+
+                  <div class="stop__body">
+                    {he && (he.program.acronym !== party.acronym || he.program.partyName !== party.name) && (
+                      <p class="stop__as">Se presentó como <b>{he.program.acronym}</b> ({he.program.partyName}).</p>
+                    )}
+
+                    {app.municipalProgram && (
+                      <>
+                        <p class="stop__as">Se presentó como <b>{app.municipalProgram.acronym}</b> ({app.municipalProgram.partyName}).</p>
+                        <div class="stop__prog">
+                          <p class="stop__kicker">Programa analizado</p>
+                          <h3 class="stop__program">{app.municipalProgram.name}</h3>
+                        </div>
+                      </>
+                    )}
+
+                    {he?.program.hasProgram && (
+                      <div class="stop__prog">
+                        <p class="stop__kicker">Programa analizado</p>
+                        <h3 class="stop__program">{he.program.programName}</h3>
+                      </div>
+                    )}
+
+                    {he?.jointList && (
+                      <p class="stop__joint">
+                        Lista conjunta con{' '}
+                        {he.jointList.map((member, index) => (
+                          <>
+                            {index > 0 && (index === he.jointList!.length - 1 ? ' y ' : ', ')}
+                            <a href={he.ctx.routes.party(member.id)}>{member.acronym}</a>
+                          </>
+                        ))}
+                        .
+                      </p>
+                    )}
+
+                    <dl class="stop__figures">
+                      {(app.seats > 0 || app.kind === 'generales' || app.kind === 'europeas') && (
+                        <div>
+                          <dt>{seatsLabel}</dt>
+                          <dd>{formatNumber(app.seats)}</dd>
+                        </div>
+                      )}
+                      {app.share > 0 && (
+                        <div>
+                          <dt>% voto válido</dt>
+                          <dd>{decimal(app.share)} %</dd>
+                        </div>
+                      )}
+                      {app.votes > 0 && (
+                        <div>
+                          <dt>Votos</dt>
+                          <dd>{formatNumber(app.votes)}</dd>
+                        </div>
+                      )}
+                      {app.senateSeats > 0 && (
+                        <div>
+                          <dt>Senadores</dt>
+                          <dd>{app.senateSeats}</dd>
+                        </div>
+                      )}
+                      {app.hasProgram && (
+                        <div>
+                          <dt>Medidas</dt>
+                          <dd>{formatNumber(app.measureCount)}</dd>
+                        </div>
+                      )}
+                    </dl>
+
+                    <div class="stop__links">
+                      {he ? (
+                        <>
+                          <a class="stop__cta" href={he.ctx.routes.party(he.program.id)}>
+                            <span>Ver programa</span>
+                            <Icon name="arrow-right" inline />
+                          </a>
+                          <a class="stop__link" href={he.ctx.routes.measures(he.program.id)}>Medidas</a>
+                          <a class="stop__link" href={he.ctx.routes.results()}>Resultados</a>
+                        </>
+                      ) : app.municipalProgram ? (
+                        <>
+                          <a class="stop__cta" href={app.municipalProgram.href}>
+                            <span>Ver programa</span>
+                            <Icon name="arrow-right" inline />
+                          </a>
+                          <a class="stop__link" href={app.municipalProgram.measuresHref}>Medidas</a>
+                          <a class="stop__link" href={app.href}>Resultados</a>
+                        </>
+                      ) : null}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div class="compact-row">
+                  <div class="compact-row__meta">
+                    <span class="stop__kind">{KIND_LABELS[app.kind]}</span>
+                    <p class="stop__date">
+                      {app.kind === 'generales' && <ElectionMark kind="generales" size={16} />}
+                      {app.kind === 'municipales' && <ElectionMark kind="municipales" size={16} />}
+                      <b>{app.shortLabel}</b>
+                      <span>{formatLongDate(app.date)}</span>
+                    </p>
+                  </div>
+                  <dl class="compact-row__stats">
+                    {(app.seats > 0 || app.kind === 'generales' || app.kind === 'europeas') && (
+                      <div>
+                        <dt>{seatsLabel}</dt>
+                        <dd>{formatNumber(app.seats)}</dd>
+                      </div>
+                    )}
+                    {app.share > 0 && (
+                      <div>
+                        <dt>% voto</dt>
+                        <dd>{decimal(app.share)} %</dd>
+                      </div>
+                    )}
+                    {app.votes > 0 && (
+                      <div>
+                        <dt>Votos</dt>
+                        <dd>{formatNumber(app.votes)}</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <div class="compact-row__action">
+                    <a class="stop__link" href={he ? he.ctx.routes.party(he.program.id) : app.href}>
+                      <span>{he ? 'Ver ficha' : 'Ver resultados'}</span>
+                      <Icon name="arrow-right" inline />
+                    </a>
+                  </div>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+
+      <div class="timeline-more-wrap" data-tl-more-wrap hidden>
+        <button type="button" class="pill timeline-more" data-tl-more>
+          Ver más convocatorias
+        </button>
+      </div>
+    </section>
+
+    {hasTabs && analyzedNewest.length > 0 && (
+      <section
+        class="view-panel"
+        role="tabpanel"
+        id="panel-programas"
+        aria-labelledby="tab-programas"
+        data-view-panel="programas"
+        hidden
+      >
+        <SectionHeading title="Programas analizados">
+          <p>{analyzedNewest.length} {analyzedNewest.length === 1 ? 'convocatoria con programa analizado' : 'convocatorias con programa analizado'} medida a medida, de la más reciente a la más antigua.</p>
+        </SectionHeading>
+
+        <ol class="timeline">
+          {analyzedNewest.map((app) => {
+            const he = app.historyEntry;
+            return (
+              <li class="stop" style={`--stop-color:${party.color}`}>
+                <div class="stop__head">
+                  <span class="stop__kind">{KIND_LABELS[app.kind]}</span>
+                  <p class="stop__date">
+                    {app.kind === 'generales' && <ElectionMark kind="generales" size={16} />}
+                    {app.kind === 'municipales' && <ElectionMark kind="municipales" size={16} />}
+                    <b>{app.shortLabel}</b>
+                    <span>{formatLongDate(app.date)}</span>
+                  </p>
+                </div>
+                <div class="stop__body">
+                  {he && (he.program.acronym !== party.acronym || he.program.partyName !== party.name) && (
+                    <p class="stop__as">Se presentó como <b>{he.program.acronym}</b> ({he.program.partyName}).</p>
+                  )}
+                  {app.municipalProgram && (
+                    <>
+                      <p class="stop__as">Se presentó como <b>{app.municipalProgram.acronym}</b> ({app.municipalProgram.partyName}).</p>
+                      <div class="stop__prog">
+                        <p class="stop__kicker">Programa analizado</p>
+                        <h3 class="stop__program">{app.municipalProgram.name}</h3>
+                      </div>
+                    </>
+                  )}
+                  {he?.program.hasProgram && (
+                    <div class="stop__prog">
+                      <p class="stop__kicker">Programa analizado</p>
+                      <h3 class="stop__program">{he.program.programName}</h3>
+                    </div>
+                  )}
+                  <dl class="stop__figures">
+                    {app.hasProgram && (
+                      <div>
+                        <dt>Medidas</dt>
+                        <dd>{formatNumber(app.measureCount)}</dd>
+                      </div>
+                    )}
+                    {(app.seats > 0 || app.kind === 'generales' || app.kind === 'europeas') && (
+                      <div>
+                        <dt>{seatsLabelFor(app.kind)}</dt>
+                        <dd>{formatNumber(app.seats)}</dd>
+                      </div>
+                    )}
+                    {app.share > 0 && (
+                      <div>
+                        <dt>% voto válido</dt>
+                        <dd>{decimal(app.share)} %</dd>
+                      </div>
+                    )}
+                  </dl>
+                  <div class="stop__links">
+                    {he ? (
+                      <>
+                        <a class="stop__cta" href={he.ctx.routes.party(he.program.id)}>
+                          <span>Ver programa</span>
+                          <Icon name="arrow-right" inline />
+                        </a>
+                        <a class="stop__link" href={he.ctx.routes.measures(he.program.id)}>Medidas</a>
+                        <a class="stop__link" href={he.ctx.routes.results()}>Resultados</a>
+                      </>
+                    ) : app.municipalProgram ? (
+                      <>
+                        <a class="stop__cta" href={app.municipalProgram.href}>
+                          <span>Ver programa</span>
+                          <Icon name="arrow-right" inline />
+                        </a>
+                        <a class="stop__link" href={app.municipalProgram.measuresHref}>Medidas</a>
+                        <a class="stop__link" href={app.href}>Resultados</a>
+                      </>
+                    ) : null}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </section>
     )}
 
     {congressStays.length > 0 && (
-      <section class="congress" id="votaciones" aria-labelledby="votaciones-titulo">
+      <section
+        class="view-panel congress"
+        id="votaciones"
+        role={hasTabs ? 'tabpanel' : undefined}
+        aria-labelledby={hasTabs ? 'tab-congreso' : 'votaciones-titulo'}
+        data-view-panel="congreso"
+        hidden={hasTabs}
+      >
         <SectionHeading title={`En el Congreso, ${congressSpan}`} headingId="votaciones-titulo">
           <p>
-            Lo que votó {party.acronym} en las {formatNumber(congressTotal)} votaciones del Pleno en las que tuvo diputados, legislatura a
-            legislatura. Compáralo con los demás partidos en <a href={routes.legislatures()}>Legislaturas</a>.
+            Lo que votó {party.acronym} en las {formatNumber(congressTotal)} votaciones del Pleno en las que tuvo diputados.
+            Compáralo con los demás partidos en <a href={routes.legislatures()}>Legislaturas</a>.
           </p>
         </SectionHeading>
-
-        <Panel class="metric">
-          <h3>Su voto, legislatura a legislatura</h3>
-          <p class="metric__scale">
-            El voto del partido es el que eligió la mayoría de sus diputados. «Dividido»: al menos dos diputados y una décima parte
-            votaron otra cosa. El programa es el de las elecciones que hicieron ese Congreso.
-          </p>
-          <div class="congress__table">
-            <table>
-              <caption class="sr-only">Votaciones de {party.acronym} en el Pleno del Congreso por legislatura</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Legislatura</th>
-                  <th scope="col">Votaciones</th>
-                  <th scope="col">Sí</th>
-                  <th scope="col">No</th>
-                  <th scope="col">Abst.</th>
-                  <th scope="col">No votó</th>
-                  <th scope="col">Dividido</th>
-                  <th scope="col">Programa</th>
-                </tr>
-              </thead>
-              <tbody>
-                {congressStays.map(({ legislature, bloc, summary, programHref }) => (
-                  <tr>
-                    <th scope="row">
-                      <a href={routes.legislature(legislature.config.id)}>{legislature.config.roman} · {legislature.config.years}</a>
-                      {bloc.acronym !== party.acronym && <span class="congress__as">como {bloc.acronym}</span>}
-                    </th>
-                    <td>{formatNumber(summary.votes)}</td>
-                    <td>{percentOf(summary.si, summary.votes)} %</td>
-                    <td>{percentOf(summary.no, summary.votes)} %</td>
-                    <td>{percentOf(summary.abstencion, summary.votes)} %</td>
-                    <td>{percentOf(summary.ausente, summary.votes)} %</td>
-                    <td>{formatNumber(summary.divided)}</td>
-                    <td>{programHref ? <a href={programHref}>{bloc.inList ? `En la lista de ${bloc.inList}` : 'Ver'}</a> : '–'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
 
         <Panel class="metric congress__partners">
           <h3>Con quién votó lo mismo</h3>
@@ -520,27 +846,118 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
 </BaseLayout>
 
 <script>
-  const partnerButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-partners]')];
-  const partnerLists = [...document.querySelectorAll<HTMLElement>('[data-partners-list]')];
-  for (const button of partnerButtons) {
-    button.addEventListener('click', () => {
-      for (const other of partnerButtons) other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
-      for (const list of partnerLists) list.hidden = list.dataset.partnersList !== button.dataset.partners;
-    });
-  }
+  const shell = document.querySelector<HTMLElement>('[data-party-page]');
+  if (shell) {
+    // 1. Top-level view tabs (with hash support, including #votaciones -> congreso).
+    const viewTabs = [...shell.querySelectorAll<HTMLButtonElement>('[data-view-tab]')];
+    const viewPanels = [...shell.querySelectorAll<HTMLElement>('[data-view-panel]')];
+    const validViews = new Set(viewTabs.map((t) => t.dataset.viewTab!));
 
-  const root = document.querySelector<HTMLElement>('[data-party-timeline-root]');
-  if (root) {
-    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-tl-kind]')];
-    const stops = [...root.querySelectorAll<HTMLElement>('[data-tl-stop]')];
-    for (const btn of btns) {
-      btn.addEventListener('click', () => {
-        const selected = btn.dataset.tlKind ?? 'all';
-        for (const other of btns) other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
-        for (const stop of stops) {
-          stop.hidden = selected !== 'all' && stop.dataset.tlStop !== selected;
+    const activateView = (view: string, updateHash = false) => {
+      if (!validViews.has(view)) return;
+      for (const tab of viewTabs) {
+        tab.setAttribute('aria-selected', tab.dataset.viewTab === view ? 'true' : 'false');
+      }
+      for (const panel of viewPanels) {
+        panel.hidden = panel.dataset.viewPanel !== view;
+      }
+      if (updateHash) {
+        const nextHash = view === 'resumen' ? '' : `#${view}`;
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
         }
+      }
+    };
+
+    const viewFromHash = () => {
+      const raw = window.location.hash.replace(/^#/, '');
+      if (raw === 'votaciones' || raw === 'votaciones-lista') return 'congreso';
+      if (validViews.has(raw)) return raw;
+      return 'resumen';
+    };
+
+    if (viewTabs.length > 0) {
+      activateView(viewFromHash(), false);
+      for (const tab of viewTabs) {
+        tab.addEventListener('click', () => activateView(tab.dataset.viewTab!, true));
+      }
+      for (const jump of shell.querySelectorAll<HTMLButtonElement>('[data-jump-tab]')) {
+        jump.addEventListener('click', () => {
+          const target = jump.dataset.jumpTab!;
+          activateView(target, true);
+          shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      window.addEventListener('hashchange', () => activateView(viewFromHash(), false));
+    }
+
+    // 2. Tabbed comparative chart panel.
+    const chartRoot = shell.querySelector<HTMLElement>('[data-chart-tabs]');
+    if (chartRoot) {
+      const chartButtons = [...chartRoot.querySelectorAll<HTMLButtonElement>('[data-chart-tab]')];
+      const chartPanes = [...chartRoot.querySelectorAll<HTMLElement>('[data-chart-panel]')];
+      for (const btn of chartButtons) {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.chartTab!;
+          for (const other of chartButtons) {
+            const on = other === btn;
+            other.setAttribute('aria-selected', on ? 'true' : 'false');
+            other.setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
+          for (const pane of chartPanes) {
+            pane.hidden = pane.dataset.chartPanel !== id;
+          }
+        });
+      }
+    }
+
+    // 3. Legislature alignment tabs.
+    const partnerButtons = [...shell.querySelectorAll<HTMLButtonElement>('[data-partners]')];
+    const partnerLists = [...shell.querySelectorAll<HTMLElement>('[data-partners-list]')];
+    for (const button of partnerButtons) {
+      button.addEventListener('click', () => {
+        for (const other of partnerButtons) other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+        for (const list of partnerLists) list.hidden = list.dataset.partnersList !== button.dataset.partners;
       });
+    }
+
+    // 4. Election timeline filtering + progressive expansion.
+    const tlRoot = shell.querySelector<HTMLElement>('[data-party-timeline-root]');
+    if (tlRoot) {
+      const btns = [...tlRoot.querySelectorAll<HTMLButtonElement>('[data-tl-kind]')];
+      const stops = [...tlRoot.querySelectorAll<HTMLElement>('[data-tl-stop]')];
+      const moreWrap = tlRoot.querySelector<HTMLElement>('[data-tl-more-wrap]');
+      const moreBtn = tlRoot.querySelector<HTMLButtonElement>('[data-tl-more]');
+      const limit = Number(tlRoot.dataset.limit ?? '10');
+      let selected = tlRoot.dataset.defaultKind ?? 'all';
+      let expanded = false;
+
+      const applyTimeline = () => {
+        const matching = stops.filter((stop) => selected === 'all' || stop.dataset.tlStop === selected);
+        const visibleSet = new Set(expanded ? matching : matching.slice(0, limit));
+        for (const stop of stops) {
+          stop.hidden = !visibleSet.has(stop);
+        }
+        const remaining = matching.length - visibleSet.size;
+        if (moreWrap && moreBtn) {
+          moreWrap.hidden = remaining <= 0;
+          moreBtn.textContent = `Ver ${remaining} ${remaining === 1 ? 'convocatoria' : 'convocatorias'} más`;
+        }
+      };
+
+      for (const btn of btns) {
+        btn.addEventListener('click', () => {
+          selected = btn.dataset.tlKind ?? 'all';
+          expanded = false;
+          for (const other of btns) other.setAttribute('aria-pressed', other === btn ? 'true' : 'false');
+          applyTimeline();
+        });
+      }
+      moreBtn?.addEventListener('click', () => {
+        expanded = true;
+        applyTimeline();
+      });
+      applyTimeline();
     }
   }
 </script>
@@ -550,24 +967,145 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
   .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--color-ink-muted); }
   .crumbs a { color: var(--color-ink); }
 
-  .hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 28px 0 36px; }
-  .hero__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: var(--space-3) 0; line-height: 0.9; }
-  .hero__acronym { font-family: var(--font-display); font-size: clamp(3.25rem, 10cqi, 7rem); font-weight: 900; text-transform: uppercase; }
-  .hero__name { font-family: var(--font-body); font-size: clamp(1.2rem, 2.4vw, 1.75rem); font-weight: 700; color: var(--color-ink-muted); text-transform: none; }
-  .hero__lede { margin: 0; max-width: 64ch; font-size: 1.125rem; font-weight: 600; }
-
-  .hero__kpis {
+  .hero { border-bottom: var(--border-thick) solid var(--color-ink); padding: 24px 0 28px; }
+  .hero--tabbed { border-bottom: 0; padding-bottom: 20px; }
+  .hero__inner { display: grid; gap: 20px; }
+  .hero__top {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3) 0;
-    margin: var(--space-5) 0 0;
-    border-top: var(--border-fine) solid var(--color-ink);
-    border-bottom: var(--border-fine) solid var(--color-ink);
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
   }
-  .hero__kpis > div { display: flex; flex-direction: column-reverse; gap: 3px; padding: var(--space-3) var(--space-5) var(--space-3) 0; }
-  .hero__kpis > div + div { padding-left: var(--space-5); border-left: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper)); }
-  .hero__kpis dt { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); }
-  .hero__kpis dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.65rem, 2.8vw, 2.3rem); font-weight: 900; line-height: 0.95; font-variant-numeric: tabular-nums; }
+  .hero__identity { flex: 1 1 340px; min-width: 0; }
+  .hero__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin: 12px 0 8px; line-height: 0.9; }
+  .hero__acronym { font-family: var(--font-display); font-size: clamp(3rem, 8cqi, 5.5rem); font-weight: 900; text-transform: uppercase; }
+  .hero__name { font-family: var(--font-body); font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 600; color: var(--color-ink-muted); text-transform: none; }
+  .hero__lede { margin: 0; max-width: 58ch; font-size: var(--text-md); font-weight: 500; line-height: 1.45; color: var(--color-ink); }
+
+  .hero__latest {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 auto;
+  }
+  .hero__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hero__action--primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .hero__action:hover,
+  .hero__action:focus-visible {
+    background: var(--color-highlight);
+    color: var(--color-on-highlight);
+    outline: none;
+  }
+
+  /* Crisp 4-cell hairline grid: 4x1 on desktop, 2x2 on mobile (no orphan cells or hanging dividers) */
+  .hero__kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: color-mix(in srgb, var(--color-ink) 18%, var(--color-paper));
+    border-top: 4px solid var(--stop-color, var(--color-ink));
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 18%, var(--color-paper));
+  }
+  .hero__kpis > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 16px 20px;
+    background: var(--color-paper);
+  }
+  .hero__kpis > div:first-child { padding-left: 0; }
+  .hero__kpis dt { font-size: var(--text-xs); font-weight: 600; color: var(--color-ink-muted); line-height: 1.3; }
+  .hero__kpis dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    font-weight: 900;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .party-shell { padding-top: var(--space-5); }
+  .party-shell--tabbed { padding-top: 0; }
+
+  /* Single-row editorial underline tabs: scrolls horizontally on narrow screens instead of breaking into 2 rows */
+  .view-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 20%, var(--color-paper));
+  }
+  .view-tabs::-webkit-scrollbar { display: none; }
+  .view-tab {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--color-ink-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    margin-bottom: -1px;
+  }
+  .view-tab span { font-size: var(--text-xs); font-weight: 500; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  .view-tab:hover,
+  .view-tab:focus-visible {
+    color: var(--color-ink);
+    border-bottom-color: color-mix(in srgb, var(--color-ink) 35%, var(--color-paper));
+    outline: none;
+  }
+  .view-tab[aria-selected='true'] {
+    color: var(--color-ink);
+    font-weight: 800;
+    border-bottom-color: var(--color-accent, var(--color-ink));
+  }
+  .view-tab[aria-selected='true'] span { opacity: 1; font-weight: 700; }
+
+  .view-panel[hidden] { display: none; }
+  .view-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); min-width: 0; }
+  .view-panel > * { min-width: 0; }
+  .view-panel :global(.section-heading) { margin: var(--space-2) 0 var(--space-4); max-width: 100%; }
+  .view-panel :global(.section-heading h2) { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+  .view-panel > :first-child :global(.section-heading),
+  .view-panel > :global(.section-heading:first-child) { margin-top: 0; }
+
+  @media (max-width: 720px) {
+    .hero__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero__kpis > div { padding: 12px 16px; }
+    .hero__kpis > div:nth-child(odd) { padding-left: 0; }
+    .view-tabs { gap: 16px; }
+    .view-tab { font-size: var(--text-xs); gap: 4px; }
+  }
 
   .kind-filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
   .pill {
@@ -602,6 +1140,37 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
     padding: var(--space-4);
   }
   .stop[hidden] { display: none; }
+
+  /* Compact row for results-only elections */
+  .stop--compact {
+    grid-column: 1 / -1;
+    border: var(--border-fine) solid var(--color-ink);
+    border-left: 6px solid var(--stop-color);
+    padding: var(--space-3) var(--space-4);
+  }
+  .compact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .compact-row__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 220px; }
+  .compact-row__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .compact-row__stats > div { display: flex; align-items: baseline; gap: 6px; }
+  .compact-row__stats dt { font-size: 0.75rem; font-weight: 700; color: var(--color-ink-muted); }
+  .compact-row__stats dd { margin: 0; font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; line-height: 1; }
+  .compact-row__action a { display: inline-flex; align-items: center; gap: 5px; }
+
+  .timeline-more-wrap { display: flex; justify-content: center; margin-top: var(--space-2); }
+  .timeline-more-wrap[hidden] { display: none; }
+
   .stop__head {
     display: flex;
     flex-wrap: wrap;
@@ -651,17 +1220,20 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
     border: var(--border-fine) solid var(--color-ink);
     background: var(--color-ink);
     color: var(--color-paper);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
     font-weight: 800;
     text-decoration: none;
+    cursor: pointer;
   }
   .stop__cta:hover,
-  .stop__cta:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .stop__cta:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
   .stop__link { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
   .stop__link:hover,
   .stop__link:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); text-decoration: none; }
 
-  .metrics { display: grid; gap: var(--space-4); }
+  .metric__tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .metric__pane[hidden] { display: none; }
   .metric h3 { margin: 0 0 4px; font-size: 1.5rem; }
   .metric__scale { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-ink-muted); }
   .bars { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -672,20 +1244,26 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
   .bar-row__marker { position: absolute; top: -4px; bottom: -4px; width: 2.5px; background: var(--color-ink); }
   .bar-row__val { font-weight: 700; text-align: right; }
 
-  .congress { display: grid; gap: var(--space-4); }
+  .congress,
+  .congress-summary { display: grid; gap: var(--space-4); }
   .congress__as { display: block; font-size: 0.75rem; font-weight: 700; color: var(--color-ink-muted); }
   .congress__periods { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
   .congress .bars[hidden] { display: none; }
   .congress__table { overflow-x: auto; }
+  .congress-summary table,
   .congress table { width: 100%; border-collapse: collapse; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+  .congress-summary th,
+  .congress-summary td,
   .congress th,
-  .congress td { padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 25%, var(--color-paper)); text-align: right; }
+  .congress td { padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 25%, var(--color-paper)); text-align: right; white-space: nowrap; }
+  .congress-summary th:first-child,
   .congress th:first-child { text-align: left; }
+  .congress-summary thead th,
   .congress thead th { border-bottom: var(--border-fine) solid var(--color-ink); font-weight: 800; }
-  .congress__total th,
-  .congress__total td { font-weight: 900; border-top: var(--border-fine) solid var(--color-ink); }
+  .congress-summary a,
   .congress a { color: var(--color-ink); font-weight: 700; }
-  .congress__list-title { margin: var(--space-6) 0 var(--space-3); font-size: 1.5rem; }
+  .congress-summary__foot { margin-top: var(--space-4); }
+  .congress__list-title { margin: var(--space-4) 0 0; font-size: 1.5rem; }
 
   .note { margin: var(--space-7) 0 var(--space-8); max-width: 72ch; padding-left: 12px; border-left: var(--border-thick) solid var(--color-ink); font-size: var(--text-sm); }
   .note a { color: var(--color-ink); font-weight: 700; }
@@ -693,5 +1271,6 @@ const partyTitle = party.name.toLowerCase() !== party.acronym.toLowerCase() ? `$
   @media (max-width: 640px) {
     .bar-row { grid-template-columns: 74px minmax(0, 1fr); }
     .bar-row__val { grid-column: 1 / -1; text-align: left; }
+    .view-tab { padding: var(--space-2) var(--space-3); font-size: var(--text-xs); }
   }
 </style>

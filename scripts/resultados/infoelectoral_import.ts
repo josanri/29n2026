@@ -146,17 +146,22 @@ function slug(text: string): string {
 
 function familyOf(label: string, year: number): string | null {
   const s = asciiUpper(label).replace(/\./g, '');
-  if (s === 'PSOE' || s.startsWith('PSOE-') || s.startsWith('PSC') || s.endsWith('-PSOE') || s.startsWith('PSE-EE') || s.startsWith('PSOE ') || s === 'PSOE-PROGR') return 'psoe';
-  if (s === 'PP' || s.startsWith('PP-') || s === 'UPN-PP' || s === 'AP' || s === 'AP-PDP' || s === 'AP-PDP-PL' || s === 'AP-PDP-UL' || s === 'CP' || s === 'CD' || s.startsWith('AP-') || s === 'PP-PAR' || s === 'PP-EU' || s === 'PP-FORO' || s === 'PP-PAR') return 'pp';
+  if (s === 'PSOE' || s.startsWith('PSOE-') || s.startsWith('PSC') || s.endsWith('-PSOE') || s.startsWith('PSE-EE') || s.startsWith('PSOE ') || s.endsWith('/PSOE') || s === 'PSOE-PROGR') return 'psoe';
+  // Before 1989, «PP» is the Partido Proverista, not the Partido Popular.
+  if ((s === 'PP' && year >= 1989) || s.startsWith('PP-') || s === 'UPN-PP' || s === 'AP' || s === 'AP-PDP' || s === 'AP-PDP-PL' || s === 'AP-PDP-UL' || s === 'CP' || s === 'CD' || s.startsWith('AP-') || s === 'PP-PAR' || s === 'PP-EU' || s === 'PP-FORO' || s === 'PP-PAR') return 'pp';
   if (s === 'UCD' || s.startsWith('UCD-')) return 'ucd';
   if (s === 'CDS') return 'cds';
-  if (s === 'PCE' || s === 'PCE-PSUC' || s === 'PSUC' || s === 'PCE-EPK') return year <= 1982 ? 'pce' : 'iu';
-  if (s === 'IU' || s.startsWith('IU-') || s === 'I.U.' || s === 'IU-IC' || s === 'ICV-EUIA' || s === 'EUIA' || s === 'IU-LV' || s === 'IC-V' || s === 'LA IZQUIERDA PLURAL') return year === 2015 ? 'iu' : 'iu';
+  // The regional federations of the PCE run their own Senate lists: PCA-PCE, PCE-PCG, PCG-PCE, PCE-PV, PCPV.
+  if (s === 'PCE' || s === 'PCE-PSUC' || s === 'PSUC' || s === 'PCE-EPK' || /^PC[A-Z]+-PCE$/.test(s) || /^PCE-(PCG|PV)$/.test(s) || s === 'PCPV') return year <= 1982 ? 'pce' : 'iu';
+  if (s === 'IU' || s.startsWith('IU-') || /^IU[A-Z]+-/.test(s) || s === 'I.U.' || s === 'IU-IC' || s === 'ICV-EUIA' || s === 'EUIA' || s === 'IU-LV' || s === 'IC-V' || s === 'LA IZQUIERDA PLURAL') return year === 2015 ? 'iu' : 'iu';
+  // The regional federations of IU run their own Senate lists. The Congress files put them all under «IU».
+  const IU_FEDERATIONS = ['IUCL', 'IUC', 'IUCYL', 'IU CYL', 'IZQUIERDA-EZKERRA', 'EUIB', 'EU-PV', 'EU-V', 'EU-UG', 'UG-EU', 'IC'];
+  if (year >= 1986 && (IU_FEDERATIONS.includes(s) || s.startsWith('EUPV'))) return 'iu';
   if (s.startsWith('PODEMOS') || s.startsWith('EN COM') || s.startsWith('ECP') || s.startsWith('EN MAREA') || s.startsWith('UNIDAS PODEMOS') || s.startsWith('COMPROMIS-PODEMOS')) return 'unidas-podemos';
   if (s.startsWith('SUMAR')) return 'sumar';
   if (s === 'VOX') return 'vox';
   if (s === 'CS' || s === "C'S" || s.startsWith('CIUDADANOS')) return 'cs';
-  if (s === 'UPYD' || s === 'UP Y D') return 'upyd';
+  if (s === 'UPYD' || s === 'UP Y D' || (s === 'UPD' && year >= 2008)) return 'upyd';
   if (s === 'CIU' || s === 'PDPC' || s === 'PDC' || s === 'UC-DCC') return 'ciu';
   if (s === 'DL' || s === 'CDC') return 'cdc';
   if (s.startsWith('JXCAT') || s.startsWith('JUNTS')) return 'junts';
@@ -533,7 +538,10 @@ async function processGeneralElections(): Promise<void> {
         true,
       );
 
-      writeJson(join(dataDir, 'presencia.json'), { comunidadPorProvincia: COMUNIDAD_POR_PROVINCIA, partidos: {} }, true);
+      // Keep the parties of an earlier run: the `presencia` step fills them from the results.
+      const presencePath = join(dataDir, 'presencia.json');
+      const previousPresence = existsSync(presencePath) ? JSON.parse(readFileSync(presencePath, 'utf8').replace(/^\uFEFF/, '')).partidos : {};
+      writeJson(presencePath, { comunidadPorProvincia: COMUNIDAD_POR_PROVINCIA, partidos: previousPresence ?? {} }, true);
 
       const constituencySeats: Record<string, number> = {};
       for (const a of areas) constituencySeats[a.code] = a.seats;
@@ -1038,6 +1046,119 @@ async function processCabildos(): Promise<void> {
 }
 
 // ---------------------------------------------------------------------------
+// 4b. PRESENCIA (1977–2011): where each party with a program page ran, from the official results
+// ---------------------------------------------------------------------------
+
+/** Elections without an official list of candidacies: from 2015 on, `presencia.json` comes from the proclamations. */
+const PRESENCE_FROM_RESULTS = GENERAL_ELECTIONS.filter((meta) => meta.year <= 2011);
+
+/** Province codes where each results party got votes in one chamber, read from the Infoelectoral files. */
+async function provincesWithVotes(ym: string, year: number, senate: boolean): Promise<Map<string, Set<string>>> {
+  const byParty = new Map<string, Set<string>>();
+  const zipPath = join(DESCARGAS, `PROV_${senate ? '03' : '02'}_${ym}_1.zip`);
+  if (!existsSync(zipPath)) return byParty;
+  const add = (label: string, code: string) => {
+    const { id } = partyInfo(familyOf(label, year), label, year);
+    if (!byParty.has(id)) byParty.set(id, new Set());
+    byParty.get(id)!.add(code);
+  };
+  const rows = await readInfoelectoralXlsxRows(zipPath);
+  const hdrRow = findHeaderRow(rows);
+  const hdr = rows.get(hdrRow)!;
+  const cols = detectColumns(hdr);
+  const labelRow = rows.get(hdrRow - 1) ?? new Map<number, string>();
+  // Congress: one (Votos, Diputados) pair per party, with the label on the row above.
+  // Senate: one column per candidate, with the party acronym in the header row.
+  const partyCols: { col: number; label: string }[] = [];
+  for (const [c, h] of [...hdr.entries()].sort((a, b) => a[0] - b[0])) {
+    if (c < cols.firstPartyCol) continue;
+    if (senate) {
+      if (h.trim()) partyCols.push({ col: c, label: h.trim() });
+    } else if (asciiUpper(h) === 'VOTOS') {
+      const label = (labelRow.get(c) ?? labelRow.get(c + 1) ?? '').trim();
+      if (label) partyCols.push({ col: c, label });
+    }
+  }
+  for (const [r, row] of rows) {
+    if (r <= hdrRow) continue;
+    const rawProv = (row.get(cols.provCode) ?? '').trim();
+    if (!/^\d+$/.test(rawProv)) continue;
+    const code = rawProv.padStart(2, '0');
+    for (const pc of partyCols) {
+      if (num(row.get(pc.col)) > 0) add(pc.label, code);
+    }
+  }
+  // From 1986 on, the provincial Senate file has only totals: the candidates are in the municipal file.
+  const municipalZip = join(DESCARGAS, `03_${ym}_1.zip`);
+  if (senate && partyCols.length === 0 && existsSync(municipalZip)) {
+    let mHdrRow = 0;
+    let mCols: ColMap | null = null;
+    const labels = new Map<number, string>();
+    await streamInfoelectoralXlsx(municipalZip, (rowNum, cells) => {
+      if (mHdrRow === 0) {
+        if ([...cells.values()].some((val) => asciiUpper(val).includes('CODIGO DE PROVINCIA'))) {
+          mHdrRow = rowNum;
+          mCols = detectColumns(cells);
+          for (const [c, label] of cells) if (c >= mCols.firstPartyCol && label.trim()) labels.set(c, label.trim());
+        }
+        return;
+      }
+      const rawProv = (cells.get(mCols!.provCode) ?? '').trim();
+      if (!/^\d+$/.test(rawProv)) return;
+      const code = rawProv.padStart(2, '0');
+      for (const [c, label] of labels) if (num(cells.get(c)) > 0) add(label, code);
+    });
+  }
+  return byParty;
+}
+
+async function processPresence(): Promise<void> {
+  console.log('\n[4b] Filling presencia.json of 1977–2011 from the provincial results...');
+  for (const meta of PRESENCE_FROM_RESULTS) {
+    const dataDir = join(ROOT, 'src', 'data', ...meta.id.split('/'));
+    const presencePath = join(dataDir, 'presencia.json');
+    const programsDir = join(dataDir, 'programas');
+    if (!existsSync(presencePath) || !existsSync(programsDir)) continue;
+
+    const congress = await provincesWithVotes(meta.ym, meta.year, false);
+    const senate = await provincesWithVotes(meta.ym, meta.year, true);
+    if (congress.size === 0) {
+      console.warn(`  ${meta.id}: no Congress results file, skipped`);
+      continue;
+    }
+
+    const presence = JSON.parse(readFileSync(presencePath, 'utf8').replace(/^\uFEFF/, '')) as {
+      comunidadPorProvincia: Record<string, string>;
+      partidos: Record<string, unknown>;
+    };
+    const partidos: Record<string, { ambito: 'estatal' | 'autonomico'; comunidades: string[]; congreso: string[]; senado: string[] }> = {};
+    const programFiles = readdirSync(programsDir).filter((name) => name.endsWith('.json')).sort();
+    for (const name of programFiles) {
+      const program = JSON.parse(readFileSync(join(programsDir, name), 'utf8').replace(/^\uFEFF/, '')) as {
+        id: string;
+        comunidad?: string;
+        resultados?: string[];
+      };
+      const resultsIds = program.resultados ?? [program.id];
+      const union = (source: Map<string, Set<string>>) =>
+        [...new Set(resultsIds.flatMap((id) => [...(source.get(id) ?? [])]))].sort();
+      const congreso = union(congress);
+      const senado = union(senate);
+      if (congreso.length === 0 && senado.length === 0) {
+        console.warn(`  ${meta.id}: ${program.id} got no votes in any province`);
+        continue;
+      }
+      const comunidades = [...new Set([...congreso, ...senado].map((code) => presence.comunidadPorProvincia[code]).filter(Boolean))];
+      partidos[program.id] = { ambito: program.comunidad ? 'autonomico' : 'estatal', comunidades, congreso, senado };
+    }
+
+    writeJson(presencePath, { comunidadPorProvincia: presence.comunidadPorProvincia, partidos }, true);
+    const summary = Object.entries(partidos).map(([id, p]) => `${id} ${p.congreso.length}/${p.senado.length}`).join(' · ');
+    console.log(`  ${meta.id}: ${summary}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 5. SENADO (`PROV_03_*`, 1977–2023)
 // ---------------------------------------------------------------------------
 
@@ -1270,8 +1391,10 @@ async function main(): Promise<void> {
   if (!ONLY_ARG || ONLY_ARG === 'europeas') await processEuropean();
   if (!ONLY_ARG || ONLY_ARG === 'cabildos') await processCabildos();
   if (!ONLY_ARG || ONLY_ARG === 'senado') await processSenate();
+  if (!ONLY_ARG || ONLY_ARG === 'generales' || ONLY_ARG === 'presencia') await processPresence();
   if (!ONLY_ARG || ONLY_ARG === 'municipales') await processMunicipal();
 
+  if (ONLY_ARG === 'presencia') return;
   const catalogPath = join(ARCHIVO_OUT, 'catalogo.json');
   let merged = catalog;
   if (ONLY_ARG && existsSync(catalogPath)) {

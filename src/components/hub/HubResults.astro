@@ -129,116 +129,115 @@ const doors = [
         <Icon name="arrow-down" inline />
       </span>
     </summary>
-    <div class="result__frame">
-
-    <!-- On a phone, one link in place of the six doors: the special of the election has all of them in its menu. -->
-    <a class="door-all" href={routes.home()}>
-      <b>
-        <ElectionMark kind={election.kind} size={18} />
-        Todo sobre el {election.shortName}
-        <Icon name="arrow-right" inline class="door-all__go" />
-      </b>
-      <span>Resultados por provincia, Senado, simulador de pactos, partidos, medidas y debates</span>
-    </a>
-    <nav class="doors" aria-label={`Más del ${election.shortName}`}>
-      {doors.map((door, index) => (
-        <a class:list={['doors__item', index === 0 && 'doors__item--main']} href={door.href}>
-          <b>
-            {door.icon ? (
-              <Icon name={door.icon} size={18} class="doors__icon" />
-            ) : (
-              <svg class="doors__icon doors__icon--nav" viewBox="0 0 16 16" aria-hidden="true" set:html={door.nav} />
-            )}
-            {door.title}
-            {index === 0 && <Icon name="arrow-right" inline class="doors__go" />}
-          </b>
-          <span>{door.text}</span>
-        </a>
-      ))}
-    </nav>
-  </div>
-
-  <DuoDefs parties={[...congress.parties, ...(senate?.parties ?? [])]} />
-  <div class="chamber-head">
-    <h2 class="chamber-head__name">Congreso</h2>
-    <p>{congress.totalSeats} escaños. La mayoría absoluta es {majority}.</p>
-  </div>
-  <div class="result__grid">
-    <div class="result__chambers">
-      <figure class="hemi">
-        <svg
-          class="hemi__svg"
-          viewBox={`0 0 ${HEMICYCLE.width} ${HEMICYCLE.height}`}
-          role="img"
-          aria-label={`Hemiciclo del Congreso: ${congress.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}
-        >
-          {seatGroups.map(({ party, seats, area }) => (
-            <g
-              fill={duoFill(party)}
-              data-party={party.id}
-              data-tooltip={tooltip(party.acronym, plural(party.seats, 'escaño', 'escaños'), `${decimal(party.share)} % de los votos`)}
-            >
-              <path class="hemi__area" d={area} />
-              {seats.map((seat) => <circle cx={seat.x} cy={seat.y} r={seatRadius} />)}
-            </g>
-          ))}
-          <line class="hemi__majority" x1={HEMICYCLE.centerX} y1="0" x2={HEMICYCLE.centerX} y2={HEMICYCLE.centerY - HEMICYCLE.innerRadius + 6} />
-          <text class="hemi__total" x={HEMICYCLE.centerX} y={HEMICYCLE.centerY - 24} text-anchor="middle">{congress.totalSeats}</text>
-          <text class="hemi__unit" x={HEMICYCLE.centerX} y={HEMICYCLE.centerY - 8} text-anchor="middle">escaños</text>
-        </svg>
-        <figcaption class="hemi__caption">
-          <span>Izquierda</span>
-          <span>Línea central: mayoría absoluta, {majority}</span>
-          <span>Derecha</span>
-        </figcaption>
-      </figure>
-
-    </div>
-
-    <table class="seats">
-      <caption class="sr-only">Escaños del Congreso de cada partido, cambio desde 2023 y porcentaje de voto</caption>
-      <thead>
-        <tr><th scope="col">Partido</th><td aria-hidden="true"></td><th scope="col">Escaños</th><th scope="col">Desde 2023</th><th scope="col">Votos</th></tr>
-      </thead>
-      <tbody>
-        {congress.parties.map((party) => {
-          const delta = change(party.change);
-          return (
-            <tr data-party={party.id}>
-              <th scope="row"><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i>{party.acronym}</th>
-              <td class="seats__bar" aria-hidden="true"><span style={`width:${(party.seats / winner.seats) * 100}%;background:${splitBackground(party)}`}></span></td>
-              <td class="seats__n">{party.seats}</td>
-              <td class:list={['seats__delta', delta.tone && `seats__delta--${delta.tone}`]}>{delta.text}</td>
-              <td>{decimal(party.share)} %</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  </div>
-
-  {senate && (
-    <section class="senate" aria-labelledby="hub-senate-title">
+    <div class="breakdown__body">
+      <DuoDefs parties={[...congress.parties, ...(senate?.parties ?? [])]} />
       <div class="chamber-head">
-        <h2 class="chamber-head__name" id="hub-senate-title">Senado</h2>
-        <p>{senate.elected} senadores elegidos el {election.shortName}. Los parlamentos autonómicos designan otros {senateAutonomous}.</p>
+        <h2 class="chamber-head__name">Congreso</h2>
+        <p>{congress.totalSeats} escaños. La mayoría absoluta es {majority}.</p>
       </div>
-      <div class="senate__bar" role="img" aria-label={`Senadores elegidos: ${senate.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}>
-        {senate.parties.map((party) => (
-          <span style={`flex:${party.seats};background:${splitBackground(party)};color:${textOn(party.color)}`} data-tooltip={tooltip(party.acronym, plural(party.seats, 'senador', 'senadores'))}>
-            <i class="senate__fit" aria-hidden="true"></i><span class="senate__label">{party.acronym} <b>{party.seats}</b></span>
-          </span>
-        ))}
-      </div>
-      <ul class="senate__legend">
-        {senate.parties.map((party) => (
-          <li><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i><span>{party.acronym}</span><b>{party.seats}</b></li>
-        ))}
-      </ul>
-      {senateNote && <p class="senate__note">{senateNote}</p>}
-    </section>
-  )}
+      <div class="result__grid">
+        <div class="result__chambers">
+          <figure class="hemi">
+            <svg
+              class="hemi__svg"
+              viewBox={`0 0 ${HEMICYCLE.width} ${HEMICYCLE.height}`}
+              role="img"
+              aria-label={`Hemiciclo del Congreso: ${congress.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}
+            >
+              {seatGroups.map(({ party, seats, area }) => (
+                <g
+                  fill={duoFill(party)}
+                  data-party={party.id}
+                  data-tooltip={tooltip(party.acronym, plural(party.seats, 'escaño', 'escaños'), `${decimal(party.share)} % de los votos`)}
+                >
+                  <path class="hemi__area" d={area} />
+                  {seats.map((seat) => <circle cx={seat.x} cy={seat.y} r={seatRadius} />)}
+                </g>
+              ))}
+              <line class="hemi__majority" x1={HEMICYCLE.centerX} y1="0" x2={HEMICYCLE.centerX} y2={HEMICYCLE.centerY - HEMICYCLE.innerRadius + 6} />
+              <text class="hemi__total" x={HEMICYCLE.centerX} y={HEMICYCLE.centerY - 24} text-anchor="middle">{congress.totalSeats}</text>
+              <text class="hemi__unit" x={HEMICYCLE.centerX} y={HEMICYCLE.centerY - 8} text-anchor="middle">escaños</text>
+            </svg>
+            <figcaption class="hemi__caption">
+              <span>Izquierda</span>
+              <span>Línea central: mayoría absoluta, {majority}</span>
+              <span>Derecha</span>
+            </figcaption>
+          </figure>
+        </div>
 
+        <table class="seats">
+          <caption class="sr-only">Escaños del Congreso de cada partido, cambio desde 2023 y porcentaje de voto</caption>
+          <thead>
+            <tr><th scope="col">Partido</th><td aria-hidden="true"></td><th scope="col">Escaños</th><th scope="col">Desde 2023</th><th scope="col">Votos</th></tr>
+          </thead>
+          <tbody>
+            {congress.parties.map((party) => {
+              const delta = change(party.change);
+              return (
+                <tr data-party={party.id}>
+                  <th scope="row"><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i>{party.acronym}</th>
+                  <td class="seats__bar" aria-hidden="true"><span style={`width:${(party.seats / winner.seats) * 100}%;background:${splitBackground(party)}`}></span></td>
+                  <td class="seats__n">{party.seats}</td>
+                  <td class:list={['seats__delta', delta.tone && `seats__delta--${delta.tone}`]}>{delta.text}</td>
+                  <td>{decimal(party.share)} %</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      {senate && (
+        <section class="senate" aria-labelledby="hub-senate-title">
+          <div class="chamber-head">
+            <h2 class="chamber-head__name" id="hub-senate-title">Senado</h2>
+            <p>{senate.elected} senadores elegidos el {election.shortName}. Los parlamentos autonómicos designan otros {senateAutonomous}.</p>
+          </div>
+          <div class="senate__bar" role="img" aria-label={`Senadores elegidos: ${senate.parties.map((party) => `${party.acronym} ${party.seats}`).join(', ')}`}>
+            {senate.parties.map((party) => (
+              <span style={`flex:${party.seats};background:${splitBackground(party)};color:${textOn(party.color)}`} data-tooltip={tooltip(party.acronym, plural(party.seats, 'senador', 'senadores'))}>
+                <i class="senate__fit" aria-hidden="true"></i><span class="senate__label">{party.acronym} <b>{party.seats}</b></span>
+              </span>
+            ))}
+          </div>
+          <ul class="senate__legend">
+            {senate.parties.map((party) => (
+              <li><i style={`background:${splitBackground(party)}`} aria-hidden="true"></i><span>{party.acronym}</span><b>{party.seats}</b></li>
+            ))}
+          </ul>
+          {senateNote && <p class="senate__note">{senateNote}</p>}
+        </section>
+      )}
+
+      <div class="result__frame">
+        <!-- On a phone, one link in place of the six doors: the special of the election has all of them in its menu. -->
+        <a class="door-all" href={routes.home()}>
+          <b>
+            <ElectionMark kind={election.kind} size={18} />
+            Todo sobre el {election.shortName}
+            <Icon name="arrow-right" inline class="door-all__go" />
+          </b>
+          <span>Resultados por provincia, Senado, simulador de pactos, partidos, medidas y debates</span>
+        </a>
+        <nav class="doors" aria-label={`Más del ${election.shortName}`}>
+          {doors.map((door, index) => (
+            <a class:list={['doors__item', index === 0 && 'doors__item--main']} href={door.href}>
+              <b>
+                {door.icon ? (
+                  <Icon name={door.icon} size={18} class="doors__icon" />
+                ) : (
+                  <svg class="doors__icon doors__icon--nav" viewBox="0 0 16 16" aria-hidden="true" set:html={door.nav} />
+                )}
+                {door.title}
+                {index === 0 && <Icon name="arrow-right" inline class="doors__go" />}
+              </b>
+              <span>{door.text}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </div>
   </details>
 </section>
 
@@ -271,7 +270,7 @@ const doors = [
     background: var(--result-bg);
     color: var(--result-fg);
   }
-  .result__frame { margin: var(--space-4) 0; border-bottom: var(--border-fine) solid; }
+  .result__frame { margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: var(--border-fine) solid var(--result-rule); }
   .result__poster {
     display: grid;
     grid-template-columns: minmax(0, 47rem) minmax(0, 56rem);
@@ -327,7 +326,10 @@ const doors = [
   .snapshot__figures { justify-content: space-between; list-style: none; padding: 0; margin: 0; }
   .snapshot__figures li { font-weight: 700; gap: var(--space-2); }
   .snapshot__figures b { font: 900 2.25rem/1 var(--font-display); }
-  .breakdown[open] { padding-bottom: var(--space-5); }
+  .breakdown {
+    border: var(--border-thin) solid var(--color-ink);
+    background: var(--result-bg);
+  }
   .breakdown summary {
     display: flex;
     align-items: center;
@@ -335,11 +337,16 @@ const doors = [
     padding: var(--space-3) var(--space-4);
     cursor: pointer;
     list-style: none;
-    border: var(--border-fine) solid currentColor;
     font-weight: 750;
     line-height: var(--leading-snug);
   }
   .breakdown summary::-webkit-details-marker { display: none; }
+  .breakdown[open] summary {
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .breakdown__body {
+    padding: var(--space-5) var(--space-4) var(--space-4);
+  }
   .breakdown__toggle {
     margin-left: auto;
     display: inline-flex;
@@ -351,9 +358,10 @@ const doors = [
   .breakdown__hide, .breakdown[open] .breakdown__show { display: none; }
   .breakdown[open] .breakdown__hide { display: inline; }
   .breakdown[open] .breakdown__toggle :global(svg) { transform: rotate(180deg); }
-  .breakdown summary:hover, .breakdown[open] summary { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .breakdown summary:hover, .breakdown summary:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
   @container (max-width: 38rem) {
     .breakdown summary { font-size: var(--text-sm); gap: var(--space-2); padding-inline: var(--space-3); }
+    .breakdown__body { padding: var(--space-4) var(--space-3) var(--space-3); }
     .breakdown .breakdown__toggle > span { display: none; }
   }
   @container (max-width: 58rem) {
@@ -488,14 +496,14 @@ const doors = [
   .seats__delta--up { color: var(--result-up); }
   .seats__delta--down { color: var(--result-down); }
 
-  /* The ways into the special: six doors attached to the bottom of the poster frame. On a wide screen
-     each door is one line, so that the two chambers still fit in the first screen. */
+  /* The ways into the special: six doors in a closed grid at the bottom of the breakdown. */
   .doors {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--border-fine);
     margin: 0;
-    background: var(--result-bg);
-    border-top: var(--border-thick) solid var(--color-ink);
+    background: var(--color-ink);
+    border: var(--border-fine) solid var(--color-ink);
   }
   .doors__item {
     display: flex;
@@ -503,24 +511,24 @@ const doors = [
     gap: 4px;
     min-height: 44px;
     padding: var(--space-3);
+    background: var(--result-bg);
     color: var(--result-fg);
     text-decoration: none;
   }
-  .doors__item + .doors__item { border-left: var(--border-fine) solid var(--color-ink); }
   .doors__item b { font-size: var(--text-base); font-weight: 900; line-height: 1.2; }
   .doors__item b { display: flex; align-items: center; gap: 8px; }
   /* The icon of each section: the same drawing as in the menu of the election. */
   .doors__icon { flex: none; width: 18px; height: 18px; }
   .doors__icon--nav { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; }
   .doors__item span { font-size: var(--text-xs); color: var(--result-muted); line-height: 1.35; }
-  /* Primary door: black with yellow text on light paper; yellow with black text on dark paper (high contrast in both). */
+  /* Primary door: inverted ink on paper, turning highlight yellow on hover/focus. */
   .doors__item--main {
-    background: light-dark(var(--color-fixed-dark), var(--color-highlight));
-    color: light-dark(var(--color-highlight), var(--color-on-highlight));
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
   .doors__item--main span { color: inherit; }
   .doors__item:hover,
-  .doors__item:focus-visible { background: var(--color-ink); color: var(--color-paper); }
+  .doors__item:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); }
   .doors__item:hover span,
   .doors__item:focus-visible span { color: inherit; }
   /* On a wide screen and on a phone each door is only its title, so that the result fits in the first screen. */
@@ -536,14 +544,9 @@ const doors = [
   }
   @media (max-width: 1199px) {
     .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .doors__item:nth-child(4) { border-left: 0; }
-    .doors__item:nth-child(n + 4) { border-top: var(--border-fine) solid var(--color-ink); }
   }
   @media (max-width: 560px) {
     .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .doors__item:nth-child(4) { border-left: var(--border-fine) solid var(--color-ink); }
-    .doors__item:nth-child(odd) { border-left: 0; }
-    .doors__item:nth-child(n + 3) { border-top: var(--border-fine) solid var(--color-ink); }
   }
 
   @media (max-width: 860px) {
@@ -558,7 +561,7 @@ const doors = [
       gap: 4px;
       margin: 0;
       padding: var(--space-3);
-      border-top: var(--border-thick) solid var(--color-ink);
+      border: var(--border-fine) solid var(--color-ink);
       background: var(--result-bg);
       color: var(--result-fg);
       --mark-accent: var(--result-fg);
@@ -568,12 +571,12 @@ const doors = [
     .door-all :global(.door-all__go) { margin-left: auto; }
     .door-all span { font-size: var(--text-xs); color: var(--result-muted); line-height: 1.35; }
     .door-all:hover,
-    .door-all:focus-visible { background: var(--color-ink); color: var(--color-paper); --mark-accent: var(--color-paper); }
+    .door-all:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); --mark-accent: var(--color-on-highlight); }
     .door-all:hover span,
     .door-all:focus-visible span { color: inherit; }
   }
   @media (max-width: 560px) {
-    .result__frame { margin-bottom: var(--space-4); }
+    .result__frame { margin-top: var(--space-4); }
     .doors__item { min-height: 48px; }
     .doors__item b { font-size: var(--text-sm); }
   }

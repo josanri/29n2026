@@ -35,19 +35,50 @@ interface Props {
 const { sources, focusLabel, labelledBy } = Astro.props;
 const config = { sources, labels: POSITION_LABEL };
 const latest = sources.length - 1;
+const useSelect = sources.length > 6;
+
+// Group sources by legislature (newest first) for the compact <select> when there are many periods.
+const groupedSources: { roman: string; items: { index: number; label: string }[] }[] = [];
+if (useSelect) {
+  for (let i = sources.length - 1; i >= 0; i--) {
+    const s = sources[i];
+    let group = groupedSources.find((g) => g.roman === s.roman);
+    if (!group) {
+      group = { roman: s.roman, items: [] };
+      groupedSources.push(group);
+    }
+    group.items.push({ index: i, label: s.label });
+  }
+}
 ---
 
 <div class="votes" data-vote-list data-config={JSON.stringify(config)}>
   <template data-icon-hemicycle><Icon name="hemicycle" inline /></template>
   <template data-icon-arrow><Icon name="arrow-right" inline /></template>
+  <template data-icon-down><Icon name="arrow-down" inline /></template>
   <template data-icon-external><Icon name="external" inline /></template>
 
   <div class="votes__controls">
-    <div class="votes__years" role="group" aria-label="Año">
-      {sources.map((source, index) => (
-        <button type="button" class="pill" data-source={index} aria-pressed={index === latest ? 'true' : 'false'}>{source.label}</button>
-      ))}
-    </div>
+    {useSelect ? (
+      <label class="votes__field votes__field--source">
+        <span>Legislatura y año</span>
+        <select data-source-select>
+          {groupedSources.map((group) => (
+            <optgroup label={`Legislatura ${group.roman}`}>
+              {group.items.map((item) => (
+                <option value={item.index} selected={item.index === latest}>{item.label}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+    ) : (
+      <div class="votes__years" role="group" aria-label="Año">
+        {sources.map((source, index) => (
+          <button type="button" class="pill" data-source={index} aria-pressed={index === latest ? 'true' : 'false'}>{source.label}</button>
+        ))}
+      </div>
+    )}
     <label class="votes__field">
       <span>Buscar en el texto</span>
       <input type="search" data-search placeholder="vivienda, amnistía, presupuestos…" autocomplete="off" />
@@ -87,7 +118,7 @@ const latest = sources.length - 1;
     <p>Ninguna votación coincide con los filtros actuales.</p>
     <button type="button" class="votes__reset" data-reset-empty>Limpiar filtros</button>
   </div>
-  <button type="button" class="votes__more" data-more hidden>Ver 40 más</button>
+  <button type="button" class="votes__more" data-more hidden>Ver 15 más</button>
   <noscript><p class="votes__status">La lista de votaciones necesita JavaScript.</p></noscript>
 </div>
 
@@ -124,7 +155,7 @@ const latest = sources.length - 1;
     labels: Record<Position, string>;
   }
 
-  const PAGE = 40;
+  const PAGE = 15;
   const ORDER: Position[] = ['si', 'no', 'abstencion', 'ausente'];
   const POS_INDEX: Record<Position, number> = { si: 0, no: 1, abstencion: 2, ausente: 3 };
 
@@ -152,14 +183,18 @@ const latest = sources.length - 1;
     const positionFilter = root.querySelector<HTMLSelectElement>('[data-position]');
     const marginFilter = root.querySelector<HTMLSelectElement>('[data-margin]');
     const sourceButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-source]')];
+    const sourceSelect = root.querySelector<HTMLSelectElement>('[data-source-select]');
     const iconHemicycle = root.querySelector<HTMLTemplateElement>('[data-icon-hemicycle]')!;
     const iconArrow = root.querySelector<HTMLTemplateElement>('[data-icon-arrow]')!;
+    const iconDown = root.querySelector<HTMLTemplateElement>('[data-icon-down]')!;
     const iconExternal = root.querySelector<HTMLTemplateElement>('[data-icon-external]')!;
 
     const cloneIcon = (tpl: HTMLTemplateElement) => tpl.content.cloneNode(true);
 
     const cache = new Map<number, Promise<{ bloques: string[]; votaciones: Vote[] }>>();
-    let current = Number(sourceButtons.find((button) => button.getAttribute('aria-pressed') === 'true')!.dataset.source);
+    let current = sourceSelect
+      ? Number(sourceSelect.value)
+      : Number(sourceButtons.find((button) => button.getAttribute('aria-pressed') === 'true')!.dataset.source);
     let source = config.sources[current];
     let shown: Vote[] = [];
     let blocOrder: string[] = [];
@@ -311,8 +346,17 @@ const latest = sources.length - 1;
       }
 
       // A secret vote (a «suplicatorio») has the totals and no vote of any deputy.
-      if (groups.size === 0) body.append(el('p', 'vote__part', 'Votación secreta: no hay voto de cada diputado.'));
-      else body.append(parties);
+      if (groups.size === 0) {
+        body.append(el('p', 'vote__part', 'Votación secreta: no hay voto de cada diputado.'));
+      } else if (source.focus) {
+        const details = el('details', 'vote__parties-details');
+        const summary = el('summary', 'vote__parties-summary');
+        summary.append(el('span', '', 'Ver voto de cada partido'), cloneIcon(iconDown));
+        details.append(summary, parties);
+        body.append(details);
+      } else {
+        body.append(parties);
+      }
 
       // Footer with primary CTA to hemicycle detail page + external source link.
       const foot = el('div', 'vote__foot');
@@ -393,6 +437,11 @@ const latest = sources.length - 1;
         render();
       });
     }
+    sourceSelect?.addEventListener('change', () => {
+      current = Number(sourceSelect.value);
+      source = config.sources[current];
+      render();
+    });
     let timer: number | undefined;
     search.addEventListener('input', () => {
       window.clearTimeout(timer);
@@ -559,6 +608,26 @@ const latest = sources.length - 1;
   .votes__list :global(.vote__title-link:focus-visible) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .votes__list :global(.vote__part) { margin: 6px 0 0; font-size: var(--text-xs); color: var(--color-ink-muted); overflow-wrap: anywhere; }
 
+  .votes__list :global(.vote__parties-details) {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
+  }
+  .votes__list :global(.vote__parties-summary) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  .votes__list :global(.vote__parties-summary::-webkit-details-marker) { display: none; }
+  .votes__list :global(.vote__parties-summary:hover),
+  .votes__list :global(.vote__parties-summary:focus-visible) { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .votes__list :global(.vote__parties-details[open] .vote__parties-summary svg) { transform: rotate(180deg); }
+  .votes__list :global(.vote__parties-details .vote__parties) { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 0; }
   .votes__list :global(.vote__parties) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper)); }
   .votes__list :global(.vote__row) { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: start; gap: var(--space-2); min-width: 0; }
   .votes__list :global(.vote__row dt) { margin: 0; }

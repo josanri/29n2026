@@ -20,6 +20,8 @@ interface Props {
 const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
 const ctx = getGeneralElection(electionId);
 const r = ctx.routes;
+// Historical elections have no list of candidacies: the results map already marks where the party did not run.
+const hasPresenceData = Object.keys(ctx.presence.data.parties).length > 0;
 const presence = ctx.presence.presenceOf(program);
 const congress = new Set(presence.congress);
 const senate = new Set(presence.senate);
@@ -52,6 +54,7 @@ const summary =
 const { canaryIslands, cityInset } = geography;
 ---
 
+{hasPresenceData && (
 <figure class="presence" style={`--presence-light:${colorForLight}; --presence-dark:${colorForDark}`}>
   <svg
     class="presence__map"
@@ -131,6 +134,7 @@ const { canaryIslands, cityInset } = geography;
     </details>
   )}
 </figure>
+)}
 
 <script>
   // Outline of the province under the pointer or with focus, drawn above its neighbors.
