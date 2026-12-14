@@ -37,6 +37,16 @@ describe('electionPageTitle', () => {
   });
 });
 
+describe('electionTitleTag', () => {
+  it('names a European or a municipal election, which can be on the same day', () => {
+    const europeas = { shortName: '26M', year: 2019, kind: 'europeas' as const };
+    const municipales = { shortName: '26M', year: 2019, kind: 'municipales' as const };
+    expect(electionPageTitle('EAJ-PNV: programa electoral', europeas)).toBe('EAJ-PNV: programa electoral · Europeas 26M 2019');
+    expect(electionPageTitle('EAJ-PNV: programa electoral', municipales)).not.toBe(electionPageTitle('EAJ-PNV: programa electoral', europeas));
+    expect(electionPageTitle('Debates', { shortName: '29N', year: 2026, kind: 'generales' })).toBe('Debates · 29N 2026');
+  });
+});
+
 describe('electionTag', () => {
   it('joins the short name and the year', () => {
     expect(electionTag({ shortName: '29N', year: 2026 })).toBe('29N 2026');

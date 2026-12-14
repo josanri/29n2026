@@ -32,7 +32,7 @@ import * as congress2026 from '@/data/2026/generales/congreso';
 import * as senate2026 from '@/data/2026/generales/senado';
 import * as results2026 from '@/data/2026/generales/resultados';
 import * as calendar2026 from '@/data/2026/generales/calendario';
-import * as analysis2026 from '@/data/2026/generales/analysis';
+import * as analysis2026 from '@/data/2026/generales/analysis.json';
 import * as downloadNames2026 from '@/data/2026/generales/download-names';
 import presence2026Raw from '@/data/2026/generales/presencia.json';
 import relations2026Raw from '@/data/2026/generales/relaciones.json';
@@ -43,7 +43,7 @@ import * as congress2023 from '@/data/2023/generales/congreso';
 import * as senate2023 from '@/data/2023/generales/senado';
 import * as results2023 from '@/data/2023/generales/resultados';
 import * as calendar2023 from '@/data/2023/generales/calendario';
-import * as analysis2023 from '@/data/2023/generales/analysis';
+import * as analysis2023 from '@/data/2023/generales/analysis.json';
 import presence2023Raw from '@/data/2023/generales/presencia.json';
 
 export type HistoricalElectionId =
@@ -407,8 +407,8 @@ function historicalModules(id: HistoricalElectionId): HistoricalModules {
   return { election, congress, senate, results, calendar, presence };
 }
 
-/** The editorial key findings of a historical election, when it has them: src/data/<election>/analysis.ts. */
-const ANALYSIS_FILES = import.meta.glob<{ keyFindingsByParty: Record<string, KeyFinding[]> }>('/src/data/**/generales/analysis.ts', { eager: true });
+/** The editorial key findings of a historical election, when it has them: src/data/<election>/analysis.json. */
+const ANALYSIS_FILES = import.meta.glob<{ keyFindingsByParty: Record<string, KeyFinding[]> }>('/src/data/**/generales/analysis.json', { eager: true });
 const DOWNLOAD_NAME_FILES = import.meta.glob<{ downloadFileNames: Record<string, string> }>('/src/data/**/generales/download-names.ts', { eager: true });
 
 /** The programs of a historical election, read from disk at build time and checked with the same schema. */
@@ -515,7 +515,7 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
       officialSite: m.calendar.OFFICIAL_SITE,
       officialResultsSite: m.calendar.OFFICIAL_RESULTS_SITE,
     },
-    keyFindingsByParty: ANALYSIS_FILES[`/src/data/${id}/analysis.ts`]?.keyFindingsByParty ?? {},
+    keyFindingsByParty: ANALYSIS_FILES[`/src/data/${id}/analysis.json`]?.keyFindingsByParty ?? {},
     downloadFileNames: DOWNLOAD_NAME_FILES[`/src/data/${id}/download-names.ts`]?.downloadFileNames ?? {},
     summaryDownloadFileName: '',
     features: {

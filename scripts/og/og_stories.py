@@ -2,7 +2,7 @@
 
 Es la misma tarjeta para todos: el marco y el punto de «ELECTOSFERA» llevan el color del partido, y debajo van el
 nombre, el lema del programa y cuatro filas con una cifra y su descripción. Las cifras de cada partido están en
-`TARJETAS`: salen del JSON del programa y de «Las claves» de `analysis.ts`; el script comprueba las que se pueden
+`TARJETAS`: salen del JSON del programa y de «Las claves» de `analysis.json`; el script comprueba las que se pueden
 calcular (el total de propuestas) y para si no coinciden con el JSON.
 
 Uso: python scripts/og_stories.py [id ...]   (por defecto, todos los de `TARJETAS`)

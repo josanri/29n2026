@@ -1,5 +1,5 @@
 /** The Markdown of the page of a party (`/<party>/`): its program, block by block, with the full text of each measure. */
-import { keyFindingsByParty } from '@eleccion/analysis';
+import { keyFindingsByParty } from '@eleccion/analysis.json';
 import { partyPageDescription, partyPageTitle } from '../seo';
 import { announcedMeasures, type Program } from '../programs';
 import { routes } from '../routes';

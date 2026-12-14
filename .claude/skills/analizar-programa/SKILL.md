@@ -140,7 +140,7 @@ Usa los `id` de `src/data/taxonomia.json`. No inventes ninguno.
 
 ## 4. La ficha del partido
 
-1. **Las claves**: entre 4 y 6 hallazgos en `src/data/<e>/analysis.ts` (`keyFindingsByParty.<id>`). Cada uno con
+1. **Las claves**: entre 4 y 6 hallazgos en `src/data/<e>/analysis.json` (`keyFindingsByParty.<id>`; añádelas con `python scripts/programas/claves.py <e> <id> <claves.json>`). Cada uno con
    título, un párrafo con datos del propio programa y entre 3 y 6 `measureNumbers` que lo prueban. Nada de opinión:
    proporciones, ausencias llamativas, derogaciones, cifras. Calcula cada número con un script sobre el JSON
    (medidas por bloque, títulos con «prohibición», menciones de un tema) y comprueba que cada medida citada dice lo
@@ -180,7 +180,7 @@ dato (así faltaron los verbos en 11 de 19 programas). La regla:
 | --- | --- | --- |
 | Totales de medidas (portada, esfera, búsqueda, categorías) | `allMeasures`, `totalMeasures`, `announcedMeasures()` en `programs.ts` | Se calcula siempre |
 | El programa en verbos | `programVerbs()` en `verbs.ts` (o `verbos` del extractor, si escribe en futuro) | No se muestra si el programa no da una lista fiable |
-| Las claves | `keyFindingsByParty` en `analysis.ts` | Aviso; la ficha usa la versión automática por categorías |
+| Las claves | `keyFindingsByParty` en `analysis.json` | Aviso; la ficha usa la versión automática por categorías |
 | Los números del programa | `cifras` del JSON (solo compromisos) | El panel no aparece |
 | Lo que tiene fecha | `plazos` y `ordenPlazos` del JSON | El panel no aparece |
 | Leyes que deroga | `deroga` de cada medida (o `revisiones.json`) | El panel no aparece |

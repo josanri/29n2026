@@ -60,8 +60,21 @@ export const electionTag = (election: { shortName: string; year: number }) => `$
  * a title and a search for «debates 2026» finds the page. Every election adds it, the current one too.
  * `title` is one title, or a list from the most complete to the shortest (see `fitTitle`).
  */
-export const electionPageTitle = (title: string | readonly string[], election: { shortName: string; year: number }): string =>
-  fitTitle(typeof title === 'string' ? [title] : title, ` · ${electionTag(election)}`);
+export const electionPageTitle = (
+  title: string | readonly string[],
+  election: { shortName: string; year: number; kind?: ElectionInfo['kind'] },
+): string => fitTitle(typeof title === 'string' ? [title] : title, ` · ${electionTitleTag(election)}`);
+
+/**
+ * The election at the end of a title: «Europeas 26M 2019», «Municipales 26M 2019», «29N 2026». A European and a
+ * municipal election can be on the same day (26M 2019) and have a program of the same party: the kind tells them apart.
+ */
+export const electionTitleTag = (election: { shortName: string; year: number; kind?: ElectionInfo['kind'] }) => {
+  const tag = electionTag(election);
+  if (election.kind === 'europeas') return `Europeas ${tag}`;
+  if (election.kind === 'municipales') return `Municipales ${tag}`;
+  return tag;
+};
 
 /** «Partido Popular (PP)», then «Partido Popular», then «PP»: the names of a party for a title, from the longest. */
 export const partyTitleNames = (program: Program) => [...new Set([partyLabel(program), program.partyName, program.acronym])];

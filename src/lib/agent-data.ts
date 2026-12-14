@@ -7,7 +7,7 @@
  * The counts use `announcedMeasures` (without the numbers that a program reserves), like the rest of the site.
  */
 import { election } from '@eleccion/eleccion';
-import { keyFindingsByParty } from '@eleccion/analysis';
+import { keyFindingsByParty } from '@eleccion/analysis.json';
 import { calendarEvents, ELECTION_DATE } from '@eleccion/calendario';
 import { FRENTE_AMPLIO_FROM, pollParties, polls, pollsters } from '@eleccion/encuestas';
 import { stances } from '@eleccion/posturas';

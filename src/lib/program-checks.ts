@@ -11,7 +11,7 @@
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { keyFindingsByParty } from '@eleccion/analysis';
+import { keyFindingsByParty } from '@eleccion/analysis.json';
 import { downloadFileNames } from '@eleccion/download-names';
 import { programPublishedOn } from '@eleccion/publicaciones';
 import { withBase } from './routes';
@@ -110,7 +110,7 @@ export function checkPrograms(): void {
         `${id}: 0 cifras y 0 plazos, pero ${quantifiedMeasures} medidas citan cantidades o fechas; la ficha diría «ninguna concreta cifras ni plazos» (revisar las medidas y completar cifras/plazos, o revisiones.json).`,
       );
     }
-    if (!keyFindingsByParty[id]?.length) warnings.push(`${id}: sin «Las claves» en analysis.ts; la ficha usa la versión automática.`);
+    if (!keyFindingsByParty[id]?.length) warnings.push(`${id}: sin «Las claves» en analysis.json; la ficha usa la versión automática.`);
   }
 
   if (warnings.length) console.warn(`\n[programas] ${warnings.length} avisos:\n- ${warnings.join('\n- ')}\n`);

@@ -4,7 +4,7 @@
  * The three pages of a program (the party, its measures and its blocks) take their data from here.
  *
  * Each of those elections is a folder of `src/data/` with an `eleccion.json` (the election and the names of the
- * downloads of its PDFs), an `analysis.ts` («Las claves» of each party) and a `programas/` folder. A new election is
+ * downloads of its PDFs), an `analysis.json` («Las claves» of each party) and a `programas/` folder. A new election is
  * a new folder (`scripts/programas/nueva_eleccion.py`): nothing here changes, and its pages come from the routes
  * `src/pages/[year]/{autonomicas/[comunidad],municipales,europeas}/partidos/[party]/`.
  */
@@ -31,9 +31,9 @@ const ELECTION_FILES = import.meta.glob<ElectionFile>(
   ['/src/data/*/municipales/eleccion.json', '/src/data/*/europeas/eleccion.json', '/src/data/*/autonomicas/*/eleccion.json'],
   { eager: true, import: 'default' },
 );
-const ANALYSIS_FILES = import.meta.glob<{ keyFindingsByParty: Record<string, KeyFinding[]> }>(
-  ['/src/data/*/municipales/analysis.ts', '/src/data/*/europeas/analysis.ts', '/src/data/*/autonomicas/*/analysis.ts'],
-  { eager: true },
+const ANALYSIS_FILES = import.meta.glob<Record<string, KeyFinding[]>>(
+  ['/src/data/*/municipales/analysis.json', '/src/data/*/europeas/analysis.json', '/src/data/*/autonomicas/*/analysis.json'],
+  { eager: true, import: 'keyFindingsByParty' },
 );
 
 /** «/src/data/2023/autonomicas/aragon/eleccion.json» is «2023/autonomicas/aragon». */
@@ -45,8 +45,8 @@ const registry = (kind: ElectionInfo['kind']) => {
     if (file.election.kind !== kind) continue;
     const id = folderId(path);
     if (file.election.id !== id) throw new Error(`${path}: the id is ${file.election.id}, the folder is ${id}`);
-    const analysis = ANALYSIS_FILES[`/src/data/${id}/analysis.ts`];
-    entries[id] = { ...file, keyFindingsByParty: analysis?.keyFindingsByParty ?? {} };
+    const analysis = ANALYSIS_FILES[`/src/data/${id}/analysis.json`];
+    entries[id] = { ...file, keyFindingsByParty: analysis ?? {} };
   }
   // The newest first, as the lists of the site show them.
   return Object.fromEntries(Object.entries(entries).sort(([a], [b]) => b.localeCompare(a)));

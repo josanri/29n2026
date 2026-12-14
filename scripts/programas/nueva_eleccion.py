@@ -1,4 +1,4 @@
-"""Crea una elección autonómica nueva para los programas: su `eleccion.json`, un `analysis.ts` vacío y un manifiesto vacío.
+"""Crea una elección autonómica nueva para los programas: su `eleccion.json`, un `analysis.json` vacío y un manifiesto vacío.
 Los datos (fecha, nombre, lugar) salen del resumen de resultados del archivo. `src/lib/program-election.ts` encuentra la
 carpeta solo, y las páginas de los partidos salen de `src/pages/[year]/autonomicas/[comunidad]/partidos/`.
 
@@ -42,11 +42,10 @@ def main(id_):
                           'date': fecha, 'longDate': larga, 'sections': []},
              'downloadFileNames': {}}
     escribir(eleccion, json.dumps(datos, ensure_ascii=False, indent=2) + '\n')
-    # analysis.ts y manifiesto
-    analisis = RAIZ / 'src/data' / id_ / 'analysis.ts'
-    analisis.parent.mkdir(parents=True, exist_ok=True)
+    # analysis.json y manifiesto
+    analisis = RAIZ / 'src/data' / id_ / 'analysis.json'
     if not analisis.exists():
-        escribir(analisis, f"import type {{ KeyFinding }} from '@/lib/election-data';\n\n/** «Las claves» of the programs of the {sitio} regional election of {larga}. */\nexport const keyFindingsByParty: Record<string, KeyFinding[]> = {{\n}};\n")
+        escribir(analisis, '{\n  "keyFindingsByParty": {}\n}\n')
     manifiesto = RAIZ / 'scripts/data' / f'{id_}.json'
     manifiesto.parent.mkdir(parents=True, exist_ok=True)
     if not manifiesto.exists():
