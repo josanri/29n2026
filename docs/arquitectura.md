@@ -39,7 +39,7 @@ scripts/                      extracción de PDF, mapas, resultados y utilidades
 ### Elecciones municipales y programas históricos
 
 - **Municipales**: una sola elección agrupa todos los municipios de España. `npm run municipios:ine` genera `src/data/2027/municipales/municipios.json` a partir del INE (tabla 29005, población y concejales según la LOREG, art. 179.1). Cada página `/2027/municipales/<municipio>/` se compone en el Worker (`worker/municipality.ts`) combinando `/datos/municipios.json` y la plantilla `/municipio/`. El pleno de 2023 proviene de `concejales-2023.json`; si un pleno cambió posteriormente, puede registrarse su composición actual en `plenos-actuales.json`. El gráfico usa un hemiciclo salvo que `salones.json` defina el plano del salón de plenos.
-- **Programas de municipales pasadas**: pueden publicarse sin una web completa de elección colocando su JSON en `src/data/<año>/municipales/programas/`, declarando la elección en `src/lib/program-election.ts` y añadiendo sus páginas en `src/pages/<año>/municipales/partidos/`. El historial de cada partido (`/partidos/<id>/`) enlaza estos programas.
+- **Programas de municipales pasadas**: pueden publicarse sin una web completa de elección colocando su JSON en `src/data/<año>/municipales/programas/`, con su `src/data/<año>/municipales/eleccion.json` (la elección y los nombres de descarga) y su `analysis.ts`. `src/lib/program-election.ts` encuentra la carpeta, y las páginas salen de `src/pages/[year]/municipales/partidos/` (igual para `europeas` y para `autonomicas/[comunidad]`). El historial de cada partido (`/partidos/<id>/`) enlaza estos programas.
 
 ## Estructura del código
 

@@ -1,0 +1,12 @@
+---
+import GeneralMeasuresPage from '@/components/generales/GeneralMeasuresPage.astro';
+import { localProgramElectionIds, municipalPrograms } from '@/lib/program-election';
+
+export function getStaticPaths() {
+  return localProgramElectionIds('europeas').flatMap((electionId) =>
+    municipalPrograms(electionId).map((program) => ({ params: { year: electionId.split('/')[0], party: program.id }, props: { electionId } })),
+  );
+}
+---
+
+<GeneralMeasuresPage electionId={Astro.props.electionId} partyId={Astro.params.party!} />

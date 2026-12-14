@@ -1,0 +1,13 @@
+---
+import GeneralPartyPage from '@/components/generales/GeneralPartyPage.astro';
+import { localProgramElectionIds, municipalPrograms } from '@/lib/program-election';
+
+/** The party pages of every autonomic election with programs: `src/data/<year>/autonomicas/<comunidad>/`. */
+export function getStaticPaths() {
+  return localProgramElectionIds('autonomicas').flatMap((electionId) =>
+    municipalPrograms(electionId).map((program) => ({ params: { year: electionId.split('/')[0], comunidad: electionId.split('/')[2], party: program.id }, props: { electionId } })),
+  );
+}
+---
+
+<GeneralPartyPage electionId={Astro.props.electionId} partyId={Astro.params.party!} />

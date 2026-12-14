@@ -34,7 +34,7 @@ esa carpeta.
    el peso antes y después (VOX: 14,5 MB → 2,0 MB). Si el PDF ya pesa menos de 3 MB, no lo toques y cópialo tal cual
    (PACMA: 1,1 MB).
 3. Nombre del archivo: minúsculas, guiones, sin tildes: `<siglas>-<lema-corto>-<año>.pdf`.
-4. Añade el nombre de descarga en `src/data/<e>/download-names.ts` (`programa-<siglas>-<lema>-<año>.pdf`).
+4. Añade el nombre de descarga (`programa-<siglas>-<lema>-<año>.pdf`): en una elección general, en `src/data/<e>/download-names.ts`; en una autonómica, municipal o europea, en `downloadFileNames` de `src/data/<e>/eleccion.json`.
 
 Un programa que solo existe como web (PNV, Autónomos, Escaños en Blanco) no tiene PDF: `"tipoDocumento": "web"`,
 `"pdf"` es la URL de la página y `"origenMedidas": "web"`. Transcribe las propuestas tal como están en la página.
