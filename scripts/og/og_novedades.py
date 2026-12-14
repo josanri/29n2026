@@ -2,6 +2,8 @@
   1. `legislaturas`: las 15 legislaturas del Congreso (I–XV, 1979–2026) y sus votaciones.
   2. `ruiz-mateos-1994`: programa de la Agrupación Ruiz-Mateos (Europeas 1994), cortesía de la Biblioteca del Senado.
   3. `pce-1979`: programa del PCE (Generales 1979), cortesía del Archivo Histórico del PCE.
+  4. `pce-1982`: programa del PCE (Generales 1982), cortesía del Archivo Histórico de CCOO de Andalucía.
+  5. `archivo-programas`: resumen de los programas nuevos del commit `ARCHIVO_COMMIT` (autonómicas, municipales, europeas).
 
 Para cada pieza genera:
   - stories/<slug>-x.png        imagen horizontal para X / Twitter (1600 × 900)
@@ -13,14 +15,16 @@ Estilo «Edición Tinta», como `og_participacion.py` y `og_escanos.py`.
 Todas las cifras se leen y comprueban directamente contra `src/data/`.
 
 Uso:
-  python scripts/og_novedades.py                         genera las tres piezas (imágenes, reels y textos)
+  python scripts/og_novedades.py                         genera todas las piezas (imágenes, reels y textos)
   python scripts/og_novedades.py legislaturas pce-1979   solo las piezas indicadas
   python scripts/og_novedades.py --sin-reel              solo imágenes y textos (sin MP4)
 """
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 from og_participacion import (
@@ -38,6 +42,10 @@ from og_participacion import (
 CONGRESO = RAIZ / 'src' / 'data' / 'congreso'
 RUIZ_MATEOS_JSON = RAIZ / 'src' / 'data' / '1994' / 'europeas' / 'programas' / 'ruiz-mateos.json'
 PCE_1979_JSON = RAIZ / 'src' / 'data' / '1979' / 'generales' / 'programas' / 'pce.json'
+PCE_1982_JSON = RAIZ / 'src' / 'data' / '1982' / 'generales' / 'programas' / 'pce.json'
+# Commit que amplió el archivo de programas: el resumen cuenta los programas que añadió y las cifras que sumó a los que ya estaban.
+ARCHIVO_COMMIT = '3b1e6ac'
+PIEZAS = ['legislaturas', 'ruiz-mateos-1994', 'pce-1979', 'pce-1982', 'archivo-programas']
 
 LEGISLATURAS_ORDEN = [
     ('i', 'I', '1979–1982', False),
@@ -299,18 +307,18 @@ body {{ width: {m['w']}px; height: {m['h']}px; font-family: Archivo, sans-serif;
       <p class="lema">{spec['lema']}</p>
       <div class="hero-wrap">
         <div class="hero"><span class="cuenta" data-v="{spec['total_medidas']}">{spec['total_medidas']}</span></div>
-        <div class="hero-lbl">propuestas<br>transcritas</div>
+        <div class="hero-lbl">{spec.get('hero_lbl', 'propuestas<br>transcritas')}</div>
       </div>
       <div class="kpis">{kpis_html}</div>
     </div>
     <div class="datos">
-      <div class="sec-t">LAS CLAVES DEL PROGRAMA <span>· {spec['anio']}</span></div>
+      <div class="sec-t">{spec.get('sec_titulo', 'LAS CLAVES DEL PROGRAMA')} <span>· {spec['anio']}</span></div>
       {claves_html}
       <div class="gracias">
         <b>{spec['gracias_titulo']}</b>
         <p>{spec['gracias_texto']}</p>
       </div>
-      <div class="cta"><b>LEE EL PROGRAMA COMPLETO</b>Todas las propuestas, las cifras y el PDF original con texto buscable.<br><span class="badge">{spec['url']}</span></div>
+      <div class="cta"><b>{spec.get('cta_titulo', 'LEE EL PROGRAMA COMPLETO')}</b>{spec.get('cta_texto', 'Todas las propuestas, las cifras y el PDF original con texto buscable.')}<br><span class="badge">{spec['url']}</span></div>
     </div>
   </div>
   <div class="pie"><span class="badge">{spec['url']}</span><span>{spec['pie_fuente']}</span></div>
@@ -427,10 +435,121 @@ electosfera.es/1979/generales/partidos/pce
 """
 
 
+def datos_archivo() -> dict:
+    """Cuenta los programas que añadió `ARCHIVO_COMMIT` y las cifras que sumó a los programas que ya estaban."""
+    def git(*args: str) -> str:
+        return subprocess.run(['git', *args], cwd=RAIZ, capture_output=True, check=True).stdout.decode('utf-8')
+
+    def leer(rev: str, ruta: str) -> dict:
+        return json.loads(git('show', f'{rev}:{ruta}').lstrip('\ufeff'))
+
+    nuevos, revisados = [], []
+    for linea in git('show', '--name-status', '--format=', ARCHIVO_COMMIT).splitlines():
+        estado, _, ruta = linea.partition('\t')
+        if '/programas/' in ruta and ruta.endswith('.json') and ruta.count('/') >= 4:
+            (nuevos if estado == 'A' else revisados if estado == 'M' else []).append(ruta)
+    tipos: Counter = Counter()
+    comunidades, anios = set(), set()
+    medidas = paginas = 0
+    mayor = (0, '', '')
+    for ruta in nuevos:
+        partes = ruta.split('/')
+        anio, tipo = partes[2], partes[3]
+        d = leer(ARCHIVO_COMMIT, ruta)
+        n = len([m for m in d.get('medidas', []) if not m.get('oculta')])
+        tipos[tipo] += 1
+        anios.add(int(anio))
+        if tipo == 'autonomicas':
+            comunidades.add(partes[4])
+        medidas += n
+        paginas += d.get('paginas') or 0
+        if n > mayor[0]:
+            mayor = (n, d['siglas'], anio)
+    cifras_nuevas = con_cifras = 0
+    for ruta in revisados:
+        antes = len(leer(f'{ARCHIVO_COMMIT}^', ruta).get('cifras', []))
+        despues = len(leer(ARCHIVO_COMMIT, ruta).get('cifras', []))
+        if despues > antes:
+            cifras_nuevas += despues - antes
+            con_cifras += 1
+    return {
+        'programas': len(nuevos), 'tipos': tipos, 'comunidades': len(comunidades),
+        'desde': min(anios), 'hasta': max(anios), 'medidas': medidas, 'paginas': paginas,
+        'mayor': mayor, 'cifras_nuevas': cifras_nuevas, 'con_cifras': con_cifras,
+    }
+
+
+def textos_pce_1982(p: dict) -> str:
+    return f"""# PCE · Generales 1982 · textos para redes
+
+## Instagram (reel: pce-1982-reel.mp4, portada: pce-1982-portada.png)
+
+📜 Nuevo programa histórico en Electosfera: Partido Comunista de España (Elecciones Generales del 28 de octubre de 1982).
+
+Aprobado por el Comité Central del PCE los días 15 y 16 de septiembre de 1982, el folleto de {p['paginas']} páginas reúne {p['medidas']} propuestas en {p['secciones']} apartados y {p['cifras']} compromisos con cifra:
+▪️ Un millón de empleos en cuatro años, con 300.000 millones de pesetas más de inversión pública cada año.
+▪️ Jornada de 40 horas en 1983 (meta: 35), cinco semanas de vacaciones y jubilación voluntaria a los 64 años (meta: 60).
+▪️ Salario mínimo de 37.000 pesetas al mes y el 25 % del presupuesto del Estado para la enseñanza, con un máximo de 30 alumnos por aula.
+▪️ Referéndum sobre la OTAN en seis meses, por una España neutral, y entrada en el Mercado Común defendiendo los intereses de España.
+▪️ Tras el 23F, un apartado propio contra el terrorismo y el golpismo.
+
+🙏 Muchas gracias al Archivo Histórico de CCOO de Andalucía por digitalizar el folleto (signatura F39) y autorizar su publicación. Lo hemos transcrito y publicado con texto buscable.
+
+👉 Consulta las {p['medidas']} propuestas y el PDF original en electosfera.es/1982/generales/partidos/pce (enlace en la bio).
+
+#ArchivoElectoral #Transición #PCE #Generales1982 #CCOOAndalucía #Electosfera
+
+## X (imagen: pce-1982-x.png)
+
+📜 Programa del PCE (Generales 1982): {p['medidas']} propuestas, un millón de empleos, jornada de 40 horas, referéndum sobre la OTAN y PDF buscable.
+
+🙏 Gracias al Archivo Histórico de CCOO de Andalucía (F39) por digitalizar el folleto.
+
+electosfera.es/1982/generales/partidos/pce
+
+## Alt text
+
+- **Imagen de X (`pce-1982-x.png`) y portada de Instagram (`pce-1982-portada.png`):**
+  Ficha resumen de Electosfera del programa del PCE (Generales 1982): {p['medidas']} propuestas, {p['paginas']} páginas, {p['secciones']} apartados y {p['cifras']} cifras. Destaca un millón de empleos, jornada de 40 horas, el 25 % del presupuesto para la enseñanza y el referéndum sobre la OTAN.
+"""
+
+
+def textos_archivo(a: dict) -> str:
+    t = a['tipos']
+    return f"""# Archivo de programas · {a['programas']} programas nuevos · textos para redes
+
+## Instagram (reel: archivo-programas-reel.mp4, portada: archivo-programas-portada.png)
+
+📚 El archivo de programas de Electosfera crece: {a['programas']} programas electorales nuevos, de {a['desde']} a {a['hasta']}.
+
+▪️ {t['autonomicas']} programas autonómicos de {a['comunidades']} comunidades: de Andalucía y Galicia a Navarra, Canarias o la Comunitat Valenciana.
+▪️ {t['municipales']} programas municipales, de Barcelona y Palma a Agramunt, Bellpuig o Benifaió.
+▪️ {fmt_int(a['medidas'])} propuestas transcritas en {fmt_int(a['paginas'])} páginas. El más largo, {a['mayor'][1]} ({a['mayor'][2]}), con {fmt_int(a['mayor'][0])}.
+▪️ Además, {a['cifras_nuevas']} cifras nuevas en {a['con_cifras']} programas que ya estaban publicados.
+
+Cada programa tiene sus propuestas por temas, sus cifras y el PDF original.
+
+👉 Busca el de tu comunidad o tu municipio en electosfera.es (enlace en la bio).
+
+#ArchivoElectoral #ProgramasElectorales #Autonómicas #Municipales #Electosfera
+
+## X (imagen: archivo-programas-x.png)
+
+📚 {a['programas']} programas nuevos en Electosfera ({a['desde']}–{a['hasta']}): {t['autonomicas']} autonómicos de {a['comunidades']} comunidades y {t['municipales']} municipales, con {fmt_int(a['medidas'])} propuestas transcritas y el PDF original.
+
+electosfera.es
+
+## Alt text
+
+- **Imagen de X (`archivo-programas-x.png`) y portada de Instagram (`archivo-programas-portada.png`):**
+  Ficha resumen de Electosfera: {a['programas']} programas nuevos de {a['desde']} a {a['hasta']}, con {fmt_int(a['medidas'])} propuestas y {fmt_int(a['paginas'])} páginas. Son {t['autonomicas']} autonómicos de {a['comunidades']} comunidades y {t['municipales']} municipales, y {a['cifras_nuevas']} cifras nuevas en programas ya publicados.
+"""
+
+
 def main() -> None:
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     con_reel = '--sin-reel' not in sys.argv
-    elegidas = set(args) if args else {'legislaturas', 'ruiz-mateos-1994', 'pce-1979'}
+    elegidas = set(args) if args else set(PIEZAS)
     SALIDA.mkdir(exist_ok=True)
 
     if 'legislaturas' in elegidas:
@@ -502,6 +621,75 @@ def main() -> None:
         renderizar(lambda f: pagina_programa(spec_pce, f), 'pce-1979', con_reel)
         ruta_txt = SALIDA / 'pce-1979-textos.md'
         ruta_txt.write_text(textos_pce_1979(p_pce), encoding='utf-8')
+        print(ruta_txt.relative_to(RAIZ))
+
+
+    if 'pce-1982' in elegidas:
+        p_82 = datos_programa(PCE_1982_JSON)
+        spec_82 = {
+            'badge': 'GENERALES · 28O 1982',
+            'etiqueta': 'ARCHIVO HISTÓRICO · NUEVO PROGRAMA',
+            'swatch': p_82['color'],
+            'titulo_1': 'PCE · 1982',
+            'titulo_2': 'PARTIDO COMUNISTA',
+            'lema': 'Comité Central, 15 y 16 de septiembre de 1982',
+            'total_medidas': p_82['medidas'],
+            'anio': '1982',
+            'kpis': [
+                (str(p_82['paginas']), 'páginas en PDF buscable'),
+                (str(p_82['secciones']), 'apartados temáticos'),
+                (str(p_82['cifras']), 'compromisos con cifra'),
+            ],
+            'claves': [
+                ('1 M', 'Empleo e inversión pública', 'Un millón de empleos en 4 años y 300.000 M de pesetas más de inversión cada año.'),
+                ('40 h', 'Jornada, vacaciones y jubilación', 'Jornada de 40 horas en 1983 (meta: 35), 5 semanas de vacaciones y jubilación a los 64.'),
+                ('25 %', 'Enseñanza y salario mínimo', 'Un cuarto del presupuesto para la enseñanza, 30 alumnos por aula y salario mínimo de 37.000 pesetas.'),
+                ('OTAN no', 'Neutralidad y Mercado Común', 'Referéndum sobre la OTAN en 6 meses y entrada en el Mercado Común. Y tras el 23F, contra el golpismo.'),
+            ],
+            'gracias_titulo': 'GRACIAS AL ARCHIVO HISTÓRICO DE CCOO DE ANDALUCÍA',
+            'gracias_texto': 'Digitalización del folleto original (signatura F39) y autorización para publicarlo, transcrito con texto buscable.',
+            'url': 'electosfera.es/1982/generales/partidos/pce',
+            'pie_fuente': 'Cortesía del Archivo Histórico de CCOO de Andalucía',
+        }
+        renderizar(lambda f: pagina_programa(spec_82, f), 'pce-1982', con_reel)
+        ruta_txt = SALIDA / 'pce-1982-textos.md'
+        ruta_txt.write_text(textos_pce_1982(p_82), encoding='utf-8')
+        print(ruta_txt.relative_to(RAIZ))
+
+    if 'archivo-programas' in elegidas:
+        a = datos_archivo()
+        t = a['tipos']
+        spec_a = {
+            'badge': f"{a['desde']}–{a['hasta']}",
+            'etiqueta': 'ARCHIVO DE PROGRAMAS · NOVEDADES',
+            'swatch': AMARILLO,
+            'titulo_1': f"{a['programas']} PROGRAMAS",
+            'titulo_2': 'NUEVOS EN EL ARCHIVO',
+            'lema': 'Autonómicas, municipales y europeas, con el PDF original',
+            'total_medidas': a['medidas'],
+            'anio': f"{a['desde']}–{a['hasta']}",
+            'kpis': [
+                (str(a['programas']), 'programas nuevos'),
+                (str(a['comunidades']), 'comunidades autónomas'),
+                (fmt_int(a['paginas']), 'páginas en PDF'),
+            ],
+            'sec_titulo': 'LO QUE LLEGA',
+            'claves': [
+                (str(t['autonomicas']), 'Programas autonómicos', f"De {a['comunidades']} comunidades: Andalucía, Galicia, Navarra, Canarias, Madrid, Valencia y más."),
+                (str(t['municipales']), 'Programas municipales', 'De Barcelona y Palma a Agramunt, Bellpuig, Benifaió o Algeciras.'),
+                (fmt_int(a['mayor'][0]), 'El programa más largo', f"{a['mayor'][1]} ({a['mayor'][2]}): {fmt_int(a['mayor'][0])} propuestas en un solo programa."),
+                (f"+{a['cifras_nuevas']}", 'Cifras en programas ya publicados', f"{a['con_cifras']} programas ya publicados suman sus compromisos con cifra."),
+            ],
+            'gracias_titulo': 'TODO EN UN MISMO FORMATO',
+            'gracias_texto': 'Cada programa tiene sus propuestas por temas, sus cifras, sus plazos y el PDF original.',
+            'cta_titulo': 'BUSCA EL DE TU TIERRA',
+            'cta_texto': 'Programas de tu comunidad y de tu municipio, elección a elección.',
+            'url': 'electosfera.es',
+            'pie_fuente': 'Archivo de programas de Electosfera',
+        }
+        renderizar(lambda f: pagina_programa(spec_a, f), 'archivo-programas', con_reel)
+        ruta_txt = SALIDA / 'archivo-programas-textos.md'
+        ruta_txt.write_text(textos_archivo(a), encoding='utf-8')
         print(ruta_txt.relative_to(RAIZ))
 
 
