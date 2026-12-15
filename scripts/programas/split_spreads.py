@@ -11,7 +11,7 @@ The script also writes each page at full resolution in grey (`pNN.png`), for the
 `scripts/ocr_text_layer.py --conservar` expects.
 
 Usage (from the folder of the repository):
-  python scripts/split_spreads.py ORIGINAL.pdf OUT.pdf PAGES_DIR [--dpi 360] [--ancho 1240] [--calidad 60]
+  python scripts/split_spreads.py ORIGINAL.pdf OUT.pdf PAGES_DIR [--dpi 360] [--ancho 1240] [--calidad 60] [--gris]
 """
 from __future__ import annotations
 
@@ -110,6 +110,9 @@ def main() -> None:
     parser.add_argument('--dpi', type=float, default=360, help='resolution of the scans')
     parser.add_argument('--ancho', type=int, default=1240, help='maximum width in pixels of a colour page')
     parser.add_argument('--calidad', type=int, default=60, help='JPEG quality of a colour page')
+    parser.add_argument('--gris', action='store_true',
+                        help='store a page of black text as a grey JPEG, not in black and white (a scan of low '
+                             'resolution, or with the shadow of the gutter, loses letters in black and white)')
     args = parser.parse_args()
 
     source = fitz.open(args.original)
@@ -135,10 +138,13 @@ def main() -> None:
             if colour:
                 data = jpeg(half, args.ancho, args.calidad)
                 new.insert_image(new.rect, stream=data)
+            elif args.gris:
+                data = jpeg(clean(half_grey), args.ancho, args.calidad)
+                new.insert_image(new.rect, stream=data)
             else:
                 data, width, height = g4_data(clean(half_grey), 128)
                 add_scan(out, new, data, width, height)
-            print(f'p{number}: scan {page.number + 1}, {half.width}x{half.height}, {"colour" if colour else "black and white"}, {len(data) // 1024} KB')
+            print(f'p{number}: scan {page.number + 1}, {half.width}x{half.height}, {"colour" if colour else "grey" if args.gris else "black and white"}, {len(data) // 1024} KB')
     out.save(args.out, garbage=4, deflate=True)
     print(f'{args.out}: {len(out)} pages, {args.out.stat().st_size / 1024:.0f} KB ({args.original.stat().st_size / 1024:.0f} KB before)')
 

@@ -50,7 +50,9 @@ def preparar(id_programa, carpeta, tamano):
 
 def cifras(texto):
     """Los números del texto, sin espacios: «0,6 %» → «0,6», «12/2023» → «12», «2023»."""
-    return sorted(re.findall(r'\d+(?:[.,]\d+)*', texto))
+    # «1.540» y «1540» son el mismo número: se quita el punto de los millares.
+    return sorted(re.sub(r'\.(?=\d{3}(?!\d))', '', n) if re.fullmatch(r'\d{1,3}(?:\.\d{3})+', n) else n
+                  for n in re.findall(r'\d+(?:[.,]\d+)*', texto))
 
 
 def parrafos(texto):
@@ -145,16 +147,25 @@ def aplicar(id_programa, carpeta):
 
 def unir(id_programa, carpeta, idioma_origen):
     originales = {m['n']: m for m in cargar(id_programa)}
-    traducidas = leer_trozos(carpeta, 'rev')
+    # ESTADO=automatica: sin segundo modelo que revise; se unen los `out-*.json` y la ficha avisa «Sin revisar».
+    estado = os.environ.get('ESTADO', 'revisada')
+    traducidas = leer_trozos(carpeta, 'out' if estado == 'automatica' else 'rev')
     validar(originales, traducidas)
     SALIDA.mkdir(parents=True, exist_ok=True)
     resultado = {
         'id': id_programa,
         'idiomaOrigen': idioma_origen,
-        'estado': 'revisada',
+        'estado': estado,
         'fecha': FECHA,
         'medidas': {str(n): {'titulo': t['titulo'].strip(), 'texto': t.get('texto', '').strip()} for n, t in sorted(traducidas.items())},
     }
+    # Títulos cortos (bloques, lemas, secciones) y citas de «Los números del programa»: <carpeta>/titulos.json.
+    titulos = Path(carpeta) / 'titulos.json'
+    if titulos.exists():
+        extra = json.loads(titulos.read_text(encoding='utf-8'))
+        for clave in ('bloques', 'lemas', 'secciones', 'citas'):
+            if extra.get(clave):
+                resultado[clave] = extra[clave]
     (SALIDA / f'{id_programa}.json').write_text(json.dumps(resultado, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(f'{len(traducidas)} medidas traducidas y revisadas -> {SALIDA / (id_programa + ".json")}')
 
