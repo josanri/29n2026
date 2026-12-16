@@ -16,7 +16,7 @@ import { legislatureVotes } from '@/lib/congress-votes-data';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { routes } from '@/lib/routes';
 import { fitDescription, fitTitle } from '@/lib/seo';
-import { breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
+import { CONGRESO_LICENSE, breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
 
 export function getStaticPaths() {
   return legislatureTotals.map((legislature) => ({ params: { antigua: legislature.config.id }, props: { legislature } }));
@@ -67,6 +67,7 @@ const structuredData = structuredDataGraph(
     date: `${first}/${last}`,
     place: 'España',
     source: { name: 'Congreso de los Diputados (Diario de Sesiones)', url: 'https://www.congreso.es/es/diario-de-sesiones' },
+    license: CONGRESO_LICENSE,
     updatedAt: file.descargado,
     files: years.map((year) => ({ path: routes.legislatureVotesData(config.id, year), format: 'application/json' })),
   }),

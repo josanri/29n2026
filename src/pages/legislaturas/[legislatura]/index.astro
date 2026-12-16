@@ -21,7 +21,7 @@ import { getGeneralElection } from '@/lib/general-election';
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { routes, routesFor } from '@/lib/routes';
 import { fitDescription, fitTitle } from '@/lib/seo';
-import { breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
+import { CONGRESO_LICENSE, breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
 
 export function getStaticPaths() {
   return legislatureVotes.map((legislature) => ({ params: { legislatura: legislature.config.id }, props: { legislature } }));
@@ -121,6 +121,7 @@ const structuredData = structuredDataGraph(
     date: `${first}/${last}`,
     place: 'España',
     source: { name: 'Congreso de los Diputados', url: 'https://www.congreso.es/es/opendata/votaciones' },
+    license: CONGRESO_LICENSE,
     updatedAt: file.descargado,
     files: years.map((year) => ({ path: routes.legislatureVotesData(config.id, year), format: 'application/json' })),
   }),

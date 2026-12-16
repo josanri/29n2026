@@ -7,7 +7,7 @@ import { REGIONAL_REFERENDUMS, type RegionalReferendum } from '@/data/archivo/re
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { geography } from '@/lib/geography';
 import { fitDescription, fitTitle } from '@/lib/seo';
-import { resultsDatasetStructuredData } from '@/lib/structured-data';
+import { BOE_LICENSE, resultsDatasetStructuredData } from '@/lib/structured-data';
 
 export function getStaticPaths() {
   return REGIONAL_REFERENDUMS.map((entry) => ({
@@ -91,6 +91,7 @@ const viewBox = (() => {
     date: entry.date,
     place: entry.communityName,
     source: { name: entry.boeRef.replace(/^JEC\b/,'Junta Electoral Central') },
+    license: BOE_LICENSE,
   })}
   canonicalPath={`/${entry.year}/referendum-autonomico/${entry.communitySlug}/resultados/`}
   hub
