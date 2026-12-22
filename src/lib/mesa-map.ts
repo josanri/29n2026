@@ -215,6 +215,38 @@ export const MAP_REGIONS = [
 
 export type Box = readonly [number, number, number, number];
 
+/** Tight [west, south, east, north] bounds for each autonomous community and city (from `municipios-zonas.json`). */
+export const TERRITORY_BOUNDS: Record<string, Box> = {
+  andalucia: [-7.52, 36.0, -1.63, 38.73],
+  aragon: [-2.17, 39.85, 0.77, 42.92],
+  asturias: [-7.18, 42.88, -4.51, 43.66],
+  baleares: [1.19, 38.64, 4.33, 40.1],
+  canarias: [-18.16, 27.64, -13.42, 29.29],
+  cantabria: [-4.85, 42.76, -3.15, 43.51],
+  'castilla-la-mancha': [-5.41, 38.02, -0.92, 41.33],
+  'castilla-y-leon': [-7.08, 40.08, -1.77, 43.24],
+  cataluna: [0.16, 40.52, 3.33, 42.86],
+  'comunitat-valenciana': [-1.53, 37.84, 0.69, 40.79],
+  extremadura: [-7.54, 37.94, -4.65, 40.49],
+  galicia: [-9.3, 41.81, -6.73, 43.79],
+  madrid: [-4.58, 39.89, -3.05, 41.17],
+  murcia: [-2.34, 37.37, -0.69, 38.76],
+  navarra: [-2.5, 41.91, -0.73, 43.32],
+  'pais-vasco': [-3.45, 42.47, -1.73, 43.46],
+  'la-rioja': [-3.13, 41.92, -1.68, 42.64],
+  ceuta: [-5.38, 35.87, -5.28, 35.92],
+  melilla: [-2.97, 35.27, -2.92, 35.32],
+};
+
+export interface ProvinceMapResult {
+  code: string;
+  name: string;
+  color: string;
+  opacity?: number;
+  subtitle?: string;
+  rows: readonly { label: string; color: string; share: string; votes?: string }[];
+}
+
 /** The box around the towns whose code starts with `prefix` (a province: its two digits), or null. */
 export function boxOfTowns(boxes: Record<string, Box>, prefix: string): Box | null {
   let box: [number, number, number, number] | null = null;

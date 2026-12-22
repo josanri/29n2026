@@ -9,6 +9,10 @@ matches best, in reading order. A line that the OCR did not read gets a box betw
 Usage:
   python scripts/ocr_text_layer.py ORIGINAL.pdf OCR TRANSCRIPTION.txt OUT.pdf [--umbral 128] [--titulo TEXT]
   python scripts/ocr_text_layer.py PAGES.pdf OCR TRANSCRIPTION.txt OUT.pdf --conservar --dpi 360 [--titulo TEXT]
+  python scripts/ocr_text_layer.py PAGES.pdf OCR TRANSCRIPTION.txt OUT.pdf --conservar --dpi 300 --orden-ocr
+
+With --orden-ocr the OCR lines keep their order (Tesseract, which reads each column in turn): a page in two
+columns then aligns with a transcription in reading order.
 
 With --conservar the images of the pages do not change (a PDF that `scripts/split_spreads.py` made): the
 script adds only the text layer, and the boxes of the OCR are in pixels of a scan at --dpi.
@@ -177,6 +181,9 @@ def main() -> None:
     parser.add_argument('--titulo', default='', help='title for the metadata of the PDF')
     parser.add_argument('--conservar', action='store_true', help='keep the images of the pages, add only the text')
     parser.add_argument('--dpi', type=float, default=360, help='with --conservar: resolution of the OCR boxes')
+    parser.add_argument('--orden-ocr', action='store_true',
+                        help='keep the order of the OCR lines (Tesseract reads the columns in order); without it the '
+                             'lines are sorted by rows, as the OCR of Windows needs')
     args = parser.parse_args()
 
     source = fitz.open(args.original)
@@ -202,7 +209,8 @@ def main() -> None:
             scale_x, scale_y = page.rect.width / width, page.rect.height / height
 
         boxes = list(read_ocr(args.ocr, number))
-        boxes.sort(key=lambda b: (b['y0'] // 12, b['x0']))
+        if not args.orden_ocr:
+            boxes.sort(key=lambda b: (b['y0'] // 12, b['x0']))
         lines = pages.get(number, [])
         found = align(lines, boxes)
         placed = fill_gaps(found, boxes)

@@ -18,5 +18,13 @@
   "pnv": {
     "script": "programas/extract_pnv_eu_2019.py",
     "pdf": "pnv-euskadi-nos-mueve-2019.pdf"
+  },
+  "bng": {
+    "script": "programas/extract_bng_eu_2019.py",
+    "pdf": "bng-europeas-2019.pdf"
+  },
+  "erc": {
+    "script": "programas/extract_erc_eu_2019.py",
+    "pdf": "erc-europeas-2019.pdf"
   }
 }

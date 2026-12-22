@@ -1,5 +1,8 @@
 ---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import MesaMap from '@/components/generales/MesaMap.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { TERRITORY_BY_SLUG } from '@/data/archivo/comunidades';
@@ -7,6 +10,7 @@ import { REGIONAL_REFERENDUMS, type RegionalReferendum } from '@/data/archivo/re
 import { formatLongDate, formatNumber } from '@/lib/format';
 import { geography } from '@/lib/geography';
 import { fitDescription, fitTitle } from '@/lib/seo';
+import { TERRITORY_BOUNDS, type ProvinceMapResult } from '@/lib/mesa-map';
 import { resultsDatasetStructuredData } from '@/lib/structured-data';
 
 export function getStaticPaths() {
@@ -27,6 +31,15 @@ interface Props {
 }
 
 const { entry, siblings } = Astro.props;
+const mesaIndexPath = join(process.cwd(), 'public', 'mapas', 'mesas-regionales', 'elecciones', 'index.json');
+const mesaIndex: { id: string; sourceName?: string; sourceUrl?: string; parcial?: boolean }[] = existsSync(mesaIndexPath)
+  ? JSON.parse(readFileSync(mesaIndexPath, 'utf8'))
+  : [];
+const mesa = mesaIndex.find(({ id }) => id === `referendum-${entry.id}`);
+const regionalBounds = TERRITORY_BOUNDS[entry.communitySlug];
+const hasMesaMap = Boolean(mesa && regionalBounds);
+const isPartialMesa = Boolean(mesa?.parcial);
+const hasOsmMap = Boolean(regionalBounds && (hasMesaMap || entry.provinces.length > 0));
 const decimal = (value: number) => value.toFixed(2).replace('.', ',');
 const approved = entry.yes > entry.no;
 // The answer sentence at the top (see `src/lib/results-answer.ts`).
@@ -42,6 +55,60 @@ const rows = [
 const territory = TERRITORY_BY_SLUG.get(entry.communitySlug);
 const codes = new Set(territory?.provinces ?? []);
 const provinces = geography.provinces.filter((p) => codes.has(p.code));
+const provByCode = new Map(entry.provinces.map((p) => [p.code, p]));
+const fillForProvince = (code: string) => {
+  const p = provByCode.get(code);
+  if (!p) return approved ? 'var(--color-answer-yes)' : 'var(--color-answer-no)';
+  if (entry.censusMajorityRequired) {
+    return p.yesCensusShare >= 50 ? 'var(--color-answer-yes)' : 'var(--color-answer-no)';
+  }
+  if (p.yes >= p.no) {
+    return p.yesShare >= 85 ? 'var(--color-answer-yes)' : 'var(--color-answer-yes-soft)';
+  }
+  return p.noShare >= 55 ? 'var(--color-answer-no)' : 'var(--color-answer-no-soft)';
+};
+const summaryForProvince = (code: string, fallbackName: string) => {
+  const p = provByCode.get(code);
+  if (!p) return fallbackName;
+  const base = `${p.name}: SÍ ${decimal(p.yesShare)} % · NO ${decimal(p.noShare)} % · Participación ${decimal(p.turnout)} %`;
+  return entry.censusMajorityRequired ? `${base} · SÍ sobre censo ${decimal(p.yesCensusShare)} %` : base;
+};
+const hexForProvince = (code: string) => {
+  const p = provByCode.get(code);
+  if (!p) return approved ? '#208353' : '#bd483e';
+  if (entry.censusMajorityRequired) {
+    return p.yesCensusShare >= 50 ? '#208353' : '#bd483e';
+  }
+  if (p.yes >= p.no) {
+    return p.yesShare >= 85 ? '#208353' : '#5fa882';
+  }
+  return p.noShare >= 55 ? '#bd483e' : '#d8847c';
+};
+const provinceMapResults: ProvinceMapResult[] =
+  !hasMesaMap
+    ? entry.provinces.map((p) => ({
+        code: p.code,
+        name: p.name,
+        color: hexForProvince(p.code),
+        subtitle: entry.censusMajorityRequired
+          ? `Participación ${decimal(p.turnout)} % · SÍ sobre censo ${decimal(p.yesCensusShare)} %`
+          : `Participación ${decimal(p.turnout)} % · censo ${formatNumber(p.census)}`,
+        rows: [
+          { label: 'SÍ', color: '#208353', share: `${decimal(p.yesShare)} %`, votes: formatNumber(p.yes) },
+          { label: 'NO', color: '#bd483e', share: `${decimal(p.noShare)} %`, votes: formatNumber(p.no) },
+          { label: 'En blanco', color: '#d4d4d4', share: `${decimal(p.valid > 0 ? (p.blank / p.valid) * 100 : 0)} %`, votes: formatNumber(p.blank) },
+        ],
+      }))
+    : [];
+const provinceMapLegend = entry.censusMajorityRequired
+  ? [
+      { color: '#208353', label: 'SÍ ≥ 50 % del censo' },
+      { color: '#bd483e', label: 'SÍ < 50 % del censo' },
+    ]
+  : [
+      { color: '#208353', label: 'SÍ ≥ 85 %' },
+      { color: '#5fa882', label: 'SÍ 50–85 %' },
+    ];
 
 function boundsOf(d: string) {
   const nums = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? [];
@@ -144,7 +211,7 @@ const viewBox = (() => {
       </nav>
     )}
 
-    <div class="grid">
+    <div class:list={['grid', { 'grid--mesa': hasOsmMap }]}>
       <section class="card" aria-label="Reparto de votos">
         <h2 class="card__title">Reparto sobre voto válido</h2>
         <div
@@ -187,18 +254,115 @@ const viewBox = (() => {
       </section>
 
       {provinces.length > 0 && (
-        <section class="card card--map" aria-label={`Mapa de ${entry.communityName}`}>
-          <h2 class="card__title">{entry.communityName}</h2>
-          <svg viewBox={viewBox} role="img" aria-label={`Mapa de ${entry.communityName}`}>
-            {provinces.map((province) => (
-              <path d={province.path} style={`fill:${approved ? 'var(--color-answer-yes)' : 'var(--color-answer-no)'}`}>
-                <title>{province.name}</title>
-              </path>
-            ))}
-          </svg>
+        <section
+          class:list={['card', 'card--map', { 'map-panel': hasOsmMap }]}
+          aria-label={`Mapa de ${entry.communityName}`}
+          data-ref-map-root
+        >
+          <div class="card__head">
+            <h2 class="card__title">{entry.communityName}</h2>
+            {hasMesaMap && isPartialMesa && (
+              <div class="map-switch" role="group" aria-label="Vista del mapa" data-map-switch>
+                <button type="button" class="map-switch__btn" data-map-view="svg" aria-pressed="true">Provincial</button>
+                <button type="button" class="map-switch__btn" data-map-view="mesa" aria-pressed="false">Por mesa (incompleto)</button>
+              </div>
+            )}
+          </div>
+          {hasMesaMap && isPartialMesa && (
+            <p class="map-partial-note" data-osm-only>
+              El archivo de la Generalitat solo publica 558 mesas de esta consulta (cobertura incompleta). El mapa provincial y las tablas cubren toda {entry.communityName}.
+            </p>
+          )}
+          {hasMesaMap && mesa && regionalBounds ? (
+            <MesaMap electionId={mesa.id} regionalBounds={regionalBounds} hasFallback deferred={isPartialMesa} />
+          ) : regionalBounds && provinceMapResults.length > 0 ? (
+            <MesaMap
+              provinceResults={provinceMapResults}
+              provinceLegend={provinceMapLegend}
+              sourceName={entry.boeRef}
+              regionalBounds={regionalBounds}
+              hasFallback
+            />
+          ) : null}
+          <div data-osm-fallback>
+            <p class="map-status" data-ref-map-status aria-live="polite">
+              Señala o pulsa una provincia para ver su resultado.
+            </p>
+            <svg viewBox={viewBox} role="group" aria-label={`Mapa de ${entry.communityName}`}>
+              {provinces.map((province) => {
+                const summaryText = summaryForProvince(province.code, province.name);
+                return (
+                  <g
+                    class="ref-map__prov"
+                    tabindex="0"
+                    data-ref-prov={summaryText}
+                    aria-label={summaryText}
+                  >
+                    <title>{summaryText}</title>
+                    <path d={province.path} style={`fill:${fillForProvince(province.code)}`} />
+                  </g>
+                );
+              })}
+            </svg>
+            <div class="map-key">
+              {entry.censusMajorityRequired ? (
+                <>
+                  <span><i style="background:var(--color-answer-yes)"></i>SÍ ≥ 50 % del censo</span>
+                  <span><i style="background:var(--color-answer-no)"></i>SÍ &lt; 50 % del censo</span>
+                </>
+              ) : (
+                <>
+                  <span><i style="background:var(--color-answer-yes)"></i>SÍ ≥ 85 %</span>
+                  <span><i style="background:var(--color-answer-yes-soft)"></i>SÍ 50–85 %</span>
+                  <span><i style="background:var(--color-answer-no-soft)"></i>NO &gt; 50 %</span>
+                </>
+              )}
+            </div>
+          </div>
+          {hasMesaMap && mesa?.sourceUrl && (
+            <p class="map-source" data-osm-only>
+              <a href={mesa.sourceUrl}><Icon name="download" inline /> Descargar el archivo oficial · {mesa.sourceName ?? entry.communityName}</a>
+            </p>
+          )}
         </section>
       )}
     </div>
+
+    {entry.provinces.length > 0 && (
+      <section class="card prov-card" aria-labelledby="por-provincia">
+        <h2 class="card__title" id="por-provincia">Resultados por provincia ({entry.provinces.length})</h2>
+        <div class="table-wrap">
+          <table class="votes prov-table">
+            <thead>
+              <tr>
+                <th>Provincia</th>
+                <th>Participación</th>
+                <th>SÍ</th>
+                <th>NO</th>
+                {entry.censusMajorityRequired && <th>SÍ / censo</th>}
+                <th>En blanco</th>
+                <th>Votantes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entry.provinces.map((p) => (
+                <tr>
+                  <th scope="row">{p.name}</th>
+                  <td>{decimal(p.turnout)} %</td>
+                  <td class="cell-yes">{decimal(p.yesShare)} %</td>
+                  <td>{decimal(p.noShare)} %</td>
+                  {entry.censusMajorityRequired && (
+                    <td class={p.yesCensusShare >= 50 ? 'cell-yes' : 'cell-no'}>{decimal(p.yesCensusShare)} %</td>
+                  )}
+                  <td>{formatNumber(p.blank)}</td>
+                  <td>{formatNumber(p.voters)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
 
     <p class="res-back">
       <a href="/#archivo-historico">
@@ -207,6 +371,47 @@ const viewBox = (() => {
     </p>
   </div>
 </BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ref-map-root]');
+  if (root) {
+    const status = root.querySelector<HTMLElement>('[data-ref-map-status]');
+    const defaultStatus = status?.textContent ?? '';
+    if (status) {
+      for (const el of root.querySelectorAll<SVGGElement>('[data-ref-prov]')) {
+        const show = () => { status.textContent = el.dataset.refProv ?? defaultStatus; };
+        const reset = () => { status.textContent = defaultStatus; };
+        el.addEventListener('pointerenter', show);
+        el.addEventListener('focus', show);
+        el.addEventListener('click', show);
+        el.addEventListener('pointerleave', reset);
+        el.addEventListener('blur', reset);
+      }
+    }
+
+    const mapSwitch = root.querySelector<HTMLElement>('[data-map-switch]');
+    const mesaWrap = root.querySelector<HTMLElement>('#mesa-map-wrap');
+    if (mapSwitch && mesaWrap) {
+      const buttons = [...mapSwitch.querySelectorAll<HTMLButtonElement>('[data-map-view]')];
+      const setView = (view: 'svg' | 'mesa') => {
+        for (const btn of buttons) {
+          btn.setAttribute('aria-pressed', btn.dataset.mapView === view ? 'true' : 'false');
+        }
+        mesaWrap.dispatchEvent(new CustomEvent(view === 'mesa' ? 'mesa-map:activar' : 'mesa-map:desactivar'));
+      };
+      for (const btn of buttons) {
+        btn.addEventListener('click', () => {
+          setView(btn.dataset.mapView === 'mesa' ? 'mesa' : 'svg');
+        });
+      }
+      mesaWrap.addEventListener('mesa-map:fallo', () => {
+        for (const btn of buttons) {
+          btn.setAttribute('aria-pressed', btn.dataset.mapView === 'svg' ? 'true' : 'false');
+        }
+      });
+    }
+  }
+</script>
 
 <style>
   .arch-hero { padding: var(--space-6) 0; border-bottom: 3px solid var(--color-ink); background: var(--color-paper); }
@@ -232,10 +437,43 @@ const viewBox = (() => {
   .year-chip.is-active { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
 
   .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .grid--mesa { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
   .card { border: var(--border-fine) solid var(--color-rule-strong); background: var(--color-surface); padding: var(--space-4); }
+  .card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .card__head .card__title { margin: 0; }
   .card__title { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); }
   .card--map svg { width: 100%; max-height: 320px; display: block; }
-  .card--map path { stroke: var(--color-paper); stroke-width: 0.6; }
+  .card--map :global(.mesa-map__canvas) { height: clamp(340px, 48vh, 500px); }
+  .card--map path { stroke: var(--color-paper); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
+  .ref-map__prov { cursor: pointer; }
+  .ref-map__prov:hover path,
+  .ref-map__prov:focus-visible path { stroke: var(--color-ink); stroke-width: 2.2; filter: brightness(0.92); }
+  .ref-map__prov:focus { outline: none; }
+  .map-status { margin: 0 0 var(--space-2); min-height: 1.4em; font-size: var(--text-xs); font-weight: 800; color: var(--color-ink); }
+  .map-partial-note { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-ink-muted); }
+  .map-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); font-weight: 700; }
+  .map-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .map-key i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--color-ink); }
+  .map-switch { display: inline-flex; flex-wrap: wrap; border: var(--border-thick) solid var(--color-ink); background: var(--color-paper); }
+  .map-switch__btn {
+    min-height: 34px;
+    padding: 4px var(--space-2);
+    border: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 800 var(--text-xs) var(--font-body);
+    cursor: pointer;
+  }
+  .map-switch__btn + .map-switch__btn { border-left: var(--border-fine) solid var(--color-ink); }
+  .map-switch__btn[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+  .map-switch__btn:not([aria-pressed='true']):hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .map-switch__btn:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
+  .map-source { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+  .map-source a { font-weight: 700; color: var(--color-ink); }
+  .prov-card { margin-top: var(--space-5); }
+  .table-wrap { overflow-x: auto; }
+  .cell-yes { font-weight: 800; }
+  .cell-no { font-weight: 800; background: var(--color-answer-no-soft); color: var(--color-fixed-dark); }
 
   .bar { position: relative; display: flex; height: 44px; margin-bottom: var(--space-4); overflow: hidden; }
   .bar span { display: flex; align-items: center; justify-content: center; font-size: var(--text-xs); font-weight: 800; white-space: nowrap; overflow: hidden; }
@@ -252,6 +490,9 @@ const viewBox = (() => {
   .res-back { display: flex; gap: var(--space-4); margin-top: var(--space-6); }
   .res-back a { font-weight: 700; text-decoration: none; }
 
+  @media (max-width: 960px) {
+    .grid--mesa { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 720px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
   }

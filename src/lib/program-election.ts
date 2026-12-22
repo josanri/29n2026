@@ -80,6 +80,25 @@ export const isLocalProgramElection = (id: string) =>
 
 type LocalProgramElectionId = MunicipalProgramElectionId | AutonomicProgramElectionId | EuropeanProgramElectionId;
 
+let archiveCatalog: { kind: string; date: string }[] | undefined;
+
+/**
+ * Whether the archive has the results of a local program election, so that `/<year>/<kind>/resultados/` exists. An
+ * autonomic one always has them (`nueva_eleccion.py` reads them); a municipal or European one has them if
+ * `public/archivo/catalogo.json` lists it.
+ */
+export function hasArchiveResults(id: string): boolean {
+  if (Object.hasOwn(AUTONOMIC_PROGRAM_ELECTIONS, id)) return true;
+  if (!archiveCatalog) {
+    const path = join(process.cwd(), 'public', 'archivo', 'catalogo.json');
+    archiveCatalog = existsSync(path)
+      ? ((JSON.parse(readFileSync(path, 'utf8')) as { elections?: { kind: string; date: string }[] }).elections ?? [])
+      : [];
+  }
+  const [year, kind] = id.split('/');
+  return archiveCatalog.some((entry) => entry.kind === kind && entry.date.startsWith(`${year}-`));
+}
+
 const programsCache = new Map<LocalProgramElectionId, Program[]>();
 const electionCache = new Map<string, ProgramElection>();
 

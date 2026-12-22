@@ -1,4 +1,8 @@
 {
+  "fut": {
+    "script": "programas/extract_fut_1977.py",
+    "pdf": "fut-programa-15j-1977.pdf"
+  },
   "pce": {
     "script": "programas/extract_pce_1977.py",
     "pdf": "pce-programa-15j-1977.pdf"
@@ -10,5 +14,9 @@
   "psoe": {
     "script": "programas/extract_psoe_1977.py",
     "pdf": "psoe-programa-15j-1977.pdf"
+  },
+  "ucd": {
+    "script": "programas/extract_ucd_1977.py",
+    "pdf": "ucd-manual-22-millones-electores-1977.pdf"
   }
 }

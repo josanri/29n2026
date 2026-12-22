@@ -454,18 +454,19 @@ const hasLedger = tabs.length > 0;
                       </span>
                       <span class="ledger__primary-label">{congress ? 'Resultados' : 'Abrir especial'}</span>
                     </a>
-                    {election.kind === 'generales' && (
-                      <nav class="ledger__links" aria-label={`Accesos directos de ${election.shortName}`}>
-                        <a href={election.href}>Portada</a>
-                        {election.hasPartyPages && <a href={elRoutes.parties()}>Partidos</a>}
-                        {election.measures > 0 && <a href={elRoutes.categories()}>Categorías</a>}
-                        {election.debates > 0 && <a href={elRoutes.debate()}>Debates</a>}
-                        <a href={elRoutes.simulator()}>Simulador</a>
-                        <a href={elRoutes.calendar()}>Calendario</a>
-                        {leg && <a href={elRoutes.legislature(leg.id)}>Legislatura {leg.roman}</a>}
-                      </nav>
-                    )}
                   </div>
+
+                  {election.kind === 'generales' && (
+                    <nav class="ledger__links" aria-label={`Accesos directos de ${election.shortName}`}>
+                      <a href={election.href}>Portada</a>
+                      {election.hasPartyPages && <a href={elRoutes.parties()}>Partidos</a>}
+                      {election.measures > 0 && <a href={elRoutes.categories()}>Categorías</a>}
+                      {election.debates > 0 && <a href={elRoutes.debate()}>Debates</a>}
+                      <a href={elRoutes.simulator()}>Simulador</a>
+                      <a href={elRoutes.calendar()}>Calendario</a>
+                      {leg && <a href={elRoutes.legislature(leg.id)}>Legislatura {leg.roman}</a>}
+                    </nav>
+                  )}
                 </article>
               );
             })}
@@ -1341,7 +1342,7 @@ const hasLedger = tabs.length > 0;
   .ledger__row {
     display: grid;
     grid-template-columns: minmax(185px, 230px) minmax(0, 1fr) minmax(195px, 235px);
-    gap: var(--space-4);
+    gap: var(--space-3) var(--space-4);
     align-items: center;
     padding: var(--space-4);
     border-left: 6px solid var(--winner-color);
@@ -1483,27 +1484,33 @@ const hasLedger = tabs.length > 0;
   }
 
   .ledger__links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--space-3);
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px var(--space-4);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--divider);
   }
   .ledger__links a {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     min-height: 28px;
-    padding: 3px 4px;
+    padding: 2px 4px;
     margin: 0 -4px;
-    border-bottom: 1px solid var(--divider);
     color: var(--color-ink);
     font-size: var(--text-xs);
     font-weight: 700;
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--divider);
   }
   .ledger__links a:hover,
   .ledger__links a:focus-visible {
     background: var(--color-highlight);
     color: var(--color-on-highlight);
-    border-bottom-color: var(--color-ink);
+    text-decoration: none;
   }
 
   .ledger__more {
@@ -1596,7 +1603,7 @@ const hasLedger = tabs.length > 0;
       align-items: start;
     }
     .ledger__actions {
-      grid-column: 1 / -1;
+      grid-column: 1 / 2;
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
@@ -1606,16 +1613,22 @@ const hasLedger = tabs.length > 0;
       border-top: 1px solid var(--divider);
       gap: var(--space-2) var(--space-4);
     }
+    .ledger__actions:last-child {
+      grid-column: 1 / -1;
+    }
     .ledger__primary { width: auto; }
     .ledger__links {
-      display: flex;
-      flex-wrap: wrap;
+      grid-column: 2 / -1;
+      align-self: stretch;
+      margin-left: calc(var(--space-4) * -1);
+      padding-left: var(--space-4);
+      padding-top: var(--space-3);
       gap: 2px var(--space-3);
     }
     .ledger__links a {
       margin: 0;
       padding: 4px 2px;
-      border-bottom-color: var(--color-ink);
+      text-decoration-color: var(--color-ink);
     }
   }
 
@@ -1675,6 +1688,14 @@ const hasLedger = tabs.length > 0;
     .ledger__tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ledger__tab { justify-content: space-between; border-bottom: var(--border-fine) solid var(--color-ink); }
     .ledger__row { grid-template-columns: 1fr; gap: var(--space-3); }
+    .ledger__actions { grid-column: 1 / -1; }
+    .ledger__links {
+      grid-column: 1 / -1;
+      margin-left: 0;
+      padding-left: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
     .archive-lead__stat { padding-right: var(--space-4); }
     .archive-lead__stat + .archive-lead__stat { padding-left: var(--space-4); }
   }

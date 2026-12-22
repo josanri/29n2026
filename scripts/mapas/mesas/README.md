@@ -4,16 +4,15 @@ A map of the results of every Infoelectoral election by census section (sección
 (mesa), for all of Spain, on our own OpenStreetMap base map. MapLibre GL draws it. All the vector tiles are static
 files, so the map has no request limit and no cost on Cloudflare.
 
-Status (2026-12-12): the map is the map of «Por territorio» in the results page of the general election of July 2023
+In generales, the map is part of «Por territorio» on results pages such as the general election of July 2023
 (`/2023/generales/resultados/`, `src/components/generales/MesaMap.astro`), with the OpenStreetMap tile server as the
 base map. It has no controls of its own: it follows the state of the page (Congress or Senate, «Colorear por», party,
 province, town, search), and a click on a town or a section chooses that town in the page. The SVG maps of the page
 are its fallback (no WebGL, OSM tiles or files that do not load), and they also show «Escaños ganados o perdidos» and
 «Porcentaje ganado o perdido» in Spain, which are data by province. The OSM tiles are asked only inside two boxes
 (peninsula with Baleares, Ceuta and Melilla; Canarias), the view cannot leave Spain (`maxBounds`, `minZoom` 4), and
-after a failure the map asks for no more tiles. The first view costs about 5 OSM tiles. `npm run mapas:mesas:publicar` copies Congress and Senate 2023
-(42 files, 16 MiB) into `public/mapas/mesas/`. The other elections are only in `.cache/mapa-mesas/site/` and the test
-page. Nothing in this folder is committed yet.
+after a failure the map asks for no more tiles. The first view costs about 5 OSM tiles. The archive map opens
+from «Resultados por mesa electoral» and uses the INE shapes if the OSM basemap fails.
 
 ## Run
 
@@ -24,8 +23,16 @@ npm run mapas:mesas:servir   # http://127.0.0.1:8767/
 npm run mapas:mesas:publicar # copy the elections of the site into public/mapas/mesas/
 ```
 
-To add an election to the site: add its id to the `mapas:mesas:publicar` script in `package.json`, run it, and set
-`mesaMap` in the `resultsConfig` of that election (`src/data/<year>/generales/resultados.ts`).
+The publication command copies every election with mesa data in the build index. Results pages for europeas,
+municipales, cabildos and national referendums use the published index to show the mesa map and its historical editions.
+For generales, set `mesaMap` in the election's `resultsConfig` (`src/data/<year>/generales/resultados.ts`).
+
+Run `python scripts/mapas/mesas/regionales.py` to normalize the Basque, Catalan, Valencian and Andalusian electoral archives.
+The importer reads the downloaded files and `sources.json` in each of `.cache/autonomicas/mesas/{euskadi,catalunya,valencia,andalucia}/`.
+The definitive 2026 Andalusian provincial workbooks require the Python package `xlrd`.
+It writes to `public/mapas/mesas-regionales/` and reuses the already published INE geometry. The source manifest records
+the original download URL for every file. Municipal results for 1979 and 1983 use `scripts/resultados/import_municipales_1979_1983.py`
+for the nationwide totals and municipal records. Their mesa map uses the original Euskadi and Catalonia exports.
 
 Requirements:
 

@@ -1386,10 +1386,16 @@ async function main(): Promise<void> {
   if (ONLY_ARG === 'presencia') return;
   const catalogPath = join(ARCHIVO_OUT, 'catalogo.json');
   let merged = catalog;
-  if (ONLY_ARG && existsSync(catalogPath)) {
+  if (existsSync(catalogPath)) {
     const existing: CatalogEntry[] = JSON.parse(readFileSync(catalogPath, 'utf8')).elections ?? [];
     const updatedKeys = new Set(catalog.map((e) => `${e.kind}:${e.ym}`));
-    merged = [...existing.filter((e) => !updatedKeys.has(`${e.kind}:${e.ym}`)), ...catalog];
+    merged = [
+      ...existing.filter((e) =>
+        !updatedKeys.has(`${e.kind}:${e.ym}`) &&
+        (ONLY_ARG || (e.kind === 'municipales' && ['197904', '198305'].includes(e.ym))),
+      ),
+      ...catalog,
+    ];
   }
   merged.sort((a, b) => b.date.localeCompare(a.date) || a.kind.localeCompare(b.kind));
   writeJson(catalogPath, {

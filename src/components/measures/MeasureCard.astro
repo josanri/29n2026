@@ -50,11 +50,14 @@ const showTranslationTitle =
 const block = program.blocks.find((candidate) => candidate.id === measure.blockId)!;
 // On a page with measures of several parties, each card carries the color scale of its party.
 const stripeStyle = `--stripe-color: ${blockColor(measure.blockId).color}${showParty ? `;${partyScaleStyle(program.color, program.lightColor)}` : ''}`;
-const documentLink = measure.page ? `${program.documentUrl}#page=${measure.page}` : program.documentUrl;
+const documentLink = measure.page && program.documentType === 'pdf'
+  ? `${program.documentUrl}#page=${measure.page}`
+  : program.documentUrl;
+const webLabel = program.unofficialSource ? 'Copia en la web' : 'Web oficial';
 const documentLabel = measure.page
-  ? `${program.documentType === 'web' ? 'Web oficial' : 'PDF'}, pág. ${measure.page}`
+  ? `${program.documentType === 'web' ? webLabel : 'PDF'}, pág. ${measure.page}`
   : program.documentType === 'web'
-    ? 'Web oficial'
+    ? webLabel
     : 'PDF';
 ---
 

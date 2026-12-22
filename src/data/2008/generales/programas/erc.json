@@ -1,0 +1,852 @@
+{
+ "id": "erc",
+ "partido": "Esquerra Republicana de Catalunya",
+ "siglas": "ERC",
+ "comunidad": "Cataluña",
+ "color": "#ffa51f",
+ "colorClaro": "#ffdda8",
+ "programa": "Programa electoral",
+ "paginas": 92,
+ "resultados": [
+  "x-esquerra"
+ ],
+ "coalicion": false,
+ "subtitulo": "Análisis del programa completo para las elecciones generales de 2008",
+ "elecciones": "Elecciones generales · 9 de marzo de 2008",
+ "pdf": "https://static.esquerra.cat/uploads/20171218/e2008_programa.pdf",
+ "fuentePdf": "https://static.esquerra.cat/uploads/20171218/e2008_programa.pdf",
+ "fuenteNoOficial": false,
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "observaciones": [
+  "Edición oficial en catalán. Las referencias usan la página del visor, contando la cubierta y las páginas en blanco."
+ ],
+ "notaMetodo": "Lectura del programa íntegro de la edición oficial de Esquerra. La ficha agrupa propuestas relacionadas y cita la página del PDF donde empieza cada pasaje.",
+ "presentacion": {
+  "titulo": "",
+  "texto": ""
+ },
+ "cifras": [
+  {
+   "valor": "2,1",
+   "unidad": "% del PIB",
+   "texto": "Objetivo de gasto en políticas sociales",
+   "contexto": "0,7 % al 2,1 % del PIB",
+   "medida": 16
+  },
+  {
+   "valor": "2,5",
+   "unidad": "% del PIB",
+   "texto": "Suelo de gasto en políticas familiares",
+   "contexto": "al menos el 2,5 % del PIB",
+   "medida": 17
+  }
+ ],
+ "plazos": [],
+ "ordenPlazos": [],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Economía, empleo y sector primario",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 18
+  },
+  {
+   "id": 2,
+   "titulo": "Territorio, energía e infraestructuras",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 34
+  },
+  {
+   "id": 3,
+   "titulo": "Bienestar y sistemas públicos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 45
+  },
+  {
+   "id": 4,
+   "titulo": "Derechos de ciudadanía e internacional",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 64
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Fiscalidad, competitividad y empleo",
+   "tituloFrase": "Fiscalidad, competitividad y empleo",
+   "intro": "",
+   "pagina": 18,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Transferencias y redes de movilidad",
+   "tituloFrase": "Transferencias y redes de movilidad",
+   "intro": "",
+   "pagina": 34,
+   "subapartados": []
+  },
+  {
+   "id": "2.2",
+   "bloque": 2,
+   "titulo": "Clima, agua y energía",
+   "tituloFrase": "Clima, agua y energía",
+   "intro": "",
+   "pagina": 40,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Sanidad, políticas sociales y familia",
+   "tituloFrase": "Sanidad, políticas sociales y familia",
+   "intro": "",
+   "pagina": 45,
+   "subapartados": []
+  },
+  {
+   "id": "3.2",
+   "bloque": 3,
+   "titulo": "Educación, vivienda, justicia y seguridad",
+   "tituloFrase": "Educación, vivienda, justicia y seguridad",
+   "intro": "",
+   "pagina": 53,
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Igualdad, acogida y juventud",
+   "tituloFrase": "Igualdad, acogida y juventud",
+   "intro": "",
+   "pagina": 64,
+   "subapartados": []
+  },
+  {
+   "id": "4.2",
+   "bloque": 4,
+   "titulo": "Cultura, lenguas, medios y derechos civiles",
+   "tituloFrase": "Cultura, lenguas, medios y derechos civiles",
+   "intro": "",
+   "pagina": 76,
+   "subapartados": []
+  },
+  {
+   "id": "4.3",
+   "bloque": 4,
+   "titulo": "Defensa, cooperación y acción exterior",
+   "tituloFrase": "Defensa, cooperación y acción exterior",
+   "intro": "",
+   "pagina": 86,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Establecer un fondo de garantía de recursos mínimos",
+   "tituloFrase": "Establecer un fondo de garantía de recursos mínimos",
+   "texto": "Garantizar servicios comparables, compensar el esfuerzo fiscal y completar los traspasos tributarios previstos.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Mantener la progresividad y territorializar fondos estatales",
+   "tituloFrase": "Mantener la progresividad y territorializar fondos estatales",
+   "texto": "Conservar criterios progresivos y transferir fondos de fomento en ámbitos autonómicos.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Crear instituciones catalanas de acreditación y normalización",
+   "tituloFrase": "Crear instituciones catalanas de acreditación y normalización",
+   "texto": "Dar capacidad propia para generar normas y participar en sus organismos internacionales.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Revisar la reforma de la Seguridad Social y desarrollar el Pacto de Toledo",
+   "tituloFrase": "Revisar la reforma de la Seguridad Social y desarrollar el Pacto de Toledo",
+   "texto": "Ajustar las pensiones a las necesidades reales y reforzar la protección de colectivos con menores ingresos.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 27,
+   "subapartado": null,
+   "titulo": "Dar un marco jurídico a la economía social",
+   "tituloFrase": "Dar un marco jurídico a la economía social",
+   "texto": "Crear un estatuto, un registro estadístico y un catálogo de entidades.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 30,
+   "subapartado": null,
+   "titulo": "Fortalecer comercio, consumo y turismo de calidad",
+   "tituloFrase": "Fortalecer comercio, consumo y turismo de calidad",
+   "texto": "Mejorar servicios, infraestructuras y gestión del transporte en destinos turísticos.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 32,
+   "subapartado": null,
+   "titulo": "Proteger la producción agraria de calidad y proximidad",
+   "tituloFrase": "Proteger la producción agraria de calidad y proximidad",
+   "texto": "Diversificar la actividad y adaptar la fiscalidad, los combustibles profesionales y la protección de las producciones tradicionales.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 34,
+   "subapartado": null,
+   "titulo": "Conectar las redes ferroviarias mediterráneas",
+   "tituloFrase": "Conectar las redes ferroviarias mediterráneas",
+   "texto": "Corregir la discontinuidad entre Castellón, Tarragona y Barcelona y mejorar la conexión con Europa.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 36,
+   "subapartado": null,
+   "titulo": "Transferir la gestión ferroviaria, portuaria y aeroportuaria",
+   "tituloFrase": "Transferir la gestión ferroviaria, portuaria y aeroportuaria",
+   "texto": "Incluir recursos para Renfe y crear un consorcio de gestión de El Prat con representación de la Generalitat y entidades locales.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 37,
+   "subapartado": null,
+   "titulo": "No prorrogar las concesiones de autopistas",
+   "tituloFrase": "No prorrogar las concesiones de autopistas",
+   "texto": "Exigir compromisos a las concesionarias y cofinanciar el transporte público.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 40,
+   "subapartado": null,
+   "titulo": "Recuperar integralmente la cuenca del Llobregat",
+   "tituloFrase": "Recuperar integralmente la cuenca del Llobregat",
+   "texto": "Asegurar inversión estatal para recuperar el medio natural, los recursos hídricos y la actividad de la cuenca.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 40,
+   "subapartado": null,
+   "titulo": "Elevar la ambición climática y reducir la demanda energética",
+   "tituloFrase": "Elevar la ambición climática y reducir la demanda energética",
+   "texto": "Desarrollar programas de ahorro y eficiencia y trasladar tráfico al ferrocarril.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 42,
+   "subapartado": null,
+   "titulo": "Modernizar la red y crear un sistema energético propio",
+   "tituloFrase": "Modernizar la red y crear un sistema energético propio",
+   "texto": "Adaptar la red eléctrica a la generación distribuida e invertir en las instalaciones.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 43,
+   "subapartado": null,
+   "titulo": "Transferir las competencias sobre renovables",
+   "tituloFrase": "Transferir las competencias sobre renovables",
+   "texto": "Incluir cogeneración y eólica marina y establecer planes de investigación y apoyo a nuevas fuentes.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 45,
+   "subapartado": null,
+   "titulo": "Asegurar financiación y gestión profesional de la sanidad",
+   "tituloFrase": "Asegurar financiación y gestión profesional de la sanidad",
+   "texto": "Garantizar la calidad y el acceso universal con respeto a la gestión autonómica.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 48,
+   "subapartado": null,
+   "titulo": "Elevar el gasto en políticas sociales",
+   "tituloFrase": "Elevar el gasto en políticas sociales",
+   "texto": "Pasar del 0,7 % al 2,1 % del PIB y reunir en una transferencia los fondos de servicios autonómicos.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Elevar el gasto en políticas sociales Pasar del 0,7 % al 2,1 % del PIB y reunir en una transferencia los fondos de servicios autonómicos."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 51,
+   "subapartado": null,
+   "titulo": "Aumentar el gasto en políticas familiares",
+   "tituloFrase": "Aumentar el gasto en políticas familiares",
+   "texto": "Dedicar al menos el 2,5 % del PIB y transferir la gestión de ayudas a las comunidades competentes.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Aumentar el gasto en políticas familiares Dedicar al menos el 2,5 % del PIB y transferir la gestión de ayudas a las comunidades competentes."
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 52,
+   "subapartado": null,
+   "titulo": "Transferir la gestión de prestaciones de dependencia",
+   "tituloFrase": "Transferir la gestión de prestaciones de dependencia",
+   "texto": "Facultarla para tramitar y decidir los expedientes.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "discapacidad"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 3,
+   "seccion": "3.2",
+   "pagina": 53,
+   "subapartado": null,
+   "titulo": "Adaptar la normativa educativa al marco competencial",
+   "tituloFrase": "Adaptar la normativa educativa al marco competencial",
+   "texto": "Revisar decretos sobre primaria, secundaria y conciertos y aumentar la inversión en educación superior e investigación.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 3,
+   "seccion": "3.2",
+   "pagina": 56,
+   "subapartado": null,
+   "titulo": "Transferir la política de vivienda y ampliar su presupuesto",
+   "tituloFrase": "Transferir la política de vivienda y ampliar su presupuesto",
+   "texto": "Duplicar la dotación existente y retirar de Cataluña la intervención estatal directa de la sociedad pública de alquiler.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Cataluña"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 3,
+   "seccion": "3.2",
+   "pagina": 59,
+   "subapartado": null,
+   "titulo": "Adecuar los juzgados al territorio y al derecho catalán",
+   "tituloFrase": "Adecuar los juzgados al territorio y al derecho catalán",
+   "texto": "Exigir conocimiento de lengua y derecho, adaptar partidos judiciales y fijar mandatos de nueve años en el Tribunal Supremo.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 3,
+   "seccion": "3.2",
+   "pagina": 60,
+   "subapartado": null,
+   "titulo": "Reforzar el control y las garantías en seguridad",
+   "tituloFrase": "Reforzar el control y las garantías en seguridad",
+   "texto": "Acabar con la incomunicación y proteger los derechos de las personas detenidas.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 64,
+   "subapartado": null,
+   "titulo": "Prevenir la violencia machista y reformar la protección a sus víctimas",
+   "tituloFrase": "Prevenir la violencia machista y reformar la protección a sus víctimas",
+   "texto": "Aplicar medidas integrales y reconocer la diversidad de las mujeres en las políticas públicas.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "mujeres",
+    "victimas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 69,
+   "subapartado": null,
+   "titulo": "Reforzar los derechos, la acogida y el codesarrollo",
+   "tituloFrase": "Reforzar los derechos, la acogida y el codesarrollo",
+   "texto": "Aplicar garantías frente a la trata y favorecer el retorno voluntario cuando proceda.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 71,
+   "subapartado": null,
+   "titulo": "Garantizar el aprendizaje del catalán en la acogida",
+   "tituloFrase": "Garantizar el aprendizaje del catalán en la acogida",
+   "texto": "Usar el catalán como lengua de referencia y extender su enseñanza a las personas recién llegadas.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 72,
+   "subapartado": null,
+   "titulo": "Mejorar la inserción laboral y la autonomía juvenil",
+   "tituloFrase": "Mejorar la inserción laboral y la autonomía juvenil",
+   "texto": "Promover el emprendimiento, el empleo estable, el salario mínimo adaptado al nivel de vida y la equiparación en los contratos de formación.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes",
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 76,
+   "subapartado": null,
+   "titulo": "Descentralizar la producción de medios públicos",
+   "tituloFrase": "Descentralizar la producción de medios públicos",
+   "texto": "Reforzar la presencia del catalán y de los centros de producción de RTVE en Cataluña.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Cataluña"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 77,
+   "subapartado": null,
+   "titulo": "Ampliar la práctica deportiva escolar e inclusiva",
+   "tituloFrase": "Ampliar la práctica deportiva escolar e inclusiva",
+   "texto": "Desarrollar también líneas para escuelas de educación especial.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 78,
+   "subapartado": null,
+   "titulo": "Garantizar derechos lingüísticos en el Estado",
+   "tituloFrase": "Garantizar derechos lingüísticos en el Estado",
+   "texto": "Reforzar la oficialidad del catalán y eliminar tratamientos que fragmenten la lengua.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 80,
+   "subapartado": null,
+   "titulo": "Legislar contra la homofobia",
+   "tituloFrase": "Legislar contra la homofobia",
+   "texto": "Crear mecanismos de garantía y formar al personal público en derechos LGTBI.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 82,
+   "subapartado": null,
+   "titulo": "Garantizar la libertad de conciencia en un marco laico",
+   "tituloFrase": "Garantizar la libertad de conciencia en un marco laico",
+   "texto": "Dar a las confesiones un tratamiento respetuoso e igualitario.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 83,
+   "subapartado": null,
+   "titulo": "Reconocer el acceso universal a las telecomunicaciones",
+   "tituloFrase": "Reconocer el acceso universal a las telecomunicaciones",
+   "texto": "Transferir medios y recursos para que el acceso y el software sean asequibles y accesibles.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 86,
+   "subapartado": null,
+   "titulo": "Controlar el comercio de armas y prevenir conflictos",
+   "tituloFrase": "Controlar el comercio de armas y prevenir conflictos",
+   "texto": "Investigar exportaciones ilegales mediante control parlamentario y promover restricciones internacionales.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 88,
+   "subapartado": null,
+   "titulo": "Mejorar la eficacia de la ayuda al desarrollo",
+   "tituloFrase": "Mejorar la eficacia de la ayuda al desarrollo",
+   "texto": "Aplicar la Declaración de París, concentrar ayuda en los países menos desarrollados y destinar el 20 % a servicios sociales básicos y educación.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 89,
+   "subapartado": null,
+   "titulo": "Descentralizar la acción exterior",
+   "tituloFrase": "Descentralizar la acción exterior",
+   "texto": "Facilitar la representación directa de Cataluña y su participación en decisiones e instituciones europeas.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Cataluña"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

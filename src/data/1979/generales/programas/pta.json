@@ -1,0 +1,448 @@
+{
+ "id": "pta",
+ "partido": "Partido del Trabajo de Andalucía",
+ "siglas": "PTA",
+ "comunidad": "Andalucía",
+ "programa": "Aire nuevo al Parlamento",
+ "paginas": 19,
+ "color": "#b91c1c",
+ "colorClaro": "#fecaca",
+ "subtitulo": "Análisis del programa completo para las elecciones generales de 1979",
+ "elecciones": "Elecciones generales · 1 de marzo de 1979",
+ "pdf": "https://catalogo.fundacionandalucia.ccoo.es/uploads/r/archivo-historico-de-ccoo-de-andalucia/f/f/b/ffb83ddd6912e983e7e328057660c673ece7aef2545eeb59088e63b8c082bbe6/5.7.1.5.16_AH1284.02.16.pdf",
+ "fuentePdf": "https://catalogo.fundacionandalucia.ccoo.es/index.php/partido-del-trabajo-de-andalucia-aire-nuevo-al-parlamento-programa-electoral-del-pta",
+ "fuenteNoOficial": true,
+ "agradecimiento": "Documento conservado en el Archivo Histórico de CCOO de Andalucía, signatura ES SeAHC 05.7.1.6.4.4.",
+ "observaciones": [
+  "Edición para Andalucía. El PDF incluye el programa y la presentación de las candidaturas."
+ ],
+ "notaMetodo": "Análisis editorial de todos los bloques programáticos de la edición andaluza cotejada con el escaneo. Los compromisos escritos en prosa se agrupan según la acción que proponen. La portada, el diagnóstico electoral y la presentación de las candidaturas conservan su contexto en el PDF enlazado.",
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "presentacion": {
+  "titulo": "Planteamiento del programa",
+  "texto": "El folleto presenta las elecciones como una decisión sobre el paro, el desarrollo de la Constitución, la autonomía y las opciones de defensa y energía. Sus páginas finales justifican la candidatura del Partido del Trabajo de Andalucía y presentan a sus integrantes."
+ },
+ "cifras": [
+  {
+   "valor": "400.000",
+   "unidad": "empleos",
+   "texto": "Empleo asociado al plan de inversión pública",
+   "contexto": "400.000 puestos de trabajo",
+   "medida": 1
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Un año",
+   "texto": "Crear 400.000 puestos de trabajo",
+   "medida": 1
+  }
+ ],
+ "ordenPlazos": [
+  "Un año"
+ ],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Economía, empleo y autonomía andaluza",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 2,
+   "titulo": "Democracia y seguridad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 3,
+   "titulo": "Energía",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 12
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Recuperación y protección social",
+   "tituloFrase": "Recuperación y protección social",
+   "intro": "",
+   "pagina": 4,
+   "subapartados": []
+  },
+  {
+   "id": "1.2",
+   "bloque": 1,
+   "titulo": "Autonomía",
+   "tituloFrase": "Autonomía",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Desarrollo constitucional y derechos",
+   "tituloFrase": "Desarrollo constitucional y derechos",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "2.2",
+   "bloque": 2,
+   "titulo": "Seguridad, defensa y exterior",
+   "tituloFrase": "Seguridad, defensa y exterior",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Centrales nucleares y residuos",
+   "tituloFrase": "Centrales nucleares y residuos",
+   "intro": "",
+   "pagina": 12,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Crear empleo con inversión pública",
+   "tituloFrase": "Crear empleo con inversión pública",
+   "texto": "Crear 400.000 puestos de trabajo en toda España en un año. Andalucía recibiría una parte acorde a la gravedad de su desempleo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "Crear empleo con inversión pública Crear 400.000 puestos de trabajo en toda España en un año."
+   ],
+   "plazo": "Un año",
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Mejorar los equipamientos públicos",
+   "tituloFrase": "Mejorar los equipamientos públicos",
+   "texto": "Orientar la inversión a educación, sanidad, medio ambiente y vivienda como parte de la recuperación económica.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Actuar contra el paro rural y la crisis sectorial",
+   "tituloFrase": "Actuar contra el paro rural y la crisis sectorial",
+   "texto": "Adoptar medidas para el campo, la industria naval y la pesca.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Dar prioridad al paro juvenil",
+   "tituloFrase": "Dar prioridad al paro juvenil",
+   "texto": "Atenderlo de forma urgente como parte de la política económica.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Garantizar pensiones dignas",
+   "tituloFrase": "Garantizar pensiones dignas",
+   "texto": "Considerarlas una prioridad inmediata de protección social.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Crear partidas estatales de desarrollo para Andalucía",
+   "tituloFrase": "Crear partidas estatales de desarrollo para Andalucía",
+   "texto": "Financiar equipamientos y compensar los desequilibrios entre territorios.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1.2",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Obtener la autonomía andaluza por el artículo 151",
+   "tituloFrase": "Obtener la autonomía andaluza por el artículo 151",
+   "texto": "Impulsar un Estatuto con competencias amplias por la vía de acceso más rápida a la autonomía plena.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Aprobar las leyes de desarrollo constitucional",
+   "tituloFrase": "Aprobar las leyes de desarrollo constitucional",
+   "texto": "Completar la regulación orgánica de las instituciones de la democracia parlamentaria.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Aprobar un marco democrático de relaciones laborales",
+   "tituloFrase": "Aprobar un marco democrático de relaciones laborales",
+   "texto": "Reconocer derechos sindicales que permitan la participación democrática en los centros de trabajo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Regular el derecho al divorcio",
+   "tituloFrase": "Regular el derecho al divorcio",
+   "texto": "Aprobar una ley que garantice y regule el divorcio.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Buscar soluciones políticas para las reivindicaciones vascas",
+   "tituloFrase": "Buscar soluciones políticas para las reivindicaciones vascas",
+   "texto": "Plantearlas como parte de la respuesta democrática a la violencia y al golpismo.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Reformar las instituciones y cuerpos de seguridad",
+   "tituloFrase": "Reformar las instituciones y cuerpos de seguridad",
+   "texto": "Dotarlos de eficacia profesional dentro del Estado democrático.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Rechazar el ingreso de España en la OTAN",
+   "tituloFrase": "Rechazar el ingreso de España en la OTAN",
+   "texto": "Mantener a España fuera de la alianza y oponerse a que Gibraltar sea un enclave de su dispositivo militar.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Reformar las Fuerzas Armadas y adoptar el no alineamiento",
+   "tituloFrase": "Reformar las Fuerzas Armadas y adoptar el no alineamiento",
+   "texto": "Situar a los ejércitos al servicio de la comunidad democrática y preservar la independencia frente a potencias extranjeras.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Aprobar un plan energético sin centrales nucleares",
+   "tituloFrase": "Aprobar un plan energético sin centrales nucleares",
+   "texto": "Reorientar la política energética hacia los recursos propios y la investigación de nuevas fuentes.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Consultar sobre el futuro de las centrales",
+   "tituloFrase": "Consultar sobre el futuro de las centrales",
+   "texto": "Someter a referéndum la decisión definitiva sobre las centrales nucleares.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Oponerse al depósito atómico de Hornachuelos",
+   "tituloFrase": "Oponerse al depósito atómico de Hornachuelos",
+   "texto": "Rechazar el almacenamiento de residuos nucleares en Hornachuelos, Andalucía.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

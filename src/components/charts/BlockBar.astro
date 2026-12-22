@@ -1,7 +1,7 @@
 ---
 /**
  * Segmented bar: the weight of each block in the total of measures. Each block has one step of the
- * color scale of the party, from dark to light. Under the bar, one cell per block.
+ * color scale of the party, from dark to light. Under the bar, link to each block in program order.
  */
 import type { Program } from '@/lib/programs';
 import { measureNoun, padNumber, percentOf } from '@/lib/format';
@@ -19,6 +19,7 @@ interface Props {
 const { program, electionId = DEFAULT_ELECTION_ID } = Astro.props;
 const r = routesFor(electionId);
 const total = program.measures.length;
+const compactIndex = program.blocks.length > 12;
 const segments = program.blocks.map((block) => {
   const blockMeasures = program.measures.filter((measure) => measure.blockId === block.id);
   return {
@@ -58,7 +59,7 @@ const segments = program.blocks.map((block) => {
       ))
     }
   </div>
-  <div class="block-cells">
+  <div class:list={['block-cells', { 'block-cells--index': compactIndex }]}>
     {
       segments.map(({ block, count, color }) => (
         <a class="block-cells__cell" href={r.block(program.id, block.id)}>
@@ -67,7 +68,7 @@ const segments = program.blocks.map((block) => {
             <span class="block-cells__swatch" aria-hidden="true" style={`background:${color}`}></span>
           </span>
           <span class="block-cells__title"><Bilingual orig={block.title} es={translatedBlockTitle(program.id, block.id, electionId)} /></span>
-          {block.motto && <span class="block-cells__motto"><Bilingual orig={block.motto} es={translatedBlockMotto(program.id, block.id, electionId)} /></span>}
+          {!compactIndex && block.motto && <span class="block-cells__motto"><Bilingual orig={block.motto} es={translatedBlockMotto(program.id, block.id, electionId)} /></span>}
           <span class="block-cells__count">
             {count} {measureNoun(program, count)} ({percentOf(count, total)} %)
           </span>
@@ -133,4 +134,48 @@ const segments = program.blocks.map((block) => {
   .block-cells__title { font-size: 1.4375rem; line-height: 1.18; font-weight: 700; overflow-wrap: anywhere; }
   .block-cells__motto { font-size: 1rem; line-height: 1.4; }
   .block-cells__count { margin-top: auto; font-weight: 700; }
+
+  .block-cells--index {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 34rem), 1fr));
+  }
+  .block-cells--index .block-cells__cell {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: baseline;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .block-cells--index .block-cells__top {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 8px;
+  }
+  .block-cells--index .block-cells__number {
+    min-width: 2ch;
+    font: 700 1rem/1.2 var(--font-body);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .block-cells--index .block-cells__swatch {
+    width: 10px;
+    height: 10px;
+    border-width: var(--border-fine);
+  }
+  .block-cells--index .block-cells__title { font-size: 1.0625rem; }
+  .block-cells--index .block-cells__count {
+    margin-top: 0;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  @media (max-width: 480px) {
+    .block-cells--index .block-cells__cell {
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: 10px;
+      row-gap: 4px;
+      padding-inline: 10px;
+    }
+    .block-cells--index .block-cells__count { grid-column: 2; text-align: start; }
+  }
 </style>

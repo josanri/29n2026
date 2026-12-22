@@ -263,7 +263,7 @@ const seatsLabelFor = (kind: ArchivePartyKind) =>
               </>
             ) : (
               <a class="hero__action hero__action--primary" href={latestApp.href}>
-                <span>Resultados {latestApp.shortLabel}</span>
+                <span>{latestApp.noResults ? 'Programa' : 'Resultados'} {latestApp.shortLabel}</span>
                 <Icon name="arrow-right" inline />
               </a>
             )}
@@ -625,7 +625,7 @@ const seatsLabelFor = (kind: ArchivePartyKind) =>
                             <Icon name="arrow-right" inline />
                           </a>
                           <a class="stop__link" href={app.municipalProgram.measuresHref}>Medidas</a>
-                          <a class="stop__link" href={app.href}>Resultados</a>
+                          {!app.noResults && <a class="stop__link" href={app.href}>Resultados</a>}
                         </>
                       ) : null}
                     </div>
@@ -765,7 +765,7 @@ const seatsLabelFor = (kind: ArchivePartyKind) =>
                           <Icon name="arrow-right" inline />
                         </a>
                         <a class="stop__link" href={app.municipalProgram.measuresHref}>Medidas</a>
-                        <a class="stop__link" href={app.href}>Resultados</a>
+                        {!app.noResults && <a class="stop__link" href={app.href}>Resultados</a>}
                       </>
                     ) : null}
                   </div>

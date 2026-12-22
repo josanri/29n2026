@@ -30,7 +30,7 @@ import { programVerbs } from '@/lib/verbs';
 import { electionPageTitle, partyLabel, partyPageDescription, partyPageTitle, partyShareImage } from '@/lib/seo';
 import { electionBreadcrumbs } from '@/lib/structured-data';
 import type { KeyFinding } from '@/lib/election-data';
-import { getProgramElection } from '@/lib/program-election';
+import { getProgramElection, hasArchiveResults } from '@/lib/program-election';
 import { unifiedPartyById } from '@/lib/all-parties';
 import { legislatureByElectionId } from '@/lib/congress-legislatures';
 import { legislatureVotes, legislatureVotesById } from '@/lib/congress-votes-data';
@@ -124,7 +124,9 @@ const isLocalDocument = program.documentType !== 'web' && program.documentUrl.st
 const isWebProgram = program.documentType === 'web';
 const hasFigures = program.figures.length > 0;
 const hasMoreData = repealingMeasures.length > 0 || pendingMeasures.length > 0 || verbs.verbs.length > 0;
-const documentLabel = isWebProgram ? 'Programa oficial' : isLocalDocument ? 'Descargar programa completo' : 'PDF original';
+const documentLabel = program.unofficialSource && !isLocalDocument
+  ? (isWebProgram ? 'Copia en la web' : 'Consultar PDF')
+  : isWebProgram ? 'Programa oficial' : isLocalDocument ? 'Descargar programa completo' : 'PDF original';
 
 // Direct link from a general election party program to what that party voted in the following Congress legislature
 // (or the outgoing XV legislature for 2026).
@@ -274,7 +276,7 @@ for (const figure of program.figures) {
                   <Button
                     href={program.originalScanUrl}
                     download
-                    title="El escaneo tal como se recibió, sin cambios y sin capa de texto"
+                    title="El escaneo tal como se recibió"
                   ><Icon name="download" />Escaneo original</Button>
                 )}
                 {ctx.isMunicipal && unifiedPartyById(program.id) && (
@@ -330,9 +332,23 @@ for (const figure of program.figures) {
 
         {program.acknowledgement && (
           <div class="container notes">
-            <aside class="box notes__body">
-              <strong>Agradecimiento</strong>
-              <p>{program.acknowledgement}</p>
+            <aside
+              class:list={['box', 'acknowledgement', { 'acknowledgement--with-logo': Boolean(program.acknowledgementLogo) }]}
+              aria-label="Agradecimiento"
+            >
+              {program.acknowledgementLogo && (
+                <div class="acknowledgement__logo-wrap">
+                  <img
+                    class="acknowledgement__logo"
+                    src={program.acknowledgementLogo.url}
+                    alt={program.acknowledgementLogo.alt}
+                  />
+                </div>
+              )}
+              <div class="acknowledgement__body">
+                <p class="acknowledgement__title">Agradecimiento</p>
+                <p class="acknowledgement__text">{program.acknowledgement}</p>
+              </div>
             </aside>
           </div>
         )}
@@ -565,7 +581,7 @@ for (const figure of program.figures) {
           </div>
 
           {ctx.isMunicipal ? (
-            <>
+            hasArchiveResults(ctx.id) && <>
               <SectionHeading title="Resultados">
                 <p>Los votos de {program.acronym} el {election.shortName} de {election.year}, provincia a provincia y municipio a municipio.</p>
               </SectionHeading>
@@ -719,6 +735,54 @@ for (const figure of program.figures) {
   .notes { padding-top: 28px; }
   .notes__body { padding: var(--space-4) 20px; }
   .notes__body p { margin: var(--space-1) 0 0; }
+
+  .acknowledgement { display: grid; }
+  .acknowledgement--with-logo {
+    grid-template-columns: minmax(160px, 210px) minmax(0, 1fr);
+  }
+  .acknowledgement__logo-wrap {
+    display: grid;
+    place-items: center;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-fixed-light);
+    border-right: var(--border-thick) solid var(--color-ink);
+  }
+  .acknowledgement__logo {
+    display: block;
+    width: min(100%, 170px);
+    max-height: 92px;
+    height: auto;
+    object-fit: contain;
+  }
+  .acknowledgement__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-5);
+  }
+  .acknowledgement__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .acknowledgement__text {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+  }
+  @media (max-width: 640px) {
+    .acknowledgement--with-logo { grid-template-columns: 1fr; }
+    .acknowledgement__logo-wrap {
+      border-right: 0;
+      border-bottom: var(--border-thick) solid var(--color-ink);
+      padding: var(--space-3) var(--space-4);
+    }
+    .acknowledgement__body { padding: var(--space-4); }
+  }
 
   /* The keys: cells that share their borders. */
   .findings {

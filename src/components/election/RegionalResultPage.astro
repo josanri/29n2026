@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import MesaMap from '@/components/generales/MesaMap.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SectionHeading from '@/components/ui/SectionHeading.astro';
 import { isAutonomicProgramElection, municipalPrograms } from '@/lib/program-election';
@@ -20,6 +21,7 @@ import {
   type RegionalSiblingYear,
 } from '@/lib/regional-archive';
 import { fitDescription, fitTitle } from '@/lib/seo';
+import { TERRITORY_BOUNDS, type ProvinceMapResult } from '@/lib/mesa-map';
 import { resultsDatasetStructuredData } from '@/lib/structured-data';
 import { tooltip } from '@/lib/tooltip';
 
@@ -29,6 +31,15 @@ interface Props {
 }
 
 const { data, siblingYears } = Astro.props;
+const mesaIndexPath = join(process.cwd(), 'public', 'mapas', 'mesas-regionales', 'elecciones', 'index.json');
+const mesaIndex: { id: string; sourceName: string; sourceUrl: string }[] = existsSync(mesaIndexPath)
+  ? JSON.parse(readFileSync(mesaIndexPath, 'utf8'))
+  : [];
+const mesa = mesaIndex.find(({ id }) => id === data.id);
+const regionalBounds = TERRITORY_BOUNDS[data.communitySlug];
+const mesaHistory = siblingYears
+  .filter((entry) => mesaIndex.some(({ id }) => id === entry.id))
+  .map(({ id, href }) => ({ period: id, url: href }));
 const hasSeats = data.parties.some((p) => typeof p.seats === 'number');
 const seatParties = data.parties.filter((p) => (p.seats ?? 0) > 0);
 const majority = Math.floor(data.totalSeats / 2) + 1;
@@ -218,6 +229,41 @@ const regionViewBox = (() => {
 })();
 
 const sortedProvinceNames = activeProvinces.map((p) => p.name).sort((a, b) => a.localeCompare(b, 'es'));
+const provinceMapResults: ProvinceMapResult[] =
+  !mesa && !municipiosUrl
+    ? activeProvinces.map((province) => {
+        const provRes = provinceByCode.get(province.code);
+        const provWinner = provRes?.parties[0];
+        const rows = (provRes ? provRes.parties : data.parties).slice(0, 6).map((p) => ({
+          label: p.acronym,
+          color: p.color,
+          share: `${formatPct(p.share)} %`,
+          votes: typeof p.seats === 'number' && p.seats > 0 ? `${p.seats} esc.` : formatNumber(p.votes),
+        }));
+        const subtitle =
+          provRes && typeof provRes.turnout === 'number'
+            ? `Participación ${formatPct(provRes.turnout)} %`
+            : typeof data.turnout === 'number'
+              ? `Participación ${formatPct(data.turnout)} % (${data.communityName})`
+              : data.communityName;
+        return {
+          code: province.code,
+          name: province.name,
+          color: provWinner?.color ?? winnerColor,
+          subtitle,
+          rows,
+        };
+      })
+    : [];
+const provinceMapLegend = (() => {
+  const seen = new Map<string, { color: string; label: string }>();
+  for (const province of activeProvinces) {
+    const pw = provinceByCode.get(province.code)?.parties[0] ?? winner;
+    if (pw && !seen.has(pw.acronym)) seen.set(pw.acronym, { color: pw.color, label: pw.acronym });
+  }
+  return [...seen.values()];
+})();
+const hasOsmMap = Boolean(regionalBounds && (mesa || municipiosUrl || provinceMapResults.length > 0));
 const majorityNote =
   winner && typeof winner.seats === 'number'
     ? winner.seats >= majority
@@ -323,7 +369,7 @@ const majorityNote =
       </nav>
     )}
 
-    <section class="visual-grid" aria-label="Resumen gráfico de resultados">
+    <section class:list={['visual-grid', { 'visual-grid--mesa': hasOsmMap }]} aria-label="Resumen gráfico de resultados">
       <div class="visual-card" data-reg-hemicycle={hasSeats && hemicycleDots.length > 0 ? String(data.totalSeats) : undefined}>
         {hasSeats && hemicycleDots.length > 0 ? (
           <>
@@ -410,7 +456,7 @@ const majorityNote =
       </div>
 
       <div
-        class="visual-card visual-card--map"
+        class:list={['visual-card', 'visual-card--map', { 'map-panel': hasOsmMap }]}
         data-reg-map
         data-municipios-url={municipiosUrl ?? undefined}
         data-community-name={data.communityName}
@@ -422,14 +468,29 @@ const majorityNote =
           <span
             class="visual-card__meta"
             data-map-hover-label
+            data-osm-fallback
             data-default-label={activeProvinces.length === 1 ? activeProvinces[0].name : `${activeProvinces.length} circunscripciones`}
           >
             {activeProvinces.length === 1 ? activeProvinces[0].name : `${activeProvinces.length} circunscripciones`}
           </span>
         </div>
 
+        {mesa && regionalBounds ? (
+          <MesaMap electionId={mesa.id} history={mesaHistory} regionalBounds={regionalBounds} hasFallback />
+        ) : municipiosUrl && regionalBounds ? (
+          <MesaMap municipiosUrl={municipiosUrl} sourceName={data.sourceName} regionalBounds={regionalBounds} hasFallback />
+        ) : regionalBounds && provinceMapResults.length > 0 ? (
+          <MesaMap
+            provinceResults={provinceMapResults}
+            provinceLegend={provinceMapLegend}
+            sourceName={data.sourceName}
+            regionalBounds={regionalBounds}
+            hasFallback
+          />
+        ) : null}
+
         {hasMunicipios && (
-          <div class="map-drill-bar" data-map-drill-bar hidden>
+          <div class="map-drill-bar" data-map-drill-bar data-osm-fallback hidden>
             {activeProvinces.length > 1 && (
               <button type="button" class="map-back-btn" data-map-back>
                 <Icon name="arrow-left" inline />
@@ -447,7 +508,7 @@ const majorityNote =
           </div>
         )}
 
-        <div class="territory-map-wrap">
+        <div class="territory-map-wrap" data-osm-fallback>
           <svg
             class="territory-map"
             data-region-svg
@@ -497,15 +558,15 @@ const majorityNote =
         </div>
 
         {hasMunicipios && (
-          <p class="map-hint" data-map-hint>
+          <p class="map-hint" data-map-hint data-osm-fallback>
             Pulsa una circunscripción para ver los resultados municipio a municipio.
           </p>
         )}
         {!hasMunicipios && sortedProvinceNames.length > 1 && (
-          <p class="map-provinces">{sortedProvinceNames.join(' · ')}</p>
+          <p class="map-provinces" data-osm-fallback>{sortedProvinceNames.join(' · ')}</p>
         )}
 
-        <div class="map-caption" data-map-caption>
+        <div class="map-caption" data-map-caption data-osm-fallback>
           {winner && (
             <p class="map-caption__main">
               <i class="swatch" style={`background:${splitBackground(winner)}`} aria-hidden="true"></i>
@@ -516,6 +577,14 @@ const majorityNote =
           )}
           {majorityNote && <p class="map-caption__sub">{majorityNote}</p>}
         </div>
+        {mesa && regionalBounds && (
+          <div class="map-source" data-osm-only>
+            <a class="doc-btn" href={mesa.sourceUrl}>
+              <Icon name="download" inline />
+              <span>Descargar los datos oficiales · {mesa.sourceName}</span>
+            </a>
+          </div>
+        )}
       </div>
     </section>
 
@@ -940,11 +1009,17 @@ const majorityNote =
       }
     });
 
+    const mesaWrap = mapCard.querySelector<HTMLElement>('#mesa-map-wrap');
     for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-open-prov]')) {
       btn.addEventListener('click', () => {
         const code = btn.dataset.openProv!;
         const name = btn.dataset.openProvName ?? code;
         mapCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (mapCard.classList.contains('has-osm') && mesaWrap) {
+          mesaWrap.dataset.estado = JSON.stringify({ chamber: 'congreso', metric: '', party: '', province: code, town: '' });
+          mesaWrap.dispatchEvent(new Event('territorio:estado'));
+          return;
+        }
         openProvince(code, name);
       });
     }
@@ -952,7 +1027,7 @@ const majorityNote =
     // Single-province communities with municipal data (e.g. Madrid, Navarra) open directly into the municipal map.
     const singleCode = mapCard.dataset.singleProvCode;
     const singleName = mapCard.dataset.singleProvName;
-    if (singleCode && municipiosUrl) {
+    if (singleCode && municipiosUrl && !mapCard.classList.contains('has-osm')) {
       openProvince(singleCode, singleName ?? communityName);
     }
   }
@@ -1082,6 +1157,14 @@ const majorityNote =
     gap: 24px;
     margin-bottom: 32px;
   }
+  .visual-grid--mesa {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+  }
+  .visual-card--map :global(.mesa-map__canvas) {
+    height: clamp(340px, 48vh, 500px);
+  }
+  .map-source { margin-top: 4px; }
   .visual-card {
     border: var(--border-thick) solid var(--color-ink);
     background: var(--color-paper);
@@ -1451,6 +1534,9 @@ const majorityNote =
   .res-back a:hover,
   .res-back a:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
 
+  @media (max-width: 960px) {
+    .visual-grid--mesa { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 820px) {
     .visual-grid { grid-template-columns: minmax(0, 1fr); }
     .bar-col { display: none; }

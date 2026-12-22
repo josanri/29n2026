@@ -142,6 +142,7 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       pdfOriginal: z.string().optional(),
       /** The thanks to the archive or library that gave the document: the party page shows it in its own box. */
       agradecimiento: z.string().optional(),
+      logotipoAgradecimiento: z.object({ imagen: z.string(), nombre: z.string() }).optional(),
       unidadMedida: z.string().optional(),
       unidadMedidas: z.string().optional(),
       pdfResumen: z.string().optional(),
@@ -180,6 +181,10 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       unofficialSource: raw.fuenteNoOficial ?? false,
       originalScanUrl: raw.pdfOriginal ? resolveAsset(raw.pdfOriginal) : undefined,
       acknowledgement: raw.agradecimiento,
+      acknowledgementLogo: raw.logotipoAgradecimiento && {
+        url: resolveAsset(raw.logotipoAgradecimiento.imagen),
+        alt: raw.logotipoAgradecimiento.nombre,
+      },
       pageCount: raw.paginas,
       documentDate: raw.fechaPdf,
       sourceDate: raw.fechaFuente,

@@ -12,6 +12,7 @@ import { partyHistories, type PartyElectionEntry } from './party-history';
 import {
   EUROPEAN_PROGRAM_ELECTIONS,
   MUNICIPAL_PROGRAM_ELECTIONS,
+  hasArchiveResults,
   municipalPrograms,
   type EuropeanProgramElectionId,
   type MunicipalProgramElectionId,
@@ -39,6 +40,8 @@ export interface PartyAppearance {
   historyEntry?: PartyElectionEntry;
   /** The program of a municipal election, when the site has analysed it (`src/lib/program-election.ts`). */
   municipalProgram?: { acronym: string; partyName: string; name: string; href: string; measuresHref: string };
+  /** `true` when the archive has no results of this election (1983 municipales): `href` is then the program. */
+  noResults?: boolean;
 }
 
 export interface UnifiedParty {
@@ -447,13 +450,15 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
           color: program.color,
           lightColor: program.lightColor,
         });
+        const noResults = !hasArchiveResults(electionId);
         appearance = {
           kind: election.kind,
           ym: key.split(':')[1],
           year,
           date: election.date,
           shortLabel: election.kind === 'europeas' ? `PE ${year}` : `Mun. ${year}`,
-          href: `/${year}/${election.kind}/resultados/`,
+          href: noResults ? routesFor(electionId).party(program.id) : `/${year}/${election.kind}/resultados/`,
+          ...(noResults ? { noResults } : {}),
           votes: 0,
           seats: 0,
           senateSeats: 0,

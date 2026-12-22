@@ -2,7 +2,7 @@
 import { publishedFirst, type Program } from '@/lib/programs';
 import { routes, routesFor } from '@/lib/routes';
 import { getGeneralElection } from '@/lib/general-election';
-import { isLocalProgramElection } from '@/lib/program-election';
+import { hasArchiveResults, isLocalProgramElection, municipalPrograms } from '@/lib/program-election';
 import { categories } from '@/lib/taxonomy';
 import Wordmark from './Wordmark.astro';
 import ElectionMark from '@/components/ui/ElectionMark.astro';
@@ -24,7 +24,14 @@ const { hub = false, election = defaultElection as ElectionInfo } = Astro.props;
 const electionRoutes = routesFor(election.id);
 // An election with only the pages of its programs (`sections: []`) has no home page: its address redirects to
 // the results (`src/pages/[year]/[kind]/index.astro`). The header links to the results, not to a redirect.
-const electionHome = election.sections.length > 0 ? electionRoutes.home() : electionRoutes.results();
+// An election with programs but no results in the archive (the 1983 municipal elections) links to its first program.
+const hasResults = !isLocalProgramElection(election.id) || hasArchiveResults(election.id);
+const electionHome =
+  election.sections.length > 0
+    ? electionRoutes.home()
+    : hasResults
+      ? electionRoutes.results()
+      : electionRoutes.party(municipalPrograms(election.id)[0]?.id ?? '');
 // The election whose count goes on carries a status in the menu: «● Escrutinio».
 const generalCounting = isCountActive('2026/generales', new Date().toISOString().slice(0, 10));
 const hubLinks: { href: string; tag: string; label: string; kind: ElectionKind; active: boolean; status?: string }[] = hub
@@ -497,7 +504,7 @@ const chevronLeft = '<path d="M7.5 1.5 2 7l5.5 5.5"></path>';
         </a>
       )}
       {isLocalProgramElection(election.id) ? (
-        <a class="nav__link" href={electionRoutes.results()}>
+        hasResults && <a class="nav__link" href={electionRoutes.results()}>
           <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true" set:html={icons.national} />
           Resultados
         </a>

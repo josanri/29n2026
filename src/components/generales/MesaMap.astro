@@ -19,26 +19,64 @@
  * MapLibre (about 1 MB) loads only when «Por territorio» comes near the screen.
  */
 import Icon from '@/components/ui/Icon.astro';
-import { MAP_REGIONS } from '@/lib/mesa-map';
+import { MAP_REGIONS, type ProvinceMapResult } from '@/lib/mesa-map';
 
-interface Props {
-  /** The Infoelectoral id of each chamber (`02YYYYMM` Congress, `03YYYYMM` Senate), as in `elecciones/index.json`. */
-  elections: { congreso: string; senado?: string };
+type Props = {
   /** The acronym of the site for each party id, so the map uses the same names as the rest of the page. */
-  partyNames: Record<string, string>;
+  partyNames?: Record<string, string>;
   /**
-   * «Histórico»: the general elections with this map, and the address of the results page of each. The select opens
+   * «Histórico»: elections of the same type with this map, and the address of the results page of each. The select opens
    * that page, so the map, the tables and the texts always show the same election.
    */
-  history: { period: string; url: string }[];
-}
+  history?: { period: string; url: string }[];
+  /** True when a standalone map sits inside a `.map-panel` alongside an SVG fallback map. */
+  hasFallback?: boolean;
+  /** True when the map starts hidden (for incomplete data) and loads only when activated via a switch. */
+  deferred?: boolean;
+  /** Official data source name, shown in the note for municipal-only or provincial-only maps. */
+  sourceName?: string;
+} & (
+  | { elections: { congreso: string; senado?: string }; electionId?: never; regionalBounds?: never; municipiosUrl?: never; provinceResults?: never; provinceLegend?: never }
+  | { electionId: string; elections?: never; regionalBounds?: readonly [number, number, number, number]; municipiosUrl?: never; provinceResults?: never; provinceLegend?: never }
+  | { municipiosUrl: string; regionalBounds: readonly [number, number, number, number]; elections?: never; electionId?: never; provinceResults?: never; provinceLegend?: never }
+  | { provinceResults: readonly ProvinceMapResult[]; provinceLegend?: readonly { color: string; label: string }[]; regionalBounds: readonly [number, number, number, number]; elections?: never; electionId?: never; municipiosUrl?: never }
+);
 
-const { elections, partyNames, history } = Astro.props;
+const {
+  elections,
+  electionId,
+  regionalBounds,
+  municipiosUrl,
+  provinceResults,
+  provinceLegend,
+  sourceName,
+  partyNames = {},
+  history = [],
+  hasFallback = false,
+  deferred = false,
+} = Astro.props;
+const standalone = Boolean(electionId || municipiosUrl || provinceResults);
+const cabildos = electionId?.startsWith('06') ?? false;
 const dataUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/mapas/mesas/`;
-const config = { dataUrl, elections, partyNames, history };
+const config = {
+  dataUrl,
+  id: electionId ?? elections?.congreso ?? '',
+  senateId: elections?.senado,
+  standalone,
+  hasFallback,
+  deferred,
+  cabildos,
+  regionalBounds,
+  municipiosUrl,
+  provinceResults,
+  provinceLegend,
+  sourceName,
+  partyNames,
+  history,
+};
 ---
 
-<div class="mesa-map" id="mesa-map-wrap" data-mesa-map={JSON.stringify(config)} hidden>
+<div class:list={['mesa-map', { 'mesa-map--cabildos': cabildos }]} id="mesa-map-wrap" data-mesa-map={JSON.stringify(config)} data-mesa-deferred={deferred ? 'true' : undefined} hidden>
   <!-- «Histórico»: moved into `.map-toolbar` when this map is active so it shares one row with «Color». -->
   <label class="mesa-map__year" for="mesa-year" hidden>
     <span>Histórico</span>
@@ -49,23 +87,31 @@ const config = { dataUrl, elections, partyNames, history };
     <!-- While the map loads: «Cargando el mapa…», or the picture of the map of the page before («Histórico»). -->
     <div class="mesa-map__cover" aria-hidden="true"><span>Cargando el mapa…</span></div>
     <!-- The parts of Spain that are far from the peninsula, docked inside the map frame. -->
-    <div class="mesa-map__regions" role="group" aria-label="Ir a una zona del mapa">
-      {MAP_REGIONS.map((region) => (
+    {!regionalBounds && <div class="mesa-map__regions" role="group" aria-label="Ir a una zona del mapa">
+      {MAP_REGIONS.filter((region) => !cabildos || region.id === 'canarias').map((region) => (
         <button type="button" class="mesa-map__region" data-mesa-region={region.id} title={region.name} aria-label={region.name}>
           <Icon name={`map-${region.id}`} size={18} />
           <span>{region.name}</span>
         </button>
       ))}
-    </div>
+    </div>}
   </div>
   <ul class="mesa-map__legend" id="mesa-legend" aria-label="Leyenda del mapa"></ul>
   <p class="mesa-map__hint">
-    Pulsa un municipio para ver sus votos. Acércate para ver las secciones censales y pulsa una para ver sus mesas.
+    {municipiosUrl
+      ? 'Señala un municipio para ver sus votos.'
+      : provinceResults
+        ? 'Señala una provincia para ver sus resultados.'
+        : 'Pulsa un municipio para ver sus votos. Acércate para ver las secciones censales y pulsa una para ver sus mesas.'}
   </p>
   <p class="mesa-map__note" id="mesa-note"></p>
 </div>
 <p class="mesa-map__fallback" id="mesa-fallback" role="status" hidden>
-  El mapa de OpenStreetMap no carga ahora: ves el mapa sencillo, por provincia y municipio.
+  {standalone
+    ? hasFallback
+      ? 'El mapa por mesa no se ha podido cargar: ves el mapa sencillo.'
+      : 'El mapa por mesa no se ha podido cargar.'
+    : 'El mapa de OpenStreetMap no carga ahora: ves el mapa sencillo, por provincia y municipio.'}
 </p>
 <!--
   Runs while the page is read, before its first paint: a browser that can show the map gets its empty frame in place of
@@ -74,7 +120,7 @@ const config = { dataUrl, elections, partyNames, history };
 <script is:inline>
   (() => {
     const wrap = document.getElementById('mesa-map-wrap');
-    if (!wrap || !('DecompressionStream' in window) || !window.WebGLRenderingContext) return;
+    if (!wrap || wrap.dataset.mesaDeferred === 'true' || !('DecompressionStream' in window) || !window.WebGLRenderingContext) return;
     wrap.hidden = false;
     wrap.classList.add('is-loading');
     wrap.closest('.map-panel')?.classList.add('has-osm');
@@ -121,15 +167,30 @@ const config = { dataUrl, elections, partyNames, history };
     type PackRoots,
   } from '@/lib/mesa-map';
   import type { MapLegendItem } from '@/lib/map-image';
-  import { MESA_IMAGE_EVENT, type MesaImage, type MesaImageRequest } from '@/lib/mesa-map';
+  import { MESA_IMAGE_EVENT, type MesaImage, type MesaImageRequest, type ProvinceMapResult } from '@/lib/mesa-map';
+
+  interface MuniOnlyPayload {
+    parties: { a: string; c: string; c2?: string }[];
+    m: Record<string, { n: string; v: number; t?: number; p: [number, number, number][] }>;
+  }
 
   interface Config {
     dataUrl: string;
-    elections: { congreso: string; senado?: string };
+    id: string;
+    senateId?: string;
+    standalone: boolean;
+    hasFallback: boolean;
+    deferred: boolean;
+    cabildos: boolean;
+    regionalBounds?: Box;
+    municipiosUrl?: string;
+    provinceResults?: ProvinceMapResult[];
+    provinceLegend?: { color: string; label: string }[];
+    sourceName?: string;
     partyNames: Record<string, string>;
     history: { period: string; url: string }[];
   }
-  interface IndexEntry { id: string; titulo: string; tipo: string; seccionado: number; geometria: string; cobertura: number; sinFila: string[] }
+  interface IndexEntry { id: string; titulo: string; tipo: string; seccionado: number; geometria: string; cobertura: number; sinFila: string[]; sourceName?: string }
   /** The state of «Por territorio» (see `announceTerritory` in `GeneralResultsPage.astro`). */
   interface TerritoryState {
     chamber: 'congreso' | 'senado';
@@ -142,7 +203,7 @@ const config = { dataUrl, elections, partyNames, history };
   type Rgb = [number, number, number];
 
   const wrap = document.querySelector<HTMLElement>('[data-mesa-map]');
-  const explore = document.querySelector<HTMLElement>('#explore');
+  const explore = document.querySelector<HTMLElement>('#explore') ?? wrap;
   const supportsWebGl = () => {
     try {
       const canvas = document.createElement('canvas');
@@ -191,23 +252,53 @@ const config = { dataUrl, elections, partyNames, history };
     if (transition && !leavingByHistory) transition.skipTransition();
   });
 
-  if (wrap && explore && supportsWebGl() && 'DecompressionStream' in window) {
-    // This browser can show the map: its frame is in the place of the SVG maps (the inline script above), with
-    // «Cargando el mapa…», so the reader does not see the SVG map and then another map.
-    wrap.hidden = false;
-    wrap.classList.add('is-loading');
-    wrap.closest('.map-panel')?.classList.add('has-osm');
-    const start = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      start.disconnect();
-      void run(wrap, explore);
-    }, { rootMargin: '600px 0px' });
-    start.observe(explore);
-  } else if (wrap) {
-    // No WebGL (the inline script only asks if WebGL exists): the SVG maps.
-    wrap.hidden = true;
-    wrap.classList.remove('is-loading', 'is-covering');
-    wrap.closest('.map-panel')?.classList.remove('has-osm');
+  if (wrap && explore) {
+    const initialConfig = JSON.parse(wrap.dataset.mesaMap ?? '{}') as Config;
+    const canRun = supportsWebGl() && 'DecompressionStream' in window;
+    if (initialConfig.deferred) {
+      let started = false;
+      wrap.addEventListener('mesa-map:activar', () => {
+        if (!canRun) {
+          const fallbackNote = document.getElementById('mesa-fallback');
+          if (fallbackNote) fallbackNote.hidden = false;
+          wrap.dispatchEvent(new CustomEvent('mesa-map:fallo'));
+          return;
+        }
+        if (started) return;
+        started = true;
+        wrap.hidden = false;
+        wrap.classList.add('is-loading');
+        wrap.closest('.map-panel')?.classList.add('has-osm');
+        void run(wrap, explore);
+      });
+      wrap.addEventListener('mesa-map:desactivar', () => {
+        if (started) return;
+        wrap.hidden = true;
+        wrap.classList.remove('is-loading', 'is-covering');
+        wrap.closest('.map-panel')?.classList.remove('has-osm');
+        const fallbackNote = document.getElementById('mesa-fallback');
+        if (fallbackNote) fallbackNote.hidden = true;
+      });
+    } else if (canRun) {
+      // This browser can show the map: its frame is in the place of the SVG maps (the inline script above), with
+      // «Cargando el mapa…», so the reader does not see the SVG map and then another map.
+      wrap.hidden = false;
+      wrap.classList.add('is-loading');
+      wrap.closest('.map-panel')?.classList.add('has-osm');
+      const start = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        start.disconnect();
+        void run(wrap, explore);
+      }, { rootMargin: '600px 0px' });
+      start.observe(explore);
+    } else {
+      // No WebGL (the inline script only asks if WebGL exists): the SVG maps.
+      wrap.hidden = true;
+      wrap.classList.remove('is-loading', 'is-covering');
+      wrap.closest('.map-panel')?.classList.remove('has-osm');
+      const fallbackNote = document.getElementById('mesa-fallback');
+      if (initialConfig.standalone && !initialConfig.hasFallback && fallbackNote) fallbackNote.hidden = false;
+    }
   }
 
   async function run(root: HTMLElement, explore: HTMLElement) {
@@ -217,6 +308,7 @@ const config = { dataUrl, elections, partyNames, history };
     const note = root.querySelector<HTMLElement>('#mesa-note')!;
     const config = JSON.parse(root.dataset.mesaMap ?? '{}') as Config;
     const url = (path: string) => new URL(path, new URL(config.dataUrl, location.href)).href;
+    const electionUrl = (file: string) => url(`${config.regionalBounds ? '../mesas-regionales/' : ''}elecciones/${file}`);
 
     // ---------- On and off ----------
     // `failed`: the map does not work (no OSM tiles, no files): the SVG maps, with a note. `suspended`: the color of
@@ -224,6 +316,7 @@ const config = { dataUrl, elections, partyNames, history };
     let ready = false;
     let failed = false;
     let suspended = false;
+    let userHidden = false;
     let map: import('maplibre-gl').Map | null = null;
     // MapLibre asks for no tile outside the `bounds` of a source, and a layer asks for none outside its zooms. Up to
     // zoom 6, one box for the whole view that the map allows (a few large tiles): no white blocks at the edges. From
@@ -246,14 +339,14 @@ const config = { dataUrl, elections, partyNames, history };
     else if (toolbar && yearLabel) toolbar.append(yearLabel);
     const updateActive = () => {
       // While it loads, the map shows its empty frame (see the start of this script), not the SVG maps.
-      const on = !failed && !suspended;
+      const on = !failed && !suspended && !userHidden;
       const changed = root.hidden === on;
       root.hidden = !on;
       root.classList.toggle('is-loading', !ready);
       if (failed) root.classList.remove('is-covering');
-      if (yearLabel) yearLabel.hidden = !on;
+      if (yearLabel) yearLabel.hidden = !on || config.history.length < 2;
       panel.classList.toggle('has-osm', on);
-      fallbackNote.hidden = !failed;
+      fallbackNote.hidden = !failed || userHidden;
       const usable = ready && !failed;
       for (const option of mapOnly) {
         option.hidden = !usable;
@@ -266,6 +359,16 @@ const config = { dataUrl, elections, partyNames, history };
       }
       if (changed && on) map?.resize();
     };
+    if (config.deferred) {
+      root.addEventListener('mesa-map:activar', () => {
+        userHidden = false;
+        updateActive();
+      });
+      root.addEventListener('mesa-map:desactivar', () => {
+        userHidden = true;
+        updateActive();
+      });
+    }
     // A map that does not get ready (a slow network, a blocked file) gives its place back to the SVG maps.
     const slow = setTimeout(() => {
       if (!ready && !failed) fail(new Error('El mapa no está listo después de 20 s'));
@@ -274,6 +377,7 @@ const config = { dataUrl, elections, partyNames, history };
       console.error('Mapa de OpenStreetMap:', error);
       failed = true;
       updateActive();
+      root.dispatchEvent(new CustomEvent('mesa-map:fallo'));
       // No more requests to the OSM servers from a map that nobody sees.
       for (const id of OSM_LAYERS) if (map?.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none');
     };
@@ -287,11 +391,20 @@ const config = { dataUrl, elections, partyNames, history };
     }
 
     async function start() {
-      const [maplibregl, { default: workerUrl }, index, towns] = await Promise.all([
+      const isMunicipalOnly = Boolean(config.municipiosUrl);
+      const isProvincialOnly = Boolean(config.provinceResults?.length);
+      const isLite = isMunicipalOnly || isProvincialOnly;
+
+      const [maplibregl, { default: workerUrl }, index, towns, muniPayload] = await Promise.all([
         import('maplibre-gl'),
         import('maplibre-gl/dist/maplibre-gl-worker.mjs?url'),
-        fetch(url('elecciones/index.json')).then((r) => (r.ok ? (r.json() as Promise<IndexEntry[]>) : Promise.reject(new Error(`index.json: ${r.status}`)))),
+        isLite
+          ? Promise.resolve([] as IndexEntry[])
+          : fetch(electionUrl('index.json')).then((r) => (r.ok ? (r.json() as Promise<IndexEntry[]>) : Promise.reject(new Error(`index.json: ${r.status}`)))),
         fetch(url('municipios.json')).then((r) => (r.ok ? (r.json() as Promise<Record<string, string>>) : ({} as Record<string, string>))),
+        isMunicipalOnly
+          ? fetch(config.municipiosUrl!).then((r) => (r.ok ? (r.json() as Promise<MuniOnlyPayload>) : Promise.reject(new Error(`municipios.json: ${r.status}`))))
+          : Promise.resolve(null as MuniOnlyPayload | null),
         import('maplibre-gl/dist/maplibre-gl.css'),
       ]);
       maplibregl.setWorkerUrl(workerUrl);
@@ -365,17 +478,17 @@ const config = { dataUrl, elections, partyNames, history };
         bounds: box as unknown as [number, number, number, number],
         attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
       });
-      const peninsula = MAP_REGIONS[0].box;
+      const initialBox = config.regionalBounds ?? (config.cabildos ? MAP_REGIONS[1].box : MAP_REGIONS[0].box);
       const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
       const created = new maplibregl.Map({
         container: root.querySelector<HTMLElement>('#mesa-map')!,
         // From «Histórico»: the camera of the page before. Otherwise the peninsula.
         ...(arrival
           ? { center: arrival.center, zoom: arrival.zoom }
-          : { bounds: [[peninsula[0], peninsula[1]], [peninsula[2], peninsula[3]]] as [[number, number], [number, number]], fitBoundsOptions: { padding: { top: 20, right: 44, bottom: 52, left: 20 } } }),
+          : { bounds: [[initialBox[0], initialBox[1]], [initialBox[2], initialBox[3]]] as [[number, number], [number, number]], fitBoundsOptions: { padding: { top: 20, right: 44, bottom: 52, left: 20 } } }),
         // The view stays around Spain (Canarias included): no panning to the rest of the world.
-        maxBounds: [[-21, 26], [7, 45.5]],
-        minZoom: 4,
+        maxBounds: config.cabildos ? [[-19.2, 26.8], [-12.5, 30.2]] : [[-21, 26], [7, 45.5]],
+        minZoom: config.cabildos ? 6 : 4,
         maxZoom: 17,
         cooperativeGestures: true,
         attributionControl: { compact: false },
@@ -447,9 +560,10 @@ const config = { dataUrl, elections, partyNames, history };
         else if (!gestures.isEnabled()) gestures.enable();
       });
 
-      // The fallback: after some failed OSM tiles and no good one, the SVG maps of the page come back.
+      // Archive pages can still show the INE shapes without the OSM basemap.
       let baseErrors = 0;
       let baseLoaded = false;
+      let baseHidden = false;
       created.on('sourcedata', (event) => {
         if (event.sourceId?.startsWith('osm') && event.tile && event.isSourceLoaded) baseLoaded = true;
       });
@@ -457,7 +571,13 @@ const config = { dataUrl, elections, partyNames, history };
         const source = (event as unknown as { sourceId?: string }).sourceId;
         if (!source?.startsWith('osm')) return console.error(event.error);
         baseErrors += 1;
-        if (baseErrors >= 4 && !baseLoaded && !failed) fail(new Error('Las teselas de OpenStreetMap no cargan'));
+        if (baseErrors < 4 || baseLoaded || baseHidden || failed) return;
+        if (config.standalone) {
+          baseHidden = true;
+          for (const id of OSM_LAYERS) created.setLayoutProperty(id, 'visibility', 'none');
+        } else {
+          fail(new Error('Las teselas de OpenStreetMap no cargan'));
+        }
       });
 
       await new Promise<void>((resolve) => (created.loaded() ? resolve() : created.once('load', () => resolve())));
@@ -473,7 +593,7 @@ const config = { dataUrl, elections, partyNames, history };
         'line-color': rgb(ink),
         'line-width': ['case', ['boolean', ['feature-state', 'hover'], false], 2.5, ['boolean', ['feature-state', 'chosen'], false], 3, 0],
       });
-      async function setGeometry(name: string) {
+      async function setGeometry(name: string, options: { townsOnly?: boolean; faintLines?: boolean } = {}) {
         if (name === geometry) return;
         const dir = `geometria/${name}`;
         const info = await manifest(dir);
@@ -490,20 +610,27 @@ const config = { dataUrl, elections, partyNames, history };
           attribution: 'Ministerio del Interior · INE',
         };
         m.addSource('mun', source);
-        m.addSource('sec', source);
         const lineColor = rgb(ink);
-        m.addLayer({ id: 'mun-fill', type: 'fill', source: 'mun', 'source-layer': 'municipios', maxzoom: 10, paint: fill as never });
+        const munMaxZoom = options.townsOnly ? {} : { maxzoom: 10 };
+        m.addLayer({ id: 'mun-fill', type: 'fill', source: 'mun', 'source-layer': 'municipios', ...munMaxZoom, paint: fill as never });
         m.addLayer({
-          id: 'mun-line', type: 'line', source: 'mun', 'source-layer': 'municipios', maxzoom: 10,
-          paint: { 'line-color': lineColor, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 5, 0.08, 9, 0.4], 'line-width': 0.5 },
+          id: 'mun-line', type: 'line', source: 'mun', 'source-layer': 'municipios', ...munMaxZoom,
+          paint: {
+            'line-color': lineColor,
+            'line-opacity': options.faintLines ? 0.08 : ['interpolate', ['linear'], ['zoom'], 5, 0.08, 9, 0.4],
+            'line-width': 0.5,
+          },
         });
-        m.addLayer({ id: 'sec-fill', type: 'fill', source: 'sec', 'source-layer': 'secciones', minzoom: 10, paint: fill as never });
-        m.addLayer({
-          id: 'sec-line', type: 'line', source: 'sec', 'source-layer': 'secciones', minzoom: 10,
-          paint: { 'line-color': lineColor, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.2, 14, 0.55], 'line-width': 0.5 },
-        });
-        m.addLayer({ id: 'mun-hover', type: 'line', source: 'mun', 'source-layer': 'municipios', maxzoom: 10, paint: outline() as never });
-        m.addLayer({ id: 'sec-hover', type: 'line', source: 'sec', 'source-layer': 'secciones', minzoom: 10, paint: outline() as never });
+        m.addLayer({ id: 'mun-hover', type: 'line', source: 'mun', 'source-layer': 'municipios', ...munMaxZoom, paint: outline() as never });
+        if (!options.townsOnly) {
+          m.addSource('sec', source);
+          m.addLayer({ id: 'sec-fill', type: 'fill', source: 'sec', 'source-layer': 'secciones', minzoom: 10, paint: fill as never });
+          m.addLayer({
+            id: 'sec-line', type: 'line', source: 'sec', 'source-layer': 'secciones', minzoom: 10,
+            paint: { 'line-color': lineColor, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 10, 0.2, 14, 0.55], 'line-width': 0.5 },
+          });
+          m.addLayer({ id: 'sec-hover', type: 'line', source: 'sec', 'source-layer': 'secciones', minzoom: 10, paint: outline() as never });
+        }
         geometry = name;
       }
 
@@ -519,7 +646,7 @@ const config = { dataUrl, elections, partyNames, history };
       const party = (index: number) => election!.file.partidos[index];
       const partyName = (index: number) => config.partyNames[party(index).id] ?? party(index).a;
       const partyColor = (index: number) => party(index).c ?? '#9a9a9a';
-      const turnoutOf = (area: AreaResult) => (area.census ? (100 * area.voters) / area.census : 0);
+      const turnoutOf = ({ census, voters }: Pick<AreaResult, 'census' | 'voters'>) => (census ? (100 * voters) / census : 0);
       const GREY = '#9a9a9a';
       /** How far two hex colors are, in the «redmean» distance (0 to about 765): under 90 they read as one color. */
       const colorDistance = (one: string, two: string) => {
@@ -542,14 +669,14 @@ const config = { dataUrl, elections, partyNames, history };
         new Set(election!.file.partidos.flatMap((p, index) => (ids.includes(p.id) ? [index] : [])));
 
       // ---------- Elections: the one of the page, and the one before (for «Cambio de ganador») ----------
-      const pagePeriod = config.elections.congreso.slice(2);
+      const pagePeriod = config.regionalBounds ? config.id : config.id.slice(2);
       /** The elections of one chamber, oldest first. */
       const chamberList = (tipo: string) => index.filter((item) => item.tipo === tipo).sort((a, b) => a.id.slice(2).localeCompare(b.id.slice(2)));
       let previous: { entry: IndexEntry; data: MesaElection } | null = null;
       const fetchElection = (id: string) => {
         let pending = cache.get(id);
         if (!pending) {
-          pending = fetch(url(`elecciones/${id}.json.gz`))
+          pending = fetch(electionUrl(`${id}.json.gz`))
             .then((r) => (r.ok ? readGzipJson<MesaElectionFile>(r) : Promise.reject(new Error(`${id}.json.gz: ${r.status}`))))
             .then(decodeElection);
           pending.catch(() => cache.delete(id));
@@ -645,7 +772,48 @@ const config = { dataUrl, elections, partyNames, history };
         }
       }
 
+      const provinceByCode = new Map((config.provinceResults ?? []).map((p) => [p.code, p]));
+      function paintLite() {
+        m.removeFeatureState({ source: 'mun', sourceLayer: 'municipios' });
+        if (isMunicipalOnly && muniPayload) {
+          const wins = new Map<number, number>();
+          for (const [code, rec] of Object.entries(muniPayload.m)) {
+            const [first, second] = rec.p;
+            if (!first) continue;
+            const partyInfo = muniPayload.parties[first[0]];
+            const lead = first[2] - (second?.[2] ?? 0);
+            m.setFeatureState(
+              { source: 'mun', sourceLayer: 'municipios', id: code },
+              { c: partyInfo?.c ?? GREY, o: leadOpacity(lead) },
+            );
+            wins.set(first[0], (wins.get(first[0]) ?? 0) + 1);
+          }
+          const items = [...wins.entries()]
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 12)
+            .map(([idx]) => swatch(muniPayload.parties[idx]?.c ?? GREY, muniPayload.parties[idx]?.a ?? '?'));
+          setLegend(...items, text('Más intenso: más ventaja sobre el segundo'));
+          note.textContent = `Datos por municipio.${config.sourceName ? ` Fuente: ${config.sourceName}.` : ''}`;
+        } else if (isProvincialOnly) {
+          for (const code of Object.keys(towns)) {
+            const prov = provinceByCode.get(code.slice(0, 2));
+            if (!prov) continue;
+            m.setFeatureState(
+              { source: 'mun', sourceLayer: 'municipios', id: code },
+              { c: prov.color, o: prov.opacity ?? 0.78 },
+            );
+          }
+          const items = (config.provinceLegend ?? []).map((item) => swatch(item.color, item.label));
+          if (items.length > 0) setLegend(...items);
+          note.textContent = `Datos por provincia.${config.sourceName ? ` Fuente: ${config.sourceName}.` : ''}`;
+        }
+      }
+
       function paint() {
+        if (isLite) {
+          paintLite();
+          return;
+        }
         if (!election) return;
         const mode = modeOf();
         for (const [source, layer, areas] of [['sec', 'secciones', election.sections], ['mun', 'municipios', election.towns]] as const) {
@@ -777,7 +945,7 @@ const config = { dataUrl, elections, partyNames, history };
       }
 
       /** The election that the map shows: the chamber of the page. A Senate with no data by mesa shows the SVG maps. */
-      const wantedId = () => (state.chamber === 'senado' && config.elections.senado) || config.elections.congreso;
+      const wantedId = () => (state.chamber === 'senado' && config.senateId) || config.id;
       async function load(id: string) {
         const found = index.find((item) => item.id === id);
         if (!found) throw new Error(`La elección ${id} no está en el índice`);
@@ -791,7 +959,7 @@ const config = { dataUrl, elections, partyNames, history };
         await setGeometry(found.geometria);
         paint();
         note.textContent = `${found.tipo === 'Senado' ? 'Senado: cada partido cuenta con los votos de su candidato más votado. ' : ''}` +
-          `Datos por mesa del Ministerio del Interior, sin el voto de los residentes en el extranjero (CERA). Tienen forma las secciones censales que suman el ${percent(found.cobertura)} del censo (secciones del INE de ${found.seccionado}).`;
+          `Datos por mesa. Fuente: ${found.sourceName ?? 'Ministerio del Interior'}. Se excluye el voto de los residentes en el extranjero (CERA). Tienen forma las secciones censales que suman el ${percent(found.cobertura)} del censo (secciones del INE de ${found.seccionado}).`;
       }
       /** The previous election of «Cambio de ganador», loaded when that option is chosen. */
       async function loadPrevious() {
@@ -803,8 +971,9 @@ const config = { dataUrl, elections, partyNames, history };
 
       // ---------- «Histórico»: the results page of another general election ----------
       const yearName = (value: string) => {
-        const item = index.find((x) => x.id === `02${value}`);
-        return item ? item.titulo.replace(/^\S+ · /, '') : value;
+        const id = config.regionalBounds ? value : `${config.id.slice(0, 2)}${value}`;
+        const item = index.find((x) => x.id === id);
+        return item?.titulo.split(' · ').at(-1) ?? value;
       };
       yearSelect.innerHTML = [...config.history]
         .sort((a, b) => b.period.localeCompare(a.period))
@@ -825,8 +994,10 @@ const config = { dataUrl, elections, partyNames, history };
         });
       yearSelect.addEventListener('change', async () => {
         const next = new URL(yearSelect.value, location.href);
-        if (state.province) next.searchParams.set('provincia', state.province);
-        if (state.town) next.searchParams.set('municipio', state.town);
+        if (!config.standalone) {
+          if (state.province) next.searchParams.set('provincia', state.province);
+          if (state.town) next.searchParams.set('municipio', state.town);
+        }
         yearSelect.disabled = true;
         const saved: Arrival = {
           at: Date.now(),
@@ -886,7 +1057,7 @@ const config = { dataUrl, elections, partyNames, history };
           stayFor = '';
           return;
         }
-        if (!province) return goTo(peninsula);
+        if (!province) return goTo(initialBox);
         const all = boxes ?? (await loadBoxes());
         const box = all && (town ? all[town] : boxOfTowns(all, province));
         if (box && placed.province === province && placed.town === town) goTo(box, town ? 14 : 11);
@@ -896,7 +1067,17 @@ const config = { dataUrl, elections, partyNames, history };
       const applyState = async (next: TerritoryState) => {
         const before = state;
         state = next;
-        suspended = next.metric === 'seats' || next.metric === 'pct-change' || (next.chamber === 'senado' && !config.elections.senado);
+        if (isLite) {
+          updateActive();
+          if (!geometry) {
+            await setGeometry('geo-2024', { townsOnly: true, faintLines: isProvincialOnly });
+            paintLite();
+          }
+          clearTimeout(moveTimer);
+          moveTimer = setTimeout(() => void place(), 60);
+          return;
+        }
+        suspended = next.metric === 'seats' || next.metric === 'pct-change' || (next.chamber === 'senado' && !config.senateId);
         updateActive();
         const id = wantedId();
         if (id !== entry?.id) await load(id);
@@ -919,11 +1100,40 @@ const config = { dataUrl, elections, partyNames, history };
         const next = readState();
         if (next) void applyState(next).catch(fail);
       });
-      const choose = (town: string) => explore.dispatchEvent(new CustomEvent('territorio:elegir', { detail: { town } }));
+      const choose = (town: string) => {
+        if (config.standalone) {
+          void applyState({ ...state, province: town.slice(0, 2), town }).catch(fail);
+        } else {
+          explore.dispatchEvent(new CustomEvent('territorio:elegir', { detail: { town } }));
+        }
+      };
 
       // ---------- Hover and click ----------
       const placeName = (id: string, isSection: boolean) => (isSection ? sectionLabel(id, towns[id.slice(0, 5)]) : (towns[id] ?? id));
       function summaryHtml(id: string, isSection: boolean): string {
+        if (isMunicipalOnly && muniPayload) {
+          const rec = muniPayload.m[id];
+          const title = `<b>${escape(rec?.n ?? towns[id] ?? id)}</b>`;
+          if (!rec || !rec.p.length) return `${title}<br><span>Sin datos en esta elección</span>`;
+          const rows = rec.p
+            .slice(0, 6)
+            .map(([idx, votes, share]) => {
+              const p = muniPayload.parties[idx];
+              return `<tr><th scope="row"><span class="mesa-map__swatch" style="background:${p?.c ?? GREY}"></span>${escape(p?.a ?? '?')}</th><td>${percent(share)}</td><td>${number(votes)}</td></tr>`;
+            })
+            .join('');
+          const turnoutLine = rec.t ? `<br><span>Participación ${percent(rec.t)}</span>` : '';
+          return `${title}${turnoutLine}<table>${rows}</table>`;
+        }
+        if (isProvincialOnly) {
+          const prov = provinceByCode.get(id.slice(0, 2));
+          if (!prov) return `<b>${escape(towns[id] ?? id)}</b>`;
+          const rows = prov.rows
+            .map((r) => `<tr><th scope="row"><span class="mesa-map__swatch" style="background:${r.color}"></span>${escape(r.label)}</th><td>${escape(r.share)}</td>${r.votes ? `<td>${escape(r.votes)}</td>` : ''}</tr>`)
+            .join('');
+          const sub = prov.subtitle ? `<br><span>${escape(prov.subtitle)}</span>` : '';
+          return `<b>${escape(prov.name)}</b>${sub}<table>${rows}</table>`;
+        }
         let area = (isSection ? election!.sections : election!.towns).get(id);
         const title = `<b>${escape(placeName(id, isSection))}</b>`;
         // A section with no row of its own: Infoelectoral numbers it differently, so the town result stands in.
@@ -947,20 +1157,29 @@ const config = { dataUrl, elections, partyNames, history };
         return `${title}<br><span>Participación ${percent(turnoutOf(area))} · censo ${number(area.census)}</span>${change}<table>${rows}</table>`;
       }
       function mesasHtml(id: string) {
-        const rows = election!.mesasOf(id);
-        if (!rows?.length) return '';
+        const sectionRows = election!.mesasOf(id);
+        if (!sectionRows?.length) return '';
+        const rows = sectionRows.filter((row) => row.label !== 'T');
+        if (!rows.length) return '<p>Interior publica el total municipal de esta localidad.</p>';
         const total = new Map<number, number>();
         for (const row of rows) for (const [index, votes] of row.votes) total.set(index, (total.get(index) ?? 0) + votes);
-        const top = [...total].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([index]) => index);
+        const ranked = [...total].sort((a, b) => b[1] - a[1]);
+        const top = (config.standalone ? ranked : ranked.slice(0, 4)).map(([index]) => index);
         const head = top.map((index) => `<th scope="col"><span class="mesa-map__swatch" style="background:${partyColor(index)}"></span>${escape(partyName(index))}</th>`).join('');
         const body = rows
           .map((row) => {
             const valid = validVotes({ votes: [...row.votes], blank: row.blank });
-            const cells = top.map((index) => `<td>${percent(shareOf(row.votes.get(index) ?? 0, valid))}</td>`).join('');
-            return `<tr><th scope="row">${row.label === 'T' ? 'Total' : escape(row.label)}</th><td>${number(row.census)}</td><td>${percent(row.census ? (100 * row.voters) / row.census : 0)}</td>${cells}</tr>`;
+            const cells = top.map((index) => {
+              const votes = row.votes.get(index) ?? 0;
+              return `<td>${config.standalone ? number(votes) : percent(shareOf(votes, valid))}</td>`;
+            }).join('');
+            const otherVotes = config.standalone ? `<td>${number(row.blank)}</td><td>${number(row.nulls)}</td>` : '';
+            return `<tr><th scope="row">${escape(row.label)}</th><td>${number(row.census)}</td><td>${percent(turnoutOf(row))}</td>${otherVotes}${cells}</tr>`;
           })
           .join('');
-        return `<p class="mesa-map__mesas-title">${rows.length === 1 ? '1 mesa' : `${rows.length} mesas`} (% de los votos válidos)</p><div class="mesa-map__mesas"><table><thead><tr><th scope="col">Mesa</th><th scope="col">Censo</th><th scope="col">Part.</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+        const units = config.standalone ? 'votos' : '% de los votos válidos';
+        const otherHead = config.standalone ? '<th scope="col">Blancos</th><th scope="col">Nulos</th>' : '';
+        return `<p class="mesa-map__mesas-title">${rows.length === 1 ? '1 mesa' : `${rows.length} mesas`} (${units})</p><div class="mesa-map__mesas" tabindex="0" role="region" aria-label="Resultados por mesa"><table><thead><tr><th scope="col">Mesa</th><th scope="col">Censo</th><th scope="col">Part.</th>${otherHead}${head}</tr></thead><tbody>${body}</tbody></table></div>`;
       }
 
       // Both popups open a little away from the pointer, so that the wheel and the hover stay on the map.
@@ -977,15 +1196,20 @@ const config = { dataUrl, elections, partyNames, history };
         if (!m.scrollZoom.isEnabled() || gestures.isEnabled()) clearHover();
       }, { passive: true });
       m.on('movestart', clearHover);
-      for (const layer of ['mun-fill', 'sec-fill']) {
+      for (const layer of isLite ? ['mun-fill'] : ['mun-fill', 'sec-fill']) {
         m.on('mousemove', layer, (event) => {
           const feature = event.features?.[0];
-          if (!feature || feature.id === undefined || !election) return;
+          if (!feature || feature.id === undefined || (!election && !isLite)) return;
+          const id = String(feature.id);
+          if (isProvincialOnly && !provinceByCode.has(id.slice(0, 2))) {
+            clearHover();
+            return;
+          }
           if (hovered) m.setFeatureState(hovered, { hover: false });
           hovered = { source: feature.source, sourceLayer: feature.sourceLayer!, id: feature.id };
           m.setFeatureState(hovered, { hover: true });
           m.getCanvas().style.cursor = 'pointer';
-          hoverPopup.setLngLat(event.lngLat).setHTML(summaryHtml(String(feature.id), feature.sourceLayer === 'secciones')).addTo(m);
+          hoverPopup.setLngLat(event.lngLat).setHTML(summaryHtml(id, feature.sourceLayer === 'secciones')).addTo(m);
         });
         m.on('mouseleave', layer, clearHover);
       }
@@ -1233,12 +1457,16 @@ const config = { dataUrl, elections, partyNames, history };
 
   /* While the map of OpenStreetMap works, the SVG maps of «Por territorio» (and their legend and hint) are hidden. The
      page still draws them: they come back at once when this map fails. */
-  :global(.map-panel.has-osm) :global(:is(#spain-map, #towns-map, #district-map-wrap, #section-map-wrap, #town-map-status, #map-legend, #map-hint)) {
+  :global(.map-panel.has-osm) :global(:is(#spain-map, #towns-map, #district-map-wrap, #section-map-wrap, #town-map-status, #map-legend, #map-hint, [data-osm-fallback])) {
+    display: none !important;
+  }
+  :global(.map-panel:not(.has-osm)) :global([data-osm-only]) {
     display: none !important;
   }
 
   /* «Histórico»: shares the single `.map-toolbar` row with «Color». */
   .mesa-map__year { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; font-weight: 700; font-size: 0.9375rem; }
+  .mesa-map > .mesa-map__year { margin-bottom: var(--space-2); }
   .mesa-map__year[hidden] { display: none; }
   .mesa-map__year select {
     min-width: 170px;
@@ -1286,8 +1514,10 @@ const config = { dataUrl, elections, partyNames, history };
   }
   .mesa-map.is-loading :is(.mesa-map__regions, .mesa-map__legend, .mesa-map__hint, .mesa-map__note) { visibility: hidden; }
   .mesa-map__canvas { height: clamp(420px, calc(100dvh - 230px), 740px); background: var(--color-paper); }
+  .mesa-map--cabildos .mesa-map__canvas { height: clamp(300px, 38vw, 460px); }
   @media (max-width: 1099px) {
     .mesa-map__canvas { height: clamp(360px, 56vh, 520px); }
+    .mesa-map--cabildos .mesa-map__canvas { height: clamp(280px, 46vw, 400px); }
   }
   .mesa-map__regions {
     position: absolute;

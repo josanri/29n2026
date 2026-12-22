@@ -9,6 +9,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import MesaMap from '@/components/generales/MesaMap.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Tag from '@/components/ui/Tag.astro';
 import { formatLongDate, formatNumber } from '@/lib/format';
@@ -16,7 +17,7 @@ import { geography } from '@/lib/geography';
 import { routes, routesFor } from '@/lib/routes';
 import { INFOELECTORAL_LICENSE, breadcrumbStructuredData, resultsDatasetStructuredData, structuredDataGraph } from '@/lib/structured-data';
 import { fitDescription, fitTitle } from '@/lib/seo';
-import { isEuropeanProgramElection, municipalPrograms } from '@/lib/program-election';
+import { isLocalProgramElection, municipalPrograms } from '@/lib/program-election';
 import { announcedMeasures } from '@/lib/programs';
 
 interface ReferendumPreamble {
@@ -198,17 +199,42 @@ function allocateDhondt(parties: { label: string; votes: number }[], totalSeats:
 }
 
 export function getStaticPaths() {
+  const mesaType: Record<string, string> = {
+    referendum: '01',
+    municipales: '04',
+    cabildos: '06',
+    europeas: '07',
+  };
   const catalogPath = join(process.cwd(), 'public', 'archivo', 'catalogo.json');
   if (!existsSync(catalogPath)) return [];
   const data = JSON.parse(readFileSync(catalogPath, 'utf8')) as {
     elections?: { kind: string; ym: string; name: string; shortName: string; date: string }[];
   };
-  const supported = new Set(['referendum', 'europeas', 'municipales', 'cabildos']);
-  return (data.elections ?? [])
-    .filter((e) => supported.has(e.kind))
+  const mesaIndexPath = join(process.cwd(), 'public', 'mapas', 'mesas', 'elecciones', 'index.json');
+  const mesaIndex: { id: string }[] = existsSync(mesaIndexPath)
+    ? JSON.parse(readFileSync(mesaIndexPath, 'utf8'))
+    : [];
+  const mesaIds = new Set(mesaIndex.map(({ id }) => id));
+  const regionalMesaPath = join(process.cwd(), 'public', 'mapas', 'mesas-regionales', 'elecciones', 'index.json');
+  const regionalMesaIndex: { id: string }[] = existsSync(regionalMesaPath)
+    ? JSON.parse(readFileSync(regionalMesaPath, 'utf8'))
+    : [];
+  const regionalMesaIds = new Set(regionalMesaIndex.map(({ id }) => id));
+  const elections = (data.elections ?? []).filter((e) => Object.hasOwn(mesaType, e.kind));
+  return elections
     .map((e) => ({
       params: { year: e.date.slice(0, 4), kind: e.kind },
-      props: { meta: e },
+      props: {
+        meta: e,
+        mesaId: mesaIds.has(mesaType[e.kind] + e.ym) ? mesaType[e.kind] + e.ym : undefined,
+        regionalMesaId: regionalMesaIds.has(`${e.kind}-${e.ym}`) ? `${e.kind}-${e.ym}` : undefined,
+        mesaHistory: elections
+          .filter((other) => other.kind === e.kind && mesaIds.has(mesaType[e.kind] + other.ym))
+          .map((other) => ({
+            period: other.ym,
+            url: routesFor(`${other.date.slice(0, 4)}/${other.kind}`).results(),
+          })),
+      },
     }));
 }
 
@@ -262,10 +288,12 @@ interface SummaryData {
   parties?: SummaryParty[];
   provinces?: SummaryProvince[];
   islands?: SummaryIsland[];
+  sourceUrl?: string;
+  municipalitiesWithData?: number;
 }
 
 const { year, kind } = Astro.params;
-const { meta } = Astro.props as { meta: { kind: string; ym: string; name: string; shortName: string; date: string } };
+const { meta, mesaId, regionalMesaId, mesaHistory } = Astro.props;
 const ym = meta.ym;
 
 const summaryFile = join(process.cwd(), 'public', 'archivo', kind!, ym, 'resumen.json');
@@ -473,13 +501,12 @@ const blankShare = Math.max(0, Math.round((100 - yesShare - noShare) * 10) / 10)
 const hasSeatsCol = parties.some((p) => (p.seats ?? 0) > 0);
 const seatsColLabel = kind === 'europeas' ? 'Eurodiputados' : 'Concejales';
 const municipalRoutes = routesFor('2027/municipales');
-// The programs of this election that the site has analysed (`EUROPEAN_PROGRAM_ELECTIONS`), with their pages and PDF.
 const programElectionId = `${year}/${kind}`;
 const programRoutes = routesFor(programElectionId);
-const programs = isEuropeanProgramElection(programElectionId)
+const programs = isLocalProgramElection(programElectionId)
   ? municipalPrograms(programElectionId).map((program) => ({
       id: program.id,
-      acronym: program.acronym,
+      label: kind === 'municipales' ? program.partyName : program.acronym,
       programName: program.programName,
       count: announcedMeasures(program).length,
       href: programRoutes.party(program.id),
@@ -680,10 +707,10 @@ const programs = isEuropeanProgramElection(programElectionId)
       )}
     </section>
 
-    {/* ---- Map 1: Provincial & Municipal Results ---- */}
+    {/* ---- Map 1: Provincial & Municipal Results (MesaMap default with SVG fallback, or switch for partial mesa data) ---- */}
     {showSpainMap && (
       <section
-        class="arch-block arch-map-section"
+        class:list={['arch-block', 'arch-map-section', { 'map-panel': Boolean(mesaId || regionalMesaId) }]}
         aria-labelledby="mapa-resultados"
         data-arch-map-root
         data-map-mode="results"
@@ -695,14 +722,31 @@ const programs = isEuropeanProgramElection(programElectionId)
         data-towns-json={municipalRoutes.asset('/datos/municipios.json')}
       >
         <div class="arch-map-head">
-          <h2 id="mapa-resultados" class="arch-block__title">Mapa provincial: resultados</h2>
-          <p class="arch-map-status" data-arch-map-status aria-live="polite">
+          <h2 id="mapa-resultados" class="arch-block__title">
+            {mesaId ? 'Mapa de resultados' : 'Mapa provincial: resultados'}
+          </h2>
+          {!mesaId && regionalMesaId && (
+            <div class="map-switch" role="group" aria-label="Vista del mapa de resultados" data-map-switch>
+              <button type="button" class="map-switch__btn" data-map-view="svg" aria-pressed="true">Toda España (provincial)</button>
+              <button type="button" class="map-switch__btn" data-map-view="mesa" aria-pressed="false">Por mesa (solo Euskadi y Cataluña)</button>
+            </div>
+          )}
+          <p class="arch-map-status" data-arch-map-status data-osm-fallback aria-live="polite">
             {hasMunicipalData ? 'Pulsa una provincia para ver los resultados por municipio.' : ''}
           </p>
         </div>
 
         <div class="arch-map-frame">
-          <div data-arch-spain-view>
+          {mesaId && <MesaMap electionId={mesaId} history={mesaHistory} hasFallback />}
+          {!mesaId && regionalMesaId && (
+            <>
+              <p class="arch-map-partial-note" data-osm-only>
+                El mapa muestra solo las mesas publicadas en los archivos de Euskadi y Cataluña (datos incompletos para el resto de España). Los totales y el mapa provincial abarcan toda España.
+              </p>
+              <MesaMap electionId={regionalMesaId} regionalBounds={[-3.67, 40.45, 3.42, 43.59]} hasFallback deferred />
+            </>
+          )}
+          <div data-arch-spain-view data-osm-fallback>
             <svg
               class="arch-map"
               viewBox={`0 0 ${geography.width} ${geography.height}`}
@@ -747,7 +791,7 @@ const programs = isEuropeanProgramElection(programElectionId)
           </div>
 
           {hasMunicipalData && (
-            <div class="arch-submap" data-arch-submap hidden aria-live="polite">
+            <div class="arch-submap" data-arch-submap data-osm-fallback hidden aria-live="polite">
               <div class="arch-submap__head">
                 <div class="arch-submap__heading">
                   <h3 class="arch-submap__title" data-arch-submap-title></h3>
@@ -764,6 +808,27 @@ const programs = isEuropeanProgramElection(programElectionId)
             </div>
           )}
         </div>
+
+        {mesaId && (
+          <div class="arch-map-downloads" data-osm-only>
+            <a class="doc-btn" href={`https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/${mesaId}_MESA.zip`}>
+              <Icon name="download" inline />
+              <span>Descargar el ZIP de Interior</span>
+            </a>
+          </div>
+        )}
+        {!mesaId && regionalMesaId && (
+          <div class="arch-map-downloads ref-question__docs" data-osm-only>
+            <a class="doc-btn" href={`https://hauteskundeak.euskadi.eus/contenidos/informacion/w_em_descargas/es_def/adjuntos/csv/M${year!.slice(2)}_c.zip`}>
+              <Icon name="download" inline />
+              <span>Descargar datos de Euskadi</span>
+            </a>
+            <a class="doc-btn" href={`https://resultats.dadeselectorals.gencat.cat/webelec/api/proces/M${year}1/nivellTerritorial/ME/exportacio`}>
+              <Icon name="download" inline />
+              <span>Descargar datos de Cataluña</span>
+            </a>
+          </div>
+        )}
       </section>
     )}
 
@@ -847,6 +912,17 @@ const programs = isEuropeanProgramElection(programElectionId)
       </section>
     )}
 
+    {!showSpainMap && mesaId && (
+      <section class="arch-block" aria-labelledby="por-mesa">
+        <h2 id="por-mesa" class="arch-block__title">Resultados por mesa electoral</h2>
+        <MesaMap electionId={mesaId} history={mesaHistory} />
+        <a class="doc-btn" href={`https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr/${mesaId}_MESA.zip`}>
+          <Icon name="download" inline />
+          <span>Descargar el ZIP de Interior</span>
+        </a>
+      </section>
+    )}
+
     {/* ---- Top candidacies table (non-referendum) ---- */}
     {kind !== 'referendum' && parties.length > 0 && (
       <section class="arch-block" aria-labelledby="tabla-candidaturas">
@@ -889,7 +965,7 @@ const programs = isEuropeanProgramElection(programElectionId)
           {programs.map((program) => (
             <li class="res-program" style={`--program-color:${program.color}`}>
               <div class="res-program__text">
-                <strong>{program.acronym}</strong>
+                <strong>{program.label}</strong>
                 <span>{program.programName} · {program.count} medidas</span>
               </div>
               <div class="res-program__links">
@@ -1026,6 +1102,8 @@ const programs = isEuropeanProgramElection(programElectionId)
       <p>
         Datos electorales oficiales del Ministerio del Interior (Infoelectoral), reutilizados bajo licencia{' '}
         <a href="https://publications.europa.eu/resource/authority/licence/CC_BY_4_0" target="_blank" rel="noopener">CC BY 4.0</a>.
+        {summary.sourceUrl && <> <a href={summary.sourceUrl}>Consultar los ficheros originales</a>.</>}
+        {summary.municipalitiesWithData !== undefined && <> El desglose identifica {formatNumber(summary.municipalitiesWithData)} de los {formatNumber(summary.municipalities ?? 0)} municipios.</>}
       </p>
       <a class="doc-btn" href={jsonUrl}>
         <Icon name="download" inline />
@@ -1346,9 +1424,37 @@ const programs = isEuropeanProgramElection(programElectionId)
     }
 
     if (mode === 'results') {
+      const mapSwitch = root.querySelector<HTMLElement>('[data-map-switch]');
+      const mesaWrap = root.querySelector<HTMLElement>('#mesa-map-wrap');
+      if (mapSwitch && mesaWrap) {
+        const buttons = [...mapSwitch.querySelectorAll<HTMLButtonElement>('[data-map-view]')];
+        const setView = (view: 'svg' | 'mesa') => {
+          for (const btn of buttons) {
+            btn.setAttribute('aria-pressed', btn.dataset.mapView === view ? 'true' : 'false');
+          }
+          mesaWrap.dispatchEvent(new CustomEvent(view === 'mesa' ? 'mesa-map:activar' : 'mesa-map:desactivar'));
+        };
+        for (const btn of buttons) {
+          btn.addEventListener('click', () => {
+            const view = btn.dataset.mapView === 'mesa' ? 'mesa' : 'svg';
+            setView(view);
+          });
+        }
+        mesaWrap.addEventListener('mesa-map:fallo', () => {
+          for (const btn of buttons) {
+            btn.setAttribute('aria-pressed', btn.dataset.mapView === 'svg' ? 'true' : 'false');
+          }
+        });
+      }
+
       openResultsProvince = (code: string, name: string) => {
-        const provEl = root.querySelector<SVGGElement>(`[data-arch-prov-code="${code}"]`);
         root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (root.classList.contains('has-osm') && mesaWrap) {
+          mesaWrap.dataset.estado = JSON.stringify({ chamber: 'congreso', metric: '', party: '', province: code, town: '' });
+          mesaWrap.dispatchEvent(new Event('territorio:estado'));
+          return;
+        }
+        const provEl = root.querySelector<SVGGElement>(`[data-arch-prov-code="${code}"]`);
         void openProvince(code, name, provEl?.dataset.archProv);
       };
     }
@@ -1525,8 +1631,24 @@ const programs = isEuropeanProgramElection(programElectionId)
   .legend span { color: var(--color-ink-muted); }
   .mep-note { margin: 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
 
-  .arch-map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .arch-map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
   .arch-map-status { margin: 0; min-height: 1.4em; font-size: var(--text-sm); font-weight: 800; color: var(--color-ink); }
+  .arch-map-partial-note { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .arch-map-downloads { margin-top: var(--space-3); }
+  .map-switch { display: inline-flex; flex-wrap: wrap; border: var(--border-thick) solid var(--color-ink); background: var(--color-paper); }
+  .map-switch__btn {
+    min-height: 38px;
+    padding: 4px var(--space-3);
+    border: 0;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font: 800 var(--text-xs) var(--font-body);
+    cursor: pointer;
+  }
+  .map-switch__btn + .map-switch__btn { border-left: var(--border-fine) solid var(--color-ink); }
+  .map-switch__btn[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
+  .map-switch__btn:not([aria-pressed='true']):hover { background: var(--color-highlight); color: var(--color-on-highlight); }
+  .map-switch__btn:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
   .arch-map-frame { border: var(--border-thick) solid var(--color-ink); padding: var(--space-4); background: var(--color-paper); }
   .arch-map { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
   .arch-map__inset { fill: none; stroke: var(--color-ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
