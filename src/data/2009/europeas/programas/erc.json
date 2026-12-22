@@ -21,9 +21,32 @@
   "titulo": "Introducció",
   "texto": "Esquerra encara les eleccions al Parlament Europeu amb la voluntat de fer front a dues grans crisis que sacsegen Europa: la crisi econòmica i la crisi de model de construcció de la Unió Europea. Esquerra s’ha convertit en un referent per a tots aquells qui volen una Europa garant de la cohesió social i respectuosa de la diversitat. Una Europa que no es construeix només en base a les decisions dels grans estats europeus i els seus interessos, sinó que té en compte les necessitats de la ciutadania, sigui quina sigui la seva nacionalitat. Una Europa més lliure de les influències dels grans estats, una Europa que conforma la seva voluntat política tot garantint la participació, la proximitat i la comprensió ciutadana. Catalunya ha tingut sempre una clara voluntat europeista. Esquerra recull aquesta tradició i l’actualitza davant els importants reptes que es presenten a l’actual Unió Europea. És per aquest motiu que Esquerra defineix un model d’Europa que es construeixi entorn els següents eixos centrals: — Una Europa plural que respecti la diversitat nacional, cultural i lingüística de la Unió i protegeixi la identitat nacional catalana. — Una Europa social, sostenible i més competitiva que enforteixi i actualitzi el model d’Estat del benestar i estableixi les bases estructurals del creixement econòmic català i europeu. — Una Europa transparent i democràtica, que comporti la simplificació institucional i burocràtica, la transparència en els processos de decisió i un aprofundiment dels mecanismes de participació democràtica. — Una Europa amb una política exterior pròpia i unida davant els reptes globals, compromesa amb els valors de la protecció dels drets humans, la pau i el foment de la cooperació i la solidaritat internacional. i"
  },
- "cifras": [],
- "plazos": [],
- "ordenPlazos": [],
+ "cifras": [
+  {
+   "valor": "2 Mbps",
+   "unidad": "mínim",
+   "texto": "Banda ampla dins del Servei Universal de Telecomunicacions",
+   "contexto": "un mínim de 2Mbps",
+   "medida": 83
+  },
+  {
+   "valor": "250",
+   "unidad": "habitants",
+   "texto": "Llindar de població per al roaming rural obligatori entre operadors",
+   "contexto": "poblacions inferiors als 250 habitants",
+   "medida": 84
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Más allá de 2013",
+   "texto": "Consolidar la Comunitat de Treball dels Pirineus com a Autoritat de Gestió del POCTEFA",
+   "medida": 188
+  }
+ ],
+ "ordenPlazos": [
+  "Más allá de 2013"
+ ],
  "verbos": [],
  "bloques": [
   {
@@ -1631,7 +1654,9 @@
    "colectivos": [],
    "palancas": [],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Servei Universal de Telecomunicacions amb banda ampla d’un mínim de 2 Mbps."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -1651,7 +1676,9 @@
     "plan"
    ],
    "territorios": [],
-   "cifras": [],
+   "cifras": [
+    "Establir un roaming rural en poblacions inferiors als 250 habitants."
+   ],
    "plazo": null,
    "deroga": null
   },
@@ -3565,7 +3592,7 @@
    ],
    "territorios": [],
    "cifras": [],
-   "plazo": null,
+   "plazo": "Más allá de 2013",
    "deroga": null
   },
   {

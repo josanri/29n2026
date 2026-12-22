@@ -30,7 +30,7 @@ export function partyMarkdown(program: Program, site: URL | undefined): string {
   lines.push(...results);
   if (program.notes.length) lines.push('## Observaciones', '', ...program.notes.map((note) => `- ${oneLine(note)}`), '');
 
-  const findings = keyFindingsByParty[program.id] ?? [];
+  const findings = (keyFindingsByParty as Record<string, { title: string; text: string }[]>)[program.id] ?? [];
   if (findings.length) {
     lines.push('## Las claves', '');
     for (const finding of findings) lines.push(`- **${oneLine(finding.title)}**. ${oneLine(finding.text)}`);

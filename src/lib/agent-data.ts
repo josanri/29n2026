@@ -155,7 +155,7 @@ export function programData(program: Program, site: URL | undefined) {
       medidas: count,
     })),
     // Editorial findings, when the program has them. They are not opinions: shares, absences, figures.
-    claves: (keyFindingsByParty[program.id] ?? []).map((finding) => ({
+    claves: ((keyFindingsByParty as Record<string, { title: string; text: string; measureNumbers: number[] }[]>)[program.id] ?? []).map((finding) => ({
       titulo: finding.title,
       texto: finding.text,
       medidas: finding.measureNumbers,

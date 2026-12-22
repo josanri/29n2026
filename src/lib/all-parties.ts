@@ -202,6 +202,44 @@ const CANONICAL_META: Record<string, { acronym: string; name: string; color: str
   'pa-gipmtm': { acronym: 'PA-GIPMTM', name: 'PA - Grupo Independiente Pro-Municipio de Torre del Mar', color: '#00a58e' },
   uvc: { acronym: 'UVC', name: 'Unión de Vecinos por el Cambio', color: '#0891b2' },
   'mas-madrid': { acronym: 'Más Madrid', name: 'Más Madrid', color: '#0fdbb9' },
+  eu: { acronym: 'EU', name: 'Extremadura Unida', color: '#15803d' },
+  mas: { acronym: 'MAS', name: 'Movimiento de Acción Socialista', color: '#dc2626' },
+  pg: { acronym: 'PG', name: 'Partido Galeguista', color: '#3b82f6' },
+  psm: { acronym: 'PSM', name: 'Partit Socialista de Mallorca', color: '#b91c1c' },
+  'psm-psi': { acronym: 'PSM-PSI', name: 'Partit Socialista de Mallorca - Partit Socialista de les Illes', color: '#b91c1c' },
+  psme: { acronym: 'PSMe', name: 'Partit Socialista de Menorca', color: '#b91c1c' },
+  psib: { acronym: 'PSIB', name: 'Partit Socialista de les Illes Balears', color: '#e30613' },
+  'mc-oic': { acronym: 'MC-OIC', name: 'Movimiento Comunista - Organización de Izquierda Comunista', color: '#b91c1c' },
+  mc: { acronym: 'MC', name: 'Movimiento Comunista', color: '#b91c1c' },
+  ug: { acronym: 'UG', name: 'Unidade Galega', color: '#0284c7' },
+  ne: { acronym: 'NE', name: "Nacionalistes d'Esquerra", color: '#d97706' },
+  psg: { acronym: 'PSG', name: 'Partido Socialista Galego', color: '#dc2626' },
+  eg: { acronym: 'EG', name: 'Esquerda Galega', color: '#0284c7' },
+  urv: { acronym: 'URV', name: 'Unió Regional Valenciana', color: '#1d4ed8' },
+  pasoc: { acronym: 'PASOC', name: 'Partido de Acción Socialista', color: '#e11d48' },
+  oiv: { acronym: 'OIV', name: 'Organización Independiente Valenciana', color: '#2563eb' },
+  pl: { acronym: 'PL', name: 'Partido Liberal', color: '#2563eb' },
+  ppc: { acronym: 'PPC', name: 'Partido del País Canario', color: '#ca8a04' },
+  cut: { acronym: 'CUT', name: 'Candidatura Unitaria de Trabajadores', color: '#15803d' },
+  pcar: { acronym: 'PCAR', name: 'Partido Carlista', color: '#991b1b' },
+  'p-carlista': { acronym: 'P. Carlista', name: 'Partido Carlista', color: '#991b1b' },
+  arde: { acronym: 'ARDE', name: 'Acción Republicana Democrática Española', color: '#7c3aed' },
+  pdl: { acronym: 'PDL', name: 'Partido Demócrata Liberal', color: '#4d5a8e' },
+  'psa-pa': { acronym: 'PSA-PA', name: 'Partido Socialista de Andalucía - Partido Andaluz', color: '#16a34a' },
+  'cg-ciga': { acronym: 'CG-CIGA', name: 'Coalición Galega - CIGA', color: '#3282a8' },
+  ac: { acronym: 'AC', name: 'Asamblea Canaria', color: '#c8102e' },
+  'p-canton': { acronym: 'P. Cantonal', name: 'Partido Cantonal', color: '#b91c1c' },
+  pecan: { acronym: 'PECAN', name: 'Partido Ecologista de Canarias', color: '#16a34a' },
+  pnpv: { acronym: 'PNPV', name: 'Partit Nacionalista del País Valencià', color: '#f0861e' },
+  psan: { acronym: 'PSAN', name: "Partit Socialista d'Alliberament Nacional", color: '#dc2626' },
+  'fejons-a': { acronym: 'FE-JONS (A)', name: 'Falange Española de las JONS (Auténtica)', color: '#1f2937' },
+  esei: { acronym: 'ESEI', name: 'Euskal Sozialistak Elkartzeko Indarra', color: '#15803d' },
+  'pce-indep': { acronym: 'PCE Indep.', name: 'PCE Independientes', color: '#b91c1c' },
+  iua: { acronym: 'IUA', name: 'Izquierda Unida de Aragón', color: '#a91e22' },
+  pre: { acronym: 'PRE', name: 'Partido Regionalista Español', color: '#0369a1' },
+  'bae-pre': { acronym: 'BAE-PRE', name: 'Bloque Agrario Español - Partido Ruralista Español', color: '#4d7c0f' },
+  bare: { acronym: 'BARE', name: 'Bloque Agrario Regional Español', color: '#4d7c0f' },
+  'psa-psda': { acronym: 'PSA-PSDA', name: 'Partido Socialista de Aragón - PSDA', color: '#dc2626' },
 };
 
 const canonicalId = canonicalPartyId;
@@ -451,8 +489,8 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
           lightColor: program.lightColor,
         });
         const noResults = !hasArchiveResults(electionId);
-        appearance = {
-          kind: election.kind,
+        const created: PartyAppearance = {
+          kind: election.kind as ArchivePartyKind,
           ym: key.split(':')[1],
           year,
           date: election.date,
@@ -466,7 +504,8 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
           measureCount: 0,
           hasProgram: false,
         };
-        rec.appearances.set(key, appearance);
+        appearance = created;
+        rec.appearances.set(key, created);
       }
       const routes = routesFor(electionId);
       appearance.hasProgram = true;
@@ -505,12 +544,17 @@ export function allUnifiedParties(): { parties: UnifiedParty[]; years: number[] 
     const hasProgram = appearances.some((a) => a.hasProgram);
     const peakShare = Math.max(0, ...appearances.map((a) => a.share));
 
+    const color =
+      isPlaceholderColor(rec.color) && hasSeats && kinds.every((k) => k === 'municipales')
+        ? '#64748b'
+        : rec.color;
+
     const party: UnifiedParty = {
       id: rec.id,
       aliases: [...rec.aliases],
       acronym: rec.acronym,
       name: rec.name,
-      color: rec.color,
+      color,
       lightColor: rec.lightColor,
       region: rec.region,
       profileHref: `/partidos/${rec.id}/`,
