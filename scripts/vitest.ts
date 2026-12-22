@@ -8,8 +8,14 @@
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { dev } from 'astro';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..').replace(/^[a-z]:/, (drive) => drive.toUpperCase());
+// Vitest reads the content store of the dev server (`.astro/data-store.json`), which `astro sync` and
+// `astro build` do not write: without this, a fresh checkout has empty collections («Unknown program»).
+const server = await dev({ root, logLevel: 'error' });
+await server.stop();
+
 const result = spawnSync(process.execPath, [join(root, 'node_modules', 'vitest', 'vitest.mjs'), ...process.argv.slice(2)], {
   cwd: root,
   stdio: 'inherit',

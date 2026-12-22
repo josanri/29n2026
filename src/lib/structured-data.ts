@@ -95,6 +95,12 @@ export function jsonLdText(data: Record<string, unknown>): string {
 /** The license of the data of the Ministerio del Interior (Infoelectoral), as its legal notice says. */
 export const INFOELECTORAL_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
 
+/** The Congreso de los Diputados has no standard license: its legal notice states its own conditions of reuse. */
+export const CONGRESO_LICENSE = 'https://www.congreso.es/es/cem/aviso-legal';
+
+/** The conditions of reuse of the documents of the BOE, in its legal notice. They are not a Creative Commons license. */
+export const BOE_LICENSE = 'https://www.boe.es/informacion/aviso_legal';
+
 export interface ResultsDatasetInput {
   /** «Resultados de las elecciones generales del 23 de julio de 2023». */
   name: string;
