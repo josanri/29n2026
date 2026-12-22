@@ -50,6 +50,16 @@ const rows = [
   { label: 'NO', votes: entry.no, share: entry.noShare, color: 'var(--color-answer-no)', text: 'var(--color-on-answer)' },
   { label: 'En blanco', votes: entry.blank, share: entry.blankShare, color: 'var(--color-answer-neutral)', text: 'var(--color-fixed-dark)' },
 ];
+const abstention = Math.max(0, entry.census - entry.voters);
+const abstentionShare = Math.max(0, 100 - entry.turnout);
+const nullShare = entry.voters > 0 ? (entry.nullVotes / entry.voters) * 100 : 0;
+const yesCensusShare = entry.census > 0 ? (entry.yes / entry.census) * 100 : 0;
+const byYesShare = [...entry.provinces].sort((a, b) => b.yesShare - a.yesShare);
+const byTurnout = [...entry.provinces].sort((a, b) => b.turnout - a.turnout);
+const highestYes = byYesShare[0];
+const lowestYes = byYesShare[byYesShare.length - 1];
+const highestTurnout = byTurnout[0];
+const lowestTurnout = byTurnout[byTurnout.length - 1];
 
 // Map focused on the territory of the community.
 const territory = TERRITORY_BY_SLUG.get(entry.communitySlug);
@@ -213,60 +223,140 @@ const viewBox = (() => {
     )}
 
     <div class:list={['grid', { 'grid--mesa': hasOsmMap }]}>
-      <section class="card" aria-label="Reparto de votos">
-        <h2 class="card__title">Reparto sobre voto válido</h2>
-        <div
-          class="bar"
-          role="img"
-          aria-label={rows.map((r) => `${r.label} ${decimal(r.share)} %`).join(', ')}
-        >
-          {rows.filter((r) => r.share > 0).map((r) => (
-            <span
-              style={`flex:${r.share};background:${r.color};color:${r.text}`}
-              title={`${r.label}: ${decimal(r.share)} % (${formatNumber(r.votes)} votos)`}
+      <div class="summary-col">
+        <section class="card" aria-label="Reparto de votos">
+          <div class="card__head">
+            <h2 class="card__title">Reparto sobre voto válido</h2>
+            <span class="card__meta">{formatNumber(entry.valid)} válidos</span>
+          </div>
+          <div class="bar-block" data-md-omit>
+            <div
+              class="bar"
+              role="img"
+              aria-label={rows.map((r) => `${r.label} ${decimal(r.share)} %`).join(', ')}
             >
-              {r.share >= 8 ? `${r.label} ${decimal(r.share)} %` : ''}
-            </span>
-          ))}
-          <i class="bar__majority" aria-hidden="true"></i>
-        </div>
+              {rows.filter((r) => r.share > 0).map((r) => (
+                <span
+                  style={`flex:${r.share};background:${r.color};color:${r.text}`}
+                  title={`${r.label}: ${decimal(r.share)} % (${formatNumber(r.votes)} votos)`}
+                >
+                  {r.share >= 8 ? `${r.label} ${decimal(r.share)} %` : ''}
+                </span>
+              ))}
+              <i class="bar__majority" aria-hidden="true"></i>
+            </div>
+            <span class="bar-block__mark" aria-hidden="true">Mayoría (50 %)</span>
+          </div>
 
-        <table class="votes">
-          <thead>
-            <tr><th>Opción</th><th>Votos</th><th>% válido</th></tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr>
-                <th scope="row"><i style={`background:${r.color}`} aria-hidden="true"></i>{r.label}</th>
-                <td>{formatNumber(r.votes)}</td>
-                <td>{decimal(r.share)} %</td>
+          <table class="votes">
+            <thead>
+              <tr><th>Opción</th><th>Votos</th><th>% válido</th></tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <th scope="row"><i style={`background:${r.color}`} aria-hidden="true"></i>{r.label}</th>
+                  <td>{formatNumber(r.votes)}</td>
+                  <td>{decimal(r.share)} %</td>
+                </tr>
+              ))}
+              <tr class="votes__aside">
+                <th scope="row">Votos nulos</th>
+                <td>{formatNumber(entry.nullVotes)}</td>
+                <td>{decimal(nullShare)} % <small>s/ vot.</small></td>
               </tr>
-            ))}
-            <tr class="votes__aside">
-              <th scope="row">Votos nulos</th>
-              <td>{formatNumber(entry.nullVotes)}</td>
-              <td></td>
-            </tr>
-          </tbody>
-        </table>
+            </tbody>
+          </table>
 
-        {entry.note && <p class="note">{entry.note}</p>}
-      </section>
+          {entry.note && <p class="note">{entry.note}</p>}
+        </section>
+
+        <section class="card" aria-label="Participación y censo">
+          <div class="card__head">
+            <h2 class="card__title">Participación sobre el censo</h2>
+            <span class="card__meta">{formatNumber(entry.census)} electores</span>
+          </div>
+          <div
+            class="bar bar--census"
+            role="img"
+            aria-label={`Participación ${decimal(entry.turnout)} %, Abstención ${decimal(abstentionShare)} %`}
+            data-md-omit
+          >
+            <span
+              class="bar__turnout"
+              style={`flex:${entry.turnout}`}
+              title={`Participación: ${decimal(entry.turnout)} % (${formatNumber(entry.voters)} votantes)`}
+            >
+              {entry.turnout >= 18 ? `Votaron ${decimal(entry.turnout)} %` : ''}
+            </span>
+            <span
+              class="bar__abstention"
+              style={`flex:${abstentionShare}`}
+              title={`Abstención: ${decimal(abstentionShare)} % (${formatNumber(abstention)} personas)`}
+            >
+              {abstentionShare >= 18 ? `Abstención ${decimal(abstentionShare)} %` : ''}
+            </span>
+          </div>
+
+          <table class="votes votes--compact">
+            <tbody>
+              <tr>
+                <th scope="row"><i class="swatch--ink" aria-hidden="true"></i>Participación</th>
+                <td>{formatNumber(entry.voters)}</td>
+                <td>{decimal(entry.turnout)} %</td>
+              </tr>
+              <tr>
+                <th scope="row"><i class="swatch--neutral" aria-hidden="true"></i>Abstención</th>
+                <td>{formatNumber(abstention)}</td>
+                <td>{decimal(abstentionShare)} %</td>
+              </tr>
+              <tr>
+                <th scope="row"><i style="background:var(--color-answer-yes)" aria-hidden="true"></i>SÍ sobre el censo</th>
+                <td>{formatNumber(entry.yes)}</td>
+                <td>{decimal(yesCensusShare)} %</td>
+              </tr>
+            </tbody>
+          </table>
+
+          {entry.provinces.length > 1 && highestYes && lowestYes && highestTurnout && lowestTurnout && (
+            <dl class="extremes" aria-label="Extremos provinciales">
+              <div class="extreme">
+                <dt>Mayor apoyo al SÍ</dt>
+                <dd><strong>{highestYes.name}</strong> <span>{decimal(highestYes.yesShare)} %</span></dd>
+              </div>
+              <div class="extreme">
+                <dt>Menor apoyo al SÍ</dt>
+                <dd><strong>{lowestYes.name}</strong> <span>{decimal(lowestYes.yesShare)} %</span></dd>
+              </div>
+              <div class="extreme">
+                <dt>Mayor participación</dt>
+                <dd><strong>{highestTurnout.name}</strong> <span>{decimal(highestTurnout.turnout)} %</span></dd>
+              </div>
+              <div class="extreme">
+                <dt>Menor participación</dt>
+                <dd><strong>{lowestTurnout.name}</strong> <span>{decimal(lowestTurnout.turnout)} %</span></dd>
+              </div>
+            </dl>
+          )}
+        </section>
+      </div>
 
       {provinces.length > 0 && (
         <section
           class:list={['card', 'card--map', { 'map-panel': hasOsmMap }]}
           aria-label={`Mapa de ${entry.communityName}`}
           data-ref-map-root
+          data-md-omit={hasMesaMap && mesa?.sourceUrl ? undefined : ''}
         >
           <div class="card__head">
             <h2 class="card__title">{entry.communityName}</h2>
-            {hasMesaMap && isPartialMesa && (
+            {hasMesaMap && isPartialMesa ? (
               <div class="map-switch" role="group" aria-label="Vista del mapa" data-map-switch>
                 <button type="button" class="map-switch__btn" data-map-view="svg" aria-pressed="true">Provincial</button>
                 <button type="button" class="map-switch__btn" data-map-view="mesa" aria-pressed="false">Por mesa (incompleto)</button>
               </div>
+            ) : (
+              <span class="card__meta">{provinces.length} {provinces.length === 1 ? 'provincia' : 'provincias'}</span>
             )}
           </div>
           {hasMesaMap && isPartialMesa && (
@@ -285,7 +375,7 @@ const viewBox = (() => {
               hasFallback
             />
           ) : null}
-          <div data-osm-fallback>
+          <div data-osm-fallback data-md-omit>
             <p class="map-status" data-ref-map-status aria-live="polite">
               Señala o pulsa una provincia para ver su resultado.
             </p>
@@ -331,7 +421,10 @@ const viewBox = (() => {
 
     {entry.provinces.length > 0 && (
       <section class="card prov-card" aria-labelledby="por-provincia">
-        <h2 class="card__title" id="por-provincia">Resultados por provincia ({entry.provinces.length})</h2>
+        <div class="card__head">
+          <h2 class="card__title" id="por-provincia">Resultados por provincia</h2>
+          <span class="card__meta">{entry.provinces.length} {entry.provinces.length === 1 ? 'provincia' : 'provincias'}</span>
+        </div>
         <div class="table-wrap">
           <table class="votes prov-table">
             <thead>
@@ -360,6 +453,19 @@ const viewBox = (() => {
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total {entry.communityName}</th>
+                <td>{decimal(entry.turnout)} %</td>
+                <td class="cell-yes">{decimal(entry.yesShare)} %</td>
+                <td>{decimal(entry.noShare)} %</td>
+                {entry.censusMajorityRequired && (
+                  <td class={yesCensusShare >= 50 ? 'cell-yes' : 'cell-no'}>{decimal(yesCensusShare)} %</td>
+                )}
+                <td>{formatNumber(entry.blank)}</td>
+                <td>{formatNumber(entry.voters)}</td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </section>
@@ -420,46 +526,159 @@ const viewBox = (() => {
 </script>
 
 <style>
-  .arch-hero { padding: var(--space-6) 0; border-bottom: 3px solid var(--color-ink); background: var(--color-paper); }
-  .arch-hero__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
-  .arch-hero__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .arch-back { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-sm); font-weight: 700; text-decoration: none; color: var(--color-ink); }
-  .arch-hero__date { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-muted); }
-  .arch-hero__answer { max-width: 60ch; margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: 700; }
-  .arch-hero__question { margin: 0 0 var(--space-5); max-width: 60ch; }
-  .arch-hero__question span { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); margin-right: var(--space-2); }
+  .arch-hero {
+    padding: 32px 0 36px;
+    border-bottom: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .arch-hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .arch-hero__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .arch-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    margin-left: -6px;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .arch-back:hover,
+  .arch-back:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
+  .arch-hero__date { margin: 8px 0 12px; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .arch-hero__answer { max-width: 64ch; margin: 0 0 16px; font-size: var(--text-lg); font-weight: 600; line-height: 1.4; }
+  .arch-hero__question {
+    margin: 0 0 24px;
+    max-width: 68ch;
+    padding: 10px 14px;
+    border-left: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    line-height: 1.45;
+  }
+  .arch-hero__question span {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-muted);
+    margin-right: 8px;
+  }
 
-  .kpis { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-3); }
-  .kpi { border-top: 3px solid var(--color-ink); background: var(--color-surface); padding: var(--space-3); }
-  .kpi--winner { border-top-color: var(--color-answer-yes); }
-  .kpi dt { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); }
-  .kpi dd { margin: var(--space-1) 0 0; font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  /* Shared-border editorial KPI strip (matches RegionalResultPage). */
+  .kpis {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    border-top: var(--border-thick) solid var(--color-ink);
+    border-left: var(--border-fine) solid var(--color-ink);
+  }
+  .kpi {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+    padding: 12px 16px;
+    border-right: var(--border-fine) solid var(--color-ink);
+    border-bottom: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+  }
+  .kpi--winner { box-shadow: inset 0 4px 0 0 var(--color-answer-yes); }
+  .kpi dt { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); }
+  .kpi dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+    font-weight: 900;
+    line-height: 0.95;
+    font-variant-numeric: tabular-nums;
+  }
 
   .res-source { margin: var(--space-6) 0 var(--space-3); font-size: var(--text-sm); color: var(--color-ink-muted); max-width: 72ch; }
   .res-source a { color: var(--color-ink); font-weight: 700; }
-  .arch-body { padding-top: var(--space-6); padding-bottom: var(--space-8); }
-  .year-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-rule); }
-  .year-strip__label { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); margin-right: var(--space-1); }
+  .arch-body { padding-top: 28px; padding-bottom: 48px; }
+  .year-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .year-strip__label { font-size: var(--text-xs); font-weight: 800; color: var(--color-ink-muted); }
   .year-strip__list { display: flex; flex-wrap: wrap; gap: 6px; }
-  .year-chip { font-size: var(--text-sm); font-weight: 700; padding: 4px 10px; border: 1.5px solid var(--color-rule-strong); background: var(--color-paper); color: var(--color-ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+  .year-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: var(--border-fine) solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .year-chip:hover,
+  .year-chip:focus-visible { background: var(--color-highlight); color: var(--color-on-highlight); outline: none; }
   .year-chip.is-active { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
 
-  .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
   .grid--mesa { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
-  .card { border: var(--border-fine) solid var(--color-rule-strong); background: var(--color-surface); padding: var(--space-4); }
-  .card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
-  .card__head .card__title { margin: 0; }
-  .card__title { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--text-lg); }
-  .card--map svg { width: 100%; max-height: 320px; display: block; }
-  .card--map :global(.mesa-map__canvas) { height: clamp(340px, 48vh, 500px); }
+  .summary-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .card {
+    border: var(--border-thick) solid var(--color-ink);
+    background: var(--color-paper);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: var(--border-fine) solid var(--color-ink);
+    padding-bottom: 8px;
+  }
+  .card__title { margin: 0; font-family: var(--font-display); font-size: 1.5rem; line-height: 1; }
+  .card__meta { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+
+  .card--map :global(.mesa-map:not([hidden])) { flex: 1; display: flex; flex-direction: column; }
+  .card--map :global(.mesa-map__frame) { flex: 1; display: flex; flex-direction: column; min-height: 360px; }
+  .card--map :global(.mesa-map__canvas) { flex: 1; height: auto; min-height: 360px; }
+  .card--map [data-osm-fallback] { flex: 1; display: flex; flex-direction: column; }
+  .card--map svg { width: 100%; flex: 1; min-height: 280px; display: block; }
   .card--map path { stroke: var(--color-paper); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
   .ref-map__prov { cursor: pointer; }
   .ref-map__prov:hover path,
   .ref-map__prov:focus-visible path { stroke: var(--color-ink); stroke-width: 2.2; filter: brightness(0.92); }
   .ref-map__prov:focus { outline: none; }
   .map-status { margin: 0 0 var(--space-2); min-height: 1.4em; font-size: var(--text-xs); font-weight: 800; color: var(--color-ink); }
-  .map-partial-note { margin: 0 0 var(--space-3); font-size: var(--text-xs); color: var(--color-ink-muted); }
-  .map-key { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--color-rule); font-size: var(--text-xs); font-weight: 700; }
+  .map-partial-note { margin: 0; font-size: var(--text-xs); color: var(--color-ink-muted); }
+  .map-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: var(--border-fine) solid var(--color-ink);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
   .map-key span { display: inline-flex; align-items: center; gap: 6px; }
   .map-key i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--color-ink); }
   .map-switch { display: inline-flex; flex-wrap: wrap; border: var(--border-thick) solid var(--color-ink); background: var(--color-paper); }
@@ -476,32 +695,121 @@ const viewBox = (() => {
   .map-switch__btn[aria-pressed='true'] { background: var(--color-ink); color: var(--color-paper); }
   .map-switch__btn:not([aria-pressed='true']):hover { background: var(--color-highlight); color: var(--color-on-highlight); }
   .map-switch__btn:focus-visible { outline: 3px solid var(--color-highlight); outline-offset: -3px; }
-  .map-source { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+  .map-source { margin: 0; font-size: var(--text-sm); }
   .map-source a { font-weight: 700; color: var(--color-ink); }
-  .prov-card { margin-top: var(--space-5); }
+  .prov-card { margin-top: 24px; }
   .table-wrap { overflow-x: auto; }
   .cell-yes { font-weight: 800; }
   .cell-no { font-weight: 800; background: var(--color-answer-no-soft); color: var(--color-fixed-dark); }
 
-  .bar { position: relative; display: flex; height: 44px; margin-bottom: var(--space-4); overflow: hidden; }
-  .bar span { display: flex; align-items: center; justify-content: center; font-size: var(--text-xs); font-weight: 800; white-space: nowrap; overflow: hidden; }
+  .bar-block { display: flex; flex-direction: column; gap: 4px; }
+  .bar-block__mark {
+    align-self: center;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    height: 44px;
+    border: var(--border-fine) solid var(--color-ink);
+    overflow: hidden;
+  }
+  .bar span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    font-size: var(--text-xs);
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    font-variant-numeric: tabular-nums;
+  }
   .bar__majority { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--color-ink); }
+  .bar--census { height: 34px; }
+  .bar__turnout { background: var(--color-ink); color: var(--color-paper); }
+  .bar__abstention { background: var(--color-answer-neutral); color: var(--color-fixed-dark); }
 
   .votes { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .votes th, .votes td { padding: var(--space-2) var(--space-2); text-align: right; border-bottom: 1px solid var(--color-rule); }
+  .votes th,
+  .votes td {
+    padding: 9px 8px;
+    text-align: right;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 22%, var(--color-paper));
+  }
   .votes th:first-child { text-align: left; font-weight: 700; }
-  .votes thead th { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); }
-  .votes i { display: inline-block; width: 10px; height: 10px; margin-right: var(--space-2); }
-  .votes__aside th, .votes__aside td { color: var(--color-ink-muted); }
-  .note { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+  .votes thead th {
+    font-size: var(--text-xs);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-ink-muted);
+    border-bottom: var(--border-fine) solid var(--color-ink);
+  }
+  .votes tbody tr:last-child th,
+  .votes tbody tr:last-child td { border-bottom: 0; }
+  .votes tfoot th,
+  .votes tfoot td {
+    font-weight: 800;
+    border-top: var(--border-fine) solid var(--color-ink);
+    border-bottom: 0;
+  }
+  .votes i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--color-ink);
+    margin-right: 8px;
+    vertical-align: -1px;
+  }
+  .swatch--ink { background: var(--color-ink); }
+  .swatch--neutral { background: var(--color-answer-neutral); }
+  .votes__aside th,
+  .votes__aside td { color: var(--color-ink-muted); }
+  .votes__aside small { font-size: 0.85em; font-weight: 600; }
+  .prov-table tbody tr:hover { background: color-mix(in srgb, var(--color-ink) 5%, var(--color-paper)); }
+
+  .extremes {
+    margin: 0;
+    padding-top: 12px;
+    border-top: var(--border-fine) solid var(--color-ink);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+  .extreme dt { font-size: var(--text-xs); font-weight: 700; color: var(--color-ink-muted); }
+  .extreme dd {
+    margin: 2px 0 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .extreme dd span { font-weight: 800; }
+
+  .note {
+    margin: 0;
+    padding-top: 12px;
+    border-top: var(--border-fine) solid var(--color-ink);
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
 
   .res-back { display: flex; gap: var(--space-4); margin-top: var(--space-6); }
   .res-back a { font-weight: 700; text-decoration: none; }
 
   @media (max-width: 960px) {
     .grid--mesa { grid-template-columns: minmax(0, 1fr); }
+    .card--map :global(.mesa-map__frame) { min-height: 0; }
+    .card--map :global(.mesa-map__canvas) { flex: none; height: clamp(320px, 50vh, 460px); min-height: 0; }
   }
   @media (max-width: 720px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
+    .extremes { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

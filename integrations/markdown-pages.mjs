@@ -82,10 +82,16 @@ export function makeConverter(site) {
     replacement: () => '',
   });
   // What an agent cannot read or use: pictures, scripts, controls, dialogs and what the page hides.
-  converter.remove(/** @type {any} */ (['script', 'style', 'svg', 'canvas', 'iframe', 'noscript', 'template', 'dialog', 'button', 'input', 'select', 'textarea', 'img']));
-  converter.remove((node) => node.hasAttribute('hidden') || node.getAttribute('aria-hidden') === 'true');
-  // A list item with no text: the dots of a chart, the marks of a legend.
-  converter.remove((node) => node.nodeName === 'LI' && !node.textContent?.trim());
+  // Keep button text inside table cells (e.g. province drill-down buttons or sortable headers) so table labels stay intact.
+  const insideTableCell = (/** @type {Node} */ node) => {
+    for (let parent = node.parentNode; parent; parent = parent.parentNode) {
+      if (parent.nodeName === 'TD' || parent.nodeName === 'TH') return true;
+      if (parent.nodeName === 'TABLE') return false;
+    }
+    return false;
+  };
+  converter.remove(/** @type {any} */ (['script', 'style', 'svg', 'canvas', 'iframe', 'noscript', 'template', 'dialog', 'input', 'select', 'textarea', 'img']));
+  converter.remove((node) => node.nodeName === 'BUTTON' && !insideTableCell(node));
   // Links are absolute: an agent reads the file out of the site. A link to the page itself keeps only its text.
   converter.addRule('absolute-links', {
     filter: 'a',
@@ -96,6 +102,15 @@ export function makeConverter(site) {
       if (!href || href.startsWith('#') || href.startsWith('javascript:')) return text;
       return `[${text}](${new URL(href, site).href})`;
     },
+  });
+  // Added last via `addRule` so it unshifts to the front and beats built-in rules like `<p>`, `<li>`, `<a>`, and `<h1>`–`<h6>`.
+  converter.addRule('omit-hidden', {
+    filter: (node) =>
+      node.hasAttribute('hidden') ||
+      node.getAttribute('aria-hidden') === 'true' ||
+      node.hasAttribute('data-md-omit') ||
+      (node.nodeName === 'LI' && !node.textContent?.trim()),
+    replacement: () => '',
   });
   return converter;
 }

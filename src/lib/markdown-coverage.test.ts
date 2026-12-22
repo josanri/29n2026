@@ -74,4 +74,51 @@ describe('index.md coverage for all valid URLs', () => {
     const noMain = html.replace('<main><h1>Resultados</h1><p>Contenido.</p></main>', '<div>Sin main</div>');
     expect(htmlToMarkdown(noMain, converter)).toBe('missing-main');
   });
+
+  it('htmlToMarkdown keeps button labels inside table cells while removing standalone buttons', () => {
+    const converter = makeConverter(new URL('https://electosfera.es'));
+    const html = [
+      '<!doctype html><html><head>',
+      '<title>Referéndum | Electosfera</title>',
+      '<meta name="description" content="Resultados por provincia.">',
+      '<link rel="canonical" href="https://electosfera.es/2005/referendum/resultados/">',
+      '<link rel="alternate" type="text/markdown" href="/2005/referendum/resultados/index.md">',
+      '</head><body><main>',
+      '<button type="button">Volver a España</button>',
+      '<table><thead><tr><th><button type="button">Provincia</button></th><th>SÍ</th></tr></thead>',
+      '<tbody><tr><td><button type="button" class="prov-btn">Álava</button></td><td>66,3 %</td></tr></tbody></table>',
+      '</main></body></html>',
+    ].join('');
+
+    const md = htmlToMarkdown(html, converter);
+    expect(md).not.toContain('Volver a España');
+    expect(md).toContain('| Provincia | SÍ |');
+    expect(md).toContain('| Álava | 66,3 % |');
+  });
+
+  it('htmlToMarkdown omits hidden and data-md-omit elements including paragraphs and links', () => {
+    const converter = makeConverter(new URL('https://electosfera.es'));
+    const html = [
+      '<!doctype html><html><head>',
+      '<title>Referéndum | Electosfera</title>',
+      '<meta name="description" content="Resultados.">',
+      '<link rel="canonical" href="https://electosfera.es/2007/referendum-autonomico/andalucia/resultados/">',
+      '<link rel="alternate" type="text/markdown" href="/2007/referendum-autonomico/andalucia/resultados/index.md">',
+      '</head><body><main>',
+      '<h1>Referéndum</h1>',
+      '<p hidden>El mapa por mesa no se ha podido cargar: ves el mapa sencillo.</p>',
+      '<p data-md-omit>Pulsa una provincia para ver los resultados por municipio.</p>',
+      '<section data-md-omit><h2>Andalucía</h2><p>Señala o pulsa una provincia.</p></section>',
+      '<p>Resumen oficial.</p>',
+      '</main></body></html>',
+    ].join('');
+
+    const md = htmlToMarkdown(html, converter);
+    expect(md).toContain('# Referéndum');
+    expect(md).toContain('Resumen oficial.');
+    expect(md).not.toContain('El mapa por mesa');
+    expect(md).not.toContain('Pulsa una provincia');
+    expect(md).not.toContain('Andalucía');
+    expect(md).not.toContain('Señala o pulsa');
+  });
 });

@@ -731,7 +731,7 @@ const programs = isLocalProgramElection(programElectionId)
               <button type="button" class="map-switch__btn" data-map-view="mesa" aria-pressed="false">Por mesa (solo Euskadi y Cataluña)</button>
             </div>
           )}
-          <p class="arch-map-status" data-arch-map-status data-osm-fallback aria-live="polite">
+          <p class="arch-map-status" data-arch-map-status data-osm-fallback data-md-omit aria-live="polite">
             {hasMunicipalData ? 'Pulsa una provincia para ver los resultados por municipio.' : ''}
           </p>
         </div>
@@ -746,7 +746,7 @@ const programs = isLocalProgramElection(programElectionId)
               <MesaMap electionId={regionalMesaId} regionalBounds={[-3.67, 40.45, 3.42, 43.59]} hasFallback deferred />
             </>
           )}
-          <div data-arch-spain-view data-osm-fallback>
+          <div data-arch-spain-view data-osm-fallback data-md-omit>
             <svg
               class="arch-map"
               viewBox={`0 0 ${geography.width} ${geography.height}`}
@@ -839,6 +839,7 @@ const programs = isLocalProgramElection(programElectionId)
         aria-labelledby="mapa-participacion"
         data-arch-map-root
         data-map-mode="turnout"
+        data-md-omit
         data-kind={kind}
         data-year={year}
         data-ym={ym}
