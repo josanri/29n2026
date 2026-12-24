@@ -86,9 +86,15 @@ interface AstroCids {
   button: string;
 }
 
-function extractCids(templateHtml: string): AstroCids {
+const cidsCache = new Map<string, AstroCids>();
+
+function extractCids(templateHtml: string, cacheKey?: string): AstroCids {
+  if (cacheKey) {
+    const cached = cidsCache.get(cacheKey);
+    if (cached) return cached;
+  }
   const pick = (pattern: RegExp) => templateHtml.match(pattern)?.[1] ?? '';
-  return {
+  const cids: AstroCids = {
     page: pick(/<section class="measure-page"[^>]*\s(data-astro-cid-[a-z0-9]+)/),
     card: pick(/<article class="measure-card"[^>]*\s(data-astro-cid-[a-z0-9]+)/),
     chip: pick(/<span class="block-chip"[^>]*\s(data-astro-cid-[a-z0-9]+)/),
@@ -101,6 +107,8 @@ function extractCids(templateHtml: string): AstroCids {
       pick(/class="[^"]*\bbutton\b[^"]*"[^>]*\s(data-astro-cid-[a-z0-9]+)/) ||
       pick(/(data-astro-cid-[a-z0-9]+)="true"\s+class="[^"]*\bbutton\b/),
   };
+  if (cacheKey) cidsCache.set(cacheKey, cids);
+  return cids;
 }
 
 const attr = (cid: string) => (cid ? ` ${cid}` : '');
@@ -121,6 +129,7 @@ export function renderMeasureHtml(
   row: MeasureRow,
   origin: string,
   base: string,
+  cidCacheKey?: string,
 ): string {
   const [
     number,
@@ -146,7 +155,7 @@ export function renderMeasureHtml(
     shareImageAlt,
   ] = row;
 
-  const cids = extractCids(templateHtml);
+  const cids = extractCids(templateHtml, cidCacheKey);
   const pCid = attr(cids.page);
   const cCid = attr(cids.card);
   const chCid = attr(cids.chip);

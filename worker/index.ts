@@ -109,7 +109,14 @@ async function serveMeasureHtml(request: Request, env: Env, base: string, party:
   if (!dataRes.ok || !templateRes.ok) return env.ASSETS.fetch(request);
   const parsed = parseMeasureData(await dataRes.text(), number);
   if (!parsed) return env.ASSETS.fetch(request);
-  const html = renderMeasureHtml(await templateRes.text(), parsed.header, parsed.row, new URL(request.url).origin, base);
+  const html = renderMeasureHtml(
+    await templateRes.text(),
+    parsed.header,
+    parsed.row,
+    new URL(request.url).origin,
+    base,
+    `${base}:${party}`,
+  );
   return new Response(html, {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
