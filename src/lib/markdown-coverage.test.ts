@@ -121,4 +121,29 @@ describe('index.md coverage for all valid URLs', () => {
     expect(md).not.toContain('Andalucía');
     expect(md).not.toContain('Señala o pulsa');
   });
+
+  it('htmlToMarkdown converts summary tables with thead and row headers into Markdown tables', () => {
+    const converter = makeConverter(new URL('https://electosfera.es'));
+    const html = [
+      '<!doctype html><html><head>',
+      '<title>Referéndum | Electosfera</title>',
+      '<meta name="description" content="Resultados.">',
+      '<link rel="canonical" href="https://electosfera.es/2006/referendum-autonomico/cataluna/resultados/">',
+      '<link rel="alternate" type="text/markdown" href="/2006/referendum-autonomico/cataluna/resultados/index.md">',
+      '</head><body><main>',
+      '<h2>Participación sobre el censo</h2>',
+      '<table><thead><tr><th>Concepto</th><th>Electores</th><th>% censo</th></tr></thead>',
+      '<tbody><tr><th scope="row"><i aria-hidden="true"></i>Participación</th><td>2.594.167</td><td>48,85 %</td></tr>',
+      '<tr><th scope="row"><i aria-hidden="true"></i>Abstención</th><td>2.715.936</td><td>51,15 %</td></tr>',
+      '<tr><th scope="row"><i aria-hidden="true"></i>SÍ sobre el censo</th><td>1.899.897</td><td>35,78 %</td></tr></tbody></table>',
+      '</main></body></html>',
+    ].join('');
+
+    const md = htmlToMarkdown(html, converter);
+    expect(md).not.toContain('<table');
+    expect(md).toContain('| Concepto | Electores | % censo |');
+    expect(md).toContain('| Participación | 2.594.167 | 48,85 % |');
+    expect(md).toContain('| Abstención | 2.715.936 | 51,15 % |');
+    expect(md).toContain('| SÍ sobre el censo | 1.899.897 | 35,78 % |');
+  });
 });

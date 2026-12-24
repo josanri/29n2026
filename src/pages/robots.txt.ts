@@ -6,10 +6,13 @@ import { routes } from '@/lib/routes';
 const CRAWLER_RULES = [
   'User-agent: ElevenlabsCrawler',
   'User-agent: MJ12bot',
+  'User-agent: SemrushBot',
   'Disallow: /',
   '',
   'User-agent: meta-webindexer',
   'User-agent: Amzn-SearchBot',
+  'User-agent: MirendilBot',
+  'User-agent: ShapBot',
   'Disallow: /*/municipales/',
   'Allow: /*/municipales/$',
   'Allow: /*/municipales/index.md',
