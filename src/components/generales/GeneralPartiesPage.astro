@@ -7,6 +7,7 @@ import Tag from '@/components/ui/Tag.astro';
 import { announcedMeasures, publishedFirst } from '@/lib/programs';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { getGeneralElection } from '@/lib/general-election';
+import { measureNoun } from '@/lib/format';
 
 interface Props {
   electionId?: string;
@@ -23,7 +24,11 @@ const regions = regionalRegions.map((name) => ({
   parties: publishedFirst(regionalProgramsIn(name)),
 }));
 const programLabel = (party: (typeof national)[number]) => {
-  if (party.hasProgram) return `${announcedMeasures(party).length} medidas`;
+  if (party.hasProgram) {
+    const count = announcedMeasures(party).length;
+    return `${count} ${measureNoun(party, count)}`;
+  }
+  if (ctx.relations.jointListMembers(party)?.ownList) return 'Programas de los partidos de la lista';
   return party.hasDocument ? 'Programa en PDF' : 'Sin programa analizado';
 };
 ---

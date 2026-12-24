@@ -86,10 +86,12 @@ export const partyTitleNames = (program: Program) => [...new Set([partyLabel(pro
  */
 export const partyPageTitle = (program: Program): string[] => {
   const what = program.hasProgram || program.hasDocument ? 'programa electoral' : 'candidaturas';
-  return partyTitleNames(program).map((name) => `${name}: ${what}`);
+  const titles = partyTitleNames(program).map((name) => `${name}: ${what}`);
+  return program.seo ? [program.seo.title, ...titles] : titles;
 };
 
 export const partyPageDescription = (program: Program, info: ElectionInfo = defaultElection) => {
+  if (program.seo) return fitDescription([program.seo.description]);
   const names = partyTitleNames(program);
   if (!program.hasProgram) {
     if (program.hasDocument) {
@@ -102,10 +104,11 @@ export const partyPageDescription = (program: Program, info: ElectionInfo = defa
     ]);
   }
   const what = allOf(program, announcedMeasures(program).length);
+  const text = program.hasMeasureSummaries ? 'sus resúmenes' : 'el texto original';
   return fitDescription([
-    ...names.map((name) => `${name}, ${electionText(info)}: ${what} de su programa, por categoría, con sus cifras, sus plazos y el texto original.`),
-    ...names.map((name) => `${name}, ${electionText(info)}: ${what} de su programa, por categoría y con el texto original.`),
-    ...names.map((name) => `${name}, ${info.shortName}: ${what} de su programa, por categoría y con el texto original.`),
+    ...names.map((name) => `${name}, ${electionText(info)}: ${what} de su programa, por categoría, con sus cifras, sus plazos y ${text}.`),
+    ...names.map((name) => `${name}, ${electionText(info)}: ${what} de su programa, por categoría y con ${text}.`),
+    ...names.map((name) => `${name}, ${info.shortName}: ${what} de su programa, por categoría y con ${text}.`),
   ]);
 };
 
@@ -120,10 +123,11 @@ export const measuresPageDescription = (program: Program, info: ElectionInfo = d
     );
   }
   const what = allOf(program, announcedMeasures(program).length);
+  const text = program.hasMeasureSummaries ? 'sus resúmenes' : 'el texto original';
   return fitDescription(
     partyTitleNames(program).flatMap((name) => [
-      `${name}: ${what} de su programa para el ${info.shortName}, con el texto original y filtros por categoría, colectivo y palanca.`,
-      `${name}: ${what} de su programa para el ${info.shortName}, con el texto original y filtros.`,
+      `${name}: ${what} de su programa para el ${info.shortName}, con ${text} y filtros por categoría, colectivo y palanca.`,
+      `${name}: ${what} de su programa para el ${info.shortName}, con ${text} y filtros.`,
     ]),
   );
 };
@@ -132,10 +136,11 @@ export const blockPageDescription = (program: Program, block: Block, info: Elect
   const count = announcedMeasures(program).filter((measure) => measure.blockId === block.id).length;
   const noun = count === 1 ? program.measureUnit : program.measureUnitPlural;
   const title = sentenceCase(block.title);
+  const text = program.hasMeasureSummaries ? 'su resumen' : 'su texto original';
   return fitDescription([
-    `${partyLabel(program)}, bloque ${block.id} de su programa para el ${info.shortName}: ${title}. ${count} ${noun} con su texto original, su categoría y su página en el PDF.`,
-    ...partyTitleNames(program).map((name) => `${name}, bloque ${block.id} de su programa para el ${info.shortName}: ${title}. ${count} ${noun} con su texto original.`),
-    `${program.acronym}, bloque ${block.id} (${info.shortName}): ${title}. ${count} ${noun} con su texto original.`,
+    `${partyLabel(program)}, bloque ${block.id} de su programa para el ${info.shortName}: ${title}. ${count} ${noun} con ${text}, su categoría y su página en el PDF.`,
+    ...partyTitleNames(program).map((name) => `${name}, bloque ${block.id} de su programa para el ${info.shortName}: ${title}. ${count} ${noun} con ${text}.`),
+    `${program.acronym}, bloque ${block.id} (${info.shortName}): ${title}. ${count} ${noun} con ${text}.`,
   ]);
 };
 

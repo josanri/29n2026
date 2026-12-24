@@ -410,6 +410,7 @@ function historicalModules(id: HistoricalElectionId): HistoricalModules {
 /** The editorial key findings of a historical election, when it has them: src/data/<election>/analysis.json. */
 const ANALYSIS_FILES = import.meta.glob<{ keyFindingsByParty: Record<string, KeyFinding[]> }>('/src/data/**/generales/analysis.json', { eager: true });
 const DOWNLOAD_NAME_FILES = import.meta.glob<{ downloadFileNames: Record<string, string> }>('/src/data/**/generales/download-names.ts', { eager: true });
+const RELATION_FILES = import.meta.glob<unknown>('/src/data/**/generales/relaciones.json', { eager: true, import: 'default' });
 
 /** The programs of a historical election, read from disk at build time and checked with the same schema. */
 function historicalPrograms(id: HistoricalElectionId): Program[] {
@@ -480,7 +481,7 @@ function buildHistorical(id: HistoricalElectionId): GeneralElectionContext {
       return found;
     },
     presence: createPresence(m.presence, programs),
-    relations: createRelations({ relaciones: [] }, programs),
+    relations: createRelations(RELATION_FILES[`/src/data/${id}/relaciones.json`] ?? { relaciones: [] }, programs),
     sphere: buildSphereData(measures),
     congress: {
       seats: m.congress.CONGRESS_SEATS,

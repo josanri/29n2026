@@ -9,6 +9,7 @@ import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { getGeneralElection } from '@/lib/general-election';
 import RelatedParties from '@/components/party/RelatedParties.astro';
 import PartyHistoryLink from '@/components/party/PartyHistoryLink.astro';
+import MemberPrograms from '@/components/party/MemberPrograms.astro';
 
 interface Props {
   program: Program;
@@ -24,10 +25,10 @@ const list = ctx.relations.jointListMembers(program);
 <section class="container notice">
   <div class="notice__party">
     <Tag variant="party" size="lg" style={`--party-color:${program.color};--party-on-color:${readableTextColor(program.color)}`}>{program.acronym}</Tag>
-    <span class="notice__name">{program.partyName}</span>
+    {!list?.ownList && <span class="notice__name">{program.partyName}</span>}
     <span class="notice__elections"><PartyHistoryLink partyId={program.id} electionId={ctx.id} /></span>
   </div>
-  <h1 class="headline">{program.hasDocument ? program.programName : list ? 'Lista conjunta' : 'Programa aún no analizado'}</h1>
+  <h1 class="headline">{list?.ownList ? program.partyName : program.hasDocument ? program.programName : list ? 'Lista conjunta' : 'Programa aún no analizado'}</h1>
   {
     program.hasDocument ? (
       <>
@@ -41,11 +42,13 @@ const list = ctx.relations.jointListMembers(program);
           <p>Procedencia del documento · {program.sourceUrl ? <a href={program.sourceUrl}>{program.acknowledgement}</a> : program.acknowledgement}</p>
         )}
       </>
+    ) : list?.ownList ? (
+      <p>Consulta los programas que tenemos de los partidos de esta candidatura.</p>
     ) : list ? (
       <>
         <p>Se presenta en una candidatura conjunta y aquí no tiene un programa propio: consulta el de cada partido de la lista.</p>
         <p class="notice__members">
-          {list.ownList ? 'Partidos de la lista' : 'En coalición con'}:{' '}
+          En coalición con:{' '}
           {list.members.map((member, index) => (
             <>
               {index > 0 && ', '}
@@ -58,8 +61,11 @@ const list = ctx.relations.jointListMembers(program);
       <p>Todavía no hemos analizado el programa electoral de esta candidatura, aunque es posible que exista publicado en otra fuente.</p>
     )
   }
+  {!program.hasDocument && program.sourceUrl && program.acknowledgement && (
+    <p>Referencia de archivo · <a href={program.sourceUrl}>{program.acknowledgement}</a></p>
+  )}
   {program.notes.map((note) => <p class="notice__note">{note}</p>)}
-  <RelatedParties program={program} electionId={ctx.id} />
+  {list?.ownList ? <MemberPrograms program={program} electionId={ctx.id} /> : <RelatedParties program={program} electionId={ctx.id} />}
 </section>
 
 <style>

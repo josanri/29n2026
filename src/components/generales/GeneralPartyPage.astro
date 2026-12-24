@@ -9,6 +9,7 @@ import ResultsMap from '@/components/party/ResultsMap.astro';
 import UnpublishedNotice from '@/components/party/UnpublishedNotice.astro';
 import TranslationNotice from '@/components/party/TranslationNotice.astro';
 import RelatedParties from '@/components/party/RelatedParties.astro';
+import MemberPrograms from '@/components/party/MemberPrograms.astro';
 import PartyHistoryLink from '@/components/party/PartyHistoryLink.astro';
 import DocumentsDialog from '@/components/party/DocumentsDialog.astro';
 import Button from '@/components/ui/Button.astro';
@@ -170,7 +171,9 @@ const heroSentence = [
     : program.pageCount
       ? `${program.unofficialSource ? 'La copia del programa' : 'El programa oficial'} tiene ${program.pageCount} páginas${documentDate ? ` y es del ${documentDate}` : ''}.`
       : null,
-  `Aquí está dividido en ${allOf(program, total)}, ${eachOne} con su texto original.`,
+  program.hasMeasureSummaries
+    ? `El análisis recoge ${allOf(program, total)} en resúmenes editoriales.`
+    : `Aquí está dividido en ${allOf(program, total)}, ${eachOne} con su texto original.`,
 ]
   .filter(Boolean)
   .join(' ');
@@ -601,6 +604,7 @@ for (const figure of program.figures) {
             <Panel>
               <ResultsMap program={program} electionId={ctx.id} />
               <PresenceMap program={program} electionId={ctx.id} />
+              <MemberPrograms program={program} electionId={ctx.id} />
               <RelatedParties program={program} electionId={ctx.id} />
             </Panel>
             </>

@@ -1,0 +1,42 @@
+---
+import { getGeneralElection } from '@/lib/general-election';
+import { measureNoun } from '@/lib/format';
+import { announcedMeasures, publishedFirst, type Program } from '@/lib/programs';
+
+interface Props {
+  program: Program;
+  electionId: string;
+}
+
+const { program, electionId } = Astro.props;
+const { relations, routes } = getGeneralElection(electionId);
+const list = relations.jointListMembers(program);
+const members = list?.ownList ? publishedFirst(list.members) : [];
+---
+
+{members.length > 0 && (
+  <section class="member-programs" aria-labelledby="member-programs-title">
+    <h2 id="member-programs-title">Programas de los partidos de la lista</h2>
+    <ul>
+      {members.map((member) => {
+        const count = announcedMeasures(member).length;
+        return (
+          <li>
+            <a href={routes.party(member.id)}>{member.acronym} · {member.partyName}</a>
+            <small>{member.hasProgram ? `${count} ${measureNoun(member, count)}` : member.hasDocument ? 'Programa en PDF' : 'Sin programa archivado'}</small>
+            {!member.hasDocument && member.sourceUrl && member.acknowledgement && (
+              <small><a href={member.sourceUrl}>{member.acknowledgement}</a></small>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+<style>
+  .member-programs { margin-top: var(--space-5); }
+  .member-programs ul { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+  .member-programs li { border-left: var(--border-thick) solid var(--color-ink); padding-left: var(--space-3); }
+  .member-programs small { display: block; }
+</style>

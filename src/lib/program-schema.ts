@@ -116,6 +116,8 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       id: z.string(),
       partido: z.string(),
       siglas: z.string(),
+      seo: z.object({ titulo: z.string(), descripcion: z.string() }).optional(),
+      resumenEditorial: z.boolean().optional(),
       comunidad: z.string().optional(),
       /** The ids of its lists in the results, when they are not its id (20D 2015 cut the acronyms: `x-recortes-ce`). */
       resultados: z.array(z.string()).optional(),
@@ -163,6 +165,8 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       id: raw.id,
       partyName: raw.partido,
       acronym: raw.siglas,
+      seo: raw.seo && { title: raw.seo.titulo, description: raw.seo.descripcion },
+      hasMeasureSummaries: raw.resumenEditorial ?? false,
       region: raw.comunidad,
       resultsIds: raw.resultados ?? [],
       notes: raw.observaciones ?? [],
@@ -182,7 +186,9 @@ export function createProgramSchema(electionId: string = DEFAULT_ELECTION_ID) {
       originalScanUrl: raw.pdfOriginal ? resolveAsset(raw.pdfOriginal) : undefined,
       acknowledgement: raw.agradecimiento,
       acknowledgementLogo: raw.logotipoAgradecimiento && {
-        url: resolveAsset(raw.logotipoAgradecimiento.imagen),
+        url: raw.logotipoAgradecimiento.imagen.startsWith('/agradecimientos/')
+          ? withSiteBase(raw.logotipoAgradecimiento.imagen)
+          : resolveAsset(raw.logotipoAgradecimiento.imagen),
         alt: raw.logotipoAgradecimiento.nombre,
       },
       pageCount: raw.paginas,

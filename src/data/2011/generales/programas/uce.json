@@ -1,0 +1,251 @@
+{
+ "id": "uce",
+ "partido": "Unificación Comunista de España",
+ "siglas": "UCE",
+ "color": "#bb2026",
+ "colorClaro": "#ffd7d9",
+ "vacio": false,
+ "programa": "Programa electoral de Unificación Comunista de España",
+ "elecciones": "Elecciones generales · 20 de noviembre de 2011",
+ "pdf": "/programas/uce-programa-20n-2011.pdf",
+ "fuentePdf": "https://bitacora.jomra.es/wp-content/uploads/2011/11/programaUCE2011.pdf",
+ "fuenteNoOficial": true,
+ "agradecimiento": "Una Bitácora de Jomra. Copia contemporánea de la página de UCE que presentaba el programa.",
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "resumenEditorial": true,
+ "resultados": [
+  "x-uce"
+ ],
+ "paginas": 2,
+ "subtitulo": "Texto de campaña de dos páginas centrado en la redistribución, la democracia y la soberanía nacional.",
+ "notaMetodo": "El análisis agrupa las propuestas de la primera página en los tres ejes anunciados por el partido. El llamamiento a apoyar las candidaturas, que continúa en la segunda página, queda como contexto editorial.",
+ "observaciones": [
+  "El documento habla de candidaturas presentadas en 52 circunscripciones. El escrutinio definitivo da votos a UCE en 45 circunscripciones para el Congreso, con un total estatal de 15.869 votos."
+ ],
+ "presentacion": {
+  "titulo": "Tres ejes contra los recortes",
+  "texto": "La candidatura De Verdad contra la crisis-UCE plantea una alternativa a los ajustes basada en tres ejes. El documento presenta esas propuestas como base de un frente más amplio con independientes."
+ },
+ "cifras": [
+  {
+   "valor": "1.000",
+   "unidad": "euros al mes",
+   "texto": "Límite salarial inferior",
+   "medida": 1
+  },
+  {
+   "valor": "10.000",
+   "unidad": "euros al mes",
+   "texto": "Límite salarial superior",
+   "medida": 1
+  }
+ ],
+ "plazos": [],
+ "ordenPlazos": [],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Redistribución de la riqueza",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 1
+  },
+  {
+   "id": 2,
+   "titulo": "Ampliación de la democracia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 1
+  },
+  {
+   "id": 3,
+   "titulo": "Defensa de la soberanía nacional",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 1
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Redistribución de la riqueza",
+   "tituloFrase": "Redistribución de la riqueza",
+   "intro": "",
+   "pagina": 1,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Ampliación de la democracia",
+   "tituloFrase": "Ampliación de la democracia",
+   "intro": "",
+   "pagina": 1,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Defensa de la soberanía nacional",
+   "tituloFrase": "Defensa de la soberanía nacional",
+   "intro": "",
+   "pagina": 1,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Escala salarial entre 1.000 y 10.000 euros mensuales",
+   "tituloFrase": "Escala salarial entre 1.000 y 10.000 euros mensuales",
+   "texto": "Establecer una remuneración mensual mínima de 1.000 euros y máxima de 10.000 euros.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "1.000 euros al mes",
+    "10.000 euros al mes"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Reforma fiscal y mayor aportación de las empresas con más beneficios",
+   "tituloFrase": "Reforma fiscal y mayor aportación de las empresas con más beneficios",
+   "texto": "Reformar el impuesto sobre sociedades para que aporten más quienes disponen de más recursos y beneficios. El documento cuestiona los privilegios de las grandes fortunas, incluido el trato fiscal de las SICAV.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Protección de los servicios públicos y las pensiones",
+   "tituloFrase": "Protección de los servicios públicos y las pensiones",
+   "texto": "Rechazar el cierre de ambulatorios, la pérdida de empleo docente y las pensiones que el partido considera insuficientes.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Reforma de la ley electoral",
+   "tituloFrase": "Reforma de la ley electoral",
+   "texto": "Modificar la ley electoral para que traduzca mejor la voluntad de los votantes y deje de favorecer a los dos grandes partidos.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Asambleas de electores para la rendición de cuentas",
+   "tituloFrase": "Asambleas de electores para la rendición de cuentas",
+   "texto": "Crear asambleas en las que los electores puedan controlar a sus representantes y exigirles explicaciones.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Referendos vinculantes",
+   "tituloFrase": "Referendos vinculantes",
+   "texto": "Permitir que la ciudadanía decida mediante consultas vinculantes sobre cuestiones que la afectan directamente.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Capacidad de decidir sin imposiciones externas",
+   "tituloFrase": "Capacidad de decidir sin imposiciones externas",
+   "texto": "Dar prioridad a los intereses y necesidades de la población frente a condicionamientos exteriores, que el documento asocia a Washington y Berlín.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 1,
+   "subapartado": null,
+   "titulo": "Política económica para el empleo y la mayoría social",
+   "tituloFrase": "Política económica para el empleo y la mayoría social",
+   "texto": "Usar la soberanía económica para impulsar la actividad y el empleo y orientar la política hacia la mayoría de la población.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

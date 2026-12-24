@@ -320,7 +320,7 @@ def main() -> None:
         'fuenteNoOficial': True,
         'pdfOriginal': '/programas/originales/pdl-alicante-programa-8m-1983-ua-ad-801-019-002-original.pdf',
         'logotipoAgradecimiento': {
-            'imagen': '/programas/archivo-de-la-democracia.png',
+            'imagen': '/agradecimientos/archivo-de-la-democracia.png',
             'nombre': 'Archivo de la Democracia — Universidad de Alicante',
         },
         'agradecimiento': (

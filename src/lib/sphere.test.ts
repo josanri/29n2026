@@ -36,8 +36,8 @@ describe('general election contexts', () => {
   });
 
   it('an election only has the programs of its own folder', () => {
-    expect(getGeneralElection('1977/generales').programs.map((program) => program.id)).toEqual(['pp', 'fut', 'pce', 'psoe', 'ucd']);
-    expect(getGeneralElection('1979/generales').programs.map((program) => program.id)).toEqual(['pp', 'mcc-oec', 'pce', 'psoe', 'pta', 'ptc', 'ucd']);
+    expect(getGeneralElection('1977/generales').programs.map((program) => program.id)).toEqual(['aet-alicante', 'pp', 'asdci', 'fut', 'pce', 'psde', 'psoe', 'psoe-h', 'en-bloc', 'rse', 'ucd']);
+    expect(getGeneralElection('1979/generales').programs.map((program) => program.id)).toEqual(['pp', 'mcc-oec', 'mcpv-oec', 'pce', 'psoe', 'pta', 'ptc', 'ucd']);
     expect(getGeneralElection('1982/generales').programs.map((program) => program.id)).toEqual(['pp', 'pce', 'psoe']);
     expect(getGeneralElection('1986/generales').programs.map((program) => program.id)).toEqual(['pp', 'iu', 'psoe']);
     expect(getGeneralElection('1989/generales').programs.map((program) => program.id)).toEqual(['cds', 'erc', 'iu', 'pp', 'psoe']);
@@ -46,7 +46,21 @@ describe('general election contexts', () => {
     expect(getGeneralElection('2000/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'pnv', 'erc', 'iu', 'pp', 'psc', 'psoe']);
     expect(getGeneralElection('2004/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'pnv', 'erc', 'iu', 'pp', 'psc', 'psoe']);
     expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'cs', 'ea', 'pnv', 'erc', 'iu', 'pp', 'psc', 'psoe', 'upyd']);
-    expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['bng', 'cc-nc', 'ciu', 'pnv', 'equo', 'erc', 'gbai', 'iu', 'pacma', 'pp', 'psc', 'psoe', 'upyd']);
+    expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['bng', 'cc-nc', 'ciu', 'pnv', 'equo', 'erc', 'gbai', 'hd', 'iu', 'pacma', 'pp', 'psc', 'psoe', 'uce', 'upyd']);
+  });
+
+  it('attributes the 1977 historical PSOE program to its author and the coalition results to its list', () => {
+    const ctx = getGeneralElection('1977/generales');
+    const coalition = ctx.getProgram('asdci');
+    const historical = ctx.getProgram('psoe-h');
+    const list = ctx.relations.jointListMembers(coalition);
+
+    expect(list?.ownList).toBe(true);
+    expect(list?.members.map((program) => program.id)).toEqual(['psoe-h', 'psde']);
+    expect(coalition.hasProgram).toBe(false);
+    expect(historical.measures.map((measure) => measure.number)).toEqual(Array.from({ length: 59 }, (_, index) => index + 2));
+    expect(ctx.partyResults(coalition)?.votes).toBeGreaterThan(0);
+    expect(ctx.partyResults(historical)).toBeNull();
   });
 
   it('makes all 50 numbered proposals of the 1982 PCE document available', () => {
