@@ -1,7 +1,7 @@
 ---
 /** Tells the reader that a program in another language has a translation, and where it is. */
 import type { Program } from '@/lib/programs';
-import { DEFAULT_ELECTION_ID } from '@/lib/routes';
+import { DEFAULT_ELECTION_ID, withElectionBase } from '@/lib/routes';
 import { translationInfo } from '@/lib/translations';
 import LanguageToggle from '@/components/party/LanguageToggle.astro';
 
@@ -26,6 +26,7 @@ const info = translationInfo(program.id, electionId);
         castellano, aparte: abre la propuesta y pulsa «Ver la traducción al castellano». {link && <a href={link}>Ver las propuestas</a>}
       </p>
       {toggle && <LanguageToggle program={program} electionId={electionId} />}
+      {link && info.file && <p><a href={withElectionBase(electionId, info.file)} download>Descargar la traducción completa al castellano</a></p>}
     </aside>
   )
 }

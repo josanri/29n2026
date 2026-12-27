@@ -12,7 +12,6 @@ import { partySearchText } from '@/lib/party-search';
 import { compareText, formatNumber } from '@/lib/format';
 import { DEFAULT_ELECTION_ID } from '@/lib/routes';
 import { electionTag } from '@/lib/seo';
-import { siteStructuredData } from '@/lib/structured-data';
 import { getGeneralElection } from '@/lib/general-election';
 
 interface Props {
@@ -49,7 +48,6 @@ const searchTopics = ['Vivienda', 'IRPF', 'Pensiones', 'Sanidad', 'Alquiler', 'E
   title={`Programas electorales del ${electionTag(election)}, medida a medida`}
   description={`Programas electorales, medidas y resultados de las ${election.name.toLowerCase()} del ${election.longDate}.`}
   election={election}
-  structuredData={ctx.id === DEFAULT_ELECTION_ID ? siteStructuredData(Astro.site!) : undefined}
 >
   {features.hasBanner && <ElectionBanner />}
   <Hero electionId={ctx.id} examplesJson={examplesJson} topics={searchTopics} />

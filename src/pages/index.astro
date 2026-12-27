@@ -16,6 +16,7 @@ import { readResultsFile } from '@/lib/results-files';
 import type { ResultsFeed, SenateFeed } from '@/lib/results';
 import { DEFAULT_ELECTION_ID, routesFor } from '@/lib/routes';
 import { SITE_NAME } from '@/lib/site';
+import { siteStructuredData } from '@/lib/structured-data';
 import { ABSOLUTE_MAJORITY } from '@eleccion/congreso';
 import { OTHER_PARTY_COLOR, resultsConfig, resultsParties } from '@eleccion/resultados';
 import { SENATE_AUTONOMOUS_SEATS } from '@eleccion/senado';
@@ -89,6 +90,7 @@ const archiveCatalog: CatalogElection[] = existsSync(catalogPath)
   title={`${SITE_NAME}: programas electorales y elecciones en España`}
   description="Los programas electorales leídos y clasificados, las encuestas, los calendarios y los resultados de cada elección en España."
   canonicalPath="/"
+  structuredData={siteStructuredData(Astro.site!)}
   hub
 >
   <div class="container hub">

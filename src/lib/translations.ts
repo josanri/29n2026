@@ -18,6 +18,7 @@ const translationSchema = z.object({
   /** `revisada`: translated by one model and reviewed by a second one. `automatica`: not reviewed. Never «oficial». */
   estado: z.enum(['automatica', 'revisada']),
   fecha: z.string(),
+  archivo: z.string().optional(),
   medidas: z.record(z.string(), z.object({ titulo: z.string().min(1), texto: z.string() })),
   /** Titles of blocks and sections, and the short quotes of «Los números del programa», by their original text or id. */
   bloques: z.record(z.string(), z.string()).optional(),
@@ -69,7 +70,11 @@ export function translationOf(programId: string, measureNumber: number, election
 /** The language of the original and the notice of the translation of a program, or `null` when it has none. */
 export function translationInfo(programId: string, electionId: string = DEFAULT_ELECTION_ID) {
   const translation = getTranslation(programId, electionId);
-  return translation ? { language: translation.idiomaOrigen, notice: translationNotice(translation) } : null;
+  return translation ? {
+    language: translation.idiomaOrigen,
+    notice: translationNotice(translation),
+    file: translation.archivo,
+  } : null;
 }
 
 /** Same cut as the short title of a measure in the extractors: 125 characters at most, with «…». */

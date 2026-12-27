@@ -36,7 +36,7 @@ describe('general election contexts', () => {
   });
 
   it('an election only has the programs of its own folder', () => {
-    expect(getGeneralElection('1977/generales').programs.map((program) => program.id)).toEqual(['aet-alicante', 'pp', 'asdci', 'fut', 'pce', 'psde', 'psoe', 'psoe-h', 'en-bloc', 'rse', 'ucd']);
+    expect(getGeneralElection('1977/generales').programs.map((program) => program.id)).toEqual(['aet-alicante', 'pp', 'asdci', 'fdi', 'fut', 'pce', 'psc', 'psde', 'psoe', 'psoe-h', 'en-bloc', 'rse', 'ucd']);
     expect(getGeneralElection('1979/generales').programs.map((program) => program.id)).toEqual(['pp', 'mcc-oec', 'mcpv-oec', 'pce', 'psoe', 'pta', 'ptc', 'ucd']);
     expect(getGeneralElection('1982/generales').programs.map((program) => program.id)).toEqual(['pp', 'pce', 'psoe']);
     expect(getGeneralElection('1986/generales').programs.map((program) => program.id)).toEqual(['pp', 'iu', 'psoe']);
@@ -45,8 +45,8 @@ describe('general election contexts', () => {
     expect(getGeneralElection('1996/generales').programs.map((program) => program.id)).toEqual(['bng', 'erc', 'iu', 'pp', 'psoe']);
     expect(getGeneralElection('2000/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'pnv', 'erc', 'iu', 'pp', 'psc', 'psoe']);
     expect(getGeneralElection('2004/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'pnv', 'erc', 'iu', 'pp', 'psc', 'psoe']);
-    expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['bng', 'ciu', 'cs', 'ea', 'pnv', 'erc', 'iu', 'pp', 'psc', 'psoe', 'upyd']);
-    expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['bng', 'cc-nc', 'ciu', 'pnv', 'equo', 'erc', 'gbai', 'hd', 'iu', 'pacma', 'pp', 'psc', 'psoe', 'uce', 'upyd']);
+    expect(getGeneralElection('2008/generales').programs.map((program) => program.id)).toEqual(['bng', 'cc', 'ciu', 'cs', 'ea', 'pnv', 'erc', 'iu', 'pp', 'psc', 'psoe', 'pum-j', 'upyd']);
+    expect(getGeneralElection('2011/generales').programs.map((program) => program.id)).toEqual(['anticapitalistas', 'bng', 'cc-nc', 'ciu', 'pnv', 'equo', 'erc', 'fac', 'gbai', 'hd', 'icv-euia', 'iu', 'pacma', 'ph', 'pirata-cat', 'pp', 'psc', 'psoe', 'pum-j', 'uce', 'upyd']);
   });
 
   it('attributes the 1977 historical PSOE program to its author and the coalition results to its list', () => {
