@@ -1,0 +1,39 @@
+{
+  "paginas": 8,
+  "cabecera": "^LÍNEAS PRIORITARIAS (ELECCIONES GENERALES 23J|DE ZAMORA SÍ DE ÁMBITO ESTATAL)$",
+  "patronEpigrafe": "^\\d{1,2}\\.\\s*-",
+  "categoriasEpigrafe": [
+    ["^1\\.", "fiscalidad"],
+    ["^3\\.", "social"],
+    ["^[46]\\.", "infraestructuras"],
+    ["^5\\.", "defensa"],
+    ["^7\\.", "energia"],
+    ["^8\\.", "identidad"],
+    ["^9\\.", "innovacion"],
+    ["^10\\.", "empleo"],
+    ["^11\\.", "sanidad"],
+    ["^12\\.", "educacion"]
+  ],
+  "capitulos": [
+    [
+      1,
+      "Líneas prioritarias de ámbito estatal",
+      "territorio"
+    ]
+  ],
+  "cifras": [
+    ["5", "%", "Reducción en contratos indefinidos del modelo fiscal cuya extensión a Zamora reclama el programa", "reducción del 5% en la cotización por contingencias comunes"],
+    ["20", "%", "Reducción para contratos nuevos en municipios de menos de mil habitantes en el modelo reclamado", "se eleva al 20% en los municipios de menos de mil habitantes"]
+  ],
+  "ficha": {
+    "partido": "Zamora Sí",
+    "siglas": "ZAMORA SÍ",
+    "color": "#ab2934",
+    "colorClaro": "#f7e0e1",
+    "programa": "Líneas prioritarias de ámbito estatal",
+    "subtitulo": "Líneas prioritarias de ámbito estatal · Elecciones generales · 23 de julio de 2023",
+    "elecciones": "Elecciones generales · 23 de julio de 2023",
+    "fuentePdf": "https://web.archive.org/web/20230720032627id_/http://www.zamorasi.com/wp-content/uploads/2023/07/lineas-prioritarias-de-zamora-si-de-ambito-estatal.pdf",
+    "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado puede contener varias propuestas y su contexto. Las páginas corresponden al PDF."
+  }
+}

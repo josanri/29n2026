@@ -1,0 +1,67 @@
+{
+  "paginas": 23,
+  "ultima": 22,
+  "presentacionPaginas": [
+    4,
+    5
+  ],
+  "cabecera": "^(Partido Comunista|de los Pueblos|de España)$",
+  "patronEpigrafe": "^\\d+(?:\\.\\d+)?\\.?\\s+[A-ZÁÉÍÓÚ][A-ZÁÉÍÓÚ ]{4,}",
+  "capitulos": [
+    [
+      6,
+      "Empleo e industria productiva",
+      "empleo"
+    ],
+    [
+      8,
+      "Servicios públicos y vivienda",
+      "social"
+    ],
+    [
+      13,
+      "Medio ambiente y agricultura",
+      "energia"
+    ],
+    [
+      16,
+      "Pequeño comercio, ocio y cultura",
+      "identidad"
+    ],
+    [
+      18,
+      "Juventud",
+      "social"
+    ],
+    [
+      21,
+      "Proyecto político del PCPE",
+      "democracia"
+    ]
+  ],
+  "cifras": [
+    [
+      "45",
+      "días",
+      "Indemnización por despido",
+      "indemnización por despido de 45 días"
+    ],
+    [
+      "35",
+      "horas",
+      "Jornada de trabajo sin rebaja salarial",
+      "jornada laboral a 35 horas sin rebaja salarial"
+    ]
+  ],
+  "ficha": {
+    "partido": "Partido Comunista de los Pueblos de España",
+    "siglas": "PCPE",
+    "color": "#b91c1c",
+    "colorClaro": "#f6dada",
+    "programa": "Programa electoral del PCPE",
+    "subtitulo": "Programa electoral del PCPE · Elecciones generales · 20 de diciembre de 2015",
+    "elecciones": "Elecciones generales · 20 de diciembre de 2015",
+    "fuentePdf": "https://pcpe.es/wp-content/uploads/2015/12/ProgramaCast.pdf",
+    "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado conserva las medidas y el contexto con que se presentan. Las páginas corresponden al PDF."
+  }
+}

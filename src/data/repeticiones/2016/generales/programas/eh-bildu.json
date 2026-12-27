@@ -1,27 +1,339 @@
 {
- "id": "eh-bildu",
  "partido": "Euskal Herria Bildu",
  "siglas": "EH Bildu",
- "color": "#00c1a2",
- "colorClaro": "#bff0e8",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "color": "#528827",
+ "colorClaro": "#e1efd5",
+ "programa": "Vamos a crear oportunidades",
+ "subtitulo": "Vamos a crear oportunidades · Elecciones generales · 26 de junio de 2016",
  "elecciones": "Elecciones generales · 26 de junio de 2016",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "fuentePdf": "https://www.rtve.es/contenidos/documentos/Programa-Bildu-26J.pdf",
+ "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado conserva las medidas y el contexto con que se presentan. Las páginas corresponden al PDF.",
+ "fuenteNoOficial": true,
+ "coalicion": true,
+ "id": "eh-bildu",
+ "pdf": "/programas/eh-bildu-programa-26j-2016.pdf",
+ "paginas": 23,
+ "vacio": false,
+ "unidadMedida": "apartado",
+ "unidadMedidas": "apartados",
  "presentacion": {
-  "titulo": "",
+  "titulo": "Presentación",
   "texto": ""
  },
  "cifras": [],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
- "comunidad": "País Vasco"
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Un cambio real",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 2
+  },
+  {
+   "id": 2,
+   "titulo": "Derechos sociales, económicos, culturales y lingüísticos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 3,
+   "titulo": "Derogación de leyes sociales y económicas",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 4,
+   "titulo": "Bienestar social, laboral y económico",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 12
+  },
+  {
+   "id": 5,
+   "titulo": "Paz y convivencia democrática",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 15
+  },
+  {
+   "id": 6,
+   "titulo": "Derechos y libertades",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 18
+  },
+  {
+   "id": 7,
+   "titulo": "Transparencia y regeneración democrática",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 21
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Un cambio real",
+   "tituloFrase": "Un cambio real",
+   "pagina": 2,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Derechos sociales, económicos, culturales y lingüísticos",
+   "tituloFrase": "Derechos sociales, económicos, culturales y lingüísticos",
+   "pagina": 5,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Derogación de leyes sociales y económicas",
+   "tituloFrase": "Derogación de leyes sociales y económicas",
+   "pagina": 8,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Bienestar social, laboral y económico",
+   "tituloFrase": "Bienestar social, laboral y económico",
+   "pagina": 12,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Paz y convivencia democrática",
+   "tituloFrase": "Paz y convivencia democrática",
+   "pagina": 15,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Derechos y libertades",
+   "tituloFrase": "Derechos y libertades",
+   "pagina": 18,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Transparencia y regeneración democrática",
+   "tituloFrase": "Transparencia y regeneración democrática",
+   "pagina": 21,
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Un cambio real",
+   "tituloFrase": "Un cambio real",
+   "texto": "Oportunidades para: posibilitar un cambio real.\n\nEH Bildu cumplirá con las expectativas de la mayoría de la sociedad: la posibilidad de cambio real contará con nuestros votos.\n\nSomos la garantía del final del PP en Madrid. Nuestros votos, además, tendrán doble valor: impulsaremos el cambio, sí, pero nos aseguraremos de que ese cambio sea con garantías. Con la garantía de que todos los avances sociales, económicos, culturales y lingüísticos que se han dado y se darán con el apoyo mayoritario, tanto de la sociedad como de las instituciones que la representan, sean respetados. Del mismo modo, trabajaremos para que los derechos socio-económicos y civiles de los colectivos y pueblos del Estado también sean respetados.\n\nAsimismo, sumaremos fuerzas para que el nuevo Gobierno español reconozca y respete el carácter plurinacional del Estado, asumiendo así el derecho a decidir de todas las naciones sin Estado, comprometiéndose no solo a permitir consultas a la ciudadanía de las naciones, sino también a respetar y llevar a cabo las decisiones que de forma democrática emanen de las consultas.\n\nPor ello, nos esforzaremos al máximo para que ese posible cambio tome en cuenta la voz, la palabra y las decisiones de nuestra ciudadanía, tanto las que afecten al futuro político de Hego Euskal Herria, como las que afecten al futuro social, económico, cultural y lingüístico de sus gentes.\n\nPara ello propondremos:\n\n• La posibilidad de celebrar consultas vinculantes sobre el futuro político de las naciones sin Estado que hoy se encuentran dentro del ordenamiento jurídico español.\n\nEH Bildu cumplirá\n\ncon las expectativas de la mayoría\n\nde la sociedad:\n\nla posibilidad de\n\ncambio real\n\ncontará con\n\nnuestros votos.\n\n• Estas consultas se habilitarán con todas las garantías democráticas, pudiendo llevar a cabo la defensa de los diferentes proyectos con total libertad.\n\n• Los resultados serán acatados y respetados tanto por los gobiernos y fuerzas políticas del territorio que celebre la consulta como del Gobierno español.\n\n• Todas las instituciones implicadas estarán obligadas a dar cauce democrático y llevar a efecto la decisión libre adoptada en las consultas.\n\nSumaremos fuerzas\n\npara que el nuevo\n\nGobierno español\n\nreconozca y respete\n\nel carácter plurinacional del Estado,\n\nasumiendo así el\n\nderecho a decidir de\n\ntodas las naciones\n\nsin Estado",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "País Vasco"
+   ]
+  },
+  {
+   "n": 2,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Derechos sociales, económicos, culturales y lingüísticos",
+   "tituloFrase": "Derechos sociales, económicos, culturales y lingüísticos",
+   "texto": "Oportunidades para: defender y hacer respetar los derechos sociales, económicos, culturales y lingüísticos de la ciudadanía de Araba, Bizkaia, Gipuzkoa y Nafarroa.\n\nSon muchos los avances sociales, económicos, culturales o lingüísticos que hemos conseguido gracias al trabajo y reivindicación de miles de personas y cientos de agentes sociales, sindicales, culturales o económicos. Estos avances se reflejan también en las numerosas leyes e iniciativas que, apoyadas por la mayoría social y política, han sido aprobadas. Leyes que apuntalan y mejoran nuestro bienestar social.\n\nPartimos de la base de que ninguna institución, ni política ni judicial, esta por encima de la voluntad y decisión de las instituciones elegidas democráticamente por la ciudadanía vasca y navarra. Voluntad y decisiones que han permitido muchos avances, logros sociales, que son constantemente atacados por el Gobierno español y los estamentos judiciales a su servicio, tales como el Tribunal Constitucional.\n\n• Exigiremos al nuevo gobierno la retirada inmediata de todos los recursos presentados ante el Tribunal Constitucional contra 17 leyes, normas y decretos aprobadas por el Parlamento Navarro, así como contra las 9 aprobadas por el Parlamento Vasco.\n\n• Exigiremos la retirada de todos los recursos presentados por los y las delegadas del gobierno contra las decisiones soberanas adoptadas por nuestros ayuntamientos y/o diputaciones y concejos.\n\n• Pediremos la desaparición de la figura del Delegado/a del Gobierno, ya que su actuación se limita únicamente a entorpecer la labor de las entidades institucionales de la CAV y Navarra, y a recurrir las decisiones democráticamente adoptadas por la mayoría de los\n\nNinguna institución, ni política\n\nni judicial, está\n\npor encima de la\n\nvoluntad y decisión\n\nde la ciudadanía\n\nvasca y navarra y\n\nsus instituciones,\n\ndecisiones que son\n\nconstantemente\n\natacadas por el\n\nGobierno Español\n\nrepresentantes de dichas instituciones.\n\n• Defenderemos, con todos los instrumentos políticos y jurídicos a nuestro alcance, la entrada en vigor y el desarrollo con todas las garantías de las leyes anuladas.\n\n◦\n\nNavarra\n\nLey de Vivienda\n\nLey contra el Fracking\n\nLey anti-deshaucios\n\nLey consumo cannabis\n\nLey de Policía Foral y Local\n\nLey de reparación a las víctimas de actos violentos de motivación política de los grupos de extrema derecha y de los funcionarios públicos\n\nLey para el pago del IBI por parte de la Iglesia\n\nLey para la asistencia sanitaria gratuita\n\nLey para la Regulación de Horarios Comerciales\n\nAnulación de la captación de EiTB\n\n...\n\nCAV\n\nLey del Sistema Universitario Vasco.\n\nLey para la Prevención y Corrección de la Contaminación del Suelo.\n\nLey para la Igualdad de Hombres y Mujeres.\n\nLey de Aguas.\n\nLey de convocatoria y regulación de una consulta popular al objeto de recabar la opinión ciudadana en la C.A.P.V. sobre la apertura de un proceso de negociación para alcanzar la paz y la normalización política.\n\nLey sobre Entidades de Previsión Social Voluntaria.\n\nLey de Ordenación del Sistema de Seguridad Pública de Euskadi.\n\nLey de Vivienda\n\nLey contra el Fracking\n\nLey de Empoderamiento Ciudadano (Ley de Consultas)\n\nRecursos contra las ordenanzas de Euskera\n\nAnulación ordenanza de participación de Donostia\n\nAnulación de la decisión de Trebiñu para su integración en la CAV\n\n...\n\nLEYES, NORMAS Y DECRETOS RECURRIDOS",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "agentes",
+    "mujeres",
+    "victimas",
+    "funcionarios"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [
+    "País Vasco",
+    "Navarra"
+   ]
+  },
+  {
+   "n": 3,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Derogación de leyes sociales y económicas",
+   "tituloFrase": "Derogación de leyes sociales y económicas",
+   "texto": "Oportunidades para: derogar las leyes injustas que atacan nuestros derechos sociales y económicos.\n\nSon muchas las leyes aprobadas por el PP y por el PSOE que han recortado los derechos más básicos de la ciudadanía tanto de Hego Euskal Herria como del Estado. Leyes que, atacando directamente a la mayoría social, han favorecido los intereses de las élites económicas españolas, de sus bancos y grandes empresas, poniendo la política a su servicio. Leyes hechas a medida del IBEX35 y de las patronales que aspiran a convertir a la mayoría social en mano de obra barata al servicio de sus ganancias. Leyes que pretenden que paguemos su crisis y además seamos sujetos callados y sumisos, que aceptemos como irremediable la austeridad o los recortes de libertades que sufrimos la mayoría, para beneficio de unos pocos. Leyes que intentan, en definitiva, robarnos los derechos que tantos años costó conquistar.\n\nPor ello, en beneficio de la sociedad, exigiremos:\n\nLa derogación de todas las leyes que supongan un retroceso en nuestro bienestar social y económico. Así, exigiremos la retirada de:\n\n• Reformas Laborales: obviando los convenios propios existentes y las condiciones laborales que estos establecen, se nos imponen reformas que precarizan nuestras condiciones laborales, abaratan el despido, destruyen nuestros marcos de negociación y acentúan el desempleo empobreciendo a las clases trabajadoras.\n\n• Reforma de las pensiones: se nos niegan pensiones dignas porque, aun teniendo capacidad económica para ello, las cuantiás nos son impuestas desde Madrid.\n\nLas leyes\n\naprobadas por el\n\nPP y por el PSOE\n\nhan recortado\n\nlos derechos mas\n\nbásicos de la\n\nciudadanía\n\n• LOMCE: ley educativa que la ciudadanía ni acepta, ni obedece, por ser mercantilista, privatizadora y excluyente, por tener un claro afán político, y por negar nuestros derechos lingüísticos.\n\n• Ley del Aborto: niega el derecho de las mujeres a decidir sobre su cuerpo, cuando la mayoría social y política respeta y defiende este derecho para todas las mujeres.\n\n• Artículo 135 de la Constitución: un cambio constitucional impuesto por el PP y el PSOE sin refrendo democrático, que avala priorizar el pago de la deuda que la ciudadanía no ha generado, por encima de la inversión en necesidades sociales y económicas urgentes. Una imposición que solo beneficia a las élites económicas, bancarias y financieras Europeas.\n\n• Ley de Fundaciones Bancarias: Leyes que nos impiden disponer de una banca publica al servicio del tejido industrial, económico y social de nuestro país.\n\n• Copago farmacéutico: un castigo adicional a las personas que necesitan de atención médica constante, impidiendo un acceso gratuito y de calidad a la sanidad y los tratamientos derivados de ella.\n\n• Ley de Estabilidad Presupuestaria: ley que delimita sin tomar en cuenta nuestras necesidades y realidades socio-economicas, cómo y cuánto podemos invertir, impidiendo el avance social. Su único objetivo es recortar el gasto en servicios públicos y sociales para priorizar el pago de la deuda generada por su nefasto modelo económico, cumpliendo así con los limites de déficit impuestos por Europa.\n\n• “Impuesto al Sol” - Decreto auto-consumo: decreto aprobado por el PP que pretende frenar la transición energética por medio de\n\nEstas leyes\n\natacan a la\n\nmayoría social\n\npara intentar r\n\nrobarnos los\n\nderechos que\n\ntantos años\n\ncostó conquistar.\n\nlas renovables, impidiendo que la ciudadanía acceda a la energía solar fotovoltaica imponiendo el llamado “Impuesto al Sol”. El decreto, anteponiendo los intereses de las grandes compañías energéticas, permite aumentar sus desorbitados beneficios mientras encarece la factura eléctrica de los consumidores.\n\n• Reformas de la administración local y reforma de la administración general: El derecho a tener, regular y gestionar nuestra propias instituciones y administraciones públicas.\n\n· Reformas Laborales\n\n· Reforma de las pensiones\n\n· LOMCE\n\n· Ley del Aborto\n\n· Artículo 135 de la Constitución\n\n· Ley de Fundaciones Bancarias\n\n· Copago farmacéutico\n\n· Ley de Estabilidad\n\nPresupuestaria\n\n· “Impuesto al Sol”\n\n· Reformas de la administración\n\nlocal y general\n\nDEROGAREMOS",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "mayores",
+    "mujeres",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [
+    "País Vasco"
+   ]
+  },
+  {
+   "n": 4,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Bienestar social, laboral y económico",
+   "tituloFrase": "Bienestar social, laboral y económico",
+   "texto": "Oportunidades para: exigir instrumentos para avanzar en nuestro bienestar social, laboral y económico.\n\nQueremos y podemos avanzar en nuestro bienestar social y económico, dejando atrás el paro, el empobrecimiento y la precariedad a la que pretenden condenarnos. Tenemos capacidad y fuerza suficiente para ello. Como bien hemos demostrado, la capacidad social y política para dar nuevos pasos hacia la justicia social y el desarrollo económico en beneficio de la mayoría ha quedado plasmada en iniciativas y leyes que pretenden asegurar una vivienda digna para todas, pensiones mínimas que sustenten la vida de las personas mayores, políticas fiscales que repartan mejor la riqueza que todas generamos, políticas sociales para combatir la pobreza y la exclusión o convenios laborales que aseguran condiciones dignas para los y las trabajadoras.\n\nPor eso, para continuar construyendo condiciones económicas más justas, para seguir construyendo el futuro digno que aspiramos lograr para las capas populares y trabajadoras de nuestro pueblo, necesitamos tener cada vez más herramientas propias, cada vez más instrumentos soberanos que nos permitan tomar las decisiones necesarias para mejorar nuestras condiciones de vida, para poder avanzar hacia un nuevo país mejor para todas.\n\nPor tanto, para seguir mejorando el día a día, para poder responder a los problemas que a todas nos preocupan, exigiremos nuevas transferencias e instrumentos propios:\n\n• Marco Propio de Relaciones Laborales que garantice el derecho a regular las relaciones y el conjunto de las políticas pasivas y activas de empleo, recuperando la negociación colectiva, para así conseguir universalizar mejores condiciones salariales y laborales comenzando por un salario mínimo de 1.200€.\n\nQueremos y\n\npodemos avanzar\n\nen nuestro\n\nbienestar social\n\ny económico,\n\ndejando atrás el\n\nparo, el empobrecimiento y la\n\nprecariedad a la\n\nque pretenden\n\ncondenarnos\n\nMarco Vasco y Navarro de Relaciones Laborales para garantizar un salario mínimo de 1.200€.\n\n• Sistema Propio de Pensiones: transferencia de la gestión del régimen económico de la seguridad social, asegurando que la cuantiá de las pensiones se adapte a las necesidades económicas de todas las personas mayores vascas y navarras, para poder así fijar unas pensiones mínimas de 1.080€\n\n• Transferencia de todas las competencias sobre fiscalidad y materia presupuestaria: Soberanía fiscal plena para poder repartir de manera mas justa la riqueza de este país.\n\n• Sistema de Finanzas Propio: tener la capacidad de gestionar nuestras propias finanzas para impulsar nuestra industria y las pequeñas y medianas empresas que sustentan nuestro tejido productivo, para dignificar el trabajo reproductivo y de cuidados que sostiene el ámbito productivo, creando para ello los bancos y/o cajas publicas de función social propias.\n\n• Transferencia de todas las competencias en materia educativa: tener la posibilidad de desarrollo de un modelo educativo propio, de acceso universal y de calidad.\n\n• Cierre definitivo de Garoña y transferencias completas sobre medio ambiente y energía: para poder impedir que unas pocas empresas se enriquezcan a costa de destruir nuestro entorno y poner en riesgo nuestra salud. Para avanzar hacia un modelo energético auto suficiente y basado en energías renovables; y para poder disminuir el gasto energético que tanto daña nuestra industria.\n\nSistema Vasco y Navarro de Pensiones para poder así fijar unas pensiones mínimas de 1.080€",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "mayores",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 5,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Paz y convivencia democrática",
+   "tituloFrase": "Paz y convivencia democrática",
+   "texto": "Oportunidades para: construir la paz y la convivencia democrática.\n\nConstruir un futuro democrático y en paz en Euskal Herria es una necesidad reclamada por toda la sociedad vasca y navarra. Ese futuro debe construirse dando solución, lo antes posible, a todas las consecuencias que el conflicto ha generado en nuestro país, reconociendo y reparando todos y cada uno de los sufrimientos que aún hoy existen.\n\nEl bloqueo al que el Estado español pretende condenar el proceso de resolución, debe acabar para poder seguir dando pasos hacia la solución integral y definitiva del conflicto, cerrando todas las heridas como la mejor garantía de no repetición de lo acontecido. Es hora de que también el Estado español abra las puertas a las soluciones y permita a la sociedad vasca y navarra transitar hacia una fase democrática que respete y vele por todos los derechos para todas las personas.\n\nEH Bildu utilizará todos los medios y esfuerzos para acabar con las hirientes consecuencias que tantos años de confrontación han generado a nuestro pueblo y sus gentes.\n\nPor tanto, propondremos diversas medidas destinadas a solucionar los nudos que aún hoy se encuentran sin resolver:\n\n• Acabar con la política de dispersión: propondremos derogar las leyes de excepción que permiten mantener la política cruel de dispersión, para así, permitir que todas y todos los presos independentistas vascos y navarros cumplan su condena lo más cerca posible de su entorno social y familiar.\n\n• Transferencia de prisiones y política penitenciaria: trabajaremos por conseguir la transferencia de prisiones para la CAV y Navarra para así, poder dar un trato justo y humano a todas las personas presas en ellas.\n\nEl futuro debe\n\nconstruirse dando\n\nsolución a todas\n\nlas consecuencias\n\nque el conflicto ha\n\ngenerado en\n\nnuestro país,\n\nreconociendo y\n\nreparando todos y\n\ncada uno de los\n\nsufrimientos que\n\naún hoy existen.\n\n• Aplicar todas las medidas legales para acabar con las situaciones de excepción de los presos y presas independentistas:\n\n· salida de prisión de los y las presas gravemente enfermas\n\n· salida de prisión de los y las presas que hayan cumplido los 2/3 o las 3⁄4 de su condena\n\n· aplicar a acumulación de penas ordenada por Europa, impidiendo así el alargamiento injusto de las penas\n\n• Aprobar una ley de víctimas que reconozca, repare y ponga en valor la memoria de todas las víctimas del conflicto, sin exclusiones ni excepciones.\n\n• Desaparición de la Audiencia Nacional como tribunal especial.\n\nEH Bildu utilizará\n\ntodos los medios\n\ny esfuerzos para\n\nacabar con las\n\nhirientes\n\nconsecuencias\n\nque tantos años\n\nde confrontación\n\nhan generado a\n\nnuestro pueblo y\n\nsus gentes.\n\n• Acabar con la política de dispersión\n\n• Transferencia de prisiones y política penitenciaria\n\n• Acabar con las situaciones de excepción de los presos y presas independentistas\n\n• Aprobar una ley de víctimas que reconozca, repare y ponga en valor la memoria de todas las víctimas del conflicto\n\n• Desaparición de la Audiencia Nacional\n\nEXIGIREMOS",
+   "oculta": false,
+   "categoria": "justicia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "familias",
+    "victimas"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [
+    "España",
+    "País Vasco",
+    "Navarra"
+   ]
+  },
+  {
+   "n": 6,
+   "bloque": 6,
+   "seccion": "6.1",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Derechos y libertades",
+   "tituloFrase": "Derechos y libertades",
+   "texto": "Oportunidades para: defender todos los derechos y libertades de la ciudadanía, derogando las leyes que los anulan.\n\nLos últimos gobiernos españoles, tanto del PSOE como del PP, han iniciado una cruzada contra las libertades y derechos civiles y políticos más básicos. Aunque en Euskal Herria conocemos bien las mordazas y recortes de libertades aplicadas por el Estado contra la ciudadanía, ahora han dado un envoltorio “legal” a la falta de democracia existente en el Estado Español. Todo para salvaguardar su falsa “democracia”, su falta de respeto hacia los DDHH más básicos, de las críticas y ansias de cambio de la mayoría social.\n\nHoy no se puede protestar, no se puede informar ni salir a la calle a manifestarse. Las personas que buscan un futuro mejor fuera de sus países son tratados como ciudadanas de segunda, negándoles los derechos mas básicos. Y por si fuera poco, la cadena perpetua es hoy una realidad en el Estado Español. Leyes que hacen que el Estado Español siga escalando puestos entre los estados menos democráticos de toda Europa.\n\nDesde EH Bildu aspiramos a que toda persona pueda disfrutar y ver respetados todos sus derechos civiles, poder vivir con total libertad, expresarse contra quienes nos roban esa libertad, y poder hacerlo de forma libre.\n\nBuscaremos mayorías parlamentarias que permitan derogar las leyes recortadoras de libertad:\n\n• Ley Mordaza: ley que da barniz legal y jurídico al recorte de libertades y derechos que durante décadas se han aplicado en Euskal Herria. Son muchas las personas que en aplicación de esta ley, han sido detenidas, multadas o juzgadas por ejercer su\n\nAspiramos a que\n\ntoda persona\n\npueda disfrutar\n\ny ver respetados\n\ntodos sus derechos\n\nciviles, poder vivir\n\ncon total libertad,\n\nexpresarse contra\n\nquienes nos roban\n\nesa libertad, y\n\npoder hacerlo de\n\nforma libre\n\nderecho a la libre expresión.\n\n• Ley de Extranjería y política para con las personas refugiadas: La Ley de Extranjería vulnera el principio de igualdad entre las personas dependiendo de su procedencia, teniendo consecuencias imprevisibles y dramáticas sobre aquellas personas que tan solo buscan un futuro digno. Igualmente las personas refugiadas deben contar con los mismos derechos básicos que el resto de la ciudadanía, derechos negados por el modelo Europa que debemos de cambiar.\n\n• Prisión Permanente Revisable: en la práctica, la aplicación de la cadena perpetua. Esta medida aprobada por el PP y el PSOE, que atenta directamente contra los DDHH, supone el alargamiento de penas, la renuncia a la re-socialización de las personas presas, y ahonda en la injusticia de penas que se aplican en el Estado Español dependiendo del impulso ideológico de los hechos. Esta medida afectará también a las penas impuestas contra las y los presos independentistas vascos.\n\n• Muerte Digna: modificación del artículo 143 del Código Penal: modificaremos el artículo 143 del Código Penal para asegurar el derecho a una muerte digna, despenalizando para ello la eutanasia y la muerte asistida. La ley castiga hoy día con carácter general la conducta de auxiliar a otra persona a quitarse la vida con actos imprescindibles a tal fin, ejecutar la muerte de quien no desea seguir viviendo y la cooperación necesaria a un suicidio “eutanásico” (petición expresa por sufrimiento), con una sanción que oscila entre los seis meses y los dos años para el “suicidio” o un año y seis meses a seis años para la eutanasia. Oportunidades para: acabar con la corrupción, comprometernos con la transparencia y regenerar las antidemocráticas estructuras del Estado Español.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "España",
+    "País Vasco"
+   ]
+  },
+  {
+   "n": 7,
+   "bloque": 7,
+   "seccion": "7.1",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Transparencia y regeneración democrática",
+   "tituloFrase": "Transparencia y regeneración democrática",
+   "texto": "Oportunidades para: acabar con la corrupción, comprometernos por la transparencia y regenerar las antidemocráticas estructuras del Estado Español.\n\nEstamos ante un estado corrompido en todos sus estamentos y estructuras. Un estado que ha hecho de la corrupción y el clientelismo una forma de vivir. Un estado que mantiene los privilegios en los despachos sobre en mano, mientras roba derechos a la mayoría a golpe de leyes y decretos. Un estado podrido que no solo ha hecho oídos sordos a quienes saqueaban lo público para llenarse los bolsillos, sino que ha permitido e impulsado que eso ocurriese, y siga ocurriendo hoy día.\n\nEl poder judicial, los cuerpos de seguridad del Estado, los medios de comunicación, los aparatos legislativos... Todos los pilares del Estado necesitan un cambio en profundidad. Esos pilares instaurados por la dictadura, que aún hoy siguen funcionando como poderes en manos de quienes quisieron acabar con la democracia y la libertad.\n\nEs hora de que, tanto en el Estado Español como en Euskal Herria, esos que hacen de la corrupción su proyecto político y de las puertas giratorias el seguro económico de sus vidas, esos que gobiernan para las grandes empresas a cambio de un sillón y un sueldo millonario, esos que utilizan las instituciones únicamente para sus propios intereses desaparezcan de los estamentos que deben representar a la ciudadanía.\n\nEsos que hacen de\n\nla corrupción su\n\nproyecto político y\n\nde las puertas\n\ngiratorias el\n\nseguro económico\n\nde sus vidas, esos\n\nque gobiernan para\n\nlas grandes\n\nempresas a cambio\n\nde un sillón y un\n\nsueldo millonario,\n\nesos que utilizan\n\nlas instituciones\n\núnicamente\n\npara sus propios\n\nintereses deben\n\ndesaparecer de los\n\nespacios de\n\nrepresentación\n\nciudadana.\n\nPor ello, propondremos y buscaremos mayorías para:\n\n• Corrupción 0; clientelismo 0: aprobar un compromiso ético que deberán acatar todas las personas que ejerzan cualquier cargo público, tanto en instituciones públicas como en órganos o empresas dependientes de las mismas. La finalidad sera acabar con la corrupción y el clientelismo en cualquiera de las estructuras estatales, autonómicas, territoriales y locales.\n\n· Cualquier persona o cargo que sea imputado por utilizar su posición para primar sus intereses, sera automáticamente apartado de sus funciones, sea cual sea su posición o cargo.\n\n· Cualquier persona acusada de haber beneficiado intereses privados por encima del interés publico, sera apartada de su cargo.\n\n· Cualquier persona acusada de favorecer la contratación de personas ligadas a su entorno, por encima de las condiciones estipuladas para la adjudicación de contratos o puestos, sera aparatada de su cargo.\n\n• Transparencia: se propondrá una nueva Ley de Transparencia que vincule a todos los cargos públicos, sean estos cargos públicos institucionales o cargos en organismos y/o empresas dependientes de las mismas.\n\n· Al inicio y final de cada legislatura se deberá presentar la situación económica detallada, especificando para ello tanto los ingresos y remuneraciones, como las inversiones, bienes e inmuebles de que dispongan, tanto en en el ámbito estatal como en el extranjero.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "inmigrantes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [
+    "España",
+    "País Vasco"
+   ]
+  }
+ ]
 }

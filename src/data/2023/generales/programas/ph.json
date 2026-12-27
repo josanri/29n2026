@@ -1,26 +1,372 @@
 {
- "id": "ph",
  "partido": "Partido Humanista",
  "siglas": "PH",
- "color": "#ea5b1f",
- "colorClaro": "#f8a57a",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "color": "#d95712",
+ "colorClaro": "#fbe5da",
+ "programa": "No sobra la gente. Sobra la violencia",
+ "subtitulo": "No sobra la gente. Sobra la violencia · Elecciones generales · 23 de julio de 2023",
  "elecciones": "Elecciones generales · 23 de julio de 2023",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "fuentePdf": "https://web.archive.org/web/20230921164920id_/https://www.partidohumanista.es/wp-content/uploads/2023/07/PROGRAMA-PH-23-julio-2023.pdf",
+ "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado puede contener varias propuestas y su contexto. Las páginas corresponden al PDF.",
+ "resultados": [
+  "x-ph"
+ ],
+ "id": "ph",
+ "pdf": "/programas/ph-programa-23j-2023.pdf",
+ "paginas": 28,
+ "vacio": false,
+ "unidadMedida": "apartado",
+ "unidadMedidas": "apartados",
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Presentación",
+  "texto": "Elecciones 23 de julio de 2023\n\nNO SOBRA LA GENTE. SOBRA LA VIOLENCIA\n\nLa política se ha convertido en una lucha de eslogans y formas vacías mientras el llamado “ciudadano medio” se va alejando de toda participación, para concentrarse en lo más perceptual e inmediato: en “su vida”, preocupado solo por \"sus cosas\". Sin darse cuenta de que ni \"su vida\" ni \"sus cosas\" tienen posibilidad de evolución si no es con otros y para otros. Pero la política es otra cosa. La política debe servir para canalizar, argumentar y concretar aspiraciones comunes para el avance y el progreso de todos y todas. La política tiene que incentivar una verdadera comunicación que discuta de fondo las cosas que nos importan. La política es también participar, actuar, ser parte de algo. No es solo votar, gastar, consumir, sino decidir, construir y crear.\n\nCon diversas palabras y cifras, tratan de convencer de que la gente sobra: sobran pensionistas, sobran jóvenes en las universidades, sobran inmigrantes en nuestros pueblos y ciudades, sobran enfermos en los ambulatorios, sobran mujeres en el mercado laboral, sobran científicos y adolescentes señalando la urgencia del cambio climático, etc. Sugieren que sobra el adversario, el diferente, la desobediente, los otros. En ese proceso de deshumanización y fragmentación, que además afecta a los propios partidos y a la base social, pareciera que nadie es capaz de imaginar un horizonte común para la humanidad.\n\nNo sobra la gente, sobra la desigualdad, sobra la violencia, sobra la deshumanización, sobra la intolerancia y la crispación, sobra el determinismo que nos ahoga en la desesperanza y que descarta la posibilidad de construir otro futuro antes siquiera de haberlo intentado.\n\nEl humanismo entiende la política como proyecto social, como pasión por la justicia social, como disposición a saltar sobre todo prejuicio, como aspiración coherente en la que la vida personal no está separada de la lucha por un nuevo mundo. Como intento que vale la pena vivir.\n\nEsto es una invitación a ir más allá de un voto y a formar parte de un proyecto que es más que un partido. Es la invitación a construir un mundo donde las personas sean lo más importante.\n\n\"La política es un compromiso con el otro, es ocuparse de las cosas comunes, es cuidar a la comunidad, es pensar en lo que necesita el vecino... Es mirar a quienes tenemos al lado. A la gente de nuestros barrios. Y un poco más allá. Miremos más lejos. Si lo hacemos, es posible llegar a sentir que lo que les pasa a ellos es importante. Que somos hermanas y hermanos, no enemigos\"."
  },
- "cifras": [],
+ "cifras": [
+  {
+   "valor": "30",
+   "unidad": "% de los ingresos",
+   "texto": "Límite propuesto para la renta de alquiler",
+   "contexto": "renta que no supere el 30% de los ingresos",
+   "medida": 3
+  }
+ ],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": []
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Sobra la violencia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 2,
+   "titulo": "Sobra la degradación medioambiental",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 3,
+   "titulo": "Sobra la usura",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 10
+  },
+  {
+   "id": 4,
+   "titulo": "Sobra el abandono de la salud y la educación",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 16
+  },
+  {
+   "id": 5,
+   "titulo": "Sobra la concentración de poder",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 20
+  },
+  {
+   "id": 6,
+   "titulo": "Sobra la deshumanización",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 23
+  },
+  {
+   "id": 7,
+   "titulo": "Sobra la desigualdad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 27
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Sobra la violencia",
+   "tituloFrase": "Sobra la violencia",
+   "pagina": 3,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Sobra la degradación medioambiental",
+   "tituloFrase": "Sobra la degradación medioambiental",
+   "pagina": 5,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Sobra la usura",
+   "tituloFrase": "Sobra la usura",
+   "pagina": 10,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Sobra el abandono de la salud y la educación",
+   "tituloFrase": "Sobra el abandono de la salud y la educación",
+   "pagina": 16,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Sobra la concentración de poder",
+   "tituloFrase": "Sobra la concentración de poder",
+   "pagina": 20,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Sobra la deshumanización",
+   "tituloFrase": "Sobra la deshumanización",
+   "pagina": 23,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Sobra la desigualdad",
+   "tituloFrase": "Sobra la desigualdad",
+   "pagina": 27,
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Sobra la violencia",
+   "tituloFrase": "Sobra la violencia",
+   "texto": "1. Sobra la violencia\n\nEspaña, el mundo y el ser humano concreto se encuentran ante dos opciones: o se dejan arrastrar por el nihilismo, la no acción y finalmente la violencia; o apuestan por una dirección revolucionaria cuya metodología de acción sea la no violencia activa. Tan erróneo es creer que con la violencia es posible cambiar el sistema social en que vivimos dando lugar a algo interesante para la gente y en especial para los sectores más oprimidos, como sostener que desde ese sistema, violento en esencia, derivarán mundos mejores. Lo que estamos viendo es, por el contrario, que el sistema se endurece, que los mandatarios quieren poner orden en el caos que ellos mismos generan (más armamentismo, más discursos que justifican el hecho armado de las guerras, más policía, leyes restrictivas, criminalización de la protesta, menos derechos) y presionan a las poblaciones buscando la respuesta reactiva que justifique la violencia.\n\nDesde hace tiempo venimos alertando a la población sobre el tema del armamento nuclear. Cuando años atrás decíamos que éste era el mayor peligro de la humanidad se nos veía como alarmistas o directamente se nos ignoraba. Con la invasión de Ucrania por el ejército ruso y la guerra que continúa en suelo europeo, esa posibilidad está ahora sobre la mesa. Bastaría con que el conflicto se extendiera a uno de los países limítrofes, miembros de la OTAN, para que una cadena de acontecimientos nos precipitara al abismo del enfrentamiento nuclear entre las dos grandes potencias. Hoy sabemos que esto sería el fin de nuestra especie.\n\nEn esta situación creemos que tan importante es levantar la voz para exigir al gobierno ruso que cese la agresión y devuelva el ejercito a sus fronteras, como para pedir a los gobiernos de la Unión Europea que pongan todo su empeño en la consecución de la paz.\n\nEl pueblo español se ha manifestado en múltiples ocasiones en contra de las guerras. Nuestro país, como miembro de la OTAN, está de nuevo expuesto a entrar en un nuevo conflicto bélico. Como afirmó Silo, pensador y fundador del Nuevo Humanismo, “con un enfoque violento de la violencia no resultará la paz”. Por eso, tal y como hemos incluido en todos nuestros programas electorales, el Partido Humanista pide la salida de la OTAN y el compromiso por la resolución de conflictos de forma pacífica.\n\nLa violencia es la negación de la intención y la libertad humanas. El Partido Humanista rechaza todas las formas de violencia, física, económica, racial, religiosa, sexual e ideológica merced a las cuales\n\nse ha trabado el progreso humano. Toda forma de discriminación manifiesta o larvada es un motivo de denuncia para los humanistas.\n\nLa no violencia es activa. Va más allá de la resistencia y el pacifismo para labrar los caminos hacia un mundo nuevo. La no violencia es una actitud verdadera y valiente, que no teme enfrentar la violencia porque otorga sentido a la acción y defiende la libertad frente a la opresión, y el sentido de la vida frente a la resignación, la complicidad y el absurdo. Esta metodología impulsa una profunda transformación de las condiciones sociales que generan sufrimiento y violencia sobre los seres humanos. Promueve acciones concretas a fin de crear conciencia del problema de la violencia, de sus verdaderas raíces, a la vez que impulsa actos ejemplares que tiendan a erradicar las prácticas violentas en nuestras sociedades.\n\nAlgunas de sus herramientas principales de acción son: rechazo, vacío y no-colaboración con las prácticas violentas; denuncia de todos los hechos de discriminación y violencia; desobediencia civil frente a la violencia institucionalizada; organización y movilización social en base al trabajo voluntario.\n\nLa no-violencia organizada, unida y movilizada constituye la única fuerza capaz de modificar la dirección violenta e inhumana de los peligrosos acontecimientos en el mundo actual.\n\nEl progreso de la humanidad necesita eliminar la violenta apropiación animal de unos seres humanos por otros. Cuando esto ocurra, se pasará de la prehistoria a una plena historia humana. Entre tanto, no se puede partir de otro valor central que el del ser humano pleno en sus realizaciones y en su libertad. Por ello los humanistas proclaman: “Nada por encima del ser humano y ningún ser humano por debajo de otro”",
+   "oculta": false,
+   "categoria": "exterior",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España",
+    "Unión Europea"
+   ]
+  },
+  {
+   "n": 2,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Sobra la degradación medioambiental",
+   "tituloFrase": "Sobra la degradación medioambiental",
+   "texto": "2. Sobra la degradación medioambiental\n\nA estas alturas no debería ser necesario abundar en la necesidad de un cambio profundo en nuestra forma de producir energía, consumir bienes o servicios y cuidar el medio ambiente. Nuestro planeta está exhausto y empieza a mostrar síntomas de que algunos de los cambios a los que ha sido sometido como consecuencia de la acción humana tienen una escala global. Sin embargo, lejos de caer en los catastrofismos apocalípticos de quienes parecen incluso desear la desaparición de nuestra especie; e igualmente lejos de los inconscientes que niegan las evidencias científicas, los humanistas defendemos que existe una vía alternativa que confía en la posibilidad de cambiar las cosas si se aplican las políticas adecuadas con un decidido compromiso y la necesaria urgencia. Por supuesto, habrá quién defienda que problemas como el del cambio climático son de ámbito mundial, y que se deben aplicar soluciones globales. Y así es, por lo que a las medidas que en este programa se plantean y que consideramos urgentes, hay que añadir un esfuerzo incesante para influir en los países de nuestro entorno y, más allá, disponerse a ayudar a aquellos estados que necesiten un refuerzo tecnológico y económico mayor para ponerse al día y hacer la transición sin imponer un nuevo modelo que perpetúe injustas dependencias. Nuestro país debe promover medidas que faciliten la demostración de la viabilidad de políticas medioambientales a escala nacional que puedan servir de inspiración a otras naciones.\n\nMiles de jóvenes han exigido en reiteradas ocasiones un cambio de sistema que garantice el futuro de nuestra especie. En algunas de sus manifestaciones, a menudo degradadas posteriormente por “opinólogos” y “bien-pensantes”, se escucharon consignas como “No cambies el clima, cambia el sistema” o “No hay solución sin revolución”. Ambas apuntan al corazón del problema, porque con un sistema económico y productivo cuyo valor central sea el beneficio económico, será imposible salir del desastre medio ambiental. Solo desde una humanización profunda de la política que ponga en el centro el ser humano y unas dignas condiciones de vida para todos, se podrán encarar las políticas necesarias para frenar el cambio climático y el resto de problemas medioambientales. Hoy existen tecnologías suficientes para realizar este cambio de paradigma y si las medidas necesarias no se aplican con la rapidez que sería deseable, es por una simple falta de voluntad política.\n\nLa política medioambiental en todos los niveles de la Administración debe convertirse en un motor fundamental de desarrollo. Cualquier decisión estratégica (en empleo, energía, transporte, etcétera) tendrá que alinearse con el concepto de desarrollo sostenible.\n\nPor una parte, es imprescindible abandonar la idea de mantener el crecimiento económico a costa de lo que sea. Por encima del crecimiento económico deben estar los derechos humanos y la destrucción medioambiental atenta contra el más elemental derecho a la vida y la salud.\n\nEn su sentido más amplio, el medio ambiente es el compendio de valores naturales, sociales y culturales existentes en un lugar y momento determinado, que influyen en la vida material y psicológica del ser humano y en el futuro de generaciones venideras. Por eso, cualquier acción en el ámbito del medio ambiente debe estar planteada desde la necesidad de un desarrollo sostenible y equilibrado. Cuidar la naturaleza es cuidar la casa común de todos los vecinos y vecinas.\n\nPero sabemos que este cambio no puede quedar reducido al ámbito político. Es fundamentalmente un cambio de actitud, de mentalidad. Se ha avanzado bastante en lo relativo a educación ambiental pero esta no podrá reducirse a los hábitos “higiénicos” individuales. Habrá de comprenderse que una sociedad que coloca el capital como máximo valor, supeditando al ser humano, necesariamente es violenta y destructiva. Y, si no cambia su dirección, terminará destruyendo el planeta en aras del beneficio económico inmediato de unos pocos.\n\nEn relación al calentamiento global, el Partido Humanista hace suyos todos los acuerdos suscritos por España en el Acuerdo de París en diciembre de 2015 y que en su artículo número 2 asegura que su objetivo es “reforzar la respuesta mundial a la amenaza del cambio climático, en el contexto del desarrollo sostenible y de los esfuerzos por erradicar la pobreza\". Y para ello fija tres objetivos fundamentales:\n\na) Mantener el aumento de la temperatura media mundial muy por debajo de 2 °C con respecto a los niveles preindustriales, y proseguir los esfuerzos para limitar ese aumento de la temperatura a 1,5 °C con respecto a los niveles preindustriales, reconociendo que ello reduciría considerablemente los riesgos y los efectos del cambio climático;\n\nb) Aumentar la capacidad de adaptación a los efectos adversos del cambio climático y promover la resiliencia al clima y un desarrollo con bajas emisiones de gases de efecto invernadero, de un modo que no comprometa la producción de alimentos;\n\nElevar las corrientes financieras a un nivel compatible con una trayectoria que conduzca a un desarrollo resiliente al clima y con bajas emisiones de gases de efecto invernadero.\n\nEntendemos el Acuerdo de París no como una declaración de buenas intenciones, sino como un mandato que las Naciones Unidas dan a los gobiernos del mundo que, voluntariamente no lo olvidemos, lo suscribieron sin que hasta el momento se hayan tomado medidas suficientes para cumplirlo. Este tipo de acuerdos y declaraciones no deben permanecer nunca más en el cajón de las buenas voluntades para servir como ejercicio de limpieza de imagen.\n\nDebemos situarnos pues en la resignificación del concepto de progreso. Desde este punto de vista, lo que sigue son una serie de medidas que, más que tomarse como verdades absolutas, tienen que encuadrarse en ese necesario cambio de sistema y que, por tanto, involucran a todos los sectores económicos y a cada uno de nosotros como actores esenciales para el cambio. Todas ellas requerirán un diálogo profundo y de calado y significan una necesaria transformación de modos de producción y consumo. Las medidas propuestas para facilitar una transición rápida y efectiva que permitan la virtual descarbonización de la economía española en 2050 son:\n\n- Creación de una Vicepresidencia de Medio Ambiente que permita la supervisión y elaboración de políticas transversales a todos los ministerios para velar por el cumplimiento del Acuerdo de París y la aplicación de las medidas medioambientales orientadas a controlar el cambio climático.\n\n- Programa de reforestación a gran escala con las especies autóctonas más adecuadas a cada contexto climático y geológico, hasta alcanzar, al menos un 50% de la superficie total en 2030. Esta medida se debe acompañar de un estudio para evaluar posibles incentivos o impuestos por captación o emisión de CO2 respectivamente. Este mecanismo fiscal es particularmente importante en un contexto de predominio de terreno de titularidad privada. Se trata de un ejercicio esencial de corresponsabilidad en la protección de los sumideros de CO2 a nivel planetario.\n\n- Consolidación de transición hacia energías limpias con un plan de inversiones que permita en la total implantación de fuentes renovables en 2050 acompañada de la necesaria reconversión de los puestos de trabajo generados por las industrias contaminantes.\n\n- Numerosos estudios demuestran que el cambio climático es ya una de las causas de inestabilidad en distintos territorios y esta tendencia irá en aumento. Un informe del senado de Estados Unidos aseguraba\n\nque “las temperaturas más cálidas exacerbarán los desastres, la guerra, la escasez, la volatilidad económica y la migración”. El aparato militar industrial alimenta pues este círculo de destrucción: por un lado, los desastres humanitarios asociados a la guerra van acompañados de graves problemas medioambientales y aceleran el cambio climático; y este cambio climático provoca que crezcan los conflictos. No habrá una defensa efectiva del medio ambiente en un mundo que no reduzca de forma radical su armamentísmo y sus inversiones en el negocio de la guerra. La transformación de unidades militares en unidades para la protección y defensa del medio ambiente permitirá una reducción drástica del presupuesto militar y una repuesta más efectiva a emergencias medioambientales (incendios, inundaciones, etc.).\n\n- Revisión de los planes de ordenación del territorio para garantizar un urbanismo sostenible, vertebrando la actividad económica en base a una movilidad sostenible y favoreciendo medios de transporte como el ferrocarril. Esta revisión debe priorizar la mejora de la calidad del aire como uno de los principales problemas de salud pública, y garantizar el respeto de zonas protegidas, incorporando a su vez criterios de adaptación y mitigación del cambio climático. Se debe priorizar igualmente la repoblación e integración de la vegetación en las zonas urbanas y periurbanas.\n\n- Todos los núcleos urbanos deben incorporar en esta revisión las opciones para mejorar su eficiencia energética minimizando las emisiones contaminantes y los residuos urbanos.\n\n- Las ciudades más saludables son el elemento clave para demostrar la viabilidad de las políticas de descarbonización. Se establecerá la obligatoriedad para todas las Comunidades Autónomas de definir planes para la completa descarbonización de sus núcleos urbanos con fechas y medidas cuantificables que permitan identificar las condiciones más favorables para promover la involucración de las empresas y los ciudadanos. Obligatoriedad de todas las empresas de coordinar sus políticas de responsabilidad social corporativa en los planes regionales.\n\n- Distribución de los ingresos del comercio de emisiones a las administraciones locales con competencias sobre las fuentes difusas de GEI (Gases de Efecto Invernadero).\n\n- Lucha contra la obsolescencia programada e impulso de la economía circular, favoreciendo la producción local a través de incentivos fiscales e impuestos para facilitar la no generación de residuos. Los artículos de un solo uso tendrán un gravamen especial y se implementará un esquema de incentivos y sanciones para garantizar\n\nuna separación efectiva de todas las fracciones de residuos urbanos en origen.\n\n- Plan de agricultura sostenible que ayude a recuperar cultivos tradicionales adecuados a nuestros suelos, sustituyendo muchos de los actuales cultivos que exigen un consumo intensivo de agua y empobrecen los suelos. Racionalización de los cultivos de regadío bajo y priorización de los cultivos para consumo humano y producción de alimentos con baja huella de carbono.\n\n- Declaración del agua como bien común. Prohibición de la especulación empresarial del agua, predominando siempre el derecho de las personas al consumo de agua potable. Creación de empresas públicas de gestión del agua en las Comunidades Autónomas en que no existan para asegurar el acceso a este derecho por parte de toda la población.\n\n- Adecuar el importe de los cánones de vertido al valor real del recurso hídrico para incentivar la economía circular y el objetivo de vertido cero.\n\n- Revisión de todos los sistemas de distribución de agua del país. Reparación y, en su caso, sustitución de los sistemas más antiguos para reducir a menos de un 5% las pérdidas de por una canalización defectuosa y otros problemas en embalses. Optimizar este recurso tan valioso debería ser una prioridad absoluta de cualquier gobierno.\n\n- Los delitos medioambientales y ecológicos se han cuadriplicado en la última década. Proponemos elevar las penas ante estos delitos, de forma que no siga siendo más “barato” atentar contra el medio ambiente que las consecuencias. Además de las posibles penas de cárcel, las empresas y particulares que contaminen deberán reparar hasta el doble del daño causado. Es esencial agilizar los procesos jurídicos ante litigios de carácter ambiental para evitar actuaciones irreversibles o que impiden la aplicación efectiva de la normativa vigente, priorizando el principio de prevención.\n\n- Elaboración de un programa de actuación en colegios e institutos para hacer a los niños y jóvenes corresponsables del cambio necesario.\n\n- Uso de los medios públicos audiovisuales para favorecer la información, educación y sensibilización medioambiental.",
+   "oculta": false,
+   "categoria": "energia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "infancia",
+    "jovenes",
+    "autonomos",
+    "agentes",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 3,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Sobra la usura",
+   "tituloFrase": "Sobra la usura",
+   "texto": "3. Sobra la usura\n\nAsistimos a un proceso cada vez más acelerado de concentración del capital mundial, que además se va desplazando del circuito productivo al especulativo. Es más rentable especular que producir. El capital ha agotado la etapa de libre mercado y comienza a disciplinar a la sociedad para afrontar el caos que él mismo ha producido. Al mismo tiempo, los gobiernos bajan los impuestos al capital, sobreviven gracias al crédito y rebajan los gastos sociales.\n\nLos trabajadores, por su parte, dado el crecimiento del paro, se ven obligados a aceptar un deterioro paulatino de sus condiciones de trabajo: menos sueldo, más horas, etcétera.\n\nPor otra parte, la fragmentación social y el individualismo producen una enorme masa de individuos aislados con dificultades para actuar en conjunto y cambiar la dirección de las cosas.\n\nEn este cuadro de situación, entendemos que el sistema no puede encontrar la solución dentro de sí mismo. Todas las medidas que toman los gobiernos son absorbidas y acaban acelerando el proceso. Pensamos que es necesario poner en marcha un nuevo sistema económico.\n\nDebemos entender que se nos engaña cuando se nos quiere hacer creer que todo funciona gracias al capital. Todo funciona porque la gente hace que funcione. Es la gente la que mueve la agricultura, la industria y el comercio, es la gente la que fabrica los productos y ofrece los servicios y, además, todo esto se hace porque la gente usa esos productos y esos servicios, y es absurdo que una pequeñísima minoría se apropie de la mayor parte de los beneficios de ese circuito.\n\nUno de los principales problemas que afronta nuestro país son las cifras de paro. El desempleo constituye uno de los más grandes factores de desigualdad y exclusión. Las últimas reformas laborales van en la línea de apuntar hacia una desregularización total del mercado de trabajo. El futuro para el gran capital sería una forma de empleo sin normativas, en la que los trabajadores están totalmente desprotegidos y se vean obligados a aceptar estas condiciones, por abusivas que sean.\n\nEl falso mito de la productividad. Las recomendaciones de las grandes instituciones financieras -BCE, FMI- hacia los gobiernos siempre apuntan en una misma dirección: recortar el gasto público (es decir, dejar a la población indefensa reduciendo servicios sociales) y flexibilizar el mercado de trabajo (lo que en la práctica se traduce en trabajar más horas, por menor salario y atrasar la edad de\n\njubilación). Todo ello para aumentar una supuesta “productividad” que hará ser más competitivos a los estados. La competitividad traerá la recuperación económica y con ella se volverá a crear empleo. Es el cuento de la lechera neoliberal.\n\nEn realidad, la productividad no se ha reducido. El gran capital sigue produciendo inmensos beneficios (lo que es su objetivo e interés). El problema es que estos beneficios se acumulan cada vez en menos manos. Y el proceso acumulativo, lejos de revertir, aumenta y se acelera. Es ingenuo, además de falso, suponer que los mismos que nos han llevado a esta situación (grandes multinacionales, fondos de inversión y sus lacayos los gobernantes europeos) van a resolverla. En realidad, la gente les importa bien poco. Las personas les sobran. Para ellos son un mal menor que deben soportar para poder utilizarlos en su loca carrera hacia la acumulación de riqueza.\n\nEl reparto del empleo. La posibilidad de repartir el empleo (es decir, el tiempo de trabajo) como una de las soluciones al problema del paro no es nueva. Algunos economistas la han venido apuntando durante los últimos 40 años. Desde el filósofo Bertrand Russell hasta algunas interpretaciones del keynesianismo han propugnado que se podría trabajar menos gracias a las tareas que asumen las máquinas y al avance de la tecnología. Y esto, lejos de reducir los beneficios, los aumentaría, puesto que la productividad sería mayor y ahorraría costes sociales a los estados.\n\nLos humanistas estamos a favor de reducir la jornada laboral y de repartir el empleo hasta conseguir que el paro se reduzca o desaparezca. Por supuesto, manteniendo y aumentando los salarios, ya que todo beneficio que no se reinvierte en la mejora de las condiciones de trabajo o en la productividad es desviado hacia el circuito especulativo. Esta inversión se lograría aplicando una Propiedad Participada de los Trabajadores, descrita por el economista humanista José Luis Montero de Burgos en su obra Economía Mixta. En este tipo de propiedad, el capital y el trabajo comparten los beneficios y la gestión de la empresa.\n\nDiferimos, en cambio, en la obsesión por la búsqueda de una productividad y competitividad como objetivo absoluto del empleo. Necesitamos un cambio de paradigma que vaya más allá de lo económico para encarar cuestiones éticas, de concepción del ser humano y del sentido de la existencia. Si consideramos a las personas como meros productores y consumidores, la lógica del capital que alimenta esta estúpida cultura materialista estará plenamente justificada.\n\nEstas medidas económicas deben ir acompañadas de una política fiscal que grabe cualquier capital especulativo y persiga el fraude (España debería situarse a la cabeza de las denuncias contra los paraísos fiscales, impulsando tratados que impidan que los capitales generados en nuestro país puedan fugarse hacia otros territorios).\n\nTambién proponemos la creación de una Banca Pública Sin Interés que fomente una política de desarrollo y de creación de empleos y que compita con la banca privada.\n\nLos humanistas consideramos que todo ser humano, por el simple hecho de haber nacido, debe tener reconocida y asegurada la dignidad que le es inherente. Si nos consideramos a nosotros mismos meros eslabones de una cadena productiva, nada de lo que hagamos tendrá sentido (excepto trabajar para continuar alimentando este modelo mezquino). Si, en cambio, nos vivimos como transformadores y protagonistas de nuestra propia existencia, el sentido estará puesto en la humanización del mundo, en la liberación de la especie.\n\nY habrá, por supuesto, quien critique este pensamiento con cifras, teorías y tesis macroeconómicas, obviando cualquier componente moral. Pero ya conocemos hasta dónde nos han llevado esas prácticas y esa mirada deshumanizadora. Es, pues, el momento de pensar y construir una economía al servicio del ser humano.\n\nLa Renta Básica Universal\n\nLos humanistas nos unimos además a otros grupos y plataformas que están pidiendo la concesión de una Renta Básica Universal. Hoy en día, y por el simple hecho de haber nacido en un medio social, todo ser humano necesita disponer de vivienda, vestido, alimentación, educación y salud adecuadas para poder desarrollar sus potencialidades. Esto es perfectamente posible pues, en los últimos 40 años, la tecnología ha duplicado la existencia de bienes por persona y está aumentando exponencialmente la producción de riqueza.\n\nLa violencia económica creciente se sostiene por las leyes que promulgan los gobiernos al servicio de los intereses del gran capital, legalizando, de esta manera, la apropiación ilegítima de los bienes sociales por una pequeña parte de la sociedad. Pero los humanistas pensamos que \"puesto que es la sociedad, no el Estado, la productora de bienes, la propiedad de los medios de producción debe, coherentemente, ser social\".\n\nEl progreso humano, acumulado por miles de generaciones a lo largo de la historia, es un producto social creado por la colaboración y el trabajo conjunto de miles de millones de personas. Por ello\n\ndeberíamos disfrutar de sus frutos todos los miembros de la sociedad. De este modo, estaremos aplicando nuestro principio que dice \"trata a los demás como quieres que te traten\", fomentando la reciprocidad entre personas. La ecuación surgida en la revolución industrial que equipara empleo a subsistencia es obsoleta.\n\nDefinimos la RBU como una asignación monetaria que se caracteriza por ser individual, para todos y cada uno de los individuos; incondicional, sin cumplir ningún requisito para recibirla; suficiente para cubrir las necesidades básicas y universal, para todas las personas. Por ello, decimos que la renta básica universal es un “dividendo social”, una renta sobre una inversión anterior\n\nHoy, cuando más y más personas pasan a estar desempleadas, tiene mucho sentido el reconocimiento de la dignidad intrínseca y de los derechos iguales e inalienables de todos los miembros de la familia humana.\n\nPensiones\n\nEl principio rector del sistema de pensiones debe ser que, aún la más pequeña de las pensiones, debe ser suficiente para que esa persona o esa familia viva con dignidad hasta el final de sus días.\n\nEsto requiere que, dado que el valor del dinero es cambiante, las pensiones deben ajustarse anualmente al IPC para mantener su poder adquisitivo; aspirando a que, si la situación lo permite, esto sea revisado al alza para dar a nuestros mayores la mejor calidad de vida en su última etapa, cuando ya no pueden depender de su trabajo.\n\nSe nos repite que el poder adquisitivo de las pensiones públicas no podrá garantizarse a futuro de forma pública. Esto se adorna con una serie de datos estadísticos que tratan de enmascarar lo que realmente se está diciendo. Traslademos esa situación macroeconómica al plano familiar, por ejemplo, para hacernos una idea de su significado. ¿Aceptaríamos en nuestra familia el planteamiento de que a partir de un grado de inflación “x” empezáramos a reducir la ración de comida del abuelo? ¿O que a partir de un cierto decrecimiento del PIB le tenemos que echar a la calle? Bueno, eso es lo que significa “el sistema de pensiones no puede asegurar el poder adquisitivo de las pensiones públicas”.\n\nHabría que preguntarse entonces ¿cuál es el problema de las pensiones públicas? El problema de las pensiones radica en que el sector financiero quiere y necesita hacer negocio con éstas. Esto lleva a que las pensiones públicas se deterioren y todos tengamos que pasar por el aro de hacernos planes privados para su propio beneficio. Además, el gobierno ha estado utilizando el Fondo de\n\nReserva de las pensiones para otras partidas presupuestarias. ¿Es viable el sistema público de pensiones? Sí, con total rotundidad. Todas las intervenciones que se dan de forma sistemática en los medios de comunicación son de economistas neoliberales y que suelen trabajar para los bancos. Estos economistas analizan de forma muy parcial el tema, cuando la asignación de pensiones tiene un componente principalmente político, sin embargo, este aspecto es ignorado intencionadamente. El factor principal de la viabilidad de las pensiones no es la demografía, sino la creación de riqueza. El sistema público de pensiones de nuestro país no tiene problemas de sostenibilidad con crecimientos medios del 1,5 del PIB y España, salvando el año 2020 marcado por la pandemia, lo supera. El estado debe garantizar ese reparto equitativo de la riqueza a todas las capas de la población y el gobierno de España actual no lo está haciendo.\n\nEn cualquier caso, el tema no es técnico sino relativo al orden de prioridades. Los gobiernos deberían explicar muy claramente la prioridad que dan a las diferentes partidas en que emplean el presupuesto. Pensamos que antes de que haya personas jubiladas que no tengan suficiente para vivir hay muchas otras cosas de las que una sociedad civilizada puede prescindir.\n\nVivienda\n\nLa vivienda es un derecho humano. La violación del derecho a una vivienda digna para millones de personas constituye un atentado tanto al artículo 47 de la Constitución como a la Declaración Universal de Derechos Humanos de 1948 y al Pacto Internacional de Derechos Económicos, Sociales y Culturales, suscrito por el Estado español en 1977. El derecho a la vivienda no puede estar regido por las reglas de un mercado que no tiene a las personas como un valor central.\n\nAlgunas medidas urgentes en este terreno serían:\n\n Dar uso a viviendas vacías existentes mediante una bolsa de alquiler. El stock de más de tres millones de viviendas vacías pertenecientes a entidades bancarias deben constituir un parque de vivienda pública en alquiler.\n\n Derecho a acceder a una vivienda en régimen de alquiler social a cambio de una renta que no supere el 30% de los ingresos. Eso será una forma de regular el sistema de alquileres que hoy es abusivo.\n\n Paralización de los desahucios que violen derechos humanos hasta solucionar con carácter de urgencia el derecho a la vivienda de las personas afectadas.\n\n Establecer mediante ley la dación en pago para créditos hipotecarios que no superen los trescientos mil euros y con carácter retroactivo. Así, si un ciudadano se endeuda para construir o comprar una única vivienda para uso familiar y no logra pagar la deuda en los plazos establecidos, será desposeído del bien hipotecado y con eso se extingue la deuda. Una vez rematado o subastado el bien entregado en garantía por el ciudadano que no logró pagar la deuda, los acreedores no podrán perseguir los bienes personales del deudor ni de sus sucesores en derecho ni de la sociedad conyugal ni iniciar concurso de acreedores contra estos ni aun alegando deudas pendientes por costas procesales como honorarios de abogados y otros gastos. Tampoco podrán suscribirse pagarés y otros documentos de obligación autónomos de respaldo a la deuda.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "deroga": null,
+   "cifras": [
+    "renta que no supere el 30% de los ingresos"
+   ],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "autonomos",
+    "mayores",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 4,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Sobra el abandono de la salud y la educación",
+   "tituloFrase": "Sobra el abandono de la salud y la educación",
+   "texto": "4. Sobra el abandono de la salud y educación públicas\n\nEntendemos que toda política debe apuntar al progreso de la sociedad en conjunto. El ser humano, buscando la superación del dolor y del sufrimiento, ha ido construyendo lo que hoy conocemos como derechos sociales, relacionados con la salud, la educación y la calidad de vida de las poblaciones. Sin embargo, basta un simple vistazo a los Presupuestos Generales del Estado para darse cuenta de que estos derechos, para nosotros prioritarios, son considerados hoy como “gastos sociales” sin importancia. El presupuesto militar duplica lo invertido en salud y educación, por poner un ejemplo.\n\nLos Humanistas consideramos los recursos destinados a las áreas de educación y salud como una inversión en el ser humano y en el futuro conjunto. Poniendo todo en función de la salud y la educación, los complejísimos problemas económicos y tecnológicos de la sociedad actual tendrán el enmarque correcto para su tratamiento. Nos parece que procediendo de modo inverso no se llegará a conformar una sociedad con posibilidades evolutivas.\n\nEl gran argumento del capitalismo es poner todo en duda preguntando siempre de dónde saldrán los recursos y cómo aumentará la productividad, dando a entender que los recursos salen de los préstamos bancarios y no del trabajo del pueblo. Por lo demás, ¿de qué sirve la productividad si luego se esfuma de las manos del que produce? Quienes así objetan gastan miles de millones en ayudar a la banca y permiten que otros miles de millones escapen de la economía productiva a la especulación que no produce ningún beneficio social.\n\nDesde hace tiempo, esos mismos políticos que decidieron destinar los presupuestos a otras cuestiones que ellos consideran más importantes que la salud y la educación, quieren instalar, con la ayuda de los medios de comunicación, la idea de que estos servicios funcionarían mejor si son privatizados. Las denominadas “cogestiones” ocultan una privatización paulatina de la salud y la educación, al tiempo que la falta de recursos dedicados a estas áreas provoca la precarización de los servicios. Culpan de esta precariedad a inmigrantes o ancianos por el uso que hacen de la salud y la educación públicas, ahogan a los profesionales con jornadas más extensas y jóvenes licenciados se ven abocados al paro y a empleos mal remunerados. Esta degradación de lo público, programada desde intereses políticos y económicos, es la excusa que utilizan para la privatización.\n\nLos Humanistas decimos que la salud y la educación no pueden ser jamás un negocio. Son un derecho inalienable que todo ser humano debe poder disfrutar en unas condiciones óptimas y de forma totalmente gratuita.\n\nPor otro lado, la salud y educación se inscriben dentro de un modelo social que hoy está en crisis. Desde ese punto de vista, hay también que advertir el crecimiento de las plagas no solo físicas sino psicosociales. Si es parte de la educación la creación de un ser humano autoritario, violento y xenófobo, si es parte de su progreso sanitario el aumento del alcoholismo, el abuso de los psicofármacos (incluso con los menores), la drogadicción, la ludopatía y el suicidio, entonces de nada vale tal modelo.\n\nVenimos insistiendo en la necesidad de construir una revolución no violenta y la revolución implica educación y salud gratuita y de calidad para todos, porque en definitiva esos son los dos valores que deberán reemplazar el paradigma de la sociedad actual dado por la riqueza y el poder.\n\nLa educación debe ser pública gratuita y de calidad en todos los niveles, desde la educación infantil hasta la universidad. Una educación en la diversidad e integral, que forme y desarrolle a los niños y jóvenes en la capacidad del pensar, la integración y aceptación del cuerpo, la expresión emotiva y la sexualidad.\n\nLa asistencia sanitaria debe ser universal, pública y gratuita. La salud de la población no puede ser objeto de negocio y especulación y no pueden recortarse las prestaciones por ninguna razón. La concepción Humanista fomenta la investigación para desarrollar un sistema de salud basado en la prevención de las enfermedades y no en el gasto farmacéutico. Un sistema que promueva una visión holística de la salud, pública y gratuito.\n\nEs necesario revisar también nuestro sistema de cuidados, cuyo peso sigue recayendo en las mujeres, que trabajan sin recibir apoyo ni remuneración para cuidar a mayores, niños, personas enfermas o con algún tipo de dificultad. Las llamadas “políticas de austeridad”, impulsadas con la excusa de la crisis, quitaron (tendencia que no parece vaya a revertirse con los actuales planteamientos) aún más oxígeno a este modelo de por sí obsoleto y basado en una discriminación profunda. Los cuidados son una responsabilidad del conjunto social y las instituciones deben priorizarlos, con la dotación presupuestaria necesaria y con unos servicios públicos adecuados y universales.\n\nEl derecho a la educación y a la salud deben incluir los derechos sexuales y reproductivos. Es fundamental facilitar el acceso a una\n\nmaternidad libre y elegida, con acceso a la reproducción asistida, pero también a los últimos métodos anticonceptivos y la interrupción voluntaria del embarazo de todas las mujeres, incluidas las jóvenes de 16 y 17 años, en el Sistema Nacional de Salud Pública, en todas las comunidades autónomas, tal y como reconoce la leu. El reconocimiento de distintas opciones sexuales y modelos de familia ha de incorporarse a la legislación, sistemas educativos y protocolos sanitarios.\n\nLa salud y la educación son pilares desde los que construir una sociedad no violenta, entendiendo la violencia no solo como violencia física, sino también económica, cultural, religiosa, sexual, racial, psicológica y moral. En estos momentos, jóvenes, mujeres e inmigrantes son quienes más sufren la discriminación de un sistema que para perpetuarse necesita usar la violencia e impedir la plena participación en igualdad de determinados sectores sociales. Urge garantizar una salud universal y una educación para la no violencia, que peralte los aportes de todos los individuos y grupos sociales (mayorías o minorías) y promueva la metodología de la no violencia en la resolución de conflictos. El mundo cambia muy rápido y es necesaria la revisión de unos contenidos educativos que corren por detrás de una sociedad humana, científica y tecnológica que está buscando una nueva visión del mundo, una nueva sensibilidad y un nuevo ser humano muy lejos ya de las viejas enciclopedias.\n\nReclamamos también el derecho a la subjetividad que tiene el ser humano: a preguntarse por el sentido de su vida y a practicar y predicar públicamente sus ideas y su religiosidad o irreligiosidad. Cualquier pretexto que trabe el ejercicio, la investigación, la prédica y el desarrollo de la subjetividad... que lo trabe o lo postergue, muestra el signo de la opresión que detentan los enemigos de la humanidad. Son varios los ejemplos que encontramos en materia de salud y educación, incluyendo el ahogamiento por falta de recursos, la supresión de asignaturas o actividades por no considerarse “prácticas”, las privatizaciones, los beneficios otorgados a determinados credos y opciones de forma manifiesta o larvada y las trabas o censuras que afrontan otros pensamientos, opiniones o estilos de vida.\n\nALGUNAS MEDIDAS\n\nEducación\n\n-Educación pública gratuita y de calidad en todos los niveles,\n\ndesde la educación infantil hasta la universidad. -Acceso gratuito al material escolar, incluyendo los recursos\n\ntécnicos e informáticos necesarios.\n\n-Una educación en la diversidad (como es diversa la sociedad en\n\nla que vivimos, diversa en las razas, diversa en las culturas, diversas en las ideas y en las creencias) y que potencie los valores humanos de acuerdo a la máxima: “Nada por encima del ser humano, y ningún ser humano por debajo de otro”. -Una educación integral, que forme y desarrolle a niños, niñas y\n\njóvenes en la capacidad del pensar. La integración y aceptación del cuerpo, la expresión emotiva y la sexualidad. Estos pilares deberán ser adaptados a cada nivel educativo desde la educación infantil hasta la universidad. -La educación integral es el mejor modo de luchar contra\n\ncualquier forma de discriminación o violencia -entre las que se encuentran el machismo, el racismo, la intolerancia hacia las personas lgtbi,- y de fomentar el buen trato y la tolerancia, basada en el principio: “trata a los demás como quieres que te traten”.\n\nSanidad\n\n-La asistencia sanitaria debe ser universal, pública y gratuita. La\n\nsalud de la población no puede ser objeto de negocio y especulación y no pueden recortarse las prestaciones por ninguna razón. -La solución ante los problemas actuales no es la privatización\n\nsino mejorar la gestión haciéndola más transparente y con la participación de la Administración Pública, profesionales y los usuarios. -La concepción Humanista fomenta la investigación para\n\ndesarrollar un sistema de salud basado en la prevención de las enfermedades y no en el gasto farmacéutico. -Las políticas médicas tienen que venir de la experiencia, no de\n\nlos intereses económicos de laboratorios e industria médica, que antes que acabar con la enfermedad buscan multiplicar sus beneficios. Un ejemplo especialmente grave es el abuso de psicofármacos, sobre todo en niños y adolescentes, dictados por modas e informes que están directa o indirectamente manipulados por los propios laboratorios. Sabemos que en este momento histórico hay cada vez más tensiones, dificultades de comunicación, etcétera, pero eso no se resuelve introduciendo química en el sistema nervioso de los seres humanos.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "infancia",
+    "inmigrantes",
+    "jovenes",
+    "autonomos",
+    "mayores",
+    "mujeres",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 5,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Sobra la concentración de poder",
+   "tituloFrase": "Sobra la concentración de poder",
+   "texto": "5. Sobra la concentración de poder\n\nModelo de Estado\n\nLos humanistas entendemos el modelo de Estado como el tipo de organización que requiere la función pública. A raíz del conflicto catalán surgió un debate sobre el modelo de Estado que, en realidad, no pone la prioridad sobre las condiciones de vida de la gente sino sobre la distribución del poder y la capacidad de decidir, no de la gente, sino más bien de unos políticos que en general no tienen ningún interés en un cambio de sistema y que no ponen el acento sobre las prioridades de salud, educación, vivienda, empleo y políticas sociales.\n\nEn realidad, si queremos hablar de modelo de Estado, tenemos que hablar del tipo de organización y de coordinación que nos queremos otorgar. Y, más allá de eso, facilitar los cauces para que en esa organización participen el mayor número de personas. El ser humano, incluso en momentos tan difíciles como estos, tiene libertad para imaginar su futuro o para negarlo. Entendemos que la participación en la vida política es también un ejercicio de libertad. Y quienes niegan este ejercicio a otros están ejerciendo violencia sobre ellos.\n\nAsí ocurre, por ejemplo, cuando se aprueban leyes que limitan la participación, se silencian en los medios de comunicación opciones políticas que critican el sistema, o se impone a las poblaciones una forma organizativa que ellos no han elegido. Para dibujar el modelo de Estado al que aspiramos los humanistas, hay que devolver el poder de decisión a la gente, a las bases sociales. E impulsar las herramientas necesarias para que puedan ejercerlo.\n\nSin una Democracia Real, cualquier fórmula organizativa tenderá de nuevo a la acumulación del poder en manos de unos pocos, alentados y financiados por el gran capital. Actualmente el Estado es un instrumento insensible manejado por quienes tienen el dinero. Las personas están en un segundo plano. Los humanistas no queremos un Estado centralizado manejado por políticos corruptos e insensibles. Tampoco un paraestado que lo sustituya, dejándolo todo en manos del gran capital.\n\nPara los humanistas el tema principal en cuanto a la organización de las distintas administraciones públicas es la descentralización del poder hasta devolverlo a los pueblos. Por lo tanto, defendemos una organización federativa en la que el poder político real vuelva a la base social. Hay que dotar de competencias, y de presupuesto, a las distintas administraciones llegando hasta el nivel del municipio, y\n\ncolocando en este nivel el mayor grado de decisión, competencias y presupuesto. Y de ahí para arriba, por acuerdo y delegación; no como ahora en que la verdadera soberanía no está en la base social sino en las élites políticas y económicas.\n\nEsto sólo se conseguirá mediante una democracia directa apoyada por los instrumentos tecnológicos necesarios y otorgando a las administraciones municipales no sólo la gestión pública, sino también los recursos suficientes para hacerlo. Y por cierto que se trata de un modelo organizativo que apunta a la apertura como solución al creciente desorden provocado por los estados actuales. No hablamos de pequeños núcleos de decisión desconectados entre sí. Más bien al contrario. Apostamos por una organización social solidaria, construida por la base y desde la base, en la que las relaciones se establecerán de acuerdo al respeto y la colaboración mutuas. Y será así porque las propias poblaciones caerán en la cuenta de que no habrá progreso si no es de todos y para todos. Mientras esto no se propicie, cualquier opción independentista, sea en Cataluña, Euskadi o cualquier otro territorio, solo servirá para reproducir el mismo esquema que estamos criticando y para seguir manteniendo el mismo modelo de falta de democracia real, ahora en entidades más pequeñas. Por todo ello, el actual debate sobre el modelo de estado a raíz del conflicto catalán no está planteado sobre la devolución a la gente del poder de decisión y es un proceso sin interés desde una mirada humanista.\n\nRespecto a la Jefatura del Estado, el hecho de que sea de sucesión hereditaria es para los humanistas algo anacrónico e irracional que se mantiene porque su importancia real es simbólica. No obstante, los símbolos juegan su papel y el de la monarquía hereditaria es totalmente contrario al principio de “nada por encima del ser humano y ningún ser humano por debajo de otro. Para nosotros el Jefe del Estado como cualquier otro puesto político debe ser elegido por la gente, sujeto a las mismas leyes que los demás ciudadanos y a la posibilidad de ser revocado por el pueblo, quién detenta la verdadera soberanía según la Constitución.\n\nEl Estado, como cualquier otra construcción humana, es histórico y por tanto sujeto a variación. En consonancia con nuestra aspiración de un nuevo tipo de ser humano solidario y no-violento, los humanistas aspiramos a la superación de un Estado y una organización social donde el ser humano no es el valor central y a la construcción de la Nación Humana Universal como la única patria digna del hombre futuro.\n\nDemocracia Real\n\nLos grandes partidos, impulsados por los capitales a los que amparan, tratan de controlar cada vez más el sistema electoral, imponiendo leyes restrictivas para impedir la participación política.\n\nAsí las cosas, la gente de la calle vive de espaldas a los políticos. La gente habla y siente unas cosas, y los políticos hablan de otras, haciendo caso omiso a la expresión de los pueblos. Los índices de abstención aumentan y el debate de la cosa pública queda reducido a un mero espectáculo para la televisión.\n\nEntendemos que la raíz del conflicto es un sistema violento que presiona y que impone una escala de valores que ha llegado a degradar toda acción y conducta “social” que no genere beneficios económicos. Provoca la desconexión del ser humano de los demás y de sí mismo y promueve un individualismo atroz en todos los ámbitos del quehacer del ser humano.\n\nNuestro interés es el de Humanizar el campo de la política, entendiendo lo político como un modo de comunicación y de expresión cuya fuerza reside en la base, en los barrios, en las universidades, los centros de trabajo y los hogares. Para ello es necesario dar una mayor participación a la ciudadanía en las decisiones que más le afectan.\n\nPara empezar, los Humanistas promovemos desde hace 20 años la práctica de la Democracia Real, facilitando la participación con consultas populares vinculantes para cuestiones de relevancia. Así como la activación de Leyes de Responsabilidad Política, mediante las cuales todo aquel que no cumpla con lo prometido a sus electores pueda ser destituido y enjuiciado, en caso de grave perjuicio o mala intención.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "Cataluña",
+    "País Vasco"
+   ]
+  },
+  {
+   "n": 6,
+   "bloque": 6,
+   "seccion": "6.1",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Sobra la deshumanización",
+   "tituloFrase": "Sobra la deshumanización",
+   "texto": "6. Sobra la deshumanización\n\nPolítica internacional\n\nEn los últimos años se ha ido acelerando la comunicación y la interconexión mundial, y ciertos aspectos de tal fenómeno se han definido como “globalización”. Pero los Humanistas, que somos internacionalistas y aspiramos a un mundo múltiple y diverso, vemos en tal “globalización” los signos del anti-humanismo. Porque ocurre que el poder económico mundial ha pretendido manejar dicho proceso de acuerdo a sus intereses, creando un paraestado tanto en los niveles nacionales como a nivel mundial.\n\nEse paraestado opera dentro de los límites de los países comprando o chantajeando a los gobiernos, y manipulando la opinión pública mediante el control de los medios de comunicación masiva. Y también opera internacionalmente, teniendo a su servicio a organismos económicos como el FMI, el Banco Mundial y la OMC; creando tribunales internacionales a su medida como es el caso del CIADI; utilizando como gendarmes del mundo a los ejércitos de EEUU y la OTAN; y cubriendo todas sus fechorías bajo un manto de legalidad al tener el control de las decisiones de las Naciones Unidas.\n\nHacia la Nación Humana Universal\n\nLos Humanistas aspiramos a una Nación Humana Universal, en la que convergerá creativamente la enorme diversidad humana de etnias, lenguas y costumbres; de localidades, regiones y autonomías; de ideas y aspiraciones; de creencias, ateísmo y religiosidad.\n\nDentro de nuestras propuestas reiteramos por su urgencia la tarea de alertar, generar conciencia en toda la humanidad y reclamar el desarme nuclear total, el retiro inmediato de las tropas invasoras de los territorios ocupados, la reducción progresiva y proporcional del armamento convencional, la firma de tratados de no agresión entre países y la renuncia de los gobiernos a utilizar las guerras como medio para resolver conflictos.\n\nÉsta y no otra es la verdadera lucha contra la intolerancia y el fanatismo violento que el mismo sistema, que se escandaliza por su surgimiento a raíz de la última cadena de atentados en diversas partes del mundo, ha creado y mantiene y que no es otra cosa que el esperpéntico reflejo de la cara más inhumana y violenta del mismo sistema. Y así, los violentos de uno y otro bando forman parte a ojos del humanismo del mundo viejo que tendrá que desaparecer para dar\n\npaso a un nuevo ser humano no violento y a la primera civilización humana planetaria y a la Nación Humana Universal.\n\nAsimismo, el Partido Humanista denuncia la catástrofe ecológica y a sus promotores: el gran capital y la cadena de industrias y empresas destructivas, parientes próximas del complejo militar-industrial.\n\nAnte las políticas inhumanas antiinmigración, proponemos reconocimiento de iguales derechos y oportunidades para todos y fomento de la paz y la cooperación internacional con los países de donde provienen los inmigrantes, así como la apertura a las enseñanzas y los buenos ejemplos de otras culturas.\n\nLa vida humana es sagrada y, desde el convencimiento de que no habrá progreso si no es de todos y para todos y para todas, proponemos:\n\n Desmantelamiento de todos los centros de internamiento para extranjeros, así como el abandono de toda tentativa de crear cárceles para migrantes, en cualquiera de sus formas.\n\n Eliminación de ‘vallas’ en nuestras fronteras. Recordamos que esas fronteras solo existen para separar a los pobres y no tienen realidad para los capitales y la minoría cada día más escandalosamente rica del planeta.\n\n Impedir que los impuestos de la ciudadanía sean destinados a la ‘vigilancia de fronteras’, la ‘externalización’ de las mismas y la creación de ‘plataformas-prisiones’. Proponemos que estos fondos sean destinados a otros aspectos, como la acogida de estos seres humanos que llegan a España.\n\n No a la criminalización del migrante y del refugiado ¡Ningún ser humano es ilegal!\n\n Habilitar vías de ingreso legales a Europa para una real y efectiva lucha contra las mafias que especulan con el comercio de seres humanos. No solamente con la creación de “pasillos humanitarios”, sino, sobre todo, otorgando documentos de entrada legal a Europa.\n\n Crear una política de reparación a aquellos países a los que Europa lleva expoliando desde hace centurias.\n\n Control exhaustivo de las ventas de armas a países en conflicto, directa o indirectamente desde terceros países.\n\n Dejar de seguir los mandatos de EEUU, a través de la OTAN; dejar de ocupar territorios y de bombardear a las poblaciones, que se ven obligadas a huir buscando salvar sus vidas y las de los suyos.\n\n El cumplimiento escrupuloso de la Declaración de los Derechos Humanos, así como de las leyes internacionales en materia de asilo y migración.\n\nDesarme proporcional y progresivo\n\nCada vez se capta con mayor claridad el repudio que las personas sentimos ante la utilización de la violencia en todos los conflictos, ya sean internacionales (como las guerras provocadas en diferentes territorios) o locales (como la utilización de las fuerzas “del orden” para reprimir la expresión de distintos colectivos), así como también otras formas de violencia como la violencia machista.\n\n“En un mundo donde el dinero es el valor central, la guerra es un gran negocio”. Son muchos los indicadores que apuntan al acercamiento de un cambio de modelo, de un cambio de sistema. Justamente por ello el sistema se “revolverá” como un animal herido provocando conflictos, armando a todos los bandos que ha generado, promoviendo y justificando la violencia por doquier. Así se producirán distintas situaciones que pondrá en una seria disyuntiva a las Fuerzas Armadas: cumplir la legalidad o respetar la obediencia debida al poder político. La legalidad emana de la voluntad del pueblo, que puede que plantee cambios revolucionarios. ¿Se someterán entonces a la decisión de las mayorías o bien apoyarán a un poder ilegal?\n\nEs necesario un replanteamiento de las fuerzas armadas. Los ejércitos están diseñados como el factor primario de destrucción. Así están montadas las cosas desde hace mucho tiempo e, independientemente de la aversión que sentimos por toda forma de violencia, no podemos plantear la desaparición o el desarme unilateral de ejércitos creando vacíos que serían llenados por otras fuerzas agresivas. Son las mismas fuerzas armadas las que tienen una importante misión que cumplir al no obstruir la filosofía y la práctica del desarme proporcional y progresivo, inspirando además a los camaradas de otros países en esa dirección y dejando en claro que la función castrense en el mundo de hoy es la de evitar catástrofes y servidumbres dictadas por gobiernos ilegales que no responden al mandato popular. Entonces, el mayor servicio que las fuerzas armadas podrán aportar a su país y a toda la humanidad será el de evitar que existan las guerras.\n\nPropuestas\n\n- Desarme progresivo y proporcional de armamento convencional\n\n- Desmantelar los arsenales nucleares\n\n- Revocar el permiso a los EEUU para la instalación del escudo antimisiles en Rota\n\n- Retirada de las tropas españolas de cualquier territorio ocupado\n\n- Renuncia a la guerra como método para resolver conflictos\n\n- Salida de España de la OTAN\n\n- Redefinición del rol de las FFAA",
+   "oculta": false,
+   "categoria": "innovacion",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "inmigrantes",
+    "agentes",
+    "mujeres"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 7,
+   "bloque": 7,
+   "seccion": "7.1",
+   "pagina": 27,
+   "subapartado": null,
+   "titulo": "Sobra la desigualdad",
+   "tituloFrase": "Sobra la desigualdad",
+   "texto": "7. Sobra la desigualdad\n\nInnovación y nuevas tecnologías El desarrollo científico y tecnológico no puede ser cuestionado por el hecho de que algunos adelantos hayan sido o sean utilizados en contra de la vida y el bienestar. En los casos en que se cuestiona a la tecnología se debería hacer una previa reflexión respecto a las características del sistema que utiliza el avance del saber con fines espurios.\n\nEl progreso en medicina, comunicaciones, robótica, ingeniería genética y otros tantos campos, desde luego que puede ser aprovechado en dirección destructiva. Otro tanto vale respecto a la utilización de la técnica en la explotación irracional de recursos, polución industrial, contaminación y deterioro ambiental. Pero todo ello denuncia el signo negativo que comanda la economía y los sistemas sociales. Así, bien sabemos que hoy se está en condiciones de solucionar los problemas de alimentación de toda la humanidad y sin embargo comprobamos a diario que existen hambrunas, desnutrición y padecimientos infrahumanos porque el sistema no está en disposición de abocarse a esos problemas, destinando sus ganancias a una mejora global de la calidad de la vida humana.\n\nTodas las investigaciones, descubrimientos y experiencias, que como acumulación, se han ido produciendo a los largo de toda nuestra historia, hoy se han convertido en fuente de negocio y de presión, desviándose de la intención primera de mejorar la vida humana, y dirigiéndose por el contrario, hacia el deterioro selectivo de esta en beneficio de unos pocos.\n\nEl derrumbe manifiesto de este sistema pone en situación de elegir, cada vez con más claridad, acerca de la dirección a tomar en el campo científico y tecnológico. O se sigue eligiendo el beneficio económico o se aboga decididamente hacia la solución de los problemas de la humanidad, comenzando por la nutrición y la salud para todos.\n\nEs prioritario y urgente desviar todo el esfuerzo investigador dedicado actualmente al desarrollo armamentístico, inmoral en sí mismo, hacia el campo de la salud y la mejora de la calidad de vida de todas las poblaciones. Es también necesario recordar el aspecto ético de las acciones a todos aquellos que se abogan a la investigación o al desarrollo tecnológico, debiendo reflexionar sobre el destino a que van a ser dedicados sus descubrimientos, exigiendo conocer en su totalidad la aplicación de los programas a los que dedican su esfuerzo. Es por ello que proponemos la creación urgente de un\n\ncódigo ético que dé una dirección humanizadora a toda labor de investigación.\n\nEl sistema social actual ya ha llegado a su límite, y va dejando tras de sí un innumerable listado de conflictos sin resolver, que en su desarrollo van a provocar situaciones de peligro difíciles de prever. Ahora más que nunca cobra sentido la proclama de “abraza una causa digna: Humaniza la Tierra”.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "pacientes"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": []
+  }
+ ]
 }

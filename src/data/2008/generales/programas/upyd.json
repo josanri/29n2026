@@ -1,5 +1,5 @@
 {
- "notaMetodo": "El texto se extrae de un PDF que no viene de la web del partido: es la copia que publicó el diario El Mundo ({pdf}; la fecha es la de los metadatos del archivo), porque no se encontró una copia oficial. El programa no numera sus propuestas en una sola serie: aquí cada punto o viñeta de primer nivel de sus listas de propuestas es una propuesta, con sus subpuntos dentro, numeradas del 1 al {n} en el orden del documento. Los puntos que solo diagnostican o describen quedan en la introducción de su apartado, y el sumario ejecutivo de política exterior no se repite. Las propuestas no tienen título propio: el título es la primera frase o, si es larga, sus primeras palabras. La categoría principal de cada propuesta es una asignación editorial. Los colectivos, las palancas y los territorios se detectan con palabras clave, por eso son una aproximación. El número de página enlaza con el PDF.",
+ "notaMetodo": "El texto se extrae de un PDF que no viene de la web del partido: es la copia que publicó el diario El Mundo ({pdf}; la fecha es la de los metadatos del archivo); se ofrece también la edición del partido, con otra paginación. El programa no numera sus propuestas en una sola serie: aquí cada punto o viñeta de primer nivel de sus listas de propuestas es una propuesta, con sus subpuntos dentro, numeradas del 1 al {n} en el orden del documento. Los puntos que solo diagnostican o describen quedan en la introducción de su apartado, y el sumario ejecutivo de política exterior no se repite. Las propuestas no tienen título propio: el título es la primera frase o, si es larga, sus primeras palabras. La categoría principal de cada propuesta es una asignación editorial. Los colectivos, las palancas y los territorios se detectan con palabras clave, por eso son una aproximación. El número de página enlaza con el PDF.",
  "id": "upyd",
  "partido": "Unión, Progreso y Democracia",
  "siglas": "UPyD",
@@ -10,14 +10,27 @@
  "subtitulo": "Elecciones Generales 2008",
  "elecciones": "Elecciones generales · 9 de marzo de 2008",
  "observaciones": [
-  "El archivo no viene de la web del partido: es la copia que publicó el diario El Mundo. No se encontró una copia oficial ni una copia oficial archivada.",
+  "El análisis sigue la paginación de la edición que publicó El Mundo. También se ofrece la edición de 111 páginas archivada desde la web de UPyD, aprobada por el Consejo Político el 2 de febrero de 2008.",
   "El programa no numera sus propuestas de forma correlativa. Aquí cada punto o viñeta de primer nivel de «Propuestas» es una propuesta, con sus subpuntos dentro; en Medio ambiente, cada letra es una propuesta. Los puntos que solo diagnostican o describen quedan en la introducción de su apartado.",
   "En Política exterior cuentan las categorías desarrolladas. El «Sumario ejecutivo» (páginas 59-62), que las resume, no se cuenta ni se repite aquí.",
   "El capítulo de Cultura salta el punto 5 y algunas de sus listas saltan la letra «d»."
  ],
  "pdf": "/programas/upyd-programa-9m-2008.pdf",
- "fuentePdf": "https://e00-elmundo.uecdn.es/especiales/2008/02/espana/elecciones2008/programas/upd.pdf",
- "fuenteNoOficial": true,
+ "documentos": [
+  {
+   "titulo": "Copia de El Mundo · edición analizada",
+   "pdf": "/programas/upyd-programa-9m-2008.pdf",
+   "nombreDescarga": "upyd-programa-9m-2008.pdf",
+   "paginas": 105
+  },
+  {
+   "titulo": "Edición del partido · web archivada",
+   "pdf": "/programas/upyd-programa-9m-2008-oficial.pdf",
+   "nombreDescarga": "upyd-programa-9m-2008-oficial.pdf",
+   "paginas": 111
+  }
+ ],
+ "fuentePdf": "https://web.archive.org/web/20081203101933id_/http://www.upyd.es:80/fckupload/file/Programa%20electoral%202008/Programa%20Electoral%202008.pdf",
  "paginas": 105,
  "fechaPdf": "2008-02-16",
  "unidadMedida": "propuesta",

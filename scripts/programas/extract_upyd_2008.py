@@ -313,8 +313,8 @@ ORDEN_PLAZOS = ['De inmediato', 'En la legislatura', 'En 2012', 'En cuatro años
 
 TOTAL = 311
 OBSERVACIONES = [
-    'El archivo no viene de la web del partido: es la copia que publicó el diario El Mundo. No se encontró una copia '
-    'oficial ni una copia oficial archivada.',
+    'El análisis sigue la paginación de la edición que publicó El Mundo. También se ofrece la edición de 111 páginas '
+    'archivada desde la web de UPyD, aprobada por el Consejo Político el 2 de febrero de 2008.',
     'El programa no numera sus propuestas de forma correlativa. Aquí cada punto o viñeta de primer nivel de '
     '«Propuestas» es una propuesta, con sus subpuntos dentro; en Medio ambiente, cada letra es una propuesta. Los '
     'puntos que solo diagnostican o describen quedan en la introducción de su apartado.',
@@ -369,8 +369,14 @@ def crear_programa(pdf, actual):
         'elecciones': 'Elecciones generales · 9 de marzo de 2008',
         'observaciones': OBSERVACIONES,
         'pdf': '/programas/upyd-programa-9m-2008.pdf',
-        'fuentePdf': 'https://e00-elmundo.uecdn.es/especiales/2008/02/espana/elecciones2008/programas/upd.pdf',
-        'fuenteNoOficial': True, 'paginas': len(documento), 'fechaPdf': '2008-02-16',
+        'documentos': [
+            {'titulo': 'Copia de El Mundo · edición analizada', 'pdf': '/programas/upyd-programa-9m-2008.pdf',
+             'nombreDescarga': 'upyd-programa-9m-2008.pdf', 'paginas': len(documento)},
+            {'titulo': 'Edición del partido · web archivada', 'pdf': '/programas/upyd-programa-9m-2008-oficial.pdf',
+             'nombreDescarga': 'upyd-programa-9m-2008-oficial.pdf', 'paginas': 111},
+        ],
+        'fuentePdf': 'https://web.archive.org/web/20081203101933id_/http://www.upyd.es:80/fckupload/file/Programa%20electoral%202008/Programa%20Electoral%202008.pdf',
+        'paginas': len(documento), 'fechaPdf': '2008-02-16',
         'unidadMedida': 'propuesta', 'unidadMedidas': 'propuestas',
         'presentacion': {'titulo': 'Introducción', 'texto': presentacion},
         'cifras': cifras, 'plazos': plazos, 'ordenPlazos': ORDEN_PLAZOS, 'verbos': [],

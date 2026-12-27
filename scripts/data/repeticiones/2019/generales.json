@@ -1,4 +1,16 @@
 {
+  "pcte": {
+    "script": "programas/extract_pcte_10n_2019.py",
+    "pdf": "pcte-programa-10n-2019.pdf"
+  },
+  "ph": {
+    "script": "programas/extract_programa_por_apartados.py",
+    "pdf": "ph-programa-10n-2019.pdf"
+  },
+  "eh-bildu": {
+    "script": "programas/extract_programa_por_apartados.py",
+    "pdf": "eh-bildu-programa-10n-2019.pdf"
+  },
   "cc": {
     "script": "programas/extract_cc_2019n.py",
     "pdf": "cc-manifiesto-10n-2019.pdf"

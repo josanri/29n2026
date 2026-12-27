@@ -1,26 +1,598 @@
 {
- "id": "espana-vaciada",
  "partido": "España Vaciada",
  "siglas": "ESPAÑA VACIADA",
  "color": "#2b9348",
  "colorClaro": "#a0cead",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "programa": "Programa electoral de España Vaciada en León",
+ "subtitulo": "Programa electoral de España Vaciada en León · Elecciones generales · 23 de julio de 2023",
  "elecciones": "Elecciones generales · 23 de julio de 2023",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "fuentePdf": "https://web.archive.org/web/20230726164655id_/https://xn--espaavaciada-dhb.org/wp-content/uploads/2023/07/Programa-EV-23J-LEON.pdf",
+ "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado puede contener varias propuestas y su contexto. Las páginas corresponden al PDF. La edición corresponde a la candidatura de León.",
+ "comunidad": "León",
+ "id": "espana-vaciada",
+ "pdf": "/programas/espana-vaciada-leon-programa-23j-2023.pdf",
+ "paginas": 19,
+ "vacio": false,
+ "unidadMedida": "apartado",
+ "unidadMedidas": "apartados",
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Presentación",
+  "texto": "En España, el 70% de la población vive en el 30% del territorio.\n\nLeón se desangra, en el último año, hemos perdido 19 habitantes al día.\n\nLEÓN ESPAÑA VACIADA es un proyecto transversal que no entiende de ideologías sino de lucha por revertir esa enorme crisis poblacional que nos asola.\n\nBuscamos el desarrollo real y sostenible de nuestra provincia a través de la igualdad de oportunidades, el fin de los desequilibrios territoriales, la gestión pública profesional y el bienestar de todos, vivas donde vivas, porque SER MENOS NO RESTA DERECHOS.\n\nSomos la oportunidad real de cambio para León y para España.\n\nVACIADA España\n\nLEÓN\n\nMANIFIESTO"
  },
- "cifras": [],
+ "cifras": [
+  {
+   "valor": "25",
+   "unidad": "%",
+   "texto": "Presupuesto sanitario para atención primaria",
+   "contexto": "25% del presupuesto sanitario público total",
+   "medida": 2
+  }
+ ],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": []
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Reto demográfico y cohesión territorial",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 2,
+   "titulo": "Sanidad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 3,
+   "titulo": "Carreteras",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 4,
+   "titulo": "Ferrocarril",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 5,
+   "titulo": "Conectividad digital",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 7
+  },
+  {
+   "id": 6,
+   "titulo": "Fiscalidad y autónomos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 7,
+   "titulo": "Juntas vecinales y descentralización",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 9
+  },
+  {
+   "id": 8,
+   "titulo": "Energía y territorio",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 10
+  },
+  {
+   "id": 9,
+   "titulo": "Custodia del territorio",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 12
+  },
+  {
+   "id": 10,
+   "titulo": "Dependencia y acogida",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 13
+  },
+  {
+   "id": 11,
+   "titulo": "Turismo y actividad rural",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 15
+  },
+  {
+   "id": 12,
+   "titulo": "Formación y servicios públicos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 17
+  },
+  {
+   "id": 13,
+   "titulo": "El Teleno y reforma electoral",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 18
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Reto demográfico y cohesión territorial",
+   "tituloFrase": "Reto demográfico y cohesión territorial",
+   "pagina": 3,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Sanidad",
+   "tituloFrase": "Sanidad",
+   "pagina": 4,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Carreteras",
+   "tituloFrase": "Carreteras",
+   "pagina": 5,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Ferrocarril",
+   "tituloFrase": "Ferrocarril",
+   "pagina": 6,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Conectividad digital",
+   "tituloFrase": "Conectividad digital",
+   "pagina": 7,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Fiscalidad y autónomos",
+   "tituloFrase": "Fiscalidad y autónomos",
+   "pagina": 8,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Juntas vecinales y descentralización",
+   "tituloFrase": "Juntas vecinales y descentralización",
+   "pagina": 9,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "8.1",
+   "bloque": 8,
+   "titulo": "Energía y territorio",
+   "tituloFrase": "Energía y territorio",
+   "pagina": 10,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "9.1",
+   "bloque": 9,
+   "titulo": "Custodia del territorio",
+   "tituloFrase": "Custodia del territorio",
+   "pagina": 12,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "10.1",
+   "bloque": 10,
+   "titulo": "Dependencia y acogida",
+   "tituloFrase": "Dependencia y acogida",
+   "pagina": 13,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "11.1",
+   "bloque": 11,
+   "titulo": "Turismo y actividad rural",
+   "tituloFrase": "Turismo y actividad rural",
+   "pagina": 15,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "12.1",
+   "bloque": 12,
+   "titulo": "Formación y servicios públicos",
+   "tituloFrase": "Formación y servicios públicos",
+   "pagina": 17,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "13.1",
+   "bloque": 13,
+   "titulo": "El Teleno y reforma electoral",
+   "tituloFrase": "El Teleno y reforma electoral",
+   "pagina": 18,
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Reto demográfico y cohesión territorial",
+   "tituloFrase": "Reto demográfico y cohesión territorial",
+   "texto": "Realización de propuestas políticas reales, sociales y económicas cuyo fin sea el de revertir la DESPOBLACIÓN, adecuando la legislación española para conseguir el REEQUILIBRIO TERRITORIAL necesario para corregir la FALTA DE OPORTUNIDADES en la España menos poblada.\n\nEstablecer un PACTO DE ESTADO CONTRA LA DESPLOBLACIÓN con discriminación positiva en materia social, de emprendimiento y fiscal para favorecer el justo reparto de los recursos.\n\nMODELO DE DESARROLLO\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "territorio",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 2,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Sanidad",
+   "tituloFrase": "Sanidad",
+   "texto": "Convertiremos la Atención Primaria en el eje principal del Sistema Sanitario con un 25% del presupuesto sanitario público total, basándonos en la promoción de la salud preventiva.\n\nConsultorios locales de Atención Primaria en cada Zona Básica de Salud, con atención garantizada de medicina de familia, enfermería y pediatría.\n\nDuplicaremos el ratio de enfermería de modo que las necesidades de una población con una alta incidencia de enfermedad crónica, sean siempre atendidas.\n\nGarantizaremos la asistencia sanitaria urgente en 30 minutos con ambulancias de SVA y SVB (Soporte Vital Avanzado y Básico).\n\nASISTENCIA SOCIO-SANITARIA\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "sanidad",
+   "deroga": null,
+   "cifras": [
+    "25% del presupuesto sanitario público total"
+   ],
+   "plazo": null,
+   "colectivos": [
+    "familias",
+    "pacientes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 3,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Carreteras",
+   "tituloFrase": "Carreteras",
+   "texto": "Creemos que toda la población española debe estar a menos de 30 minutos de una carretera de alta capacidad.\n\nPlan de ejecución en las siguientes vías: Finalización Autovía A60 León-Valladolid. Autovía del Esla: Mansilla-Cistierna. Finalización Autovía A76: Ourense-Ponferrada. Autovía Ponferrada-Villablino Autovía León-Bragança.\n\nEliminación de peajes AP66 León-Campomanes y AP71 León-Astorga.\n\nINFRAESTRUCTURAS\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 4,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Ferrocarril",
+   "tituloFrase": "Ferrocarril",
+   "texto": "Renovación integral de las líneas de ferrocarril convencionales para adaptarlas a velocidades de 160-200 Km/h.\n\nPuesta en marcha de los siguientes servicios: AVE: León - Astorga - Ponferrada. AVE: Ruta de la Plata FEVE: puesta en marcha de la integración en León ciudad, aumento de frecuencias, creación de recorridos intermedios y modernización general del servicio. Conexión con estación Valgrande Pajares: tren invernal a la estación de esquí.\n\nMejorar las conexiones con mínimo 10 trayectos diarios de ida y otros 10 de vuelta para el tren del Bernesga, tren de Ponferrada y tren de Sahagún.\n\nINFRAESTRUCTURAS\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 5,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Conectividad digital",
+   "tituloFrase": "Conectividad digital",
+   "texto": "Fibra óptica y 5G vivas donde vivas en 2024 y desaparición de la brecha digital. Modificación de la Ley General de Telecomunicaciones e introducción de la perspectiva rural.\n\nRegulación específica de los nuevos planes de extensión de banda ancha u otros de ámbito estatal, autonómico o provincial.\n\nExtensión nuevas tecnologías a proyectos en zonas rurales facilitando el teletrabajo y la agricultura y ganadería 4.0.\n\nCONECTIVIDAD Y DIGITALIZACIÓN\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 6,
+   "bloque": 6,
+   "seccion": "6.1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Fiscalidad y autónomos",
+   "tituloFrase": "Fiscalidad y autónomos",
+   "texto": "Reducción del 25% de IRPF a autónomos/as en León.\n\nReduciremos la cuota a autónomos/as a una tarifa plana de 30€ si los ingresos no superan los 2.000 € al mes. A partir de dicho umbral será progresiva según sus ingresos.\n\nReduciremos el tipo general de Impuesto de Sociedades del 25% al 17,5% en León.\n\nFomentaremos un Plan de polígonos industriales sostenibles y descentralizados.\n\nECONOMÍA\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "autonomos"
+   ],
+   "palancas": [
+    "impuestos",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 7,
+   "bloque": 7,
+   "seccion": "7.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Juntas vecinales y descentralización",
+   "tituloFrase": "Juntas vecinales y descentralización",
+   "texto": "Recuperación de competencias y defensa de las juntas vecinales.\n\nDescentralización progresiva de la administración pública así como de las sedes de empresas públicas en favor de nuevas ubicaciones con criterios demográficos.\n\nDesarrollaremos el Plan Retorno León Joven, de modo que aquellos leoneses que residen fuera de la provincia puedan regresar y desarrollar su proyecto.\n\nCrear un Plan Nacional de Vivienda Rural que establezca mecanismos que incentiven la puesta en el mercado de las viviendas deshabitadas y en ruinas.\n\nGarantizar el acceso a servicios bancarios eliminando la exclusión financiera.\n\nPOLÍTICA TERRITORIAL\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "territorio",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "jovenes",
+    "rural"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 8,
+   "bloque": 8,
+   "seccion": "8.1",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Energía y territorio",
+   "tituloFrase": "Energía y territorio",
+   "texto": "Renovables sí, pero no así.\n\nPromover la soberanía energética municipio a municipio fomentando el autoconsumo y las comunidades energéticas locales.\n\nReserva del 20% de la capacidad de acceso a los nudos de la red de transporte a comunidades energéticas.\n\nOrdenación de los proyectos de las empresas energéticas exigiendo: - Coparticipación local mínima del 25%. - Formación y contratación de personal del municipio. - Canon de un 15% por 1 kilovatio hora generado.\n\nENERGÍA\n\nVACIADA España\n\nLEÓN\n\nEnergía hidroeléctrica: recuperación de centrales minihidráulicas.\n\nAprovechamiento sostenible de biomasa forestal.\n\nRepotenciación de los asistentes parques eólicos entendido como tal la sustitución por equipos de eficiencias mayores.\n\nAprovechamiento energético de residuos ganaderos, urbanos e industriales para generación de biogás.\n\nENERGÍA\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "energia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "rural",
+    "mayores"
+   ],
+   "palancas": [],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 9,
+   "bloque": 9,
+   "seccion": "9.1",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Custodia del territorio",
+   "tituloFrase": "Custodia del territorio",
+   "texto": "Creación de un impuesto a la custodia del territorio: en base al consumo y la generación de recursos (agrícolas, ganaderos, forestales y energéticos) se establecerá un canón a pagar por los territorios consumidores y a recibir por los territorios productores.\n\nDeclaración de la Cordillera Cantábrica como Entidad con Personalidad Jurídica propia.\n\nGestión forestal sostenible: fomentar la limpieza del monte, la integración de la ganadería extensiva y el aprovechamiento de recursos como la biomasa, la resina o las setas.\n\nEvitar la sobreexplotación de acuíferos con la modernización de regadíos y revisión de las medidas compensatorias de las hidroeléctricas a las localidades con embalses.\n\nMEDIO AMBIENTE\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "rural",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 10,
+   "bloque": 10,
+   "seccion": "10.1",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Dependencia y acogida",
+   "tituloFrase": "Dependencia y acogida",
+   "texto": "Promocionaremos la Autonomía Personal y Atención de Personas en Situación de Dependencia tanto en el medio rural como urbano, posibilitando la opción de envejecer en el hogar, a través de un modelo asistencial mixto domiciliario-residente.\n\nImplantación plena del Servicio a Ayuda a Domicilio Esencial 24h estableciendo un copago del servicio proporcional a su renta.\n\nReforzaremos los recursos existentes para la protección y atención de víctimas de violencia machista y sus hijos.\n\nLAS PERSONAS\n\nVACIADA España\n\nLEÓN\n\nFomentaremos el medio rural como lugar de acogida e integración de migrantes, favoreciendo la creación de nuevos puestos de trabajo y la fijación de población.\n\nMejoraremos la inspección de los centros residenciales de personas mayores.\n\nIncrementaremos el permiso de maternidad a las 32 semanas y las bajas por enfermedad durante el embarazo se considerarán bajas por maternidad.\n\nFomento del teletrabajo e incentivo para empresas que lo faciliten en sus plantillas.\n\nLAS PERSONAS\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "inmigrantes",
+    "rural",
+    "mayores",
+    "discapacidad",
+    "mujeres",
+    "victimas"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 11,
+   "bloque": 11,
+   "seccion": "11.1",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Turismo y actividad rural",
+   "tituloFrase": "Turismo y actividad rural",
+   "texto": "Creación de un Plan de Competitividad Turística de León para dinamizar y aprovechar el potencial turístico de todas las comarcas de la provincia de León.\n\nDesarrollo de Plan de Sostenibilidad Turística para el Parque Nacional de Picos de Europa.\n\nPlan de comercialización enoturístico en El Bierzo.\n\nPlan internacional de promoción de las siete Reservas de la Biosfera leonesas.\n\nFinalización de la ampliación de San Marcos.\n\nPotenciar proyectos innovadores y dinamizadores como los Museos Vivos.\n\nTURISMO\n\nVACIADA España\n\nLEÓN\n\nEstrategia estatal de fomento de la ganadería extensiva.\n\nMoratoria en la instalación de macrogranjas, en tanto en cuanto no se hayan llevado a cabo censos de ganado.\n\nIdentificación y promoción de productos de cercanía y ecológicos y su inroducción en comedores escolares, de centros hospitalarios y asistenciales.\n\nEstrategia estatal agrícola para la adecuación del sector al cambio climático.\n\nPAC: incentivos a la incorporación de jóvenes a la actividad agrícola y ganadera.\n\nGANADERÍA Y AGRICULTURA\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "rural",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "infancia",
+    "jovenes",
+    "rural"
+   ],
+   "palancas": [
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 12,
+   "bloque": 12,
+   "seccion": "12.1",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Formación y servicios públicos",
+   "tituloFrase": "Formación y servicios públicos",
+   "texto": "Impulsaremos la creación de formación de profesiones de ámbito rural acorde a las potencialidades del territorio (enología, ganadería, apicultura, etc).\n\nGratuidad de los libros de texto en la educación obligatoria.\n\nCreación del Festival Internacional de Literatura Infantil.\n\nApoyo a los eventos culturales de inicitiva local basados en las tradiciones y recursos propios en toda la provincia.\n\nReapertura del Teatro Emperador como referente cultural de la ciudad de León.\n\nEDUCACIÓN Y CULTURA\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "educacion",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 13,
+   "bloque": 13,
+   "seccion": "13.1",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "El Teleno y reforma electoral",
+   "tituloFrase": "El Teleno y reforma electoral",
+   "texto": "Creación de un órgano gestor con participación de la población local para el Campo de Tiro de El Teleno.\n\nModificación de la LOREG que limite el envío de publicidad electoral domiciliaria y que regule con criterios de igualdad y sostenibilidad el uso des materiales y espacios publicitarios.\n\nFomento de la cooperación entre entidades locales menores de diferentes territorios mediante el intercambio de experiencias y proyectos.\n\nY ADEMÁS\n\nVACIADA España\n\nLEÓN",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [
+    "España"
+   ]
+  }
+ ]
 }

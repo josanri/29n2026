@@ -1,29 +1,986 @@
 {
- "id": "pcpe",
  "partido": "Partido Comunista de los Pueblos de España",
  "siglas": "PCPE",
- "color": "#bf0e1d",
- "colorClaro": "#efc3c6",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "color": "#b91c1c",
+ "colorClaro": "#f6dada",
+ "programa": "Programa electoral del PCPE",
+ "subtitulo": "Programa electoral del PCPE · Elecciones generales · 20 de diciembre de 2015",
  "elecciones": "Elecciones generales · 20 de diciembre de 2015",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "fuentePdf": "https://pcpe.es/wp-content/uploads/2015/12/ProgramaCast.pdf",
+ "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado conserva las medidas y el contexto con que se presentan. Las páginas corresponden al PDF.",
+ "id": "pcpe",
+ "pdf": "/programas/pcpe-programa-20d-2015.pdf",
+ "paginas": 23,
+ "vacio": false,
+ "unidadMedida": "apartado",
+ "unidadMedidas": "apartados",
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Presentación",
+  "texto": "Partido Comunista de los Pueblos de España\n\n0. EJES PROGRAMÁTICOS\n\nEl PCPE, como Partido de la clase obrera, centra su propuesta política, y electoral, en el avance de la clase obrera hacia su liberación de la esclavitud capitalista. Si todo lo producimos todo lo decidimos. El PCPE es la voz de la clase obrera.\n\nEl PCPE plantea cuatro ejes esenciales de nuestra propuesta política. Se trata de unas líneas rectoras que marcan nuestro trabajo antes, durante y después de las elecciones.\n\nEJE 1 - TODO PARA LA CLASE OBRERA\n\nEl PCPE, como Partido de la clase obrera, centra su propuesta política, y electoral, en el avance de la clase obrera hacia la conquista de sus derechos. Si todo lo producimos todo lo decidimos. Así, el PCPE es la voz de la clase obrera.\n\nEJE 2 - NACIONALIZACIÓN DE LOS SECTORES ESTRATÉGICOS\n\nLos grandes monopolios controlan toda la economía española, arruinan a los pequeños y medianos productores y establecen su poder dictatorial ayudados por los partidos políticos burgueses y reformistas. Expropiar a los expropiadores es una prioridad para establecer un poder democrático y la justicia social en nuestra sociedad.\n\nEJE 3 - SALIDA DEL EURO, LA UE Y LA OTAN\n\nLa Unión Europea es la estructura política del imperialismo para imponer la dictadura del capital hoy. Su brazo económico es el euro, y su brazo militar es la OTAN como instrumento de violencia superior. La clase obrera ha de destruir estas estructuras de poder del enemigo de clase para avanzar hacia su emancipación.\n\nEJE 4 - ORGANIZAR EL CONTRAATAQUE, TOMAR EL PODER, CONSTRUIR EL SOCIALISMO-COMUNISMO\n\nEs el momento histórico de dar fin al sistema capitalista. Un sistema que está en quiebra y es incapaz de dar ya nada positivo a la Humanidad, a los pueblos y a la clase obrera. Agrupar las fuerzas, unir a las trabajadoras y a los trabajadores, organizar el contraataque y liberarnos de la dictadura del capital. Es el momento de dar paso a la nueva sociedad, al poder obrero, al socialismo y al comunismo.\n\n>ÍNDICE\n\nPartido Comunista de los Pueblos de España\n\nEstos cuatro ejes principales se desarrollan en una serie de medidas más concretas, inmediatas o a medio plazo, que tienen como objetivo principal aliviar la situación de emergencia que vive la mayoría social de nuestro país, confrontando con el brutal ataque contra los derechos laborales, sociales y democráticos que estamos viviendo, para poder desarrollar la conciencia de lucha revolucionaria que permita organizar el contraataque y la toma del poder para la construcción del socialismo-comunismo."
  },
- "cifras": [],
+ "cifras": [
+  {
+   "valor": "45",
+   "unidad": "días",
+   "texto": "Indemnización por despido",
+   "contexto": "indemnización por despido de 45 días",
+   "medida": 1
+  },
+  {
+   "valor": "35",
+   "unidad": "horas",
+   "texto": "Jornada de trabajo sin rebaja salarial",
+   "contexto": "jornada laboral a 35 horas sin rebaja salarial",
+   "medida": 1
+  }
+ ],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
- "resultados": [
-  "x-pcpe"
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Empleo e industria productiva",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 2,
+   "titulo": "Servicios públicos y vivienda",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 3,
+   "titulo": "Medio ambiente y agricultura",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 13
+  },
+  {
+   "id": 4,
+   "titulo": "Pequeño comercio, ocio y cultura",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 16
+  },
+  {
+   "id": 5,
+   "titulo": "Juventud",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 18
+  },
+  {
+   "id": 6,
+   "titulo": "Proyecto político del PCPE",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 21
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "1. LUCHA CONTRA LA REFORLMA LABORAL",
+   "tituloFrase": "1. LUCHA CONTRA LA REFORLMA LABORAL",
+   "pagina": 6,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "1.2",
+   "bloque": 1,
+   "titulo": "2. INDUSTRIA PRODUCTIVA",
+   "tituloFrase": "2. INDUSTRIA PRODUCTIVA",
+   "pagina": 6,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "1.3",
+   "bloque": 1,
+   "titulo": "3. SERVICIOS PÚBLICOS",
+   "tituloFrase": "3. SERVICIOS PÚBLICOS",
+   "pagina": 7,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "1.4",
+   "bloque": 1,
+   "titulo": "3.1 SANIDAD",
+   "tituloFrase": "3.1 SANIDAD",
+   "pagina": 7,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Servicios públicos y vivienda",
+   "tituloFrase": "Servicios públicos y vivienda",
+   "pagina": 8,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.2",
+   "bloque": 2,
+   "titulo": "2.2 EDUCACIÓN",
+   "tituloFrase": "2.2 EDUCACIÓN",
+   "pagina": 9,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.3",
+   "bloque": 2,
+   "titulo": "2.3 SERVICIOS SOCIALES",
+   "tituloFrase": "2.3 SERVICIOS SOCIALES",
+   "pagina": 11,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.4",
+   "bloque": 2,
+   "titulo": "2.4 ANCIANDAD",
+   "tituloFrase": "2.4 ANCIANDAD",
+   "pagina": 11,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.5",
+   "bloque": 2,
+   "titulo": "2.4 VIVIENDA Y TRANSPORTE",
+   "tituloFrase": "2.4 VIVIENDA Y TRANSPORTE",
+   "pagina": 11,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "4. MEDIO AMBIENTE",
+   "tituloFrase": "4. MEDIO AMBIENTE",
+   "pagina": 13,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "3.2",
+   "bloque": 3,
+   "titulo": "4. AGRICULTURA",
+   "tituloFrase": "4. AGRICULTURA",
+   "pagina": 15,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Pequeño comercio, ocio y cultura",
+   "tituloFrase": "Pequeño comercio, ocio y cultura",
+   "pagina": 16,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.2",
+   "bloque": 4,
+   "titulo": "5. PEQUEÑO COMERCIO",
+   "tituloFrase": "5. PEQUEÑO COMERCIO",
+   "pagina": 16,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.3",
+   "bloque": 4,
+   "titulo": "6. OCIO Y CULTURA",
+   "tituloFrase": "6. OCIO Y CULTURA",
+   "pagina": 16,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.4",
+   "bloque": 4,
+   "titulo": "7. JUVENTUD",
+   "tituloFrase": "7. JUVENTUD",
+   "pagina": 17,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "7.1 VIVIENDA PARA JÓVENES:",
+   "tituloFrase": "7.1 VIVIENDA PARA JÓVENES:",
+   "pagina": 18,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.2",
+   "bloque": 5,
+   "titulo": "7.2 EDUCACIÓN:",
+   "tituloFrase": "7.2 EDUCACIÓN:",
+   "pagina": 18,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.3",
+   "bloque": 5,
+   "titulo": "7.3 TRABAJO JUVENIL:",
+   "tituloFrase": "7.3 TRABAJO JUVENIL:",
+   "pagina": 18,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.4",
+   "bloque": 5,
+   "titulo": "7.5 CULTURA:",
+   "tituloFrase": "7.5 CULTURA:",
+   "pagina": 19,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.5",
+   "bloque": 5,
+   "titulo": "7.6 TRANSPORTE:",
+   "tituloFrase": "7.6 TRANSPORTE:",
+   "pagina": 19,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.6",
+   "bloque": 5,
+   "titulo": "7.7 JUVENTUD INMIGRANTE:",
+   "tituloFrase": "7.7 JUVENTUD INMIGRANTE:",
+   "pagina": 19,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.7",
+   "bloque": 5,
+   "titulo": "7.8 JUVENTUD EMIGRANTE:",
+   "tituloFrase": "7.8 JUVENTUD EMIGRANTE:",
+   "pagina": 20,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.8",
+   "bloque": 5,
+   "titulo": "7.9 SALUD:",
+   "tituloFrase": "7.9 SALUD:",
+   "pagina": 20,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.9",
+   "bloque": 5,
+   "titulo": "7.10 VIAJES:",
+   "tituloFrase": "7.10 VIAJES:",
+   "pagina": 20,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.10",
+   "bloque": 5,
+   "titulo": "7.11 AYUDA A FAMILIAS JÓVENES OBRERAS:",
+   "tituloFrase": "7.11 AYUDA A FAMILIAS JÓVENES OBRERAS:",
+   "pagina": 20,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.11",
+   "bloque": 5,
+   "titulo": "7.12 MUJER JOVEN:",
+   "tituloFrase": "7.12 MUJER JOVEN:",
+   "pagina": 20,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "9. PROYECTO DEL PCPE",
+   "tituloFrase": "9. PROYECTO DEL PCPE",
+   "pagina": 21,
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "1. LUCHA CONTRA LA REFORLMA LABORAL",
+   "tituloFrase": "1. LUCHA CONTRA LA REFORLMA LABORAL",
+   "texto": "La lucha contra la explotación laboral es uno de los elementos principales de la lucha de los y las comunistas. El PCPE lucha por el fin de toda explotación, pero es necesario comenzar por una serie de medidas de choque fundamentales que se conjuguen con una protección de los derechos democráticos más básicos de quienes luchan por ellos:\n\nDerogación de todas las contrarreformas laborales de los últimos años. Recuperación de la indemnización por despido de 45 días en todos los casos.\n\nEliminación de las fórmulas de contratación que esclavizan a la juventud obrera.\n\nSalario Mínimo Interprofesional fijado para la plena cobertura de las necesidades de las familias trabajadoras.\n\nReducción de la jornada laboral a 35 horas sin rebaja salarial.\n\nDefensa de las pensiones, rebaja de la edad legal de jubilación a los 60 años.\n\nPlena igualdad salarial entre hombres y mujeres. Basta ya de la doble escala salarial.\n\nDerogación inmediata de la Ley Orgánica de Seguridad Ciudadana (Ley Mordaza) para evitar que la defensa de los derechos sea criminalizada. Prestación por desempleo de carácter indefinido y sin condiciones.",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [
+    "indemnización por despido de 45 días",
+    "jornada laboral a 35 horas sin rebaja salarial"
+   ],
+   "plazo": null,
+   "colectivos": [
+    "familias",
+    "jovenes",
+    "mayores",
+    "mujeres"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.2",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "2. INDUSTRIA PRODUCTIVA",
+   "tituloFrase": "2. INDUSTRIA PRODUCTIVA",
+   "texto": "Es necesario generar puestos de trabajo estables, con salarios dignos y que permitan una vida autónoma para los trabajadores y trabajadoras de todas las edades. Cada vez soportamos mayores tasas de estacionalidad, temporalidad y precariedad laboral.\n\nSin industria no hay futuro, sin industria estamos condenados a convertirnos en simples proveedores de servicios para turistas. Proponemos las siguientes medidas inmediatas:\n\n>ÍNDICE\n\n• Paralización de todo plan industrial y/o de reconversión tendente a la desaparición de sectores como la minería, la siderurgia o los astilleros.\n\n• Incorporación de los trabajadores y trabajadoras de las empresas auxiliares a las plantillas principales. Fin de la subcontratación.\n\n• Paralización de las subvenciones y de las exenciones fiscales al capital monopolista y nacionalización de las instalaciones de empresas deslocalizadas y en concurso de acreedores.\n\n• Plan de inversiones para la modernización de instalaciones, equipamientos e infraestructuras en empresas de capital público.\n\n• Creación de una división tecnológica en el Ministerio de Industria para la investigación, desarrollo y provisión de patentes propias, limitando al máximo la dependencia tecnológica extranjera.\n\n• Avanzar en la diversificación industrial, sentando las bases para un pleno desarrollo de nuestro potencial económico, humano y científico.\n\n• Desarrollo máximo de las normativas de seguridad laboral en todos los sectores de la producción, sin excepciones. Control estricto de su aplicación. Incremento de las sanciones y penas a las empresas que las incumplan.",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "inmigrantes",
+    "autonomos",
+    "mayores",
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.3",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "3. SERVICIOS PÚBLICOS",
+   "tituloFrase": "3. SERVICIOS PÚBLICOS",
+   "texto": "Hay que defender los servicios públicos porque son de la mayoría social, porque atienden y benefician a la mayoría obrera y popular de este país. No queremos más recortes, sino la ampliación de las prestaciones en todos los ámbitos y unas condiciones laborales dignas para los y las profesionales afectados. Defendemos que los actuales servicios públicos se amplíen y se universalicen, como medida para garantizar la plena igualdad de todos los trabajadores y trabajadoras.",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.4",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "3.1 SANIDAD",
+   "tituloFrase": "3.1 SANIDAD",
+   "texto": "• El sistema sanitario español está sometido al poder de las grandes empresas farmacéuticas y del sector de los seguros. Estas empresas poseen hospitales, servicios de ambulancias y ofrecen toda una serie de servicios a costa de las arcas públicas. Son auténticos parásitos que se enriquecen a costa del sufrimiento de la mayoría obrera y popular.\n\n>ÍNDICE",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 5,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Servicios públicos y vivienda",
+   "tituloFrase": "Servicios públicos y vivienda",
+   "texto": "Defendemos una sanidad exclusivamente pública, tanto en la financiación como en la titularidad y la gestión, universal, integral, sin copagos y que, basada en criterios científicos y ajena al ánimo de lucro, tenga como objeto la protección, promoción y restauración de la salud individual y colectiva.\n\n• En consecuencia, nos oponemos a todo tipo de conciertos sanitarios y proponemos su inmediata derogación.\n\n• Fuera las empresas que parasitan la sanidad: todas las actividades actualmente externalizadas en hospitales, centros de salud o cualquier otro tipo de instalación sanitaria del SNS (limpieza, mantenimiento, cocina, lavandería, laboratorios, ambulancias,...) serán reintegradas a la gestión pública directa y sus trabajadoras/es considerados como personal sanitario dependiente del sistema público.\n\n• Rescate, sin pago de lucro cesante, e integración en la red pública del SNS de aquellos centros sanitarios privatizados que sean considerados necesarios para la atención a la salud de la población, y rescisión de los contratos en vigor con aquéllos que no resulten necesarios.\n\n• Incremento y estabilización de las plantillas sanitarias y reorganización de la atención, abriendo los turnos necesarios para optimizar y utilizar al 100% las instalaciones sanitarias públicas. Basta de contratación precaria y de la subcontratación de los trabajadores/as de la salud.\n\n• Formación médica y del resto del personal sanitario, en todos sus niveles, íntegramente en instituciones docentes y sanitarias de titularidad y gestión públicas.\n\n• Incompatibilidad estricta para todo el personal sanitario del SNS con cualquier trabajo o relación mercantil con la sanidad privada.\n\n• Planificación bajo control obrero y popular a través de Consejos de Salud, de los recursos y funcionamiento del SNS, a todos los niveles territoriales y en todos los centros sanitarios, en función exclusiva de objetivos de salud definidos a partir del estado de salud de la población.\n\n• Atención integral a la mujer y a su salud reproductiva, incluyendo el ejercicio del derecho al aborto libre, gratuito y en condiciones sanitariamente seguras dentro del SNS. Ilegalización de la mal llamada “objeción de conciencia” de los médicos.\n\n• Inclusión de la salud laboral, junto con la gestión de las incapacidades laborales y de los accidentes de trabajo, en el ámbito de las competencias del SNS, que contará con la participación decisiva de los trabajadores/as.\n\n• Industria farmacéutica de titularidad y gestión públicas para fabricar los medicamentos de mayor uso así como para desarrollar nuevos fármacos y productos sanitarios, tanto mediante investigación propia como en colaboración con las Universidades Públicas y Organismos Públicos de Investigación.\n\n• Financiación completa por el sistema público de salud para toda la población de los medicamentos registrados en el SNS, y dispensación directa a los pacientes bajo control de personal de farmacia en los centros sanitarios públicos.\n\n• Red asistencial a personas dependientes con medios humanos y materiales adecuados y suficientes.\n\n• Programa de combate a las drogodependencias, protección y atención de los enfermos y persecución del tráfico.\n\n• Educación en prevención sanitaria.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "mujeres",
+    "pacientes",
+    "funcionarios"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 6,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "2.2 EDUCACIÓN",
+   "tituloFrase": "2.2 EDUCACIÓN",
+   "texto": "En el ámbito educativo se dan problemas similares a los de la sanidad. Cada vez tiene mayor peso el sector privado/concertado, y se amenaza con nuevas privatizaciones y la entrega de más tramos educativos a manos privadas. Es necesario plantear una serie de medidas mínimas inmediatas:\n\n• Garantizar el derecho a la educación a toda la clase trabajadora: gratuidad sin copagos (libros, material escolar,...) de todos los niveles educativos desde la escuela infantil hasta la Universidad.\n\n• Por una Educación Pública, de calidad, que imparta una docencia con base científica sin ningún tipo de injerencia religiosa o de supercherías equivalentes: ¡Fuera la religión de las escuelas!\n\n• Eliminación de la concertación, y nacionalización sin coste para el pueblo de todos aquellos centros educativos concertados.\n\n• Nacionalización del resto de centros educativos que se consideren necesarios para que la red pública funcione con el máximo de garantías.\n\n• Gestión pública directa de los servicios actualmente privatizados/ externalizados en los centros educativos (actividades “extraescolares”, comedor, limpieza, conserjería, mantenimiento,...) con subrogación de las/os trabajadoras/es a la plantilla del centro.\n\n• Establecimiento de estructuras democráticas de control y decisión en\n\nlos centros educativos públicos: Consejos Escolares en Colegios e Institutos con capacidades plenas de decisión, y elección del Equipo Directivo mediante votación directa de trabajadoras/es, madres, padres y alumnas/os.\n\n• Becas-Salario en función de la situación socio-laboral de cada estudiante y familia para que el derecho al acceso a los estudios universitarios sea efectivo para todas/os los hijos de la clase trabajadora: ¡NO a los créditos o becas-préstamo!\n\n• Financiación de la Universidad Pública (inicialmente con, al menos, el 1,5% del PIB) que garantice el cumplimiento de sus funciones docentes e investigadoras al servicio de la satisfacción de las necesidades de la inmensa mayoría social y del medio ambiente. • Planificación y equilibrio territorial en la oferta de plazas y titulaciones universitarias: mapas de docencia e investigación basados en la coordinación entre las Universidades Públicas y no en la competencia entre ellas.\n\n• Por una Universidad exclusivamente Pública: ni un solo €, metro cuadrado o instalación pública para conciertos o concesiones a la Universidad Privada; ni una beca para estudios en Universidades privadas; incompatibilidad entre el trabajo en Universidad Pública y Privada tanto para profesorado como para personal de administración y servicios; los centros públicos educativos, sanitarios o de cualquier otro sector que estén acreditados, sólo impartirán docencia práctica para estudiantes procedentes de centros educativos de titularidad y gestión públicas.\n\n• Financiación estrictamente pública de la investigación realizada en Universidades Públicas, garantizando la transferencia exclusiva al sector público de los resultados y conocimientos generados.\n\n• Poder decisorio sobre las políticas estratégicas y presupuestarias de cada Universidad para los órganos colegiados (Claustro Universitario, Juntas de Facultad o Escuela,...) donde se encuentren adecuadamente representados todos los colectivos que conforman la comunidad universitaria. Los órganos de gobierno, tanto unipersonales como colegiados, rendirán periódicamente cuentas de su gestión ante los mencionados órganos de representación en el ámbito de sus competencias: rechazo a las propuestas sobre “gobernanza” y competitividad de las “comisiones de expertos” elegidas ad hoc.\n\n• Universidad libre de cuerpos represivos: mantener la autonomía universitaria también impidiendo la entrada de policía a los Campus.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "familias",
+    "infancia",
+    "agentes",
+    "pacientes",
+    "funcionarios"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 7,
+   "bloque": 2,
+   "seccion": "2.3",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "2.3 SERVICIOS SOCIALES",
+   "tituloFrase": "2.3 SERVICIOS SOCIALES",
+   "texto": "Los servicios públicos no se limitan a la sanidad y a la educación. Los servicios sociales son fundamentales para atender las situaciones más graves de desatención o falta de recursos para afrontar las necesidades básicas de la población\n\n• Rechazo a la Ley Integral sobre Violencia de Género por ineficaz en su planteamiento y desarrollo. Trabajamos por unir a la clase obrera contra todo tipo de violencia, ya sea física, psicológica, económica o sexual que sistemáticamente se ejerce contra las mujeres.\n\n• Protección y atención pública y gratuita en las situaciones de maltrato o en riesgo de maltrato.\n\n• Socialización del trabajo reproductivo a todos los niveles, facilitando la emancipación de las mujeres y su acceso pleno a la producción.\n\n• Dependientes: amplia red asistencial a personas dependientes, con medios humanos y materiales adecuados y suficientes.\n\n• Personas sin vivienda y/o ingresos permanentes: Albergues públicos donde se ofrezcan: desayuno, comida y cena los 7 días de la semana.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes",
+    "mujeres",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.4",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "2.4 ANCIANDAD",
+   "tituloFrase": "2.4 ANCIANDAD",
+   "texto": "Pensiones suficientes para una vida digna e independiente de los/las mayores sanos.\n\n• Gratuidad o precios simbólicos para todo tipo de ortopedias y aparatos de ayuda a la autonomía y movilidad.\n\n• Cuidados personales gratuitos, no violatorios de la intimidad y la autonomía de los ancianos sanos.\n\n• Centros para la convivencia de mayores con dotación plena para una vida sana y creativa.\n\n• Eliminación de las barreras arquitectónicas, por entornos adaptados las personas ancianas.\n\n• Programas de estudio y ocio gratuitos o a precios accesibles.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 9,
+   "bloque": 2,
+   "seccion": "2.5",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "2.4 VIVIENDA Y TRANSPORTE",
+   "tituloFrase": "2.4 VIVIENDA Y TRANSPORTE",
+   "texto": "Vivienda y transporte, necesidades que deben ser garantizadas en todo\n\ncaso a toda la población:\n\n• Por una política de vivienda pública planificada por y para la clase trabajadora: expropiación de las viviendas actualmente en manos de los bancos, fruto de desahucios hipotecarios y, con éstas, conformación de una bolsa de viviendas públicas en régimen de alquiler, con precios populares, para jóvenes, estudiantes, pensionistas, trabajadores y trabajadoras.\n\n• Vivienda social de alquiler: fiscalización y tasación de los millones de viviendas vacías.\n\n• Plena restauración de los cascos viejos y rehabilitación integral de las casas baratas.\n\n• Tolerancia cero contra los desahucios, cortes de luz, agua, gas por parte de bancos y compañías monopolistas.\n\n• IBI gratuito para la primera vivienda.\n\n• Transporte público colectivo barato, ecológico, con atención especial a las conexiones entre el rural, los barrios, los polígonos industriales, las zonas comerciales y los centros de estudio.\n\n• Reapertura de las rutas cerradas y establecimiento de rutas circulares que conecten las ciudades con los municipios de su entorno.\n\n• Gratuidad para trabajadores en desempleo, jubilados, estudiantes con bajos recursos y personas con contratos precarios; reducción de su precio a un nivel simbólico en el resto de los casos.\n\nEn general, todos los servicios prestados por las administraciones públicas deben ser garantizados y salir del ámbito de la gestión privada de forma inmediata:\n\n• La creación inmediata de un Ente Público de Servicios que administre los servicios públicos no expresados anteriormente, garantizando el mantenimiento y creación de nuevos empleos, con condiciones salariales y laborales dignas.\n\n• Fin de la contratación precaria y de la subcontratación.\n\n• Servicios socializados para posibilitar el descanso, la conciliación y favorecer la emancipación de la mujer y del hombre trabajador respeto de las tareas del hogar.\n\n• Guarderías públicas y gratuitas. A muy bajo precio: Lavanderías. Planchadurías. Despachos de comida para llevar. Comedores públicos.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "jovenes",
+    "rural",
+    "mayores",
+    "mujeres"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 10,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "4. MEDIO AMBIENTE",
+   "tituloFrase": "4. MEDIO AMBIENTE",
+   "texto": "No cabe hablar de un futuro para la clase obrera y los sectores populares si no existen unas condiciones generales de vida dignas. La protección del medio ambiente de las acciones depredadoras y parasitarias del capital privado es una prioridad en el trabajo del PCPE.\n\n• Planificación de la economía y la producción en función exclusiva de la satisfacción de las necesidades objetivas de la inmensa mayoría social, combatiendo el consumismo consustancial al sistema capitalista y garantizando una vida digna para todo el pueblo trabajador, en que una ciencia y una cultura libres de las ataduras de los monopolios se orienten al pleno desarrollo individual y colectivo.\n\n• Hacia la soberanía energética, priorización de los recursos energéticos propios en el marco de una producción basada en la satisfacción de las necesidades populares y no de los monopolios.\n\n• Defensa de la continuidad de la minería del carbón, mediante la nacionalización del sector, como fuente de generación eléctrica autóctona y con claro carácter estratégico, sustituyendo las explotaciones a cielo abierto por unidades productivas de interior, manteniendo el empleo, garantizando la estabilidad del sector, y asegurando la estricta aplicación de todas las medidas de control medioambiental.\n\n• Control, vigilancia y verificación de las emisiones contaminantes de las instalaciones industriales, dotando del personal técnico suficiente a las administraciones públicas para la realización de las inspecciones necesarias.\n\n• Paralización de la construcción de centrales hidroeléctricas superfluas y atentatorias contra el medio ambiente.\n\n• No a la depredadora especulación urbanística que, a la vez que genera un inmenso parque de viviendas infrautilizadas, destruye ecológica y paisajísticamente tanto el litoral como nuestros bosques, y condena al desahucio a cientos de miles de familias trabajadoras.\n\n• Potenciación real del transporte colectivo de titularidad y gestión públicas, planificado al servicio de las/os trabajadores, priorizando las comunicaciones de cercanías y a precios bajos o incluso gratuito para jóvenes, parados/as y pensionistas.\n\n• Socialización de todas las zonas ecológicas consideradas de interés. Propiedad del Estado de ríos y todo el litoral. Prohibición en todo el territorio\n\n>ÍNDICE\n\ny costas de la extracción de hidrocarburos por la técnica del “fracking”.\n\n• Protección del mar y de las costas contra las catástrofes petroleras. Reglamentación del tráfico marítimo por aguas jurisdiccionales reduciendo el peligro de accidentes costeros. Prohibición de aproximación para los navíos que no cumplan con las normas existentes. Profundización progresiva de esta normativa.\n\n• Socialización y gestión estatal de todas las fuentes de energía: diversificación y descentralización de la producción energética e impulso de la investigación, desarrollo e implantación de las energías renovables.\n\n• Socialización de los recursos hídricos y gestión planificada y científica de las formas y métodos de cultivo: planificación de los cultivos en función de las necesidades alimentarias del pueblo garantizando la soberanía alimentaria. Oposición al Plan Hidrológico Nacional y a los trasvases tal como están planteados.\n\n• Planificación de la producción atendiendo a la satisfacción de las necesidades sociales reales, y no a las inducidas por los monopolios para el creciente incremento de su tasa de ganancia.\n\n• Reindustrialización orientada a la producción basada en los recursos locales y, consecuentemente, priorización del consumo de productos locales o de cercanía.\n\n• Pesca y piscicultura sostenibles y acordes con las necesidades populares.\n\n• Apoyo a la agricultura ecológica.\n\n• Apertura del debate sobre los transgénicos y su imposición por los monopolios de la industria alimentaria.\n\n• Impulso presupuestario a la repoblación del campo y restablecimiento de las actividades agropecuarias.\n\n• Promoción de un uso productivo y sostenible de los montes y campos, en coordinación con las Comunidades de Montes u otras estructuras democráticas con raigambre histórica, con un adecuado sistema de rendición de cuentas en su gestión.\n\n• Impulso a la recuperación de las prácticas tradicionales de cooperación en las tareas agrícolas.\n\n• Política inflexible, preventiva, a lo largo de todo el año, de limpieza, vigilancia y demás medidas de protección del monte contra el fuego.\n\n• Dotaciones idóneas para los parques de bomberos. Desarrollo adecuado y\n\nsuficiente del apoyo aéreo a la extinción.\n\n• Fabricación y diseño de productos con la máxima durabilidad y funcionalidad que el desarrollo tecnológico permita en cada momento, combatiendo la obsolescencia programada y reduciendo al mínimo los productos de usar y tirar.\n\n• Reducción progresiva de la utilización de bolsas de plástico de un solo uso hasta su prohibición definitiva.\n\n• Sistematización de la recogida de residuos reparables o reutilizables, confrontando con los monopolios de las bebidas interesados en la utilización de envases desechables.\n\n• Reducción, recuperación y reciclaje de residuos.\n\n• Eliminación progresiva del vertido e incineración de residuos mediante la aplicación de los conocimientos científico-tecnológicos a su reutilización y reciclado.\n\n• Saneamiento integral de las rías y ríos. Penalización severa contra su polución por la industria o por particulares. Prevención y penalización de todo tipo de contaminaciones.\n\n• Eliminación Cierre de las centrales nucleares e inmediata aplicación de planes de empleo estable para las plantillas afectadas, vinculados a planes de reactivación económica para las comarcas afectadas.",
+   "oculta": false,
+   "categoria": "energia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "jovenes",
+    "rural",
+    "agentes",
+    "mayores"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 11,
+   "bloque": 3,
+   "seccion": "3.2",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "4. AGRICULTURA",
+   "tituloFrase": "4. AGRICULTURA",
+   "texto": "La preocupación por la agricultura y la ganadería y los trabajadores y trabajadoras de estos sectores también están en la agenda del PCPE. En lo esencial, es fundamental la defensa del pequeño propietario frente al capital monopolista.\n\n• Con la salida de la UE, cesarán las limitaciones y cuotas impuestas que hoy pesan sobre los sectores productivos y extractivos del campo y de la pesca.\n\n• Fomento de las cooperativas de productores que organicen y desarrollen la actividad económica en todos los subsectores, régimen que, junto a un plan sectorial de industrialización, garantice el cierre de los ciclos de producción y distribución.\n\n• Creación de un grupo público lácteo y nacionalización de las grandes empresas monopolistas agroganaderas, pesqueras, y conserveras.\n\n>ÍNDICE",
+   "oculta": false,
+   "categoria": "energia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "rural"
+   ],
+   "palancas": [
+    "impuestos",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "Unión Europea"
+   ]
+  },
+  {
+   "n": 12,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Pequeño comercio, ocio y cultura",
+   "tituloFrase": "Pequeño comercio, ocio y cultura",
+   "texto": "• Bolsa de empleo público para la utilización de terrenos desaprovechados con fines agropecuarios.\n\n• Recuperación de los caladeros litorales.\n\n• Potenciación de la acuicultura y de la silvicultura desde los recursos autóctonos.\n\n• Plan general integral de reducción del impacto medioambiental de la producción y el consumo.\n\n• Ampliación de los territorios protegidos y de las figuras de protección. Potenciación de las fuentes de energía renovables en la perspectiva de la autosuficiencia y substitución progresiva del consumo de combustibles fósiles, garantizando el empleo en las comarcas afectadas.",
+   "oculta": false,
+   "categoria": "identidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 13,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "5. PEQUEÑO COMERCIO",
+   "tituloFrase": "5. PEQUEÑO COMERCIO",
+   "texto": "El pequeño comerciante también es víctima de la agresividad del gran capital. El PCPE lucha por la alianza de la clase obrera con quienes sufren el poder de los monopolios. Por ello planteamos unas primeras medidas de choque:\n\n• Reducción de las abrumadoras cargas impositivas que los ahogan. Incremento de las mismas aplicado a las grandes empresas.\n\n• Fin de las políticas de liberalización horaria.\n\n• Obligatoriedad del cierre de todo el comercio en fin de semana.\n\n• Prohibición de apertura de nuevas grandes superficies.",
+   "oculta": false,
+   "categoria": "identidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "victimas"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 14,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "6. OCIO Y CULTURA",
+   "tituloFrase": "6. OCIO Y CULTURA",
+   "texto": "El ocio, la cultura, el arte y el deporte no son exclusivos para quienes pueden pagarlos. Proponemos una serie de medidas para generalizar el acceso a la cultura entre las masas, buscando un esparcimiento y un ocio colectivos, integradores y alejados del consumismo y el individualismo que imponen las empresas privadas.\n\n• Ampliar los horarios de apertura de las bibliotecas públicas, incluyendo los fines de semana, con la correspondiente ampliación de las plantillas.\n\n>ÍNDICE\n\n• Centros de enseñanza incluida la Universidad Popular Gratuita, que empleen a los y las paradas de la docencia y den acceso a los y las hijas de todo el pueblo trabajador.\n\n• Estos centros y las enseñanzas que ofrezcan deben estar orientados a cubrir las necesidades de aquellos trabajadores que quieren compatibilizar su rutina laboral con la ampliación de sus conocimientos y cultura. Con horarios compatibles con el laboral.\n\n• Residencias de estudiantes a precios simbólicos, con plazas suficientes para atender las necesidades de la juventud de extracción obrera y popular.\n\n• Financiación de libros y material escolar a las familias sin recursos.\n\n• Promoción de la cultura, el arte y el deporte como maneras de realización colectiva e individual del pueblo trabajador, contrapuestos al consumo pasivo.\n\n• Reivindicación de la cultura, el arte y el deporte, como derechos y necesidades de todos, y no como privilegios.\n\n• Acceso ilimitado y gratuito a espacios y medios de creación y disfrute de los bienes referidos.\n\n• Oficialización y fomento y defensa real de las lenguas propias, en todas las actividades públicas de cada nación o pueblo de España.\n\n• Fomento del intercambio cultural con el resto de pueblos del mundo.\n\n• Devolución del patrimonio histórico en manos del Ministerio de Defensa y de la iglesia.\n\n• Eliminación de la simbología fascista de nuestros pueblos y ciudades.",
+   "oculta": false,
+   "categoria": "identidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "infancia",
+    "jovenes"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 15,
+   "bloque": 4,
+   "seccion": "4.4",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "7. JUVENTUD",
+   "tituloFrase": "7. JUVENTUD",
+   "texto": "La juventud de extracción obrera y popular es víctima principal de la gestión capitalista. Si queremos un futuro para la juventud, debemos comenzar por la lucha contra todas las medidas que utilizan a los y las jóvenes como carne de cañón y como excusa para rebajar aún más las ya de por sí malas condiciones laborales de la clase obrera.\n\nEspecíficamente para los y las trabajadores jóvenes, planteamos las siguientes medidas, que completan las anteriormente señaladas:\n\n>ÍNDICE",
+   "oculta": false,
+   "categoria": "identidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes",
+    "victimas"
+   ],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 16,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "7.1 VIVIENDA PARA JÓVENES:",
+   "tituloFrase": "7.1 VIVIENDA PARA JÓVENES:",
+   "texto": "Parque de viviendas de alquiler social para jóvenes estudiantes y trabajadores. Cuando el alquiler suponga más del 50% del salario y el sueldo esté por debajo de los 1200 euros, subsidio o pensión de ayuda a la vivienda.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes",
+    "mayores"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 17,
+   "bloque": 5,
+   "seccion": "5.2",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "7.2 EDUCACIÓN:",
+   "tituloFrase": "7.2 EDUCACIÓN:",
+   "texto": "Educación 100% gratuita, pública, científica y de calidad a todos los niveles\n\nRed de escuelas a distancia\n\nAcceso al estudio de idiomas\n\nEducación para jóvenes trabajadores (universidades populares, cursos nocturnos, reducción jornada laboral, a distancia, excedencia para el estudio) con Universidades Populares o Formación en Centros de Trabajo\n\nPrácticas remuneradas al 100% en todos los casos\n\nProhibición del encadenamiento de periodos de prácticas o becas\n\nIncorporación efectiva y real de los estudiantes a la gestión en sus centros de estudio",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 18,
+   "bloque": 5,
+   "seccion": "5.3",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "7.3 TRABAJO JUVENIL:",
+   "tituloFrase": "7.3 TRABAJO JUVENIL:",
+   "texto": "Eliminación de todos los contratos precarios encubiertos como de formación, prácticas, etc.\n\nFin de las ETT Centros de estudio en los centros de trabajo\n\nEliminación del Plan de Garantía Juvenil\n\nPlan de empleo de inserción juvenil\n\nEliminación de la doble escala salarial.\n\n7.4 OCIO:\n\nMedidas para el acceso al deporte apoyando aquellos no mayoritarios Complejos deportivos por cada barrio/distrito\n\nCondiciones ventajosas de acceso al cine, teatro y resto de espectáculos públicos\n\nGratuidad de las instalaciones deportivas públicas en la localidad de residencia. Descuento del 50% en cualquier otro municipio.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 19,
+   "bloque": 5,
+   "seccion": "5.4",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "7.5 CULTURA:",
+   "tituloFrase": "7.5 CULTURA:",
+   "texto": "Medidas de apoyo para que la juventud obrera y popular cree la cultura Apoyo actividades artísticas amateur\n\nCírculos de interés\n\nMovimientos masivos extraescolares\n\nRed de bibliotecas y centros de cultura. Descuento igual al IVA en productos y servicios de Ocio y Cultura: libros, música, cine, teatro, espectáculos deportivos...",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 20,
+   "bloque": 5,
+   "seccion": "5.5",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "7.6 TRANSPORTE:",
+   "tituloFrase": "7.6 TRANSPORTE:",
+   "texto": "Transporte Universal: gratuidad del transporte público al margen de la administración de la que dependa dicho transporte\n\nDescuento en el resto de transportes de 25%\n\nNo a los seguros de vehículos más caros para los jóvenes\n\nNo a los vehículos de alquiler más caros para jóvenes",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 21,
+   "bloque": 5,
+   "seccion": "5.6",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "7.7 JUVENTUD INMIGRANTE:",
+   "tituloFrase": "7.7 JUVENTUD INMIGRANTE:",
+   "texto": "Partidas presupuestarias para apoyar iniciativas que promuevan la total inclusión de la juventud inmigrante\n\nLucha contra el racismo y el fascismo en todas sus formas\n\nAcceso universal al sistema de salud y seguridad social de la población inmigrante joven\n\nAcceso público y gratuito para el tratamiento buco-dental a toda la infancia y la juventud.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "infancia",
+    "inmigrantes",
+    "jovenes",
+    "pacientes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 22,
+   "bloque": 5,
+   "seccion": "5.7",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "7.8 JUVENTUD EMIGRANTE:",
+   "tituloFrase": "7.8 JUVENTUD EMIGRANTE:",
+   "texto": "Programas de apoyo al retorno de la juventud emigrada\n\nProgramas de empleo para promocionar el retorno de los jóvenes emigrados\n\nReconocimiento en el Régimen de la Seguridad Social de los periodos laborales realizados en otros países.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 23,
+   "bloque": 5,
+   "seccion": "5.8",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "7.9 SALUD:",
+   "tituloFrase": "7.9 SALUD:",
+   "texto": "Forma de concienciación contra las drogas desde los barrios a los centros de estudio desde la infancia\n\nCombate a las ‘rutas’ de las drogas\n\nPromoción de hábitos saludables en la alimentación\n\nFomento del deporte\n\nEducación sexual en cuanto a la práctica y las orientaciones sexuales\n\nAcceso a los anti-conceptivos.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 24,
+   "bloque": 5,
+   "seccion": "5.9",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "7.10 VIAJES:",
+   "tituloFrase": "7.10 VIAJES:",
+   "texto": "Promoción para la juventud de viajes por toda España.\n\nPromoción de viajes por Europa para que los jóvenes conozcan otros países.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 25,
+   "bloque": 5,
+   "seccion": "5.10",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "7.11 AYUDA A FAMILIAS JÓVENES OBRERAS:",
+   "tituloFrase": "7.11 AYUDA A FAMILIAS JÓVENES OBRERAS:",
+   "texto": "Ayudas familias jóvenes o con hijos.\n\nCasas cuna, guarderías. asesoramiento a familias jóvenes.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "familias",
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 26,
+   "bloque": 5,
+   "seccion": "5.11",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "7.12 MUJER JOVEN:",
+   "tituloFrase": "7.12 MUJER JOVEN:",
+   "texto": "Lucha contra el machismo en todas sus formas\n\nConcienciación de la igualdad de géneros desde la infancia\n\nApoyo a las jóvenes madres para que se puedan incorporar a la vida social y política activa, mediante la socialización del trabajo reproductivo con guarderías, ludotecas, etc.\n\nEquiparación del salario respecto al trabajador joven y la mujer mayor teniendo en cuenta el salario medio de 1300 euros netos.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "infancia",
+    "jovenes",
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 27,
+   "bloque": 6,
+   "seccion": "6.1",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "9. PROYECTO DEL PCPE",
+   "tituloFrase": "9. PROYECTO DEL PCPE",
+   "texto": "El proyecto del PCPE es muy ambicioso. Sabemos que, bajo las actuales condiciones, es imposible realizarlo por completo y que los mecanismos fiscales y presupuestarios estatales están sometidos a los dictados de instituciones supraestatales y de la lógica impuesta por el capital privado. Es posible romper con estos mecanismos, es necesario romper con las cadenas de la UE, el FMI y el BCE, y ello debe realizarse mientras se implantan las siguientes medidas:\n\nPolítica presupuestaria y fiscal\n\nDrástico incremento del gasto social.\n\nTodo el peso del fisco sobre las grandes fortunas.\n\nRetirada de todas las ayudas y subvenciones destinadas la grandes empresas y superficies.\n\nEliminación de las bonificaciones en el IBI a las grandes empresas y superficies. Incremento de su carga impositiva.\n\nRebaja del IBI la los sectores obreros y populares.\n\nRetirada de la financiación pública a todas las actividades religiosas.\n\nCobro de impuestos a la iglesia y las instituciones sociales y culturales vinculadas a misma.\n\nControl popular real de los presupuestos.\n\nDrástica bajada de los sueldos de los cargos institucionales.\n\nEliminación de todas las medidas recaudatorias represivas y antipopulares.\n\nElaboración y debate de presupuestos desde instancias de base.\n\nNuestras propuestas son para la ruptura, para el inicio de la construcción de otra sociedad. Para ello es necesario dar unos primeros pasos valientes y decididos para la desvinculación de España de toda estructura imperialista y contraria a los intereses de los pueblos.\n\nLuchamos decididamente por:\n\nLa salida unilateral de la UE y del euro, recuperando la soberanía económica con poder obrero y popular.\n\n>ÍNDICE\n\nLa no aprobación del TTIP y de otros tratados similares a niveles bilaterales o multilaterales.\n\nLa salida unilateral de la OTAN y el cierre de todas las base militares extranjeras.\n\nLa reducción del gasto militar y su destino a partidas sociales.\n\nUna política de paz y amistad entre los pueblos. Ninguna participación en operaciones imperialistas. Declaración de España como país neutral.\n\nEs necesario organizas el contraataque, tomar el poder, construir el socialismo-comunismo. Para ello hay que fortalecer las herramientas de organización obrera y popular. El Partido Comunista y las organizaciones sindicales, con una propuesta nítida y capaz de articular a la clase obrera y a los sectores populares en todo el país.\n\nPor ello defendemos la alianza social de la clase obrera y los sectores populares en lo que denominamos el Frente Obrero y Popular por el Socialismo, cuyas herramientas fundamentales son los Comités para la Unidad Obrera (CUO) en cada centro de trabajo, más allá de siglas sindicales, y los Comités Populares en los barrios y pueblos para, mediante la lucha obrera y popular constante y creciente, cambiar la correlación de fuerzas y desalojar a la burguesía del poder.\n\nTU VOTO, PARA EL PCPE. TU SITIO, EN EL PCPE\n\nPara poder seguir avanzando, con más fuerza, te pedimos que votes al PCPE pero, sobre todo, que te organices con nosotros y nosotras, para ser más fuertes y poder tomar nuestro futuro en nuestras propias manos y construir una sociedad de personas con derechos y dignidad.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "inmigrantes",
+    "agentes"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [
+    "España",
+    "Unión Europea"
+   ]
+  }
  ]
 }

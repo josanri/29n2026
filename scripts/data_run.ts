@@ -28,7 +28,7 @@ export interface DataTarget {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_ELECTION = process.env.ELECTION || '2026/generales';
-const ELECTION_RE = /^\d{4}\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
+const ELECTION_RE = /^(?:repeticiones\/)?\d{4}\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/;
 
 export function manifestPath(election: string): string {
   return join(ROOT, 'scripts', 'data', `${election}.json`);

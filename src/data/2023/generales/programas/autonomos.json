@@ -1,26 +1,589 @@
 {
- "id": "autonomos",
  "partido": "Partido Autónomos",
- "siglas": "PARTIDO AUTÓNOMOS",
- "color": "#00C19F",
- "colorClaro": "#00C19F",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "siglas": "AUTÓNOMOS",
+ "color": "#315d72",
+ "colorClaro": "#d9e8ef",
+ "programa": "Programa político",
+ "subtitulo": "Programa político · Elecciones generales · 23 de julio de 2023",
  "elecciones": "Elecciones generales · 23 de julio de 2023",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "fuentePdf": "https://www.partidoautonomos.es/wp-content/uploads/2023/07/PARTIDO-AUTONOMOS-PROGRAMA-ELECCIONES-GENERALES-23J.pdf",
+ "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado conserva las medidas y el contexto con que se presentan. Las páginas corresponden al PDF. Se usa el PDF íntegro del partido. La captura archivada contiene solamente el primer megabyte.",
+ "id": "autonomos",
+ "pdf": "/programas/autonomos-programa-23j-2023.pdf",
+ "paginas": 57,
+ "vacio": false,
+ "unidadMedida": "apartado",
+ "unidadMedidas": "apartados",
  "presentacion": {
-  "titulo": "",
-  "texto": ""
+  "titulo": "Presentación",
+  "texto": "Estimado ciudadano,\n\nEn esta época de incertidumbre y temor hacia el futuro, nos encontramos aún lidiando con las repercusiones que la crisis del confinamiento ocasionó. La actividad empresarial estuvo muy afectada y la recuperación total aún no ha sido alcanzada. Además, Europa sigue enfrentando una gran inestabilidad debido a la prolongada guerra en Ucrania, sin un final cercano a la vista.\n\nLa pérdida de más de 18000 pequeñas empresas y otros tantos autónomos, debe ser un motivo de preocupación ya que somos el motor de la economía, y parece que nadie lo entiende. Ahora más que nunca necesitamos un cambio de rumbo, donde se ponga en valor el emprendimiento, el esfuerzo, la determinación, la honestidad, etc.\n\nNo necesitamos la lucha por las ideologías, ya que lo único que consiguen es separar a los ciudadanos. Necesitamos la unión de todos y remar en la misma dirección, que es la de proporcionar riqueza al país y así poder hacer frente a los desafíos futuros. Si no ponemos remedio en las próximas elecciones, terminaremos siendo un país empobrecido, dependiente de Europa y a merced de las decisiones tomadas en Bruselas. Hemos sido testigos de cómo no se valora nuestro sector primario. Las políticas comunitarias están devastando la agricultura y la pesca en España, y con ellas el sustento de muchas familias.\n\nEl próximo 23 de Julio tenemos la oportunidad de enderezar el rumbo de nuestros país, enfocándonos en el fortalecimiento de nuestros autónomos y pequeñas empresas. Tenemos todos los recursos necesarios para ser un gran país, pero es necesario hacer una buena gestión.\n\nPor eso, si te preocupa el futuro, te brindamos una oportunidad para hacer oír tu voz, sin caer en ideologías baratas, porque también somos autónomos y nos hemos unido para hacer fuerza, porque estamos cansados ​de lo mismo de siempre.\n\nPARTIDO AUTÓNOMOS lleva tres años luchando por ideas en defensa de los intereses de las personas que generan riqueza y empleo, en defensa de los autónomos que han sido castigados. Esto es solo el comienzo. Por eso, solo te pedimos que reacciones: ¡deja atrás los límites ideológicos y ábrete a una nueva forma de hacer política, desde el sentido común!\n\nAtentamente,\n\nJuan Márquez Jiménez Presidente de PARTIDO AUTÓNOMOS"
  },
- "cifras": [],
+ "cifras": [
+  {
+   "valor": "10",
+   "unidad": "% de IVA",
+   "texto": "Peluquería y estética",
+   "contexto": "IVA al 10% en el sector de peluquería y estética",
+   "medida": 2
+  }
+ ],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": []
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Gobierno y transparencia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 2,
+   "titulo": "Economía, autónomos y pymes",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 7
+  },
+  {
+   "id": 3,
+   "titulo": "Educación",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 18
+  },
+  {
+   "id": 4,
+   "titulo": "Urbanismo y vivienda",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 22
+  },
+  {
+   "id": 5,
+   "titulo": "Industria y medio ambiente",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 26
+  },
+  {
+   "id": 6,
+   "titulo": "Ganadería, pesca y alimentación",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 30
+  },
+  {
+   "id": 7,
+   "titulo": "Sanidad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 35
+  },
+  {
+   "id": 8,
+   "titulo": "Justicia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 39
+  },
+  {
+   "id": 9,
+   "titulo": "Defensa y seguridad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 43
+  },
+  {
+   "id": 10,
+   "titulo": "Bienestar",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 46
+  },
+  {
+   "id": 11,
+   "titulo": "Igualdad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 50
+  },
+  {
+   "id": 12,
+   "titulo": "Cultura",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 54
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Gobierno y transparencia",
+   "tituloFrase": "Gobierno y transparencia",
+   "pagina": 3,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Economía, autónomos y pymes",
+   "tituloFrase": "Economía, autónomos y pymes",
+   "pagina": 7,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Educación",
+   "tituloFrase": "Educación",
+   "pagina": 18,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Urbanismo y vivienda",
+   "tituloFrase": "Urbanismo y vivienda",
+   "pagina": 22,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Industria y medio ambiente",
+   "tituloFrase": "Industria y medio ambiente",
+   "pagina": 26,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Ganadería, pesca y alimentación",
+   "tituloFrase": "Ganadería, pesca y alimentación",
+   "pagina": 30,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "7.1",
+   "bloque": 7,
+   "titulo": "Sanidad",
+   "tituloFrase": "Sanidad",
+   "pagina": 35,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "8.1",
+   "bloque": 8,
+   "titulo": "Justicia",
+   "tituloFrase": "Justicia",
+   "pagina": 39,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "9.1",
+   "bloque": 9,
+   "titulo": "Defensa y seguridad",
+   "tituloFrase": "Defensa y seguridad",
+   "pagina": 43,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "10.1",
+   "bloque": 10,
+   "titulo": "Bienestar",
+   "tituloFrase": "Bienestar",
+   "pagina": 46,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "11.1",
+   "bloque": 11,
+   "titulo": "Igualdad",
+   "tituloFrase": "Igualdad",
+   "pagina": 50,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "12.1",
+   "bloque": 12,
+   "titulo": "Cultura",
+   "tituloFrase": "Cultura",
+   "pagina": 54,
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Gobierno y transparencia",
+   "tituloFrase": "Gobierno y transparencia",
+   "texto": "CONSTITUIR UN GOBIERNO QUE SEA\n\nUN EJEMPLO A\n\nSEGUIR\n\nLos retos fundamentales de un gobierno comprometido con sus ciudadanos deben estar basados en la ejemplaridad, la administración eficiente de los recursos públicos y una total transparencia en las instituciones. Un gobierno ejemplar, debe ser capaz de gestionar de forma responsable el dinero recibido de los españoles, garantizando que se emplea en beneficio de toda la sociedad en su conjunto.\n\nDe igual forma, consideramos necesario la plena transparencia de instituciones clave como son el Congreso y el Senado.\n\nLos ciudadanos deben saber que aquellos que nos representan actúan con integridad y claridad en todas sus decisiones.\n\nEs urgente devolver a la labor política la ética, la responsabilidad que parecen perdidas. La rendición de cuentas debe normalizarse en nuestros políticos nacionales y europeos. Sólo de esta forma construiremos un país en el que la confianza entre los ciudadanos y sus gobernantes sea una realidad.\n\nNuestras propuestas se basan en el sentido común y la eficiencia, buscando siempre el bienestar colectivo. Queremos un gobierno sin casos de corrupción. Un gobierno que sepa ganarse la confianza de la sociedad,\n\nPor eso la importancia de una gestión pública eficiente y en sintonía con los intereses generales, por y para todos los ciudadanos.\n\nGobierno\n\nEs imprescindible y de justicia social, la eliminación de las pagas vitalicias., Estos privilegios de la clase política son cargas económicas heredadas de anteriores gobiernos y se hace insostenible mantenerlas. Nos parecen un agravio frente a todos esos ciudadanos que apenas subsisten mes a mes, aún teniendo empleo, debido a la cantidad de impuestos que sufragamos. Consideramos que eliminando las pagas vitalicias, sería posible destinar esos recursos a áreas prioritarias de inversión. Es momento de tomar decisiones responsables y justas, buscando la optimización de los recursos públicos en beneficio de toda la sociedad, empleando el dinero en sectores realmente importantes, como la educación, la sanidad o el desarrollo económico.\n\nLimitación de Ministerios.. Una gestión eficiente de cualquier gobierno, se basa en no desfilfarrar los recursos del Estado. Por ello, abogamos por limitar el número de ministerios y el números de asesores. Contando con personas especializadas en cada materia, se puede llevar adelante la dirección de un país en todas sus áreas.\n\nPreservar la independencia del Poder Judicial. Creemos firmemente que la elección de los jueces debe llevarse a cabo sin intervención del Estado, garantizando así un sistema judicial imparcial y libre de influencias políticas. Reconocemos que esta es la única manera de asegurar la equidad y la objetividad en la administración de justicia. Abogamos por un proceso de selección de jueces basado en criterios de mérito, capacidad y experiencia, donde sean los propios profesionales del ámbito judicial quienes participen activamente en la elección de sus miembros. Esta separación de poderes fortalecerá la independencia del sistema judicial y promoverá la confianza de los ciudadanos en la imparcialidad de las decisiones judiciales.\n\nTransparencia y acceso a la información: Cumplir al cien por cien la ley de transparencia, con obligación de dimisión si no se cumpliera. La transparencia y el acceso a la información son imprescindibles en una democracia consolidada y es responsabilidad de los ciudadanos exigir que se cumplan estos principios.\n\nProponemos una reforma de la ley electoral que incluya la implementación de elecciones a dos vueltas Al introducir elecciones a dos vueltas, se garantiza una mayor legitimidad y participación en el proceso electoral, permitiendo a los votantes tener una segunda oportunidad de expresar su voluntad y evitar posibles resultados distorsionados.\n\nLlevar a cabo auditorías contables anuales por parte de organismos independientes, de los Presupuestos Generales del Estado con el objetivo de garantizar la transparencia y evitar cualquier desviación de fondos. Nos duele lo público, por eso reconocemos la importancia de tener unas cuentas claras y responsables. Un control del gasto es fundamental para asegurar una gestión financiera eficiente y justa. A través de estas auditorías, podremos evaluar el destino de los recursos públicos y constatar si se han utilizado de acuerdo con los objetivos establecidos, es decir, sin desviaciones injustificadas. Nos comprometemos a promover el control de la Administración Pública, porque el ciudadano debe confiar en la administración, y eso se garantiza con la transparencia. \"TENER LAS CUENTAS CLARAS, ES COSA DE TODOS\"\n\nEstablecer el cumplimiento del programa político en, al menos, un 60% durante todo el mandato, con consecuencia de cese o moción de confianza, en caso de no llevarlo a cabo. Esta medida asegura que los candidatos y partidos se comprometan seriamente con sus promesas de campaña, no embaucando a los votantes y aportando una mayor confianza al proceso electoral. La penalización firme en caso de no cumplimiento servirá como un revulsivo para que los políticos se tomen en serio sus compromisos y rindan cuentas ante la ciudadanía.\n\nImplementar políticas de gobierno abierto que promuevan la colaboración entre el gobierno y la sociedad civil, permitiendo una mayor participación ciudadana en la toma de decisiones y el diseño de políticas públicas.\n\nReforma de las competencias de las autonomías, eliminando duplicidades con el gobierno central y evitando así una sobrecarga de costes al Estado.\n\nEliminar subvenciones a Sindicatos y Asociaciones privadas que no sean de carácter benéfico o sin ánimo de lucro. Estas organizaciones deben ser autosuficientes y depender de la voluntad y de las contribuciones de sus propios miembros, en lugar de recibir financiamiento público.\n\nEliminar subvenciones a medios de comunicación privados. Sabemos del poder de los medios y estos no pueden estar en manos del gobierno de turno. Es una medida que fomentará la independencia y la libre competencia en el sector. Al eliminar el apoyo económico del gobierno, se evita cualquier influencia en la información que ofrecen estos medios de comunicación. Se logrará así un entorno mediático más diverso, donde los medios compitan en igualdad de condiciones y se fortalezca la calidad y la pluralidad informativa.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 2,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Economía, autónomos y pymes",
+   "tituloFrase": "Economía, autónomos y pymes",
+   "texto": "TRANSFORMAR LA\n\nECONOMÍA EN OPORTUNIDADES DE\n\nFUTURO\n\nLa promoción del emprendimiento. La inversión en I+D+i. Colaboración empresas-educación. La colaboración público-privado. Acceso a la financiación.\n\nEn un mundo en constante evolución, es crucial contar con una visión audaz y progresiva para transformar nuestra economía en oportunidades de futuro.\n\nNuestras propuestas buscan impulsar un cambio necesario, profundo y positivo en el panorama económico actual.\n\nPARTIDO AUTÓNOMOS se compromete a liderar esta transformación desde el convencimiento de que el motor de cualquier sociedad próspera radica en su fortaleza económica.\n\nNuestras propuestas económicas se basan en la experiencia, porque somos profesionales antes que políticos. Buscamos potenciar la economía a través de medidas que estimulen la creación de empleo de calidad:\n\nSin olvidar impulsar los sectores estratégicos, la defensa de la sostenibilidad y la responsabilidad empresarial con el entorno.\n\nSabemos que una economía sólida pasa por impulsar políticas que faciliten el aprovechamiento del talento y la igualdad de oportunidades,\n\nAdemás, apostamos por una economía digital inclusiva, donde la tecnología y la innovación sean herramientas al alcance de todos.\n\nPromoveremos la digitalización de los negocios, con planes para la adaptación de las empresas y los trabajadores a los desafíos del mundo digital.\n\nQueremos transformar la gestión económica en oportunidades para los que creen en su potencial y emprenden. Tenemos recursos y talento, sólo es necesario una buena gestión para que nuestra sociedad genere crecimiento económico y con ello, bienestar social.\n\nEstablecer políticas fiscales progresivas para promover la redistribución de la riqueza. Mediante una fiscalidad progresiva, buscamos asegurar que los individuos y empresas con mayores ingresos asuman una mayor carga tributaria, mientras se alivia la presión fiscal sobre aquellos con menores recursos. Una redistribución justa de la riqueza contribuye a reducir las desigualdades sociales, fortalece la cohesión y el bienestar general de la sociedad.\n\nImpulsar la creación de empleo mediante la implementación de incentivos a las empresas y la promoción de sectores estratégicos. La creación de empleo se convierte en una prioridad crucial para impulsar el desarrollo económico y social de un país. Pondremos en marcha medidas que busquen estimular la inversión privada y fomentar la generación de empleo. Al proporcionar beneficios tangibles a las empresas, se les incentiva a expandir sus operaciones, aumentar su capacidad productiva y contratar a más trabajadores. De esta manera, se proporciona el impulso necesario para que el crecimiento empresarial se convierta en más oportunidades de empleo.\n\nEstablecer políticas de apoyo a las pequeñas y medianas empresas para promover su crecimiento y desarrollo. Es importante reconocer el papel crucial que desempeñan las PYMES en la economía, ya que representan una parte significativa del tejido empresarial del país. Establecer políticas de apoyo a las PYMES implica facilitar su acceso a financiación, promover su capacitación empresarial y fomentar la colaboración entre ellas. Estas acciones contribuyen a fortalecer su crecimiento, incrementar su competitividad y generar un impacto positivo en la economía, impulsando el desarrollo sostenible y creando un entorno propicio para la innovación y el emprendimiento.\n\nImpulsar la inversión en investigación y desarrollo (I+D+I) para fomentar la innovación y la competitividad. Impulsar la inversión en investigación y desarrollo es esencial para fomentar la innovación y la competitividad. Esta inversión no solo impulsa la generación de empleo altamente cualificado, sino que también fortalece la capacidad de las empresas para crear productos y servicios de mayor valor ag. De esta manera, se sientan las bases para un crecimiento económico sostenible y se fomenta la creación de un entorno propicio para la innovación y el desarrollo tecnológico.\n\nEconomía general\n\nPromover el acceso a financiación para emprendedores y PYMES a través de programas ICO. Los programas ICO brindan acceso a préstamos en condiciones favorables para emprendedores y PYMES. Al facilitar el acceso a financiamiento a interés más asequibles, se reduce la barrera de entrada para emprendedores y fomentando así el emprendimiento y la consolidación de las PYMES. Los programas ICO suelen tener una mayor tolerancia al riesgo crediticio, lo que implica que emprendedores y PYMES con menos historial crediticio o garantías limitadas puedan acceder a financiación. Al reducir las barreras y requisitos exigidos, se promueve la inclusión financiera y se brinda oportunidades a proyectos y empresas con potencial pero con menos trayectoria.\n\nImplementar medidas para reducir la burocracia y agilizar los trámites administrativos para los emprendedores. Simplificar los trámites administrativos reduce la carga burocrática y los costos asociados para los emprendedores. Al eliminar la complejidad de los procesos necesarios y agilizarlos, se les proporciona un entorno más propicio para emprender. Esto les permite enfocarse en la creación y desarrollo de sus proyectos, en lugar de perder tiempo y recursos en trámites administrativos complicados y largos. Una administración eficiente y ágil brinda mayor confianza y seguridad jurídica a los emprendedores, lo que fomenta la innovación y el espíritu empresarial.\n\nLa Implantación de la \" Mochila Austríaca\" como modelo a seguir en España brindaría seguridad y flexibilidad laboral. Los trabajadores podrán acumular una cuenta individual de capitalización, lo que fomentará la creación de empleo y fortalecerá la economía. Promoveremos la movilidad laboral al permitir a los trabajadores llevar consigo su cuneta al cambiar de empleo. A la misma vez, se mantiene y se fortalece el sistema de la Seguridad Social existente, garantizando así el bienestar de los trabajadores. Nuestra propuesta busca equilibrar y flexibilizar la vida laboral en beneficio de todos\n\nFomentar la educación financiera desde la escuela, para mejorar la capacidad de gestión económica de los ciudadanos ya que brinda a los estudiantes las habilidades y conocimientos necesarios para tomar decisiones financieras informadas y responsables a lo largo de sus vidas. Esto no solo les permite gestionar adecuadamente sus recursos económicos, sino que también contribuye a la inclusión social y a la reducción de la desigualdad económica. La educación financiera prepara a los ciudadanos para enfrentarse a los desafíos económicos actuales y futuros, promoviendo una sociedad más informada y consciente en materia financiera.\n\nReforma de la Ley de Segunda Oportunidad para que llegue a más autónomos y pequeñas empresas. Desde el año 2015 que se puso en marcha esta ley, sólo han obtenido respuesta positiva quince mil empresas. Muchas otras se han quedado fuera. Reformar esa ley es vital, para proteger el patrimonio de los empendedores.\n\nApostamos por la eliminación del concepto \"doble pagador\" simplificando el proceso de declaración de impuestos y así eliminar la necesidad de identificar y reportar los ingresos por separado de cada pagador. En su lugar, se podría adoptar un enfoque más simplificado que permita a los contribuyentes informar sus ingresos totales sin necesidad de desglosarlos por pagador. Esto reduciría la carga administrativa y el tiempo necesario para completar la declaración, facilitando el cumplimiento tributario para los contribuyentes. No tiene lógica ninguna que un trabajador que durante un año fiscal tenga dos empleadores, tenga que presentar su declaración a partir de 14.000 euros anuales, en vez de los 22.000 euros, y que además la tabla impositiva sea superior. Si un trabajador necesita estar en dos empresas bien por trabajar solo a media jornada en alguna de ellas, bien porque necesita un trabajo complementario por sus ingresos, no tiene que ser penalizado por ello. Muchas veces el segundo pagador es la propia oficina del desempleo durante un tiempo.\n\nFomentar la colaboración público-privada para mejorar la gestión de las administraciones. Mediante alianzas estratégicas con empresas especializadas, buscamos impulsar la eficiencia, la innovación y la calidad de los servicios públicos. Trabajaremos de la mano con el sector privado, asegurando la transparencia y el beneficio mutuo, para construir una administración moderna y efectiva que brinde resultados positivos para la ciudadanía.\n\nPromover la transparencia y la lucha contra la corrupción en el ámbito económico, mediante la implementación de medidas de control y con sanciones efectivas. Promoveremos un firme consenso político para combatir la corrupción y garantizar una sociedad libre de prácticas corruptas. Para lograrlo, retomaremos la transparencia total y real en las administraciones públicas y exigiremos que los corruptos devuelvan lo robado. Nuestro compromiso es erradicar la corrupción en todos los niveles, tanto en el sector público como en el privado. Implementaremos medidas concretas para asegurar que los altos cargos, tanto empresariales como políticos, sean íntegros y ejerzan sus funciones de manera ética. Esto incluye la creación de sistemas de control y supervisión más rigurosos, así como la promoción de una cultura de aparato y rendición de cuentas.. De esta manera, podremos prevenir y detectar actos de corrupción, fortaleciendo la confianza de la sociedad en sus instituciones.\n\nFomentar la economía digital y el emprendimiento tecnológico, como pilares fundamentales para el desarrollo económico y social. Implementaremos medidas que impulsen la innovación, la digitalización y la colaboración público-privada. Promoveremos la formación en habilidades digitales y la creación de entornos propicios para el emprendimiento tecnológico. Juntos, construiremos un futuro próspero, impulsado por la tecnología y la creatividad empresarial.\n\nEliminación del impuesto de donaciones y de sucesiones. Creemos que este impuesto resulta duplicado, ya que el patrimonio heredado o donado ha sido previamente gravado con otros impuestos. Para lograr una mayor equidad y aliviar la carga fiscal de las familias, proponemos eliminar este impuesto en su totalidad. Reconocemos que el patrimonio fructificó de una generación a otra es fruto del esfuerzo y el trabajo de las personas, y creemos en la importancia de preservar la capacidad de las familias para gestionar y aprovechar su patrimonio de manera responsable. La eliminación del impuesto de sucesiones y donaciones no solo aliviará la carga económica de las familias, sino que también fomentará la inversión, el emprendimiento y la generación de empleo.\n\nAutónomos y Pymes\n\nImplementaremos una tarifa plana para todos los autónomos, independientemente de su sector o ingresos. Así se promoverá la igualdad de oportunidades y facilitará el emprendimiento. Además, se fomentará el crecimiento económico y la creación de empleo.\n\nReduciremos las cuotas a la Seguridad Social de los trabajadores, lo que incentivará a las empresas a contratar más personal. Esta medida busca impulsar la generación de empleo y fortalecer la economía, beneficiando tanto a los trabajadores como a los empleadores. Nos merecemos un entorno laboral más dinámico y favorable para el crecimiento empresarial.\n\nAquellos parados de larga duración que decidan trabajar por cuenta propia, se verán beneficiados con la exención de impuestos sobre los beneficios durante 2 años, garantizando la puesta en marcha de diferentes negocios.\n\nBonificar el 100% de los gastos ocasionados por la contratación de un sustituto durante la baja laboral de un trabajador. Esto aliviará la carga económica de las empresas y promoverá la continuidad del trabajo sin interrupciones. Además, garantizaremos la protección y derechos laborales de los trabajadores en situaciones de incapacidad temporal.\n\nIgualar los beneficios de jubilación y desempleo para los autónomos, a los de un empleado asalariado. Esto garantizará la equidad y justicia en el sistema de seguridad social, brindando a los autónomos la misma protección y derechos que a los trabajadores por cuenta ajena. Fomentaremos la igualdad de condiciones y el bienestar de todos los trabajadores, independientemente de su tipo de empleo.\n\nMejorar las condiciones en la contratación y derechos laborales de los hijos de los autónomos. Implementaremos medidas que faciliten su acceso al empleo, promoviendo la contratación preferencial en empresas familiares y otorgando protección laboral adecuada. Buscamos brindar oportunidades igualitarias ,apoyar el crecimiento profesional de los hijos de los autónomos, y garantizar el relevo generacional de los negocios.\n\nQueremos fomentar el emprendimiento entre los jóvenes, asegurando la viabilidad de la actividad por cuenta propia en el futuro. Pondremos en marcha medidas de apoyo, como programas de formación, asesoramiento y financiación para promover el espíritu emprendedor desde edades tempranas. Queremos crear un entorno favorable para que los jóvenes puedan desarrollar sus ideas y contribuir al crecimiento económico del país.\n\nReduciremos del IVA al 10% en el sector de peluquería y estética, con el objetivo de incentivar el consumo y apoyar a los profesionales de dicha industria, tan necesaria hoy en día. De esta forma se beneficiará tanto a los usuarios, que podrán acceder a servicios más accesibles, como a los negocios, que verán incrementada su demanda y competitividad. Impulsaremos el crecimiento y desarrollo de este sector vital para la economía y el bienestar de la sociedad.\n\nDisminuiremos los gastos notariales en la constitución de empresas, con el objetivo de facilitar el emprendimiento y promover la creación de nuevos negocios. Esta propuesta, aliviará la carga económica inicial de los emprendedores y agilizará los trámites burocráticos.\n\nPromover la reducción del 50% de los impuestos a las pequeñas y medianas empresas de nueva creación durante los primeros tres años de vida, con el objetivo de estimular el emprendimiento y fortalecer el ecosistema emprendedor. Queremos incentivar la creación de empleo y facilitar el crecimiento de las empresas en sus etapas iniciales.\n\nDebemos reducir el IVA del recibo de la electricidad tanto para particulares como empresas, con el fin de aliviar la carga de impuestos y hacer que los gastos energéticos sean más asequibles. Esta medida busca garantizar un suministro eléctrico asequible y contribuir al bienestar económico de los hogares y negocios. Nos comprometemos a promover un sistema energético sostenible y equitativo para todos.\n\nProponemos la deducción del trimestre del IVA de las facturas vencidas y cobradas, reconociendo la injusticia de tener que adelantar dinero al estado por facturas no cobradas. Necesitamos aliviar la carga financiera de los pequeños empresarios y autónomos, brindándoles mayor liquidez y favoreciendo un entorno propicio para nuestras empresas.\n\nApoyaremos la eliminación de la retención del IVA de los alquileres de los comercios y pequeñas empresas, con el objetivo de aliviar la carga fiscal y reducir los gastos fijos trimestrales. De esta manera, las Pymes podrán destinar esos recursos a impulsar y fortalecer sus negocios.\n\nDesarrollaremos una ley que elimine las tasas por transmisión de empresas y sociedades, con el objetivo de fomentar la movilidad empresarial y estimular el emprendimiento. Esta propuesta, reducirá los costos asociados a la transferencia de negocios, facilitando su traspaso y promoviendo la continuidad de las empresas. Nos comprometemos a apoyar la actividad empresarial y eliminar barreras económicas que dificulten el crecimiento y la sucesión empresarial.\n\nProponemos una bonificación de cuota para aquellos trabajadores que se encarguen de los cuidados de un familiar de primer grado, reconociendo su labor y contribución al bienestar familiar. Además, garantizaremos el derecho a una prestación por parte de la mutua, brindando apoyo económico y social a quienes necesiten ausentarse del trabajo por esta razón.\n\nPlantearemos la limitación de la jornada laboral para conductores profesionales, incluidos los específicos para los descansos. Esta medida busca garantizar la seguridad vial, prevenir la fatiga y promover mejores condiciones laborales en el sector del transporte. Nos comprometemos a implementar normativas que protejan la salud y el bienestar de los conductores, velando por un equilibrio adecuado entre el trabajo y el descanso.\n\nBonificaremos de los costos de gasoil para transportistas, con el objetivo de aliviar su carga económica y promover la competitividad del sector del transporte. Esta medida beneficiará a los profesionales del transporte, reducirá sus gastos operativos y mejorará su rentabilidad. Debemos apoyar y fortalecer la industria del transporte, reconociendo su papel fundamental en la economía y facilitando su desarrollo sostenible.\n\nRegularizar el convenio de hostelería, mostrando diferencias claras entre los hosteleros y las grandes cadenas y los pequeños restauradores. Buscamos equilibrar las condiciones laborales y económicas en el sector, asegurando que los pequeños negocios tengan un marco adecuado para su funcionamiento.\n\nImplementaremos una tarifa proporcional para aquellos trabajadores que compatibilizan un empleo asalariado con otro trabajo por cuenta propia. Esta medida permitirá un trato equitativo en la tributación, ajustando la carga impositiva de acuerdo con los ingresos y la proporción de tiempo dedicado a cada actividad.\n\nPondremos en marcha una bonificación para incentivar la contratación de jóvenes, parados de larga duración y mayores de 45 años, promoviendo la inclusión laboral y reduciendo las tasas de desempleo en estos grupos vulnerables. Debemos impulsar la empleabilidad y brindar oportunidades a aquellos que enfrentan mayores dificultades para acceder al mercado laboral.\n\nEs vital establecer, y así lo haremos, una cuota reducida para los autónomos cuyos ingresos no superen el Salario Mínimo Interprofesional (SMI), manteniéndola en el tiempo mientras no se supere dicho umbral. Este planteamiento garantizará una carga fiscal proporcional a los ingresos reales de los autónomos, promoviendo su estabilidad económica y facilitando su desarrollo profesional.\n\nEspaña ha sido históricamente un país cuya economía se ha apoyado mucho en el turismo. Siempre creciente, el sector turístico no deja de ser un importante filón, un recurso de fondo que hay que saber explotar.\n\nSin embargo, es necesario abordar este crecimiento de manera sostenible y responsable, conciliando el desarrollo turístico con la conservación del medio ambiente, la protección de la cultura local y el bienestar de las comunidades.\n\nTurismo sí, pero no a cualquier precio. Se deben impedir prácticas perjudiciales y promover iniciativas de turismo ecológico y responsable. Queremos que las comunidades estén involucradas en la planificación y gestión del turismo que les afecta en muchos aspectos, pero que también potencia el desarrollo local.\n\nEstamos convencidos de que en este equilibro entre un turismo regulado y de calidad, será una fuente de desarrollo sostenible, obteniendo beneficios económicos y sociales a largo plazo.\n\nTurismo\n\nPromover el turismo sostenible como una prioridad en la agenda política, estableciendo metas y objetivos claros para su desarrollo y promoción.\n\nImplementar políticas de gestión eficiente de los recursos naturales y culturales en los destinos turísticos, garantizando su preservación a largo plazo.\n\nFomentar la diversificación de la oferta turística, promoviendo el turismo rural, de naturaleza, cultural, gastronómico y deportivo, entre otros.\n\nImpulsar la creación de rutas turísticas sostenibles que destaquen la riqueza natural y cultural de diferentes regiones, fomentando la descentralización del turismo.\n\nEstablecer medidas de control y regulación para evitar la sobrecarga turística en destinos sensibles, garantizando la calidad de vida de los residentes.\n\nDesarrollar campañas de comunicación y promoción que destaquen los valores y ventajas del turismo sostenible en España, generando conciencia en los visitantes y fortaleciendo la imagen del país como destino responsable.\n\nEstablecer criterios de sostenibilidad en la planificación y construcción de infraestructuras turísticas, minimizando el impacto ambiental y cultural.\n\nDesarrollar programas de formación y capacitación para los profesionales del sector turístico, haciendo hincapié en la sostenibilidad y la atención al visitante.\n\nFomentar la cooperación entre los diferentes actores del sector turístico, incluyendo empresas, organizaciones no gubernamentales y administraciones públicas.\n\nImpulsar la utilización de energías renovables y la eficiencia energética en los establecimientos turísticos, reduciendo así su huella de carbono.\n\nEstablecer medidas de promoción y apoyo a las empresas turísticas que adopten prácticas sostenibles, como la certificación de calidad medioambiental.\n\nSensibilizar a los turistas sobre la importancia de comportamientos responsables, como el respeto al entorno natural y cultural, y la reducción del consumo de recursos.\n\nFomentar el turismo de proximidad y la desestacionalización, promoviendo visitas durante todo el año y en destinos menos masificados.",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [
+    "IVA al 10% en el sector de peluquería y estética"
+   ],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "infancia",
+    "jovenes",
+    "rural",
+    "autonomos",
+    "mayores",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 3,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Educación",
+   "tituloFrase": "Educación",
+   "texto": "EDUCACIÓN: IGUALDAD DE OPORTUNIDADES\n\nPARA TODOS\n\nApostamos por una educación sin sesgos ideológicos, enfocada a la creación de oportunidades de futuro para todos los estudiantes.\n\nAdemás, es necesario asegurar el acceso equitativo a recursos educativos y programas de apoyo que permitan a cada estudiante alcanzar su máximo potencial.\n\nProporcionar un entorno educativo imparcial y equitativo, asienta las bases para que las generaciones futuras puedan desarrollarse plenamente, contribuir al progreso de la sociedad y construir un futuro prometedor para todos.\n\nEn cualquier sociedad, la educación juega un papel fundamental en el desarrollo y el crecimiento de los niños y los jóvenes. A través de una educación de calidad se les brinda de las herramientas necesarias para construir un futuro prometedor.\n\nSin embargo, es imprescindible que esta educación sea impartida sin influencias de ideologías políticas, garantizando así un entorno de aprendizaje imparcial y equitativo.\n\nEs esencial, fomentar el pensamiento crítico, la diversidad de ideas y el respeto por las diferencias.\n\n.\n\nUna única ley de educación en todo el territorio nacional, sin intervención del gobierno entrante, para garantizar continuidad en el proyecto educativo.\n\nFomentar el pensamiento crítico y la capacidad de análisis en los estudiantes, promoviendo el razonamiento lógico y la argumentación fundamentada.\n\nDesarrollar un currículum educativo equilibrado y riguroso, basado en estándares de calidad y en el desarrollo integral de los estudiantes.\n\nPromover la educación en valores, resaltando principios como la solidaridad, el respeto, la tolerancia y la igualdad, sin introducir ideologías partidistas.\n\nFortalecer la educación artística y cultural, reconociendo su importancia en el desarrollo integral de los estudiantes y promoviendo su acceso equitativo.\n\nEstablecer programas de educación cívica y ciudadana, que fomenten el compromiso social, la participación activa y el conocimiento de los derechos y deberes ciudadanos.\n\nImplementar estrategias de inclusión educativa que garanticen la igualdad de oportunidades para todos los estudiantes, sin importar su origen socioeconómico, género o capacidades.\n\nPromover el uso de las nuevas tecnologías en el ámbito educativo, integrando herramientas digitales de forma responsable y eficaz en los procesos de enseñanzaaprendizaje.\n\nEstablecer políticas de apoyo a la investigación y la innovación educativa, fomentando la colaboración entre instituciones académicas y el sector empresarial.\n\nGarantizar una financiación adecuada para el sistema educativo, destinando los recursos necesarios para asegurar una educación de calidad, con infraestructuras adecuadas y materiales didácticos actualizados.\n\nEducación: nuestras propuestas\n\nEs necesario adquirir definitivamente el modelo alemán en la Formación Profesional, con prácticas en empresas desde el inicio y un mínimo de 16 horas semanales. Pensamos que fomentará una formación más práctica y orientada al mercado laboral, brindando a los estudiantes una experiencia real en el entorno empresarial. Nos comprometemos a fortalecer la colaboración entre centros educativos y empresas, preparando a los jóvenes para el mundo laboral y promoviendo una educación más alineada con las necesidades del mercado.\n\nFortalecer la inspección educativa como una herramienta eficaz para prevenir y abordar posibles casos de adoctrinamiento en libros de texto y en las aulas. Esto garantizará la objetividad y pluralidad en la educación, promoviendo un ambiente de respeto a la diversidad de ideas y valores. Reforzaremos los mecanismos de supervisión y control para asegurar que los contenidos educativos se ajusten a criterios de neutralidad y rigor académico. Trabajaremos en colaboración con expertos y profesionales de la educación para promover un sistema educativo basado en el pensamiento crítico y la formación integral de los estudiantes.\n\nLey de lenguas. Se debe garantizar la lengua española como idioma principal en el curso escolar matriculado, sin imposición desde las Comunidades a recibir la educación en lenguas cooficiales. El uso de una segunda lengua, como el catalán, el valenciano, el gallego, etc, no deberán ser requisito para ningún trabajo, pero sí un mérito.\n\nEstablecer canales de comunicación directa entre los organismos de inspección y la comunidad educativa, facilitando la recepción de consultas y quejas, y respondiendo de manera oportuna y efectiva.\n\nImplementaremos un plan estratégico integral contra el bullying en centros escolares y actividades extraescolares, priorizando la seguridad y bienestar de los estudiantes. Nuestra estrategia se basa en tres pilares: concienciación y educación mediante charlas, talleres y actividades interactivas; medidas preventivas en los entornos escolares y canales de denuncia confidenciales; intervención temprana y apoyo a las víctimas a través de recursos y profesionales capacitados. Trabajaremos en colaboración con la comunidad, autoridades y medios de comunicación para promover una cultura de respeto, no violencia y solidaridad.",
+   "oculta": false,
+   "categoria": "educacion",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "infancia",
+    "jovenes",
+    "victimas"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 4,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Urbanismo y vivienda",
+   "tituloFrase": "Urbanismo y vivienda",
+   "texto": "URBANISMO Y VIVIENDA: CREANDO\n\nESPACIOS PARA VIVIR, CRECER Y\n\nSOÑAR\n\nPartido Autónomos se compromete a garantizar el acceso a una vivienda digna para todos, a través de la construcción de viviendas asequibles, el fomento del alquiler social y el acceso a hipotecas justas. Además, buscamos revitalizar la España vaciada mediante la mejora de infraestructuras, la promoción de la conectividad y la creación de oportunidades para atraer nuevos habitantes.\n\nTambién apostamos por una inversión sólida en infraestructuras, modernizando el transporte, fortaleciendo lo digital y promoviendo energías renovables para impulsar la economía, generar empleo y mejorar la calidad de vida en nuestras comunidades.\n\nFacilitar el acceso a la vivienda asequible para los jóvenes, implementando programas de vivienda pública, incentivos fiscales y apoyo financiero para la adquisición o alquiler de viviendas\n\nImpulsar la planificación urbana sostenible que fomente el equilibrio entre las zonas urbanas y rurales, promoviendo el desarrollo de áreas rurales y la España vaciada.\n\nEstablecer políticas de control y regulación de los precios de alquiler, evitando el aumento desproporcionado de los mismos y garantizando la estabilidad y seguridad para los inquilinos.\n\nFomentar la promoción de viviendas de protección oficial y cooperativas de vivienda, que permitan a los jóvenes acceder a una vivienda digna a precios asequibles.\n\nPromover la rehabilitación y renovación de edificios en áreas urbanas degradadas, fomentando la creación de viviendas asequibles y mejorando la calidad de vida en las ciudades. Impulsaremos incentivos y programas de financiación para facilitar la rehabilitación de inmuebles, promoviendo la sostenibilidad y la eficiencia energética.\n\nFomentar la educación y la concienciación sobre la importancia de un urbanismo sostenible y equitativo, promoviendo la participación de los jóvenes en iniciativas y proyectos relacionados con el desarrollo urbano.\n\nGarantizar la movilidad universal para todas las personas, sin importar sus limitaciones físicas, mediante la implementación de infraestructuras accesibles y servicios adaptados.\n\nDaremos un impulso para que la finalización del corredor mediterráneo sea una realidad ya que es una infraestructura crucial que mejorará el acceso al este de España. y la conexión con Europa. Este proyecto beneficiará tanto el transporte de mercancías, impulsando el comercio y la competitividad económica, como la movilidad de los ciudadanos, facilitando los desplazamientos y reduciendo la congestión de carreteras. Nos comprometemos a promover la inversión y colaboración con entidades públicas y privadas para completar este corredor vital para el desarrollo regional, nacional y europeo. Impulsaremos la conectividad y el crecimiento económico del eje mediterráneo de España.\n\nEstablecer alianzas y colaboraciones con organismos internacionales y otras administraciones para intercambiar experiencias y buenas prácticas en el ámbito urbano. Estas colaboraciones nos permitirán aprender de otras ciudades y países, identificar soluciones innovadoras y adaptarlas a nuestras necesidades locales. Nos comprometemos a fomentar la cooperación internacional y la transferencia de conocimiento para impulsar el desarrollo sostenible, la planificación urbana inteligente y mejorar la calidad de vida en nuestras ciudades. Trabajaremos en conjunto para enfrentar los desafíos urbanos actuales y construir comunidades más resilientes y habitables.\n\nPlan nacional de rehabilitación de carreteras. Se efectuará por fases, invirtiendo primeramente en las redes principales que más tráfico soporten y en peor estado se encuentren. Se tendrá en cuenta, la rehabilitación de carreteras secundarias utilizadas, priorizando las que se encuentren en peor estado.\n\nMejoraremos las líneas de ferrocarril para lograr una conexión efectiva entre todas las comunidades autónomas, asegurando que ninguna región quede rezagada. Esta medida busca promover la cohesión territorial, facilitar la movilidad de las personas y potenciar el desarrollo económico en todo el país. Nos comprometemos a invertir en infraestructuras ferroviarias y a establecer un sistema de transporte eficiente y equitativo que beneficie a todas las regiones de manera igualitaria.\n\nFacilitar el acceso a financiación para proyectos de desarrollo urbano sostenible, tanto para entidades públicas como privadas, con el objetivo de impulsar la creación de empleo y la mejora de la calidad de vida en las ciudades, promoviendo la implementación de iniciativas sostenibles y respetuosas con el medio ambiente en beneficio de todos los ciudadanos.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "jovenes",
+    "rural",
+    "autonomos"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 5,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 26,
+   "subapartado": null,
+   "titulo": "Industria y medio ambiente",
+   "tituloFrase": "Industria y medio ambiente",
+   "texto": "INDUSTRIA VERDE, FUTURO PRÓSPERO:\n\nUN COMPROMISO\n\nCON NUESTRO\n\nENTORNO\n\nEn el ámbito de la industria y el medio ambiente, creemos que el desarrollo industrial no debe ser una excusa para descuidar nuestro entorno natural. Muy por el contrario, es nuestra responsabilidad garantizar que el crecimiento y la consolidación de la industria se realicen de manera sostenible y en armonía con el medio ambiente.\n\nConciliar la competitividad industrial con la protección del entorno, debe ir unida a fomentar la eficiencia energética, la reducción de emisiones contaminantes, la gestión adecuada de residuos y la promoción de tecnologías limpias.\n\nAsimismo, consideramos esencial impulsar la investigación y el desarrollo de soluciones y procesos industriales que\n\nminimicen el impacto ambiental, así como promover la formación y concienciación de los trabajadores de la industria en prácticas sostenibles.\n\nNuestro objetivo es alcanzar un equilibrio perfecto entre el desarrollo industrial y la protección del medio ambiente, reconociendo que ambos aspectos son fundamentales para el bienestar y la prosperidad a largo plazo.\n\nLa competitividad de nuestras industrias no puede lograrse a expensas de la degradación ambiental, sino que debe basarse en la responsabilidad y el cuidado de nuestro entorno.\n\nInnovación verde. Nuestro objetivo es fomentar la investigación y la innovación en tecnologías limpias y procesos industriales más eficientes en términos de consumo de recursos y emisiones. Apoyaremos la creación de incentivos y financiación para empresas que desarrollen soluciones sostenibles.\n\nRegulaciones ambientales sólidas. Trabajaremos en la implementación y el fortalecimiento de leyes y regulaciones ambientales que promuevan prácticas responsables en el sector industrial.\n\nBuscaremos el equilibrio entre el crecimiento económico y la protección del medio ambiente, estableciendo estándares estrictos y aplicando sanciones adecuadas para aquellos que no cumplan con las normativas.\n\nEconomía circular. Fomentaremos la transición hacia un modelo de economía circular en la industria, donde los recursos se utilicen de manera eficiente y se promueva la reutilización, el reciclaje y la reducción de residuos. Impulsaremos la colaboración entre empresas y sectores para lograr una gestión sostenible de los recursos.\n\nEnergías renovables. Promoveremos la adopción y el uso de fuentes de energía renovable en la industria. Incentivaremos la instalación de sistemas de energía solar, eólica u otras fuentes limpias, reduciendo así la dependencia de combustibles fósiles y las emisiones de gases de efecto invernadero.\n\nEficiencia energética. Animaremos a las empresas a implementar medidas de eficiencia energética en sus procesos industriales, reduciendo el consumo de energía y los costos asociados.\n\nColaboración público-privada. Buscaremos establecer alianzas y colaboraciones entre el sector público y privado para impulsar iniciativas sostenibles en la industria. Mediante la cooperación, podremos compartir conocimientos, recursos y mejores prácticas, fomentando así un desarrollo industrial responsable.\n\nResponsabilidad social empresarial. Alentaremos a las empresas a asumir su responsabilidad social y adoptar políticas de gestión ambiental, respetando los derechos de los trabajadores y contribuyendo positivamente a las comunidades locales. Reconoceremos y premiaremos a las empresas que demuestren un compromiso ejemplar con la sostenibilidad.\n\nDebemos darle la importancia que se merecen espacios naturales como el Mar Menor, La Albufera, el Delta del Ebro, Doñana, entre otros, y por ello nos comprometemos a tomar medidas concretas para su cuidado y conservación. Estos espacios representan tesoros naturales únicos y merecen toda nuestra atención y esfuerzo para asegurar su mantenimiento a largo plazo. Nuestra visión se basa en la gestión sostenible, la restauración de los ecosistemas dañados y la implementación de políticas que promuevan la conservación y el equilibrio en estos lugares emblemáticos. Trabajaremos de la mano de expertos, comunidades locales y organizaciones dedicadas al medio ambiente para garantizar la protección de nuestro patrimonio natural y asegurar su disfrute para las generaciones futuras.\n\nFomentaremos en las ciudades los bosques verticales, que van más allá de una función estética, ya que buscan promover la implementación de un modelo de arquitectura sostenible que mejore el medio ambiente. Estos innovadores sistemas actúan como filtros, reduciendo la contaminación del aire al absorber dióxido de carbono (CO2) y partículas de polvo. Además, generan humedad y oxigenan el entorno, contribuyendo así a la mejora de la calidad del aire.\n\nNuestra meta es garantizar una legislación animal equitativa y eficaz que promueva el bienestar y la protección de todos los animales, teniendo en cuenta los diferentes contextos y necesidades de cada sector. Trabajaremos de la mano con todas las partes necesarias para lograr consenso y desarrollar una ley animal que refleje los valores de nuestra sociedad y garantice una convivencia armoniosa entre los seres humanos y los animales que nos rodean.",
+   "oculta": false,
+   "categoria": "energia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 6,
+   "bloque": 6,
+   "seccion": "6.1",
+   "pagina": 30,
+   "subapartado": null,
+   "titulo": "Ganadería, pesca y alimentación",
+   "tituloFrase": "Ganadería, pesca y alimentación",
+   "texto": "COMPROMISO CON\n\nUNA GANADERÍA,\n\nPESCA Y ALIMENTACIÓN\n\nRESPONSABLE\n\nReconocemos la valía de nuestro sector primario y su impacto en la calidad alimentaria de nuestra sociedad. Por ello, estamos comprometidos a fortalecer y apoyar a la agricultura, pesca y ganadería, reconociendo que su desarrollo sostenible y próspero es esencial para el bienestar de nuestro país y de todos sus cuidadanos.\n\nCreemos firmemente en la necesidad de establecer políticas y acciones concretas que impulsen una agricultura responsable, respetuosa con el medio ambiente y socialmente equitativa.\n\nNuestra visión se basa en promover la diversificación de cultivos, el uso eficiente de los recursos naturales y la adopción de prácticas agrícolas sostenibles.\n\nAsimismo, queremos una pesca responsable, que garantice la conservación de nuestros recursos marinos y promueva la actividad pesquera de manera ética y sostenible\n\n.Apoyaremos la implementación de políticas de gestión pesquera adecuada, la protección de las especies en peligro y la promoción de la pesca artesanal y responsable.\n\nEn cuanto a la ganadería, consideramos esenciales promover prácticas que respeten el bienestar animal y la salud pública, garantizando condiciones adecuadas de crianza y producción. Apoyaremos la implementación de medidas que fomenten la trazabilidad y la calidad de los productos ganaderos , así como la adopción de medidas sostenibles.\n\nApoyo financiero. Nos comprometemos a establecer programas de apoyo financiero dirigidos específicamente a los agricultores, ganaderos y pescadores tanto a nivel individual como colectivo. Esto incluirá el acceso a créditos asequibles, subsidios y otras formas de asistencia financiera para impulsar la inversión en tecnología moderna, mejorar las infraestructuras y promover prácticas de agricultura y ganadería sostenible.\n\nInvestigación y desarrollo. Reconocemos la importancia de la innovación y el avance tecnológico en el sector agrícola. Por lo tanto, promoveremos la investigación y el desarrollo en áreas clave, como la mejora de semillas, técnicas de cultivo eficientes y métodos de producción sostenibles. Así mismo, fomentaremos la colaboración entre los agricultores y los centros de investigación para garantizar la aplicación efectiva de los avances científicos en la agricultura.\n\nProtección del medio ambiente. Reconocemos la importancia de una agricultura sostenible que proteja nuestros recursos naturales y medioambientales. Implementaremos políticas prácticas que fomenten la conservación del suelo, la gestión eficiente del agua, la reducción de los residuos agrícolas y la promoción de energías renovables.\n\nInfraestructura hídrica. Pondremos en marcha programas de inversión en infraestructuras hídricas para optimizar el uso del agua en el sector agrícola. Esto incluirá la construcción y rehabilitación de sistemas de riego eficientes, la captación y almacenamiento de agua de lluvia, así como la modernización de canales y sistemas de drenaje. De esta manera buscamos maximizar el uso de los recursos hídricos disponibles y reducir las pérdidas por evaporación y filtraciones.\n\nAcceso a mercados y comercio justo. Trabajaremos para garantizar un acceso equitativo a los mercados nacionales e internacionales para los productos agrícolas y ganaderos. Queremos encontrar el equilibrio entre los productos importados y los nacionales, para proteger el campo español y la ganadería de la competencia desleal que existe desde las propias administraciones, tanto nacionales como europeas. Garantizar precios justos en los productos agrícolas, ganaderos y pesqueros requiere de la colaboración de diferentes actores, incluidos los profesionales del sector primario , los compradores, las administraciones y los consumidores. Necesitamos de un enfoque integral y cooperativo para abordar este desafío y así lograr una mayor equidad en el sector.\n\nSector primario\n\nLimitación de tn de productos alimentarios importados. Los agricultores, ganaderos y pescadores se merecen todo el apoyo de la administración, por ello pondremos en marcha una normativa que limite la entrada de productos alimentarios extranjeros que no cumplan las normativas exigidas en territorio europeo. Así mismo, defenderemos una limitación en toneladas compradas a países extracomunitarios, para garantizar la subsistencia del sector primario español.\n\nPromoción de técnicas de riego eficientes. Fomentaremos el uso de técnicas de riego eficientes y sostenibles, y capacitaremos a los agricultores en el uso adecuado de las diferentes técnicas existentes para maximizar su eficiencia. Reconocemos que el agua es un recurso invaluable y esencial para la producción de alimentos y estamos comprometidos en encontrar soluciones que permitan su uso eficiente y sostenible, encontrando un equilibrio entre cultivos y protección ambiental.\n\nAgricultura y ganadería sostenible. Fomentar la adopción de prácticas agrícolas y ganaderas sostenibles, promoviendo el uso eficiente de los recursos naturales, la gestión adecuada de los residuos y la reducción de las emisiones de gases de efecto invernadero.\n\nControl sanitario exhaustivo en nuestras fronteras. Apoyaremos un control exhaustivo de los productos agrícolas que entran al país desde países extranjeros a nivel sanitario. Si nuestros agricultores cumplen las normativas exigidas por Europa en el proceso de producción de las plantaciones, en cuanto a abonos, fumigaciones, productos fitosanitarios, etc, queremos que los productos que vienen de fuera cumplan las mismas exigencias. Así evitaremos la propagación de plagas que puedan ocasionar un daño irreparable en nuestros cultivos, y a su vez podremos garantizar que los productos que van a los consumidores, ofrecen las mismas garantías que un producto español.\n\nContratos y seguros. Apoyaremos los contratos que a largo plazo promuevan las cooperativas u otras organizaciones agrícolas, ya que bridan mayor estabilidad y previsibilidad en los precios. Estos contratos deberán incluir cláusulas que protejan a los agricultores de cambios abruptos en los precios o en las condiciones del mercado.\n\nPublicitar etiquetas y certificaciones españolas en Europa. Las etiquetas y certificaciones que indican prácticas agrícolas sostenibles, producción local o comercio justo pueden ayudar a los agricultores a diferenciar sus productos y obtener mejores precios en el mercado tanto nacional como comunitario. Algunas de esas certificaciones y etiquetas ya existen, por ello haremos campañas a nivel europeo, defendiendo la calidad de losfrutas y verduras cultivadas en España, defendiendo el buen trabajo que se hace desde el campo español, preservando el medio ambiente desde el primer momento. Confiar en la agricultura española, es confiar en calidad y sostenilibidad.\n\nPesca de bajura. Consideramos necesario adaptar las cuotas de seguridad social a los ingresos reales generados por la pesca, de manera que reflejen la realidad económica del sector y brinden un mayor margen de maniobra a los pescadores. proponemos una reducción de las cuotas a la seguridad social para los pescadores, según sus ingresos derivados de la pesca. Comprendemos que los temporales y las restricciones impuestas por la Unión Europea en materia pesquera han generado una situación insostenible que pone en riesgo la viabilidad del sector.",
+   "oculta": false,
+   "categoria": "rural",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "inmigrantes",
+    "rural",
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [
+    "España",
+    "Unión Europea"
+   ]
+  },
+  {
+   "n": 7,
+   "bloque": 7,
+   "seccion": "7.1",
+   "pagina": 35,
+   "subapartado": null,
+   "titulo": "Sanidad",
+   "tituloFrase": "Sanidad",
+   "texto": "TU SALUD, NUESTRO\n\nCOMPROMISO: POR\n\nUNA SANIDAD DE\n\nCALIDAD\n\nCreemos firmemente en la importancia de garantizar un sistema de salud accesible, eficiente y de calidad para cada persona.\n\nNuestras propuestas se centran en fortalecer y mejorar los servicios sanitarios, desde la atención primaria hasta la especializada, promoviendo la prevención, el diagnóstico temprano y el tratamiento adecuado de las enfermedades.\n\nTrabajaremos para garantizar el acceso equitativo a los servicios de salud, sin importar la situación socioeconómica de los individuos.\n\nFomentaremos la inversión en infraestructuras sanitarias, equipamiento médico y formación continua del personal sanitario, para asegurar que cuenten con los recursos necesarios para brindar una atención de calidad.\n\nAdemás, impulsaremos la investigación y la innovación en el ámbito de la salud, para estar a la vanguardia en el diagnóstico y tratamiento de enfermedades.\n\nEliminación de contratos precarios. Nuestra propuesta se centra en dar seguridad a los contratos en el sector sanitario, con el objetivo de evitar la fuga de médicos y profesionales de la salud hacia países europeos. Reconocemos que la precariedad laboral en este campo es un problema que afecta tanto a la calidad de los servicios sanitarios como al bienestar de los trabajadores. Para lograrlo, nos comprometemos a implementar medidas que promuevan la contratación estable y digna de los profesionales de la salud. Buscaremos establecer un marco laboral que brinde seguridad y garantías a los médicos, enfermeras y demás personal sanitario, reconociendo su importante labor y su derecho a condiciones laborales justas.\n\nFortalecer la atención primaria. Promover una mayor inversión en la atención primaria de salud con el objetivo de mejorar la prevención, el diagnóstico temprano y el seguimiento de enfermedades. Esto incluye aumentar el número de profesionales de atención primaria, mejorar la infraestructura y ampliar los servicios.\n\nReestructurar el sistema administrativo y financiero de hospitales y centros de salud. El propósito es un mayor control en el gasto y mejor eficiencia administrativa. Controlando el gasto sanitario de forma eficiente, se pueden destinar recursos a áreas que han quedado atrás, o incluso a investigación.\n\nTarjeta sanitaria universal. La actualización del sistema informático a nivel nacional, debe permitir que los historiales médicos y tratamientos de los pacientes puedan estar disponibles en cualquier momento, en todo el territorio nacional..La Ley General de Sanidad de 1986 garantiza el derecho de cualquier ciudadano español a ser atendido en todo el territorio nacional. Sin embargo, en algunas regiones aún persisten obstáculos para acceder a la asistencia sanitaria, lo que obliga a recurrir a servicios de urgencia privados o adquirir la tarjeta de desplazado. Además, la posibilidad de obtener medicación en cualquier punto del territorio español con la tarjeta sanitaria está limitada en Madrid, Andalucía, Ceuta y Melilla. Por lo tanto, es necesario asegurar y extender la cobertura sanitaria con una tarjeta única para todo el territorio español, sin excepciones, que permita acceder a la asistencia médica y adquirir medicamentos en cualquier parte del país. Esto garantizaría la igualdad de derechos y el acceso equitativo a la atención médica para todos los ciudadanos,\n\nSanidad Pública\n\nDerecho a medios de calidad de vida. La prescripción médica de audífonos, gafas, prótesis, etc, no pueden mermar la calidad de vida de nadie por no tener ingresos suficientes para hacer un gasto importante. Por ello planteamos que el coste de este tipo de ayudas, sea asumido por la Seguridad Social.\n\nMejorar el área de salud mental, ampliando el número de plazas tanto de psiquiatras como de psicólogos. El aumento del número de psiquiatras y psicólogos en la sanidad pública es esencial para garantizar un acceso equitativo, oportuno y de calidad a servicios de salud mental. Esto ayudará a abordar la carga creciente de trastornos mentales y emocionales, a mejorar la calidad de vida de los individuos y promover un enfoque integral de la atención médica en el que se atienda tanto la salud física como la salud mental de las personas.\n\nReconocer la especialidad del celador sanitario e incluir su formación en la educación reglada es una idea que promueve la profesionalización y la mejora de la calidad en los servicios de salud. Los celadores sanitarios desempeñan un papel crucial en el funcionamiento de los centros de atención médica, brindando apoyo logístico y asistencial a los pacientes y al personal sanitario.\n\nEs fundamental dotar y exigir de manera obligatoria a las residencias geriátricas, tanto públicos como privados, de profesionales cualificados y de los materiales necesarios para brindar una atención adecuada. Esto garantiza la calidad de los cuidados y la seguridad de los residentes. La presencia de profesionales ,como personal médico, enfermeras y auxiliares de enfermería, es esencial para asegurar una atención integral a los residentes de las residencias geriátricas. Estos profesionales deben contar con la formación y experiencia necesarias para atender las necesidades médicas, emocionales y de cuidado personal de los residentes. Además, es crucial proporcionar a las residencias de los materiales de primera intervención, como equipos médicos y suministros necesarios para responder de manera eficiente a situaciones de emergencia.\n\nHay que reducir las desigualdades que sufren los enfermos Celíacos, Entendemos que es fundamental garantizar que todas las personas celíacas tengan acceso a una alimentación segura y adecuada, sin que su situación económica sea un obstáculo.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "pacientes",
+    "funcionarios"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [
+    "Andalucía",
+    "Ceuta",
+    "Melilla"
+   ]
+  },
+  {
+   "n": 8,
+   "bloque": 8,
+   "seccion": "8.1",
+   "pagina": 39,
+   "subapartado": null,
+   "titulo": "Justicia",
+   "tituloFrase": "Justicia",
+   "texto": "UN SISTEMA LEGAL JUSTO Y ACCESIBLE\n\nPARA TODOS\n\nLa justicia ocupa un lugar importante en nuestra sociedad, pues gracias a ella, podemos disfrutar de una sociedad tranquila. Queremos un sistema legal equitativo, eficiente, rápido y transparente. Queremos asegurar la igualdad de oportunidades para todos los ciudadanos, promoviendo un acceso igualitario a la justicia y garantizando la protección de los derechos fundamentales.\n\nEnfocándonos en la reforma y fortalecimiento de nuestras instituciones judiciales, aspiramos a generar confianza en el sistema, combatiendo la impunidad y velando por la aplicación imparcial de la ley.\n\nEstamos comprometidos con una sociedad en la que prevalezca la justicia y la equidad, y es por eso que presentamos estas propuestas con el objetivo de construir un futuro más justo para todos.\n\nLa ocupación ilegal de viviendas es un problema que debe ser abordado de manera contundente. Es fundamental que el estado proporcione leyes claras y efectivas que protejan la propiedad privada y, además, garantice su total cumplimiento. La ocupación ilegal no solo afecta a los propietarios, sino también genera inseguridad y desestabilización en las comunidades. Por ello, es necesario establecer normativas que desalienten esta práctica y que sancionen a quienes la llevan a cabo. Además, el estado debe destinar recursos y establecer mecanismos para agilizar los procesos legales y desalojar de manera rápida y justa a aquellos que ocupan ilegalmente una vivienda. De esta manera, se protegerá la propiedad privada y se garantizará un ambiente seguro y estable para todos los ciudadanos.\n\nEs fundamental asegurar la independencia del Poder Judicial mediante un proceso de elección que involucre a jueces, abogados colegiados y fiscales del estado. Este proceso debe ser libre de interferencia de los partidos políticos y garantizar una representación equitativa de cada grupo, con un porcentaje del 33% para cada uno. La independencia del Poder Judicial es esencial para garantizar la imparcialidad y la justicia en el sistema legal. Al permitir que los propios profesionales del ámbito judicial elijan a sus pares, se fortalezca la autonomía y se evite la influencia indebida de intereses políticos en la toma de decisiones judiciales.\n\nPropiciar una ley que contemple las repatriaciones de extranjeros que hayan delinquido y tengan sentencia firme o detenciones reiteradas por delitos menores, asegurando que cumplan su pena en sus países de origen. La seguridad ciudadana es un derecho fundamental que debe ser protegido y preservado. En aras de garantizar la convivencia pacífica y salvaguardar los derechos de los ciudadanos, es necesario establecer medidas efectivas para lidiar con aquellos extranjeros que han cometido delitos y representan un riesgo para la sociedad. Se llevará a cabo una evaluación exhaustiva de cada caso antes de proceder con la repatriación. Se considerarán factores como la gravedad del delito, el historial delictivo y la situación personal del individuo. Esta evaluación se realizará con el objetivo de garantizar que la repatriación sea justa y proporcional a la conducta del delincuente.\n\nReformar la Ley del Menor para establecer sanciones adecuadas y proporcionales a los menores que cometan actos vandálicos y/o agresiones, involucrando a los tutores legales en la asunción de las responsabilidades económicas o en la realización de servicios a la comunidad por parte del menor. Mediante la reforma de la Ley del Menor para responsabilizar a los menores en casos de actos vandálicos y agresiones,. Buscamos promover la conciencia de las consecuencias de sus acciones y fomentar su responsabilidad. Al involucrar a los tutores legales en la asunción de las sanciones, se busca crear un marco legal que incentive una crianza responsable y promueva la rehabilitación de los menores. Esta propuesta contribuirá a un entorno más seguro y una sociedad más justa al tiempo que brinda oportunidades de reintegración y desarrollo personal para los menores involucrados. .\n\nLa implementación de medidas que promuevan y garanticen la presunción de inocencia en casos de denuncias por violencia de género, buscamos asegurar un proceso legal justo y equitativo para todas las personas involucradas. Es fundamental que se respeten los derechos individuales y se evite cualquier forma de discriminación de género en el ámbito judicial. Esta propuesta contribuirá a fortalecer la confianza en el sistema de justicia y a proteger los derechos de todas las personas involucradas en casos de violencia de género.\n\nDotar a las administraciones de justicia de la tecnología necesaria para realizar eficientemente su labor, reduciendo la burocracia y acelerando los tiempos de resolución de juicios. La modernización tecnológica es esencial para mejorar la eficiencia y agilidad del sistema judicial. A través de la dotación de tecnología y la modernización de las administraciones de justicia, buscamos agilizar el sistema judicial, eliminando la burocracia y reduciendo los tiempos de espera en la resolución de juicios. La implementación de herramientas tecnológicas adecuadas permitirá una gestión eficiente de los casos, mejorando la calidad y eficacia del sistema judicial.",
+   "oculta": false,
+   "categoria": "justicia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "familias",
+    "infancia",
+    "inmigrantes",
+    "mujeres"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 9,
+   "bloque": 9,
+   "seccion": "9.1",
+   "pagina": 43,
+   "subapartado": null,
+   "titulo": "Defensa y seguridad",
+   "tituloFrase": "Defensa y seguridad",
+   "texto": "POR UNA DEFENSA SÓLIDA Y FUERZAS\n\nDEL ESTADO PREPARADAS\n\nEn un mundo cada vez más complejo y desafiante, la defensa se convierte en una prioridad fundamental para salvaguardar los intereses y garantizar la tranquilidad de nuestros ciudadanos.\n\nReconocemos la importancia de contar con unas Fuerzas Armadas fuertes y preparadas, capaces de hacer frente a cualquier amenaza y de salvaguardar nuestra soberanía. Es necesario establecer una normativa unificada para todas las fuerzas de seguridad del Estado, eliminando las diferencias existentes debido a la diferencia de las comunidades donde trabajen.\n\nConsideramos que, dado que todas estas fuerzas dependen del Estado, es imprescindible que se rijan por las mismas reglas y regulaciones.\n\nLa unificación normativa permitirá una mayor coherencia, eficiencia y coordinación en el desempeño de sus funciones, optimizando los recursos disponibles y garantizando la seguridad de todos los ciudadanos de manera equitativa en todo el territorio nacional.\n\nDefendemos firmemente la equiparación salarial de todos los cuerpos de seguridad del Estado, incluyendo policías locales, nacionales, policías autonómicos, Guardia Civil, funcionarios de prisiones y militares. Creemos que velar por la seguridad y garantizar la convivencia, no puede tener remuneraciones diferentes. La dedicación y compromiso de todos estos profesionales se hacen palpables día a día en su labor de protección y servicio a la sociedad. Por tanto, es imprescindible garantizar una justa y equitativa retribución que refleje su importancia y contribución en el mantenimiento de la paz, la seguridad y la estabilidad en nuestro país. La igualdad salarial entre todos los cuerpos de seguridad del Estado es un objetivo prioritario en nuestro programa, reconociendo así el valor y la entrega de quienes arriesgan su vida por el bienestar de todos los ciudadanos.\n\nDefensa y Fuerzas de seguridad\n\nNos comprometemos a dotar a todos los cuerpos de seguridad del Estado de los medios adecuados para el desempeño de su trabajo. Reconocemos que es responsabilidad del empleador, en este caso el Estado, proporcionar a los profesionales de la seguridad las herramientas necesarias para llevar a cabo su labor diaria de manera efectiva. Esto incluye la provisión de uniformes, equipos de protección personal y todo tipo de recursos y tecnología requeridos para garantizar su seguridad y eficiencia en el cumplimiento de sus funciones. Nos comprometemos a asegurar que los cuerpos de seguridad cuenten con los recursos adecuados, actualizados y en buen estado, para que puedan desempeñar su trabajo de forma óptima, velando por la seguridad de todos los ciudadanos y contribuyendo a la buena convivencia en nuestra sociedad.\n\nApoyo psicológico y bienestar emocional: Estableceremos programas de apoyo psicológico y atención integral a los profesionales de la seguridad, brindando recursos y servicios para hacer frente a situaciones traumáticas o de estrés. Fomentar una cultura de bienestar emocional y promover la detección temprana de problemas de salud mental es de vital importancia entre los profesionales de nuestra seguridad.\n\nMejorar la infraestructura y recursos utilizados por los profesionales de la seguridad ciudadana. Invertir en la modernización y mejora de la tecnología utilizadas y proporcionarles las herramientas y los recursos necesarios para desempeñar su labor de manera eficiente y segura.",
+   "oculta": false,
+   "categoria": "defensa",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "agentes",
+    "pacientes",
+    "funcionarios"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 10,
+   "bloque": 10,
+   "seccion": "10.1",
+   "pagina": 46,
+   "subapartado": null,
+   "titulo": "Bienestar",
+   "tituloFrase": "Bienestar",
+   "texto": "BIENESTAR PARA TODOS, SIN DEJAR A\n\nNADIE ATRÁS\n\nApoyar a las familias es fundamental para construir una sociedad con unos valores sólidos. Creemos en el papel crucial que desempeña la familia como motor de nuestro tejido social, y consideramos que es responsabilidad de todos garantizar su bienestar. Nuestra primera premisa es clara: los cuidados a nuestros hijos, padres y enfermos no pueden detener la vida profesional de quienes se ven en esta situación.\n\nEntendemos que conciliar la vida familiar y laboral es un desafío constante, y nos comprometemos a promover políticas que faciliten esta conciliación, logrando que cada miembro de la familia se desarrolle completamente sin renunciar a sus responsabilidades familiares.\n\nNuestras propuestas se basan en la creación y fortalecimiento de una red sólida de servicios sociales que brinden apoyo integral a las familias en todas sus etapas.\n\nAbogamos por el acceso universal a servicios de calidad que promueven el bienestar físico, emocional y social de todos los miembros de la familia. Esto implica la mejora de los servicios de atención a la infancia, el fortalecimiento de la atención a los mayores y enfermos, y el apoyo a las familias en situación de vulnerabilidad.\n\nBuscamos garantizar que los cuidados a nuestros hijos, padres y enfermos no sean obstáculos para el desarrollo profesional y personal de quienes los brindan.\n\nA través de la implementación de políticas de conciliación, el fortalecimiento de los servicios sociales y la promoción de la educación familiar, estamos comprometidos en construir las familias del presente y del futuro.\n\nFamilias\n\nApoyo a la conciliación laboral y familiar. Reconocemos la importancia de la conciliación entre el trabajo y la vida familiar, por ello nos comprometemos a implementar políticas integrales que apoyen a las familias y faciliten un equilibrio armónico entre las responsabilidades laborales y los compromisos familiares.\n\nImpulsaremos la adopción de horarios de trabajo flexibles, permitiendo a los empleados poder adaptar sus jornadas laborales según sus necesidades familiares. ya sea por cuidados de un hijo o de un familiar enfermo. Esto incluye la posibilidad de horarios escalonados, comprimidos o la opción de elegir el horario de inicio y finalización del trabajo.\n\nPromoveremos la colaboración con empresas y organizaciones para fomentar una cultura de conciliación laboral y familiar. Esto incluye el intercambio de buenas prácticas y la sensibilización sobre la importancia de la conciliación.\n\nReduciremos el coste en la educación especial. Reconociendo la importancia de brindar una educación inclusiva y de calidad a todos los niños, incluidos aquellos con necesidades educativas especiales, nos comprometemos a tomar medidas concretas para reducir el costo asociado a la educación especial. Entendemos que las familias que tienen hijos con necesidades especiales enfrentan una carga significativa en términos de gastos adicionales y queremos aliviar ese peso financiero para promover una educación equitativa y accesible.\n\nReconociendo la importancia de fomentar la natalidad y garantizar un futuro próspero, nos comprometemos a implementar medidas para impulsar el crecimiento demográfico y promover el bienestar de las familias. Entendemos que una tasa de natalidad saludable es vital para el desarrollo sostenible y el equilibrio de nuestra sociedad..\n\nMayores\n\nReconociendo la importancia de garantizar la transparencia y el buen uso de los recursos destinados a las ayudas de personas dependientes, nos comprometemos a desmontar empresas encubiertas que operen a modo de fundación o asociación, aprovechándose de las subvenciones destinadas a este fin. Es fundamental garantizar que los recursos públicos sean utilizados de manera efectiva y que las personas dependientes reciban el apoyo y las ayudas que les correspondan.\n\nAcelerar la Ley de Dependencia para garantizar un cuidado oportuno y digno de nuestros mayores Reconociendo la importancia de garantizar un cuidado adecuado a nuestros mayores y personas dependientes, nos comprometemos a acelerar las solicitudes de la Ley de Dependencia y reducir los plazos para acceder a las ayudas. Entendemos que cada día cuenta cuando se trata de brindar el apoyo adecuado a aquellos que más lo necesitan y no podemos permitir que las personas dependientes y sus familias esperen meses o incluso años para recibir la atención requerida.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "familias",
+    "infancia",
+    "mayores",
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": []
+  },
+  {
+   "n": 11,
+   "bloque": 11,
+   "seccion": "11.1",
+   "pagina": 50,
+   "subapartado": null,
+   "titulo": "Igualdad",
+   "tituloFrase": "Igualdad",
+   "texto": "UNIDOS EN DIVERSIDAD, FORTALECIDOS EN\n\nIGUALDAD.\n\nEn nuestra sociedad, la igualdad es un principio fundamental que busca garantizar que todas las personas, sin importar su género, raza, origen étnico, orientación sexual o cualquier otra característica, tengan las mismas oportunidades y derechos. Es un ideal que nos une y nos impulsa a construir una sociedad más justa y equitativa para todos.\n\nLa igualdad no se trata solo de eliminar la discriminación, sino también de crear condiciones donde cada individuo pueda desarrollar su máximo potencial.\n\nEs una llamada a reconocer y valorar la diversidad, a respetar la dignidad de cada ser humano y a derribar esas barreras que obstaculizan la igualdad de oportunidades.\n\nEn este contexto, nuestras propuestas en este ámbito, tienen como objetivo fortalecer y promover la igualdad en todas las áreas de la vida.\n\nA través de medidas concretas y políticas inclusivas, buscamos construir un futuro en el que todas las personas puedan vivir sin temor a la discriminación, donde se respeten sus derechos fundamentales y se fomente la igualdad de condiciones para el progreso personal y social.\n\nLa sociedad del futuro será un reflejo de nuestro compromiso actual, con el derecho a la igualdad de las personas. Un lugar donde la diversidad sea mantenida, los estereotipos sean desafiados y las barreras sean derribadas.\n\nEn la lucha por la igualdad de género, la igualdad salarial es un objetivo clave. Para lograrlo, proponemos implementar políticas y leyes que aseguren la igualdad salarial entre hombres y mujeres que realizan trabajos de igual valor con el fin de eliminar la persistente brecha salarial de género. Esta propuesta se centra en abordar la disparidad salarial basada en el género , que ha sido un problema durante demasiado tiempo. Estableceremos medidas concretas para garantizar que hombres y mujeres que realicen el mismo trabajo, o trabajos de igual valor, reciban la misma remuneración por su labor. Para lograr esto , promoveremos la transparencia salarial exigiendo a los empleadores que sus escalas salariales sean claras y fácilmente accesibles . Esto permitirá reconocer y abordar las disparidades salariales actuales. Además, impulsaremos la implementación de evaluaciones de puestos de trabajo y sistemas de valoración objetiva, que consideren la responsabilidad, los requisitos y la complejidad de las tareas realizadas, en lugar de basarse en estereotipos de género.\n\nFomentaremos la promoción y el acceso equitativo a puestos de liderazgo y de toma de decisiones, tanto en el ámbito público como privado. Esto permitirá romper con las barreras que impidan que las mujeres accedan a posiciones de mayor responsabilidad y remuneración.\n\nProponemos establecer programas integrales de prevención, atención y erradicación de la violencia de género. Entendemos la importancia de abordar este grave problema desde diferentes frentes para garantizar la seguridad y el bienestar de todas las personas. En primer lugar, nos enfocaremos en la sensibilidad y la educación, implementando campañas de concienciación que promuevan la igualdad de género, el respeto mutuo y la prevención de la violencia desde edades tempranas. Buscamos fomentar una cultura de no violencia y de relaciones basadas en el respeto y la igualdad. Además, fortaleceremos los mecanismos de atención y apoyo a las víctimas, mejorando los servicios de atención psicológica, asesoramiento legal y refugios seguros. Trabajaremos en estrecha colaboración con organizaciones especializadas para garantizar una respuesta integral y eficaz a las víctimas de violencia de género, brindándoles el apoyo necesario para salir de situaciones de peligro y reconstruir sus vidas. Asimismo, promoveremos una mayor coordinación entre las instituciones y organismos pertinentes, como fuerzas de seguridad, juzgados y servicios sociales, para asegurar una respuesta efectiva en la prevención, detección y persecución de los casos de violencia de género.\n\nQueremos una España inclusiva, donde nadie se quede atrás por su condición física o mental. Por ello, las personas con discapacidad tienen un papel importante en nuestro programa, ya que la sociedad es diversa y nadie puede sentirse excluido. Reconocemos y valoramos su diversidad, habilidades y capacidades, y nos comprometemos a promover la plena inclusión de las personas con discapacidad en todos los aspectos de la vida, asegurando la igualdad de oportunidades en los diversos ámbitos de la sociedad. Para lograrlo, nos comprometemos a eliminar las barreras físicas y sociales que limitan su participación plena y efectiva en la educación, el empleo, la vivienda y los servicios públicos. Trabajaremos incansablemente para derribar las barreras existentes y asegurar que nadie se quede atrás, reafirmando nuestro compromiso de construir una sociedad más justa, igualitaria y solidaria para todos.\n\nDesarrollaremos programas educativos y campañas de sensibilización que promuevan la igualdad de género, la diversidad y los derechos humanos, desde las etapas tempranas de la hasta educación la vida adulta. A través de programas educativos y campañas de sensibilización, buscamos transformar las mentalidades, promoviendo la igualdad de género, la diversidad y los derechos humanos. Creemos que la educación es el cimiento para construir una sociedad más justa y equitativa, y nos comprometemos a impulsar acciones concretas en este ámbito.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "discapacidad",
+    "mujeres",
+    "victimas"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ]
+  },
+  {
+   "n": 12,
+   "bloque": 12,
+   "seccion": "12.1",
+   "pagina": 54,
+   "subapartado": null,
+   "titulo": "Cultura",
+   "tituloFrase": "Cultura",
+   "texto": "CULTURA PARA\n\nTODOS\n\nCreemos firmemente en el poder transformador y enriquecedor de la cultura, y estamos comprometidos en garantizar un acceso inclusivo y equitativo a ella para todos los públicos.\n\nNuestra primera prioridad es fomentar las actividades culturales desde la infancia. Reconocemos que la educación cultural temprana es fundamental para desarrollar una apreciación y comprensión de nuestro rico patrimonio, nuestras tradiciones arraigadas, así como las diversas formas de expresión artística y musical. Queremos brindar a cada niño la oportunidad de descubrir y explorar el mundo cultural que les rodea, cultivando su curiosidad y creatividad desde una edad temprana.\n\nAdemás, nos comprometemos a proteger y promover nuestro patrimonio cultural. Reconocemos que nuestras tradiciones y legados culturales son la base de nuestra identidad colectiva y fuente de inspiración para las generaciones presentes y futuras. .\n\nTrabajaremos en estrecha colaboración con expertos y comunidades locales para preservar y difundir nuestro patrimonio, garantizando que las generaciones venideras puedan conocer y valorar nuestra historia y raíces culturales.\n\nAsimismo, entendemos que las artes y la música son expresiones fundamentales de la creatividad humana y motores de cambio social. Apoyaremos y fomentaremos a artistas y músicos, brindándoles las condiciones necesarias para desarrollar su talento y contribuir al enriquecimiento cultural de nuestra sociedad.\n\nPromoveremos la diversidad artística y la participación activa de todos los ciudadanos, creando espacios y oportunidades para que las expresiones culturales florezcan en todas sus formas.\n\nDaremos un impulso significativo a los planes de fomento de la lectura, en particular entre los niños y jóvenes de nuestra comunidad. Reconocemos la importancia de cultivar el hábito de la lectura desde temprana edad y promover el acceso a una amplia variedad de recursos literarios. Para lograrlo, desarrollaremos un plan integral de mejora de bibliotecas, museos y archivos, con un enfoque en la modernización de sus infraestructuras y herramientas digitales. Entendemos que estas instituciones son pilares fundamentales de nuestra cultura y patrimonio, y buscamos asegurar que sean espacios acogedores, accesibles y equipados con tecnología de vanguardia.\n\nIntensificaremos la modernización de museos y archivos, mediante la implementación de tecnologías digitales innovadoras. Esto permitirá el acceso remoto a las colecciones, la conservación digital de obras y documentos históricos, y la creación de exposiciones virtuales interactivas. De esta manera, estaremos abriendo nuevas oportunidades para que las personas descubran y se sumerjan en nuestra rica herencia cultural.\n\nNos comprometemos a promocionar incentivos fiscales que fomenten y respalden el ejercicio de actividades artísticas y de creación en nuestra sociedad. Reconocemos el valioso aporte que los artistas y creadores hacen al enriquecimiento cultural, la diversidad y la vitalidad de nuestra comunidad. Nuestro compromiso es claro: mediante la implementación de incentivos fiscales adecuados, estaremos respaldando y fortaleciendo el ecosistema artístico y creativo de nuestra sociedad. Trabajaremos en colaboración con artistas, creadores, expertos fiscales y la comunidad en general, para diseñar y promover estas medidas, asegurando que sean efectivas, justas y beneficien a todos los involucrados en el ámbito cultural.\n\nPotenciaremos la música como expresión artística y cultural. Fomentaremos la educación musical desde la infancia y apoyaremos a artistas locales. Promoveremos la diversidad musical, valorando géneros tradicionales y contemporáneos. Estableceremos programas comunitarios de música que involucren a personas de todas las edades. Buscaremos la participación inclusiva y el acceso igualitario a la música. Trabajaremos en la adaptación de espacios e instrumentos para personas con discapacidades. Juntos, promoveremos la música como un lenguaje universal que enriquece nuestras vidas, une a las comunidades y celebra nuestra diversidad cultural.",
+   "oculta": false,
+   "categoria": "identidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "infancia",
+    "jovenes",
+    "discapacidad"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": []
+  }
+ ]
 }

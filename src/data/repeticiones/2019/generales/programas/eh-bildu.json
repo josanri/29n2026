@@ -1,27 +1,314 @@
 {
- "id": "eh-bildu",
  "partido": "Euskal Herria Bildu",
  "siglas": "EH Bildu",
- "color": "#00c1a2",
- "colorClaro": "#bff0e8",
- "programa": "",
- "subtitulo": "Programa vacío",
+ "color": "#528827",
+ "colorClaro": "#e1efd5",
+ "programa": "EH Bilduren konpromiso politiko eta soziala",
+ "subtitulo": "EH Bilduren konpromiso politiko eta soziala · Elecciones generales · 10 de noviembre de 2019",
  "elecciones": "Elecciones generales · 10 de noviembre de 2019",
- "vacio": true,
- "pdf": "",
- "paginas": 0,
- "unidadMedida": "medida",
- "unidadMedidas": "medidas",
+ "fuentePdf": "https://web.archive.org/web/20191102145625id_/http://ehbildu.eus/herriak/Erabaki-BAIETZ/dokumentuak/EHBildu_KonpromisoPolitikoSoziala.pdf",
+ "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado conserva las medidas y el contexto con que se presentan. Las páginas corresponden al PDF. La edición está en euskera.",
+ "coalicion": true,
+ "id": "eh-bildu",
+ "pdf": "/programas/eh-bildu-programa-10n-2019.pdf",
+ "paginas": 9,
+ "vacio": false,
+ "unidadMedida": "apartado",
+ "unidadMedidas": "apartados",
  "presentacion": {
-  "titulo": "",
+  "titulo": "Presentación",
   "texto": ""
  },
- "cifras": [],
+ "cifras": [
+  {
+   "valor": "1.200",
+   "unidad": "€",
+   "texto": "Gutxieneko soldata",
+   "contexto": "1.200€-ko gutxieneko soldata",
+   "medida": 3
+  },
+  {
+   "valor": "1.080",
+   "unidad": "€",
+   "texto": "Gutxieneko pentsioa",
+   "contexto": "1.080€-ko gutxieneko pentsioa",
+   "medida": 4
+  }
+ ],
  "plazos": [],
  "ordenPlazos": [],
  "verbos": [],
- "bloques": [],
- "secciones": [],
- "medidas": [],
- "comunidad": "País Vasco"
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Herritarrekin konpromisoa",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 2
+  },
+  {
+   "id": 2,
+   "titulo": "Agenda soziala",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Herritarrekin konpromisoa",
+   "tituloFrase": "Herritarrekin konpromisoa",
+   "pagina": 2,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Agenda soziala",
+   "tituloFrase": "Agenda soziala",
+   "pagina": 5,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.2",
+   "bloque": 2,
+   "titulo": "Enplegua",
+   "tituloFrase": "Enplegua",
+   "pagina": 5,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.3",
+   "bloque": 2,
+   "titulo": "Pentsioak",
+   "tituloFrase": "Pentsioak",
+   "pagina": 6,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.4",
+   "bloque": 2,
+   "titulo": "Feminismoa",
+   "tituloFrase": "Feminismoa",
+   "pagina": 6,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.5",
+   "bloque": 2,
+   "titulo": "Larrialdi klimatikoa",
+   "tituloFrase": "Larrialdi klimatikoa",
+   "pagina": 7,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.6",
+   "bloque": 2,
+   "titulo": "Etxebizitza",
+   "tituloFrase": "Etxebizitza",
+   "pagina": 7,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.7",
+   "bloque": 2,
+   "titulo": "Lege antisozialen indargabetzea",
+   "tituloFrase": "Lege antisozialen indargabetzea",
+   "pagina": 8,
+   "intro": "",
+   "subapartados": []
+  },
+  {
+   "id": "2.8",
+   "bloque": 2,
+   "titulo": "Eskumen sozialen transferentziak",
+   "tituloFrase": "Eskumen sozialen transferentziak",
+   "pagina": 8,
+   "intro": "",
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Herritarrekin konpromisoa",
+   "tituloFrase": "Herritarrekin konpromisoa",
+   "texto": "HERRITARREKIN KONPROMISOA EUSKAL HERRIAREKIN KONPROMISOA\n\nHerri askea, bidezkoa eta demokratikoa eraiki nahi dugu, eskubide eta askatasun guztiak herritar guztiontzat bermatuko dituena, herri sektoreen interesak eta ongizatea babestuko dituena.\n\nHorregatik, EH Bilduk konpromiso hauek hartzen ditu:\n\n• Autodeterminazio eskubidea defendatzea konponbide demokratiko gisa, euskal jendartearen gehiengo zabalak babesten duen erreferendum baten bitartez egikaritua.\n\n• Gure autogobernua defendatzea Estatu Espainolaren erasoen aurrean. Falta diren eskumen guztien\n\ntransferentzia exijituko dugu, negoziaziorik eta trukaketarik gabe, euskal herritarron eskubideak ez\n\ndirelako negoziatzen, bete egiten dira.\n\n• Espainiako eskuina geratzea, inboluzio demokratikoari, ber-zentralizazioari eta faxismoari aurre eginez,\n\nhorretarako gure eragina eta gure botoak erabiliz. Era berean, eskuinarekin ezer ez adosteko eta hauen\n\nparte hartzea edota laguntza izango duen gobernurik ez ahalbideratzeko konpromisoa hartzen dugu.\n\n• Euskal presoen eskubideak defendatzea, sakabanaketarekin eta salbuespeneko neurri guztiekin\n\namaituz eta guztiak etxean egoteko lan eginez.\n\n• 78ko Errejimenari aurre egitea, askatasunen defentsan, errepresio politiko eta soziala eta askatasunen murrizketari aurre eginez. Indar polizialen inpunitatearekin, epaiketa politikoekin eta epaileen\n\neta epaitegien mendekuarekin amaitzeko. Ustelkeria sistematikoa, elite ekonomikoen eta IBEX35aren interesak zein beren Erregea eta Monarkia konfrontatuz.\n\n• Herri sektoreen eskubideak babestu eta defendatzea, herritarron bizitzak hobetzeko eta duintzeko\n\nekimena hartuz. 1.080 euroko gutxieneko pentsioak exijitzeko eta legez KPIra egokitzeko konpromisoa hartzen dugu; prekarietatearekin amaitzea, 1.200 euroko gutxieneko soldata eta lan harremanetarako euskal esparrua defendatuz.\n\n• Egiturazko indarkeria matxistaren kontra borrokatzea, Espainiako Justiziak erasotzaileei eskaintzen dien babesari aurre eginez, eta lan eremuan, arlo sozialean zein ekonomikoan egiazko berdintasuna sustatzeko neurriak bultzatuz.\n\n• Larrialdi klimatikoari aurre egitea, planetaren suntsiketa eragiten ari diren enpresa handien inpunitatearekin amaituko duen neurri ausartak abiatuz. Gainera, planetaren txikizioa eteten lagunduko\n\nduten eredu sozial eta kontsumo ereduak sustatuko dituzten proposamenak babestuko ditugu.\n\n• PSOEk eta PPk bultzatutako lege antisozialak bertan behera uztea: lan erreformak, pentsioen erreformak, Mozal Legea, LOMCE, 135 eta 155 artikuluak, Egonkortasun Legea, Estranjeria Legea.\n\n• Herri burujabe bat eraikitzea, herritar orok bere eskubideak babestuak izango dituen etorkizun\n\nlibrea, demokratikoa eta bidezkoa eraikitzeko berme gisa.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 2,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Agenda soziala",
+   "tituloFrase": "Agenda soziala",
+   "texto": "AGENDA SOZIALA KONPROMISO SOZIALA EUSKAL HERRITARREKIN\n\nJendarte justu eta duina eraiki nahi dugu, pertsonak zaindu eta bizitza duinak eraikitzeko baldintzak eskainiko dituena. Herritarren beharrei erantzungo dien politiken aldeko hautua egiten dugu, gure herriko\n\ngehiengo sozial langileari ongizate soziala eta eskubideak bermatuko dizkien eredua lortze aldera. Eta euskal herritarren lehentasunak enplegua, pentsioak, berdintasuna, hezkuntza, ekologismoa edo etxebizitza\n\nduina izatea direla argi izanik egingo dugu. Hori da benetako Euskal Agenda, soziala, euskal herritarren\n\nbizi-kalitateari eragiten dioten kezkak eta gaiak barnebiltzen dituena. Gure herriari eta bertako herritarrei\n\nbakarrik eman behar baitiegu kontu, ez enpresa handien interesei.\n\nHorregatik, EH Bilduk Agenda Soziala eramango du Madrilera. Erreminta berriak lortzeko lanari eutsiko\n\ndiogu, eskumen berriak eskuratzeko, gure herritarren eskubideak zabaltzen dituzten eta ongizatea hobetzen duten politikak martxan jartzeko:",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 3,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Enplegua",
+   "tituloFrase": "Enplegua",
+   "texto": "Prekarietatearekin bukatzeko enplegu duina sustatuko dugu. Horretarako, 1.200€-ko gutxieneko soldata eta kopuru hori hemen finkatu eta eguneratzeko eskumena exijituko dugu; EAEn eta Nafarroan Lan\n\nHarremanetarako Esparru propioa lortzeko egingo dugu lan, baita PP eta PSOEren lan erreformak indargabetzeko ere. Horrez gain, elite ekonomikoen interesak langileen eskubideen eta ongizatearen gainetik\n\njartzen dituzten edozein neurri blokeatuko ditugu.",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [
+    "1.200€-ko gutxieneko soldata"
+   ],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 4,
+   "bloque": 2,
+   "seccion": "2.3",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Pentsioak",
+   "tituloFrase": "Pentsioak",
+   "texto": "Euskal pentsionisten aldarriak Madrilera eramango ditugu. 1.080€-ko gutxieneko pentsioa, legez KPIaren araberako eguneraketa eta iraunkortasun faktorea behin betiko indargabetzea eskatzetik hasita.\n\nPP eta PSOEk martxan jarritako pentsioen erreformak ere indargabetuko ditugu. Pentsio duinak bermatze\n\naldera, EAEn eta Nafarroan pentsio sistema publikoaren alde egingo duen eredua sustatuko dugu. Horretarako lehen urratsa Gizarte Segurantzaren Erregimen Ekonomikoaren eskumena lortzea izango da, pentsio\n\nhoriek kudeatu ahal izateko.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [
+    "1.080€-ko gutxieneko pentsioa"
+   ],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 5,
+   "bloque": 2,
+   "seccion": "2.4",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Feminismoa",
+   "tituloFrase": "Feminismoa",
+   "texto": "Emakumeen eskubideak eta askatasunak defendatuko ditugu, bizi dugun egiturazko indarkeriaren\n\nkontrako borrokari eutsi eta berdintasunaren alde aritzeko. Balio eraldatzaile feministetan oinarrituta\n\negingo dugu lan, gure gorputzari, gure sexualitateari eta gure lurraldeari dagozkion erabakitzeko eskubideak onartuak izan daitezen.\n\nAbortu Lege berri bat proposatuko dugu: lege horrek emakumeek euren gorputzei buruz erabakiak hartzeko duten eskubidea bermatu dezan, eperik gabe eta sistema publiko, doako eta unibertsal baten bidez.\n\nKode Penala aldatzea proposatuko dugu, edozein eraso matxistaren aurreko inpunitatearekin amaitzeko.\n\nIndarkeria matxistari dagozkion gaiei lotutako epaitegi bereziak martxan jartzea proposatuko dugu, formazio espezifikoarekin eta horretarako beharrezkoa izango den aurrekontuarekin. Edozein motako eraso\n\nmatxistak babestu eta justifikatzen dituzten epaileen errekusazioa sustatuko dugu, epaileek eta justiziak\n\nindarkeria matxistarekiko duten konibentziarekin amaitzeko.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 6,
+   "bloque": 2,
+   "seccion": "2.5",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Larrialdi klimatikoa",
+   "tituloFrase": "Larrialdi klimatikoa",
+   "texto": "Ezinbestean garatu behar den trantsizio ekologikoa eta energetikoari, ausardiaz eta irmoki eutsiko\n\ndioten neurriak proposatu eta babestuko ditugu. Planetaren suntsiketari aurre eginez egingo dugu\n\nhau, fokua klima aldaketaren erantzule nagusiak diren enpresengan jarriz batetik, eta ohitura sozial\n\nberriak sustatuz bestetik, bizitza eta kontsumo eredu jasangarriagoetara igarotzeko.\n\nPlanetaren ustiapena eragiten duten negozio ereduekin amaitzeko, enpresa handiek eta hauen arduradunek jardunbide horiek bertan behera utz araziko dituzten neurriak proposatu eta babestuko ditugu. Eta\n\nhau bi norabidetan egingo dugu: inolako erantzukizunik gabe kutsatzen jarrai ez dezaten, ezinbestean\n\nbete beharreko neurrietatik hasi eta neurri fiskaletara arte. Era berean, enplegu berdea eta berrikuntzan\n\nzein teknologia berrietan dauden aukerak sortzea bultzatuko dugu.",
+   "oculta": false,
+   "categoria": "energia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 7,
+   "bloque": 2,
+   "seccion": "2.6",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Etxebizitza",
+   "tituloFrase": "Etxebizitza",
+   "texto": "Espekulazioarekin eta negozio hutsarekin bukatuko duen etxebizitza politika sustatuko dugu, alokairuei muga jarriz eta etxegabetzeak geldituz. Etxebizitza duinerako sarbide soziala lehenetsi eta tokiko\n\nerakundeei erremintak eskainiko dizkien etxebizitza politika izango da, etxebizitzari lotutako eremua kontrolatu eta erregulatu ahal izateko. Horretarako Etxegabetzeen Aurkako Legea sustatuko dugu, gehiegizko\n\nalokairuak erregulatu eta gazteei zuzendutako alokairu sozialerako laguntzak handituz. EAEko eta Nafarroako etxebizitza legeen errekurtsoak erretiratzea ere exijituko dugu, jasotzen dituzten neurri efektibo\n\nguztiak aplikatu ahal izan daitezen, etxebizitzaren eskubide subjektiboa barne.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.7",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Lege antisozialen indargabetzea",
+   "tituloFrase": "Lege antisozialen indargabetzea",
+   "texto": "Azken urteetan Espainiako gobernuek PP zein PSOEren eskutik onarturiko lege antisozial guztiak indargabetuko ditugu, herritarren oinarrizko eskubideen aurka egiten baitute:\n\n• Lan erreformak\n\n• Pentsioen erreformak\n\n• LOMCE\n\n• Mozal Legea\n\n• 135 Artikulua, zorraren ordainketaren lehenespena\n\n• Aurrekontuen Egonkortasun Legea\n\n• Atzerritartasun Legea",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": []
+  },
+  {
+   "n": 9,
+   "bloque": 2,
+   "seccion": "2.8",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Eskumen sozialen transferentziak",
+   "tituloFrase": "Eskumen sozialen transferentziak",
+   "texto": "Oraindik eskualdatu gabe dauden eskumenen transferentziak berehala gure esku jartzea exijituko\n\ndugu. Horien artean lehentasunezkoak izango dira eduki soziala eta ekonomikoa dutenak,ezinbesteko\n\nerreminta baitira herritarren bizi baldintzak hobetzeko: Gizarte Segurantzaren Errejimen Ekonomikoaren\n\ntransferentzia, pentsioen gaineko gai guztiak barne; enplegu-politika pasiboak; hezkuntzari lotutako eskumenak; eta gai fiskalei zein aurrekontuei dagozkion ahalmen guztiak.\n\nEuskadi eta Nafarroako Legebiltzarrek\n\nonartutako lege guztien defentsan\n\nEspainiako Gobernuek eta hauen delegatuek EAEn eta Nafarroako legebiltzarretan onartutako legeei\n\njarritako errekurtsoak berehala erretiratzea exijituko dugu. Izan ere, nagusiki eduki sozialekoak baitira, eta Eusko Legebiltzarreko zein Nafarroako Parlamentuko gehiengoaren botoekin onartutakoak baitira.\n\nGure legebiltzarrek duten burujabetzaren eta erabaki ahalmenaren kontrako edozein erasori aurre egingo\n\ndiogu, bi legebiltzarrotan gehiengoz onartzen diren politika babestuz, eta Estatu espainiarrak hauen kontra burutu dezakeen eraso oro arbuiatuz.\n\nEuskal Kontzertu Ekonomikoa eta\n\nNafarroako Hitzarmen Ekonomikoa\n\nGure autogobernu eta ongizatearen oinarrietako bat diren tresna hauek defendatuko ditugu, herri burujabe baten proiektua eraikitzen lagunduko duten erreminta propioak eskuratzearekin batera. Era berdinean,\n\nKontzertu eta Hitzarmenaren kalkulurako formula berria proposatuko dugu, berdinen artekoa, gardena eta\n\njustua, euskal herritarren interesei erantzungo diena. Honek, egungo egoera injustuarekin bukatzea du helburu, non Espainiako estatuak erabakitzen duen, aldebakartasunez, noiz, nola eta zenbatean eguneratzen\n\ndiren tresna hauek, beti euskal herritarren kaltetan.",
+   "oculta": false,
+   "categoria": "territorio",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "País Vasco"
+   ]
+  }
+ ]
 }

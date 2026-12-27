@@ -1,4 +1,24 @@
 {
+  "ph": {
+    "script": "programas/extract_programa_por_apartados.py",
+    "pdf": "ph-programa-20n-2011.pdf"
+  },
+  "anticapitalistas": {
+    "script": "programas/extract_programas_extra_2011.py",
+    "pdf": "anticapitalistas-programa-20n-2011.pdf"
+  },
+  "fac": {
+    "script": "programas/extract_programas_extra_2011.py",
+    "pdf": "fac-programa-20n-2011.pdf"
+  },
+  "icv-euia": {
+    "script": "programas/extract_programas_extra_2011.py",
+    "pdf": "icv-euia-programa-20n-2011.pdf"
+  },
+  "pirata-cat": {
+    "script": "programas/extract_programas_extra_2011.py",
+    "pdf": "pirata-cat-programa-20n-2011.pdf"
+  },
   "iu": {
     "script": "programas/extract_iu_historicos.py",
     "pdf": "iu-programa-20n-2011.pdf"
@@ -30,5 +50,13 @@
   "pnv": {
     "script": "programas/extract_pnv_2011.py",
     "pdf": "pnv-euskadi-puede-2011.pdf"
+  },
+  "pum-j": {
+    "script": "programas/extract_pumj_2011.py",
+    "pdf": "pum-j-programa-20n-2011.pdf"
+  },
+  "sain": {
+    "script": "programas/extract_sain_2011.py",
+    "pdf": "sain-programa-20n-2011.pdf"
   }
 }

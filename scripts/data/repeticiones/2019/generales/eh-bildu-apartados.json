@@ -1,0 +1,40 @@
+{
+  "paginas": 9,
+  "omitirPaginas": [4],
+  "patronEpigrafe": "^(Enplegua|Pentsioak|Feminismoa|Larrialdi klimatikoa|Etxebizitza|Lege antisozialen indargabetzea|Eskumen sozialen transferentziak)$",
+  "categoriasEpigrafe": [
+    ["^Enplegua$", "empleo"],
+    ["^Larrialdi klimatikoa$", "energia"],
+    ["^Etxebizitza$", "vivienda"],
+    ["^Eskumen sozialen transferentziak$", "territorio"]
+  ],
+  "capitulos": [
+    [
+      2,
+      "Herritarrekin konpromisoa",
+      "democracia"
+    ],
+    [
+      5,
+      "Agenda soziala",
+      "social"
+    ]
+  ],
+  "cabecera": "^EH BILDUREN KONPROMISO (POLITIKOA|SOZIALA)$|^BAIETZ!$|^Erabaki$|^UN$|^PASO$|^MÁS\\.$",
+  "cifras": [
+    ["1.200", "€", "Gutxieneko soldata", "1.200€-ko gutxieneko soldata"],
+    ["1.080", "€", "Gutxieneko pentsioa", "1.080€-ko gutxieneko pentsioa"]
+  ],
+  "ficha": {
+    "partido": "Euskal Herria Bildu",
+    "siglas": "EH Bildu",
+    "color": "#528827",
+    "colorClaro": "#e1efd5",
+    "programa": "EH Bilduren konpromiso politiko eta soziala",
+    "subtitulo": "EH Bilduren konpromiso politiko eta soziala · Elecciones generales · 10 de noviembre de 2019",
+    "elecciones": "Elecciones generales · 10 de noviembre de 2019",
+    "fuentePdf": "https://web.archive.org/web/20191102145625id_/http://ehbildu.eus/herriak/Erabaki-BAIETZ/dokumentuak/EHBildu_KonpromisoPolitikoSoziala.pdf",
+    "notaMetodo": "Lectura por apartados temáticos de esta edición. Cada apartado conserva las medidas y el contexto con que se presentan. Las páginas corresponden al PDF. La edición está en euskera.",
+    "coalicion": true
+  }
+}
