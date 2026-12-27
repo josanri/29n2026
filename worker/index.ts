@@ -24,6 +24,7 @@
 import atlasData from './og/atlas.bin';
 import { loadAtlas } from './og/atlas.ts';
 import { measureCardPng, partyCardPng, squareMeasureCardPng, squarePartyCardPng, warmUp, type PartyCard } from './og/card.ts';
+import { BLOCK_MD, parseBlockMarkdown } from './block.ts';
 import { parseMeasureData, renderMeasureHtml, renderMeasureMarkdown } from './measure.ts';
 import {
   findArchiveArea,
@@ -81,6 +82,21 @@ async function drawCard(request: Request, env: Env, base: string, party: string,
       // The address carries the version of the data (`?v=`): a new card always has a new address.
       'Cache-Control': new URL(request.url).searchParams.has('v') ? 'public, max-age=31536000, immutable' : 'public, max-age=3600',
       'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
+async function serveBlockMarkdown(request: Request, env: Env, partyBase: string, blockId: string): Promise<Response> {
+  const dataRes = await env.ASSETS.fetch(new URL(`${partyBase}/bloques.json`, request.url).href);
+  if (!dataRes.ok) return env.ASSETS.fetch(request);
+  const markdown = parseBlockMarkdown(await dataRes.text(), blockId);
+  if (markdown === null) return env.ASSETS.fetch(request);
+  return new Response(markdown, {
+    headers: {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
     },
   });
 }
@@ -268,6 +284,13 @@ async function route(request: Request, env: Env, context: Context): Promise<Resp
     const response = new Response(cached.body, cached);
     response.headers.set('Vary', 'User-Agent');
     return response;
+  }
+
+  const blockMdMatch = BLOCK_MD.exec(url.pathname);
+  if (blockMdMatch) {
+    const [, partyBase, blockId] = blockMdMatch;
+    const key = new Request(`${url.origin}${url.pathname}`);
+    return cachedResponse(key, context, () => serveBlockMarkdown(request, env, partyBase, blockId));
   }
 
   const mdMatch = MEASURE_MD.exec(url.pathname);

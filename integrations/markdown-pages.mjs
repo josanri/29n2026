@@ -9,7 +9,7 @@
  * adds it, unless the page sets `markdown={false}`). So a new page is covered with no other change, and a page that
  * says it has a Markdown version always has the file: the build stops if it does not.
  */
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -133,6 +133,44 @@ export function htmlToMarkdown(html, converter) {
   const body = converter.turndown(spaced).replace(/\n{3,}/g, '\n\n').trim();
   const front = ['---', `title: ${yaml(title)}`, `url: ${url}`, `description: ${yaml(description)}`, '---', ''];
   return `${front.join('\n')}\n${body}\n`;
+}
+
+const BLOCK_PAGE_HTML = /^(.*\/partidos\/[a-z0-9-]+)\/bloque\/(\d+)\/index\.html$/;
+
+/**
+ * Pack every `<election>/partidos/<party>/bloque/<n>/index.md` into one line-indexed
+ * `<election>/partidos/<party>/bloques.json` per party and remove the individual `.md` files.
+ * The Cloudflare Worker (`worker/block.ts`) serves each block's exact Markdown on demand.
+ * @param {string} folder Path to `dist/`.
+ */
+export function packBlockMarkdown(folder) {
+  /** @type {Map<string, { id: string; mdPath: string; md: string }[]>} */
+  const groups = new Map();
+  for (const page of pagesIn(folder)) {
+    const rel = relative(folder, page).replace(/\\/g, '/');
+    const match = BLOCK_PAGE_HTML.exec(rel);
+    if (!match) continue;
+    const mdPath = join(page, '..', 'index.md');
+    if (!existsSync(mdPath)) continue;
+    const [, partyRel, id] = match;
+    let list = groups.get(partyRel);
+    if (!list) {
+      list = [];
+      groups.set(partyRel, list);
+    }
+    list.push({ id, mdPath, md: readFileSync(mdPath, 'utf8') });
+  }
+  let packed = 0;
+  for (const [partyRel, entries] of groups) {
+    entries.sort((a, b) => Number(a.id) - Number(b.id));
+    const lines = entries.map((entry) => `${JSON.stringify(entry.id)}:${JSON.stringify(entry.md)}`);
+    writeFileSync(join(folder, partyRel, 'bloques.json'), `{\n${lines.join(',\n')}\n}\n`, 'utf8');
+    for (const entry of entries) {
+      unlinkSync(entry.mdPath);
+      packed++;
+    }
+  }
+  return { bundles: groups.size, packed };
 }
 
 /** @returns {import('astro').AstroIntegration} */
@@ -282,6 +320,10 @@ export default function markdownPages() {
         }
 
         console.log(`[markdown-pages] ${written.length} páginas convertidas desde el HTML.`);
+        const { bundles, packed } = packBlockMarkdown(folder);
+        if (packed) {
+          console.log(`[markdown-pages] ${packed} bloques empaquetados en ${bundles} archivos bloques.json.`);
+        }
       },
     },
   };
