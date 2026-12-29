@@ -47,13 +47,26 @@ def frase_titulo(texto):
 
 
 def construir(cfg, apartados, puntos):
-    bloques = [{'id': i, 'titulo': frase_titulo(a['titulo']), 'lema': '', 'cita': '', 'intro': '',
-                'pagina': a['pagina']} for i, a in enumerate(apartados, 1)]
+    bloques = [{'id': i, 'titulo': frase_titulo(a['titulo']), 'lema': a.get('lema', ''), 'cita': a.get('cita', ''),
+                'intro': a.get('intro', ''), 'pagina': a['pagina']} for i, a in enumerate(apartados, 1)]
     for b in bloques:
         for mal, bien in cfg.get('retoques_titulos', {}).items():
             b['titulo'] = b['titulo'].replace(mal, bien)
-    secciones = [{'id': f'{i}.1', 'bloque': i, 'titulo': b['titulo'], 'tituloFrase': b['titulo'], 'intro': '',
-                  'pagina': b['pagina'], 'subapartados': []} for i, b in enumerate(bloques, 1)]
+    secciones = []
+    for i, (a, b) in enumerate(zip(apartados, bloques), 1):
+        if a.get('secciones'):
+            for s in a['secciones']:
+                tit_s = frase_titulo(s['titulo'])
+                for mal, bien in cfg.get('retoques_titulos', {}).items():
+                    tit_s = tit_s.replace(mal, bien)
+                secciones.append({
+                    'id': s['id'], 'bloque': i, 'titulo': tit_s, 'tituloFrase': tit_s,
+                    'intro': s.get('intro', ''), 'pagina': s['pagina'],
+                    'subapartados': s.get('subapartados', []),
+                })
+        else:
+            secciones.append({'id': f'{i}.1', 'bloque': i, 'titulo': b['titulo'], 'tituloFrase': b['titulo'],
+                              'intro': '', 'pagina': b['pagina'], 'subapartados': []})
     excepciones = {n: c for c, lista in cfg.get('excepciones', {}).items() for n in lista}
     medidas = []
     for n, p in enumerate(puntos, 1):
@@ -70,10 +83,12 @@ def construir(cfg, apartados, puntos):
             titulo, texto = limpiar(p['titulo']), p['texto']
             completo = titulo + '. ' + texto
         i = p['apartado']
+        seccion_id = p.get('seccion', f'{i}.1')
+        cat = excepciones.get(n) or cfg.get('categorias_seccion', {}).get(seccion_id) or cfg['categorias'].get(i, 'democracia')
         medidas.append({
-            'n': n, 'bloque': i, 'seccion': f'{i}.1', 'subapartado': None, 'pagina': p['pagina'],
+            'n': n, 'bloque': i, 'seccion': seccion_id, 'subapartado': p.get('subapartado'), 'pagina': p['pagina'],
             'titulo': titulo, 'tituloFrase': titulo, 'texto': texto, 'oculta': False,
-            'categoria': excepciones.get(n) or cfg['categorias'].get(i, 'democracia'),
+            'categoria': cat,
             'colectivos': coincidencias(completo, COLECTIVOS), 'palancas': coincidencias(completo, PALANCAS),
             'territorios': coincidencias(completo, TERRITORIOS), 'cifras': [], 'plazo': None, 'deroga': None,
             '_completo': completo,
@@ -117,13 +132,16 @@ def construir(cfg, apartados, puntos):
         'id': cfg['id'], 'partido': cfg['partido'], 'siglas': cfg['siglas'],
         **({'comunidad': cfg['comunidad']} if cfg.get('comunidad') else {}),
         **({'resultados': cfg['resultados']} if cfg.get('resultados') else {}),
+        **({'coalicion': cfg['coalicion']} if 'coalicion' in cfg else {}),
         'color': cfg['color'], 'colorClaro': cfg['claro'], 'vacio': False,
         'programa': cfg['programa'], 'subtitulo': cfg['subtitulo'], 'elecciones': cfg['elecciones'],
         'pdf': cfg['pdf'], 'fuentePdf': cfg['fuente'], 'paginas': cfg['paginas'],
+        **({'fuenteNoOficial': True} if cfg.get('fuenteNoOficial') else {}),
         **({'fechaPdf': cfg['fecha']} if cfg.get('fecha') else {}),
         'unidadMedida': cfg.get('unidad', 'medida'),
         'unidadMedidas': 'propuestas' if cfg.get('unidad') == 'propuesta' else 'medidas',
         'observaciones': cfg.get('observaciones', []),
+        **({'notaMetodo': cfg['notaMetodo']} if cfg.get('notaMetodo') else {}),
         'presentacion': {'titulo': cfg.get('presentacion_titulo', cfg['programa']), 'texto': cfg.get('presentacion', '')},
         'cifras': cifras, 'plazos': plazos,
         'ordenPlazos': [p for p in cfg.get('orden_plazos', []) if any(x['plazo'] == p for x in plazos)],

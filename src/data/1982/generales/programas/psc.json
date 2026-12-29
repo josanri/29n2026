@@ -1,0 +1,1296 @@
+{
+ "id": "psc",
+ "partido": "Partit dels Socialistes de Catalunya",
+ "siglas": "PSC",
+ "comunidad": "Cataluña",
+ "color": "#e30613",
+ "colorClaro": "#f7b4b8",
+ "vacio": false,
+ "programa": "Manifest pel canvi",
+ "subtitulo": "Manifest electoral del PSC-PSOE per a les eleccions generals del 28 d'octubre de 1982",
+ "elecciones": "Elecciones generales · 28 de octubre de 1982",
+ "pdf": "/programas/psc-programa-28o-1982.pdf",
+ "fuentePdf": "https://www.socialistes.cat/wp-content/uploads/2022/03/1982_manifest_psc_eleccions_generals_espanya_1982_cat.pdf",
+ "paginas": 27,
+ "unidadMedida": "medida",
+ "unidadMedidas": "medidas",
+ "observaciones": [
+  "Folleto oficial de 27 páginas del archivo histórico del PSC en catalán con capa de texto.",
+  "Según el índice de la p. 26, en el escaneo original faltan las páginas impresas 14 y 15 (correspondientes a los epígrafes sobre pequeño comercio, política científica y tecnológica y sector privado)."
+ ],
+ "notaMetodo": "Extracción sistemática de los compromisos programáticos de todos los capítulos del «Manifest pel canvi» del PSC-PSOE conservados en el PDF de 27 páginas (omitiendo los tres apartados de las páginas impresas 14–15 ausentes en el escaneo original). Las cifras clave y las dos derogaciones expresas se han cotejado con el texto catalán.",
+ "presentacion": {
+  "titulo": "Introducció: Pel canvi",
+  "texto": "El Partit dels Socialistes de Catalunya (PSC-PSOE) plantea las elecciones del 28 de octubre de 1982 como la oportunidad para superar la parálisis política, frenar la cifra de más de dos millones de parados y desarrollar el Estado de las Autonomías, las libertades constitucionales y la modernización económica y social."
+ },
+ "cifras": [
+  {
+   "valor": "800.000",
+   "unidad": "empleos",
+   "texto": "Objetivo de creación de nuevos puestos de trabajo en cuatro años",
+   "contexto": "crear 800.000 llocs nous de treballs",
+   "medida": 1
+  },
+  {
+   "valor": "25 %",
+   "unidad": "del gasto público",
+   "texto": "Meta de participación de las entidades locales en los servicios públicos",
+   "contexto": "no menys de la quarta part",
+   "medida": 5
+  },
+  {
+   "valor": "64",
+   "unidad": "años",
+   "texto": "Primera fase de rebaja de la edad de jubilación (camino de los 60 años)",
+   "contexto": "jubilació generalitzada als 64 anys",
+   "medida": 8
+  },
+  {
+   "valor": "40",
+   "unidad": "horas semanales",
+   "texto": "Jornada laboral general con 30 días de vacaciones (camino de 35 horas)",
+   "contexto": "quaranta hores setmanals",
+   "medida": 8
+  },
+  {
+   "valor": "7.500",
+   "unidad": "MW",
+   "texto": "Límite máximo de potencia nuclear instalada en 1990",
+   "contexto": "no superará els 7.500 megawats",
+   "medida": 15
+  },
+  {
+   "valor": "20 %",
+   "unidad": "reducción",
+   "texto": "Rebaja de la cotización empresarial a la Seguridad Social",
+   "contexto": "reduir l'actual cotització empresarial en un 20 %",
+   "medida": 24
+  },
+  {
+   "valor": "245.000",
+   "unidad": "viviendas/año",
+   "texto": "Ritmo anual inmediato de nueva construcción y rehabilitación (145.000 VPO)",
+   "contexto": "245.000 nous estatges",
+   "medida": 29
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "Cuatro años",
+   "texto": "Creación de 800.000 nuevos puestos de trabajo",
+   "medida": 1
+  },
+  {
+   "plazo": "1990",
+   "texto": "Tope máximo de 7.500 MW de potencia nuclear instalada",
+   "medida": 15
+  }
+ ],
+ "ordenPlazos": [
+  "Cuatro años",
+  "1990"
+ ],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Empleo, autonomías y modelo productivo",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 2,
+   "titulo": "Finanzas, fiscalidad, trabajo y bienestar social",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 13
+  },
+  {
+   "id": 3,
+   "titulo": "Libertades, justicia, seguridad y política exterior",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 22
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Aturar l'atur",
+   "tituloFrase": "Aturar l'atur",
+   "intro": "",
+   "pagina": 4,
+   "subapartados": []
+  },
+  {
+   "id": "1.2",
+   "bloque": 1,
+   "titulo": "L'Estat de les Autonomies",
+   "tituloFrase": "L'Estat de les Autonomies",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  },
+  {
+   "id": "1.3",
+   "bloque": 1,
+   "titulo": "Els municipis",
+   "tituloFrase": "Els municipis",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "1.4",
+   "bloque": 1,
+   "titulo": "La planificació concertada",
+   "tituloFrase": "La planificació concertada",
+   "intro": "",
+   "pagina": 7,
+   "subapartados": []
+  },
+  {
+   "id": "1.5",
+   "bloque": 1,
+   "titulo": "Agricultura, ramaderia i boscos",
+   "tituloFrase": "Agricultura, ramaderia i boscos",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "1.6",
+   "bloque": 1,
+   "titulo": "Política de pesca",
+   "tituloFrase": "Política de pesca",
+   "intro": "",
+   "pagina": 9,
+   "subapartados": []
+  },
+  {
+   "id": "1.7",
+   "bloque": 1,
+   "titulo": "Política industrial",
+   "tituloFrase": "Política industrial",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "1.8",
+   "bloque": 1,
+   "titulo": "Energia",
+   "tituloFrase": "Energia",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "1.9",
+   "bloque": 1,
+   "titulo": "Obres Públiques i Transports",
+   "tituloFrase": "Obres Públiques i Transports",
+   "intro": "",
+   "pagina": 11,
+   "subapartados": []
+  },
+  {
+   "id": "1.10",
+   "bloque": 1,
+   "titulo": "Turisme",
+   "tituloFrase": "Turisme",
+   "intro": "",
+   "pagina": 12,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Bancs, Caixes i Sector Públic",
+   "tituloFrase": "Bancs, Caixes i Sector Públic",
+   "intro": "",
+   "pagina": 13,
+   "subapartados": []
+  },
+  {
+   "id": "2.2",
+   "bloque": 2,
+   "titulo": "Impostos",
+   "tituloFrase": "Impostos",
+   "intro": "",
+   "pagina": 14,
+   "subapartados": []
+  },
+  {
+   "id": "2.3",
+   "bloque": 2,
+   "titulo": "Relacions laborals",
+   "tituloFrase": "Relacions laborals",
+   "intro": "",
+   "pagina": 15,
+   "subapartados": []
+  },
+  {
+   "id": "2.4",
+   "bloque": 2,
+   "titulo": "Seguretat Social",
+   "tituloFrase": "Seguretat Social",
+   "intro": "",
+   "pagina": 15,
+   "subapartados": []
+  },
+  {
+   "id": "2.5",
+   "bloque": 2,
+   "titulo": "Educació i Universitat",
+   "tituloFrase": "Educació i Universitat",
+   "intro": "",
+   "pagina": 16,
+   "subapartados": []
+  },
+  {
+   "id": "2.6",
+   "bloque": 2,
+   "titulo": "Cultura i esport",
+   "tituloFrase": "Cultura i esport",
+   "intro": "",
+   "pagina": 17,
+   "subapartados": []
+  },
+  {
+   "id": "2.7",
+   "bloque": 2,
+   "titulo": "Urbanisme i estatge",
+   "tituloFrase": "Urbanisme i estatge",
+   "intro": "",
+   "pagina": 19,
+   "subapartados": []
+  },
+  {
+   "id": "2.8",
+   "bloque": 2,
+   "titulo": "La salut",
+   "tituloFrase": "La salut",
+   "intro": "",
+   "pagina": 19,
+   "subapartados": []
+  },
+  {
+   "id": "2.9",
+   "bloque": 2,
+   "titulo": "Serveis socials, dona, joves, gent gran, medi ambient i consum",
+   "tituloFrase": "Serveis socials i qualitat de vida",
+   "intro": "",
+   "pagina": 20,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Una societat més lliure",
+   "tituloFrase": "Una societat més lliure",
+   "intro": "",
+   "pagina": 22,
+   "subapartados": []
+  },
+  {
+   "id": "3.2",
+   "bloque": 3,
+   "titulo": "Seguretat ciutadana",
+   "tituloFrase": "Seguretat ciutadana",
+   "intro": "",
+   "pagina": 23,
+   "subapartados": []
+  },
+  {
+   "id": "3.3",
+   "bloque": 3,
+   "titulo": "Política exterior",
+   "tituloFrase": "Política exterior",
+   "intro": "",
+   "pagina": 24,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Creación de 800.000 nuevos puestos de trabajo en cuatro años",
+   "tituloFrase": "Creación de 800.000 nuevos puestos de trabajo en cuatro años",
+   "texto": "Compromiso de crear 800.000 nuevos empleos en el plazo de cuatro años mediante crecimiento económico sostenido, inversión pública y un Fondo de Acción Coyuntural anual en los Presupuestos.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "800.000 llocs nous de treballs"
+   ],
+   "plazo": "Cuatro años",
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.2",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Culminar los Estatutos pendientes y el Fondo de Compensación Interterritorial",
+   "tituloFrase": "Culminar los Estatutos pendientes y el Fondo de Compensación Interterritorial",
+   "texto": "Completar la aprobación de los Estatutos de Autonomía pendientes, definir la Ley del Fondo de Compensación Interterritorial y poner en marcha los autogobiernos definitivos.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.2",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Transferencias máximas a las CC. AA. y traslado de funcionarios",
+   "tituloFrase": "Transferencias máximas a las CC. AA. y traslado de funcionarios",
+   "texto": "Impulsar al límite máximo las transferencias estatutarias con valoración objetiva de servicios y reforma de la función pública mediante traslados voluntarios incentivados o forzosos.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [
+    "funcionarios"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.2",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Financiación autonómica transparente y Consejo de Política Fiscal y Financiera",
+   "tituloFrase": "Financiación autonómica transparente y Consejo de Política Fiscal y Financiera",
+   "texto": "Aplicar la LOFCA con metodología homogénea de valoración de costes, participación autonómica en ingresos estatales y potenciación del Consejo de Política Fiscal y Financiera, reconociendo la entidad lingüística y cultural de Cataluña.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [
+    "Cataluña"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.3",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Nueva Ley de Administración Local y cuarta parte del gasto en entes locales",
+   "tituloFrase": "Nueva Ley de Administración Local y cuarta parte del gasto en entes locales",
+   "texto": "Aprobar una Ley de Administración Local que potencie los ayuntamientos, entidades comarcales y metropolitanas y eleve al menos al 25 % el peso de los entes locales en el gasto público de servicios.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "no menys de la quarta part"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.3",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Ley de Financiación de las Haciendas Locales",
+   "tituloFrase": "Ley de Financiación de las Haciendas Locales",
+   "texto": "Revisar y simplificar los impuestos locales coordinándolos con el sistema estatal e incrementar la participación municipal en los tributos del Estado.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1.4",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Duplicar la aportación estatal a la Seguridad Social y moderación salarial",
+   "tituloFrase": "Duplicar la aportación estatal a la Seguridad Social y moderación salarial",
+   "texto": "Duplicar la aportación del Estado a la Seguridad Social para reducir la cotización empresarial y fomentar el empleo, vinculando la banda salarial a la inflación prevista y la productividad.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 1,
+   "seccion": "1.4",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Jubilación a los 64 años (objetivo 60), 40 horas y escolarización hasta los 16",
+   "tituloFrase": "Jubilación a los 64 años (objetivo 60), 40 horas y escolarización hasta los 16",
+   "texto": "Adelantar la jubilación generalizada a los 64 años con meta progresiva en los 60, garantizar la escolarización hasta los 16 años y avanzar hacia la semana de 40 horas (camino de 35) y 30 días de vacaciones.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "mayores",
+    "infancia"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [
+    "64 anys",
+    "60 anys",
+    "setze anys",
+    "quaranta hores",
+    "trenta dies"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 1,
+   "seccion": "1.4",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Contrato de relevo, fondo local de empleo temporal y bonificaciones fiscales",
+   "tituloFrase": "Contrato de relevo, fondo local de empleo temporal y bonificaciones fiscales",
+   "texto": "Crear el contrato de relevo desde los 60 años para jóvenes en primer empleo, dotar un fondo estatal gestionado por la Generalitat y los ayuntamientos y dar bonificaciones fiscales a pymes que contraten entre 4 y 10 trabajadores con al menos la mitad en paro.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes",
+    "mayores",
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "impuestos"
+   ],
+   "territorios": [
+    "Cataluña"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 1,
+   "seccion": "1.5",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Prioridad a la explotación familiar agraria y Consorcios de uso de la tierra",
+   "tituloFrase": "Prioridad a la explotación familiar agraria y Consorcios de uso de la tierra",
+   "texto": "Dar prioridad pública a las explotaciones familiares y cooperativas agrarias y crear Consorcios para la mejora del uso de la tierra frente a tierras baldías o especulativas.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural",
+    "familias"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 1,
+   "seccion": "1.5",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Fomento ganadero, reforestación y prevención de incendios",
+   "tituloFrase": "Fomento ganadero, reforestación y prevención de incendios",
+   "texto": "Impulsar cultivos forrajeros, pastos y razas autóctonas, intensificar la repoblación forestal, ordenar el mercado de la madera y reforzar la prevención y extinción de incendios.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 1,
+   "seccion": "1.5",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Jubilación anticipada agraria, precios de garantía y Seguridad Social agraria",
+   "tituloFrase": "Jubilación anticipada agraria, precios de garantía y Seguridad Social agraria",
+   "texto": "Facilitar el relevo generacional de jóvenes agricultores, garantizar precios mínimos, implantar seguros agrarios, equiparar la Seguridad Social Agraria al régimen general, agilizar el crédito y acortar intermediarios.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural",
+    "jovenes",
+    "mayores"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 1,
+   "seccion": "1.6",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Reestructuración pesquera, cultivos marinos y extensión del paro a pescadores",
+   "tituloFrase": "Reestructuración pesquera, cultivos marinos y extensión del paro a pescadores",
+   "texto": "Ordenar caladeros y flota pesquera ante las 200 millas comunitarias, luchar contra la contaminación litoral, negociar acuerdos en aguas internacionales, fomentar cofradías democráticas y extender el subsidio de paro a todos los pescadores.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "organizacion",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "dues-centes milles"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 1,
+   "seccion": "1.7",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Reindustrialización concertada y compras públicas tecnológicas",
+   "tituloFrase": "Reindustrialización concertada y compras públicas tecnológicas",
+   "texto": "Concentrar ayudas en reconversión y creación industrial con participación sindical y empresarial, potenciar el papel de la Generalitat y orientar la compra pública hacia bienes de equipo y nuevas tecnologías.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [
+    "Cataluña"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 1,
+   "seccion": "1.8",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Ahorro energético, límite nuclear a 7.500 MW en 1990 y red eléctrica pública",
+   "tituloFrase": "Ahorro energético, límite nuclear a 7.500 MW en 1990 y red eléctrica pública",
+   "texto": "Sustituir petróleo por carbón nacional, gasoductos conectados a Europa, hidroeléctrica y energías renovables (solar); explotar la red eléctrica primaria con mayoría pública y limitar la potencia nuclear a 7.500 MW para 1990.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "7.500 megawats"
+   ],
+   "plazo": "1990",
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 1,
+   "seccion": "1.9",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Mejora viaria, Nueva Ley de Aguas y especialización portuaria",
+   "tituloFrase": "Mejora viaria, Nueva Ley de Aguas y especialización portuaria",
+   "texto": "Mejorar la red de carreteras y concluir autopistas iniciadas, aprobar una nueva Ley de Aguas con embalses y planes de ahorro hídrico e integrar los puertos en el sistema general de transporte.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 1,
+   "seccion": "1.9",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Junta General de Seguridad del Transporte y modernización ferroviaria",
+   "tituloFrase": "Junta General de Seguridad del Transporte y modernización ferroviaria",
+   "texto": "Crear una Junta General de Seguridad para investigar accidentes, equiparar la fiscalidad modal, apoyar pymes de carretera, mejorar la calidad ferroviaria y estabilizar la flota mercante.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 1,
+   "seccion": "1.10",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Diversificación y modernización del crédito turístico",
+   "tituloFrase": "Diversificación y modernización del crédito turístico",
+   "texto": "Reorientar el crédito turístico hacia la mejora, diversificación y sostenibilidad ambiental del sector.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Acuerdos inversores con la banca y reforma democrática de las Cajas",
+   "tituloFrase": "Acuerdos inversores con la banca y reforma democrática de las Cajas",
+   "texto": "Vincular inversiones bancarias a programas públicos y pymes, reformar las Cajas de Ahorros reforzando su utilidad pública con mayoría de consejeros locales y democratizar las Cajas Rurales.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas",
+    "rural"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Saneamiento del sector público y límite a la acumulación de cargos",
+   "tituloFrase": "Saneamiento del sector público y límite a la acumulación de cargos",
+   "texto": "Orientar el gasto hacia inversión productiva, exigir objetivos evaluables para subvenciones, profesionalizar empresas públicas y prohibir la dirección simultánea de más de una empresa pública.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Lucha contra el fraude fiscal, imposición patrimonial e implantación del IVA",
+   "tituloFrase": "Lucha contra el fraude fiscal, imposición patrimonial e implantación del IVA",
+   "texto": "Combatir el fraude fiscal con nuevo régimen sancionador y culminar la reforma de 1977 en imposición patrimonial, consumo e IVA estudiando su aplicación en pymes y agricultura.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [
+    "empresas",
+    "rural"
+   ],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 2,
+   "seccion": "2.2",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Mayor progresividad del IRPF y mejora fiscal para rentas del trabajo y pensionistas",
+   "tituloFrase": "Mayor progresividad del IRPF y mejora fiscal para rentas del trabajo y pensionistas",
+   "texto": "Suprimir límites superiores en la tarifa del IRPF, corregir efectos de la inflación sobre rentas del trabajo, deducción especial y exención de retenciones a pensionistas modestos y fin de la discriminación fiscal de la mujer casada trabajadora.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [
+    "mayores",
+    "mujeres",
+    "familias"
+   ],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 2,
+   "seccion": "2.3",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Ley de Libertad Sindical, Ley de Huelga y refuerzo de comités de empresa",
+   "tituloFrase": "Ley de Libertad Sindical, Ley de Huelga y refuerzo de comités de empresa",
+   "texto": "Aprobar una Ley de Libertad Sindical y una Ley de Huelga que reduzcan la intervención gubernativa, ampliar la negociación colectiva a todos los asalariados, devolver el patrimonio sindical, proteger el contrato indefinido y controlar horas extras.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 2,
+   "seccion": "2.4",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Reforma de autónomos, régimen único funcionarial y rebaja del 20 % en cotizaciones",
+   "tituloFrase": "Reforma de autónomos, régimen único funcionarial y rebaja del 20 % en cotizaciones",
+   "texto": "Incluir a todos los trabajadores por cuenta propia en el régimen de autónomos, unificar el régimen de funcionarios y duplicar la aportación estatal para reducir un 20 % la cotización empresarial.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "autonomos",
+    "funcionarios",
+    "empresas"
+   ],
+   "palancas": [
+    "gasto",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [
+    "un 20 %"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 2,
+   "seccion": "2.4",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Ley de revalorización automática de pensiones y cobertura del paro de 6 a 24 meses",
+   "tituloFrase": "Ley de revalorización automática de pensiones y cobertura del paro de 6 a 24 meses",
+   "texto": "Garantizar por ley el poder adquisitivo de las pensiones, eliminar discriminaciones por sexo y ampliar la prestación contributiva de desempleo entre 6 y 24 meses en cuantía igual al SMI más un nivel asistencial para cargas familiares.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores",
+    "familias"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [
+    "entre els 6 i els 24 mesos"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 2,
+   "seccion": "2.5",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Escolarización 100 % hasta los 16 años, preescolar 4–5 años y derogación de la LOECE",
+   "tituloFrase": "Escolarización 100 % hasta los 16 años, preescolar 4–5 años y derogación de la LOECE",
+   "texto": "Asegurar plaza preescolar de 4–5 años, 100 % de escolarización hasta los 16, FP y BUP integrados hasta los 18, becas compensatorias, consejos escolares participativos y derogar el Estatuto de Centros Docentes (LOECE).",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia",
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto",
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [
+    "4 i 5 anys",
+    "al 100 %",
+    "als menors de 16 anys"
+   ],
+   "plazo": null,
+   "deroga": "Estatuto de Centros Docents (LOECE)"
+  },
+  {
+   "n": 27,
+   "bloque": 2,
+   "seccion": "2.5",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Ley de Autonomía Universitaria, becas y carrera docente",
+   "tituloFrase": "Ley de Autonomía Universitaria, becas y carrera docente",
+   "texto": "Aprobar la Ley de Autonomía Universitaria, ampliar becas para eliminar barreras clasistas, profesionalizar y estabilizar al profesorado interino e impulsar la investigación de tercer ciclo.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "jovenes",
+    "funcionarios"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 2,
+   "seccion": "2.6",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Fomento cultural, territorialización de RTVE y educación física",
+   "tituloFrase": "Fomento cultural, territorialización de RTVE y educación física",
+   "texto": "Aumentar el presupuesto de Cultura, apoyar cine y teatro sin ánimo de lucro, territorializar RTVE, proteger el patrimonio y generalizar la educación física en la enseñanza.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 2,
+   "seccion": "2.7",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Plan de 245.000 nuevas viviendas al año y alquileres municipales baratos",
+   "tituloFrase": "Plan de 245.000 nuevas viviendas al año y alquileres municipales baratos",
+   "texto": "Impulsar un ritmo anual de 245.000 viviendas (145.000 de protección oficial y rehabilitación equivalente a 100.000) rumbo a 400.000 anuales, con alquileres municipales asequibles y crédito directo a compradores.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "245.000 nous estatges",
+    "145.000 de protecció oficial",
+    "100.000 de nous",
+    "400.000 unitats"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 2,
+   "seccion": "2.8",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Leyes de Sanidad, Medicamentos y Sanidad Alimentaria",
+   "tituloFrase": "Leyes de Sanidad, Medicamentos y Sanidad Alimentaria",
+   "texto": "Aprobar las leyes básicas de Sanidad, Medicamentos y Sanidad Alimentaria, combatir la masificación manteniendo la libertad de elección médica, exigir incompatibilidades con justa retribución y priorizar la prevención frente a crisis como la colza.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 2,
+   "seccion": "2.9",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Sistema público de Servicios Sociales como derecho garantizado",
+   "tituloFrase": "Sistema público de Servicios Sociales como derecho garantizado",
+   "texto": "Sustituir la beneficencia por un sistema público e integrado de Servicios Sociales garantizado por ley para infancia, mayores, personas con discapacidad, toxicómanos y programas de emergencia.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "infancia",
+    "mayores",
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 2,
+   "seccion": "2.9",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Igualdad laboral de empleadas del hogar, coeducación y planificación familiar",
+   "tituloFrase": "Igualdad laboral de empleadas del hogar, coeducación y planificación familiar",
+   "texto": "Equiparar derechos laborales de empleadas del hogar y trabajadoras a domicilio, eliminar sexismo escolar, potenciar Centros de Planificación Familiar y proteger la maternidad sin perjuicio laboral.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres",
+    "infancia"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 2,
+   "seccion": "2.9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Servicio militar regionalizado, más voluntariado y reducción progresiva de duración",
+   "tituloFrase": "Servicio militar regionalizado, más voluntariado y reducción progresiva de duración",
+   "texto": "Mejorar las condiciones y remuneración en los cuarteles, permitir cumplir el servicio militar en la propia región cuando sea posible, ampliar el voluntariado, reducir su duración y abordar la drogodependencia como problema sanitario.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [
+    "jovenes",
+    "agentes"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 2,
+   "seccion": "2.9",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Cartilla Sanitaria desde los 65 años, geriatría y residencias públicas",
+   "tituloFrase": "Cartilla Sanitaria desde los 65 años, geriatría y residencias públicas",
+   "texto": "Crear servicios de Geriatría y Gerontología, implantar la Cartilla Sanitaria de la Tercera Edad para mayores de 65 años, mantener pensiones, construir residencias y ampliar la ayuda domiciliaria.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "majors de 65 anys"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 2,
+   "seccion": "2.9",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Ley Básica del Medi Ambient y oposición a vertidos nucleares ante Galicia",
+   "tituloFrase": "Ley Básica del Medi Ambient y oposición a vertidos nucleares ante Galicia",
+   "texto": "Aprobar una Ley Básica del Medio Ambiente con tecnologías limpias, control estricto de vertidos industriales, protección de especies y oposición firme a los vertidos nucleares frente a Galicia.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 2,
+   "seccion": "2.9",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Ley de Defensa del Consumidor y del Usuario",
+   "tituloFrase": "Ley de Defensa del Consumidor y del Usuario",
+   "texto": "Aprobar una Ley de Defensa del Consumidor que consagre los cinco derechos básicos de protección sanitaria, información, representación, intereses económicos y reparación de daños.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Iniciativa legislativa popular, Jurado, Jueces de Paz electivos y habeas corpus",
+   "tituloFrase": "Iniciativa legislativa popular, Jurado, Jueces de Paz electivos y habeas corpus",
+   "texto": "Desarrollar la iniciativa legislativa popular, implantar el Jurado y Jueces de Paz electos, regular el habeas corpus con asistencia letrada, la libertad religiosa, la objeción de conciencia y elegir al Defensor del Pueblo.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Edad penal a los 18 años, despenalización parcial del aborto y derogación de Peligrosidad Social",
+   "tituloFrase": "Edad penal a los 18 años, despenalización parcial del aborto y derogación de Peligrosidad Social",
+   "texto": "Fijar la edad penal en 18 años, derogar la Ley de Peligrosidad Social, regular la interrupción del embarazo en tres supuestos (peligro vital, graves patologías y violación) y restringir la justicia militar a delitos estrictamente militares.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [
+    "mujeres",
+    "jovenes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [
+    "divuit anys"
+   ],
+   "plazo": null,
+   "deroga": "Ley de Peligrosidad Social"
+  },
+  {
+   "n": 39,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Justicia gratuita mediante supresión de tasas judiciales y aumento de jueces",
+   "tituloFrase": "Justicia gratuita mediante supresión de tasas judiciales y aumento de jueces",
+   "texto": "Aprobar la Ley Orgánica del Poder Judicial, suprimir las tarifas judiciales para hacer gratuita la justicia, rediseñar demarcaciones y ampliar jueces, fiscales y auxiliares.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 3,
+   "seccion": "3.2",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Reforma policial, coordinación en Juntas de Seguridad y reforma penitenciaria",
+   "tituloFrase": "Reforma policial, coordinación en Juntas de Seguridad y reforma penitenciaria",
+   "texto": "Especializar la policía judicial y preventiva, reforzar la dependencia de la Guardia Civil del Ministerio del Interior, potenciar la policía autonómica y municipal en Juntas de Seguridad y construir nuevas cárceles contra la masificación.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [
+    "organizacion",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 41,
+   "bloque": 3,
+   "seccion": "3.3",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Ingreso en la CEE, desarme europeo y proyección mediterránea",
+   "tituloFrase": "Ingreso en la CEE, desarme europeo y proyección mediterránea",
+   "texto": "Apostar por una Europa unida ingresando en la CEE y el Consejo de Europa, apoyar la eliminación de misiles de alcance medio en Europa, reforzar la cooperación con el Mediterráneo y reivindicar la soberanía sobre Gibraltar.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "España"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 42,
+   "bloque": 3,
+   "seccion": "3.3",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Congelar la integración militar en la OTAN y convocar referéndum",
+   "tituloFrase": "Congelar la integración militar en la OTAN y convocar referéndum",
+   "texto": "Congelar las negociaciones de integración en la estructura militar de la OTAN y convocar un referéndum para que la ciudadanía decida sobre la permanencia en la Alianza Atlántica.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [
+    "España"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

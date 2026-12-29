@@ -1,0 +1,931 @@
+{
+ "id": "psp-galicia",
+ "partido": "Partido Socialista Popular de Galicia",
+ "siglas": "PSP Galicia",
+ "comunidad": "Galicia",
+ "coalicion": false,
+ "color": "#dc2626",
+ "colorClaro": "#fecaca",
+ "vacio": false,
+ "programa": "Programa (Resumen) del PSP de Galicia",
+ "subtitulo": "Resumen programático del Partido Socialista Popular de Galicia para las elecciones generales del 15 de junio de 1977",
+ "elecciones": "Elecciones generales · 15 de junio de 1977",
+ "pdf": "/programas/psp-galicia-programa-15j-1977.pdf",
+ "fuentePdf": "https://consellodacultura.gal/mediateca/extras/CCG_HISP_FMG_SOLT-CAR9-22.pdf",
+ "fuenteNoOficial": true,
+ "paginas": 6,
+ "agradecimiento": "Tríptico conservado en el Consello da Cultura Galega (Fondo Miguel Gutiérrez, signatura SOLT-CAR9-22).",
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "observaciones": [
+  "Tríptico impreso en Lugo (Gráficas Bao, Depósito legal LU 262-77) bajo el lema «Unidad Socialista», conservado en el Consello da Cultura Galega.",
+  "El archivo original escaneaba las dos caras completas del tríptico en horizontal; el PDF publicado las separa en 6 páginas verticales en orden de lectura (portada, 3 paneles interiores, medidas económicas a-j y objetivos específicos para Galicia 1-6) con capa de texto OCR."
+ ],
+ "notaMetodo": "Transcripción y estructuración de los tres bloques del tríptico del PSP de Galicia: los 24 principios generales del partido, las 10 medidas económicas (a–j) y los 6 objetivos específicos para Galicia (1–6). Se añaden títulos descriptivos y clasificación temática manteniendo el orden del impreso.",
+ "presentacion": {
+  "titulo": "Programa (Resumen) — Unidad Socialista",
+  "texto": "El Partido Socialista Popular de Galicia concurre a las elecciones generales de 1977 con la candidatura de Unidad Socialista encabezada por Enrique Tierno Galván, defendiendo un socialismo democrático y autogestionario, una reforma fiscal y agraria y un estatuto de autonomía y cooficialidad del gallego."
+ },
+ "cifras": [],
+ "plazos": [
+  {
+   "plazo": "Urgente",
+   "texto": "Implantación urgente de una reforma fiscal vigorosa",
+   "medida": 25
+  },
+  {
+   "plazo": "Urgente",
+   "texto": "Reorganización urgente de la producción y comercialización agraria",
+   "medida": 30
+  },
+  {
+   "plazo": "Urgente",
+   "texto": "Establecimiento urgente de una red viaria eficaz en Galicia",
+   "medida": 37
+  }
+ ],
+ "ordenPlazos": [
+  "Urgente"
+ ],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Principios políticos, libertades y sociedad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 2
+  },
+  {
+   "id": 2,
+   "titulo": "Medidas económicas",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 3,
+   "titulo": "Objetivos específicos para Galicia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Principios políticos, libertades y sociedad",
+   "tituloFrase": "Principios políticos, libertades y sociedad",
+   "intro": "",
+   "pagina": 2,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Medidas económicas",
+   "tituloFrase": "Medidas económicas",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Objetivos específicos para Galicia",
+   "tituloFrase": "Objetivos específicos para Galicia",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Partido de trabajadores por cuenta ajena y propia",
+   "tituloFrase": "Partido de trabajadores por cuenta ajena y propia",
+   "texto": "Define el PSP de Galicia como un partido de trabajadores que incluye tanto a asalariados manuales e intelectuales como a labradores, profesionales, artesanos y pequeños y medianos empresarios.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "autonomos",
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Democracia interna y sociedad socialista sin clases",
+   "tituloFrase": "Democracia interna y sociedad socialista sin clases",
+   "texto": "Entiende la democracia en tres niveles: en la estructura interna del partido, como vía pacífica hacia una sociedad sin clases y como principio rector de la futura sociedad socialista.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Apoyo a las organizaciones democráticas de base",
+   "tituloFrase": "Apoyo a las organizaciones democráticas de base",
+   "texto": "Asume la democracia como conquista histórica y se compromete a estimular las organizaciones democráticas de base que amplíen la participación ciudadana.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Socialismo adaptado a cada comunidad histórica",
+   "tituloFrase": "Socialismo adaptado a cada comunidad histórica",
+   "texto": "Concibe el socialismo como una teoría global que debe aplicarse atendiendo a las características y estructura económico-social de cada comunidad.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Implantación pacífica de una democracia socialista sin discriminación",
+   "tituloFrase": "Implantación pacífica de una democracia socialista sin discriminación",
+   "texto": "Propone superar el capitalismo de forma pacífica para instaurar una democracia socialista con igualdad plena sin distinción de origen, sexo, estado o religión.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Transformación desde las estructuras democráticas",
+   "tituloFrase": "Transformación desde las estructuras democráticas",
+   "texto": "Defiende que, mediante el consenso popular, la democracia burguesa puede transformarse en la democracia real de una sociedad sin clases.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Revolución cultural y educación solidaria",
+   "tituloFrase": "Revolución cultural y educación solidaria",
+   "texto": "Vincula la sociedad socialista con una revolución cultural orientada hacia una educación basada en la cooperación y la solidaridad, no en la competencia personal.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 2,
+   "subapartado": null,
+   "titulo": "Soberanía popular y renovación periódica de los cargos",
+   "tituloFrase": "Soberanía popular y renovación periódica de los cargos",
+   "texto": "Establece que toda autoridad política emana del pueblo y debe renovarse periódicamente conforme a su voluntad.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Organización de nacionalidades y regiones del Estado español",
+   "tituloFrase": "Organización de nacionalidades y regiones del Estado español",
+   "texto": "Reconoce la voluntad de los pueblos de autoorganizarse en su comunidad, defendiendo que las nacionalidades y regiones articulen su convivencia hacia el socialismo.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "España",
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Separación rigurosa entre las Iglesias y el Estado",
+   "tituloFrase": "Separación rigurosa entre las Iglesias y el Estado",
+   "texto": "Sostiene la separación rigurosa entre las Iglesias y el Estado, garantizando la libertad de creencias religiosas y el respeto a las opciones personales.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Justicia independiente, abolición de la pena de muerte y reforma penitenciaria",
+   "tituloFrase": "Justicia independiente, abolición de la pena de muerte y reforma penitenciaria",
+   "texto": "Exige órganos judiciales independientes y autónomos, la abolición de la pena de muerte y la humanización del régimen penitenciario orientada a la rehabilitación social.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Libertad sindical, autonomía y estructura unitaria de base",
+   "tituloFrase": "Libertad sindical, autonomía y estructura unitaria de base",
+   "texto": "Afirma la libertad sindical, la autonomía de los sindicatos frente a los partidos y su independencia respecto al Estado dentro de una estructura unitaria de base.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Absoluta igualdad de derechos entre mujeres y hombres",
+   "tituloFrase": "Absoluta igualdad de derechos entre mujeres y hombres",
+   "texto": "Reivindica la absoluta igualdad de derechos entre la mujer y el hombre en todos los ámbitos.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Socialización de la sanidad y sus estructuras industriales",
+   "tituloFrase": "Socialización de la sanidad y sus estructuras industriales",
+   "texto": "Considera prioritaria la salud pública y sitúa en primer plano de urgencia la socialización de la sanidad y de las estructuras económicas e industriales vinculadas.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Completa libertad de expresión en todos los medios",
+   "tituloFrase": "Completa libertad de expresión en todos los medios",
+   "texto": "Defiende la completa libertad de expresión a través de todos los medios de comunicación.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Enseñanza pública, laica, gratuita, obligatoria y en lengua vernácula",
+   "tituloFrase": "Enseñanza pública, laica, gratuita, obligatoria y en lengua vernácula",
+   "texto": "Garantiza el derecho a una enseñanza pública, laica, gratuita y obligatoria sin discriminación selectiva, favoreciendo el desarrollo cultural y la enseñanza en lengua vernácula.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Fuerzas Armadas profesionales y apolíticas",
+   "tituloFrase": "Fuerzas Armadas profesionales y apolíticas",
+   "texto": "Mantiene que las Fuerzas Armadas deben ser eminentemente profesionales y no políticas.",
+   "oculta": false,
+   "categoria": "defensa",
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Jornada laboral adecuada para la vida familiar y cultural",
+   "tituloFrase": "Jornada laboral adecuada para la vida familiar y cultural",
+   "texto": "Reclama una jornada laboral adecuada que permita al trabajador y a su familia mayor calidad de vida, cultivo intelectual y desarrollo personal.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Unidad europea y Estado Federal Socialista de Europa",
+   "tituloFrase": "Unidad europea y Estado Federal Socialista de Europa",
+   "texto": "Defiende la integración del Estado español en la unidad europea como parte de un futuro Estado Federal Socialista de los pueblos de Europa.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "España"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Adopción efectiva de declaraciones internacionales de derechos",
+   "tituloFrase": "Adopción efectiva de declaraciones internacionales de derechos",
+   "texto": "Exige que el Estado asuma e inscriba a nivel real las declaraciones de derechos y garantías internacionales y nacionales más progresistas.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Derecho a no emigrar y retorno de los emigrantes",
+   "tituloFrase": "Derecho a no emigrar y retorno de los emigrantes",
+   "texto": "Luchará para que ningún ciudadano tenga que emigrar por causas económicas o sociales y para facilitar el retorno de los emigrantes que lo deseen.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Rechazo a poderes supranacionales e independencia económica de los pueblos",
+   "tituloFrase": "Rechazo a poderes supranacionales e independencia económica de los pueblos",
+   "texto": "Rechaza el nuevo imperialismo económico de los poderes supranacionales y defiende la independencia política y económica de los pueblos.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Protección a la familia e implantación del divorcio por causas justas",
+   "tituloFrase": "Protección a la familia e implantación del divorcio por causas justas",
+   "texto": "Defiende la protección de la familia y la implantación del divorcio por causas justas.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "familias"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Socialismo autogestionario y planificación democrática",
+   "tituloFrase": "Socialismo autogestionario y planificación democrática",
+   "texto": "Fija como meta final la socialización de la economía en los niveles decisivos del Estado y la autogestión de los trabajadores mediante planificación flexible y democrática.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "plan",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Reforma fiscal vigorosa y justa distribución de la renta",
+   "tituloFrase": "Reforma fiscal vigorosa y justa distribución de la renta",
+   "texto": "Urgente implantación de una verdadera y vigorosa reforma fiscal para equilibrar la economía y distribuir justamente la renta nacional.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Urgente",
+   "deroga": null
+  },
+  {
+   "n": 26,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Ampliación de los servicios públicos",
+   "tituloFrase": "Ampliación de los servicios públicos",
+   "texto": "Propone la ampliación general de los servicios públicos.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 27,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Socialización del suelo urbano y acceso a la vivienda a precio justo",
+   "tituloFrase": "Socialización del suelo urbano y acceso a la vivienda a precio justo",
+   "texto": "Socialización del suelo urbano para impedir la especulación y facilitar el acceso a la propiedad de las viviendas a un precio justo.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 28,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Control creciente sobre la banca privada",
+   "tituloFrase": "Control creciente sobre la banca privada",
+   "texto": "Control creciente de la banca privada para acercar sus objetivos al interés comunitario dentro de una nueva política económica.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 29,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Reducción de las diferencias socioeconómicas campo-ciudad",
+   "tituloFrase": "Reducción de las diferencias socioeconómicas campo-ciudad",
+   "texto": "Adopción de medidas para reducir las desigualdades socioeconómicas entre el campo y la ciudad y entre trabajadores agrarios e industriales.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 30,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Reorganización de la producción y comercialización agraria",
+   "tituloFrase": "Reorganización de la producción y comercialización agraria",
+   "texto": "Urgente reorganización de la producción y comercialización de productos agrarios adaptada a cada comarca o región.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": "Urgente",
+   "deroga": null
+  },
+  {
+   "n": 31,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Reforma agraria escalonada con apoyo técnico y financiero",
+   "tituloFrase": "Reforma agraria escalonada con apoyo técnico y financiero",
+   "texto": "Reforma agraria escalonada que comience socializando las grandes propiedades, con especial atención pública a la financiación y asistencia técnica.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "gasto",
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 32,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Respeto a la pequeña y mediana propiedad agraria y estímulo colectivo",
+   "tituloFrase": "Respeto a la pequeña y mediana propiedad agraria y estímulo colectivo",
+   "texto": "Respeto a la pequeña y mediana propiedad agraria o explotación familiar, estimulando al mismo tiempo la producción colectiva.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural",
+    "familias"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 33,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Seguridad Social universal financiada con fondos públicos",
+   "tituloFrase": "Seguridad Social universal financiada con fondos públicos",
+   "texto": "Implantación de un sistema de Seguridad Social extendido a todos los ciudadanos y financiado desde el primer momento con fondos públicos.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 34,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Industrialización racional y protección ecológica del medio ambiente",
+   "tituloFrase": "Industrialización racional y protección ecológica del medio ambiente",
+   "texto": "Política de industrialización racional que cree empleo exigiendo máximas medidas correctivas para proteger y mantener el medio ambiente.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 35,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Auténtica autonomía para Galicia y cooficialidad del gallego",
+   "tituloFrase": "Auténtica autonomía para Galicia y cooficialidad del gallego",
+   "texto": "Reconocimiento de una auténtica autonomía para Galicia y de la cooficialidad del idioma gallego.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 36,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Ayudas estatales para industrias no contaminantes que frenen la emigración",
+   "tituloFrase": "Ayudas estatales para industrias no contaminantes que frenen la emigración",
+   "texto": "Ayudas especiales del Estado para implantar industrias en Galicia que creen empleo y reduzcan la emigración sin degradar el medio ambiente.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 37,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Red viaria eficaz e infraestructuras de apoyo industrial",
+   "tituloFrase": "Red viaria eficaz e infraestructuras de apoyo industrial",
+   "texto": "Urgente establecimiento de una red viaria eficaz y de infraestructuras que eviten los desequilibrios de la industrialización.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": "Urgente",
+   "deroga": null
+  },
+  {
+   "n": 38,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Soluciones urgentes al campo gallego y equiparación en Seguridad Social",
+   "tituloFrase": "Soluciones urgentes al campo gallego y equiparación en Seguridad Social",
+   "texto": "Garantía de precios rentables mediante intervención directa del campesino, industrias agrarias, seguros de cosechas, créditos a largo plazo y bajo interés, vivienda rural digna y equiparación del labrador en Seguridad Social, pensiones y subsidios.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural",
+    "mayores"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 39,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Reestructuración racional de agrupaciones escolares en parroquias",
+   "tituloFrase": "Reestructuración racional de agrupaciones escolares en parroquias",
+   "texto": "Reestructuración racional de las agrupaciones escolares según la distribución de las parroquias para evitar desplazamientos fatigosos, dotándolas de medios adecuados.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia",
+    "rural"
+   ],
+   "palancas": [
+    "organizacion",
+    "gasto"
+   ],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 40,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Subvenciones y ayudas especiales a pescadores y armadores gallegos",
+   "tituloFrase": "Subvenciones y ayudas especiales a pescadores y armadores gallegos",
+   "texto": "Subvenciones y ayudas especialísimas para los pescadores y armadores gallegos afectados por la ampliación de las aguas jurisdiccionales.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [
+    "Galicia"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

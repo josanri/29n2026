@@ -1,0 +1,575 @@
+{
+ "id": "pcg",
+ "partido": "Partido Comunista de Galicia",
+ "siglas": "PCG",
+ "comunidad": "Galicia",
+ "color": "#b91c1c",
+ "colorClaro": "#fecaca",
+ "coalicion": false,
+ "vacio": false,
+ "programa": "Programa electoral 1977",
+ "subtitulo": "Programa electoral del Partido Comunista de Galicia para las elecciones generales del 15 de junio de 1977",
+ "elecciones": "Elecciones generales · 15 de junio de 1977",
+ "pdf": "/programas/pcg-programa-15j-1977.pdf",
+ "fuentePdf": "https://consellodacultura.gal/mediateca/extras/CCG_HISP_FMG_SOLT-CAR11-24.pdf",
+ "fuenteNoOficial": true,
+ "paginas": 12,
+ "fechaPdf": "1977-06-01",
+ "unidadMedida": "apartado",
+ "unidadMedidas": "apartados",
+ "observaciones": [
+  "Folleto histórico escaneado de 6 páginas (Imp. Veloz, Santiago, 1977, Dep. Legal C-438/77), conservado en el Consello da Cultura Galega.",
+  "Sin capa de texto en el PDF original; se estructuran los 19 apartados romanos (I a XIX) con resúmenes fieles y remisión al escaneo original para la lectura literal completa."
+ ],
+ "presentacion": {
+  "titulo": "Por un voto democrático en Galicia",
+  "texto": "El Partido Comunista de Galicia concurre a las elecciones generales de 1977 como organización autónoma del Partido Comunista de España en Galicia, con el objetivo de consolidar un Estado español democrático, conquistar un Estatuto de Autonomía para Galicia y afrontar la crisis económica desde la participación de las fuerzas trabajadoras, agrarias y pesqueras."
+ },
+ "cifras": [],
+ "plazos": [],
+ "ordenPlazos": [],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Democracia, autonomía y pacto gallego",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 2,
+   "titulo": "Economía, campo, pesca y trabajo",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 3,
+   "titulo": "Servicios públicos, urbanismo y derechos",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 9
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Democracia, autonomía y pacto gallego",
+   "tituloFrase": "Democracia, autonomía y pacto gallego",
+   "intro": "",
+   "pagina": 3,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Economía, campo, pesca y trabajo",
+   "tituloFrase": "Economía, campo, pesca y trabajo",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Servicios públicos, urbanismo y derechos",
+   "tituloFrase": "Servicios públicos, urbanismo y derechos",
+   "intro": "",
+   "pagina": 9,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Por un voto democrático",
+   "tituloFrase": "Por un voto democrático",
+   "texto": "Llama a superar el miedo heredado de la dictadura, reclama amnistía general y total, libertades políticas y sindicales, voto a los 18 años y una voluntad democrática que abra paso a un Gobierno Autónomo para Galicia.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Galicia",
+    "España"
+   ]
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Votar comunista es garantía de democracia y de autonomía para Galicia",
+   "tituloFrase": "Votar comunista es garantía de democracia y de autonomía para Galicia",
+   "texto": "Reivindica la trayectoria histórica del PCG en defensa de los trabajadores, el campo, la cultura y los derechos nacionales de Galicia, y define el voto comunista como voto por la democracia, la justicia social y la autonomía.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Bases para un pacto gallego",
+   "tituloFrase": "Bases para un pacto gallego",
+   "texto": "Propone un Pacto Constitucional democrático con supremacía del Parlamento, independencia judicial, derechos humanos, igualdad de la mujer, voto a los 18 años, autonomía de las nacionalidades, democratización municipal y separación Iglesia-Estado, junto con un Estatuto de Autonomía propio para Galicia.",
+   "oculta": false,
+   "categoria": "territorio",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "mujeres",
+    "jovenes"
+   ],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [
+    "Galicia",
+    "España"
+   ]
+  },
+  {
+   "n": 4,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Participación directa de los trabajadores gallegos en el poder autónomo",
+   "tituloFrase": "Participación directa de los trabajadores gallegos en el poder autónomo",
+   "texto": "Defiende la participación directa de obreros, campesinos, mariscadores, pescadores, artesanos, pequeños y medianos empresarios y profesionales en los órganos decisivos del poder autonómico y en el saneamiento económico de Galicia.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural",
+    "autonomos"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 5,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Programa de desarrollo económico y consolidación democrática",
+   "tituloFrase": "Programa de desarrollo económico y consolidación democrática",
+   "texto": "Plantea medidas de recuperación económica a corto plazo (seguro de paro, salario mínimo, pensiones, precios agrarios, obras públicas), reforma fiscal y financiación de la Seguridad Social a cargo del Estado, banca pública gallega, política industrial y renovación y defensa de la flota pesquera.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural",
+    "mayores",
+    "autonomos"
+   ],
+   "palancas": [
+    "gasto",
+    "impuestos",
+    "organizacion"
+   ],
+   "territorios": [
+    "Galicia",
+    "España"
+   ]
+  },
+  {
+   "n": 6,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Medidas sociales en favor del campo",
+   "tituloFrase": "Medidas sociales en favor del campo",
+   "texto": "Incluye libertad sindical agraria, precios remuneradores con garantía de venta, suspensión de importaciones ruinosas, supresión de la cuota empresarial agraria para pequeñas explotaciones, reforma de arrendamientos, créditos agrarios, reforma democrática de la tierra y recuperación de los montes vecinales.",
+   "oculta": false,
+   "categoria": "rural",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural",
+    "familias"
+   ],
+   "palancas": [
+    "ley",
+    "gasto",
+    "impuestos"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 7,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Por una planificación democrática",
+   "tituloFrase": "Por una planificación democrática",
+   "texto": "Propone órganos propios de planificación en el Gobierno Autónomo Gallego y un Consejo Económico Social con representación de sindicatos, asociaciones ciudadanas y corporaciones locales para frenar la emigración y buscar el pleno empleo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "empresas",
+    "rural"
+   ],
+   "palancas": [
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Por un Código de Derechos de los Trabajadores",
+   "tituloFrase": "Por un Código de Derechos de los Trabajadores",
+   "texto": "Reclama un Código de Derechos de los Trabajadores que garantice el empleo, un seguro de paro digno, equiparación salarial, libertad sindical, derecho de huelga, inmunidad de los delegados sindicales y participación en la gestión de la Seguridad Social.",
+   "oculta": false,
+   "categoria": "empleo",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Galicia",
+    "España"
+   ]
+  },
+  {
+   "n": 9,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Por una enseñanza pública, científica, democrática y gallega",
+   "tituloFrase": "Por una enseñanza pública, científica, democrática y gallega",
+   "texto": "Defiende la escolarización total gratuita hasta los 16 años, la eliminación de pruebas selectivas y discriminatorias en EGB y BUP, un plan urgente de construcciones escolares, gestión democrática de los centros, mejora laboral del profesorado y cooficialidad y enseñanza en gallego.",
+   "oculta": false,
+   "categoria": "educacion",
+   "deroga": null,
+   "cifras": [
+    "16 años"
+   ],
+   "plazo": null,
+   "colectivos": [
+    "infancia",
+    "jovenes",
+    "funcionarios"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 10,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Sanidad",
+   "tituloFrase": "Sanidad",
+   "texto": "Propone unificar la sanidad pública y crear un órgano autónomo gallego, elaborar un libro blanco de planificación, comarcalización hospitalaria con urgencias y ambulancias rurales, centros gerontológicos, psiquiatría integrada en la Seguridad Social y gestión democrática de los hospitales.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "pacientes",
+    "mayores",
+    "rural"
+   ],
+   "palancas": [
+    "organizacion",
+    "gasto"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 11,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Juventud, deporte y tiempo libre",
+   "tituloFrase": "Juventud, deporte y tiempo libre",
+   "texto": "Pide plenos derechos civiles y políticos con voto a los 18 años, puestos de trabajo para la juventud, salario igual para igual trabajo, flexibilización del servicio militar, instalaciones deportivas públicas y gratuitas y una política cultural de espectáculos y ocio.",
+   "oculta": false,
+   "categoria": "familia",
+   "deroga": null,
+   "cifras": [
+    "18 años"
+   ],
+   "plazo": null,
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto",
+    "ley"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 12,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Por una ordenación territorial y un nuevo urbanismo",
+   "tituloFrase": "Por una ordenación territorial y un nuevo urbanismo",
+   "texto": "Plantea un Plan de Ordenación Territorial Integral para corregir el desequilibrio campo-ciudad, luchar contra la especulación del suelo con una Ley de Reforma Urbana, garantizar vivienda digna, equipamientos públicos, defensa del medio ambiente y protección del patrimonio, junto con ayuntamientos democráticos elegidos proporcionalmente.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "ley",
+    "plan",
+    "organizacion"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 13,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Por una cultura democrática y gallega",
+   "tituloFrase": "Por una cultura democrática y gallega",
+   "texto": "Exige suprimir toda censura, ampliar la red de bibliotecas públicas, apoyar el libro gallego, promover el cine y el teatro gallegos, crear un Conservatorio Nacional de Música y un Museo del Pueblo Gallego, y conservar el patrimonio artístico.",
+   "oculta": false,
+   "categoria": "identidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 14,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Una alternativa lingüística",
+   "tituloFrase": "Una alternativa lingüística",
+   "texto": "Propone impulsar la normalización del gallego mediante un Instituto de Lengua Gallega, un Instituto de Didáctica de la Lengua, un Instituto de Educación y un Instituto del Libro Gallego, además de garantizar la presencia del gallego en la escuela, la televisión y los medios.",
+   "oculta": false,
+   "categoria": "identidad",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "infancia"
+   ],
+   "palancas": [
+    "organizacion",
+    "ley"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 15,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Derechos de la familia",
+   "tituloFrase": "Derechos de la familia",
+   "texto": "Defiende la igualdad jurídica de los cónyuges, el derecho al divorcio, una legislación familiar adaptada a Galicia, la planificación familiar voluntaria, guarderías y escuelas infantiles públicas y la atención a personas con discapacidad.",
+   "oculta": false,
+   "categoria": "familia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "familias",
+    "infancia",
+    "discapacidad",
+    "mujeres"
+   ],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 16,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Igualdad de la mujer",
+   "tituloFrase": "Igualdad de la mujer",
+   "texto": "Reclama la plena participación social, política y cultural de la mujer, el fin de la discriminación educativa y laboral y el principio de igual salario por igual trabajo.",
+   "oculta": false,
+   "categoria": "social",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "mujeres"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 17,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Defensa de los trabajadores emigrados",
+   "tituloFrase": "Defensa de los trabajadores emigrados",
+   "texto": "Pide protección de los derechos políticos, económicos, sociales y culturales de la emigración gallega, representación en los organismos oficiales, enseñanza de la lengua y cultura materna para sus hijos y una política de inversión en Galicia para facilitar el retorno.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "inmigrantes",
+    "familias"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [
+    "Galicia"
+   ]
+  },
+  {
+   "n": 18,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Defensa nacional y orden público",
+   "tituloFrase": "Defensa nacional y orden público",
+   "texto": "Apoya la modernización de las Fuerzas Armadas y su profesionalización, el desarrollo de tecnología e industria militar propias y una política democrática de orden público que respete los derechos de la ciudadanía y de los agentes, con fuerzas propias para la Galicia autónoma.",
+   "oculta": false,
+   "categoria": "defensa",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [
+    "organizacion",
+    "ley"
+   ],
+   "territorios": [
+    "Galicia",
+    "España"
+   ]
+  },
+  {
+   "n": 19,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 11,
+   "subapartado": null,
+   "titulo": "Votar a las candidaturas del Partido Comunista de Galicia",
+   "tituloFrase": "Votar a las candidaturas del Partido Comunista de Galicia",
+   "texto": "Cierra el folleto llamando al voto por las candidaturas del PCG al Congreso y al Senado para consolidar la democracia, lograr la autonomía de Galicia y abrir camino a una Constitución democrática.",
+   "oculta": false,
+   "categoria": "democracia",
+   "deroga": null,
+   "cifras": [],
+   "plazo": null,
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Galicia",
+    "España"
+   ]
+  }
+ ]
+}

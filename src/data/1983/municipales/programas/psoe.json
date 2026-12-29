@@ -1,0 +1,710 @@
+{
+ "id": "psoe",
+ "partido": "Partido Socialista Obrero Español",
+ "siglas": "PSOE",
+ "color": "#e30613",
+ "colorClaro": "#f7b4b8",
+ "vacio": false,
+ "programa": "Por el pueblo. Programa Municipal Federal",
+ "subtitulo": "Programa electoral municipal del PSOE para las elecciones del 8 de mayo de 1983",
+ "elecciones": "Elecciones municipales · 8 de mayo de 1983",
+ "pdf": "/programas/psoe-programa-8m-1983.pdf",
+ "fuentePdf": "https://www.jse.org/wp-content/uploads/2017/02/municipales_1983.pdf",
+ "paginas": 26,
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "observaciones": [
+  "El documento original es un folleto impreso escaneado sin capa de texto (26 páginas PDF, hasta la página 31 impresa con índice de secciones), conservado en el archivo de Juventudes Socialistas de España.",
+  "Las medidas recogen fielmente todos los capítulos y epígrafes programáticos del documento (I a VI), remitiendo cada ficha a la página exacta del PDF."
+ ],
+ "notaMetodo": "Lectura íntegra del folleto escaneado ({pdf}). Se estructuran en {n} propuestas los seis capítulos del Programa Municipal Federal de 1983.",
+ "presentacion": {
+  "titulo": "Introducción",
+  "texto": "Los socialistas se reafirman en la idea de democratizar la vida local como la más importante contribución a la democratización de toda la sociedad y confirman su deseo de generar a través de la política municipal un proceso de cambio en los pueblos y ciudades de este país.\n\nHemos de continuar para profundizar el cambio. Hemos de proseguir llevando a los municipios españoles la aplicación de nuestros ideales, y para ello contamos, en el momento actual, con un elemento nuevo y de trascendental importancia: la experiencia adquirida en la laboriosa actividad política desarrollada por los nuevos gobernantes.\n\nHa sido mucho lo realizado desde el setenta y nueve hasta hoy, pero también es mucho lo que queremos realizar de ahora en adelante."
+ },
+ "cifras": [
+  {
+   "valor": "10 %",
+   "unidad": "aprovechamiento urbanístico",
+   "texto": "Valoración del suelo expropiado por su valor inicial más un 10 % del aprovechamiento aprobado",
+   "contexto": "10 %",
+   "medida": 7
+  },
+  {
+   "valor": "5.000-20.000",
+   "unidad": "habitantes",
+   "texto": "Centros de Salud comarcales para poblaciones entre 5.000 y 20.000 habitantes",
+   "contexto": "5.000-20.000",
+   "medida": 14
+  },
+  {
+   "valor": "100.000",
+   "unidad": "habitantes",
+   "texto": "Gestión de Servicios Sociales mediante Instituto Autónomo en municipios de más de 100.000 habitantes",
+   "contexto": "100.000",
+   "medida": 17
+  }
+ ],
+ "plazos": [],
+ "ordenPlazos": [],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Ayuntamientos socialistas: un proyecto de cambio en realización",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 2,
+   "titulo": "La administración local en el conjunto de la administración territorial del Estado",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 3,
+   "titulo": "Función democratizadora del municipio",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 10
+  },
+  {
+   "id": 4,
+   "titulo": "Las exigencias socialistas en materia de política local",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 11
+  },
+  {
+   "id": 5,
+   "titulo": "Medios instrumentales: reforma administrativa y haciendas locales",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 21
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Objetivos, servicio público y modernización local",
+   "tituloFrase": "Objetivos, servicio público y modernización local",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Marco legal, municipio en el Estado y racionalización",
+   "tituloFrase": "Marco legal, municipio en el Estado y racionalización",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Democracia municipal y relaciones intermunicipales",
+   "tituloFrase": "Democracia municipal y relaciones intermunicipales",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Política urbanística y ordenación del suelo",
+   "tituloFrase": "Política urbanística y ordenación del suelo",
+   "intro": "",
+   "pagina": 11,
+   "subapartados": []
+  },
+  {
+   "id": "4.2",
+   "bloque": 4,
+   "titulo": "Transporte público colectivo urbano",
+   "tituloFrase": "Transporte público colectivo urbano",
+   "intro": "",
+   "pagina": 13,
+   "subapartados": []
+  },
+  {
+   "id": "4.3",
+   "bloque": 4,
+   "titulo": "Medio ambiente, protección civil y policía municipal",
+   "tituloFrase": "Medio ambiente, protección civil y policía municipal",
+   "intro": "",
+   "pagina": 14,
+   "subapartados": []
+  },
+  {
+   "id": "4.4",
+   "bloque": 4,
+   "titulo": "Salud y defensa del consumidor",
+   "tituloFrase": "Salud y defensa del consumidor",
+   "intro": "",
+   "pagina": 16,
+   "subapartados": []
+  },
+  {
+   "id": "4.5",
+   "bloque": 4,
+   "titulo": "Enseñanza, bienestar social, juventud, mujer, cultura y deporte",
+   "tituloFrase": "Enseñanza, bienestar social, juventud, mujer, cultura y deporte",
+   "intro": "",
+   "pagina": 17,
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Reforma de la Administración Local y función pública",
+   "tituloFrase": "Reforma de la Administración Local y función pública",
+   "intro": "",
+   "pagina": 21,
+   "subapartados": []
+  },
+  {
+   "id": "5.2",
+   "bloque": 5,
+   "titulo": "Haciendas locales: gasto e ingresos",
+   "tituloFrase": "Haciendas locales: gasto e ingresos",
+   "intro": "",
+   "pagina": 23,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Consolidar el derecho a la ciudad, los servicios públicos y la hacienda autosuficiente",
+   "tituloFrase": "Consolidar el derecho a la ciudad, los servicios públicos y la hacienda autosuficiente",
+   "texto": "Proseguir el cambio en ciudades y pueblos potenciando una Administración Local prestadora de servicios públicos en cantidad y calidad suficientes, con gestión honesta y eficaz, transparencia informativa y haciendas municipales autosuficientes.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Nueva Ley de Régimen Local que elimine tutelas y refuerce la autonomía",
+   "tituloFrase": "Nueva Ley de Régimen Local que elimine tutelas y refuerce la autonomía",
+   "texto": "Aprobar una nueva Ley de Régimen Local que reconozca la autonomía municipal, suprima las tutelas de otras Administraciones, garantice la potestad reglamentaria y autoorganizativa y articule la colaboración interadministrativa.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Ley de Financiación de las Entidades Locales y autonomía frente a centralismos",
+   "tituloFrase": "Ley de Financiación de las Entidades Locales y autonomía frente a centralismos",
+   "texto": "Aprobar la Ley de Financiación de las Entidades Locales bajo los principios de flexibilidad, progresividad, coordinación fiscal y suficiencia, garantizando la autonomía municipal tanto ante la Administración Central como ante posibles centralismos regionales.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Racionalización territorial y planes provinciales de obras y servicios",
+   "tituloFrase": "Racionalización territorial y planes provinciales de obras y servicios",
+   "texto": "Adaptar las soluciones organizativas a la realidad de los cerca de 8.000 municipios españoles mediante las fórmulas de la legislación local y orientar a las Diputaciones a aprobar planes de obras y servicios en colaboración con las entidades locales y el planeamiento urbanístico.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Fortalecimiento de la FEMP, Conseil des Communes d’Europe y hermanamientos",
+   "tituloFrase": "Fortalecimiento de la FEMP, Conseil des Communes d’Europe y hermanamientos",
+   "texto": "Fomentar la afiliación a la Federación Española de Municipios y Provincias para convertirla en pilar del municipalismo, intensificar la actividad en el Conseil des Communes d’Europe y estimular los hermanamientos con ciudades extranjeras.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [
+    "inmigrantes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Objetivos básicos de política urbanística, patrimonio de suelo y vivienda",
+   "tituloFrase": "Objetivos básicos de política urbanística, patrimonio de suelo y vivienda",
+   "texto": "Desarrollar nueve objetivos urbanísticos básicos: mejorar la vida cotidiana, participación ciudadana, empleo e inversión productiva, patrimonios de suelo público, vivienda y protección de la ciudad, calidad y agilidad del planeamiento, ordenación territorial como servicio público y conservación del medio natural.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Reforma legislativa urbanística, compatibilización territorial y expropiación urgente",
+   "tituloFrase": "Reforma legislativa urbanística, compatibilización territorial y expropiación urgente",
+   "texto": "Reformar el marco legislativo urbanístico y ambiental, compatibilizar los planes municipales con inversiones regionales y estatales, y convertir la expropiación urgente (valor inicial más 10 % de aprovechamiento) en mecanismo de control del suelo público sin privatizar su propiedad.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "10 %"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Gestión intermunicipal consorciada e inversiones en comarcas rurales deprimidas",
+   "tituloFrase": "Gestión intermunicipal consorciada e inversiones en comarcas rurales deprimidas",
+   "texto": "Impulsar fórmulas mancomunadas y consorciadas de gestión urbanística, elaborar directrices y planes comarcales de inversión pública, priorizar un programa de actuaciones en las comarcas rurales más deprimidas y consolidar suelo público para equipamientos colectivos.",
+   "oculta": false,
+   "categoria": "rural",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Plena competencia local en transporte público, carriles, metro y cercanías",
+   "tituloFrase": "Plena competencia local en transporte público, carriles, metro y cercanías",
+   "texto": "Aplicar criterios de balance social en el transporte público urbano, atribuir plena competencia a Corporaciones Locales y Entes Autonómicos, desincentivar el transporte individual, potenciar trazados complementarios, el transporte subterráneo y las cercanías ferroviarias, e impulsar la Ley de Financiación del Transporte Urbano.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Calidad ambiental: planes de saneamiento atmosférico, depuración de aguas y reciclaje",
+   "tituloFrase": "Calidad ambiental: planes de saneamiento atmosférico, depuración de aguas y reciclaje",
+   "texto": "Controlar la calidad del aire, aprobar Planes de Emergencia y uso de combustibles limpios, crear mancomunidades de usuarios de acuíferos, aprobar ordenanzas y censos de vertidos con depuración de aguas, erradicar vertidos incontrolados mediante vertedero controlado y soluciones mancomunadas.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Catálogo de zonas verdes, parques metropolitanos, educación y concejalías ambientales",
+   "tituloFrase": "Catálogo de zonas verdes, parques metropolitanos, educación y concejalías ambientales",
+   "texto": "Proteger espacios naturales y actividades agrarias en municipios grandes y pequeños, catalogar y ampliar las zonas verdes urbanas y parques metropolitanos, incorporar la educación ambiental en las Universidades Populares y crear Concejalías del medio ambiente.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [
+    "rural"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Planes municipales de protección civil contra siniestros y catástrofes",
+   "tituloFrase": "Planes municipales de protección civil contra siniestros y catástrofes",
+   "texto": "Dotar a los municipios de planes municipales de protección civil orientados tanto a la prevención como al socorro y la protección ciudadana ante calamidades públicas en colaboración con otros entes públicos.",
+   "oculta": false,
+   "categoria": "emergencias",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Reforma de la Policía Municipal, academias regionales y Juntas de Seguridad Local",
+   "tituloFrase": "Reforma de la Policía Municipal, academias regionales y Juntas de Seguridad Local",
+   "texto": "Renovar la selección y formación de la Policía Local hacia una función preventiva y de progreso social, coordinar los cuerpos mediante academias y centros regionales, y potenciar las Juntas Locales de Seguridad y Protección Civil.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 4,
+   "seccion": "4.4",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Red sanitaria provincial única, Centros de Salud comarcales y estadística sanitaria",
+   "tituloFrase": "Red sanitaria provincial única, Centros de Salud comarcales y estadística sanitaria",
+   "texto": "Integrar los recursos sanitarios públicos en una red provincial coordinada, desplegar la atención primaria en Centros de Salud comarcales (5.000-20.000 hab.) y subcomarcales (<5.000 hab.), impulsar la participación en Consejos de Salud y Juntas de Hospitales y crear un sistema de estadística sanitaria municipal.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "5.000-20.000"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 4,
+   "seccion": "4.4",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Defensa del consumidor: Concejalía, OMIC, Consejo Local y control de fraudes",
+   "tituloFrase": "Defensa del consumidor: Concejalía, OMIC, Consejo Local y control de fraudes",
+   "texto": "Crear Concejalías de defensa del consumidor, Oficinas Municipales de Información al Consumidor (OMIC) y Consejos Locales de Consumo, simplificar denuncias, dar publicidad a las sanciones por adulteración o fraude y potenciar la inspección de alimentos e higiene.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 4,
+   "seccion": "4.5",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Enseñanza: Consejos Escolares, más competencias y dignificación de centros públicos",
+   "tituloFrase": "Enseñanza: Consejos Escolares, más competencias y dignificación de centros públicos",
+   "texto": "Poner en funcionamiento los Consejos Escolares a nivel local, reivindicar mayores competencias educativas y culturales para Ayuntamientos y Diputaciones y ampliar y dignificar la oferta y las instalaciones de la enseñanza pública.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia",
+    "mayores"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 4,
+   "seccion": "4.5",
+   "pagina": 17,
+   "subapartado": null,
+   "titulo": "Sistema Público Municipal de Servicios Sociales, institutos autónomos y centros comarcales",
+   "tituloFrase": "Sistema Público Municipal de Servicios Sociales, institutos autónomos y centros comarcales",
+   "texto": "Constituir un Sistema Público Municipal de Servicios Sociales frente a la beneficencia, crear Concejalías de Bienestar Social, gestionar mediante Instituto Autónomo en ciudades de más de 100.000 hab., abrir centros en núcleos de 20.000-50.000 hab. y descentralizar por barrios y mancomunidades.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [
+    "100.000"
+   ],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 4,
+   "seccion": "4.5",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Juventud: Consejos Locales, Casas de Juventud, ludotecas, ocio y deporte juvenil",
+   "tituloFrase": "Juventud: Consejos Locales, Casas de Juventud, ludotecas, ocio y deporte juvenil",
+   "texto": "Fomentar el asociacionismo y los Consejos Locales de Juventud con subvenciones, crear Casas de Juventud, ludotecas, videotecas y oficinas de información juvenil, facilitar el turismo juvenil y abrir los centros escolares fuera del horario lectivo para actividades deportivas y culturales.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "infancia",
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 4,
+   "seccion": "4.5",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Mujer: Departamento de Derechos de la Mujer, escuelas infantiles, empleo y planificación familiar",
+   "tituloFrase": "Mujer: Departamento de Derechos de la Mujer, escuelas infantiles, empleo y planificación familiar",
+   "texto": "Crear el Departamento de los Derechos de la Mujer y vocalías de distrito, abrir Escuelas Infantiles Municipales con prioridad para madres trabajadoras, crear comisiones contra el absentismo escolar, impulsar Oficinas de Empleo del INEM y Comisiones Locales de Empleo, y centros de salud con Planificación Familiar y anticoncepción.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "familias",
+    "infancia",
+    "mujeres",
+    "pacientes"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 4,
+   "seccion": "4.5",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Infraestructuras culturales continuas y Servicio Deportivo Municipal",
+   "tituloFrase": "Infraestructuras culturales continuas y Servicio Deportivo Municipal",
+   "texto": "Consolidar una red de equipamientos y actividades culturales continuas en barrios y pueblos, asumir plenamente las competencias deportivas locales y crear en cada municipio un Servicio Deportivo Municipal con presupuesto y responsable político específico.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Descentralización en Juntas de Distrito y asociación supramunicipal en la nueva Ley",
+   "tituloFrase": "Descentralización en Juntas de Distrito y asociación supramunicipal en la nueva Ley",
+   "texto": "Regular en la nueva Ley de Régimen Local la variedad de regímenes municipales, la descentralización en Juntas de Distrito, la supresión de controles del Estado y las estructuras supramunicipales y de asociacionismo local.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Estatuto de la Función Pública Local, incompatibilidades y mecanización administrativa",
+   "tituloFrase": "Estatuto de la Función Pública Local, incompatibilidades y mecanización administrativa",
+   "texto": "Aprobar el Estatuto de la Función Pública Local con acceso democrático, promoción, retribución unitaria, régimen estricto de incompatibilidades (superando la Ley 20/1982), movilidad y derechos sindicales y de huelga, además de mecanizar procesos contables y simplificar trámites.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 5,
+   "seccion": "5.2",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Presupuesto por programas, contención del gasto corriente e inversión plurianual",
+   "tituloFrase": "Presupuesto por programas, contención del gasto corriente e inversión plurianual",
+   "texto": "Aplicar Planes de Acción Municipal con presupuestación por programas y control de gestión, garantizar financiación adecuada junto a toda cesión de competencias, programar inversiones plurianuales generadoras de empleo, controlar contrataciones y racionalizar el gasto corriente.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 5,
+   "seccion": "5.2",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Ingresos locales: simplificación tributaria, lucha contra el fraude y equidad fiscal",
+   "tituloFrase": "Ingresos locales: simplificación tributaria, lucha contra el fraude y equidad fiscal",
+   "texto": "Aprobar la Ley de Financiación de los Entes Locales para aumentar la capacidad financiera municipal, unificar instrumentos de cobro simplificando figuras impositivas y combatir el fraude y la evasión fiscal sin subir la presión fiscal al contribuyente cumplidor.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

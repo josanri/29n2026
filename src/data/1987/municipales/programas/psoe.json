@@ -1,0 +1,637 @@
+{
+ "id": "psoe",
+ "partido": "Partido Socialista Obrero Español",
+ "siglas": "PSOE",
+ "color": "#e30613",
+ "colorClaro": "#f7b4b8",
+ "vacio": false,
+ "programa": "Manifiesto Municipal. Por las cosas bien hechas",
+ "subtitulo": "Manifiesto municipal del PSOE para las elecciones del 10 de junio de 1987",
+ "elecciones": "Elecciones municipales · 10 de junio de 1987",
+ "pdf": "/programas/psoe-programa-10j-1987.pdf",
+ "fuentePdf": "https://www.jse.org/wp-content/uploads/2017/02/municipales_1987.pdf",
+ "paginas": 17,
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "observaciones": [
+  "El documento original es un folleto impreso escaneado sin capa de texto (17 páginas PDF, con portada, sumario, diez capítulos y contraportada), conservado en el archivo de Juventudes Socialistas de España.",
+  "Las medidas transcriben los compromisos programáticos de los diez capítulos del Sumario (I a X), remitiendo cada una a su página exacta en el PDF."
+ ],
+ "notaMetodo": "Lectura íntegra del Manifiesto Municipal escaneado ({pdf}). Recoge en {n} propuestas los diez capítulos del programa de 1987.",
+ "presentacion": {
+  "titulo": "I. Por la profundización de la democracia",
+  "texto": "Cuando concluyen los primeros ocho años de funcionamiento democrático de los municipios, los socialistas seguimos reafirmándonos en el valor de la institución municipal como la más próxima, la más dinámica y la más participativa.\n\nLa etapa 1979-1983, inaugurada la democracia municipal, supuso un gran esfuerzo para los socialistas. El período 1983-1987 supuso la consolidación de los proyectos anteriores y sentó las bases legislativas de la futura Administración Local. En definitiva se han mejorado las condiciones que permiten al ciudadano el desarrollo de sus actividades profesionales y el disfrute de su tiempo libre, con una mayor calidad de vida."
+ },
+ "cifras": [
+  {
+   "valor": "1992",
+   "unidad": "Juegos Olímpicos",
+   "texto": "Compromiso municipal con el deporte base ante los Juegos Olímpicos de Barcelona 1992",
+   "contexto": "1992",
+   "medida": 21
+  }
+ ],
+ "plazos": [],
+ "ordenPlazos": [],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Profundización de la democracia y cooperación entre administraciones",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 3
+  },
+  {
+   "id": 2,
+   "titulo": "Los municipios y las provincias en la política nacional",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 4
+  },
+  {
+   "id": 3,
+   "titulo": "Corporaciones locales incentivadoras de empleo y riqueza",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 4,
+   "titulo": "Urbanismo, transportes y vivienda",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 6
+  },
+  {
+   "id": 5,
+   "titulo": "Participación, servicios sociales, cultura, medio ambiente, salud y consumo",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 8
+  },
+  {
+   "id": 6,
+   "titulo": "Seguridad ciudadana, protección civil, mujer, juventud y deporte para el 92",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 13
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Democracia local y cooperación interadministrativa",
+   "tituloFrase": "Democracia local y cooperación interadministrativa",
+   "intro": "",
+   "pagina": 3,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Autonomía local, financiación, concertación y eficacia administrativa",
+   "tituloFrase": "Autonomía local, financiación, concertación y eficacia administrativa",
+   "intro": "",
+   "pagina": 4,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Fomento económico y políticas locales de empleo",
+   "tituloFrase": "Fomento económico y políticas locales de empleo",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Planificación urbana armónica",
+   "tituloFrase": "Planificación urbana armónica",
+   "intro": "",
+   "pagina": 6,
+   "subapartados": []
+  },
+  {
+   "id": "4.2",
+   "bloque": 4,
+   "titulo": "Mejores transportes y circulación",
+   "tituloFrase": "Mejores transportes y circulación",
+   "intro": "",
+   "pagina": 7,
+   "subapartados": []
+  },
+  {
+   "id": "4.3",
+   "bloque": 4,
+   "titulo": "La vivienda",
+   "tituloFrase": "La vivienda",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Información, participación ciudadana y servicios sociales",
+   "tituloFrase": "Información, participación ciudadana y servicios sociales",
+   "intro": "",
+   "pagina": 8,
+   "subapartados": []
+  },
+  {
+   "id": "5.2",
+   "bloque": 5,
+   "titulo": "Servicios culturales y educativos",
+   "tituloFrase": "Servicios culturales y educativos",
+   "intro": "",
+   "pagina": 10,
+   "subapartados": []
+  },
+  {
+   "id": "5.3",
+   "bloque": 5,
+   "titulo": "Medio ambiente, salud pública y consumo",
+   "tituloFrase": "Medio ambiente, salud pública y consumo",
+   "intro": "",
+   "pagina": 11,
+   "subapartados": []
+  },
+  {
+   "id": "6.1",
+   "bloque": 6,
+   "titulo": "Ciudades seguras y protección civil",
+   "tituloFrase": "Ciudades seguras y protección civil",
+   "intro": "",
+   "pagina": 13,
+   "subapartados": []
+  },
+  {
+   "id": "6.2",
+   "bloque": 6,
+   "titulo": "La mujer y la juventud",
+   "tituloFrase": "La mujer y la juventud",
+   "intro": "",
+   "pagina": 14,
+   "subapartados": []
+  },
+  {
+   "id": "6.3",
+   "bloque": 6,
+   "titulo": "Deporte para el 92",
+   "tituloFrase": "Deporte para el 92",
+   "intro": "",
+   "pagina": 16,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 3,
+   "subapartado": null,
+   "titulo": "Normas supramunicipales, gestión participativa y racionalización del gasto",
+   "tituloFrase": "Normas supramunicipales, gestión participativa y racionalización del gasto",
+   "texto": "Configurar normas supramunicipales basadas en coordinación, cooperación y solidaridad, mantener una gestión participativa ajustada a cada pueblo, concertar programas entre administraciones y racionalizar el gasto y la gestión administrativa.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Diputaciones al servicio de los municipios y nueva Ley de Haciendas Locales",
+   "tituloFrase": "Diputaciones al servicio de los municipios y nueva Ley de Haciendas Locales",
+   "texto": "Orientar las diputaciones y cabildos a gestionar planes de obras y servicios garantizando los mínimos municipales, y aprobar una Ley de Haciendas Locales que reduzca tributos, homogeneíce la contabilidad, facilite la fiscalización y garantice la suficiencia financiera mediante tributos propios y transferencias.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos",
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 4,
+   "subapartado": null,
+   "titulo": "Agencias de desarrollo, papel económico local y concertación supramunicipal",
+   "tituloFrase": "Agencias de desarrollo, papel económico local y concertación supramunicipal",
+   "texto": "Impulsar la participación del municipio en la economía local y regional para crear empleo e innovación tecnológica, convertir las corporaciones en centros de información de proyectos territoriales evaluando su rentabilidad social y reforzar la FEMP.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Planificación plurianual, presupuesto por programas y ventanilla única",
+   "tituloFrase": "Planificación plurianual, presupuesto por programas y ventanilla única",
+   "texto": "Aplicar programas plurianuales de gasto e inversión, aprobar presupuestos por programas con evaluación de resultados por gestor y agilizar la relación con la ciudadanía mediante Ventanilla Única, mecanización y descentralización.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "organizacion",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Programas de fomento del empleo, Plan FIP, escuelas-taller y agencias de desarrollo",
+   "tituloFrase": "Programas de fomento del empleo, Plan FIP, escuelas-taller y agencias de desarrollo",
+   "texto": "Apoyar programas locales de fomento económico y empleo coordinados entre municipios, ampliar el plazo de las ayudas, reforzar la participación local en el Plan FIP, Escuelas-Taller, A.D.L. y convenios del INEM, flexibilizar las agencias de desarrollo y potenciar el autoempleo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Planeamiento ágil, remodelación de áreas degradadas y centros históricos",
+   "tituloFrase": "Planeamiento ágil, remodelación de áreas degradadas y centros históricos",
+   "texto": "Mantener un modelo de planeamiento ágil frente a la especulación que sustente la inversión privada controlada, regular nuevas fórmulas de cirugía y rehabilitación urbana en áreas degradadas, recuperar centros históricos y proteger el medio natural.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 7,
+   "subapartado": null,
+   "titulo": "Circunvalaciones, transporte comarcal, aparcamientos y peatonalización",
+   "tituloFrase": "Circunvalaciones, transporte comarcal, aparcamientos y peatonalización",
+   "texto": "Adecuar el parque móvil a baremos de la CEE; en municipios pequeños y medios construir circunvalaciones e impulsar el transporte interurbano; y en grandes ciudades mejorar estaciones de autobuses, construir aparcamientos para residentes con limitación horaria a no residentes y peatonalizar zonas históricas.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 4,
+   "seccion": "4.2",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Potenciación del ferrocarril de cercanías e intercambiadores metropolitanos",
+   "tituloFrase": "Potenciación del ferrocarril de cercanías e intercambiadores metropolitanos",
+   "texto": "En áreas metropolitanas, potenciar el ferrocarril como eje del tráfico de cercanías cuidando su integración urbana y localizar intercambiadores de transporte junto a aparcamientos disuasorios en municipios principales.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 4,
+   "seccion": "4.3",
+   "pagina": 8,
+   "subapartado": null,
+   "titulo": "Vivienda pública, entes gestores de suelo, parque en alquiler y derecho de superficie",
+   "tituloFrase": "Vivienda pública, entes gestores de suelo, parque en alquiler y derecho de superficie",
+   "texto": "Desarrollar promoción pública de viviendas para rentas bajas, crear entes gestores de suelo mancomunados contra la especulación, mantener oficinas de rehabilitación, ampliar el parque municipal de alquiler, controlar la ocupación de viviendas sociales y ceder derechos de superficie para abaratar el suelo.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Puertas abiertas, apoyo a asociaciones sin tutela y reglamentos de participación",
+   "tituloFrase": "Puertas abiertas, apoyo a asociaciones sin tutela y reglamentos de participación",
+   "texto": "Ampliar la información vecinal con política de puertas abiertas y trámites ágiles, apoyar materialmente al movimiento asociativo respetando su independencia, aprobar reglamentos de participación en colegios y centros de salud y mantener contacto permanente con asociaciones y sindicatos.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 9,
+   "subapartado": null,
+   "titulo": "Consolidación del sistema público de servicios sociales y atención a colectivos vulnerables",
+   "tituloFrase": "Consolidación del sistema público de servicios sociales y atención a colectivos vulnerables",
+   "texto": "Integrar y optimizar recursos públicos y no lucrativos en los servicios sociales locales, con atención especializada a familias en conflicto, tercera edad, drogodependientes, transeúntes, minorías étnicas, emergencias sociales y personas con discapacidad.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "familias",
+    "discapacidad"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 5,
+   "seccion": "5.2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Red cultural pública, Universidades Populares y gestión conjunta con asociaciones",
+   "tituloFrase": "Red cultural pública, Universidades Populares y gestión conjunta con asociaciones",
+   "texto": "Consolidar bibliotecas, museos, auditorios y recintos deportivos, orientar las Universidades Populares a la formación ocupacional de jóvenes en patrimonio, naturaleza, turismo, informática y artesanía, y planificar espacios culturales junto a organizaciones sociales.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 5,
+   "seccion": "5.2",
+   "pagina": 10,
+   "subapartado": null,
+   "titulo": "Escuelas infantiles (<3 años), apertura de colegios, consejos escolares y educación de adultos",
+   "tituloFrase": "Escuelas infantiles (<3 años), apertura de colegios, consejos escolares y educación de adultos",
+   "texto": "Promover escuelas infantiles y casas de niños para menores de 3 años, colaborar en la escolarización y matriculación, abrir los centros escolares fuera del horario lectivo, impulsar consejos escolares municipales, actividades extraescolares y centros de educación de adultos con enfoque en alfabetización de mujeres.",
+   "oculta": false,
+   "categoria": "educacion",
+   "colectivos": [
+    "infancia",
+    "mujeres"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 5,
+   "seccion": "5.3",
+   "pagina": 12,
+   "subapartado": null,
+   "titulo": "Erradicación de vertidos, depuración, calidad del aire, ordenanzas de ruido y educación ambiental",
+   "tituloFrase": "Erradicación de vertidos, depuración, calidad del aire, ordenanzas de ruido y educación ambiental",
+   "texto": "Erradicar vertidos incontrolados y sensibilizar en limpieza, construir depuradoras para reutilización del agua y controlar vertidos, inventariar focos contaminantes y fomentar combustibles limpios, aprobar ordenanzas acústicas y exigir aislamiento, proteger ecosistemas y coordinar acciones ambientales vía FEMP.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 5,
+   "seccion": "5.3",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Salud pública mancomunada: agua, residuos peligrosos, inspección y prevención",
+   "tituloFrase": "Salud pública mancomunada: agua, residuos peligrosos, inspección y prevención",
+   "texto": "Fomentar agrupaciones mancomunadas de servicios sanitarios con apoyo provincial y garantizar el suministro y calidad del agua, tratamiento de residuos peligrosos, control sanitario de viviendas y locales públicos, atención veterinaria y prevención de enfermedades contagiosas.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 5,
+   "seccion": "5.3",
+   "pagina": 13,
+   "subapartado": null,
+   "titulo": "Consolidación de las OMIC, inspección de productos y Consejos Sectoriales de Consumo",
+   "tituloFrase": "Consolidación de las OMIC, inspección de productos y Consejos Sectoriales de Consumo",
+   "texto": "Crear o consolidar Oficinas Municipales de Información al Consumidor (OMIC), asesorar y formar consumidores, inspeccionar la calidad de productos en venta, colaborar con vendedores y constituir Consejos Sectoriales de Consumo.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 6,
+   "seccion": "6.1",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Juntas Locales de Seguridad, prevención social y ampliación de policías locales",
+   "tituloFrase": "Juntas Locales de Seguridad, prevención social y ampliación de policías locales",
+   "texto": "Afrontar la inseguridad combinando programas preventivos y sociales concertados con planes policiales específicos, institucionalizar las Juntas Locales de Seguridad y ampliar los medios y recursos de las policías locales.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 6,
+   "seccion": "6.1",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Planes municipales de protección civil y redes de voluntariado",
+   "tituloFrase": "Planes municipales de protección civil y redes de voluntariado",
+   "texto": "Implantar planes municipales de protección civil en coordinación con el resto de administraciones y potenciar asociaciones de voluntarios encuadradas en las redes provinciales, autonómicas y estatales.",
+   "oculta": false,
+   "categoria": "emergencias",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 6,
+   "seccion": "6.2",
+   "pagina": 14,
+   "subapartado": null,
+   "titulo": "Consolidar Concejalías de la Mujer y Planes Municipales para la Igualdad",
+   "tituloFrase": "Consolidar Concejalías de la Mujer y Planes Municipales para la Igualdad",
+   "texto": "Consolidar las Concejalías de la Mujer, elaborar Planes Municipales para la Igualdad entre hombres y mujeres en salud, educación, trabajo, cultura, urbanismo y servicios sociales, combatir la discriminación laboral y mantener programas contra la marginación.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres",
+    "pacientes"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 6,
+   "seccion": "6.2",
+   "pagina": 15,
+   "subapartado": null,
+   "titulo": "Proyectos Jóvenes integrales: empleo joven, dinamización escolar, casas y medio rural",
+   "tituloFrase": "Proyectos Jóvenes integrales: empleo joven, dinamización escolar, casas y medio rural",
+   "texto": "Lanzar «Proyectos Jóvenes» integrales sobre información juvenil, fomento del empleo y economía social, actividades extraescolares y talleres ocupacionales, espacios socioculturales, prevención de drogodependencias, asociacionismo y acceso de la juventud rural a los servicios públicos.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "infancia",
+    "jovenes",
+    "rural"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 6,
+   "seccion": "6.3",
+   "pagina": 16,
+   "subapartado": null,
+   "titulo": "Deporte popular para los Juegos de Barcelona 1992 y mejora de instalaciones",
+   "tituloFrase": "Deporte popular para los Juegos de Barcelona 1992 y mejora de instalaciones",
+   "texto": "Cooperar con Diputaciones y Comunidades Autónomas para planificar y mantener equipamientos deportivos, impulsar el deporte base de cara a Barcelona 92, fomentar la participación de asociaciones deportivas y racionalizar los usos municipales.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [
+    "autonomos"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [
+    "1992"
+   ],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

@@ -1,0 +1,375 @@
+{
+ "id": "psc",
+ "partido": "Partit dels Socialistes de Catalunya",
+ "siglas": "PSC",
+ "comunidad": "Cataluña",
+ "color": "#e30613",
+ "colorClaro": "#f7b4b8",
+ "vacio": false,
+ "programa": "El socialisme sí que té solucions",
+ "subtitulo": "Manifest electoral del PSC-PSOE per a les eleccions generals de l'1 de març de 1979",
+ "elecciones": "Elecciones generales · 1 de marzo de 1979",
+ "pdf": "/programas/psc-programa-1m-1979.pdf",
+ "fuentePdf": "https://www.socialistes.cat/wp-content/uploads/2022/03/1979_manifest_electoral_eleccions_generals_espanya_1979_cat.pdf",
+ "paginas": 8,
+ "unidadMedida": "propuesta",
+ "unidadMedidas": "propuestas",
+ "observaciones": [
+  "Folleto oficial de 8 páginas del archivo histórico del PSC en catalán con capa de texto.",
+  "Además del balance parlamentario (1977–1979) y del proceso estatutario y de unidad socialista, el manifiesto concreta las líneas de solución frente al paro, la inflación, la seguridad ciudadana, el desarrollo constitucional y los servicios públicos; la contraportada incluye la candidatura de Nova Entesa al Senado."
+ ],
+ "notaMetodo": "Extracción de los ejes programáticos de los apartados «Els nostres problemes d'avui» y «El socialisme sí que té solucions» del manifiesto de 8 páginas del PSC-PSOE (pp. 5–6 del PDF), resumidos en castellano.",
+ "presentacion": {
+  "titulo": "Manifest electoral: El socialisme sí que té solucions",
+  "texto": "El Partit dels Socialistes de Catalunya (PSC-PSOE) presenta el balance de la legislatura constituyente —Ley de Amnistía, restablecimiento provisional de la Generalitat, Constitución de 1978, proyecto de Estatut d'Autonomia y unificación socialista— y expone sus propuestas para combatir el paro, controlar los precios, reformar la fiscalidad y la policía y desarrollar las autonomías y los derechos civiles y laborales."
+ },
+ "cifras": [],
+ "plazos": [],
+ "ordenPlazos": [],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Economía, empleo, precios y fiscalidad",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  },
+  {
+   "id": 2,
+   "titulo": "Autonomía, derechos, seguridad y bienestar social",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 5
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Soluciones para la crisis, el empleo y la inflación",
+   "tituloFrase": "Soluciones para la crisis, el empleo y la inflación",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Desarrollo constitucional, seguridad y servicios públicos",
+   "tituloFrase": "Desarrollo constitucional, seguridad y servicios públicos",
+   "intro": "",
+   "pagina": 5,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Creación de ocupación y redistribución de la riqueza frente a la crisis",
+   "tituloFrase": "Creación de ocupación y redistribución de la riqueza frente a la crisis",
+   "texto": "Alcanzar un ritmo equilibrado de crecimiento económico que reabsorba el paro y permita la redistribución de la riqueza mediante la planificación económica y el reforzamiento del sector público.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "plan",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Inversiones públicas selectivas e incentivos a la inversión privada",
+   "tituloFrase": "Inversiones públicas selectivas e incentivos a la inversión privada",
+   "texto": "Programa de inversiones públicas selectivas destinadas a crear empleo junto con incentivos para reactivar la inversión privada.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Reducción de horas extras, pluriempleo y escolarización prolongada contra el paro juvenil",
+   "tituloFrase": "Reducción de horas extras, pluriempleo y escolarización prolongada contra el paro juvenil",
+   "texto": "Reducir el pluriempleo y las horas extraordinarias y prolongar la escolarización para disminuir el paro juvenil.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Plan de jubilaciones anticipadas y rebaja de cotizaciones a la contratación",
+   "tituloFrase": "Plan de jubilaciones anticipadas y rebaja de cotizaciones a la contratación",
+   "texto": "Plan de jubilaciones anticipadas en condiciones no inferiores a la normal, revisión de las cargas de la Seguridad Social sobre las empresas para no frenar la contratación y garantía del subsidio de paro para todo trabajador sin empleo.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "mayores",
+    "empresas"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Control de precios básicos, apoyo a pymes y cooperativas de consumo",
+   "tituloFrase": "Control de precios básicos, apoyo a pymes y cooperativas de consumo",
+   "texto": "Controlar los precios de sectores básicos y productos de consumo popular, dar apoyo técnico y financiero a la pequeña y mediana empresa, fomentar las cooperativas de consumo y controlar monopolios y servicios públicos.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "autonomos",
+    "empresas"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Política fiscal progresiva que alivie el consumo y grave rentas altas",
+   "tituloFrase": "Política fiscal progresiva que alivie el consumo y grave rentas altas",
+   "texto": "Aplicar una política fiscal progresiva que reduzca los impuestos sobre los bienes de consumo generalizados y aumente los que recaen sobre rentas elevadas y beneficios especulativos.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Democratización de las Cajas de Ahorros y organismo de defensa del consumidor",
+   "tituloFrase": "Democratización de las Cajas de Ahorros y organismo de defensa del consumidor",
+   "texto": "Estimular la gestión representativa y democrática de los órganos de gobierno de las Cajas de Ahorros y crear un organismo de información y formación con participación directa de los consumidores.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Aprobación del Estatut d'Autonomia de Catalunya y desarrollo autonómico",
+   "tituloFrase": "Aprobación del Estatut d'Autonomia de Catalunya y desarrollo autonómico",
+   "texto": "Aprobar los Estatutos de Autonomía presentados en el Congreso —en primera fase los de Cataluña y Euskadi— y desarrollar las previsiones autonómicas de la Constitución con finanzas suficientes y solidarias.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [
+    "Cataluña",
+    "Euskadi"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Leyes orgánicas de derechos básicos, Defensor del Pueblo y Tribunal Constitucional",
+   "tituloFrase": "Leyes orgánicas de derechos básicos, Defensor del Pueblo y Tribunal Constitucional",
+   "texto": "Desarrollar las leyes orgánicas sobre derechos y libertades básicas y poner en marcha instituciones democráticas como el Defensor del Pueblo y el Tribunal Constitucional.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Estatuto del Trabajador, acción sindical, huelga y negociación colectiva",
+   "tituloFrase": "Estatuto del Trabajador, acción sindical, huelga y negociación colectiva",
+   "texto": "Regular mediante ley las relaciones laborales, la acción sindical en la empresa, el derecho de huelga, la negociación colectiva y la aprobación del Estatuto del Trabajador y devolución del patrimonio sindical.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 5,
+   "subapartado": null,
+   "titulo": "Reforma del Código Civil y del Código Penal",
+   "tituloFrase": "Reforma del Código Civil y del Código Penal",
+   "texto": "Reformar el Código Civil (mayoría de edad, igualdad de sexos, matrimonio y divorcio) y las leyes penales (peligrosidad social, derechos de los detenidos, delitos y penas).",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [
+    "mujeres",
+    "familias"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Reforma policial democrática y adaptación a la estructura autonómica",
+   "tituloFrase": "Reforma policial democrática y adaptación a la estructura autonómica",
+   "texto": "Afrontar la seguridad ciudadana atacando la marginación social y mediante una reforma policial basada en democracia, profesionalidad, eficacia, respeto a los derechos ciudadanos y de los policías, y adecuación al Estado autonómico.",
+   "oculta": false,
+   "categoria": "seguridad",
+   "colectivos": [
+    "agentes"
+   ],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Nueva Ley de Bases del Régimen Local y reforma profunda del Estado",
+   "tituloFrase": "Nueva Ley de Bases del Régimen Local y reforma profunda del Estado",
+   "texto": "Sustituir la legislación laboral franquista vigente, aprobar una nueva Ley de Bases del Régimen Local y acometer las reformas necesarias para democratizar en profundidad el aparato del Estado.",
+   "oculta": false,
+   "categoria": "administracion",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 6,
+   "subapartado": null,
+   "titulo": "Soluciones en enseñanza, cultura, sanidad, vivienda, juventud y agricultura",
+   "tituloFrase": "Soluciones en enseñanza, cultura, sanidad, vivienda, juventud y agricultura",
+   "texto": "Impulsar respuestas socialistas a los déficits escolares, la cultura, la sanidad pública, la vivienda, la juventud y la crisis del sector agrario.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "jovenes",
+    "rural"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}

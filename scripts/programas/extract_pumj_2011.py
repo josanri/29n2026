@@ -316,7 +316,7 @@ def main():
         'subtitulo': 'Programa electoral de Por Un Mundo Más Justo para las elecciones generales del 20 de noviembre de 2011',
         'elecciones': 'Elecciones generales · 20 de noviembre de 2011',
         'pdf': f'/programas/{args.pdf.name}',
-        'fuentePdf': 'https://web.archive.org/web/20111202161514/http://www.porunmundomasjusto.com:80/es/elecciones-2011-elecciones-generales/programa-noviembre-2011',
+        'fuentePdf': 'https://www.mjgestion.org/web/assets/uploader/docs_eventos/DcNHKYeZ5Ugh.pdf',
         'fuenteNoOficial': False,
         'paginas': page_count,
         'fechaPdf': '2011-11-07',

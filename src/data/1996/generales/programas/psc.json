@@ -1,0 +1,699 @@
+{
+ "id": "psc",
+ "partido": "Partit dels Socialistes de Catalunya",
+ "siglas": "PSC",
+ "comunidad": "Cataluña",
+ "color": "#e30613",
+ "colorClaro": "#f7b4b8",
+ "vacio": false,
+ "programa": "El programa més positiu",
+ "subtitulo": "Manifest electoral del PSC-PSOE per a les eleccions generals del 3 de març de 1996",
+ "elecciones": "Elecciones generales · 3 de marzo de 1996",
+ "pdf": "/programas/psc-programa-3m-1996.pdf",
+ "fuentePdf": "https://www.socialistes.cat/wp-content/uploads/2022/03/1996_manifest_generals_1996.pdf",
+ "paginas": 28,
+ "unidadMedida": "medida",
+ "unidadMedidas": "medidas",
+ "observaciones": [
+  "Manifiesto electoral del PSC-PSOE para las generales de 1996, prologado por Narcís Serra (p. 3–4).",
+  "El archivo original de 17 páginas contenía 11 pliegos dobles interiores; el PDF publicado los divide en 28 páginas verticales en orden de lectura e incorpora capa de texto OCR."
+ ],
+ "notaMetodo": "Extracción de los compromisos programáticos de los cinco pilares del bloque «Un nou cicle de reformes. Els reptes principals» (pp. 18–27 del PDF dividido, pp. 19–28 impresas), resumidos en castellano.",
+ "presentacion": {
+  "titulo": "Manifest Electoral Generals '96 — El programa més positiu",
+  "texto": "Presentado por Narcís Serra, el manifiesto repasa las transformaciones de 1982–1995 y la legislatura de 1993, y propone un nuevo ciclo de reformas centrado en el empleo, el Pacto de Toledo y el Estado del Bienestar, medio millón de viviendas, la entrada en la moneda única europea en 1999, la reforma electoral y un horizonte federal para España."
+ },
+ "cifras": [
+  {
+   "valor": "500.000",
+   "unidad": "viviendas",
+   "texto": "Viviendas protegidas, en alquiler y rehabilitadas impulsadas entre 1996 y 1999",
+   "contexto": "mig milió de vivendes",
+   "medida": 11
+  },
+  {
+   "valor": "1997",
+   "unidad": "año",
+   "texto": "Cumplimiento de los criterios de convergencia de Maastricht",
+   "contexto": "l'any 1997",
+   "medida": 12
+  },
+  {
+   "valor": "1999",
+   "unidad": "año",
+   "texto": "Acceso desde el primer momento a la Unión Económica y Monetaria",
+   "contexto": "el 1999",
+   "medida": 12
+  }
+ ],
+ "plazos": [
+  {
+   "plazo": "1996-1999",
+   "texto": "Impulso de medio millón de viviendas entre 1996 y 1999",
+   "medida": 11
+  },
+  {
+   "plazo": "1997-1999",
+   "texto": "Convergencia en 1997 e ingreso en la moneda única europea en 1999",
+   "medida": 12
+  }
+ ],
+ "ordenPlazos": [
+  "1996-1999",
+  "1997-1999"
+ ],
+ "verbos": [],
+ "bloques": [
+  {
+   "id": 1,
+   "titulo": "Crear ocupació, la primera prioritat",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 18
+  },
+  {
+   "id": 2,
+   "titulo": "Mantenir l'Estat de Benestar. Avançar en la igualtat",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 19
+  },
+  {
+   "id": 3,
+   "titulo": "Un nou impuls de modernització. Assolir la UEM",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 23
+  },
+  {
+   "id": 4,
+   "titulo": "Revitalitzar la democràcia",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 25
+  },
+  {
+   "id": 5,
+   "titulo": "Defensar la pluralitat: Catalunya i Espanya",
+   "lema": "",
+   "cita": "",
+   "intro": "",
+   "pagina": 26
+  }
+ ],
+ "secciones": [
+  {
+   "id": "1.1",
+   "bloque": 1,
+   "titulo": "Ocupació i relacions laborals",
+   "tituloFrase": "Ocupació i relacions laborals",
+   "intro": "",
+   "pagina": 18,
+   "subapartados": []
+  },
+  {
+   "id": "2.1",
+   "bloque": 2,
+   "titulo": "Pensions, salut, educació, joves, dones, família, immigració, cultura i vivenda",
+   "tituloFrase": "Estat de Benestar i igualtat",
+   "intro": "",
+   "pagina": 19,
+   "subapartados": []
+  },
+  {
+   "id": "3.1",
+   "bloque": 3,
+   "titulo": "Unió Econòmica i Monetària, pimes, fiscalitat, infraestructures i medi ambient",
+   "tituloFrase": "Modernització i UEM",
+   "intro": "",
+   "pagina": 23,
+   "subapartados": []
+  },
+  {
+   "id": "4.1",
+   "bloque": 4,
+   "titulo": "Reforma electoral, partits i institucions",
+   "tituloFrase": "Revitalitzar la democràcia",
+   "intro": "",
+   "pagina": 25,
+   "subapartados": []
+  },
+  {
+   "id": "5.1",
+   "bloque": 5,
+   "titulo": "Pluralitat, autogovern, Pacte Local i Estat federal",
+   "tituloFrase": "Defensar la pluralitat",
+   "intro": "",
+   "pagina": 26,
+   "subapartados": []
+  }
+ ],
+ "medidas": [
+  {
+   "n": 1,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Crecimiento económico sostenible y prioridad absoluta al empleo",
+   "tituloFrase": "Crecimiento económico sostenible y prioridad absoluta al empleo",
+   "texto": "Situar la política de ocupación en el núcleo de las estrategias macroeconómicas y las mejoras de competitividad como principal instrumento contra las desigualdades.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 2,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 18,
+   "subapartado": null,
+   "titulo": "Reorganización y reparto del tiempo de trabajo y formación permanente",
+   "tituloFrase": "Reorganización y reparto del tiempo de trabajo y formación permanente",
+   "texto": "Redistribuir oportunidades laborales mediante nuevas formas de organización y reparto del tiempo de trabajo, fomentar actividades sociales, facilitar iniciativas empresariales, reforzar la formación permanente y combatir el paro de larga duración y la discriminación de jóvenes y mujeres.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes",
+    "mujeres",
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 3,
+   "bloque": 1,
+   "seccion": "1.1",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Negociación colectiva, participación obrera y rechazo a la desregulación",
+   "tituloFrase": "Negociación colectiva, participación obrera y rechazo a la desregulación",
+   "texto": "Fortalecer la negociación colectiva ligando salarios a productividad frente a la individualización de relaciones laborales, avanzar en la participación de los trabajadores en las decisiones empresariales, apoyar la economía social y desarrollar la salud laboral.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 4,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 19,
+   "subapartado": null,
+   "titulo": "Garantía financiera de las pensiones públicas y Pacto de Toledo",
+   "tituloFrase": "Garantía financiera de las pensiones públicas y Pacto de Toledo",
+   "texto": "Aplicar las reformas del Pacto de Toledo para asegurar la solvencia y equidad de las pensiones públicas, incentivando la cotización por salarios reales y adecuando prestaciones a aportaciones.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mayores"
+   ],
+   "palancas": [
+    "ley",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 5,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Defensa de la sanidad y educación públicas frente a la privatización",
+   "tituloFrase": "Defensa de la sanidad y educación públicas frente a la privatización",
+   "texto": "Garantizar la igualdad de oportunidades en salud y educación con independencia del nivel de renta, dando un nuevo impulso a la salud pública y consolidando el Sistema Nacional de Salud.",
+   "oculta": false,
+   "categoria": "sanidad",
+   "colectivos": [
+    "pacientes"
+   ],
+   "palancas": [
+    "gasto",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 6,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 20,
+   "subapartado": null,
+   "titulo": "Gran Plan para los Jóvenes interadministrativo",
+   "tituloFrase": "Gran Plan para los Jóvenes interadministrativo",
+   "texto": "Aprobar un gran Plan para los Jóvenes que coordine educación, empleo, vivienda, participación ciudadana, defensa y voluntariado para facilitar su emancipación.",
+   "oculta": false,
+   "categoria": "empleo",
+   "colectivos": [
+    "jovenes"
+   ],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 7,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Paridad política y laboral y reparto equitativo de cargas familiares",
+   "tituloFrase": "Paridad política y laboral y reparto equitativo de cargas familiares",
+   "texto": "Impulsar la presencia paritaria de mujeres en el trabajo y las responsabilidades políticas mediante medidas de empleo, educación y servicios sociales y un reparto equitativo de las cargas familiares.",
+   "oculta": false,
+   "categoria": "social",
+   "colectivos": [
+    "mujeres",
+    "familias"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 8,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 21,
+   "subapartado": null,
+   "titulo": "Apoyo a la familia, ampliación del permiso de maternidad y fiscalidad",
+   "tituloFrase": "Apoyo a la familia, ampliación del permiso de maternidad y fiscalidad",
+   "texto": "Fomentar la reflexión y el apoyo ante la baja natalidad, respetar los nuevos tipos de familia, ampliar el permiso de maternidad remunerado, flexibilizar horarios y apoyar cargas familiares mediante política fiscal.",
+   "oculta": false,
+   "categoria": "familia",
+   "colectivos": [
+    "familias",
+    "mujeres",
+    "jovenes"
+   ],
+   "palancas": [
+    "impuestos",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 9,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Integración social, reforma de extranjería y acceso a la nacionalidad",
+   "tituloFrase": "Integración social, reforma de extranjería y acceso a la nacionalidad",
+   "texto": "Combinar el Estado de Bienestar con ONG y voluntariado para mayores, infancia, discapacidad y minorías; profundizar en educación, sanidad y empleo de hijos de inmigrantes modificando la Ley de Extranjería y facilitando la adquisición de nacionalidad.",
+   "oculta": false,
+   "categoria": "inmigracion",
+   "colectivos": [
+    "inmigrantes",
+    "infancia",
+    "mayores",
+    "discapacidad"
+   ],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 10,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Doble capitalidad cultural Madrid–Barcelona y pluralidad lingüística",
+   "tituloFrase": "Doble capitalidad cultural Madrid–Barcelona y pluralidad lingüística",
+   "texto": "Fomentar la participación privada en cultura, el intercambio en las diversas lenguas de España y una política cultural europea basada en la doble capitalidad cultural de Madrid y Barcelona.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Cataluña",
+    "Madrid"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 11,
+   "bloque": 2,
+   "seccion": "2.1",
+   "pagina": 22,
+   "subapartado": null,
+   "titulo": "Construcción y acceso a medio millón de viviendas (1996–1999)",
+   "tituloFrase": "Construcción y acceso a medio millón de viviendas (1996–1999)",
+   "texto": "Impulsar entre 1996 y 1999 la construcción de 500.000 viviendas con ayudas a rentas medias y bajas, promoción del alquiler, acceso a primera vivienda y adquisición y rehabilitación de vivienda usada.",
+   "oculta": false,
+   "categoria": "vivienda",
+   "colectivos": [
+    "familias",
+    "jovenes"
+   ],
+   "palancas": [
+    "gasto",
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "mig milió de vivendes"
+   ],
+   "plazo": "1996-1999",
+   "deroga": null
+  },
+  {
+   "n": 12,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 23,
+   "subapartado": null,
+   "titulo": "Convergencia en 1997 e ingreso en la moneda única en 1999",
+   "tituloFrase": "Convergencia en 1997 e ingreso en la moneda única en 1999",
+   "texto": "Cumplir las condiciones de convergencia de Maastricht en 1997 —reduciendo inflación, déficit público y tipos de interés reales— para incorporarse desde el inicio a la Unión Económica y Monetaria en 1999.",
+   "oculta": false,
+   "categoria": "exterior",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [
+    "l'any 1997",
+    "el 1999"
+   ],
+   "plazo": "1997-1999",
+   "deroga": null
+  },
+  {
+   "n": 13,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Apoyo financiero, innovación e internacionalización de las pymes",
+   "tituloFrase": "Apoyo financiero, innovación e internacionalización de las pymes",
+   "texto": "Desarrollar actuaciones específicas para mejorar la competitividad de las pequeñas y medianas empresas facilitando financiación, acceso al mercado financiero, innovación y exportación.",
+   "oculta": false,
+   "categoria": "innovacion",
+   "colectivos": [
+    "empresas",
+    "autonomos"
+   ],
+   "palancas": [
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 14,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Estado más eficaz, lucha contra el fraude fiscal e impulso fiscal al empleo",
+   "tituloFrase": "Estado más eficaz, lucha contra el fraude fiscal e impulso fiscal al empleo",
+   "texto": "Gastar mejor evitando el despilfarro, reforzar la lucha contra el fraude fiscal, repartir justamente los impuestos directos sin sobrecargar rentas del trabajo ni clases medias y orientar las cargas sociales al empleo.",
+   "oculta": false,
+   "categoria": "fiscalidad",
+   "colectivos": [],
+   "palancas": [
+    "impuestos",
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 15,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Plan Director de Infraestructuras, carreteras y ferrocarril modernizado",
+   "tituloFrase": "Plan Director de Infraestructuras, carreteras y ferrocarril modernizado",
+   "texto": "Alcanzar el nivel medio europeo y reequilibrar territorios mediante el Plan Director de Infraestructuras, ampliando carreteras y modernizando un ferrocarril especializado con cooperación público-privada.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [],
+   "palancas": [
+    "plan",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 16,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 24,
+   "subapartado": null,
+   "titulo": "Extensión universal de las nuevas tecnologías y telecomunicaciones",
+   "tituloFrase": "Extensión universal de las nuevas tecnologías y telecomunicaciones",
+   "texto": "Asegurar que todos los ciudadanos accedan en igualdad de condiciones a las nuevas tecnologías y servicios de telecomunicaciones para mejorar la democracia, la administración y las empresas.",
+   "oculta": false,
+   "categoria": "infraestructuras",
+   "colectivos": [
+    "empresas"
+   ],
+   "palancas": [],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 17,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Política de ciudades y pacto de cooperación entre administraciones",
+   "tituloFrase": "Política de ciudades y pacto de cooperación entre administraciones",
+   "texto": "Fortalecer la autoridad política de los grandes ayuntamientos en seguridad, tráfico, urbanismo y justicia de paz mediante un pacto de cooperación entre administraciones públicas.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 18,
+   "bloque": 3,
+   "seccion": "3.1",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Conservación ambiental y Plan Hidrológico contra la desertificación",
+   "tituloFrase": "Conservación ambiental y Plan Hidrológico contra la desertificación",
+   "texto": "Situar la conservación del medio natural en el centro de la acción política, frenar la desertificación y garantizar el suministro de agua aprovechando recursos y trasvasando donde falte.",
+   "oculta": false,
+   "categoria": "energia",
+   "colectivos": [],
+   "palancas": [
+    "plan"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 19,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 25,
+   "subapartado": null,
+   "titulo": "Reforma consensuada de la legislación electoral",
+   "tituloFrase": "Reforma consensuada de la legislación electoral",
+   "texto": "Mejorar el vínculo entre representantes y representados procediendo, por consenso, a modificar la legislación electoral para conciliar representación proporcional y elección directa.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 20,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 26,
+   "subapartado": null,
+   "titulo": "Nueva Ley de Partidos Políticos y su financiación",
+   "tituloFrase": "Nueva Ley de Partidos Políticos y su financiación",
+   "texto": "Fomentar una nueva relación política basada en el diálogo y la tolerancia y aprobar por consenso una nueva Ley de Partidos Políticos y de su financiación.",
+   "oculta": false,
+   "categoria": "democracia",
+   "colectivos": [],
+   "palancas": [
+    "ley"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 21,
+   "bloque": 4,
+   "seccion": "4.1",
+   "pagina": 26,
+   "subapartado": null,
+   "titulo": "Administración transparente, justicia ágil y Parlamento cercano",
+   "tituloFrase": "Administración transparente, justicia ágil y Parlamento cercano",
+   "texto": "Revitalizar las instituciones con una Administración más eficaz y transparente, una justicia más ágil y moderna y un Parlamento más próximo a los problemas ciudadanos.",
+   "oculta": false,
+   "categoria": "justicia",
+   "colectivos": [],
+   "palancas": [
+    "organizacion"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 22,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 26,
+   "subapartado": null,
+   "titulo": "Protección del pluralismo cultural y las cuatro lenguas de España",
+   "tituloFrase": "Protección del pluralismo cultural y las cuatro lenguas de España",
+   "texto": "Asumir y promover la realidad plural y plurinacional de España con sus cuatro lenguas y culturas como motor de enriquecimiento y convivencia.",
+   "oculta": false,
+   "categoria": "identidad",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "España",
+    "Cataluña"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 23,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 27,
+   "subapartado": null,
+   "titulo": "Mayor autogobierno, corresponsabilidad fiscal y reforma del Senado",
+   "tituloFrase": "Mayor autogobierno, corresponsabilidad fiscal y reforma del Senado",
+   "texto": "Fortalecer el autogobierno de las Comunidades Autónomas, avanzar en la corresponsabilidad fiscal y reformar consensuadamente la Constitución para convertir el Senado en auténtica Cámara de representación territorial.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "ley",
+    "impuestos"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 24,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 27,
+   "subapartado": null,
+   "titulo": "Pacto Local para competencias y recursos municipales",
+   "tituloFrase": "Pacto Local para competencias y recursos municipales",
+   "texto": "Impulsar el papel de las Administraciones Locales mediante un Pacto Local que otorgue a los ayuntamientos más competencias, más recursos y mayor peso político.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [
+    "plan",
+    "gasto"
+   ],
+   "territorios": [],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  },
+  {
+   "n": 25,
+   "bloque": 5,
+   "seccion": "5.1",
+   "pagina": 27,
+   "subapartado": null,
+   "titulo": "Horizonte de Estado federal y papel determinante de Cataluña",
+   "tituloFrase": "Horizonte de Estado federal y papel determinante de Cataluña",
+   "texto": "Avanzar de forma gradual hacia un Estado moderno descentralizado con horizonte federal donde Cataluña mantenga un papel determinante en libertad y unión con los demás pueblos hispánicos.",
+   "oculta": false,
+   "categoria": "territorio",
+   "colectivos": [],
+   "palancas": [],
+   "territorios": [
+    "Cataluña",
+    "España"
+   ],
+   "cifras": [],
+   "plazo": null,
+   "deroga": null
+  }
+ ]
+}
