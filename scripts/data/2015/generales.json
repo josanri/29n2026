@@ -1,51 +1,51 @@
 {
   "erc": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "erc-programa-20d-2015.pdf"
   },
   "bng": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "nos-programa-20d-2015.pdf"
   },
   "pcpe": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "pcpe-programa-20d-2015.pdf"
   },
   "cs": {
-    "script": "programas/extract_cs_2015.py",
+    "script": "programas/extract/2015/generales/extract_cs_2015.py",
     "input": ".cache/2015/fuentes/cs-2015.pdf",
     "noOutputArg": true
   },
   "upyd": {
-    "script": "programas/extract_upyd_2015.py",
+    "script": "programas/extract/2015/generales/extract_upyd_2015.py",
     "pdf": "upyd-mas-espana-20d-2015.pdf"
   },
   "pacma": {
-    "script": "programas/extract_pacma_2015.py",
+    "script": "programas/extract/2015/generales/extract_pacma_2015.py",
     "pdf": "pacma-programa-20d-2015.pdf"
   },
   "p-lib": {
-    "script": "programas/extract_plib.py",
+    "script": "programas/extract/shared/extract_plib.py",
     "pdf": "p-lib-80-propuestas-2015.pdf"
   },
   "vox": {
-    "script": "programas/extract_vox_2015.py",
+    "script": "programas/extract/2015/generales/extract_vox_2015.py",
     "pdf": "vox-tu-voz-en-el-congreso-2015.pdf"
   },
   "iu": {
-    "script": "programas/extract_iu_2015.py",
+    "script": "programas/extract/2015/generales/extract_iu_2015.py",
     "pdf": "iu-cuadernos-unidad-popular-2015.pdf"
   },
   "eaj-pnv": {
-    "script": "programas/extract_pnv_2015.py",
+    "script": "programas/extract/2015/generales/extract_pnv_2015.py",
     "pdf": "pnv-lehenik-euskadi-2015.pdf"
   },
   "recortes-cero": {
-    "script": "programas/extract_recortes_cero_2015.py",
+    "script": "programas/extract/2015/generales/extract_recortes_cero_2015.py",
     "pdf": "recortes-cero-programa-20d-2015.pdf"
   },
   "cc": {
-    "script": "programas/extract_cc_2015.py",
+    "script": "programas/extract/2015/generales/extract_cc_2015.py",
     "pdf": "cc-luchar-por-ti-20d-2015.pdf"
   }
 }

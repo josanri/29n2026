@@ -1,34 +1,34 @@
 {
   "pcte": {
-    "script": "programas/extract_pcte_10n_2019.py",
+    "script": "programas/extract/repeticiones/2019/generales/extract_pcte_10n_2019.py",
     "pdf": "pcte-programa-10n-2019.pdf"
   },
   "ph": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "ph-programa-10n-2019.pdf"
   },
   "eh-bildu": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "eh-bildu-programa-10n-2019.pdf"
   },
   "cc": {
-    "script": "programas/extract_cc_2019n.py",
+    "script": "programas/extract/repeticiones/2019/generales/extract_cc_2019n.py",
     "pdf": "cc-manifiesto-10n-2019.pdf"
   },
   "pum-j": {
-    "script": "programas/extract_pumj_2019.py",
+    "script": "programas/extract/shared/extract_pumj_2019.py",
     "pdf": "pum-j-programa-2019.pdf"
   },
   "bng": {
-    "script": "programas/extract_bng_2019n.py",
+    "script": "programas/extract/repeticiones/2019/generales/extract_bng_2019n.py",
     "pdf": "bng-con-voz-propia-10n-2019.pdf"
   },
   "iu": {
-    "script": "programas/extract_iu_10n_2019.py",
+    "script": "programas/extract/repeticiones/2019/generales/extract_iu_10n_2019.py",
     "pdf": "iu-sintesis-programa-10n-2019.pdf"
   },
   "cup": {
-    "script": "programas/extract_cup_2019n.py",
+    "script": "programas/extract/repeticiones/2019/generales/extract_cup_2019n.py",
     "pdf": "cup-propuesta-intervencion-10n-2019.pdf"
   }
 }

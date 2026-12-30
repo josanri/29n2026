@@ -1,70 +1,70 @@
 {
   "autonomos": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "autonomos-programa-23j-2023.pdf"
   },
   "ph": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "ph-programa-23j-2023.pdf"
   },
   "zamora-si": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "zamora-si-programa-23j-2023.pdf"
   },
   "jaen-merece-mas": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "jaen-merece-mas-programa-23j-2023.pdf"
   },
   "espana-vaciada": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "espana-vaciada-leon-programa-23j-2023.pdf"
   },
   "jxcat": {
-    "script": "programas/extract_junts_2023.py",
+    "script": "programas/extract/2023/generales/extract_junts_2023.py",
     "pdf": "jxcat-per-catalunya-2023.pdf"
   },
   "aragon-existe": {
-    "script": "programas/extract_aragon_existe_2023.py",
+    "script": "programas/extract/2023/generales/extract_aragon_existe_2023.py",
     "pdf": "teruel-existe-programa-23j-2023.pdf"
   },
   "upl": {
-    "script": "programas/extract_upl_2023.py",
+    "script": "programas/extract/2023/generales/extract_upl_2023.py",
     "pdf": "upl-programa-23j-2023.pdf"
   },
   "mundo-mas-justo": {
-    "script": "programas/extract_pumj_2023.py",
+    "script": "programas/extract/2023/generales/extract_pumj_2023.py",
     "pdf": "pumj-programa-23j-2023.pdf"
   },
   "nc-bc": {
-    "script": "programas/extract_nc_2023.py",
+    "script": "programas/extract/2023/generales/extract_nc_2023.py",
     "pdf": "ncbc-programa-23j-2023.pdf"
   },
   "pdecat-espai-ciu": {
-    "script": "programas/extract_pdecat_2023.py",
+    "script": "programas/extract/2023/generales/extract_pdecat_2023.py",
     "pdf": "pdecat-espai-ciu-programa-2023.pdf"
   },
   "pacma": {
-    "script": "programas/extract_pacma_2023.py",
+    "script": "programas/extract/2023/generales/extract_pacma_2023.py",
     "pdf": "pacma-programa-2023.pdf"
   },
   "soria-ya": {
-    "script": "programas/extract_soria_ya_2023.py",
+    "script": "programas/extract/2023/generales/extract_soria_ya_2023.py",
     "cache": "soria-ya-programa-web.html"
   },
   "fe-jons": {
-    "script": "programas/extract_fe_jons_2023.py",
+    "script": "programas/extract/2023/generales/extract_fe_jons_2023.py",
     "pdf": "fe-jons-programa-23j-2023.pdf"
   },
   "pcte": {
-    "script": "programas/extract_pcte_2023.py",
+    "script": "programas/extract/2023/generales/extract_pcte_2023.py",
     "pdf": "pcte-programa-de-lucha-23j-2023.pdf"
   },
   "fo": {
-    "script": "programas/extract_fo_2023.py",
+    "script": "programas/extract/2023/generales/extract_fo_2023.py",
     "pdf": "fo-programa-politico-2023.pdf"
   },
   "por-avila": {
-    "script": "programas/extract_xav_2023.py",
+    "script": "programas/extract/2023/generales/extract_xav_2023.py",
     "pdf": "xav-programa-cortes-generales-2023.pdf"
   }
 }

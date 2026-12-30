@@ -1,26 +1,26 @@
 {
   "pp": {
-    "script": "programas/extract_pp_galicia_2024.py",
+    "script": "programas/extract/2024/autonomicas/galicia/extract_pp_galicia_2024.py",
     "pdf": "pp-galicia-programa-goberno-2024.pdf"
   },
   "sumar": {
-    "script": "programas/extract_sumar_galicia_2024.py",
+    "script": "programas/extract/2024/autonomicas/galicia/extract_sumar_galicia_2024.py",
     "pdf": "sumar-galicia-programa-2024.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psdeg_gal_2024.py",
+    "script": "programas/extract/2024/autonomicas/galicia/extract_psdeg_gal_2024.py",
     "input": ".cache/2024/autonomicas/galicia/psdeg-programa-2024.pdf"
   },
   "bng": {
-    "script": "programas/extract_bng_gal_2024.py",
+    "script": "programas/extract/2024/autonomicas/galicia/extract_bng_gal_2024.py",
     "input": ".cache/2024/autonomicas/galicia/bng-programa-2024.pdf"
   },
   "vox": {
-    "script": "programas/extract_vox_galicia_2024.py",
+    "script": "programas/extract/2024/autonomicas/galicia/extract_vox_galicia_2024.py",
     "pdf": "vox-galicia-a-mejor-2024.pdf"
   },
   "pacma": {
-    "script": "programas/extract_pacma_galicia_2024.py",
+    "script": "programas/extract/2024/autonomicas/galicia/extract_pacma_galicia_2024.py",
     "pdf": "pacma-programa-galicia-2024.pdf"
   }
 }

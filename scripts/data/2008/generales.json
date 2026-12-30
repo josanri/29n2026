@@ -1,42 +1,42 @@
 {
   "pum-j": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "pum-j-programa-9m-2008.pdf"
   },
   "cc": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "cc-programa-9m-2008.pdf"
   },
   "bng": {
-    "script": "programas/extract_bng_historicos.py",
+    "script": "programas/extract/shared/extract_bng_historicos.py",
     "pdf": "bng-contigo-galiza-decide-9m-2008.pdf"
   },
   "iu": {
-    "script": "programas/extract_iu_historicos.py",
+    "script": "programas/extract/shared/extract_iu_historicos.py",
     "pdf": "iu-programa-9m-2008.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "pp-programa-9m-2008.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_2008.py",
+    "script": "programas/extract/2008/generales/extract_psoe_2008.py",
     "pdf": "psoe-programa-9m-2008.pdf"
   },
   "upyd": {
-    "script": "programas/extract_upyd_2008.py",
+    "script": "programas/extract/2008/generales/extract_upyd_2008.py",
     "pdf": "upyd-programa-9m-2008.pdf"
   },
   "cs": {
-    "script": "programas/extract_cs_2008.py",
+    "script": "programas/extract/2008/generales/extract_cs_2008.py",
     "pdf": "cs-programa-9m-2008.pdf"
   },
   "pnv": {
-    "script": "programas/extract_pnv_2008.py",
+    "script": "programas/extract/2008/generales/extract_pnv_2008.py",
     "pdf": "pnv-programa-marco-9m-2008.pdf"
   },
   "ciu": {
-    "script": "programas/extract_ciu_2008.py",
+    "script": "programas/extract/2008/generales/extract_ciu_2008.py",
     "pdf": "ciu-nuestros-compromisos-9m-2008.pdf"
   }
 }

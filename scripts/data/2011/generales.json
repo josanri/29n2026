@@ -1,66 +1,66 @@
 {
   "ph": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "ph-programa-20n-2011.pdf"
   },
   "anticapitalistas": {
-    "script": "programas/extract_programas_extra_2011.py",
+    "script": "programas/extract/2011/generales/extract_programas_extra_2011.py",
     "pdf": "anticapitalistas-programa-20n-2011.pdf"
   },
   "fac": {
-    "script": "programas/extract_programas_extra_2011.py",
+    "script": "programas/extract/2011/generales/extract_programas_extra_2011.py",
     "pdf": "fac-programa-20n-2011.pdf"
   },
   "icv-euia": {
-    "script": "programas/extract_programas_extra_2011.py",
+    "script": "programas/extract/2011/generales/extract_programas_extra_2011.py",
     "pdf": "icv-euia-programa-20n-2011.pdf"
   },
   "pirata-cat": {
-    "script": "programas/extract_programas_extra_2011.py",
+    "script": "programas/extract/2011/generales/extract_programas_extra_2011.py",
     "pdf": "pirata-cat-programa-20n-2011.pdf"
   },
   "iu": {
-    "script": "programas/extract_iu_historicos.py",
+    "script": "programas/extract/shared/extract_iu_historicos.py",
     "pdf": "iu-programa-20n-2011.pdf"
   },
   "pacma": {
-    "script": "programas/extract_pacma_2011.py",
+    "script": "programas/extract/2011/generales/extract_pacma_2011.py",
     "pdf": "pacma-programa-20n-2011.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "pp-programa-20n-2011.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_2011.py",
+    "script": "programas/extract/2011/generales/extract_psoe_2011.py",
     "pdf": "psoe-programa-20n-2011.pdf"
   },
   "upyd": {
-    "script": "programas/extract_upyd_2011.py",
+    "script": "programas/extract/2011/generales/extract_upyd_2011.py",
     "pdf": "upyd-programa-20n-2011.pdf"
   },
   "bng": {
-    "script": "programas/extract_bng_2011.py",
+    "script": "programas/extract/2011/generales/extract_bng_2011.py",
     "pdf": "bng-programa-20n-2011.pdf"
   },
   "ciu": {
-    "script": "programas/extract_ciu_2011.py",
+    "script": "programas/extract/2011/generales/extract_ciu_2011.py",
     "pdf": "ciu-programa-20n-2011.pdf"
   },
   "pnv": {
-    "script": "programas/extract_pnv_2011.py",
+    "script": "programas/extract/2011/generales/extract_pnv_2011.py",
     "pdf": "pnv-euskadi-puede-2011.pdf"
   },
   "pum-j": {
-    "script": "programas/extract_pumj_2011.py",
+    "script": "programas/extract/2011/generales/extract_pumj_2011.py",
     "pdf": "pum-j-programa-20n-2011.pdf"
   },
   "sain": {
-    "script": "programas/extract_sain_2011.py",
+    "script": "programas/extract/2011/generales/extract_sain_2011.py",
     "pdf": "sain-programa-20n-2011.pdf"
   },
   "compromis": {
-    "script": "programas/extract_compromis_equo_2011.py",
+    "script": "programas/extract/2011/generales/extract_compromis_equo_2011.py",
     "pdf": "compromis-equo-programa-20n-2011.pdf"
   }
 }

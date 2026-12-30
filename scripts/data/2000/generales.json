@@ -1,30 +1,30 @@
 {
   "bng": {
-    "script": "programas/extract_bng_historicos.py",
+    "script": "programas/extract/shared/extract_bng_historicos.py",
     "pdf": "bng-programa-12m-2000.pdf"
   },
   "iu": {
-    "script": "programas/extract_iu_historicos.py",
+    "script": "programas/extract/shared/extract_iu_historicos.py",
     "pdf": "iu-programa-12m-2000.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "pp-programa-12m-2000.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_2000.py",
+    "script": "programas/extract/2000/generales/extract_psoe_2000.py",
     "pdf": "psoe-programa-12m-2000.pdf"
   },
   "erc": {
-    "script": "programas/extract_erc_2000.py",
+    "script": "programas/extract/2000/generales/extract_erc_2000.py",
     "pdf": "erc-programa-12m-2000.pdf"
   },
   "pnv": {
-    "script": "programas/extract_pnv_2000.py",
+    "script": "programas/extract/2000/generales/extract_pnv_2000.py",
     "pdf": "pnv-programa-12m-2000.pdf"
   },
   "ciu": {
-    "script": "programas/extract_ciu_2000.py",
+    "script": "programas/extract/2000/generales/extract_ciu_2000.py",
     "pdf": "ciu-programa-12m-2000.pdf"
   }
 }

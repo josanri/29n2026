@@ -1,42 +1,42 @@
 {
   "aet-alicante": {
-    "script": "programas/extract_aet_alicante_1977.py",
+    "script": "programas/extract/1977/generales/extract_aet_alicante_1977.py",
     "pdf": "aet-alicante-programa-15j-1977.pdf"
   },
   "en-bloc": {
-    "script": "programas/extract_en_bloc_1977.py",
+    "script": "programas/extract/1977/generales/extract_en_bloc_1977.py",
     "pdf": "en-bloc-programa-15j-1977.pdf"
   },
   "fdi": {
-    "script": "programas/extract_fdi_1977.py",
+    "script": "programas/extract/1977/generales/extract_fdi_1977.py",
     "pdf": "fdi-programa-15j-1977.pdf"
   },
   "fut": {
-    "script": "programas/extract_fut_1977.py",
+    "script": "programas/extract/1977/generales/extract_fut_1977.py",
     "pdf": "fut-programa-15j-1977.pdf"
   },
   "pce": {
-    "script": "programas/extract_pce_1977.py",
+    "script": "programas/extract/1977/generales/extract_pce_1977.py",
     "pdf": "pce-programa-15j-1977.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "ap-programa-15j-1977.pdf"
   },
   "psc": {
-    "script": "programas/extract_psc_1977.py",
+    "script": "programas/extract/1977/generales/extract_psc_1977.py",
     "pdf": "psc-programa-15j-1977.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_1977.py",
+    "script": "programas/extract/1977/generales/extract_psoe_1977.py",
     "pdf": "psoe-programa-15j-1977.pdf"
   },
   "rse": {
-    "script": "programas/extract_rse_1977.py",
+    "script": "programas/extract/1977/generales/extract_rse_1977.py",
     "pdf": "rse-programa-15j-1977.pdf"
   },
   "ucd": {
-    "script": "programas/extract_ucd_1977.py",
+    "script": "programas/extract/1977/generales/extract_ucd_1977.py",
     "pdf": "ucd-manual-22-millones-electores-1977.pdf"
   }
 }

@@ -1,26 +1,26 @@
 {
   "psoe": {
-    "script": "programas/extract_psoe_ex_2025.py",
+    "script": "programas/extract/2025/autonomicas/extremadura/extract_psoe_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/psoe-programa-2025.pdf"
   },
   "unidas-por-extremadura": {
-    "script": "programas/extract_unidas_ex_2025.py",
+    "script": "programas/extract/2025/autonomicas/extremadura/extract_unidas_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/unidas-programa-2025.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_ex_2025.py",
+    "script": "programas/extract/2025/autonomicas/extremadura/extract_pp_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/pp-programa-2025.pdf"
   },
   "vox": {
-    "script": "programas/extract_vox_ex_2025.py",
+    "script": "programas/extract/2025/autonomicas/extremadura/extract_vox_ex_2025.py",
     "input": ".cache/2025/autonomicas/extremadura/vox-programa-2025.pdf"
   },
   "mundo-mas-justo": {
-    "script": "programas/extract_mundo_mas_justo_extremadura_2025.py",
+    "script": "programas/extract/2025/autonomicas/extremadura/extract_mundo_mas_justo_extremadura_2025.py",
     "pdf": "mundo-mas-justo-cuidar-para-cambiar-2025.pdf"
   },
   "cs": {
-    "script": "programas/extract_cs_extremadura_2025.py",
+    "script": "programas/extract/2025/autonomicas/extremadura/extract_cs_extremadura_2025.py",
     "pdf": "cs-vuelve-extremadura-2025.pdf"
   }
 }

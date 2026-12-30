@@ -1,14 +1,14 @@
 {
   "pnv": {
-    "script": "programas/extract_pnv_eu_2004.py",
+    "script": "programas/extract/2004/europeas/extract_pnv_eu_2004.py",
     "pdf": "pnv-galeusca-europeas-2004.pdf"
   },
   "erc": {
-    "script": "programas/extract_erc_eu_2004.py",
+    "script": "programas/extract/2004/europeas/extract_erc_eu_2004.py",
     "pdf": "erc-europeas-2004.pdf"
   },
   "iu": {
-    "script": "programas/extract_iu_eu_2004.py",
+    "script": "programas/extract/2004/europeas/extract_iu_eu_2004.py",
     "pdf": "iu-europeas-2004.pdf"
   }
 }

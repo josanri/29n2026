@@ -1,22 +1,22 @@
 {
   "mcpv-oec": {
-    "script": "programas/extract_mcpv_oec_1979.py",
+    "script": "programas/extract/1979/generales/extract_mcpv_oec_1979.py",
     "pdf": "mcpv-oec-programa-1m-1979.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "cd-programa-1m-1979.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_1979.py",
+    "script": "programas/extract/1979/generales/extract_psoe_1979.py",
     "pdf": "psoe-programa-1m-1979.pdf"
   },
   "pce": {
-    "script": "programas/extract_pce_1979.py",
+    "script": "programas/extract/1979/generales/extract_pce_1979.py",
     "pdf": "pce-programa-1m-1979.pdf"
   },
   "ucd": {
-    "script": "programas/extract_ucd_1979.py",
+    "script": "programas/extract/1979/generales/extract_ucd_1979.py",
     "pdf": "ucd-programa-1m-1979.pdf"
   }
 }

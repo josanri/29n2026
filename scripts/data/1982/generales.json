@@ -1,14 +1,14 @@
 {
   "pce": {
-    "script": "programas/extract_pce_1982.py",
+    "script": "programas/extract/1982/generales/extract_pce_1982.py",
     "pdf": "pce-programa-28o-1982-lectura.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "ap-programa-28o-1982.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_1982.py",
+    "script": "programas/extract/1982/generales/extract_psoe_1982.py",
     "pdf": "psoe-programa-28o-1982.pdf"
   }
 }

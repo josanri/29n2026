@@ -1,14 +1,14 @@
 {
   "cc": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "cc-programa-26j-2016.pdf"
   },
   "cdc": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "cdc-programa-26j-2016.pdf"
   },
   "eh-bildu": {
-    "script": "programas/extract_programa_por_apartados.py",
+    "script": "programas/extract/shared/extract_programa_por_apartados.py",
     "pdf": "eh-bildu-programa-26j-2016.pdf"
   }
 }

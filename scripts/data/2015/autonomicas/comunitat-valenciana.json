@@ -1,14 +1,14 @@
 {
   "compromis": {
-    "script": "programas/extract_compromis_cv_2015.py",
+    "script": "programas/extract/2015/autonomicas/comunitat-valenciana/extract_compromis_cv_2015.py",
     "pdf": "compromis-programa-corts-2015.pdf"
   },
   "eupv": {
-    "script": "programas/extract_eupv_cv_2015.py",
+    "script": "programas/extract/2015/autonomicas/comunitat-valenciana/extract_eupv_cv_2015.py",
     "pdf": "eupv-programa-autonomicas-2015.pdf"
   },
   "eb": {
-    "script": "programas/extract_eb_cv_2015.py",
+    "script": "programas/extract/2015/autonomicas/comunitat-valenciana/extract_eb_cv_2015.py",
     "pdf": "eb-programa-corts-2015.pdf"
   }
 }

@@ -1,55 +1,55 @@
 {
   "erc": {
-    "script": "programas/extract_erc_2019.py",
+    "script": "programas/extract/2019/generales/extract_erc_2019.py",
     "pdf": "erc-programa-elecciones-generales-28a-2019.pdf"
   },
   "pacma": {
-    "script": "programas/extract_pacma_2019.py",
+    "script": "programas/extract/2019/generales/extract_pacma_2019.py",
     "pdf": "pacma-reevolucion-28a-2019.pdf"
   },
   "vox": {
-    "script": "programas/extract_vox_2019.py",
+    "script": "programas/extract/2019/generales/extract_vox_2019.py",
     "pdf": "vox-100-medidas-2019.pdf",
     "noOutputArg": true
   },
   "p-lib": {
-    "script": "programas/extract_plib.py",
+    "script": "programas/extract/shared/extract_plib.py",
     "pdf": "p-lib-80-propuestas-2018.pdf"
   },
   "jxcat": {
-    "script": "programas/extract_junts_2019.py",
+    "script": "programas/extract/2019/generales/extract_junts_2019.py",
     "pdf": "jxcat-programa-28a-2019.pdf"
   },
   "eaj-pnv": {
-    "script": "programas/extract_pnv_2019.py",
+    "script": "programas/extract/2019/generales/extract_pnv_2019.py",
     "pdf": "pnv-programa-28a-2019.pdf"
   },
   "pcte": {
-    "script": "programas/extract_pcte_2019.py",
+    "script": "programas/extract/2019/generales/extract_pcte_2019.py",
     "pdf": "pcte-programa-28a-2019.pdf"
   },
   "compromis": {
-    "script": "programas/extract_compromis_2019.py",
+    "script": "programas/extract/2019/generales/extract_compromis_2019.py",
     "pdf": "compromis-imparables-28a-2019.pdf"
   },
   "recortes-cero": {
-    "script": "programas/extract_recortes_cero_2019.py",
+    "script": "programas/extract/2019/generales/extract_recortes_cero_2019.py",
     "pdf": "recortes-cero-programa-28a-2019.pdf"
   },
   "eh-bildu": {
-    "script": "programas/extract_eh_bildu_2019.py",
+    "script": "programas/extract/2019/generales/extract_eh_bildu_2019.py",
     "pdf": "eh-bildu-propuesta-programa-2019.pdf"
   },
   "pum-j": {
-    "script": "programas/extract_pumj_2019.py",
+    "script": "programas/extract/shared/extract_pumj_2019.py",
     "pdf": "pum-j-programa-2019.pdf"
   },
   "iu": {
-    "script": "programas/extract_iu_2019.py",
+    "script": "programas/extract/2019/generales/extract_iu_2019.py",
     "pdf": "iu-programa-28a-2019.pdf"
   },
   "bng": {
-    "script": "programas/extract_bng_2019.py",
+    "script": "programas/extract/2019/generales/extract_bng_2019.py",
     "pdf": "bng-xerais-28a-2019.pdf"
   }
 }

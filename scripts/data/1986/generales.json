@@ -1,14 +1,14 @@
 {
   "iu": {
-    "script": "programas/extract_iu_1986.py",
+    "script": "programas/extract/1986/generales/extract_iu_1986.py",
     "pdf": "iu-programa-22j-1986.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "cp-programa-22j-1986.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_1986.py",
+    "script": "programas/extract/1986/generales/extract_psoe_1986.py",
     "pdf": "psoe-programa-22j-1986.pdf"
   }
 }

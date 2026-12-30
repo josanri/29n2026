@@ -1,18 +1,18 @@
 {
   "iu": {
-    "script": "programas/extract_iu_historicos.py",
+    "script": "programas/extract/shared/extract_iu_historicos.py",
     "pdf": "iu-programa-3m-1996.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_historicos.py",
+    "script": "programas/extract/shared/extract_pp_historicos.py",
     "pdf": "pp-programa-3m-1996.pdf"
   },
   "psoe": {
-    "script": "programas/extract_psoe_1996.py",
+    "script": "programas/extract/1996/generales/extract_psoe_1996.py",
     "pdf": "psoe-programa-3m-1996.pdf"
   },
   "bng": {
-    "script": "programas/extract_bng_1996.py",
+    "script": "programas/extract/1996/generales/extract_bng_1996.py",
     "pdf": "bng-programa-3m-1996.pdf"
   }
 }

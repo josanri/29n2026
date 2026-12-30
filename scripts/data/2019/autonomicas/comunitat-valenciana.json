@@ -1,18 +1,18 @@
 {
   "alter": {
-    "script": "programas/extract_alter_cv_2019.py",
+    "script": "programas/extract/2019/autonomicas/comunitat-valenciana/extract_alter_cv_2019.py",
     "pdf": "alter-programa-corts-2019.pdf"
   },
   "auna": {
-    "script": "programas/extract_auna_cv_2019.py",
+    "script": "programas/extract/2019/autonomicas/comunitat-valenciana/extract_auna_cv_2019.py",
     "pdf": "auna-programa-corts-2019.pdf"
   },
   "vox": {
-    "script": "programas/extract_vox_cv_2019.py",
+    "script": "programas/extract/2019/autonomicas/comunitat-valenciana/extract_vox_cv_2019.py",
     "pdf": "vox-propuestas-corts-2019.pdf"
   },
   "unides-podem": {
-    "script": "programas/extract_unides_podem_cv_2019.py",
+    "script": "programas/extract/2019/autonomicas/comunitat-valenciana/extract_unides_podem_cv_2019.py",
     "pdf": "unides-podem-programa-corts-2019.pdf"
   }
 }

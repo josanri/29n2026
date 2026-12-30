@@ -1,30 +1,30 @@
 {
   "pnv": {
-    "script": "programas/extract_pnv_pv_2024.py",
+    "script": "programas/extract/2024/autonomicas/pais-vasco/extract_pnv_pv_2024.py",
     "input": ".cache/2024/autonomicas/pais-vasco/eaj-pnv-programa-2024.pdf"
   },
   "psoe": {
-    "script": "programas/extract_pse_pv_2024.py",
+    "script": "programas/extract/2024/autonomicas/pais-vasco/extract_pse_pv_2024.py",
     "input": ".cache/2024/autonomicas/pais-vasco/pse-ee-programa-2024.pdf"
   },
   "podemos": {
-    "script": "programas/extract_podemos_pv_2024.py",
+    "script": "programas/extract/2024/autonomicas/pais-vasco/extract_podemos_pv_2024.py",
     "input": ".cache/2024/autonomicas/pais-vasco/elkarrekin-podemos-programa-2024.pdf"
   },
   "eh-bildu": {
-    "script": "programas/extract_bildu_pv_2024.py",
+    "script": "programas/extract/2024/autonomicas/pais-vasco/extract_bildu_pv_2024.py",
     "input": ".cache/2024/autonomicas/pais-vasco/eh-bildu-programa-2024.pdf"
   },
   "sumar": {
-    "script": "programas/extract_sumar_pv_2024.py",
+    "script": "programas/extract/2024/autonomicas/pais-vasco/extract_sumar_pv_2024.py",
     "input": ".cache/2024/autonomicas/pais-vasco/sumar-programa-2024.pdf"
   },
   "pp": {
-    "script": "programas/extract_pp_pv_2024.py",
+    "script": "programas/extract/2024/autonomicas/pais-vasco/extract_pp_pv_2024.py",
     "input": ".cache/2024/autonomicas/pais-vasco/pp-programa-2024.pdf"
   },
   "pacma": {
-    "script": "programas/extract_pacma_pv_2024.py",
+    "script": "programas/extract/2024/autonomicas/pais-vasco/extract_pacma_pv_2024.py",
     "pdf": "pacma-programa-pais-vasco-2024.pdf"
   }
 }
